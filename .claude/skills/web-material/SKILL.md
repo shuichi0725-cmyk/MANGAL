@@ -27,7 +27,7 @@ description: 「Web材料集めて [N]」「Web材料続けて」「Web材料判
   2. 1行予告(「N作 約{N×2.5}分・約${N×0.015}」)して、`python scripts/_web-material.py run --n N` を **run_in_background**。★Monitor で `✔|✘|失敗|終わり|Traceback|止め` だけを拾う(skill long-job-ops)。
   3. 終わったら結果だけ報告: 入れた/失敗の数・材料が薄い(1,500字未満)作品・失敗の理由。途中経過は報告しない。
 - **「Web材料判定して [N]」**(N 省略 = 20)= 器の材料から**付与案**を作る(★案だけ。頁・seed に書かない。入れるのはユーザの Go の後で別に)。
-  1. 1行予告(「N作 約{N}分・約${N×0.011}」)→ `python scripts/_web-material.py judge --n N` を run_in_background + Monitor(`✔|✖|終わり|Traceback`。節目だけ)。
+  1. 1行予告(「N作 約{N/5}分・約${N×0.011}」)→ `python scripts/_web-material.py judge --n N` を run_in_background + Monitor(`✔|✖|終わり|Traceback`。節目だけ)。★既定 並列5(2026-11-30 ユーザ裁定。 呼び出し制限に当たる時は `--parallel 3` 等に下げる)。 表示の順番は終わった順(巻数順ではない)。 3作続けて失敗したら、まだの作は取り消し・走り中の作は終わるのを待って器に残してから止まる。
   2. 道具は器に在り・材料が0字でなく・まだ案の無い作品を巻数順に取る。モデル = Haiku(2026-10-30 ユーザ裁定「Aでいく」)。案は器の `judges` に いつ・モデル・版 付きで残る。
   3. 終わったら: 案の数・失敗・費用・**見える要素が4語以上になる作品の数**・目立つ語(例えや宣伝文句から来た語が無いか、`work/<stem>/assign/assign-proposal.md` の根拠を数件抜き取って見る)を報告。
 - **「Web材料続けて」** = 同じ(道具が器に在る作品を飛ばすので、続きから始まる)。

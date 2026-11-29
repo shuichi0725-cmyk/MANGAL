@@ -7,7 +7,7 @@
   python scripts/_web-material.py run --stems a,b        # 作品を指して集める(--redo で集め直し = 前の回も器に残る)
   python scripts/_web-material.py show <stem> [--text]   # 1作の中身(--text で採った段落の原文も)
   python scripts/_web-material.py import <EH_ROOT>       # 別の置き場で集めた結果を器へ移す(試し30頁など)
-  python scripts/_web-material.py judge --n 20           # 器の材料から付与案を作る(Haiku・案だけ = 頁に書かない。 まだ案の無い作品を巻数順に)
+  python scripts/_web-material.py judge --n 20 [--parallel 5]  # 器の材料から付与案を作る(Haiku・案だけ = 頁に書かない。 まだ案の無い作品を巻数順に)
   python scripts/_web-material.py judge --stems a,b [--redo]
   python scripts/_web-material.py rebuild [--stems a,b]  # 語彙(wamei-tags.yml)や付与の決まりを変えた後、判定済みの案を保存済みの答えから作り直す(モデルを呼ばない・0円)
   python scripts/_web-material.py second --stems a,b [--parallel 3] [--redo]  # 2回目の判定を回して1回目と合わせる(0語の頁は2回判定+lift / 語がある頁は語彙に足した語の判定だけ足す)
@@ -204,8 +204,17 @@ def judge_one(stem):
             else:
                 p.kill()
             return None, f"{STEP_TIMEOUT}秒で終わらない"
-    new = [json.loads(l) for i, l in enumerate(open(JUDGE_LEDGER, encoding="utf-8")) if i >= n0 and l.strip()] if os.path.exists(JUDGE_LEDGER) else []
-    new = [r for r in new if r.get("stem") == stem]
+    new = []
+    if os.path.exists(JUDGE_LEDGER):  # 並列時は他作の子が同じ台帳へ追記中のことがある = 自作の行だけ・書きかけの行は読み飛ばす
+        for i, l in enumerate(open(JUDGE_LEDGER, encoding="utf-8")):
+            if i < n0 or not l.strip() or f'"stem": {json.dumps(stem, ensure_ascii=False)}' not in l:
+                continue
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            if r.get("stem") == stem:
+                new.append(r)
     if p.returncode != 0 or not new:
         tail = open(logp, encoding="utf-8", errors="replace").read()[-300:].strip().splitlines()
         return None, f"exit {p.returncode}: {tail[-1] if tail else ''}"
@@ -220,25 +229,21 @@ def cmd_judge(a):
         tg, _ = targets()
         todo = [x[0] for x in tg if load_store(x[0]) and not judged(x[0])
                 and load_store(x[0])["runs"][-1]["chars"] > 0][:a.n]
-    print(f"== 付与案 {len(todo)}作 / {JUDGE_MODEL} ==", flush=True)
+    import concurrent.futures
+    par = max(1, a.parallel)
+    print(f"== 付与案 {len(todo)}作 / {JUDGE_MODEL} / 並列 {par} ==", flush=True)
     started, ok, fails, streak, cost = now(), 0, [], 0, 0.0
-    for i, stem in enumerate(todo, 1):
-        s = load_store(stem)
-        if not s:
-            print(f"[{i}/{len(todo)}] {stem} ✖ 器に無い(先に run)", flush=True)
+    run = []
+    for stem in todo:
+        if not load_store(stem):
+            print(f"  {stem} ✖ 器に無い(先に run)", flush=True)
             continue
         if judged(stem) and not a.redo:
             continue
-        r, err = judge_one(stem)
-        if err:
-            fails.append({"stem": stem, "why": err})
-            streak += 1
-            print(f"[{i}/{len(todo)}] {stem} ✖ {err}", flush=True)
-            if streak >= 3:
-                print("✖ 3作続けて失敗 → 止める", flush=True)
-                break
-            continue
-        streak = 0
+        run.append(stem)
+    def keep(stem, r):  # 器へ案を残す(親の糸だけが呼ぶ)
+        nonlocal ok, cost
+        s = load_store(stem)
         s.setdefault("judges", []).append({"at": r["at"], "model": r.get("model"), "version": r.get("version"), "material_at": s["runs"][-1]["collected_at"],
                                            "core": r["core"], "sub": r["sub"], "new": r["new"], "cost_usd": r.get("cost_usd")})
         tmp = store_path(stem) + ".tmp"
@@ -247,7 +252,44 @@ def cmd_judge(a):
         os.replace(tmp, store_path(stem))
         ok += 1
         cost += r.get("cost_usd") or 0
-        print(f"[{i}/{len(todo)}] {stem} ✔ 表に出す案 {len(r['core'])}: {'・'.join(r['core'])}", flush=True)
+
+    def result(fu):
+        try:
+            return fu.result()
+        except Exception as e:
+            return None, f"{type(e).__name__}: {str(e)[:150]}"
+
+    ex = concurrent.futures.ThreadPoolExecutor(par)
+    futs = {ex.submit(judge_one, stem): stem for stem in run}
+    i, stopped = 0, False
+    for fu in concurrent.futures.as_completed(futs):
+        stem = futs[fu]
+        i += 1
+        r, err = result(fu)
+        if err:
+            fails.append({"stem": stem, "why": err})
+            streak += 1
+            print(f"[{i}/{len(run)}] {stem} ✖ {err}", flush=True)
+            if streak >= 3:
+                print("✖ 3作続けて失敗 → 止める(まだの作は取り消し・走り中の作は終わるのを待って残す)", flush=True)
+                stopped = True
+                break
+            continue
+        streak = 0
+        keep(stem, r)
+        print(f"[{i}/{len(run)}] {stem} ✔ 表に出す案 {len(r['core'])}: {'・'.join(r['core'])}", flush=True)
+    if stopped:
+        rest = [f2 for f2 in futs if not f2.done() and not f2.cancel()]  # 取り消せなかった = 走り中
+        for fu in concurrent.futures.as_completed(rest):
+            stem = futs[fu]
+            r, err = result(fu)
+            if err:
+                fails.append({"stem": stem, "why": err})
+                print(f"  {stem} ✖ {err}", flush=True)
+            else:
+                keep(stem, r)
+                print(f"  {stem} ✔ 表に出す案 {len(r['core'])}: {'・'.join(r['core'])}(止める前に走っていた分)", flush=True)
+    ex.shutdown(wait=True)
     log_run({"at": started, "ended": now(), "kind": "judge", "version": VERSION, "model": JUDGE_MODEL, "asked": len(todo), "ok": ok, "fails": fails, "cost_usd": round(cost, 4)})
     print(f"== 終わり: 案 {ok} / 失敗 {len(fails)} / ${cost:.3f} ==", flush=True)
 
@@ -633,7 +675,7 @@ if __name__ == "__main__":
     p = sp.add_parser("import"); p.add_argument("root"); p.set_defaults(f=cmd_import)
     p = sp.add_parser("show"); p.add_argument("stem"); p.add_argument("--text", action="store_true"); p.set_defaults(f=cmd_show)
     p = sp.add_parser("status"); p.set_defaults(f=cmd_status)
-    p = sp.add_parser("judge"); p.add_argument("--n", type=int, default=20); p.add_argument("--stems"); p.add_argument("--redo", action="store_true"); p.set_defaults(f=cmd_judge)
+    p = sp.add_parser("judge"); p.add_argument("--n", type=int, default=20); p.add_argument("--stems"); p.add_argument("--redo", action="store_true"); p.add_argument("--parallel", type=int, default=5); p.set_defaults(f=cmd_judge)
     p = sp.add_parser("rebuild"); p.add_argument("--stems"); p.set_defaults(f=cmd_rebuild)
     p = sp.add_parser("second"); p.add_argument("--stems", required=True); p.add_argument("--parallel", type=int, default=3); p.add_argument("--redo", action="store_true"); p.set_defaults(f=cmd_second)
     p = sp.add_parser("apply"); p.add_argument("--stems", required=True); p.add_argument("--go", default=""); p.set_defaults(f=cmd_apply)
