@@ -20,6 +20,7 @@
 - [★全件同濃度でAIに投げない](feedback_agent_fanout_token_cost.md)
 - [書き出しはTSV](feedback_tsv_not_csv.md)
 - [★Workflowツール禁止](feedback_no_workflow_tool.md)
+- [★Web材料判定=エラー停止時だけ報告](feedback_web_judge_report_only_on_error.md)
 - [書影の違和感=上流誤り](feedback_cover_oddity_signal.md)
 - [★再グルーピング誤り再発禁止](feedback_dont_repeat_regrouping_error.md)
 - [掲載除外の優先度](exclusion_priority_policy.md)
