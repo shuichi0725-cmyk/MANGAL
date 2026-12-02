@@ -21,7 +21,11 @@ import yaml
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-WORK = os.path.join(ROOT, ".cache", "catch-sonnet")
+# ★2026-12-02 v2: 詳細(synopsis・2巻以上だけ)も同じ呼び出しで書く+Web材料(.cache/web-material の「物語」・ネタバレ以外)を材料に足す
+#   +adult_us の頁は対象外。 v1(キャッチだけ・11/13〜14)の work/answers は .cache/catch-sonnet/ 直下に残す。
+WORK = os.path.join(ROOT, ".cache", "catch-sonnet", os.environ.get("CS_RUN", "v2"))
+WEBSTORE = os.path.join(ROOT, ".cache", "web-material", "store")
+SYN_MIN, SYN_MAX = 78, 114       # 規格80-110 ±4(_apply-enrich-batch.py と同じ)
 WORKLIST = os.path.join(WORK, "work.jsonl")
 ANSWERS = os.path.join(WORK, "answers.jsonl")
 HOLD = os.path.join(ROOT, "docs", "production-diagnostics", "enrich-hold.tsv")
@@ -37,9 +41,9 @@ NUM = re.compile(r"[0-90-9]+")
 CUT_END = re.compile(r"(の|が|を|に|は|と|で|も|や|、|,)$")
 
 SYSTEM = "あなたは漫画データベースの編集者。指示された JSON の形だけで答える。"
-RULES = """漫画データベースの一覧に出す「キャッチ」(惹句)を1本書く。材料はその作品の紹介文。
+RULES = """漫画データベースに載せる「キャッチ」(一覧に出す惹句)と「詳細」(作品ページのあらすじ)のうち、「今回書くもの」に挙げた方を書く。材料はその作品の紹介文。
 
-■ 書き方
+■ キャッチの書き方
 - 50〜70字(全角で数える)。一覧で足を止めさせるフック。「〜する物語。」のような説明調は避ける。体言止め可。煽りすぎない。
 - ★材料に書かれていることだけで書く。人物の名前・肩書き・関係・数字・地名・出来事を足さない。筋を想像で補わない。
 - 物語の入口(1〜2巻の範囲)だけ。後半の展開・結末は書かない。
@@ -55,15 +59,22 @@ RULES = """漫画データベースの一覧に出す「キャッチ」(惹句)�
 - 原作小説の紹介文など、この漫画そのものの紹介でない疑いがある / 題名・著者と材料が別の作品に見える
 - 露骨な性描写の説明が中心で、一般の一覧に出す文にできない
 
+■ 詳細(「今回書くもの」に詳細がある時だけ。無い時は空文字)
+- 80〜110字(全角で数える)。作品ページのあらすじ。主人公・世界設定・物語の起点を、平叙文で客観的に書く。文末は「。」。
+- キャッチと同じ文の長短2種にしない(書き出しも変える)。キャッチと役割が違う = キャッチはフック、詳細は設定と筋の入口の説明。
+- 上のキャッチの決まり(材料に在ることだけ・1〜2巻の範囲・丸写ししない・宣伝語を使わない)は詳細にも同じく効く。
+- 「〜巻」「第N話」のような巻・話の言及や、Webの記事の言い回し(「本作は」「〜と話題」等)は使わない。
+
 ■ 答え
 - decision: "write" か "skip"
-- catch: 書いたキャッチ(skip の時は空文字)
-- basis: キャッチの根拠にした材料の一節を、★一字一句そのまま 12〜40字で抜き出す(skip の時は空文字)
+- catch: 書いたキャッチ(「今回書くもの」にキャッチが無い時・skip の時は空文字)
+- synopsis: 書いた詳細(「今回書くもの」に詳細が無い時・skip の時は空文字)
+- basis: 根拠にした材料の一節を、★一字一句そのまま 12〜40字で抜き出す(skip の時は空文字)
 - reason: skip の理由を短く(write の時は空文字)
 """
-SCHEMA = {"type": "object", "required": ["decision", "catch", "basis", "reason"], "additionalProperties": False,
+SCHEMA = {"type": "object", "required": ["decision", "catch", "synopsis", "basis", "reason"], "additionalProperties": False,
           "properties": {"decision": {"type": "string", "enum": ["write", "skip"]}, "catch": {"type": "string"},
-                         "basis": {"type": "string"}, "reason": {"type": "string"}}}
+                         "synopsis": {"type": "string"}, "basis": {"type": "string"}, "reason": {"type": "string"}}}
 
 
 def nows():
@@ -86,34 +97,52 @@ def z2h(s):
     return s.translate(str.maketrans("0123456789", "0123456789"))
 
 
-def check(catch, basis, w):
-    """→ 検査で落ちた理由の一覧(空 = 合格)。 w = work.jsonl の1行"""
+def check(ans, w):
+    """→ (検査で落ちた理由の一覧(空 = 合格), 丸写し重なりの最大)。 w = work.jsonl の1行。
+    書くべき欄(need_catch / need_syn)が空なら落とす。 書かなくてよい欄に書いてきた文は捨てる(run が空にする)。"""
     mats = [m["text"] for m in w["materials"]]
     hay = squash(" ".join(mats))
     known = hay + squash(w["title"]) + squash("".join(w["authors"]))
-    c = catch.strip()
-    bad = []
-    if not (CATCH_MIN <= len(c) <= CATCH_MAX):
-        bad.append(f"字数{len(c)}(50〜70字にする)")
-    ov = max([ngram_overlap(c, m) for m in mats] or [0])
-    if ov >= BLOCK:
-        bad.append(f"材料の丸写し(重なり{ov:.2f})。言い換える")
-    if CUT_END.search(c):
-        bad.append("文の途中で切れている")
-    m = AD.search(c)
-    if m:
-        bad.append(f"電子版の商品説明・売り文句の語「{m.group(0)}」")
     kh = z2h(known)
-    for n in set(NUM.findall(c)):
-        if z2h(n) not in kh:
-            bad.append(f"材料に無い数字「{n}」")
-    for k in set(KATA.findall(c)):
-        if k not in known:
-            bad.append(f"材料に無いカタカナ語「{k}」")
-    b = squash(basis)
+    bad, ovs = [], [0.0]
+
+    def common(t, name):
+        ov = max([ngram_overlap(t, m) for m in mats] or [0])
+        ovs.append(ov)
+        if ov >= BLOCK:
+            bad.append(f"{name}: 材料の丸写し(重なり{ov:.2f})。言い換える")
+        m = AD.search(t)
+        if m:
+            bad.append(f"{name}: 電子版の商品説明・売り文句の語「{m.group(0)}」")
+        for n in set(NUM.findall(t)):
+            if z2h(n) not in kh:
+                bad.append(f"{name}: 材料に無い数字「{n}」")
+        for k in set(KATA.findall(t)):
+            if k not in known:
+                bad.append(f"{name}: 材料に無いカタカナ語「{k}」")
+
+    c = ans["catch"].strip() if w.get("need_catch", True) else ""
+    y = ans.get("synopsis", "").strip() if w.get("need_syn") else ""
+    if w.get("need_catch", True):
+        if not (CATCH_MIN <= len(c) <= CATCH_MAX):
+            bad.append(f"キャッチ: 字数{len(c)}(50〜70字にする)")
+        if CUT_END.search(c):
+            bad.append("キャッチ: 文の途中で切れている")
+        common(c, "キャッチ")
+    if w.get("need_syn"):
+        if not (SYN_MIN <= len(y) <= SYN_MAX):
+            bad.append(f"詳細: 字数{len(y)}(80〜110字にする)")
+        if not y.endswith("。"):
+            bad.append("詳細: 文末が「。」で終わっていない")
+        if re.search(r"[0-90-9]+巻|第[0-90-9一二三四五六七八九十]+話|本作は", y):
+            bad.append("詳細: 巻・話の言及や「本作は」を使っている")
+        common(y, "詳細")
+    if c and y and squash(c)[:20] == squash(y)[:20]:
+        bad.append("キャッチと詳細の書き出しが同じ(書き分ける)")
+    b = squash(ans["basis"])
     if len(b) < 10 or b not in hay:
         bad.append("basis が材料の一字一句の抜き出しになっていない")
-    return bad, round(ov, 2)
+    return bad, round(max(ovs), 2)
 
 
 # ───────────────────────── stage ─────────────────────────
@@ -124,6 +153,7 @@ def stage(a):
     rows = [dict(zip(idx["f"], r)) for r in idx["d"]]
     cat = json.load(io.open(os.path.join(ROOT, "data", "manga-catch-index.json"), encoding="utf-8"))
     seed = json.load(io.open(os.path.join(ROOT, "data", "seeds", "catch-ja.json"), encoding="utf-8"))
+    synseed = json.load(io.open(os.path.join(ROOT, "data", "seeds", "synopsis-slug-ja.json"), encoding="utf-8"))
     hold = {l.split("\t")[0] for l in io.open(HOLD, encoding="utf-8")}
     ov = (yaml.safe_load(io.open(os.path.join(ROOT, "data", "seeds", "slug-overrides.yml"), encoding="utf-8")) or {}).get("overrides", {})
     pub2src = {v.get("slug"): k for k, v in ov.items() if isinstance(v, dict) and v.get("slug")}
@@ -136,16 +166,24 @@ def stage(a):
 
     info, isb = {}, collections.defaultdict(list)
     n_tgt = 0
+    nc = collections.Counter()
     for m in rows:
         pub = m["slug"]
-        if not m.get("cover") or cat.get(pub):
+        vols = m.get("max_edition_volumes") or m.get("total_volumes") or 0
+        maybe_c = not cat.get(pub)
+        if not maybe_c and vols < 2:      # キャッチ在り・1巻 = 詳細も書かない(1巻は詳細を書かない 2026-09-30)
             continue
-        n_tgt += 1
         src = src_of(pub)
-        if not src or pub in hold or src in hold or src in seed:
+        if not src or pub in hold or src in hold:
             continue
         y = yaml.load(io.open(os.path.join(ROOT, "data", "manga.v2", src + ".yml"), encoding="utf-8"), Loader=L) or {}
-        if (y.get("catch") or "").strip():
+        need_c = maybe_c and not (y.get("catch") or "").strip() and src not in seed
+        need_s = vols >= 2 and not str(y.get("synopsis") or "").strip() and src not in synseed
+        if not (need_c or need_s):
+            continue
+        n_tgt += 1
+        if y.get("adult_us"):            # 米基準の成人向け = 書かない(2026-12-02 ユーザ裁定「おすすめで」)
+            nc["adult_us で外す"] += 1
             continue
         mats = []
         syn = str(y.get("synopsis") or "").strip()
@@ -161,7 +199,7 @@ def stage(a):
                     if n in (1, 2) and len(d) >= MINLEN:
                         mats.append({"kind": f"{n}巻の説明", "text": d})
         info[pub] = {"slug": pub, "src": src, "title": str(y.get("title") or m.get("title") or ""), "authors": [x.get("name") for x in (y.get("authors") or []) if isinstance(x, dict) and x.get("name")],
-                     "year": m.get("year_started"), "vols": m.get("max_edition_volumes") or m.get("total_volumes") or 0, "materials": mats}
+                     "year": m.get("year_started"), "vols": vols, "need_catch": need_c, "need_syn": need_s, "materials": mats}
     # 楽天の紙の本の紹介文(1〜2巻だけ・宣伝だけの文は道具では落とさず、モデルに見送らせる)
     for p in (".cache/rakuten-isbn.jsonl", ".cache/rakuten-isbn-delta.jsonl"):
         for line in io.open(os.path.join(ROOT, p), encoding="utf-8"):
@@ -191,6 +229,22 @@ def stage(a):
                 c = str(mt.get("cap") or "").strip()
                 if mt.get("match") == "strict" and len(c) >= MINLEN and (mt.get("vol") in (None, 1, 2)):
                     w["materials"].append({"kind": f"電子版 {mt.get('vol') or ''}巻の紹介文", "text": c})
+    # Web材料(器の最後の回・役割=物語・ネタバレ印なし・「3巻〜」で始まる一節は外す・1節500字まで)
+    for pub, w in info.items():
+        p = os.path.join(WEBSTORE, pub + ".json")
+        if not os.path.exists(p):
+            continue
+        try:
+            r = json.load(io.open(p, encoding="utf-8"))["runs"][-1]
+        except (ValueError, KeyError, IndexError):
+            continue
+        for s2 in r.get("sources") or []:
+            for x in s2.get("adopted") or []:
+                t = str(x.get("text") or "").strip()
+                vm = re.match(r"\s*[第]?([0-90-9]+)巻", t)
+                if x.get("role") != "物語" or x.get("spoiler") or len(t) < MINLEN or (vm and int(z2h(vm.group(1))) >= 3):
+                    continue
+                w["materials"].append({"kind": f"Web {s2.get('domain') or ''}", "text": t[:500]})
     out = []
     for w in info.values():
         seen, ms = set(), []
@@ -206,7 +260,8 @@ def stage(a):
         for w in out:
             f.write(json.dumps(w, ensure_ascii=False) + "\n")
     kinds = collections.Counter(mt["kind"].split(" ")[0] for w in out for mt in w["materials"])
-    print(f"書影あり・キャッチ無し {n_tgt} / 頁あり・保留台帳に無い {len(info)} / 材料あり = 対象 {len(out)}")
+    print(f"キャッチか詳細(2巻以上)が無い・保留台帳に無い {n_tgt} / {dict(nc)} / 材料あり = 対象 {len(out)}"
+          f"(キャッチ {sum(w['need_catch'] for w in out)} / 詳細 {sum(w['need_syn'] for w in out)})")
     print("材料の種類(延べ):", dict(kinds))
     print("→", WORKLIST)
 
@@ -224,11 +279,13 @@ def load_answers():
 
 def prompt_of(w, retry=None):
     p = [RULES, "■ 作品", f"題名: {w['title']}", f"著者: {'・'.join(w['authors']) or '(不明)'}",
-         f"巻数: {w['vols'] or '?'} / 開始年: {w['year'] or '?'}", "", "■ 材料"]
+         f"巻数: {w['vols'] or '?'} / 開始年: {w['year'] or '?'}",
+         "■ 今回書くもの: " + "・".join(x for x, f in (("キャッチ", w.get("need_catch", True)), ("詳細", w.get("need_syn"))) if f), "", "■ 材料"]
     for i, mt in enumerate(w["materials"], 1):
         p.append(f"[{i}] {mt['kind']}: {mt['text']}")
     if retry:
-        p += ["", "■ 前の答えは検査で落ちた。直して答え直す(直せないなら skip)", f"前のキャッチ: {retry[0]}"] + [f"- {x}" for x in retry[1]]
+        p += ["", "■ 前の答えは検査で落ちた。直して答え直す(直せないなら skip)", f"前のキャッチ: {retry[0].get('catch', '')}",
+              f"前の詳細: {retry[0].get('synopsis', '')}"] + [f"- {x}" for x in retry[1]]
     return "\n".join(p)
 
 
@@ -244,19 +301,21 @@ def run(a):
             ans, use = _lean_claude.ask(prompt_of(w), SCHEMA, a.model, system=SYSTEM, timeout=300)
             tries, bad, ov = 1, [], 0.0
             if ans["decision"] == "write":
-                bad, ov = check(ans["catch"], ans["basis"], w)
+                bad, ov = check(ans, w)
                 if bad:   # 1回だけ、落ちた理由を渡して書き直させる
-                    first = ans["catch"]
+                    first = dict(ans)
                     ans, u2 = _lean_claude.ask(prompt_of(w, (first, bad)), SCHEMA, a.model, system=SYSTEM, timeout=300)
                     tries = 2
                     use["cost_usd"] = (use.get("cost_usd") or 0) + (u2.get("cost_usd") or 0)
                     use["sec"] = round(use["sec"] + u2["sec"], 1)
-                    bad, ov = check(ans["catch"], ans["basis"], w) if ans["decision"] == "write" else ([], 0.0)
+                    bad, ov = check(ans, w) if ans["decision"] == "write" else ([], 0.0)
         except _lean_claude.LeanError as e:
             print(f"★止まる(何も記録しない): {w['slug']}: {e}", flush=True)
             sys.exit(3)
         status = "skip" if ans["decision"] == "skip" else ("fail" if bad else "ok")
-        r = {"slug": w["slug"], "src": w["src"], "status": status, "catch": ans["catch"].strip(), "basis": ans["basis"].strip(),
+        r = {"slug": w["slug"], "src": w["src"], "status": status,
+             "catch": ans["catch"].strip() if w.get("need_catch", True) else "",
+             "synopsis": ans.get("synopsis", "").strip() if w.get("need_syn") else "", "basis": ans["basis"].strip(),
              "reason": ans["reason"].strip(), "bad": bad, "overlap8": ov, "tries": tries, "model": a.model,
              "sec": use["sec"], "cost_usd": use.get("cost_usd"), "at": nows()}
         with io.open(ANSWERS, "a", encoding="utf-8") as f:
@@ -289,7 +348,7 @@ def emit(a):
     """合格分を既存の適用器の入力形に出す(seed には書かない)。 適用 = python scripts/_apply-enrich-batch.py N [--apply]"""
     works = {json.loads(l)["slug"]: json.loads(l) for l in io.open(WORKLIST, encoding="utf-8") if l.strip()}
     ok = [r for r in load_answers().values() if r["status"] == "ok"]
-    out = {r["src"]: {"catch": r["catch"]} for r in ok}
+    out = {r["src"]: {k: r[k] for k in ("catch", "synopsis") if r.get(k)} for r in ok}
     items = [{"slug": r["src"], "captions": [{"caption": m["text"]} for m in works[r["slug"]]["materials"]]} for r in ok if r["slug"] in works]
     p1 = os.path.join(ROOT, "data", "enrich-out-2026-07", f"batch-{a.n}.json")
     p2 = os.path.join(ROOT, ".cache", "enrich-batches", f"batch-{a.n}.json")
