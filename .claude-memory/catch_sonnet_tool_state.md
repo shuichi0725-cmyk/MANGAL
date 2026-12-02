@@ -1,6 +1,6 @@
 ---
 name: catch_sonnet_tool_state
-description: "⏳キャッチ無し頁にSonnetでキャッチを書く道具 _catch-sonnet.py。Kobo以外の材料637作は完了(323作適用・314作は保留台帳・2026-11-14 push済・本番は未公開)。残りはKobo分約2,500作=成年向けを書くかの裁定待ち"
+description: "⏳キャッチ/詳細をSonnetで書く道具 _catch-sonnet.py。v2(12/2)=詳細(2巻以上)+Web材料+adult_us除外・対象6,030作・200作ずつ流して抜き取り点検→適用(batch-9801=176作適用済)"
 metadata:
   node_type: memory
   type: project
@@ -21,3 +21,10 @@ metadata:
 - 残り: Kobo分は `stage --kobo`(約2,500作)。成年向けを書くかはユーザ未裁定。
 
 関連 [[feedback_compass_reach_via_data_quality]] [[kobo_caption_catch_route]] [[feedback_sonnet_writes_opus_audits]]
+
+## v2(2026-12-02 ユーザ「おすすめで」→「200件毎進めたい」)
+- 同じ呼び出しでキャッチ+詳細(2巻以上・80〜110字)を書く。材料にWeb材料(.cache/web-material の物語・ネタバレ外・3巻〜で始まる節は外す)を追加。adult_us頁は対象外(251)。作業場 `.cache/catch-sonnet/v2/`(v1は直下に残る)。
+- 対象6,030作(キャッチ3,275/詳細4,165)。1作 約$0.022・12秒 → 全件 約$130。
+- ★運用=200作ずつ `run --limit 200` → 抜き取り点検(材料に無い漢字語3つ以上の印つき上位20+無作為10を読む)→ 外す作は answers に model=opus-audit の skip 行を追記 → `emit 98NN` → `_apply-enrich-batch.py 98NN --apply` → `hold --apply` → commit/push。利用枠が少ないので1回200作。
+- 点検で出た誤りの型: 材料に無い筋の補完(365歩のユウキ)/選集(いいとこどりシリーズ)を本編として書く。率は約1%。
+- batch-9801 = 176作(catch+94/syn+127)適用・commit 43b7ebd793。頁への反映は週次か「反映して」。
