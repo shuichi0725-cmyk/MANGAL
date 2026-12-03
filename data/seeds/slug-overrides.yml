@@ -3777,6 +3777,10 @@ overrides:
     at: '2026-06-16'
     reason: flag精査:単独候補/本編を無印化
     slug: jin
+  jingai-karute-1:
+    at: '2026-12-03'
+    reason: 予約頁の題に巻番号(1)が残ったまま生成されたslugを是正(題=人外カルテ)。ユーザGO 2026-12-03
+    slug: jingai-karute
   jingitachi-tachihara2018:
     at: '2026-08-10'
     reason: C類年サフィックス無印化(基底空き検証済・年のみ剥ぐ)
