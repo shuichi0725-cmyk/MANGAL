@@ -400,6 +400,21 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 3. **星海社 → kodansha の別名**(星海社COMICSのISBNは講談社の出版者記号06)。publisher=null で索引skip になっていた。
 - ★未対応= 本番の予約頁 `ryuujin-koutei-to-himitsu-no-tsugai-no-chouhi-fukaai-o-sosogare-yotsug` はヨミに「ブンサツバン」= 分冊版(非掲載が基本)。頁dropはユーザ確認待ち。
 
+### ★2026-12-03 の恒久修正(実踏3型)
+1. ★**ヨミ末尾の「…ンカン」が巻読みとして削られる**(14歳の裁判官→「ジュウヨンサイノサイバ」/ドカベン 14巻→「ドカベ」/微熱空間→「ビネツ」):
+   `_VOL_KANA` が数詞を**文字クラス** `[イチニサンヨン…]+カン` で書いていたため「ン」1字に当たっていた。数詞を**語の選択**
+   (`_VOL_NUM_WORD`)に直した。楽天予約6,362ヨミで新旧突合=変化19件・全て改善(悪化0)。過去の予約頁の巻き込み=0
+   (題末尾が 官/館/間… でヨミが カン で終わらない頁を走査)。
+2. **完全版が新作1巻としてドラフト化**(ご注文はうさぎですか? Complete Blend 1〜6): 2026-10-08 裁定どおり既存頁の版タブ
+   (`extra-editions.yml` type=kanzenban)へ入れ、ISBN を preorder-deny(理由=実体が別頁へ移った)に積んでドラフト除去。
+   ★midfill が拾った回収巻は**巻番号が欠けていた**(3巻が抜け 1,2,4,5,6)= 版違いを midfill に流すと番号が壊れる。
+3. **ex_mid 保留に既存頁の続巻が埋もれる型が3件**(BlackSheep 3 / 人外カルテ 2 / 永久機関シマエナガ ろっぱいめっ!):
+   2026-10-13 の9の手順(`_exists.py --title` で1行ずつ)で拾った。シマエナガは種2で「さんばいめっ!」が欠け以降の巻番号が
+   1つずつずれていた= overrides で1-6を固定。人外カルテは予約頁の題が「人外カルテ1」(巻番号残り)= 題/ヨミを是正
+   (★slug `jingai-karute-1` の改名はユーザ確認待ち)。
+- `edition-overrides.json` を書く時は **`json.dumps(d, ensure_ascii=False, indent=1)` + 改行は既定(CRLF)**。
+  `newline='\n'` で書くと全行差分(1.2万行)になる。
+
 ### ★今日の学び(runbookに焼いた恒久修正・再発防止)
 - 増加分ゲート(過去draft再カウント防止) / kana捏造hold / slug辞書装置 / 発売日=種2引き当て / 書影=実URL(構築禁止) / 1API全フィールド捕捉(caption→genre) / preview今回のみ。
 
