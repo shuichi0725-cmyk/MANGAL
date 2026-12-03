@@ -1,44 +1,50 @@
 {
- "pages": 70208,
+ "pages": 70296,
  "current": {
   "kodomo": 1494,
-  "seinen": 23685,
-  "josei": 9567,
-  "shoujo": 21437,
-  "shounen": 13048,
-  "(空)": 977
+  "seinen": 23725,
+  "josei": 9569,
+  "shoujo": 21442,
+  "shounen": 13004,
+  "(空)": 1062
  },
  "origin": {
   "種3(AI一括)": 61850,
   "realign": 4485,
-  "-": 977,
+  "-": 1062,
   "対応表": 779,
-  "不明": 2086,
+  "不明": 2089,
   "overrides": 31
  },
  "worklist": {
-  "conflict": 3202,
-  "empty": 977,
-  "unsourced": 2045
+  "conflict": 3200,
+  "empty": 1062,
+  "unsourced": 2050
  },
  "worklist_by_grade": {
-  "conflict:B": 3202,
-  "empty:-": 977,
-  "unsourced:-": 1854,
-  "unsourced:A": 138,
-  "unsourced:B": 53
+  "conflict:B": 3200,
+  "empty:-": 1040,
+  "empty:A": 18,
+  "empty:B": 4,
+  "unsourced:-": 1865,
+  "unsourced:A": 134,
+  "unsourced:B": 51
  },
  "worklist_by_proposal": {
   "conflict:女性": 48,
   "conflict:子ども": 21,
-  "conflict:少女": 585,
+  "conflict:少女": 584,
   "conflict:少年": 949,
-  "conflict:青年": 1599,
-  "empty:根拠なし": 977,
+  "conflict:青年": 1598,
+  "empty:女性": 11,
+  "empty:少女": 4,
+  "empty:少年": 6,
+  "empty:根拠なし": 1040,
+  "empty:青年": 1,
   "unsourced:女性": 1,
   "unsourced:少女": 6,
-  "unsourced:少年": 97,
-  "unsourced:根拠なし": 1854,
+  "unsourced:少年": 91,
+  "unsourced:根拠なし": 1865,
   "unsourced:青年": 87
  }
 }
