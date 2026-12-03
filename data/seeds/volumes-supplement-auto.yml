@@ -61485,3 +61485,14 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-03'
   note: 楽天予約ハーベスト① slug=zouju-wa-kinshisareteimasu
+- series_keys:
+  - name:五鹿マルメ|name:BlackSheep-超常機密分析部-
+  number: 3
+  isbn13: '9784065463857'
+  release_date: '2027-01-13'
+  publisher: 講談社
+  edition_type: standard
+  title_display: BlackSheep ─超常機密分析部─（3）
+  source: rakuten-preorder
+  added_at: '2026-12-03'
+  note: '日次蒸留2026-12-03: ex_mid保留(全巻回収不成立 vols=[3])を_exists --titleで確認=既存頁1-2巻・同著者五鹿マルメ・講談社KC KISS'
