@@ -166,4 +166,4 @@
 - [作品別の経緯・コーナー(全集/愛蔵版/特集/羅針盤)・17件](memory_index_works_corners.md)
 - [道具の罠・運用の型(promote/reflect/lookup/シェル)・18件](memory_index_tools_ops.md)
 - [作業環境(PC・ドライブ・起動bat・クラウド)・7件](memory_index_environment.md)
-- [⏳AniList共有→あらすじ拡散・頁ごとあらすじ745頁が上書き(裁定待ち)](shared_anilist_synopsis_spread.md)
+- [AniList共有→あらすじ拡散=12/5是正(優先反転+遮断188・⏳誤リンク48組)](shared_anilist_synopsis_spread.md)

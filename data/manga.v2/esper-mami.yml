@@ -19,7 +19,9 @@ genres:
 - action
 - adventure
 - comedy
+- ecchi
 - fantasy
+- supernatural
 synopsis: ある日、自分に超能力があると気づいた魔美。その力は母も祖母も持っていたものだった。少しずつ能力と付き合うことを学んでいく彼女だが、そのせいで数々の騒動に巻き込まれていく。
 anime_adapted: true
 alternative_titles:
@@ -315,6 +317,9 @@ tags:
 - name: Shounen
   category: Demographic
   rank: 50
+- name: Super Power
+  category: AI
+  rank: 55
 - name: ジュブナイル
   category: AI
   rank: 55
@@ -322,9 +327,6 @@ tags:
   category: AI
   rank: 55
 - name: 超能力
-  category: AI
-  rank: 55
-- name: Super Power
   category: AI
   rank: 55
 popularity: 213
