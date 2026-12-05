@@ -146,7 +146,7 @@
 - [★ビルド入力の結線2系統](build_input_wiring_three_places.md)
 - [★裁定表は生成器から](worklist_needs_generator_and_freshness.md)
 - [★skill規定≠実装保証](skill_rule_without_implementation.md)
-- [★promote空--only全消し](promote_empty_only_wipe_accident.md)
+- [★promote誤フル=全消し(--only空・--help)](promote_empty_only_wipe_accident.md)
 - [★診断簿は掃除して読む](diag_log_prune_before_reading.md)
 - [★Driveはcodeのみ](gdrive_code_folder_only.md)
 - [★外部サイトは門を通す](site_gate_robots_claude_denied.md)
