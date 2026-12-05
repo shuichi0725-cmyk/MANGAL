@@ -49,6 +49,8 @@ aid	n_pages	kind_hint	slug	title	first_author
 117949	2	B?扇形/別題	animagear	アニマギア	足立たかふみ
 119818	2	B?扇形/別題	eigoban-za-chef	英語版ザ・シェフ	加藤唯史
 119818	2	B?扇形/別題	the-chef	ザ・シェフ	加藤唯史
+121033	2	B?扇形/別題	majutsushi-oofen-haguretabi-waga-mei-ni-shitagae-doll	魔術士オーフェンはぐれ旅 我が命にしたがえ機械	連
+121033	2	B?扇形/別題	majutsushi-oofen-haguretabi	魔術士オーフェンはぐれ旅	沢田一
 121538	2	B?扇形/別題	shin-agatte-nanbo-taichiyo-nakuna	新上ってなンボ!!太一よ泣くな	叶精作
 121538	2	B?扇形/別題	shinshin-agatte-nanbo-taichi-yo-nakuna	新々上ってなンボ!!太一よ泣くな	叶精作
 124037	2	B?扇形/別題	kouun-ryuusui-jo-fuku	こううんりゅうすい＜徐福＞	本宮ひろ志
@@ -71,6 +73,8 @@ aid	n_pages	kind_hint	slug	title	first_author
 131536	2	B?扇形/別題	elite-yankee-saburou	エリートヤンキー三郎	阿部秀司
 132007	2	B?扇形/別題	berlin-uwanosora-range-shurange	ベルリンうわの空ランゲシュランゲ	香山哲
 132007	2	B?扇形/別題	berurin-uwanosora	ベルリンうわの空	香山哲
+132920	2	A?同題ペア	fire-emblem-1993	ファイアーエムブレム	島田ひろかず
+132920	2	A?同題ペア	fire-emblem-nintendo-1996	ファイアーエムブレム	大沢美月
 133026	2	B?扇形/別題	kibun-wa-mou-sensou-2002	気分はもう戦争2.1	藤原カムイ
 133026	2	B?扇形/別題	kibun-wa-mou-sensou	気分はもう戦争	大友克洋
 134173	2	B?扇形/別題	juran	十蘭	山田ミネコ
@@ -85,8 +89,6 @@ aid	n_pages	kind_hint	slug	title	first_author
 138253	2	B?扇形/別題	s-to-x-therapist-shimotori-kazuto-no-kokuhaku	SとX～セラピスト霜鳥壱人の告白～	多田基生
 139119	2	B?扇形/別題	mogumogu-garden	もぐもぐガーデン	宇仁田ゆみ
 139119	2	B?扇形/別題	motto-mogumogu-garden	もっと!もぐもぐガーデン	宇仁田ゆみ
-139610	2	B?扇形/別題	buyuuden-kitakita	舞勇伝キタキタ	衛藤ヒロユキ
-139610	2	B?扇形/別題	mahoujin-guruguru-gaiden-mai-yuuden-kitakita	魔法陣グルグル外伝舞勇伝キタキタ	衛藤ヒロユキ
 140531	2	B?扇形/別題	jigoku-kara-kita-kyoufu-ressha	地獄から来た恐怖列車	日野日出志
 140531	2	B?扇形/別題	kyoufuressha	恐怖列車	日野日出志
 140907	2	B?扇形/別題	psycho-pass-3-first-inspector	PSYCHO-PASS サイコパス 3 FIRST INSPECTOR	橋野サル
@@ -125,8 +127,6 @@ aid	n_pages	kind_hint	slug	title	first_author
 155889	2	B?扇形/別題	pinkunokaatenni	ピンクのカーテン〔★〕2	ジョージ秋山
 159038	2	A?同題ペア	miyazawa-kenji-mangakan-1985	宮沢賢治・漫画館	やまだ紫
 159038	2	A?同題ペア	miyazawa-kenji-mangakan	宮沢賢治・漫画館	畑中純
-159425	2	B?扇形/別題	ore-to-mou-ichido-first-love	俺ともう一度、初恋(ファーストラブ)。	長谷垣なるみ
-159425	2	B?扇形/別題	ore-to-mou-ichido-hatsukoi	俺ともう一度、初恋。	長谷垣なるみ
 161159	2	B?扇形/別題	neko-to-nukunuku	猫とぬくぬく	秋本尚美
 161159	2	B?扇形/別題	nukunuku	ぬくぬく	秋本尚美
 163369	2	B?扇形/別題	kyoufu-gekijou	恐怖劇場	楳図かずお
@@ -143,6 +143,8 @@ aid	n_pages	kind_hint	slug	title	first_author
 165825	2	B?扇形/別題	eguchi-hisashi-no-okuradashi	江口寿史のお蔵出し	江口寿史
 169574	2	B?扇形/別題	natsu-no-omoide-1994	夏の思い出	山本直樹
 169574	2	B?扇形/別題	yoru-no-ryouiki	夜の領域	山本直樹
+170529	2	A?同題ペア	sengoku-jieitai-2014	戦国自衛隊	森秀樹
+170529	2	A?同題ペア	sengoku-jieitai	戦国自衛隊	田辺節雄
 170754	2	B?扇形/別題	mazinger-z-tai-transformer-yoshioka-2019	マジンガーZ対トランスフォーマー	衣谷遊
 170754	2	B?扇形/別題	mazinger-z-tai-transformer	トランスフォーマー:ロボッツ・イン・ディスガイズ	石川裕人
 172570	2	B?扇形/別題	kamen-rider-2011	仮面ライダー	山田ゴロ
@@ -173,8 +175,8 @@ aid	n_pages	kind_hint	slug	title	first_author
 184199	2	B?扇形/別題	madara-gilgamesh-saga	MADARAギルガメシュ・サーガ	花津美子
 186036	2	B?扇形/別題	amo-kun	あもくん	諸星大二郎
 186036	2	B?扇形/別題	yume-no-amo-kun	夢のあもくん	諸星大二郎
-193120	2	A?同題ペア	esu-kyuu-party-kara-tsuihousareta-kariudo-jitsu-wa-sekai-saikyou	S級パーティーから追放された狩人、実は世界最強	カズミヤアキラ
-193120	2	A?同題ペア	esukyuupaateiikaratsuihousaretakariudojitsuwasekaisaikyou-shateiki	S級パーティーから追放された狩人、実は世界最強	カズミヤアキラ
+195469	2	B?扇形/別題	kami-no-warufuzake	神の悪フザケ	山田花子
+195469	2	B?扇形/別題	teihon-kami-no-warufuzake	定本神の悪フザケ	山田花子
 201378	2	B?扇形/別題	mahou-shoujo-lyrical-nanoha-ace-pootaburu-za-giaazu-obu-destiny-materiarumusume-dash	魔法少女リリカルなのはA's PORTABLE -THE GEARS OF DESTINY-マテリアル娘。 ダッシュ	榊蒼十郎
 201378	2	B?扇形/別題	mahou-shoujo-lyrical-nanoha-ace-pootaburu-za-giaazu-obu-destiny-materiarumusume	魔法少女リリカルなのはA's PORTABLE -THE GEARS OF DESTINY-マテリアル娘。	榊蒼十郎
 201568	2	B?扇形/別題	kimi-no-tonari	キミノトナリ	亜月亮
@@ -347,8 +349,6 @@ aid	n_pages	kind_hint	slug	title	first_author
 44640	2	B?扇形/別題	j-dream	Jドリーム	塀内夏子
 44761	2	B?扇形/別題	3-kara-torute-3	天からトルテ!×3	近藤るるる
 44761	2	B?扇形/別題	ten-carat-torute	天からトルテ!	近藤るるる
-45202	2	B?扇形/別題	x-men-1994-4	エックスメン	児嶋都
-45202	2	B?扇形/別題	x-men-1994	X-MEN	ヒグチヒロシ
 45222	2	B?扇形/別題	seitokai-no-ichizon-otsu	生徒会の一存乙	水島空彦
 45222	2	B?扇形/別題	seitokai-no-ichizon	生徒会の一存	10mo
 46260	2	B?扇形/別題	inazuman-1973	イナズマン1973	石ノ森章太郎
@@ -413,10 +413,6 @@ aid	n_pages	kind_hint	slug	title	first_author
 54527	2	B?扇形/別題	kutsuzure-sensen	靴ずれ戦線	速水螺旋人
 54773	2	B?扇形/別題	gekiman-z-and-great-hen	激マン! Z&グレート編	永井豪
 54773	2	B?扇形/別題	gekiman	激マン!	永井豪
-55217	2	B?扇形/別題	saijou-no-meii-hashiguchi2011	最上の明医	橋口たかし
-55217	2	B?扇形/別題	saijou-no-meii	最上の命医	橋口たかし
-55637	2	B?扇形/別題	baka-to-test-to-shoukanjuu-spinout	バカとテストと召喚獣・spinout!	namo
-55637	2	B?扇形/別題	baka-to-test-to-shoukanjuu-supinauto-sore-ga-bokura-no-nichijou	バカとテストと召喚獣→spinout! それが僕らの日常。	namo
 56441	2	B?扇形/別題	maoyuu-maou-yuusha-kono-ware-no-mono-to-nare-yuushayo-kotowaru	まおゆう魔王勇者 「この我のものとなれ、勇者よ」「断る!」	石田あきら
 56441	2	B?扇形/別題	maoyuu-maou-yuusha	まおゆう魔王勇者	浅見よう
 57109	2	B?扇形/別題	saru-gecchu	サルゲッチュ	後藤英貴
