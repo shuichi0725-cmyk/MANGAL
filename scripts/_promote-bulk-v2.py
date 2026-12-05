@@ -4037,6 +4037,12 @@ def main():
     _synslug_path = ROOT / "data" / "seeds" / "synopsis-slug-ja.json"
     synslug_map = json.loads(_synslug_path.read_text(encoding="utf-8")) if _synslug_path.exists() else {}
     synslug_pages = 0
+    # ★AniList和訳あらすじの頁遮断(2026-12-05 こわい本型): 1つの anilist_id を複数頁が共有すると、
+    #   和訳あらすじ(aidキー)が別の本の頁にも同じ文で出る。 本体でない頁を遮断表で止める
+    #   (anilist_id/ジャンル/タグは付けたまま=あらすじだけ)。 表は _gen-anilist-synopsis-block.py が作る。
+    _synblock_path = ROOT / "data" / "seeds" / "anilist-synopsis-block.json"
+    synopsis_block = set(json.loads(_synblock_path.read_text(encoding="utf-8"))) if _synblock_path.exists() else set()
+    synopsis_block_pages = 0
     # ★アニメ化フラグ否定override(2026-08-11): 種3のAI fillが実写化等を誤ってtrueにした頁の打ち消し。
     #   slugキー(=SRC stem)。適用は enrich union の直前=AniListに関係が登録されればtrueへ自動復帰(自己修復)。
     _animeov_path = ROOT / "data" / "seeds" / "anime-adapted-overrides.yml"
@@ -4314,9 +4320,11 @@ def main():
         if slug in catch_map and catch_map[slug]:
             new_yml["catch"] = catch_map[slug]
             catch_pages += 1
+        _synslug_set = False
         if not new_yml.get("synopsis") and slug in synslug_map and synslug_map[slug]:
             new_yml["synopsis"] = synslug_map[slug]
             synslug_pages += 1
+            _synslug_set = True
         # (ジャンルは下の trusted優先マージで確定 = AniList+Wiki+手動を採用、 AIはfallback)
         # ★adult_us(米基準): ページの series_key(merge込)が種a isAdult なら付与。
         #   非日本geoで非表示用(日本は表示)。 採用作品集合は不変=表示制御のみ追加。
@@ -4364,8 +4372,14 @@ def main():
                     new_yml["anime_adapted"] = True
                 enrich_pages += 1
                 # ★種a和訳 synopsis を anilist_id 経由で join(無ければ空のまま)
+                # ★2026-12-05: 頁ごとのあらすじ(synopsis-slug-ja)を優先 = 和訳で上書きしない
+                #   (和訳は英語版からの訳し戻しで人名・地名がずれる[小春→こはる・結城葵→結木あおい]・
+                #   頁ごとは日本語の紹介文から書く)。 遮断表の頁にも入れない(こわい本型)。
                 ja = synopsis_ja.get(str(en["anilist_id"]))
-                if ja:
+                if ja and slug in synopsis_block:
+                    synopsis_block_pages += 1
+                    ja = None
+                if ja and not _synslug_set:
                     new_yml["synopsis"] = ja
                     synopsis_pages += 1
                 # ★作品Wikidata QID を anilist_id 経由で付与(著者QIDとは別フィールド)
@@ -4835,6 +4849,7 @@ def main():
     print(f"  完結→連載中 戻し(足した巻が直近12ヶ月): {status_reopen_pages}(うち証拠ありは上の降格で完結に再確定)",
           file=sys.stderr)
     print(f"  synopsis 種a和訳 付与: {synopsis_pages}(残りは空=種3 AI文不使用)", file=sys.stderr)
+    print(f"  synopsis 種a和訳 遮断(共有aidの本体でない頁): {synopsis_block_pages}", file=sys.stderr)
     print(f"  catch コピー付与: {catch_pages}", file=sys.stderr)
     print(f"  synopsis(slug seed)付与: {synslug_pages}", file=sys.stderr)
     print(f"  著者修正(新刊・連結是正): {author_reparse_pages}", file=sys.stderr)
@@ -4916,7 +4931,7 @@ def main():
                 if _pen.get("anime") and not _pd.get("anime_adapted"):
                     _pd["anime_adapted"] = True
                 _ja0 = synopsis_ja.get(str(_pen["anilist_id"]))
-                if _ja0 and not _pd.get("synopsis"):
+                if _ja0 and not _pd.get("synopsis") and _stem not in synopsis_block:
                     _pd["synopsis"] = _ja0
                 _wq0 = work_qid.get(str(_pen["anilist_id"]))
                 if _wq0 and _wq0.get("qid") and not _pd.get("work_wikidata_qid"):
