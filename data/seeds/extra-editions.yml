@@ -868,6 +868,14 @@ extra:
       number: 1
       release_date: 2010-07
       title_display: 文庫全集BT-77
+  garou-densetsu:
+  - label: 新装版
+    publisher: 復刊ドットコム
+    type: shinsoban
+    volumes:
+    - isbn13: '9784835460024'
+      number: 1
+      release_date: '2027-01-26'
   goblin-koushaku:
   - imprint: 手塚治虫漫画全集
     label: 手塚治虫漫画全集(1995)
@@ -1303,6 +1311,17 @@ extra:
       number: 3
       release_date: '1977-08-18'
       title_display: 第3巻(全集3)
+  jungle-wa-itsumo-hare-nochi-guu:
+  - label: 新装版
+    publisher: スクウェア・エニックス
+    type: shinsoban
+    volumes:
+    - isbn13: '9784301010326'
+      number: 1
+      release_date: '2027-01-25'
+    - isbn13: '9784301010333'
+      number: 2
+      release_date: '2027-01-25'
   kami-no-toride:
   - imprint: 手塚治虫漫画全集
     label: 手塚治虫漫画全集(1983)
@@ -3131,6 +3150,9 @@ extra:
     - isbn13: '9784098550340'
       number: 6
       release_date: '2026-12-17'
+    - isbn13: '9784098550920'
+      number: 7
+      release_date: '2027-01-18'
   dengeki-daisy:
   - label: 新装版
     publisher: 小学館
