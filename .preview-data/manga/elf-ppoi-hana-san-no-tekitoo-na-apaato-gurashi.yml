@@ -13,7 +13,10 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: null
-genres: []
+genres:
+- comedy
+- fantasy
+- slice-of-life
 editions:
 - type: standard
   label: 通常版
@@ -33,3 +36,4 @@ _preorder_draft:
 
     2DKのアパートからほんのり異世界が香ってくる、ご近所ファンタジックコメディ。'
   note: 予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与
+genres_provisional: true

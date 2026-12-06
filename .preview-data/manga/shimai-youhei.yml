@@ -19,7 +19,10 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: seinen
-genres: []
+genres:
+- action
+- war
+- drama
 editions:
 - type: standard
   label: 通常版
@@ -42,3 +45,4 @@ _preorder_draft:
 
     『義妹生活』の三河ごーすとと期待の新鋭・坂南加が描く、戦場を舞台にした“姉妹”の物語。'
   note: 予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与
+genres_provisional: true

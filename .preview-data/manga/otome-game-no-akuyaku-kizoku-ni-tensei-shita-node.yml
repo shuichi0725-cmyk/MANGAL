@@ -16,7 +16,10 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: seinen
-genres: []
+genres:
+- isekai
+- fantasy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -44,3 +47,4 @@ _preorder_draft:
 
     圧倒的マネーパワーと不器用な優しさで運命を書き換える、痛快＆溺愛ファンタジー開幕！'
   note: 予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与
+genres_provisional: true

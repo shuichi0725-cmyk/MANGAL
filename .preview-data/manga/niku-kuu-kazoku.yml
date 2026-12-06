@@ -16,7 +16,8 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: seinen
-genres: []
+genres:
+- drama
 editions:
 - type: standard
   label: 通常版
@@ -38,3 +39,4 @@ _preorder_draft:
 
     あるとき、両親のもとから逃げ出した詩織は一台のトラックに轢かれてしまう。'
   note: 予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与
+genres_provisional: true
