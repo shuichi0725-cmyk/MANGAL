@@ -415,6 +415,12 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 - `edition-overrides.json` を書く時は **`json.dumps(d, ensure_ascii=False, indent=1)` + 改行は既定(CRLF)**。
   `newline='\n'` で書くと全行差分(1.2万行)になる。
 
+### ★2026-12-06 の恒久修正(実踏)
+1. **句点直後の巻番号「。N」が題に残る**(乙女ゲームの悪役貴族に転生したので、…買ってみた。1): `_VOL_TAIL` に `(?<=。)\d{1,3}` を追加。
+   楽天累積9,258題で突合=変化30題・全て改善(悪化0)。全角ピリオド「．」は Vol．N があるので含めない。★midfill の `VOLP` には未追加(「…。2」の続巻が全巻回収不成立に落ちたら追加する)。
+2. **zokkan_hold に新シリーズが埋もれる**: 史上最強の弟子ケンイチ2 〜達人編〜(1-3・2026-08〜)が本編頁の「同巻番号既在」で保留のまま頁なし。
+   `_preorder-gen-midfill.py --isbn` は zokkan_hold を拾わない= 新規登録が要る(2026-12-06 報告)。
+
 ### ★今日の学び(runbookに焼いた恒久修正・再発防止)
 - 増加分ゲート(過去draft再カウント防止) / kana捏造hold / slug辞書装置 / 発売日=種2引き当て / 書影=実URL(構築禁止) / 1API全フィールド捕捉(caption→genre) / preview今回のみ。
 
