@@ -66,3 +66,4 @@ metadata:
 - [固定頁は新刊が出ない(#35)](frozen_page_new_volumes.md)
 - [旧作の日付が後年刷に化ける](old_work_reprint_date_class.md)
 - [canonicalのISBN連番採番は後年ムック化で誤る(ボルト&ナット)](canonical_isbn_sequence_renumber_trap.md)
+- [⏳1巻が無い=大半は叢書番号の単独本(12/6・2作4冊追加)](volgap_lead_series_number_type.md)
