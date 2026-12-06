@@ -1,58 +1,10 @@
 slug: blue-sakisaka-2006
 canonical_label: 通常版
-canonical_publisher: 小学館
-canonical_imprint: Sho-Comiフラワーコミックス
-source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition
-  として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない
-  run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。 / ★2026-08-29
-  壊れラベル是正: 2026-08-17の一括処理が、種2でimprintが空だったrunにtype名(standard)をそのまま貼って『standard版』という実在しないタブ名を作っていた。NDL
-  by-ISBNの叢書名(dcndl:seriesTitle)→楽天seriesName→出版社名 の順で実名に戻した。どれも取れないrunは『別版』とし、巻・ISBN・発売日には一切触れていない。'
+canonical_publisher: 集英社
+canonical_imprint: マーガレットコミックス
+source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。 / ★2026-08-29 壊れラベル是正: 2026-08-17の一括処理が、種2でimprintが空だったrunにtype名(standard)をそのまま貼って『standard版』という実在しないタブ名を作っていた。NDL by-ISBNの叢書名(dcndl:seriesTitle)→楽天seriesName→出版社名 の順で実名に戻した。どれも取れないrunは『別版』とし、巻・ISBN・発売日には一切触れていない。 / ★2026-12-06 同名別作の除去(ユーザ裁定「進めて」2026-12-06): 主版8巻=千葉コズエ『BLUE』(blue頁に在る)・Ohta comics=山本直樹『Blue』(blue-2006頁に在る)・復刊ドットコム版=山本直樹(blue-2006頁へ移設)。本頁=咲坂伊緒『BLUE』(マーガレットコミックス2006)1冊。overrideは元から正しく1冊を指定していたがcanonicalが後勝ちで上書きしていた(NDL全件データ+楽天で著者確認)'
 volumes:
 - number: 1
-  isbn13: '9784091330307'
-  release_date: '2010-01-31'
-- number: 2
-  isbn13: '9784091332240'
-  release_date: '2010-05-01'
-- number: 3
-  isbn13: '9784091333445'
-  release_date: '2010-08-31'
-- number: 4
-  isbn13: '9784091335241'
-  release_date: '2010-12-01'
-- number: 5
-  isbn13: '9784091336835'
-  release_date: '2011-03-02'
-- number: 6
-  isbn13: '9784091338488'
-  release_date: '2011-06-29'
-- number: 7
-  isbn13: '9784091340542'
-  release_date: '2011-10-01'
-- number: 8
-  isbn13: '9784091341563'
-  release_date: '2011-12-31'
-extra_editions:
-- type: shinsoban
-  label: Ohta comics
-  imprint: Ohta comics
-  publisher: 太田出版
-  volumes:
-  - number: 1
-    isbn13: '9784778320218'
-    release_date: 2006-08
-- type: shinsoban
-  label: 復刊ドットコム版
-  publisher: 復刊ドットコム
-  volumes:
-  - number: 1
-    isbn13: '9784835455587'
-    release_date: 2018-02
-- type: shinsoban
-  label: マーガレットコミックス
-  imprint: マーガレットコミックス
-  publisher: 集英社
-  volumes:
-  - number: 1
-    isbn13: '9784088461144'
-    release_date: '2006-11-29'
+  isbn13: '9784088461144'
+  release_date: '2006-11-29'
+extra_editions: []

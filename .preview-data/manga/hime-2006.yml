@@ -41,23 +41,6 @@ editions:
     isbn13: null
     cover_url: null
     release_date: '1977-04-30'
-- type: shinsoban
-  label: 蒼コミックスBLACK BUNKO
-  publisher: 蒼馬社
-  imprint: 蒼コミックスBLACK BUNKO
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784916124227'
-    cover_url: null
-    release_date: '1997-05-03'
-    volume_label: I
-  - number: 2
-    asin: null
-    isbn13: '9784916124302'
-    cover_url: null
-    release_date: 1997-07
-    volume_label: II
 - type: bunkobon
   label: ソノラマコミック文庫
   publisher: 朝日ソノラマ
@@ -122,6 +105,5 @@ publishers:
 - asahi-sonorama
 - futabasha
 - shueisha
-- soumasha
 genres_provisional: true
 other_names: []

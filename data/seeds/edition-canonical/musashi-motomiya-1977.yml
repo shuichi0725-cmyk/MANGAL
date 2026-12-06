@@ -2,7 +2,7 @@ slug: musashi-motomiya-1977
 canonical_label: 通常版
 canonical_publisher: 不明
 canonical_imprint: ジャンプスーパーコミックス
-source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。 / ★2026-08-29 壊れラベル是正: 2026-08-17の一括処理が、種2でimprintが空だったrunにtype名(standard)をそのまま貼って『standard版』という実在しないタブ名を作っていた。NDL by-ISBNの叢書名(dcndl:seriesTitle)→楽天seriesName→出版社名 の順で実名に戻した。どれも取れないrunは『別版』とし、巻・ISBN・発売日には一切触れていない。'
+source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。 / ★2026-08-29 壊れラベル是正: 2026-08-17の一括処理が、種2でimprintが空だったrunにtype名(standard)をそのまま貼って『standard版』という実在しないタブ名を作っていた。NDL by-ISBNの叢書名(dcndl:seriesTitle)→楽天seriesName→出版社名 の順で実名に戻した。どれも取れないrunは『別版』とし、巻・ISBN・発売日には一切触れていない。 / ★2026-12-06 同名別作の除去(ユーザ裁定「進めて」2026-12-06): PHP研究所版 を外した=黒鉄ヒロシ『武蔵』=別作品(musashi-2019頁に在る)(NDL全件データ+楽天で著者確認)'
 volumes:
 - number: 1
   release_date: 1977-08
@@ -11,13 +11,6 @@ volumes:
 - number: 3
   release_date: 1977-11
 extra_editions:
-- type: shinsoban
-  label: PHP研究所版
-  publisher: PHP研究所
-  volumes:
-  - number: 0
-    isbn13: '9784569845760'
-    release_date: 2019-12
 - type: shinsoban
   label: ジャンプスーパーエース
   imprint: ジャンプスーパーエース

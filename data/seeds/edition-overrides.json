@@ -3200,32 +3200,6 @@
  "blue-nananan-2020": {
   "title_kana": "ブルー"
  },
- "blue-sakisaka-2006": {
-  "authors": [
-   {
-    "name": "咲坂伊緒",
-    "role": "writer_artist"
-   }
-  ],
-  "editions": [
-   {
-    "imprint": "光文社コミックス",
-    "label": "通常版",
-    "type": "standard",
-    "volumes": [
-     {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0884/08846114.jpg?_ex=300x300",
-      "isbn13": "9784088461144",
-      "number": 1,
-      "release_date": "2006-11"
-     }
-    ]
-   }
-  ],
-  "year_ended": 1991,
-  "year_started": 1991
- },
  "blue-zone": {
   "authors": [
    {
@@ -42793,5 +42767,46 @@
    }
   ],
   "note": "ユーザ裁定「aとbすすめて」2026-12-06: MEIMU版7巻だけに(島本和彦版のMF文庫v1が混入していた→sukaruman頁へ)"
+ },
+ "blue-sakisaka": {
+  "authors": [
+   {
+    "name": "咲坂伊緒",
+    "role": "writer_artist"
+   }
+  ],
+  "editions": [
+   {
+    "imprint": "光文社コミックス",
+    "label": "通常版",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0884/08846114.jpg?_ex=300x300",
+      "isbn13": "9784088461144",
+      "number": 1,
+      "release_date": "2006-11"
+     }
+    ]
+   }
+  ],
+  "year_ended": 2006,
+  "year_started": 2006
+ },
+ "sorekara": {
+  "authors": [
+   {
+    "name": "佐々木亮",
+    "role": "writer_artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "夏目漱石",
+    "role": "writer"
+   }
+  ],
+  "note": "ユーザ裁定「進めて」2026-12-06: 頁の本は佐々木亮『それから : 夏目漱石作品集・弐』(集英社1994)1冊だけ(NDL・楽天)。著者欄がバラエティ・アートワークス/富沢みどり(別の翻案)になっていたのを是正"
  }
 }

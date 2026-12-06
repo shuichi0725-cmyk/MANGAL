@@ -2,6 +2,8 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/81-banchi-no-inu /manga/81-bunch-no-inu 301
+/manga/abashiriikka /manga/abashiri-ikka 301
 /manga/adonisu-no-yuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
 /manga/adonisu-no-yuutsuna-hibi /manga/adonisu-no-yuuutsuna-hibi 301
 /manga/adonisu-no-yuuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
@@ -413,7 +415,6 @@
 /manga/8-jo-kaanibaru /manga/8-jou-carnival 301
 /manga/8-sai-kara-hajimeru-mahogaku /manga/8-sai-kara-hajimeru-mahougaku 301
 /manga/80-banchi-no-inu /manga/80-bunch-no-inu 301
-/manga/81-banchi-no-inu /manga/81-bunch-no-inu 301
 /manga/81-diver /manga/hachiwan-diver 301
 /manga/81-yamada-yusuke-gekijo /manga/81-yamada-yuusuke-gekijou 301
 /manga/82-banchi-no-inu /manga/82-bunch-no-inu 301
@@ -487,7 +488,6 @@
 /manga/abare-tendo /manga/abare-tendou 301
 /manga/abarenbo-honya-san /manga/abarenbou-honya-san 301
 /manga/abarenbo-shonagon /manga/abarenbou-shounagon 301
-/manga/abashiriikka /manga/abashiri-ikka 301
 /manga/abekubo-kyoju-no-rifujin-na-kogi /manga/abekubo-kyouju-no-rifujin-na-kougi 301
 /manga/abenobashi-maho-shotengai /manga/abenobashi-mahou-shoutengai 301
 /manga/abesede-yojin /manga/abesede-youjin 301
