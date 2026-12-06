@@ -1,3 +1,5 @@
 # R2 prune 待ちの公開slug。週次蒸留の preflight が必ず表示する。
 # r2-sync --prune 実行後、.cache/r2-pruned-<日時>.txt に載った行をここから消し込む。
 # 2026-08-10 週次: 台帳15件すべて .cache/r2-pruned-20260810-020427.txt に載ったのを確認し消し込み。
+{"slug": "koritsu-shite-ita-watashi-ga-nana-seikishi-kara-hitori-o-erabu-nante", "reason": "分冊版2頁をdrop(ユーザ裁定2026-12-06)", "at": "2026-12-06", "source": "reflect-targeted --drop"}
+{"slug": "ryuujin-koutei-to-himitsu-no-tsugai-no-chouhi-fukaai-o-sosogare-yotsug", "reason": "分冊版2頁をdrop(ユーザ裁定2026-12-06)", "at": "2026-12-06", "source": "reflect-targeted --drop"}
