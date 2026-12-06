@@ -1,0 +1,180 @@
+# 頁の欄ごとの出どころ表(仕様書・試作 第1弾)
+
+作成 2026-12-06。対象 = `scripts/_promote-bulk-v2.py` の本流(源頁 → `data/manga.v2/*.yml`)。
+**実装を読んで「実際にこう動いている」を書いたもの**(あるべき姿ではない)。食い違いは末尾「見つかった問題」へ。
+
+- 未カバー: 予約頁の合流経路(`preorder-pages` 4886行〜。本流と同じ処理を別に書いた第2経路)、画集ストリーム、索引生成・ビルド側(`lib/loadData.ts`)。
+- 行番号は 2026-12-06 時点。
+
+---
+
+## 0. 頁1枚ができるまでの順番(後に書いた方が勝つ)
+
+| 段 | 場所 | 何をするか |
+|---|---|---|
+| 1 | main 4136〜 | 源頁(`data/manga` + `seeds/source-pages`)を1枚ずつ読む。`page-dedup` / `company-nonmanga-drop` の頁は出さない |
+| 2 | main 〜4245 | 種2 のクラスタから巻・著者を組む(`_split_ndla_merged` → `_apply_book_credit`) |
+| 3 | `build_yml` 3427 | 題・ヨミ・年・status・著者・出版社・掲載誌・対象読者・ジャンル(仮)・別名を決める。**最後に edition-overrides と isbn-fill を当てる** |
+| 4 | main 4250 | author-reparse(新刊著者の再パース)で著者を差し替え |
+| 5 | main 4259 | volume-exclude(1回目)→ 年を再計算 |
+| 6 | main 4281 | **edition-canonical**(版の作り直し)→ 年・出版社を再計算 |
+| 7 | main 4327 | extra-editions(版の末尾追加) |
+| 8 | main 4333〜 | catch / あらすじ / adult_us / アニメ化 / AniList(anilist_id・タグ・人気・作品QID・著者補完) |
+| 9 | main 4421〜 | status のやり直し(再開 → 外部権威で完結へ降格) |
+| 10 | main 4464〜 | ジャンル確定(trusted → 楽天 → enrich → AI)→ genre-append → 楽天タグ・enrichタグ → MADB 著者補完 → 新刊あらすじ → 派生ジャンル → 要素の非表示 |
+| 11 | main 4572〜 | imprint 掃除 → 対象読者をレーベル表で充填 → 著者ヨミ最終 pass → 特装版是正 → **volume-exclude(2回目)** → 空の版を掃除 |
+| 12 | main 4696〜 | 巻クレジットで著者役割の2回目 → 電子のみの巻 → 書影・巻説明・Kindle・発売日の最終充填 → 同名タブの区別 → 生没年の除去 → 他言語名 → 文字の掃除 → 書き出し |
+
+---
+
+## 1. 欄ごとの出どころ(上が強い)
+
+### 題・ヨミ
+
+| 欄 | 優先順(強い順) | 備考 |
+|---|---|---|
+| title | edition-overrides `title` > 源頁 `_title_force` > 種3 `title` > 種2(クラスタ代表) | PUA 文字は除去 |
+| title_kana | edition-overrides `title_kana` > 源頁 `_kana_force` > furigana-corrections > 種2 > title-kana-fill > 源頁 | 空白は全部消す |
+| title_romaji | edition-overrides `title_romaji` > ヨミ(分かち書き優先)をヘボン化 > ラテン題なら題を小文字化 > 源頁 > slug | ※edition-overrides で kana だけ変えても romaji は**旧ヨミから作られたまま** |
+| subtitle | edition-overrides `subtitle`(空文字なら消す)> 種3 > 種2 | 版名だけの副題(新装版等)と出版社名の混入は捨てる |
+
+### 年・連載状態
+
+| 欄 | 決め方 |
+|---|---|
+| year_started | 全巻の発売年の最小。edition-overrides に `year_started` があればそれ。volume-exclude・canonical の後にも再計算(override 指定がある頁は除く) |
+| year_ended | 通常版の「巻ごとの初版日」で最大巻番号の年。status-corrections > edition-overrides > 再計算。ongoing なら null |
+| status | ① status-corrections があれば確定(以後誰も触らない)。② 無ければ: 種3 の値を出発点に、最新巻の初版が12か月以内なら ongoing、種3 が空で12か月より古ければ completed。③ 版を組み直した後にもう一度12か月判定(completed → ongoing の再開)。④ ongoing の頁は AniList FINISHED/CANCELLED → BookLive 完結証拠 → (AniList RELEASING は保護)→ 24か月新刊なし、の順で completed へ降格 |
+
+### 人
+
+| 欄 | 優先順(強い順) |
+|---|---|
+| authors / original_authors | edition-overrides > author-reparse > author-overrides(公開slugキー)> 巻クレジットの役割補正 > 種2。著者が空や `(unknown)` の時だけ AniList staff → MADB 補完。最後に巻クレジットで役割補正の2回目(手で決めた頁は除く) |
+| 著者の kana / romaji | author-yomi(MADB 504)。最終 pass で欠けているものを全部埋める |
+| credits | edition-overrides > author-overrides > 種2 の副次クレジット |
+
+### 出版・分類
+
+| 欄 | 優先順(強い順) |
+|---|---|
+| publisher / publishers | canonical 頁: 最終の版から再計算(**edition-overrides の指定より後**)> edition-overrides > 版の ISBN から社キーを集計(代表=最多巻)> 種3 > 源頁 |
+| magazine | magazine-corrections > 種3 > 源頁 > レーベルから推定 |
+| demographic | imprint-demographic `realign` > edition-overrides > 種3 > 源頁 > レーベル表で空欄だけ充填。`other` は出さない |
+| genres | 4つの経路から**1つだけ**選んで代入: trusted(AniList genres+themes ∪ genre-additions ∪ genre-wiki、series_key単位)> genre-rakuten > genre-enrich > 種3(AI)。そのあと genre-append と派生ジャンル規則を**足すだけ**(フラグは変えない)。baseball/soccer があれば sports を足す |
+| genres_provisional / genres_rakuten | trusted → 両方なし / 楽天 → rakuten / enrich・AI → provisional |
+| tags | AniList の tags に、楽天タグ・enrich タグを足す → tags-hide で表示から外す |
+| anime_adapted | AniList の関係(union で true)> anime-adapted-overrides の false > 種3 > 源頁 |
+| adult_us | クラスタのどれかが AniList isAdult なら付ける |
+
+### 文章
+
+| 欄 | 優先順(強い順) |
+|---|---|
+| catch | catch-ja.json(SRC slug キー)。無ければ欄なし |
+| synopsis | synopsis-slug-ja > AniList 和訳(synopsis-ja、anilist_id キー。anilist-synopsis-block の頁と edition-overrides `anilist:false` の頁には入れない)> distill-synopsis-2026。種3 のあらすじは使わない |
+| other_names | 全工程の後に `_other_names.build`(英題・AniList 別名・Wikidata 言語別ラベル) |
+
+### 版・巻
+
+| 欄 | 決め方 |
+|---|---|
+| editions | 種2(+種4) → edition-overrides で丸ごと置換 → isbn-fill → volume-exclude① → **canonical**(通常版と愛蔵版を作り直し、他の型は残す)→ extra-editions → 特装版是正 → volume-exclude②(extra/override が足した ISBN は残す)→ 空の版を掃除 → 電子のみの巻を追加 |
+| cover_url | cover-override(キーがあれば常に勝つ。空=書影なし)> 既存値 > covers.jsonl.gz。最終 pass で空欄を埋める |
+| release_date | 種2 → seed の値 → 最終 pass で release-date-fill / supplement による**精密化だけ**(年 → 年月日)。食い違う時は書かない |
+| description / kindle_asin | volume-desc-ja / kindle-asin(ISBN キー)。空欄のみ |
+
+---
+
+## 2. seed のキーの約束(どの名前で引かれるか)
+
+**頁には名前が2つある**: SRC slug(ファイル名)と公開 slug(slug-overrides で改名した後の名前)。改名された頁は 2,029 枚ある。
+
+| 引き方 | seed |
+|---|---|
+| **SRC slug だけ** | catch-ja, synopsis-slug-ja, distill-synopsis-2026, anilist-synopsis-block, author-reparse-2026, genre-rakuten, tag-rakuten, genre-enrich-2425, tags-enrich-2425, anime-adapted-overrides, volume-exclude, extra-editions, ebook-only-volumes, edition-canonical |
+| **公開 slug だけ**(旧名を複製して引けるようにする `_alias_expand` あり) | edition-overrides, status-corrections, isbn-fill |
+| **公開 slug だけ**(`_alias_expand` なし) | author-overrides, magazine-corrections |
+| 両方で引く | genre-append, tags-hide, status-booklive, imprint-demographic `realign` |
+| series_key | genre-additions, genre-wiki, furigana-corrections, title-kana-fill, 種3 |
+| ISBN | cover-override, covers, volume-desc-ja, kindle-asin, release-date-*, special-fix 系 |
+| anilist_id | synopsis-ja, work-qid, author-fill |
+
+→ **seed ごとに約束がばらばらで、どこにも書かれていない**。これが下の問題 1〜3 の根本原因。
+
+---
+
+## 3. 見つかった問題(機械照合 + 本番 manga.v2 で確認)
+
+### 確認済みの実害
+
+**問題1. 公開 slug で書いた seed が SRC slug で引かれ、届いていない**(SRC だけで引く seed)
+
+| seed | 届いていないキー | 本番での状態(確認例) |
+|---|---|---|
+| catch-ja.json | 46 | 旧キー(SRC)側の**古いキャッチ**が出ている。例 benibarakurobara: 本番「美しい紅ばら姫の前に悪魔が…」/ 新しい値「1958年『りぼん』の王宮ロマン、完全復刻」は届いていない |
+| synopsis-slug-ja.json | 44 | 同じ型(新しいあらすじが届いていない) |
+| genre-enrich-2425.json | 46 | 同じ型 |
+| genre-rakuten.yml | 1 | sazukarikon |
+| volume-exclude.yml | 3 | **除外したはずの巻が本番に残っている**: 花の慶次 v20(コンビニ版の迷子)1冊、カムイ外伝(ビッグコミックス版の誤配属)2冊 |
+
+※catch/synopsis/genre-enrich の 44〜46 はほぼ同じ頁の集合。後から新しい値を公開 slug キーで足した作業(キャッチ v2 など)が、改名頁にだけ届いていない。
+
+**問題2. 旧名(SRC)で書いた seed が公開 slug で引かれ、届いていない**(`_alias_expand` を通らない seed)
+
+| seed | 届いていないキー | 本番での状態(確認例) |
+|---|---|---|
+| author-overrides.json | 9 | geemuya-butchake-life(→ gameya-butchake-life): override は「ヒゲフサ」、本番は `(unknown)` |
+
+magazine-corrections は現状 0 件だが、同じ穴がある(改名した瞬間に死ぬ)。
+
+### 潜在バグ(いまは実害なし・条件が揃うと出る)
+
+**問題3. volume-exclude の2回目が edition-overrides を SRC slug で引いている**(4660行)
+他のすべての箇所は `_slug_override(slug)` で引いている。改名頁では「override が足した巻は残す」という保護が効かず、override の巻が剥がされる。該当は現在 q-e-d の1頁だけで、除外 ISBN と override の巻は重なっていない(=実害なし)。
+
+**問題4. edition-overrides の publisher 指定を canonical の再計算が上書きする**
+build_yml の中で edition-overrides の `publisher` を当てた後、canonical 頁では main で出版社を再計算する(4317行)。両方の seed を持つ頁では override の出版社が負ける。CLAUDE.md の「canonical が後勝ち」は版・巻については書かれているが、出版社については書かれていない。
+
+**問題5. edition-overrides で版を差し替えても publishers[] が古いまま**(要検証)
+publishers の集計(3706行)は override で版を置換する(3727行)**前**にある。canonical では同じ穴を 2026-08-07(鬼平)に直したが、edition-overrides と extra-editions では直していない。editions を置換していて publisher を指定していない override は 464 頁。
+
+**問題6. canonical は既存の「愛蔵版(aizoban)」を無言で消す**(要検証)
+`apply_edition_canonical` は standard と aizoban の既存版を捨て、seed の `compact_edition` があれば作り直す。canonical 788 本のうち 785 本は compact_edition を持たない。種2 に本物の愛蔵版があった頁では、その版が頁から消えている可能性がある。(docstring には「他版(文庫等)は温存」としか書かれていない)
+
+### 仕様の不整合(バグではないが規則が割れている)
+
+**問題7. status が、信頼しないと決めた種3 の値に左右される**
+コメントでは「種3 の status は AI 推測で根拠にならない」(7/16 裁定)としている。それでも最新巻が12〜24か月前の頁は、種3 が ongoing なら ongoing のまま、種3 が空なら completed になる。同じ事実から種3 次第で結論が変わる。
+
+**問題8. 種3(AI fill)を信頼する度合いが欄ごとにばらばら**
+status は不信任、synopsis は不使用なのに、demographic・magazine・publisher(fallback)・genres(最後の fallback)は種3 を第一候補に使っている。magazine-corrections が 8,167 件まで膨らんでいるのはこの結果と思われる。
+
+**問題9. edition-overrides で title_kana だけ変えると title_romaji が旧ヨミのまま**
+romaji は override を当てる前のヨミから作られる。
+
+**問題10. 手で決めた値どうしの勝ち負けが、規則ではなくコードの順番で決まっている**
+- demographic: imprint-demographic の `realign` が edition-overrides より勝つ
+- edition-overrides の `year_ended` と status-corrections の `year_ended` は、build_yml の中で後に当てる override が勝つ。しかも ongoing 頁で year_ended が null でなくなることがある
+
+### 掃除の対象(害は小さい)
+
+- どの頁にも無いキー: catch 1,537 / synopsis-slug 793 / genre-enrich 679 / tags-enrich 1,218 / magazine-corrections 134 / status-corrections 83 / edition-overrides 11(`_dead_` 付きの印あり)。多くは drop した頁の残骸と思われる。
+- 同じ処理が本流と予約頁合流(4886行〜)の2か所に書かれている(要素の非表示・書影・対象読者など)。片方だけ直す事故が起きやすい。
+
+---
+
+## 4. 改善の方向(提案)
+
+1. **キーの約束を1本化する**: すべての slug キー seed を「公開 slug と SRC slug の両方で引く」1つの関数に通す(genre-append が 8/3 に直したのと同じ形)。問題1〜3 が型ごと消え、今後の改名でも静かに死ななくなる。
+2. **門番を足す**: 月次サニティに「どの頁にも届かない seed キー」の検出器を追加する(このスクリプト = 機械照合を常設化)。
+3. **再計算を1か所に寄せる**: 年・出版社・status の再計算が 3〜4 か所に散っている。最終 pass で1回だけ計算し、override はその後に当てる。
+4. 問題5・6 は本番データで数を測ってから直すかどうか決める。
+
+---
+
+## 付録: 機械照合の方法
+
+各 seed のキー集合と、`data/manga` + `seeds/source-pages` の stem 集合(SRC)、`slug-overrides.yml` の改名表を突き合わせた。
+- 「SRC で引く seed」なのに、キーが「改名後の公開 slug で、SRC stem としては存在しない」 → 届かない
+- 「公開 slug で引く seed(alias なし)」なのに、キーが「改名された SRC stem」 → 届かない

@@ -61,6 +61,7 @@
 - [★先読みは想定どおり(スマホも可・通信量で止めない・物差しは使った時のレスポンス)](feedback_prefetch_is_intended.md)
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
+- [⏳仕様書試作=欄の出どころ表・seedキー割れ未修正](spec_field_origins_pilot.md)
 - [seeds pyramid=全体構造](project_architecture_seeds.md)
 - [★統合台帳](intake_manifest_ledger_live.md)
 - [全データ資産地図](data_assets_inventory.md)
