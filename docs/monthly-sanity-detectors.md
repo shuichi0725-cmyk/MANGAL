@@ -207,3 +207,17 @@
   ★NO_PAGE 67(手動種4から外した歴史=画集・アンソロ・自選集等が主)/ FROZEN 32 / NUM_PRESENT 163。
   ★是正で回収した巻: 7/24消失74 / 日次の再投入153 / 予約スナップショット・保留簿から見えた発売済み続巻31 / 頁はあるのに続巻判定されない予約10 / 個別9。
 - 月次で見るもの = ★3分類の新規増加。LOST/HARVEST は頁に足す(予約頁なら seed、overrides/canonical なら本体)、NO_PAGE は行き先を決める。
+
+## 37. seed キーが頁に届かない層(改名頁型)
+
+- 検出器 = `scripts/_audit-seed-key-reach.py` / 出力 = `docs/production-diagnostics/seed-key-reach.tsv`(約10秒)
+- 型: 頁には SRC slug(源頁のファイル名)と公開 slug(`slug-overrides.yml` で改名した後)の2つの名前がある。slug をキーにする seed は約20本あり、
+  どちらの名前で引くかが seed ごとにばらばらだったため、改名頁(約2,000枚)では「書いたのにエラーも警告も出ずに効かない」ことが起きていた。
+- 発端(2026-12-06 仕様書試作 = `docs/spec-page-field-origins.md`): volume-exclude 3件(花の慶次 v20・カムイ外伝2冊が本番に残存)/
+  author-overrides 9件(ゲーム屋ブッちゃけライフ=本番 `(unknown)`)/ catch・synopsis・genre-enrich 各44〜46件。
+  同日 promote を `_seed_keys`(SRC→公開slug の順。公開 slug が別の頁の SRC 名と同じ時は引かない)と `_alias_expand` に統一した。
+- class: UNREACHED(どの頁にも届かない=drop 頁の残骸が大半)/ SHADOWED(SRC 名と公開 slug の両方にキーがあり値が違う=公開側は使われない)/
+  AMBIGUOUS(公開 slug が別の頁の SRC 名と同じ=その SRC 頁にだけ効く)。
+- ★検出器の SEEDS 表は promote の引き方と**一致させる**(新しい slug キー seed を promote に足したらここにも足す)。
+- 初回(2026-12-06・是正後): UNREACHED 166 / SHADOWED 76 / AMBIGUOUS 50。
+- 月次で見るもの = 3分類の新規増加。SHADOWED はどちらの値を残すか人が決めて片方を消す。

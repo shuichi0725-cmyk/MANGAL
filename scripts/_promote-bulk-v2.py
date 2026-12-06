@@ -510,7 +510,7 @@ def get_ebook_only() -> dict:
 def _append_ebook_only(slug: str, new_yml: dict) -> int:
     """seed の電子のみの巻を、edition_type の先頭の版(刷タブが在れば各刷にも)の末尾へ足す。
     ★同じ巻番号が既に在れば足さない(紙が後から出たら自然に退く)。 戻り値 = 足した巻数。"""
-    ent = get_ebook_only().get(slug)
+    ent = _sget(get_ebook_only(), slug)
     if not ent:
         return 0
     eds = new_yml.get("editions") or []
@@ -724,7 +724,7 @@ def _imprint_from_label(imprint, label, fallback=None):
 
 def apply_extra_editions(slug: str, editions: list, extra: dict) -> tuple[list, bool]:
     """slug の extra-editions を editions 末尾へ追加。既存ISBNと重複する巻はskip。"""
-    xes = extra.get(slug)
+    xes = _sget(extra, slug)
     if not xes:
         return editions, False
     seen = {str(v.get("isbn13")) for e in editions
@@ -755,7 +755,7 @@ def apply_extra_editions(slug: str, editions: list, extra: dict) -> tuple[list, 
 def apply_edition_canonical(slug: str, editions: list, canon: dict) -> list:
     """slug の canonical seed で standard/compact 版を再構築。 他版(文庫等)は温存。
     cover_url=None で出し、 後段 _apply-covers-stage が ISBN で正書影を充填。"""
-    s = canon.get(slug)
+    s = _sget(canon, slug)
     if not s:
         return editions
     def mk(vols, label, publisher, imprint, etype):
@@ -2308,6 +2308,38 @@ def _slug_override(slug: str) -> str:
     return _SLUG_OVR.get(slug, slug)
 
 
+# ★seed キーの共通引き(2026-12-06 仕様書試作で発覚 = docs/spec-page-field-origins.md 問題1〜3)。
+#   頁には SRC slug(ファイル名)と公開 slug(slug-overrides 後)の2つの名前があり、seed ごとに
+#   どちらで書くかがばらばらだった → 改名頁(2,029枚)で「書いたのに届かない」seed が出ていた
+#   (volume-exclude 3件=除外した巻が本番に残存・author-overrides 9件・catch/synopsis 等)。
+#   規則: SRC slug を先に引き、無ければ公開 slug。ただし公開 slug が**別の頁の SRC 名**と同じ時
+#   (無印の付け替え 71件)は取り違えるので公開 slug では引かない。
+#   SRC 優先 = 両方のキーが在る時の結果は従来と同一(純粋に「届かなかった分が届く」だけ)。
+_SRC_STEMS: set = set()
+
+
+def _seed_keys(slug) -> tuple:
+    slug = str(slug or "")
+    pub = _slug_override(slug)
+    if pub == slug or pub in _SRC_STEMS:
+        return (slug,)
+    return (slug, pub)
+
+
+def _sget(d, slug, default=None):
+    """slug キーの seed(dict)から SRC→公開slug の順に引く。"""
+    if not d:
+        return default
+    for k in _seed_keys(slug):
+        if k in d:
+            return d[k]
+    return default
+
+
+def _sin(coll, slug) -> bool:
+    return bool(coll) and any(k in coll for k in _seed_keys(slug))
+
+
 _SKEY_OVR = None
 def _skey_override(slug: str, fallback):
     """skey-overrides.yml (どのdb-v2 seriesに繋ぐかの恒久是正・git追跡)。誤クラスタjoinの恒久fix。"""
@@ -2631,7 +2663,8 @@ def _load_author_overrides() -> dict:
     global _AUTHOR_OVERRIDES
     if _AUTHOR_OVERRIDES is None:
         p = ROOT / "data" / "seeds" / "author-overrides.json"
-        _AUTHOR_OVERRIDES = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        # ★_alias_expand(2026-12-06): 旧名キーで書かれた9件が改名後に届いていなかった(問題2)
+        _AUTHOR_OVERRIDES = _alias_expand(json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
     return _AUTHOR_OVERRIDES
 
 
@@ -2749,13 +2782,108 @@ def _latest_first_print(yml: dict) -> str:
     return max(per.values()) if per else ""
 
 
+def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
+    """★年・連載状態・出版社の最終pass(2026-12-06 新設 = docs/spec-page-field-origins.md 問題3〜5・10)。
+
+    以前は volume-exclude 後 / canonical 後 / 完結やり直し / 外部権威層 の4か所で別々に再計算していて、
+    ①除外後の year_ended が「全版の最大年」(本計算は通常版の最大巻の初版年)で文庫の再刊年に化ける
+    ②edition-overrides の publisher を canonical の再計算が踏む ③override/付加版で差し替えた版の社が
+    publishers[] に入らない、が起きていた。版を組み直す全工程の後にここで1回だけ決める。
+
+    順番(後が勝つ):
+      1. 年(volume-exclude / canonical で版が組み直された頁だけ): started=全巻min /
+         ended=通常版(無ければ全版)の巻ごと初版日で最大巻番号の年。
+         edition-overrides の年明示・status-corrections 頁・ongoing の ended は触らない。
+      2. 完結→連載中の戻し(最新巻の初版が12か月内)/ 連載中→完結の降格(AniList FINISHED >
+         BookLive > AniList RELEASING は保護 > 24か月新刊なし)。status-corrections 頁は触らない。
+         降格時の year_ended は edition-overrides の明示 > 最新巻初版の年 > AniList endYear > year_started。
+      3. ongoing なら year_ended = null(どの経路で入った値でも)。
+      4. publishers = 最終の版の社キー(代表=最多巻)。edition-overrides の publisher 明示が最後に勝つ。
+    戻り値 = (戻したか, 降格の種類 or None)
+    """
+    eov = (_load_edition_overrides().get(_slug_override(slug))
+           or _load_edition_overrides().get(slug) or {})
+    sc = _STATUS_CORR.get(slug) or _STATUS_CORR.get(o.get("slug") or "")
+    eds = o.get("editions") or []
+    if recalc_years:
+        ys = [int(str(v["release_date"])[:4]) for e in eds
+              for vs in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]
+              for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
+        if ys and eov.get("year_started") is None:
+            o["year_started"] = min(ys)
+        if o.get("year_ended") is not None and not sc and eov.get("year_ended") is None:
+            stds = [e for e in eds if e.get("type") == "standard"] or eds
+            pvm: dict = {}
+            for e in stds:
+                for v in (e.get("volumes") or []):
+                    n, d = v.get("number"), v.get("release_date")
+                    if n and d and (n not in pvm or str(d) < str(pvm[n])):
+                        pvm[n] = str(d)
+            if pvm and pvm[max(pvm)][:4].isdigit():
+                o["year_ended"] = int(pvm[max(pvm)][:4])
+    reopen, demote = False, None
+    if not sc:
+        if o.get("status") == "completed":
+            lf0 = _latest_first_print(o)
+            cut0 = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
+            if lf0 and lf0[:10] >= cut0[: len(lf0[:10])]:
+                o["status"] = "ongoing"
+                reopen = True
+        if o.get("status") == "ongoing":
+            ast = _load_anilist_status().get(str(o.get("anilist_id") or ""))
+            blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(o.get("slug") or "")
+            lf = _latest_first_print(o)
+            recent24 = bool(lf) and lf[:10] >= (
+                datetime.date.today() - datetime.timedelta(days=730)).isoformat()[: len(lf[:10])]
+            why = None
+            if ast and ast[0] in ("FINISHED", "CANCELLED"):
+                why = ("anilist", ast[1])
+            elif blev:
+                why = ("booklive", None)
+            elif ast and ast[0] == "RELEASING":
+                why = None
+            elif not recent24:
+                why = ("stale24", None)
+            if why:
+                o["status"] = "completed"
+                lfy = int(lf[:4]) if lf[:4].isdigit() else None
+                if eov.get("year_ended") is not None:
+                    o["year_ended"] = eov["year_ended"]
+                else:
+                    o["year_ended"] = lfy or why[1] or o.get("year_started")
+                demote = why[0]
+                if reopen:          # 12か月内に新刊があるのに証拠で完結 = 証拠が勝つ(従来どおり)
+                    reopen = False
+    if o.get("status") == "ongoing":
+        o["year_ended"] = None
+    # ★代表 = 頁に出ている全部の版で最多巻の社(付加版・全集タブも数える= 文書どおりの規則)。
+    #   ★同数の時は今の代表を残す(版の並び順で入れ替わらない)。同数で今の代表が外れた時は頁で先に並ぶ版の社。
+    from collections import Counter as _C3
+    pv = _C3()
+    for e in eds:
+        k = pub_key_of(e.get("publisher"))
+        if k:
+            pv[k] += len(e.get("volumes") or [])
+    if pv:
+        o["publishers"] = sorted(pv)
+        top = max(pv.values())
+        tied = {k for k, n in pv.items() if n == top}
+        if o.get("publisher") not in tied:
+            o["publisher"] = next(k for k in pv if k in tied)   # 同数なら頁で先に並ぶ版の社
+    if eov.get("publisher"):
+        o["publisher"] = eov["publisher"]
+        o["publishers"] = eov.get("publishers") or [eov["publisher"]]
+    return reopen, demote
+
+
 def _load_magazine_corrections() -> dict:
     """★掲載誌の per-case 是正(2026-08-07 夢幻の如く=スーパージャンプをヤングジャンプと誤記)。
     magazine は種3のAI fill由来で根拠のない推定が混じるが、種3は純粋追加onlyで直せない。
     slug→{magazine,...}。種3不変を汚さず可逆。値は data/magazines.yml のキー。"""
     p = ROOT / "data" / "seeds" / "magazine-corrections.yml"
     if p.exists():
-        return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("corrections", {})
+        # ★_alias_expand(2026-12-06): 改名すると旧名キーが静かに死ぬ穴を塞ぐ(edition-overrides と同じ扱い)
+        return _alias_expand((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("corrections", {}))
     return {}
 
 
@@ -4141,6 +4269,7 @@ def main():
     if _extra_src.is_dir():
         _seen_stems = {p.stem for p in _src_files}
         _src_files += [p for p in sorted(_extra_src.glob("*.yml")) if p.stem not in _seen_stems]
+    _SRC_STEMS.update(p.stem for p in _src_files)   # ★_seed_keys の衝突判定用(全源頁=--only でも全件)
     for ypath in _src_files:
         if ONLY_SLUGS and ypath.stem not in ONLY_SLUGS:
             continue
@@ -4247,95 +4376,45 @@ def main():
         new_yml = build_yml(src, merged_series, authors, editions, seed_entry,
                             valid_pubs, valid_mags, valid_gens)
         # ★新刊著者の統合修正: 再パース済authorsで上書き(連結→分割・役割分離)。 enrich_authorでヨミ/romaji再付与。
-        if slug in author_reparse:
-            arp = author_reparse[slug]
+        if _sin(author_reparse, slug):
+            arp = _sget(author_reparse, slug)
             if arp.get("authors"):  # 安全: 著者ゼロの seed は触らない
                 new_yml["authors"] = [enrich_author(a) for a in arp["authors"]]
                 new_yml["original_authors"] = [enrich_author(a) for a in (arp.get("original_authors") or [])]
                 if arp.get("credits"):
                     new_yml["credits"] = arp["credits"]
                 author_reparse_pages += 1
+        _recalc_years = False   # ★volume-exclude / canonical で版が組み直された頁だけ年を再計算する
         # ★巻ISBN除去: 過剰統合で混入した別作の巻を slug 単位で除去(正しい別ページには残る)
-        _vex = volume_exclude.get(slug)
+        _vex = _sget(volume_exclude, slug)
         if _vex:
             for _ed in (new_yml.get("editions") or []):
                 _ed["volumes"] = [v for v in (_ed.get("volumes") or []) if _norm_isbn(v.get("isbn13")) not in _vex]
                 for _ver in (_ed.get("versions") or []):
                     _ver["volumes"] = [v for v in (_ver.get("volumes") or []) if _norm_isbn(v.get("isbn13")) not in _vex]
             new_yml["editions"] = [e for e in (new_yml.get("editions") or []) if (e.get("volumes") or e.get("versions"))]
-            # ★除去で最終巻が消えたら出版年を残存巻から再計算(1(イチ)=アーク9混入除去後も年1993-2014に化けた 2026-07-08)
-            #   ★edition-overridesの年明示・status-corrections頁は上書きしない(2026-08-17 ふしぎな少年:
-            #     全集集約excludeのこの無条件再計算が連載年override(1961-62)を巻年(1969-2018)で踏み潰していた
-            #     =canonical枝(下)の同ガードと同じ扱いに揃える)
-            _vy = [int(str(v["release_date"])[:4]) for e in new_yml["editions"]
-                   for vs in [e.get("volumes") or []] + [vv.get("volumes") or [] for vv in (e.get("versions") or [])]
-                   for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
-            _eov_yr0 = _load_edition_overrides().get(_slug_override(slug)) or {}
-            if _vy and _eov_yr0.get("year_started") is None:
-                new_yml["year_started"] = min(_vy)
-            if (_vy and new_yml.get("year_ended") is not None
-                    and _eov_yr0.get("year_ended") is None and slug not in _STATUS_CORR):
-                new_yml["year_ended"] = max(_vy)
+            # ★年の再計算は最終pass(_final_years_status_publisher)で1回だけ(2026-12-06 仕様書 問題3)
+            _recalc_years = True
             volume_exclude_pages += 1
         # ★版分離: canonical seed があれば standard/compact 版を権威データで再構築(版混在汚染の是正)
-        if slug in edition_canonical:
+        if _sin(edition_canonical, slug):
             new_yml["editions"] = apply_edition_canonical(slug, new_yml.get("editions") or [], edition_canonical)
             edition_canonical_pages += 1
-            # ★出版年を最終editionsから再導出(2026-07-13 関東平野型: canonicalで足した初刊1978が
-            #   年計算(canonical適用より前)に反映されず1989のままだった)。導出規則は本計算と同じ:
-            #   started=全巻min / ended=standard系の巻別初版dateの最大巻番号の年。
-            #   status-corrections頁(Wiki検証済み完結年)とongoingのendedは触らない。
-            _eds = new_yml.get("editions") or []
-            _all_y = [int(str(v["release_date"])[:4]) for e in _eds
-                      for vs in [e.get("volumes") or []] + [vv.get("volumes") or [] for vv in (e.get("versions") or [])]
-                      for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
-            # ★edition-overrides で年が明示指定されている頁は上書きしない(2026-08-08 ワイルド7で実踏)。
-            #   override 側は「★年の明示指定(override直書き)最優先」と宣言しているのに、
-            #   canonical後のこの再導出が無条件で潰していた(JINのimprint代用と同型の穴)。
-            #   ワイルド7=少年キング1969連載開始。単行本初刊は1970、canonical後は1973(初刊v1-13が
-            #   初版日不明で空)に化けていた。連載年は巻の刊行年からは導けない。
-            # ★キーは**公開slug**(edition-overrides の規約)。ここの `slug` は SRC slug なので
-            #   slug-override頁では引けない(両者が一致する頁でしか効かない罠)。
-            _eov_yr = _load_edition_overrides().get(_slug_override(slug)) or {}
-            if _all_y and _eov_yr.get("year_started") is None:
-                new_yml["year_started"] = min(_all_y)
-            if (new_yml.get("year_ended") is not None and slug not in _STATUS_CORR
-                    and _eov_yr.get("year_ended") is None):
-                _stds = [e for e in _eds if e.get("type") == "standard"] or _eds
-                _pvm: dict = {}
-                for e in _stds:
-                    for v in (e.get("volumes") or []):
-                        n, d = v.get("number"), v.get("release_date")
-                        if n and d and (n not in _pvm or str(d) < str(_pvm[n])):
-                            _pvm[n] = str(d)
-                if _pvm and _pvm[max(_pvm)][:4].isdigit():
-                    new_yml["year_ended"] = int(_pvm[max(_pvm)][:4])
-            # ★work-level publisher も最終editionsから再導出(2026-08-07 鬼平犯科帳):
-            #   集計は L2864 = canonical適用より**前**なので、canonicalで別社の版を足すと
-            #   publishers[] にその社が入らない(3版分離後も leed だけが残り 文藝春秋 が落ちた)。
-            #   規則は本計算と同一(社キー distinct + 代表=最多巻)。
-            from collections import Counter as _C2
-            _pv2 = _C2()
-            for _ce in _eds:
-                _k = pub_key_of(_ce.get("publisher"))
-                if _k:
-                    _pv2[_k] += len(_ce.get("volumes", []))
-            if _pv2:
-                new_yml["publishers"] = sorted(_pv2)
-                new_yml["publisher"] = _pv2.most_common(1)[0][0]
+            # ★年・出版社の再計算は最終pass(_final_years_status_publisher)で1回だけ(2026-12-06 仕様書 問題3〜5)
+            _recalc_years = True
         # ★版付加(extra-editions.yml): 既存版はそのまま、指定版を末尾に追加(手塚全集タブ等 2026-07-21)
-        if slug in extra_editions_map:
+        if _sin(extra_editions_map, slug):
             new_yml["editions"], _xadded = apply_extra_editions(
                 slug, new_yml.get("editions") or [], extra_editions_map)
             if _xadded:
                 extra_editions_pages += 1
         # ★キャッチコピーを slug 経由で join(無ければ未設定=カードは出版社表示にfallback)
-        if slug in catch_map and catch_map[slug]:
-            new_yml["catch"] = catch_map[slug]
+        if _sget(catch_map, slug):
+            new_yml["catch"] = _sget(catch_map, slug)
             catch_pages += 1
         _synslug_set = False
-        if not new_yml.get("synopsis") and slug in synslug_map and synslug_map[slug]:
-            new_yml["synopsis"] = synslug_map[slug]
+        if not new_yml.get("synopsis") and _sget(synslug_map, slug):
+            new_yml["synopsis"] = _sget(synslug_map, slug)
             synslug_pages += 1
             _synslug_set = True
         # (ジャンルは下の trusted優先マージで確定 = AniList+Wiki+手動を採用、 AIはfallback)
@@ -4348,7 +4427,7 @@ def main():
             adult_us_pages += 1
         # ★アニメ化フラグ否定override: 種3由来の誤true(実写化型)を打ち消す。この直後の
         #   enrich union がより新しい証拠(dump relations)でtrueを再主張できる=override は enrich に負ける設計。
-        if slug in anime_override_false and new_yml.get("anime_adapted"):
+        if _sin(anime_override_false, slug) and new_yml.get("anime_adapted"):
             new_yml.pop("anime_adapted", None)
             anime_override_pages += 1
         # ★AniList enrich(productionization): main series_key 優先で anilist_id/synonyms/
@@ -4389,7 +4468,7 @@ def main():
                 #   (和訳は英語版からの訳し戻しで人名・地名がずれる[小春→こはる・結城葵→結木あおい]・
                 #   頁ごとは日本語の紹介文から書く)。 遮断表の頁にも入れない(こわい本型)。
                 ja = synopsis_ja.get(str(en["anilist_id"]))
-                if ja and slug in synopsis_block:
+                if ja and _sin(synopsis_block, slug):
                     synopsis_block_pages += 1
                     ja = None
                 if ja and not _synslug_set:
@@ -4411,56 +4490,8 @@ def main():
                     if af.get("original_authors") and not new_yml.get("original_authors"):
                         new_yml["original_authors"] = [{"name": n, "role": "writer"} for n in af["original_authors"]]
                     author_fill_pages += 1
-        # ★完結判定のやり直し(2026-09-24 チキン型): builder の直近12ヶ月判定(build側の
-        #   「★「不明=完結」既定の廃止」節)は**種2の巻**で行うため、その後に canonical /
-        #   extra-editions / 種4 で足した新しい巻が効かず、最新巻が今年出ている連載中が「完結」の
-        #   まま残っていた(チキン「ドロップ」前夜の物語 48巻=2026-08・red Eyes 28巻 等7頁。
-        #   ランキング「今年完結した大作」に載っていた)。最終 editions で同じ規則をもう一度当てる。
-        #   証拠のある完結(AniList FINISHED / BookLive)は直下の外部権威層で completed に戻る。
-        #   status-corrections(証拠つきの確定)頁は触らない。
-        if new_yml.get("status") == "completed" and not (
-            _STATUS_CORR.get(slug) or _STATUS_CORR.get(new_yml.get("slug") or "")
-        ):
-            _lf0 = _latest_first_print(new_yml)
-            _cut0 = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
-            if _lf0 and _lf0[:10] >= _cut0[: len(_lf0[:10])]:
-                new_yml["status"] = "ongoing"
-                new_yml["year_ended"] = None
-                status_reopen_pages += 1
-        # ★連載状態の外部権威層 (2026-08-18 連載中再検査GO。 [[ongoing-recheck]]):
-        #   従来は種3(AI推測)のongoingが一度も降格されず、30年前完結作が「連載中」のまま残る
-        #   非対称があった(ぎゅわんぶらあ型 11,285頁中約3,800頁)。優先順:
-        #     status-corrections(builder内で適用済=ここでは触らない) >
-        #     AniList FINISHED/CANCELLED → completed >
-        #     BookLive最終巻証拠(タグ完結/強文言) → completed >
-        #     AniList RELEASING → ongoing維持(HxH型の長期休載を保護) >
-        #     機械判定: 最新巻の初版が直近24ヶ月に無い → completed。
-        #   一方向(ongoing→completed)のみ。新刊が出れば builder の recency で ongoing に戻る可逆設計。
-        if new_yml.get("status") == "ongoing" and not (
-            _STATUS_CORR.get(slug) or _STATUS_CORR.get(new_yml.get("slug") or "")
-        ):
-            _ast = _load_anilist_status().get(str(new_yml.get("anilist_id") or ""))
-            _blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(new_yml.get("slug") or "")
-            _lf = _latest_first_print(new_yml)
-            _recent24 = bool(_lf) and _lf[:10] >= (
-                datetime.date.today() - datetime.timedelta(days=730)
-            ).isoformat()[: len(_lf[:10])]
-            _demote = None
-            if _ast and _ast[0] in ("FINISHED", "CANCELLED"):
-                _demote = ("anilist", _ast[1])
-            elif _blev:
-                _demote = ("booklive", None)
-            elif _ast and _ast[0] == "RELEASING":
-                _demote = None
-            elif not _recent24:
-                _demote = ("stale24", None)
-            if _demote:
-                new_yml["status"] = "completed"
-                # year_ended は builder と同じ意味論(=最新巻初版の年)を第一に。日付ゼロ頁のみ
-                # AniList endYear → year_started の順で fallback(捏造せず既知の実データから)。
-                _lfy = int(_lf[:4]) if _lf[:4].isdigit() else None
-                new_yml["year_ended"] = _lfy or _demote[1] or new_yml.get("year_started")
-                status_demote_pages[_demote[0]] += 1
+        # ★完結判定のやり直し・外部権威層(連載中→完結)は最終pass(_final_years_status_publisher)へ移した(2026-12-06)。
+        #   特装版是正・volume-exclude②・電子のみの巻 の後の**最終の巻**で判定するため。
         # ★ジャンル trusted優先マージ(2026-06-13、 [[genre_quality_improvement]]):
         #   trusted = AniList(genres+themes=genres_trusted) ∪ Wiki/手動(genre-additions+genre-wiki)。
         #   trusted有→それを採用(AIノイズ=drama乱発を落とす)。 trusted空→AI fallback+provisional印。
@@ -4481,7 +4512,7 @@ def main():
         else:
             # ★楽天あらすじ由来ジャンル(Phase③) = trusted空(=provisional/未ラベル)のみ採用。
             #   較正済の高精度ラベル。 trusted があれば上で確定済なので ここには来ない=trusted不変。
-            rk = [g for g in _RAKUTEN_GENRES.get(slug, []) if g in valid_gens]
+            rk = [g for g in _sget(_RAKUTEN_GENRES, slug, []) if g in valid_gens]
             if rk:
                 rks = set(rk)
                 if rks & {"baseball", "soccer"}:
@@ -4491,7 +4522,7 @@ def main():
                 new_yml.pop("genres_provisional", None)
             else:
                 # ★enrich作り直し(vol1 caption基点・closed vocab・較正済)= 旧AIより高品質 → trusted/rakuten無時に優先
-                ge = [g for g in _GENRE_ENRICH.get(slug, []) if g in valid_gens and g != "other"]
+                ge = [g for g in _sget(_GENRE_ENRICH, slug, []) if g in valid_gens and g != "other"]
                 if ge:
                     geset = set(ge)
                     if geset & {"baseball", "soccer"}:
@@ -4519,7 +4550,7 @@ def main():
             new_yml["genres"] = sorted(merged)
         # ★楽天あらすじ由来 要素タグ(Phase③) = theme tag未保有 work へ追加(category=Rakuten)。
         #   既存 tag 名は dedup。 表示は要素欄(tag-i18n 和訳)。
-        rkt = _RAKUTEN_TAGS.get(slug)
+        rkt = _sget(_RAKUTEN_TAGS, slug)
         if rkt:
             existing = {t.get("name") for t in (new_yml.get("tags") or [])}
             add = [{"name": n, "category": "Rakuten", "rank": 60}
@@ -4527,7 +4558,7 @@ def main():
             if add:
                 new_yml["tags"] = (new_yml.get("tags") or []) + add
         # ★enrich作り直しの要素タグ(異世界転生/悪役令嬢/復讐/グルメ等)= 未保有 work へ追加
-        ent = _TAGS_ENRICH.get(slug)
+        ent = _sget(_TAGS_ENRICH, slug)
         if ent:
             existing2 = {t.get("name") for t in (new_yml.get("tags") or [])}
             add2 = [{"name": n, "category": "AI", "rank": 55}
@@ -4547,8 +4578,8 @@ def main():
                     author_fill_madb_pages += 1
                     break
         # ★新刊: anilist synopsis 無 かつ slug-key distill synopsis 有 → 補完(既存上書きしない)
-        if not new_yml.get("synopsis") and slug in synopsis_slug:
-            new_yml["synopsis"] = synopsis_slug[slug]
+        if not new_yml.get("synopsis") and _sin(synopsis_slug, slug):
+            new_yml["synopsis"] = _sget(synopsis_slug, slug)
             synopsis_pages += 1
         # ★派生ジャンル規則(2026-08-03 ユーザ裁定「自動で増えない構造を改善」= 枯れキーの恒久給水):
         #   タグ名・題名・紹介文の**明記**から yokai/war/4-koma/gag/samurai/mahou-shoujo/romcom を
@@ -4654,10 +4685,12 @@ def main():
         #   文庫全集161巻が本編頁から消えていた(103/115頁で交差を実測)。追加seedは除去より後の意思=勝たせる。
         if _vex:
             _seed_keep: set = set()
-            for _xed in (extra_editions_map.get(slug) or []):
+            for _xed in (_sget(extra_editions_map, slug) or []):
                 for _xv in (_xed.get("volumes") or []):
                     _seed_keep.add(_norm_isbn(_xv.get("isbn13")))
-            for _xed in ((_load_edition_overrides().get(slug) or {}).get("editions") or []):
+            # ★公開slugで引く(2026-12-06 問題3: ここだけ SRC で引いていて改名頁で保護が効かなかった)
+            for _xed in (((_load_edition_overrides().get(_slug_override(slug))
+                           or _load_edition_overrides().get(slug)) or {}).get("editions") or []):
                 for _xv in (_xed.get("volumes") or []):
                     _seed_keep.add(_norm_isbn(_xv.get("isbn13")))
                 for _xver in (_xed.get("versions") or []):
@@ -4694,7 +4727,7 @@ def main():
         #   canonical 等が巻を組み直す = 最終形の著者・巻で取り直す(冪等=1回目と二重にならない)。
         #   ★手で決めた著者(author_reparse / author-overrides / edition-overrides の著者指定)の頁は触らない。
         _eov_au = _load_edition_overrides().get(_slug_override(slug)) or {}
-        if (slug not in author_reparse
+        if (not _sin(author_reparse, slug)
                 and not _load_author_overrides().get(new_yml.get("slug"))
                 and _eov_au.get("authors") is None and _eov_au.get("original_authors") is None):
             _rc_add2, _rc_fix2 = _role_credit_fix(new_yml, [
@@ -4709,6 +4742,12 @@ def main():
         #   (canonical/override/exclude で版が組み直された後でないと消える)。 seed = ebook-only-volumes.yml。
         if _append_ebook_only(slug, new_yml):
             stats["ebook_only_added"] = stats.get("ebook_only_added", 0) + 1
+        # ★年・連載状態・出版社の最終pass(2026-12-06 仕様書 問題3〜5・10): 版を組み直す全工程の後に1回だけ。
+        _reopen, _demote = _final_years_status_publisher(new_yml, slug, _recalc_years)
+        if _reopen:
+            status_reopen_pages += 1
+        if _demote:
+            status_demote_pages[_demote] += 1
         # ★書影 最終充填 (= 全edition操作後=edition-canonical/override/exclude/version の後。
         #   clean_vol充填が canonical再構築で消える件を確実に埋める。 旧 _apply-covers-stage 廃止)。
         # ★発売日 精密化も同じ最終passで(2026-07-18): 現在値が空 or 新値のprefix(年月→年月日)の時だけ。
@@ -4913,11 +4952,11 @@ def main():
                 _pp_n += 1
                 continue
             _touched = False
-            if not _pd.get("catch") and catch_map.get(_stem):
-                _pd["catch"] = catch_map[_stem]
+            if not _pd.get("catch") and _sget(catch_map, _stem):
+                _pd["catch"] = _sget(catch_map, _stem)
                 _touched = True
-            if not _pd.get("synopsis") and synslug_map.get(_stem):
-                _pd["synopsis"] = synslug_map[_stem]
+            if not _pd.get("synopsis") and _sget(synslug_map, _stem):
+                _pd["synopsis"] = _sget(synslug_map, _stem)
                 _touched = True
             # ★AniList も本流と同じ箱へ(2026-10-20 ユーザ GO・「予約頁は本流を通らない」穴の9件目)。
             #   予約頁は series_key が無く本流の enrich join に乗らない = 2,454頁中 AniList 付きは1頁だった。

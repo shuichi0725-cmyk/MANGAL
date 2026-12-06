@@ -765,6 +765,9 @@ DETECTORS = [
     #   楽天予約 harvest のうち、今どの頁にも種2/種4/除外簿にも無いもの。 isbn-loss は連続2回の差しか見ず、
     #   巻抜け監査は途中の欠けしか見ない=末尾巻の黙った消失が誰にも見えなかった。 ローカルのみ(git 全版はキャッシュ)。
     ("harvested-not-on-page", ["_audit-harvested-not-on-page.py"], "harvested-not-on-page.tsv", False),
+    # ★seed キーが頁に届いているか(2026-12-06 仕様書試作 = docs/spec-page-field-origins.md 問題1〜3):
+    #   頁の2つの名前(SRC/公開slug)のどちらで書いた seed が届かないか。改名頁で「書いたのに黙って効かない」型の番人。
+    ("seed-key-reach", ["_audit-seed-key-reach.py"], "seed-key-reach.tsv", False),
 ]
 
 

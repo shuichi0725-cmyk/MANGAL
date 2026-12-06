@@ -116,7 +116,7 @@
 | synopsis-slug-ja.json | 44 | 同じ型(新しいあらすじが届いていない) |
 | genre-enrich-2425.json | 46 | 同じ型 |
 | genre-rakuten.yml | 1 | sazukarikon |
-| volume-exclude.yml | 3 | **除外したはずの巻が本番に残っている**: 花の慶次 v20(コンビニ版の迷子)1冊、カムイ外伝(ビッグコミックス版の誤配属)2冊 |
+| volume-exclude.yml | 3 | カムイ外伝の2冊(ビッグコミックス版の誤配属)は除外が効いていなかった。※花の慶次 v20 は「通常版から除外して Bunch world 版タブへ足し直す」組み合わせで、別タブに正しく出ている(初版の記述「本番に残存」は誤り。2026-12-06 訂正) |
 
 ※catch/synopsis/genre-enrich の 44〜46 はほぼ同じ頁の集合。後から新しい値を公開 slug キーで足した作業(キャッチ v2 など)が、改名頁にだけ届いていない。
 
@@ -163,6 +163,18 @@ romaji は override を当てる前のヨミから作られる。
 - 同じ処理が本流と予約頁合流(4886行〜)の2か所に書かれている(要素の非表示・書影・対象読者など)。片方だけ直す事故が起きやすい。
 
 ---
+
+## 3.5 対応状況(2026-12-06)
+
+| 提案 | 状態 |
+|---|---|
+| 1. キーの約束を1本化 | **済**。`_seed_keys` / `_sget` / `_sin`(SRC slug を先に、無ければ公開 slug。公開 slug が別の頁の SRC 名と同じ69件は引かない)。author-overrides・magazine-corrections にも `_alias_expand`。4660行の seed_keep は公開 slug で引くよう修正。両方のキーがある時は従来どおり SRC 側が勝つ = いま出ている値は変わらない |
+| 2. 門番 | **済**。`scripts/_audit-seed-key-reach.py`(月次サニティ #37)。初回 UNREACHED 166 / SHADOWED 76 / AMBIGUOUS 50 |
+| 3. 再計算を1か所へ | **済**。`_final_years_status_publisher`(電子のみの巻の後で1回だけ): 年は volume-exclude / canonical の頁だけ本計算と同じ規則で、status の戻し・降格、ongoing なら year_ended=null、publishers は最終の版から(代表=最多巻・同数なら今の代表を残す)、edition-overrides の publisher が最後に勝つ。問題3・4・5・10(year_ended の一部)が解消 |
+
+dry-run の比較(本番には書いていない):
+- 1: 対象62頁+対照150頁 → 変化22頁(著者3・あらすじ10・ジャンル9・キャッチ2・カムイ外伝の巻)、対照は0
+- 3: seed 関係の全頁+無作為500頁 = 5,495頁 → 変化182頁(status は0、年88・代表出版社64・publishers一覧のみ等)。無作為500頁は0
 
 ## 4. 改善の方向(提案)
 
