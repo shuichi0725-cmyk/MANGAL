@@ -2,9 +2,14 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/adonisu-no-yuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
+/manga/adonisu-no-yuutsuna-hibi /manga/adonisu-no-yuuutsuna-hibi 301
+/manga/adonisu-no-yuuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
 /manga/bird-black-market /manga/bird-black-maaketto 301
 /manga/blue-dragon /manga/seiryuu 301
 /manga/buru-doragon /manga/seiryuu 301
+/manga/buya-jitsuroku-ando-gumi /manga/buya 301
+/manga/buya-jitsuroku-andou-gumi /manga/buya 301
 /manga/daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
 /manga/darwin-ga-kita /manga/enueichikee-darwin-ga-kita 301
 /manga/enueichikee-daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
@@ -29,8 +34,13 @@
 /manga/kouun-ryuusui-jofuku-nobunaga /manga/kouun-ryuusui 301
 /manga/kouun-ryuusui-nobunaga /manga/kouun-ryuusui 301
 /manga/manga-suikoden /manga/suikoden-2000 301
+/manga/milk-crown-2 /manga/milk-crown-2003 301
 /manga/seiryu /manga/seiryuu 301
 /manga/shinsengumi-tezuka-1967 /manga/shinsengumi-tezuka 301
+/manga/skullman-the-skull-man /manga/sukaruman 301
+/manga/tenshi-no-omo-tsubo /manga/tenshi-no-omou-tsubo 301
+/manga/tenshi-no-omotsubo /manga/tenshi-no-omou-tsubo 301
+/manga/tenshi-no-omoutsubo /manga/tenshi-no-omou-tsubo 301
 /manga/wairudo-7 /manga/wild-7 301
 /manga/wairudo-7-1969 /manga/wild-7 301
 /manga/wairudo-7-1970-71 /manga/wild-7 301
@@ -535,9 +545,6 @@
 /manga/adeyaka-purinsu /manga/adeyaka-prince 301
 /manga/ado /manga/adou 301
 /manga/adobenchaa-2030-gakuen /manga/adventure-2030-gakuen 301
-/manga/adonisu-no-yuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
-/manga/adonisu-no-yuutsuna-hibi /manga/adonisu-no-yuuutsuna-hibi 301
-/manga/adonisu-no-yuuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
 /manga/adorenarin-kurabu /manga/adorenarin-club 301
 /manga/adoribu-oji /manga/adoribu-ouji 301
 /manga/adoribu-shine-kurabu /manga/adoribu-shine-club 301
@@ -3066,8 +3073,6 @@
 /manga/buttobi-joshi-retsuden /manga/buttobi-joshi-rendetsu 301
 /manga/buttobi-sabaibaru /manga/buttobi-survival 301
 /manga/buttobi-shiipiiyu /manga/buttobi-shiipiiyuu 301
-/manga/buya-jitsuroku-ando-gumi /manga/buya 301
-/manga/buya-jitsuroku-andou-gumi /manga/buya 301
 /manga/buyobuyo /manga/buyo-buyo 301
 /manga/buyuden-2007 /manga/buyuuden 301
 /manga/buyuden-kitakita /manga/mahoujin-guruguru-gaiden-mai-yuuden-kitakita 301
@@ -17350,7 +17355,6 @@
 /manga/mikushimu-eleven /manga/mixim-11 301
 /manga/miles-kyo-monogatari /manga/miles-kyou-monogatari 301
 /manga/milgram-jikken-kangoku-to-kanshu-no-shoujo /manga/milgram 301
-/manga/milk-crown-2 /manga/milk-crown-2003 301
 /manga/milk-sato-2007 /manga/milk-sato 301
 /manga/milk-to-bitamin /manga/milk-to-vitamin 301
 /manga/milky-way-shimizu-1986 /manga/milky-way-shimizu 301
@@ -25977,7 +25981,6 @@
 /manga/skare-to-mkano-no-hoteishiki /manga/skare-to-mkano-no-houteishiki 301
 /manga/skill-build-online-hentai-sniper-ni-yoru-mmorpg-chousenki /manga/skill-build-online 301
 /manga/skip-ito-1987 /manga/skip-ito 301
-/manga/skullman-the-skull-man /manga/sukaruman 301
 /manga/skyhigh /manga/sky-high 301
 /manga/skyhigh-shinsho /manga/skyhigh-shinshou 301
 /manga/skyu-hiiro /manga/skyuu-hero 301
@@ -27798,9 +27801,6 @@
 /manga/tenshi-no-jijo /manga/tenshi-no-jijou 301
 /manga/tenshi-no-jikusen /manga/tenshi-no-jikuusen 301
 /manga/tenshi-no-kairo /manga/tenshi-no-kairou 301
-/manga/tenshi-no-omo-tsubo /manga/tenshi-no-omou-tsubo 301
-/manga/tenshi-no-omotsubo /manga/tenshi-no-omou-tsubo 301
-/manga/tenshi-no-omoutsubo /manga/tenshi-no-omou-tsubo 301
 /manga/tenshi-no-ruju /manga/tenshi-no-rouge 301
 /manga/tenshi-no-ryoriban /manga/tenshi-no-ryouriban 301
 /manga/tenshi-no-serenaade /manga/tenshi-no-serenade 301

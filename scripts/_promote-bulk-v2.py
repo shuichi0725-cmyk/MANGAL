@@ -2793,7 +2793,7 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
     順番(後が勝つ):
       1. 年(volume-exclude / canonical で版が組み直された頁だけ): started=全巻min /
          ended=通常版(無ければ全版)の巻ごと初版日で最大巻番号の年。
-         edition-overrides の年明示・status-corrections 頁・ongoing の ended は触らない。
+         edition-overrides の年明示・status-corrections 頁は触らない(終了年が空でも ongoing でなければ埋める)。
       2. 完結→連載中の戻し(最新巻の初版が12か月内)/ 連載中→完結の降格(AniList FINISHED >
          BookLive > AniList RELEASING は保護 > 24か月新刊なし)。status-corrections 頁は触らない。
          降格時の year_ended は edition-overrides の明示 > 最新巻初版の年 > AniList endYear > year_started。
@@ -2811,7 +2811,9 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
               for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
         if ys and eov.get("year_started") is None:
             o["year_started"] = min(ys)
-        if o.get("year_ended") is not None and not sc and eov.get("year_ended") is None:
+        # ★終了年が空でも、連載中でなければ計算する(2026-12-06 81番地の犬: 完結なのに終了年が空のまま残った)。
+        #   ongoing はこの後の 3. で null に戻るので、ここで埋めても害はない。
+        if (o.get("year_ended") is not None or o.get("status") != "ongoing") and not sc and eov.get("year_ended") is None:
             stds = [e for e in eds if e.get("type") == "standard"] or eds
             pvm: dict = {}
             for e in stds:
