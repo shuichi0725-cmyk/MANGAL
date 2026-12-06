@@ -1,23 +1,15 @@
 slug: sengoku-jieitai
-canonical_label: 通常版
-canonical_publisher: リイド社
-canonical_imprint: SPコミックス
+canonical_label: 秋田漫画文庫
+canonical_publisher: 秋田書店
+canonical_imprint: 秋田漫画文庫
 suppress_types:
 - bunkobon
-source: 'ギャラ型是正 2026-08-17(worksheetのA_SPLIT_WORK?判定だが実体はB型): 通常版タブに1998年Sebunコミックス・2002年アリババコミックス・2022年パーフェクト・メモワールが混線し、2巻2022-04-13→3巻2002-04の20年逆行になっていた。文庫タブも2008年セブン文庫と1976年秋田漫画文庫が混在。MADBは同作を4 sidに割り、リイド社の3run(SPコミックス2014-17/SP pocket wide 2018/パーフェクト・メモワール2022)も分散していた。★本作は1976年の初出が秋田漫画文庫(文庫)で、通常版として完備している最古のrunが無い。そこで**巻が最も揃っているSPコミックス全4巻(リイド社 2014-2017)**を主版に据え、他のrunは全てextra_editionsへ分けた(初出の秋田漫画文庫は文庫タブに独立させて温存)。★アリババコミックス(世界文化社)の2011-10・2016-01の2冊はMADBが巻番号を持たない(v0)ため、発売日順に3・4巻として同じタブに並べた。'
+source: 'ギャラ型是正 2026-08-17(worksheetのA_SPLIT_WORK?判定だが実体はB型): 通常版タブに1998年Sebunコミックス・2002年アリババコミックス・2022年パーフェクト・メモワールが混線し、2巻2022-04-13→3巻2002-04の20年逆行になっていた。文庫タブも2008年セブン文庫と1976年秋田漫画文庫が混在。MADBは同作を4 sidに割り、リイド社の3run(SPコミックス2014-17/SP pocket wide 2018/パーフェクト・メモワール2022)も分散していた。★本作は1976年の初出が秋田漫画文庫(文庫)で、通常版として完備している最古のrunが無い。そこで**巻が最も揃っているSPコミックス全4巻(リイド社 2014-2017)**を主版に据え、他のrunは全てextra_editionsへ分けた(初出の秋田漫画文庫は文庫タブに独立させて温存)。★アリババコミックス(世界文化社)の2011-10・2016-01の2冊はMADBが巻番号を持たない(v0)ため、発売日順に3・4巻として同じタブに並べた。 / ★2026-12-06 作画者で分離(ユーザGO): 主版だったSPコミックス4巻とSP pocket wide・パーフェクト・メモワールは森秀樹作画の別作品(NDL全件データ・楽天)→ sengoku-jieitai-2014 頁へ。本頁=田辺節雄作画。主版=初出の秋田漫画文庫上下(1976)。アリババの2011年版・2016年オリジナル版は2002年上下と別の本なので別タブに分けた。'
 volumes:
 - number: 1
-  isbn13: '9784845846689'
-  release_date: '2014-11'
+  release_date: '1976-07-20'
 - number: 2
-  isbn13: '9784845846696'
-  release_date: '2015-10'
-- number: 3
-  isbn13: '9784845846702'
-  release_date: '2016-07'
-- number: 4
-  isbn13: '9784845846719'
-  release_date: '2017-05'
+  release_date: '1976-07-20'
 extra_editions:
 - type: other
   label: 秋田コミックス・セレクト
@@ -34,65 +26,37 @@ extra_editions:
   volumes:
   - number: 1
     isbn13: '9784418985135'
-    release_date: '1998-07'
+    release_date: 1998-07
 - type: other
-  label: アリババコミックス(世界文化社)
+  label: アリババコミックス(2002)
   imprint: アリババコミックス
   publisher: 世界文化社
   volumes:
   - number: 1
     isbn13: '9784418021123'
-    release_date: '2002-04'
+    release_date: 2002-04
     volume_label: 上巻
   - number: 2
     isbn13: '9784418021130'
-    release_date: '2002-04'
+    release_date: 2002-04
     volume_label: 下巻
-  - number: 3
+- type: other
+  label: アリババコミックス(2011)
+  imprint: アリババコミックス
+  publisher: 世界文化社
+  volumes:
+  - number: 1
     isbn13: '9784418111510'
-    release_date: '2011-10'
-  - number: 4
+    release_date: 2011-10
+- type: other
+  label: アリババコミックス オリジナル版(2016)
+  imprint: アリババコミックス
+  publisher: 世界文化社
+  volumes:
+  - number: 1
     isbn13: '9784418151448'
-    release_date: '2016-01'
-- type: wideban
-  label: SP pocket wide(リイド社)
-  imprint: SP pocket wide
-  publisher: リイド社
-  volumes:
-  - number: 1
-    isbn13: '9784845853601'
-    release_date: '2018-09'
-    volume_label: 上
-  - number: 2
-    isbn13: '9784845853892'
-    release_date: '2018-10'
-    volume_label: 下
-- type: shinsoban
-  label: パーフェクト・メモワール(リイド社)
-  imprint: パーフェクト・メモワール
-  publisher: リイド社
-  volumes:
-  - number: 1
-    isbn13: '9784845863983'
-    release_date: '2022-03'
-  - number: 2
-    isbn13: '9784845864010'
-    release_date: '2022-04'
-  - number: 3
-    isbn13: '9784845864027'
-    release_date: '2022-05'
-  - number: 4
-    isbn13: '9784845864065'
-    release_date: '2022-06'
-- type: bunkobon
-  label: 文庫版(秋田漫画文庫)
-  imprint: 秋田漫画文庫
-  publisher: 秋田書店
-  volumes:
-  - number: 1
-    release_date: '1976-07-20'
-  - number: 2
-    release_date: '1976-07-20'
+    release_date: 2016-01
+    title_display: オリジナル版
 - type: bunkobon
   label: 文庫版(セブン文庫)
   imprint: セブン文庫
@@ -100,4 +64,4 @@ extra_editions:
   volumes:
   - number: 1
     isbn13: '9784418085040'
-    release_date: '2008-03'
+    release_date: 2008-03
