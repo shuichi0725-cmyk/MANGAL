@@ -221,3 +221,16 @@
 - ★検出器の SEEDS 表は promote の引き方と**一致させる**(新しい slug キー seed を promote に足したらここにも足す)。
 - 初回(2026-12-06・是正後): UNREACHED 166 / SHADOWED 76 / AMBIGUOUS 50。
 - 月次で見るもの = 3分類の新規増加。SHADOWED はどちらの値を残すか人が決めて片方を消す。
+
+## 38. 頁の巻がすべて別の1頁にも入っている層(カムイ外伝型)
+
+- 検出器 = `scripts/_audit-subset-pages.py` / 出力 = `docs/production-diagnostics/subset-pages.tsv`(ISBN索引が古ければ自動で作り直す・約1分)
+- 型: 頁 P の ISBN(2冊以上)がすべて別の頁 Q にも在る。#19(年サフィックス)・#33(同一slugファイル)は**名前**で見るので、名前の違う断片頁は見えない。
+- 発端(2026-12-06): カムイ外伝が「第1部 / 第2部 / 全集だけ」の頁に割れ、統合先の override も別版(小学館叢書)を混ぜていた。
+  横展開調査 = `docs/production-diagnostics/split-mix-2026-12-06/`。
+- class: ★RESURRECTED(page-dedup で落としたはずの頁が出ている)/ FRAGMENT(作者が重なる=同じ作品の断片・二重頁=統合候補)/
+  FOREIGN(作者が重ならない=同じ題の**別作品**の巻が大きい頁に混入=★統合禁止・混入巻を外す)。
+  ★分類は目安: 混入で大きい頁の著者欄まで汚れていると FOREIGN が FRAGMENT に化ける(戦国自衛隊)。
+- ★頁を外したら必ず `page-dedup.yml` に登録する。登録しないと次のフル promote で復活する(ワイルド7年別4頁 = 8/8 廃止→12/6 発見、U12 = 9/21)。
+- 初回(2026-12-06・ワイルド7再廃止の後): RESURRECTED 0 / FRAGMENT 13 / FOREIGN 8。
+- 月次で見るもの = RESURRECTED **0**、FRAGMENT/FOREIGN の新規。是正は1件ずつ外部書誌で確かめて(統合= page-dedup+override / 混入= volume-exclude+移設)。

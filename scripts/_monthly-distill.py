@@ -768,6 +768,9 @@ DETECTORS = [
     # ★seed キーが頁に届いているか(2026-12-06 仕様書試作 = docs/spec-page-field-origins.md 問題1〜3):
     #   頁の2つの名前(SRC/公開slug)のどちらで書いた seed が届かないか。改名頁で「書いたのに黙って効かない」型の番人。
     ("seed-key-reach", ["_audit-seed-key-reach.py"], "seed-key-reach.tsv", False),
+    # ★頁の巻がすべて別の1頁にも入っている(カムイ外伝型 2026-12-06): 断片頁・二重頁(FRAGMENT)/ 同名別作の混入(FOREIGN)/
+    #   page-dedup で落としたはずの頁の復活(RESURRECTED = ワイルド7年別4頁型)。名前で見る #19/#33 では見えない。
+    ("subset-pages", ["_audit-subset-pages.py"], "subset-pages.tsv", False),
 ]
 
 
