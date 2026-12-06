@@ -16,7 +16,7 @@ metadata:
 
 ## ②コンビニ本 = 次にダメ
 - **なぜ悪い**: (a)**本編の誤り**を起こす(廉価再録が本編ページに混入/別ISBNで別クラスタ化) (b)正しく出しても**無駄に増えて見づらい**(同じ作品の廉価版が乱立)。
-- コンビニ/廉価再録 imprint例(今回発掘): **日本漫画家大全**(双葉社コンビニ廉価再録・18件) / **BIG COMICS SPECIAL**(小学館著者名tribute再録・手塚/藤子/水木等) / **OKS comix作家selection** / **同人誌ベストセレクション** / **the best best / Ap the best** / 原寸大漫画館 / まんだらけliveコミックコレクション。
+- コンビニ/廉価再録 imprint例(今回発掘): **アイランド・コミックス primo select**(嶋中書店・2026-12-06 春日局で確認) / **日本漫画家大全**(双葉社コンビニ廉価再録・18件) / **BIG COMICS SPECIAL**(小学館著者名tribute再録・手塚/藤子/水木等) / **OKS comix作家selection** / **同人誌ベストセレクション** / **the best best / Ap the best** / 原寸大漫画館 / まんだらけliveコミックコレクション。
 - ★狭いコンビニ専用labelはimprint dropでOK。BIG COMICS SPECIAL等**広いlabelは正規巻も含む**のでseries_key単位drop(imprint一括は誤爆)。
 
 ## ③纏められないもの = 次(アンソロジー/教育系)

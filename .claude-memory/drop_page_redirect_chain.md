@@ -37,3 +37,9 @@ Cloudflare の `_redirects` は連鎖を辿らない。
   その頁を**行き先にしていた古い alias 32件**が残り、次の週次 preflight が「リダイレクト衛生 死に転送32」で停止した。
 - 行き先が無い(=掲載外)ので張り替え先も無い → その alias 行を消す(backup + `audit-fix-changelog.jsonl` op=alias_hygiene_sweep)→ `_gen-redirects.py`。
 - ★**機械化済み(2026-11-07)**: `_reflect-targeted.py --drop` が、連鎖解決後の最終行先が今回 drop した slug(索引に無い)の alias 行を自動削除する(手順2.9・backup+changelog op=alias_drop_dead)。統合 drop(drop→後継 alias 在り)は後継へ解決するので消えない。★reflect を通さずに頁を消した時だけ手で同じことをする。
+
+## ★2026-12-06 追記: 頁を外したら必ず page-dedup.yml にも登録する
+- `_reflect-targeted.py --drop` は manga.v2 からファイルを消すだけ。**源頁(data/manga・source-pages)が残っているので、次のフル promote で頁が復活する**。
+- 実害: ワイルド7の年別4頁(8/8 廃止)が12/6に本番へ戻っていた(U12 も 9/21 に同じ型)。検出器 #38 `_audit-subset-pages.py` の RESURRECTED がこの番人。
+- 手順 = page-dedup.yml に `drop: <SRC stem> / canonical: <公開slug>` → slug-aliases.yml → reflect `--drop`。
+

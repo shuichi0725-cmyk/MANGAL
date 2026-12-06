@@ -54,6 +54,8 @@
 - [羅針盤の網羅=データの質](feedback_compass_reach_via_data_quality.md)
 - [★日次=ドラフト廃止・途中報告なし・結果から](feedback_daily_distill_no_drafts_quiet.md)
 - [★全件ものは流し切ってから見直す](feedback_run_to_end_then_review.md)
+- [★NDLは手元の全件データを先に](feedback_ndl_local_dump_first.md)
+- [★頁の統合・分割は1件ずつ確かめ表で案→Go](feedback_confirm_merges_per_group.md)
 - [★Amazonリンク=エラー回避>ブラウザ](kindle_link_browser_not_app.md)
 - [★Kindle収穫は予約起動しない・Haiku/12秒/上限なし/エラー即停止](feedback_kindle_no_scheduled_start.md)
 - [★仏BD翻訳は載せない](scope_bd_translation_not_listed.md)
