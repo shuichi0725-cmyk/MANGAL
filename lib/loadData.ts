@@ -106,9 +106,8 @@ export function loadIndexSummary(): IndexSummary {
   return _summary;
 }
 
-function readYaml<S extends z.ZodTypeAny>(file: string, schema: S): z.infer<S> {
-  const raw = fs.readFileSync(file, "utf8");
-  const parsed = YAML.parse(raw);
+function readYaml<S extends z.ZodTypeAny>(file: string, schema: S, pre?: unknown): z.infer<S> {
+  const parsed = pre !== undefined ? pre : YAML.parse(fs.readFileSync(file, "utf8"));
   const result = schema.safeParse(parsed);
   if (!result.success) {
     throw new Error(
@@ -294,6 +293,34 @@ export function buildOnlyMangaSlugs(): string[] | null {
   return fs.readFileSync(p, "utf8").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
 }
 
+/** ★前処理済みの全作品(2026-12-06 週次のメモリ不足対策・案2)。env MANGAL_MANGA_BUNDLE = scripts/_build-manga-bundle.cjs の出力。
+ *  ファイル名 → その行の位置 を返す(中身は使う時に1行ずつ JSON.parse = 巨大文字列を作らない)。
+ *  無い・読めない時は null = 従来どおり全部 YAML を読む。 */
+function openMangaBundle(): { buf: Buffer; idx: Map<string, { s: number; t: number; a: number; b: number }> } | null {
+  const p = process.env.MANGAL_MANGA_BUNDLE;
+  if (!p || !fs.existsSync(p)) return null;
+  try {
+    const buf = fs.readFileSync(p);
+    const idx = new Map<string, { s: number; t: number; a: number; b: number }>();
+    let a = 0;
+    while (a < buf.length) {
+      let b = buf.indexOf(10, a);
+      if (b < 0) b = buf.length;
+      if (b > a) {
+        // 頭だけ読んで f/s/t を取る(行の並びは {"f":..,"s":..,"t":..,"d":..} 固定)
+        const head = buf.toString("utf8", a, Math.min(b, a + 1024));
+        const m = /^\{"f":("(?:[^"\\]|\\.)*"),"s":(\d+),"t":([0-9.eE+-]+),"d":/.exec(head);
+        if (m) idx.set(JSON.parse(m[1]) as string, { s: Number(m[2]), t: Number(m[3]), a, b });
+      }
+      a = b + 1;
+    }
+    return { buf, idx };
+  } catch (e) {
+    console.warn(`[loadData] manga-bundle を使わない: ${String((e as Error).message)}`);
+    return null;
+  }
+}
+
 export function loadAllManga(): DataBundle {
   if (cached) return cached;
 
@@ -319,9 +346,22 @@ export function loadAllManga(): DataBundle {
   //   ②genre 'other'(master外)。 どちらも promote側で恒久修正予定。
   let _skipped = 0;
   const manga: Manga[] = [];
+  const bundle = openMangaBundle();
+  let _fromBundle = 0;
   for (const f of files) {
     try {
-      const m: Manga = readYaml(path.join(mangaDir, f), MangaSchema);
+      const fp = path.join(mangaDir, f);
+      // ★サイズと mtime が前処理の時と同じ頁だけ前処理の値を使う(違えば YAML を読む = 結果は従来と同一)
+      let pre: unknown = undefined;
+      const ent = bundle?.idx.get(f);
+      if (ent && bundle) {
+        const st = fs.statSync(fp);
+        if (st.size === ent.s && st.mtimeMs === ent.t) {
+          pre = (JSON.parse(bundle.buf.toString("utf8", ent.a, ent.b)) as { d: unknown }).d;
+          _fromBundle += 1;
+        }
+      }
+      const m: Manga = readYaml(fp, MangaSchema, pre);
       if (m.publisher !== "(unknown)" && !publisherKeys.has(m.publisher)) {
         throw new Error(`未定義の publisher: ${m.publisher}`);
       }
@@ -343,6 +383,9 @@ export function loadAllManga(): DataBundle {
     }
   }
   if (_skipped > 0) console.warn(`[loadData] ★${_skipped} ページを skip(schema/キー不良)`);
+  if (bundle && _fromBundle < files.length) {
+    console.warn(`[loadData] manga-bundle: ${_fromBundle}/${files.length} 頁を前処理から(残りは YAML)`);
+  }
 
   manga.sort((a, b) => a.year_started - b.year_started || a.title.localeCompare(b.title, "ja"));
 

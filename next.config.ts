@@ -1,3 +1,4 @@
+import os from "node:os";
 import path from "node:path";
 import type { NextConfig } from "next";
 
@@ -22,6 +23,14 @@ const config: NextConfig = {
   // ★静的生成タイムアウト延長(2026-07-05): 既定60sだと重頁(home-design=66k全読込/大巻数頁)が
   //   ワーカー競合時に超過し3回リトライ後にビルド全体をkillする。300sで全頁に余裕を持たせる。
   staticPageGenerationTimeout: 300,
+  // ★頁生成ワーカーの本数(2026-12-06 週次のメモリ不足対策)。既定=コア数-1=15本で、各ワーカーが全作品
+  //   (7万頁・ヒープ約565MB+描画のゴミ)を抱え、NODE_OPTIONS の12GB上限も引き継ぐため返さない
+  //   → ビルド中の空きが約3GBまで落ちていた。開始直後の「300秒超過で再試行」も15本同時の全件読込の取り合い。
+  //   env MANGAL_BUILD_CPUS で上書き可(効き目を見て調整する)。
+  experimental: {
+    //   ★上限8・ただしコア数-1(=Next 既定)を超えない = コアの少ないテスト環境のビルドでは本数を増やさない。
+    cpus: Number(process.env.MANGAL_BUILD_CPUS) || Math.max(1, Math.min(8, os.cpus().length - 1)),
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

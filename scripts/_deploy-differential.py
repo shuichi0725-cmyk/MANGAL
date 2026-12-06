@@ -315,6 +315,12 @@ def main():
     # ★Nodeヒープ上限(既定~4GB)ではコンパイル段でOOM死(build worker exited with code: 134)。
     #   週次(_wkbuild.ps1)・機能蒸留(_deploy-feature.py)と同じ12GBを既定に。2026-09-22実踏。
     benv.setdefault("NODE_OPTIONS", "--max-old-space-size=12288")
+    # ★全作品の前処理(2026-12-06 メモリ不足対策・案2): 各ワーカーの YAML 全件読込(~3分)を ~10秒に。
+    #   増分(前回と同じ頁は流用)・失敗してもビルドは従来どおり YAML で進む(結果は同一)。
+    _bundle = os.path.join(ROOT, ".cache", "manga-bundle.ndjson")
+    _rb = subprocess.run(["node", "scripts/_build-manga-bundle.cjs", DIFFDATA, _bundle], cwd=ROOT)
+    if _rb.returncode == 0:
+        benv["MANGAL_MANGA_BUNDLE"] = _bundle
     r = subprocess.run(["npx.cmd", "next", "build"], cwd=ROOT, env=benv,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:

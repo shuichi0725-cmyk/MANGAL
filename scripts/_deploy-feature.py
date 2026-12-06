@@ -203,6 +203,12 @@ def main():
         benv = dict(os.environ, MANGAL_DATA_DIR=FEATDATA, MANGAL_FEATURE_BUILD="1")
         # ★Nodeヒープ上限(既定~4GB)ではコンパイル段でOOM死(2026-07-28実踏)。週次と同じ12GBを既定に。
         benv.setdefault("NODE_OPTIONS", "--max-old-space-size=12288")
+        # ★全作品の前処理(2026-12-06 メモリ不足対策・案2): 各ワーカーの YAML 全件読込(~3分)を ~10秒に。
+        #   増分(前回と同じ頁は流用)・失敗してもビルドは従来どおり YAML で進む(結果は同一)。
+        _bundle = os.path.join(ROOT, ".cache", "manga-bundle.ndjson")
+        _rb = subprocess.run(["node", "scripts/_build-manga-bundle.cjs", FEATDATA, _bundle], cwd=ROOT)
+        if _rb.returncode == 0:
+            benv["MANGAL_MANGA_BUNDLE"] = _bundle
         t0 = time.time()
         with open(BUILD_LOG, "w", encoding="utf-8") as lf:
             r = subprocess.run(["npx.cmd", "next", "build"], cwd=ROOT, env=benv,

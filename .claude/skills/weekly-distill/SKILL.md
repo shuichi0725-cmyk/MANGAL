@@ -97,8 +97,15 @@ junction経由だとC:側の操作まで巻き込まれる=2026-07-17実害。�
 ```
 $env:MANGAL_DATA_DIR="C:\Users\chiba shuichi\code\MANGAL\.cache\proddata"
 $env:NODE_OPTIONS="--max-old-space-size=12288"     # ★必須(2026-07-27〜)
+node scripts\_build-manga-bundle.cjs $env:MANGAL_DATA_DIR .cache\manga-bundle.ndjson   # ★2026-12-06〜 全作品の前処理(増分・初回~3分/2回目~数秒)
+$env:MANGAL_MANGA_BUNDLE="C:\Users\chiba shuichi\code\MANGAL\.cache\manga-bundle.ndjson"
 npx next build 2>&1 | Out-File .cache\weekly-build.log
 ```
+- ★**メモリ不足対策(2026-12-06)**: ①`next.config.ts` の `experimental.cpus`=8(既定15本。env `MANGAL_BUILD_CPUS` で上書き)
+  ②全作品の前処理 `manga-bundle.ndjson`(各ワーカーの YAML 全件読込 約3分→約11秒・`loadAllManga` の結果はハッシュ一致で同一を確認)。
+  前処理が無い/古い頁は loadData が YAML を読む=**結果は変わらず遅くなるだけ**。3経路(週次ps1・差分反映・機能蒸留)に結線済。
+  ★`.cache/_wkbuild.ps1` は git 管理外。作り直す時はこの2行(node 前処理+MANGAL_MANGA_BUNDLE)を必ず入れる。
+  ★初回の週次で「空きメモリの底・ビルド所要・開始直後の300秒超過の数」を前回(12/3: 95,314ルート)と比べて記録する。
 - ★**`NODE_OPTIONS=--max-old-space-size=12288` は必須**(2026-07-27 実害)。 既定のV8ヒープ上限=**約4GB**を
   コンパイル段階で超え、**開始95秒**で `FATAL ERROR: Ineffective mark-compacts near heap limit` →
   `build worker exited with code: 134` で即死した(頁生成に入る前なのでログは3KBしか出ない=原因が見えにくい)。

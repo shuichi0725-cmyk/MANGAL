@@ -15,3 +15,8 @@ V8の既定ヒープ(~4GB)ではMANGALのコンパイル段が落ちる。症状
 
 1と2に在って3に無い、という形だったので **grep で3経路を突き合わせる**のが早い:
 `grep -n "NODE_OPTIONS\|max-old-space" scripts/_deploy-*.py .cache/_wkbuild.ps1`
+
+**2026-12-06 追加(メモリ不足対策)**: 3経路には `NODE_OPTIONS` に加えて **全作品の前処理**も入れる:
+`node scripts/_build-manga-bundle.cjs <データdir> .cache/manga-bundle.ndjson` → env `MANGAL_MANGA_BUNDLE`(差分反映・機能蒸留は .py に結線済、週次は git 管理外の `.cache/_wkbuild.ps1` に手で入れた)。
+無くても結果は同一(遅いだけ)。ワーカー本数は `next.config.ts` の `experimental.cpus`=min(8, コア-1)、env `MANGAL_BUILD_CPUS` で上書き。
+実測: ワーカー1本の全件読込 178秒→11.5秒・loadAllManga 結果ハッシュ一致。⏳初回の週次で空きメモリの底・所要・300秒超過数を記録。
