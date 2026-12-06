@@ -110,3 +110,6 @@
 {"dropped": "manga-suikoden", "canonical": "suikoden-2000", "applied_at": "2026-12-06", "reason": "断片頁の統合(ユーザ裁定「まとめてお願い」2026-12-06): Sebunコミックス巻ノ1-3=統合先のSebunタブと同じISBN(NDL)", "backup": ".cache/fragment-merge-bak-20261206"}
 {"dropped": "yagyuu-juubei-shisu", "canonical": "yagyuu-juubei-shisu-2015", "applied_at": "2026-12-06", "reason": "断片頁の統合(ユーザ裁定「まとめてお願い」2026-12-06): YJ BJ 1-5巻=統合先の通常版と同じISBN(NDL)", "backup": ".cache/fragment-merge-bak-20261206"}
 {"dropped": "f1-guranpuri-tengoku", "canonical": "guranpuri-tengoku", "applied_at": "2026-12-06", "reason": "断片頁の統合(ユーザ裁定「まとめてお願い」2026-12-06): LAP1-2(ニューズ出版2004)=グランプリ天国LAP1-7の1-2巻。統合先をoverrideでLAP1-7に組み直し(NDL)", "backup": ".cache/fragment-merge-bak-20261206"}
+{"dropped": "adonisu-no-yuuutsu-na-hibi", "canonical": "adonisu-no-yuuutsuna-hibi", "applied_at": "2026-12-06", "reason": "ユーザ裁定「aとbすすめて」2026-12-06: run分割の統合", "backup": ".cache/runsplit-bak-20261206"}
+{"dropped": "tenshi-no-omoutsubo", "canonical": "tenshi-no-omou-tsubo", "applied_at": "2026-12-06", "reason": "ユーザ裁定「aとbすすめて」2026-12-06: run分割の統合", "backup": ".cache/runsplit-bak-20261206"}
+{"dropped": "buya-jitsuroku-andou-gumi", "canonical": "buya", "applied_at": "2026-12-06", "reason": "ユーザ裁定「aとbすすめて」2026-12-06: run分割の統合", "backup": ".cache/runsplit-bak-20261206"}
