@@ -4237,3 +4237,23 @@ dedup:
   title: '女のはしょり道(続刊)'
   isbns: 0
   note: '巻抜け見直し 2026-11-01(判断要21): ユーザ裁定「一つにまとめて」: 伊藤理佐『女のはしょり道』シリーズ6冊(同qid Q3433097)が題ごとに6頁。1頁に統合し刊行順1〜6'
+- drop: kamui-gaiden-dai-1-bu
+  canonical: kamui-gaiden
+  title: 'カムイ外伝第1部'
+  isbns: 3
+  note: '2026-12-06 ユーザ裁定「まとめて」: ビッグコミックス版カムイ外伝は全20巻の通し(1-3=第一部・4-20=第二部・Wikipedia)。1-3巻だけの断片頁→カムイ外伝へ統合'
+- drop: kamui-gaiden-dai-2-bu
+  canonical: kamui-gaiden
+  title: 'カムイ外伝第2部'
+  isbns: 17
+  note: '2026-12-06 ユーザ裁定「まとめて」: 同上。4-20巻だけの断片頁→カムイ外伝へ統合'
+- drop: kamuiden-zenshuu
+  canonical: kamui-gaiden
+  title: 'カムイ伝全集 外伝'
+  isbns: 11
+  note: '2026-12-06 ユーザ裁定「まとめて」: カムイ外伝頁の決定版全集タブと同じ11冊(ISBN完全一致)の全集だけの頁→カムイ外伝へ統合'
+- drop: kamui-den-2-yuu
+  canonical: kamuidendainibu
+  title: 'カムイ伝全集 第2部'
+  isbns: 12
+  note: '2026-12-06 ユーザ裁定「なおして」: カムイ伝 第二部頁の決定版全集タブと同じ12冊(ISBN完全一致)の全集だけの頁→カムイ伝 第二部へ統合'
