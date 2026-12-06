@@ -2782,6 +2782,63 @@ def _latest_first_print(yml: dict) -> str:
     return max(per.values()) if per else ""
 
 
+def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
+    """★頁の最終充填(2026-12-06 仕様書§5): 著者ヨミ + 巻ごとの書影/巻説明/Kindle/発売日の正規化・精密化。
+    本流と予約頁の合流経路の**両方**から呼ぶ(予約頁は本流を通らない=片方だけ直す穴の12件目を作らない)。
+    中身は本流にインラインで在ったものをそのまま移した。 変化があれば True。"""
+    if _st is None:
+        _st = {}
+    _before = json.dumps(o, ensure_ascii=False, sort_keys=True, default=str)
+    # ★著者ヨミ最終pass(2026-07-04 join漏れ659名/974頁の根治): どの経路で入った著者でも
+    #   kana欠け×seed有りなら充填(冪等)。個別経路のenrich漏れを構造的にカバー
+    for _ak in ("authors", "original_authors"):
+        for _a in (o.get(_ak) or []):
+            if not _a.get("kana"):
+                enrich_author(_a)
+    # ★書影 最終充填 (= 全edition操作後=edition-canonical/override/exclude/version の後。
+    #   clean_vol充填が canonical再構築で消える件を確実に埋める。 旧 _apply-covers-stage 廃止)。
+    # ★発売日 精密化も同じ最終passで(2026-07-18): 現在値が空 or 新値のprefix(年月→年月日)の時だけ。
+    for _ce in (o.get("editions") or []):
+        for _vs in [_ce.get("volumes") or []] + [_vv.get("volumes") or [] for _vv in (_ce.get("versions") or [])]:
+            for _v in _vs:
+                if not _v.get("cover_url"):
+                    _cu = _cover_for(_v.get("isbn13"))
+                    if _cu:
+                        _v["cover_url"] = _cu
+                # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
+                if not _v.get("description"):
+                    _dd = _desc_for(_v.get("isbn13"))
+                    if _dd:
+                        _v["description"] = _dd
+                if not _v.get("kindle_asin"):
+                    _ka = _kindle_for(_v.get("isbn13"))
+                    if _ka:
+                        _v["kindle_asin"] = _ka
+                # ★2026-11-26: 最終passの充填は clean_vol の _norm_date を通らない(ガラスの城2巻=「１９９１」が
+                #   ここから入り、ビルド検証で頁ごとskip→週次pruneで本番から消えた)。充填値も既存値も正規化する。
+                if _v.get("release_date"):
+                    _v["release_date"] = _norm_date(_v["release_date"])
+                _nd = _norm_date(_date_fill_for(_v.get("isbn13")))
+                if _nd:
+                    _cur = str(_v.get("release_date") or "")
+                    if not _cur or (_nd.startswith(_cur) and len(_nd) > len(_cur)):
+                        _v["release_date"] = _nd
+                        _st["date_filled"] = _st.get("date_filled", 0) + 1
+                    elif _cur != _nd:
+                        _st["date_conflict_skip"] = _st.get("date_conflict_skip", 0) + 1
+                else:
+                    # ★NDL補完(release-date-supplement)を最終passでも通す(2026-11-25 NDL全件データ #7):
+                    #   本流の _eff_date を通らない頁(源頁・種4経由など)で日付なしの巻が残っていた(122中102)。
+                    #   規則は上と同じ「純粋な精密化だけ」= 空 or 年だけ → その年で始まる年月。 食い違いは書かない。
+                    _sd = get_release_date_supplement().get(_norm_isbn(_v.get("isbn13") or ""))
+                    if _sd:
+                        _cur = str(_v.get("release_date") or "")
+                        if not _cur or (len(_cur) == 4 and str(_sd).startswith(_cur) and len(str(_sd)) > 4):
+                            _v["release_date"] = _sd
+                            _st["date_supp_final"] = _st.get("date_supp_final", 0) + 1
+    return json.dumps(o, ensure_ascii=False, sort_keys=True, default=str) != _before
+
+
 def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
     """★年・連載状態・出版社の最終pass(2026-12-06 新設 = docs/spec-page-field-origins.md 問題3〜5・10)。
 
@@ -4610,12 +4667,7 @@ def main():
         #   対応表(seeds/imprint-demographic.yml)で埋める。既に値がある頁は書き換えない(fill only)。
         #   混在レーベルは表に載せない=空のまま(7/13裁定「不明は空」を守る)。
         _fill_demographic_from_imprint(new_yml, slug)
-        # ★著者ヨミ最終pass(2026-07-04 join漏れ659名/974頁の根治): どの経路で入った著者でも
-        #   kana欠け×seed有りなら充填(冪等)。個別経路のenrich漏れを構造的にカバー
-        for _ak in ("authors", "original_authors"):
-            for _a in (new_yml.get(_ak) or []):
-                if not _a.get("kana"):
-                    enrich_author(_a)
+        # ★著者ヨミ・巻ごとの最終充填は _final_fill_page へ(下の書影最終充填の位置で1回呼ぶ)
         # ★特装版是正 最終pass(standardのみ): special ISBN→通常版差替+variants併存(書影無し補正はskip=空タイル回避)
         _sfm = _special_fix_map()
         _sef_rewritten = []   # ★置換した巻(下の重複つぶしで使う)= (edition, volume)
@@ -4750,47 +4802,7 @@ def main():
             status_reopen_pages += 1
         if _demote:
             status_demote_pages[_demote] += 1
-        # ★書影 最終充填 (= 全edition操作後=edition-canonical/override/exclude/version の後。
-        #   clean_vol充填が canonical再構築で消える件を確実に埋める。 旧 _apply-covers-stage 廃止)。
-        # ★発売日 精密化も同じ最終passで(2026-07-18): 現在値が空 or 新値のprefix(年月→年月日)の時だけ。
-        for _ce in (new_yml.get("editions") or []):
-            for _vs in [_ce.get("volumes") or []] + [_vv.get("volumes") or [] for _vv in (_ce.get("versions") or [])]:
-                for _v in _vs:
-                    if not _v.get("cover_url"):
-                        _cu = _cover_for(_v.get("isbn13"))
-                        if _cu:
-                            _v["cover_url"] = _cu
-                    # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
-                    if not _v.get("description"):
-                        _dd = _desc_for(_v.get("isbn13"))
-                        if _dd:
-                            _v["description"] = _dd
-                    if not _v.get("kindle_asin"):
-                        _ka = _kindle_for(_v.get("isbn13"))
-                        if _ka:
-                            _v["kindle_asin"] = _ka
-                    # ★2026-11-26: 最終passの充填は clean_vol の _norm_date を通らない(ガラスの城2巻=「１９９１」が
-                    #   ここから入り、ビルド検証で頁ごとskip→週次pruneで本番から消えた)。充填値も既存値も正規化する。
-                    if _v.get("release_date"):
-                        _v["release_date"] = _norm_date(_v["release_date"])
-                    _nd = _norm_date(_date_fill_for(_v.get("isbn13")))
-                    if _nd:
-                        _cur = str(_v.get("release_date") or "")
-                        if not _cur or (_nd.startswith(_cur) and len(_nd) > len(_cur)):
-                            _v["release_date"] = _nd
-                            stats["date_filled"] = stats.get("date_filled", 0) + 1
-                        elif _cur != _nd:
-                            stats["date_conflict_skip"] = stats.get("date_conflict_skip", 0) + 1
-                    else:
-                        # ★NDL補完(release-date-supplement)を最終passでも通す(2026-11-25 NDL全件データ #7):
-                        #   本流の _eff_date を通らない頁(源頁・種4経由など)で日付なしの巻が残っていた(122中102)。
-                        #   規則は上と同じ「純粋な精密化だけ」= 空 or 年だけ → その年で始まる年月。 食い違いは書かない。
-                        _sd = get_release_date_supplement().get(_norm_isbn(_v.get("isbn13") or ""))
-                        if _sd:
-                            _cur = str(_v.get("release_date") or "")
-                            if not _cur or (len(_cur) == 4 and str(_sd).startswith(_cur) and len(str(_sd)) > 4):
-                                _v["release_date"] = _sd
-                                stats["date_supp_final"] = stats.get("date_supp_final", 0) + 1
+        _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
         # ★同名タブの回避 (2026-08-29 ユーザ報告 orenosora型): 1頁に **まったく同じ label の版**が
         #   2つ以上並ぶことがある(同じレーベルで刷を重ねた別run / 種2のクラスタ分裂の残骸)。
         #   読者にはどちらがどちらか判別できないので、**表示名だけ**に初刊年を足して区別する。
@@ -5146,6 +5158,10 @@ def main():
             #   「出版年 2026〜2026」なのに巻は 2027 発売、という食い違いが残る。
             #   ★安全弁: 現在の年が「巻から導かれた値」と一致する時だけ追随する
             #   (手で入れた年・連載開始年を上書きしない)。
+            # ★本流と同じ最終充填(2026-12-06 仕様書§5 = 「予約頁は本流を通らない」穴の12件目を関数共有で封じる):
+            #   著者ヨミ(実測127頁179人が空)・発売日の精密化(63頁70巻)・Kindle・日付正規化。
+            if _final_fill_page(_pd):
+                _touched = True
             _years_after = _pp_years(_pd)
             if _years_before and _years_after and _years_after != _years_before:
                 if _pd.get("year_started") == min(_years_before):
