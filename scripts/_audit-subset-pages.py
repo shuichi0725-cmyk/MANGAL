@@ -58,7 +58,9 @@ def _names(d):
 
 
 def main():
-    if not IDX.exists() or IDX.stat().st_mtime < V2.stat().st_mtime:
+    # ★頁ファイルの上書きではフォルダの更新時刻が動かない → ファイルごとの最新時刻で比べる(stat のみ・中身は読まない)
+    newest = max((e.stat().st_mtime for e in os.scandir(V2) if e.name.endswith(".yml")), default=0)
+    if not IDX.exists() or IDX.stat().st_mtime < newest:
         print("ISBN索引が manga.v2 より古い → 作り直す")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "_exists.py"), "--build"], check=True)
     idx = json.loads(IDX.read_text(encoding="utf-8"))

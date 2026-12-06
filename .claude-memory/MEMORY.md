@@ -62,6 +62,7 @@
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
 - [⏳仕様書試作=欄の出どころ表・seedキー統一と再計算1本化は実装済(未反映・カムイ外伝裁定待ち)](spec_field_origins_pilot.md)
+- [⏳カムイ外伝型の横展開(#38・8/17一括canonicalの同名別作凍結・残りウルトラセブン等)](split_mix_followup_2026_12_06.md)
 - [seeds pyramid=全体構造](project_architecture_seeds.md)
 - [★統合台帳](intake_manifest_ledger_live.md)
 - [全データ資産地図](data_assets_inventory.md)
