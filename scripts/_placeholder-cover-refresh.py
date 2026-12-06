@@ -42,6 +42,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import _lookup as _LK  # ★共通楽天ヘルパ(429厳密判定+backoff吸収。偽429恒久対策 2026-08-03)
+import _cover_visual as _CV  # ★見た目判定(2026-12-06・週次 _cover-release-refresh と共有)
 SRC = os.path.join(ROOT, "data", "manga.v2")
 QUEUE = os.path.join(ROOT, ".cache", "placeholder-cover", "queue.jsonl")
 DONE = os.path.join(ROOT, ".cache", "placeholder-cover", "done.json")
@@ -158,6 +159,7 @@ def main() -> int:
                     help="★完走モード(2026-08-04 ユーザ要望「途中で止まる」): queueが尽きるまで"
                          "バッチを自動継続。運転者の再起動不要。実スロットル連続時のみ中断(exit 2)")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--dry", action="store_true", help="照会と見た目判定まで行い seed と done.json に書かない(確認用)")
     a = ap.parse_args()
 
     if a.build_queue:
@@ -192,7 +194,8 @@ def main() -> int:
     _norm = lambda u: re.sub(r"\?_ex=\d+x\d+$", "", u or "")  # noqa: E731
     t_rep = t_still = t_none = 0
     throttled = False
-    fout = io.open(OUT, "a", encoding="utf-8", newline="\n")
+    fout = io.StringIO() if a.dry else io.open(OUT, "a", encoding="utf-8", newline="\n")
+    vis = collections.Counter()  # ★見た目判定の内訳
     # ★完走ループ(2026-08-04): --all はqueueが尽きるまでバッチを回し続ける(運転者の再起動不要)。
     #   従来の1バッチ=1起動は「運転者が再起動を忘れて止まったまま」になる実害があった。
     while todo:
@@ -213,11 +216,22 @@ def main() -> int:
             its = d.get("Items") or []
             img = str((its[0].get("largeImageUrl") or its[0].get("mediumImageUrl") or "")) if its else ""
             cur = str(r.get("cur") or "")
-            if img and RE_REAL.search(img) and _norm(img) != _norm(cur):
+            # ★見た目判定(2026-12-06): URL が変わっても「同じ絵の上げ直し」「新しいほうもロゴ/文字だけ」は書かない
+            #   (URLの形では、ロゴだけの jpg = LV999の村人21型 と実書影を区別できなかった)。
+            #   判定できない時(画像を取れない・今は書影なし)は従来どおり URL の形で決める。
+            _act, _why = ("unknown", "")
+            if img and _norm(img) != _norm(cur):
+                _act, _why = _CV.decide(cur, img)
+                vis[f"{_act}:{_why}"] += 1
+            if _act == "skip":
+                done[isbn] = "still_placeholder"  # まだ仮 or 同じ絵 = 次周回でまた引く
+                n_still += 1
+            elif img and (_act == "write" or RE_REAL.search(img)) and _norm(img) != _norm(cur):
                 was_gif = RE_PLACEHOLDER.search(cur) is not None
                 fout.write(json.dumps({"isbn13": isbn, "cover_url": img, "slug": r["slug"],
                                        "number": r["number"],
-                                       "reason": "placeholder_gif→real" if was_gif else "cover_url変化(レーベルロゴ型)",
+                                       "reason": (_why if _act == "write" else
+                                                  "placeholder_gif→real" if was_gif else "cover_url変化(レーベルロゴ型)"),
                                        "at": time.strftime("%Y-%m-%d")}, ensure_ascii=False) + "\n")
                 fout.flush()                      # ★逐次保存(停止しても残る)
                 done[isbn] = "replaced"
@@ -228,10 +242,11 @@ def main() -> int:
             else:
                 done[isbn] = "no_item"
                 n_none += 1
-            if i % 20 == 0:
+            if i % 20 == 0 and not a.dry:
                 json.dump(done, io.open(DONE, "w", encoding="utf-8"))
                 print(f"  …{i}/{len(batch)} 実物{n_rep} 仮のまま{n_still}", flush=True)
-        json.dump(done, io.open(DONE, "w", encoding="utf-8"))
+        if not a.dry:
+            json.dump(done, io.open(DONE, "w", encoding="utf-8"))
         t_rep += n_rep; t_still += n_still; t_none += n_none
         todo = [r for r in q if r["isbn"] not in done]
         print(f"バッチ完了: 実物{n_rep} 仮のまま{n_still} 該当なし{n_none} (累計 実物{t_rep} / 残{len(todo)})", flush=True)
@@ -239,6 +254,7 @@ def main() -> int:
             break
     fout.close()
     print(f"\n実物に差し替え {t_rep} / まだ仮 {t_still} / 該当なし {t_none}")
+    print("見た目判定: " + (" / ".join(f"{k} {v}" for k, v in vis.most_common()) or "なし"))
     print(f"  seed 追記 → {os.path.relpath(OUT, ROOT)}")
     if not todo and not throttled:
         print("★queue 消化済み(一巡完了)")

@@ -1,6 +1,6 @@
 ---
 name: cover_visual_judge_survey
-description: 書影の差し替えを「見た目」で判定する調査(12/6)。版数上げの21%は同じ絵の上げ直し・ロゴ型jpgは画素の偏りで検出可。⏳道具化はユーザ裁定待ち
+description: 書影の差し替えを「見た目」で判定する調査(12/6)。版数上げの21%は同じ絵の上げ直し・ロゴ型jpgは画素の偏りで検出可。12/6 道具化済(scripts/_cover_visual.py・週次とアイドル⑩で共有)
 metadata:
   type: project
 ---
@@ -11,4 +11,4 @@ metadata:
   .gif文字書影(0.85〜0.95)・ロゴjpg(DC NEXT coming soon / B's-LOG COMICS / MGC Beat's・0.82〜0.92)を検出、暗い単色背景の実書影(0.80・最多色が黒)は実と判定。
 - 同じ絵 = 16x16 dHash のハミング距離≤8。
 **Why:** URL形だけでは「ロゴ/文字だけのjpg」を見分けられず、同じ絵の上げ直しでも頁再生成が走っていた(週次 cover-refresh 630件/回・アイドル⑩も同じ)。
-**How to apply:** 道具化するなら週次 `_cover-release-refresh.py` とアイドル⑩ `_placeholder-cover-refresh.py` で判定関数を共有し、ISBN別の判定台帳を持つ。関連 [[cover_release_refresh_can_downgrade]] [[placeholder_gif_old_layer_kobo_route]]
+**How to apply:** 12/6 実装済 = `_cover_visual.decide(cur,new)`。判定不能は従来動作。--dry で確認可(週次60件 dry = 仮→実4/同じ絵3/違う絵2)。閾値を変える時は300件の判定表で回帰を見る。元の方針: 週次 `_cover-release-refresh.py` とアイドル⑩ `_placeholder-cover-refresh.py` で判定関数を共有し、ISBN別の判定台帳を持つ。関連 [[cover_release_refresh_can_downgrade]] [[placeholder_gif_old_layer_kobo_route]]

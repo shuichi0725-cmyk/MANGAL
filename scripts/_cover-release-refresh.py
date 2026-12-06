@@ -34,11 +34,13 @@ import sys
 import time
 
 import yaml
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import importlib
 _LK = importlib.import_module("_lookup")
+_CV = importlib.import_module("_cover_visual")  # ★見た目判定(2026-12-06・アイドル⑩と共有)
 
 # ★仮書影(= 著者名と書名を並べただけの画像)の判定。skill placeholder-cover-refresh と同一規約:
 #   本物 = .../{ISBN}_N_N.jpg  /  仮 = .../{ISBN}.gif (サフィックス無し・拡張子gif)
@@ -88,6 +90,7 @@ def main() -> None:
     ap.add_argument("--ahead-months", type=int, default=0,
                     help="発売前の巻も見る: 窓の翌日〜Nか月後の月末(0=見ない)。書影が仮/無しの巻だけ")
     ap.add_argument("--plan", action="store_true", help="対象数だけ出して終わる(楽天に問い合わせない)")
+    ap.add_argument("--dry", action="store_true", help="楽天に聞いて見た目判定まで行うが seed と touched には書かない(確認用)")
     a = ap.parse_args()
     today = datetime.date.today()
     lo = a.lo or (today - datetime.timedelta(days=a.days)).isoformat()
@@ -134,7 +137,9 @@ def main() -> None:
         targets = targets[: a.limit]
 
     env = load_env()
-    out = io.open(os.path.join(ROOT, "data", "seeds", "cover-override.jsonl"), "a", encoding="utf-8", newline="\n")
+    out = (io.StringIO() if a.dry else
+           io.open(os.path.join(ROOT, "data", "seeds", "cover-override.jsonl"), "a", encoding="utf-8", newline="\n"))
+    n_vis = Counter()  # ★見た目判定の内訳
     touched = set()
     n_upd = n_same = n_none = n_err = n_down = 0
     for i, (stem, isbn, cur) in enumerate(targets):
@@ -167,18 +172,32 @@ def main() -> None:
             #   ([[kobo_cover_wrong_for_old_print]] = Kobo電子は注意書き付きの代替)。
             n_down += 1
         else:
-            url = live.replace("?_ex=120x120", "?_ex=300x300").replace("?_ex=200x200", "?_ex=300x300")
-            out.write(json.dumps({"isbn13": isbn, "cover_url": url, "slug": stem,
-                                  "reason": f"発売後差し替え追従(旧:{cur.split('/')[-1][:28]})",
-                                  "at": today.isoformat()}, ensure_ascii=False) + "\n")
-            out.flush()
-            touched.add(stem)
-            n_upd += 1
+            # ★見た目判定(2026-12-06・アイドル⑩と共有 = scripts/_cover_visual.py): URL が変わっても
+            #   「同じ絵の上げ直し」「新しいほうがロゴ/文字だけ」は書かない(直近300件の実測 = 同じ絵64件=21%)。
+            #   判定できない時(画像を取れない・今は書影なし)は従来どおり書く = 判定の失敗で差し替えを止めない。
+            _act, _why = _CV.decide(cur, live)
+            n_vis[f"{_act}:{_why}"] += 1
+            if _act == "skip":
+                if "仮" in _why:
+                    n_down += 1
+                else:
+                    n_same += 1
+            else:
+                url = live.replace("?_ex=120x120", "?_ex=300x300").replace("?_ex=200x200", "?_ex=300x300")
+                out.write(json.dumps({"isbn13": isbn, "cover_url": url, "slug": stem,
+                                      "reason": f"発売後差し替え追従(旧:{cur.split('/')[-1][:28]})"
+                                                + (f"・{_why}" if _act == "write" else ""),
+                                      "at": today.isoformat()}, ensure_ascii=False) + "\n")
+                out.flush()
+                touched.add(stem)
+                n_upd += 1
         if (i + 1) % 200 == 0:
             print(f"  {i + 1}/{len(targets)} 更新{n_upd}", flush=True)
         time.sleep(1.3)
-    io.open(os.path.join(ROOT, ".cache", "cover-refresh-touched.txt"), "w", encoding="utf-8", newline="\n").write(
-        "\n".join(sorted(touched)))
+    if not a.dry:
+        io.open(os.path.join(ROOT, ".cache", "cover-refresh-touched.txt"), "w", encoding="utf-8", newline="\n").write(
+            "\n".join(sorted(touched)))
+    print("見た目判定: " + (" / ".join(f"{k} {v}" for k, v in n_vis.most_common()) or "なし"))
     print(f"更新{n_upd} / 同一{n_same} / 楽天無し{n_none} / err{n_err} / ★劣化ガードで不採用{n_down} → 対象頁 {len(touched)}")
     if touched:
         print("→ 再生成: python scripts/_promote-bulk-v2.py --only-file .cache/cover-refresh-touched.txt")

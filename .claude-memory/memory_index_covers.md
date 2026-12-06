@@ -18,3 +18,4 @@ metadata:
 - [書影追従が仮.gifで潰す](cover_release_refresh_can_downgrade.md)
 - [書影2ツールの穴](cover_tooling_traps_2026_09.md)
 - [⏳本文頁の書影を縦横比で](cover_sample_page_aspect_todo.md)
+- [書影の見た目判定(12/6実装・同じ絵21%・ロゴjpg検出)](cover_visual_judge_survey.md)
