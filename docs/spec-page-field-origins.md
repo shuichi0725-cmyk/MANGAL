@@ -139,7 +139,7 @@ build_yml の中で edition-overrides の `publisher` を当てた後、canonica
 **問題5. edition-overrides で版を差し替えても publishers[] が古いまま**(要検証)
 publishers の集計(3706行)は override で版を置換する(3727行)**前**にある。canonical では同じ穴を 2026-08-07(鬼平)に直したが、edition-overrides と extra-editions では直していない。editions を置換していて publisher を指定していない override は 464 頁。
 
-**問題6. canonical は既存の「愛蔵版(aizoban)」を無言で消す**(要検証)
+**問題6. canonical は既存の「愛蔵版(aizoban)」を無言で消す**(→ **2026-12-06 測定: 実害0**。canonical 788頁を計測入りで試し組み直し(dry-run)。canonical 直前に愛蔵版を持つ頁は18、その巻のISBNは全部 canonical 後の頁のどこかに残っていた=消えた巻なし。コードの穴は残るので、新しい canonical を書く時は愛蔵版を extra_editions に入れること)
 `apply_edition_canonical` は standard と aizoban の既存版を捨て、seed の `compact_edition` があれば作り直す。canonical 788 本のうち 785 本は compact_edition を持たない。種2 に本物の愛蔵版があった頁では、その版が頁から消えている可能性がある。(docstring には「他版(文庫等)は温存」としか書かれていない)
 
 ### 仕様の不整合(バグではないが規則が割れている)
@@ -190,3 +190,24 @@ dry-run の比較(本番には書いていない):
 各 seed のキー集合と、`data/manga` + `seeds/source-pages` の stem 集合(SRC)、`slug-overrides.yml` の改名表を突き合わせた。
 - 「SRC で引く seed」なのに、キーが「改名後の公開 slug で、SRC stem としては存在しない」 → 届かない
 - 「公開 slug で引く seed(alias なし)」なのに、キーが「改名された SRC stem」 → 届かない
+
+---
+
+## 5. 予約頁の合流経路(第2弾・2026-12-06)
+
+予約頁(`data/seeds/preorder-pages/*.yml`、3,050件中3,034頁がこの経路で書かれる)は種2を通らず、promote の末尾(4927行〜)で seed だけ当てて書き出す。本流と**同じ処理を2か所に書いている**ので、本流にだけ足した処理が予約頁に届かない(コード内コメントで「穴の11件目」まで記録あり)。
+
+### 5.1 seed(キー引き)の到達
+seed-key-reach の全 seed を予約頁の stem/公開slug と突合した。予約経路が当てていない seed で予約頁にキーがあるのは **volume-exclude 2件だけ**(piron-no-himitsu / tange-sazen-tezuka1981)。どちらも「旧頁の全集タブを外す」古い行で、いまの予約頁は全集タブそのもの=**当てると頁が空になる。当てないのが正しい**(seed 側の残骸)。
+
+### 5.2 本流の最終passにあって予約経路に無い処理(実測 = 本番 manga.v2 の予約頁3,034頁・5,060巻)
+
+| 本流の処理 | 予約頁での実害 |
+|---|---|
+| **著者ヨミ充填**(author-yomi.yml で kana 欠けを埋める) | **127頁・179人**がヨミ空(seed にはヨミが在る) |
+| **発売日の精密化**(release-date-fill.jsonl: 年/年月→年月日) | **63頁・70巻**が粗い日付のまま |
+| Kindle ASIN 充填(kindle-asin.jsonl) | 0(収穫がまだ予約ISBNに届いていないだけ=収穫が進むと漏れる) |
+| 特装版是正 / 電子のみの巻 / imprint=版名の除去 / 同名タブ区別 / 日付形式の正規化 | 0 |
+| 年・status・出版社の最終pass(`_final_years_status_publisher`) | 未測定(予約頁は新作で連載中が大半) |
+
+**直し方の提案**: 本流の最終pass(4613〜4800行の「巻ごとの充填」と著者ヨミ)を関数に切り出し、本流と予約経路の両方から呼ぶ。片方だけ直す型(穴の12件目以降)が構造的に消える。
