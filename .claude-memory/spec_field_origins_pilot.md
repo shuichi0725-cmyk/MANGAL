@@ -11,6 +11,6 @@ metadata:
 2026-12-06、ユーザ「仕様書を作ると問題が出るか」→試作。promote本流を読み `docs/spec-page-field-origins.md` に欄ごとの優先順+seedキー約束表+問題10件。
 
 2026-12-06 同日に提案1〜3を実装(promote: `_seed_keys`/`_sget`/`_sin`・alias展開・`_final_years_status_publisher`、検出器 `_audit-seed-key-reach.py`=月次#37)。dry-runで検証済・**本番反映はまだ**(反映して/週次で入る)。
-⏳残り: カムイ外伝の volume-exclude 2件(一度も効いていなかった。効かせると頁のビッグコミックス1-20通しに2・17巻の穴)=ユーザ裁定待ち / SHADOWED 76件の片付け / 問題6(canonicalがaizoban捨て)・7・8・9 未着手。花の慶次v20は別タブに正しく出ており実害ではなかった。
+⏳残り: カムイ外伝の volume-exclude 2件(一度も効いていなかった。効かせると頁のビッグコミックス1-20通しに2・17巻の穴)=ユーザ裁定待ち / SHADOWED 76件の片付け / 問題7・8・9 未着手。12/6: 問題6=dry-run実測で実害0(愛蔵版18頁とも巻は残る)。第2弾=予約頁合流経路(仕様書§5): 本流最終passから漏れ=著者ヨミ127頁179人・発売日精密化63頁70巻(Kindle充填も構造的に漏れ)。⏳最終passを関数化して両経路から呼ぶ案=ユーザGo待ち。★dry-runの出力先 data/manga.dryrun は git追跡=使ったら git checkout で戻す。花の慶次v20は別タブに正しく出ており実害ではなかった。
 **Why:** seedごとにキー(SRC/公開slug)の引き方がばらばらで文書化されていない=改名頁で静かに死ぬ型。
 **How to apply:** 直すなら全slugキーseedを両キーで引く共通関数へ([[edition_overrides_key_is_public_slug]] [[edition_canonical_key_is_src_slug]] [[skill_rule_without_implementation]])。仕様書の続き(予約頁合流経路・索引/ビルド側)は未着手。
