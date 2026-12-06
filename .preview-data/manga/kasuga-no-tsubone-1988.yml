@@ -16,7 +16,7 @@ original_authors:
   role: writer
   kana: ホリカズヒサ
   romaji: horikazuhisa
-publisher: nhk-shuppan-kyokai
+publisher: goma-books
 magazine: null
 demographic: seinen
 genres:
@@ -50,64 +50,6 @@ editions:
     cover_url: null
     release_date: 1989-03
 - type: shinsoban
-  label: アイランド・コミックスprimo select
-  publisher: 不明
-  imprint: アイランド・コミックスprimo select
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784861560385'
-    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8615/86156038.jpg?_ex=300x300
-    release_date: 2005-01
-  - number: 2
-    asin: null
-    isbn13: '9784861560408'
-    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8615/86156040.jpg?_ex=300x300
-    release_date: 2005-02
-- type: shinsoban
-  label: 角川書店版(1988)
-  publisher: 角川書店
-  imprint: 角川書店版(1988)
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784048521550'
-    cover_url: null
-    release_date: 1988-12
-- type: shinsoban
-  label: NHK大河ドラマ・コミック(1989)
-  publisher: 日本放送出版協会
-  imprint: NHK大河ドラマ・コミック
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784140051399'
-    cover_url: null
-    release_date: '1989-01-01'
-    volume_label: 上
-  - number: 2
-    asin: null
-    isbn13: '9784140051405'
-    cover_url: null
-    release_date: '1989-05-01'
-    volume_label: 中
-  - number: 3
-    asin: null
-    isbn13: '9784140051412'
-    cover_url: null
-    release_date: '1989-10-01'
-    volume_label: 下
-- type: deluxe
-  label: Youコミックスデラックス
-  publisher: 不明
-  imprint: Youコミックスデラックス
-  volumes:
-  - number: 0
-    asin: null
-    isbn13: null
-    cover_url: null
-    release_date: '1989-12-06'
-- type: shinsoban
   label: Goma books
   publisher: ゴマブックス
   imprint: Goma books
@@ -118,26 +60,8 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9721/9784777119721.jpg?_ex=300x300
     release_date: 2017-11
     volume_label: 生い立ち編
-- type: shinsoban
-  label: わたなべまさこ名作集
-  publisher: ホーム社
-  imprint: わたなべまさこ名作集
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784834281897'
-    cover_url: null
-    release_date: 1999-04
-  - number: 2
-    asin: null
-    isbn13: '9784834281903'
-    cover_url: null
-    release_date: 1999-06
 publishers:
 - goma-books
-- home-sha
-- kadokawa
-- nhk-shuppan-kyokai
 catch: 山崎の戦いで敗れた明智光秀の部将の娘として生まれたお福は、裏切り者の娘とさげすまれて育つ。のちの春日局の生涯を描く歴史コミック
 genres_provisional: true
 tags:
