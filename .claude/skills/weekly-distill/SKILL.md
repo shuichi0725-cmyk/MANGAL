@@ -104,7 +104,7 @@ npx next build 2>&1 | Out-File .cache\weekly-build.log
 - ★**メモリ不足対策(2026-12-06)**: ①`next.config.ts` の `experimental.cpus`=8(既定15本。env `MANGAL_BUILD_CPUS` で上書き)
   ②全作品の前処理 `manga-bundle.ndjson`(各ワーカーの YAML 全件読込 約3分→約11秒・`loadAllManga` の結果はハッシュ一致で同一を確認)。
   前処理が無い/古い頁は loadData が YAML を読む=**結果は変わらず遅くなるだけ**。3経路(週次ps1・差分反映・機能蒸留)に結線済。
-  ★`.cache/_wkbuild.ps1` は git 管理外。作り直す時はこの2行(node 前処理+MANGAL_MANGA_BUNDLE)を必ず入れる。
+  ★起動ラッパは **`scripts/weekly/_wkbuild.ps1`(git 管理・2026-12-07〜)**。旧 `.cache/_wkbuild.ps1` は使わない(下の「ビルド環境の罠」に起動コマンド)。
   ★初回の週次で「空きメモリの底・ビルド所要・開始直後の300秒超過の数」を前回(12/3: 95,314ルート)と比べて記録する。
 - ★**`NODE_OPTIONS=--max-old-space-size=12288` は必須**(2026-07-27 実害)。 既定のV8ヒープ上限=**約4GB**を
   コンパイル段階で超え、**開始95秒**で `FATAL ERROR: Ineffective mark-compacts near heap limit` →
@@ -200,6 +200,14 @@ python scripts/_weekly-finalize.py
 - ★**①〜③のどれかがFAILならmarkerを書かずabort**(=diff-deployは前回基準のまま安全側)。手動one-liner写経は廃止。
 - 疎通だけ単独で回す時: `python scripts/_prod-smoke.py`(検証練習は `--no-post`)。URL正解はscriptに焼き込み済(索引は**ルート直下**=/data/ではない。2026-07-04誤検証の教訓)。
 
+### 6.5 ★回ごとの記録(2026-12-07〜)
+```
+python scripts/_weekly-record.py      # finalize の後に1回。ログを .cache/weekly-runs/<日付>/ へ写し、数字を docs/weekly-runs.jsonl(git)へ1行
+```
+- 手順1の遅いstep・書影の見た目判定・ビルド所要/コンパイル/ルート数/300秒超過の数・**空きメモリの最小値**・R2 PUT/prune・本文が本当に変わった頁数・smoke を残す。前後1日より古いログは読まない(古い回の数字を混ぜない)。
+- 報告では**前回の行と比べた差**を言う(所要・PUT・空きメモリ)。commit に docs/weekly-runs.jsonl を含める。
+- ★finalize の出力は `.cache/finalize.log` に残すこと(`python scripts/_weekly-finalize.py 2>&1 | tee .cache/finalize.log`)。残さないと smoke が記録されない。
+
 ### 7. 報告
 工程表(ビルド頁数/PUT数/疎通結果)で完了報告。異常は隠さずそのまま。
 - ★対象読者(2026-11-27 ユーザ裁定「たして」): step1 の `demographic-worklist` が出す **「確かさA(食い違い+空)= N 頁」** を報告に1行入れる。
@@ -232,7 +240,15 @@ python scripts/_weekly-finalize.py
 - ★**buildは WMI(Win32_Process.Create)で起こす**(2026-09-15 改訂): ツールのrun_in_backgroundは~10分で親ごとkill。
   **`Start-Process -WindowStyle Hidden` でも足りない** = Claude Code のセッションが落ちると**道連れで死ぬ**
   (同日実踏: 45,635/91,271頁で無音停止・node 0本・`.exit`未書込で22分が無駄に)。WmiPrvSE の子にすれば生き残る:
-  `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\chiba shuichi\code\MANGAL\.cache\_wkbuild.ps1"'; CurrentDirectory='C:\Users\chiba shuichi\code\MANGAL'}`
+  ★**2026-12-07〜 ラッパは git 管理の `scripts/weekly/`**(パスはファイルの場所から決まる=PC移行で書き直さない)。**記録係と本体を2本とも WMI で起こす**(PowerShell):
+  ```
+  $R="C:\Users\chiba shuichi\code\MANGAL"; Remove-Item "$R\.cache\weekly-build.exit","$R\.cache\r2sync.exit" -ErrorAction SilentlyContinue
+  Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$R\scripts\weekly\_memsampler.ps1`" -Log `"$R\.cache\weekly-mem.log`" -StopFile `"$R\.cache\weekly-build.exit`""; CurrentDirectory=$R}
+  Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$R\scripts\weekly\_wkbuild.ps1`""; CurrentDirectory=$R}
+  ```
+  ★記録係(_memsampler)は30秒ごとに空きメモリ・node本数を `.cache/weekly-mem.log` へ書き、`.exit` を見て自分で終わる。
+  ★**WMI 起動の PowerShell の中から Start-Job / Start-Process で子を起こさない**(2026-12-07 試験で2回とも親が返らなくなった=.exit が書かれない)。だから記録係は別起動。
+  ★**ps1 は UTF-8 の BOM 付きで保存する**(Windows PowerShell 5.1 は BOM 無しを Shift-JIS で読み、日本語コメントが化けて次の行を飲み込む。2026-12-07 実踏で param が消えた)。
   ★生死判定= `@(Get-Process node).Count` と `.exit` ファイル(out/manga の枚数は前週残骸が居るので使えない)。[[detached_job_dies_on_session_teardown]]
   ★**起動の前に `.exit` を自分で消す**(`Remove-Item .cache\weekly-build.exit,.cache\r2sync.exit -ErrorAction SilentlyContinue` を
   Invoke-CimMethod と同じコマンドで先に)。ps1 の先頭で消すのを待つと、直後に張った待ちが**前週の EXIT=0 を拾って即「完了」と誤報**する(2026-11-07 実踏)。
@@ -249,11 +265,11 @@ python scripts/_weekly-finalize.py
   `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','"C:\Users\chiba shuichi\code\MANGAL\.cache\_wkbuild.ps1"' -WindowStyle Hidden`
 - ★**ps1ラッパの先頭に `[Console]::OutputEncoding=[System.Text.Encoding]::UTF8` / `$OutputEncoding=同` / `$env:PYTHONUTF8="1"` を置く**
   (2026-09-02実踏: 無いと python の UTF-8 出力を PS がCP932解釈→Out-File で二重変換され日本語ログが読めない。ログを読む側も `PYTHONUTF8=1`+`utf-8-sig`)。
-- **r2-syncも同様にscript file経由でデタッチ**(`.cache\_r2sync.ps1`・同じ引用符埋め込み起動)。PSの`|Out-File`パイプ直渡しは空ログ即死する
+- **r2-syncも同様にscript file経由でデタッチ**(`scripts\weekly\_r2sync.ps1` を同じ形で WMI 起動・`.cache/r2sync.time` に開始/終了)。PSの`|Out-File`パイプ直渡しは空ログ即死する
 - ★**デタッチしたpythonの生死はMSYSのpsでなく`tasklist`で判定**(2026-07-22実害: 隠しウィンドウ起動の
   プロセスをMSYSのpsが間欠的に見失い「終了」と誤検知×2回。`tasklist //FI "IMAGENAME eq python.exe"`
   +10秒後の2段確認が確実。ログ無言でもpythonのCPU時間が伸びていれば稼働中=ハッシュ照合フェーズ)
-- ps1 2本は `.cache/` 置き(C:)。中身のパスはこのPCの絶対パス=PC移行時は書き直す。
+- ps1 は `scripts/weekly/`(git 管理)。中身のパスは `$PSScriptRoot` から決まる=PC移行で書き直さない。
 
 ## ★IndexNow 自動通知 (2026-09-04 ユーザ裁定「自前で直接叩く」)
 - `_r2-sync.py` が差分PUT/prune の頁URLを `.cache/indexnow-pending.json` に積み、`_weekly-finalize.py` が **edge purge 後**に送信(drain)する(Bing/Yandex/Naver 系の即時クロール。Google は読まない=sitemapが正)。
