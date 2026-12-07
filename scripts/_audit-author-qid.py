@@ -52,7 +52,7 @@ def main():
 
     pages = []
     for f in glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml")):
-        d = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        d = yaml.load(open(f, encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}  # ★C版(2026-12-07 全70,287頁で結果一致を確認・週次手順1を短縮)
         q = d.get("wikidata_qid")
         if not q:
             continue

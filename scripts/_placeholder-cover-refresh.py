@@ -88,7 +88,7 @@ def build_queue(since_year: int) -> int:
         if n % 20000 == 0:
             print(f"  … {n}", flush=True)
         try:
-            d = yaml.safe_load(io.open(p, encoding="utf-8"))
+            d = yaml.load(io.open(p, encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))  # ★C版(2026-12-07 全70,287頁で結果一致を確認)
         except Exception:
             continue
         if not isinstance(d, dict):
