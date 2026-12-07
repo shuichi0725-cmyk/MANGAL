@@ -2782,6 +2782,38 @@ def _latest_first_print(yml: dict) -> str:
     return max(per.values()) if per else ""
 
 
+_VOLNUM_OV = None
+
+
+def _apply_volnum_override(o: dict) -> int:
+    """★巻番号 override(data/seeds/volnum-override.yml = isbn13→正番号)を promote の中で当てる(2026-12-07)。
+    叢書の通し番号が巻番号に入った単独本(名香智子 PFコミックス 7巻→1 等)を 1 にする seed。
+    旧=月次 intake の後工程(_apply-volnum-override.py)だけが当てていた = 「反映して」等の promote で
+    頁を作り直すたびに元の番号へ戻っていた(12/6 巻抜け調査で 46頁が戻っていたのを発見)。
+    規則は後工程と同じ: ★同じ版に正番号の巻が既に在れば当てない(恨ミシュラン 1・1・3 型の二重化防止)。"""
+    global _VOLNUM_OV
+    if _VOLNUM_OV is None:
+        p = ROOT / "data" / "seeds" / "volnum-override.yml"
+        raw = ((_yload(p.open(encoding="utf-8")) or {}).get("overrides") or {}) if p.exists() else {}
+        _VOLNUM_OV = {_norm_isbn(str(k)): int(v) for k, v in raw.items() if _norm_isbn(str(k))}
+    n = 0
+    for e in (o.get("editions") or []):
+        vs = e.get("volumes") or []
+        ch = False
+        for v in vs:
+            want = _VOLNUM_OV.get(_norm_isbn(str(v.get("isbn13") or "")))
+            if want is None or v.get("number") == want:
+                continue
+            if any(w is not v and w.get("number") == want for w in vs):
+                continue
+            v["number"] = want
+            ch = True
+            n += 1
+        if ch:
+            vs.sort(key=lambda v: (v.get("number") is None, v.get("number") or 0))
+    return n
+
+
 def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
     """★頁の最終充填(2026-12-06 仕様書§5): 著者ヨミ + 巻ごとの書影/巻説明/Kindle/発売日の正規化・精密化。
     本流と予約頁の合流経路の**両方**から呼ぶ(予約頁は本流を通らない=片方だけ直す穴の12件目を作らない)。
@@ -2789,6 +2821,7 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
     if _st is None:
         _st = {}
     _before = json.dumps(o, ensure_ascii=False, sort_keys=True, default=str)
+    _apply_volnum_override(o)  # ★巻番号 override(叢書番号の単独本→1。2026-12-07 promote へ結線)
     # ★著者ヨミ最終pass(2026-07-04 join漏れ659名/974頁の根治): どの経路で入った著者でも
     #   kana欠け×seed有りなら充填(冪等)。個別経路のenrich漏れを構造的にカバー
     for _ak in ("authors", "original_authors"):
