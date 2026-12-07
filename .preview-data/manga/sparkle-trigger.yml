@@ -1,14 +1,14 @@
-slug: konna-ai-nara-warukunai
-title: こんな愛なら悪くない
-title_kana: コンナアイナラワルクナイ
-title_romaji: konna ai nara warukunai
+slug: sparkle-trigger
+title: スパークルトリガー
+title_kana: スパークルトリガー
+title_romaji: sparkle trigger
 authors:
-- name: 金井桂
+- name: 美山薫子
   role: writer_artist
-  kana: カナイケイ
-publisher: shinshokan
+  kana: ミヤマカオルコ
+publisher: libre
 publishers:
-- shinshokan
+- libre
 year_ended: null
 year_started: 2027
 status: ongoing
@@ -17,17 +17,20 @@ genres: []
 editions:
 - type: standard
   label: 通常版
-  publisher: shinshokan
-  imprint: ディアプラス・コミックス
+  publisher: libre
+  imprint: ''
   volumes:
   - number: 1
     asin: null
-    isbn13: '9784403680991'
+    isbn13: '9784799780893'
     cover_url: null
-    release_date: '2027-02-01'
+    release_date: '2027-01-08'
 _preorder_draft:
   class: new1a
-  added_at: '2026-12-06'
+  added_at: '2026-12-07'
   source: rakuten-preorder
   rakuten_caption: null
   note: 予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与
+  renamed_from:
+  - from: sparkle-torigaa
+    at: '2026-12-08'
