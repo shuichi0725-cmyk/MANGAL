@@ -218,6 +218,12 @@ def main():
             print(open(BUILD_LOG, encoding="utf-8", errors="replace").read()[-1500:])
             sys.exit(6)
         print(f"build OK ({(time.time()-t0)/60:.1f}分)", flush=True)
+        # ★起動ファイル名の安定化(2026-12-07・週次 postbuild と同じ): 意味が同じなら同じ名前=本番の起動ファイルをそのまま参照できる。
+        try:
+            import _stable_runtime_name
+            print(_stable_runtime_name.apply(OUT), flush=True)
+        except Exception as _e:
+            print(f"  WARN 起動ファイル名の安定化 skip({_e})", flush=True)
         # ★データ欠けの番人(2026-09-23): loadData は入力ファイルが無いと「空で続行」する(ビルドは緑)。
         #   その空ページを本番へ PUT すると公開中の面を壊す → 警告が1行でもあれば同期させない。
         missing = [ln.strip() for ln in open(BUILD_LOG, encoding="utf-8", errors="replace")

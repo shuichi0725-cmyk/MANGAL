@@ -49,6 +49,16 @@ def main() -> int:
         print("★abort: out/ が無い = ビルドしていない。手順3(next build)の後に回す")
         return 2
 
+    # 0. ★起動ファイル名の安定化(2026-12-07): webpack-<指紋>.js の指紋が並び順の揺れで毎回変わり、
+    #    全HTMLを R2 に上げ直していた主因。意味が同じなら同じ名前にする(中身は書き換えない・失敗は従来どおり)。
+    #    ★中身ゲート(下の _check-ssr-content)より前 = 書き換えた後の HTML を検査させる。
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import _stable_runtime_name
+        print(_stable_runtime_name.apply(OUT), flush=True)
+    except Exception as e:
+        print(f"  WARN 起動ファイル名の安定化 skip({e}) → 従来どおり(全頁PUTになるだけ)", flush=True)
+
     # 1. sitemap(先に作る = ゲートで落ちても作り直し不要)
     if run("_gen-sitemap.py") != 0:
         print("\n★abort: sitemap生成に失敗。R2同期に進まないこと")

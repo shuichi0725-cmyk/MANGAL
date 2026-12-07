@@ -326,6 +326,12 @@ def main():
     if r.returncode != 0:
         print("★abort: build失敗"); print((r.stdout or "")[-1500:]); print((r.stderr or "")[-800:]); sys.exit(6)
     print("build OK")
+    # ★起動ファイル名の安定化(2026-12-07・週次 postbuild と同じ): 意味が同じなら同じ名前=本番の起動ファイルをそのまま参照できる。
+    try:
+        import _stable_runtime_name
+        print(_stable_runtime_name.apply(OUT), flush=True)
+    except Exception as _e:
+        print(f"  WARN 起動ファイル名の安定化 skip({_e})", flush=True)
 
     # --- 4.5 ★チャンク実測検証(コードドリフト時のみ): 対象頁HTMLが参照する /_next/ 資産が
     #     全て前回同期manifestに在る=本番R2に実在する、を確認。欠け=新チャンク=部分反映不可→abort
