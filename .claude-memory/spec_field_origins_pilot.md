@@ -14,3 +14,5 @@ metadata:
 ⏳残り: カムイ外伝の volume-exclude 2件(一度も効いていなかった。効かせると頁のビッグコミックス1-20通しに2・17巻の穴)=ユーザ裁定待ち / SHADOWED 76件の片付け / 問題7・8・9 未着手。12/6: 問題6=dry-run実測で実害0(愛蔵版18頁とも巻は残る)。第2弾=予約頁合流経路(仕様書§5): 本流最終passから漏れ=著者ヨミ127頁179人・発売日精密化63頁70巻(Kindle充填も構造的に漏れ)。→12/6 Goで `_final_fill_page` に切り出し両経路から呼ぶ形に・141頁反映済(再測定0)。予約経路に status/年の最終passは未適用。★dry-runの出力先 data/manga.dryrun は git追跡=使ったら git checkout で戻す。花の慶次v20は別タブに正しく出ており実害ではなかった。
 **Why:** seedごとにキー(SRC/公開slug)の引き方がばらばらで文書化されていない=改名頁で静かに死ぬ型。
 **How to apply:** 直すなら全slugキーseedを両キーで引く共通関数へ([[edition_overrides_key_is_public_slug]] [[edition_canonical_key_is_src_slug]] [[skill_rule_without_implementation]])。仕様書の続き(予約頁合流経路・索引/ビルド側)は未着手。
+
+**2026-12-07 フル作り直し済み(週次前・ユーザ「おすすめやって」)**: `intake.py --run --stages promote,edisup,special,volnumoverride,coverfill,isbnloss` を `_monthly-distill.py run custom` でデタッチ(14分)。変化334頁(年86/出版社76=最終passの設計どおり・書影 gif→jpg 89・あらすじ10等)・slug変化0・頁数不変。isbnloss の15件=12/6同名別作除去 → isbn-loss-acknowledged へ(1a6234c5ef)。控え `.cache/manga.v2-bak-20261207-prefull`。★Kindle収穫はフルpromote中に頁を読むので STOP→終了後に再起動した。次の週次(全量PUT週)で本番へ。
