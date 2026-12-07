@@ -90,6 +90,7 @@ def main() -> None:
     ap.add_argument("--ahead-months", type=int, default=0,
                     help="発売前の巻も見る: 窓の翌日〜Nか月後の月末(0=見ない)。書影が仮/無しの巻だけ")
     ap.add_argument("--plan", action="store_true", help="対象数だけ出して終わる(楽天に問い合わせない)")
+    ap.add_argument("--no-harvest", action="store_true", help="日次の予約収集を使わず全部 API で聞く(従来の動き)")
     ap.add_argument("--dry", action="store_true", help="楽天に聞いて見た目判定まで行うが seed と touched には書かない(確認用)")
     a = ap.parse_args()
     today = datetime.date.today()
@@ -130,8 +131,23 @@ def main() -> None:
                 targets.append((stem, isbn, cur))
     print(f"対象巻(発売{lo}〜{hi}): {len(targets) - n_ahead}"
           + (f" + 発売前(〜{ahead_hi}・書影が仮/無し): {n_ahead}" if ahead_hi else ""), flush=True)
+    # ★日次の予約収集を使い回す(2026-12-07): 日次蒸留の _rakuten-preorder-harvest.py は毎朝、同じ楽天Books API の
+    #   largeImageUrl を当月〜未来の本について取ってくる。収集が36時間以内なら、そこに在るISBNは問い合わせを省く
+    #   (判定の規則は同じ。古い/無い時は全部 API = 従来どおり)。収集に書影が無い本(cover=null)は API で聞き直す。
+    harv = {}
+    hp = os.path.join(ROOT, ".cache", "preorders", "preorders-latest-full.jsonl")
+    if not a.no_harvest and os.path.exists(hp) and time.time() - os.path.getmtime(hp) < 36 * 3600:
+        for ln in io.open(hp, encoding="utf-8"):
+            try:
+                o = json.loads(ln)
+            except Exception:
+                continue
+            if o.get("isbn") and o.get("cover"):
+                harv[str(o["isbn"])] = o["cover"]
+    n_harv_plan = sum(1 for _s, ib, _c in targets if ib in harv)
+    print(f"日次の予約収集で済む巻: {n_harv_plan}" + ("" if harv else "(収集が無い/36時間より古い=全部 API)"), flush=True)
     if a.plan:
-        print(f"(--plan: 楽天照会 約{len(targets) * 1.3 / 60:.0f}分の見込み・ここで終了)")
+        print(f"(--plan: 楽天照会 約{(len(targets) - n_harv_plan) * 1.3 / 60:.0f}分の見込み・ここで終了)")
         return
     if a.limit:
         targets = targets[: a.limit]
@@ -142,18 +158,24 @@ def main() -> None:
     n_vis = Counter()  # ★見た目判定の内訳
     touched = set()
     n_upd = n_same = n_none = n_err = n_down = 0
+    n_harv = 0
     for i, (stem, isbn, cur) in enumerate(targets):
-        try:
-            items = _LK.rakuten_live_retry(env, isbn=isbn)
-        except Exception:
-            n_err += 1
-            continue
-        live = ""
-        for it in items or []:
-            d = it.get("Item") or it
-            live = d.get("largeImageUrl") or d.get("mediumImageUrl") or ""
-            if live:
-                break
+        from_harvest = isbn in harv
+        if from_harvest:
+            live = harv[isbn]
+            n_harv += 1
+        else:
+            try:
+                items = _LK.rakuten_live_retry(env, isbn=isbn)
+            except Exception:
+                n_err += 1
+                continue
+            live = ""
+            for it in items or []:
+                d = it.get("Item") or it
+                live = d.get("largeImageUrl") or d.get("mediumImageUrl") or ""
+                if live:
+                    break
         if not live or "noimage" in live:
             n_none += 1
         elif live.split("?")[0] == cur.split("?")[0]:
@@ -193,7 +215,9 @@ def main() -> None:
                 n_upd += 1
         if (i + 1) % 200 == 0:
             print(f"  {i + 1}/{len(targets)} 更新{n_upd}", flush=True)
-        time.sleep(1.3)
+        if not from_harvest:
+            time.sleep(1.3)  # 楽天APIの間隔(収集から引いた巻は問い合わせていないので待たない)
+    print(f"日次の予約収集から: {n_harv} 巻(楽天への問い合わせを省略)")
     if not a.dry:
         io.open(os.path.join(ROOT, ".cache", "cover-refresh-touched.txt"), "w", encoding="utf-8", newline="\n").write(
             "\n".join(sorted(touched)))

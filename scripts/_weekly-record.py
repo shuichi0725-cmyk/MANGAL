@@ -73,6 +73,8 @@ def collect():
         r["step1_slowest"] = sorted(steps.items(), key=lambda x: -x[1])[:5]
         m = re.search(r"更新(\d+) / 同一(\d+) / 楽天無し(\d+)", s1)
         r["cover_refresh"] = {"updated": int(m.group(1)), "same": int(m.group(2)), "none": int(m.group(3))} if m else None
+        m = re.search(r"日次の予約収集から: (\d+) 巻", s1)
+        r["cover_from_harvest"] = int(m.group(1)) if m else None
         m = re.search(r"見た目判定: (.+)", s1)
         r["cover_visual"] = m.group(1).strip() if m else None
     # ビルド
