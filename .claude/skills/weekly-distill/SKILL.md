@@ -23,6 +23,9 @@ description: 週次蒸留=本番フルビルド+R2フルアップ。トリガー
 
 ## 手順
 
+★**現在地は `python scripts/_weekly-status.py`**(2026-12-07〜・読み取り専用)。各工程の終わった印(ログ・.exit・marker)を時刻順に見て、
+表と「次のコマンド」を出す。再開時・待ちから戻った時はまずこれ。★preflight/postbuild/finalize は `| tee .cache/<名>.log` で残す(印になる)。
+
 ### 1. 事前再生成 (= stale生成物クラスを全部焼き直す。★2026-08-26 ラッパ化)
 ```
 python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 1。--from <step>で再開・--listで計画)
@@ -66,7 +69,7 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
 
 ### 2. ★preflight (= 2026-07-10 script化。手動チェックリスト全廃)
 ```
-python scripts/_weekly-preflight.py --fix     # FAILが1つでもあればビルド開始禁止(exit 1)
+python scripts/_weekly-preflight.py --fix 2>&1 | tee .cache/preflight.log     # FAILが1つでもあればビルド開始禁止(exit 1)
 ```
 - 内蔵: コード未コミット検査(2026-07-04実害)/timeout=300/D:空き20GB+/out・.next junction再作成(★実体dirは絶対に自動削除しない=中身有りは手動退避を指示)/staging junction+masters6+索引3本の同期/生成物鮮度WARN。
 - ★ISBN消失FAIL(理由なしN件)の標準対応(2026-08-31確立): 1件ずつ調べる前に**機械帰属**=
@@ -128,7 +131,7 @@ npx next build 2>&1 | Out-File .cache\weekly-build.log
 
 ### 3.5 ★ビルド後・sync前の一式 (sitemap生成 + 配信HTMLの中身ゲート)
 ```
-python scripts/_weekly-postbuild.py
+python scripts/_weekly-postbuild.py 2>&1 | tee .cache/postbuild.log
 ```
 - ①`_gen-sitemap.py`(out/ に sitemap.xml+分割を書く=syncが拾う。SEO②)
   → ②`_check-ssr-content.py`(**これから上げる実物**が空でないかを見る最後の関門)。
@@ -194,7 +197,7 @@ python scripts/_deploy-worker.py
 
 ### 5+6. ★finalize (= 2026-07-10 script化+2026-08-26 締め残務を全部内蔵)
 ```
-python scripts/_weekly-finalize.py
+python scripts/_weekly-finalize.py 2>&1 | tee .cache/finalize.log
 ```
 - 内蔵順序: ①ビルド完了判定(log『✓ Exporting』+out/manga≥120k枚) → ②sitemap存在 → ③疎通確認(`_prod-smoke.py`=主要頁200/索引ルート直下+5MBガード/¥非含有/**301追跡**/contact POST) → ③.5 **prune実証+台帳自動消し込み**(pending slugが本番200なら**abort**=prune忘れ検出) → ③.7 **edge purge自動実行**(索引4本+data+calendar) → ④marker更新 → ⑤`_init-pages-manifest.py` → ⑥ **isbn-loss --snapshot**。
 - ★**①〜③のどれかがFAILならmarkerを書かずabort**(=diff-deployは前回基準のまま安全側)。手動one-liner写経は廃止。
