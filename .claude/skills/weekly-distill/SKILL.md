@@ -136,6 +136,10 @@ npx next build 2>&1 | Out-File .cache\weekly-build.log
 ```
 set -o pipefail; python scripts/_weekly-postbuild.py 2>&1 | tee .cache/postbuild.log
 ```
+- ⓪★**起動ファイル名の安定化**(2026-12-07〜 `_stable_runtime_name.py`): `webpack-<指紋>.js` の指紋が中の番号の並び順の揺れで毎回変わり、
+  **コード無変更でも全HTML(約9.5万)を R2 に上げ直していた主因**。並び順を揃えた中身の指紋で名前を付け直し HTML の参照を書き換える(中身は書き換えない)。
+  log に `起動ファイル名: webpack-A → webpack-B(HTML N 件…)` が出る。★**導入後の最初の週次だけは全頁PUT**(名前が初めて変わるため)= 正常。
+  2回目以降は「本文が変わった頁+共通部品を変えた週」だけになる見込み = `_r2-sync.py --dry --prune` の PUT 数で事前に確かめる。差分反映・機能蒸留にも同じ処理を結線済。
 - ①`_gen-sitemap.py`(out/ に sitemap.xml+分割を書く=syncが拾う。SEO②)
   → ②`_check-ssr-content.py`(**これから上げる実物**が空でないかを見る最後の関門)。
 - ★**exit 1 なら手順4(R2同期)に進まない**。中身が空の頁をそのまま配信することになる。
