@@ -297,3 +297,18 @@
 {"isbn13": "9784770041425", "slug_at_loss": "chrome-kidoutai", "reason": "講談社インターナショナル Kodansha bilingual comics(対訳版)。canonical の主版を原本KCデラックス1/1.5/2巻に戻し対訳版を外す裁定(ユーザ指摘: 検索カードに対訳版の1巻) = 意図した減少 (b1f34a573/反映7e3e82d48)", "commit": "b1f34a573", "at": "2026-10-04"}
 {"isbn13": "9784065230572", "slug_at_loss": "chou-ka-han-ka", "reason": "蝶か犯か4巻の特装版(プレミアムKC)。MADB が4巻をこの特装版ISBNだけで standard 登録 → 版種だけ統合+特装版是正で 通常版4巻(9784065225202・KCデラックス)の variants(別装丁)として同頁に在る = 巻の isbn13 欄から外れただけで頁からは消えていない (305a2ae61)", "commit": "305a2ae61", "at": "2026-10-20"}
 {"isbn13": "9784864425179", "slug_at_loss": "blue-sky-complex", "reason": "ブルースカイコンプレックス10の位置に入っていたファンブックを通常版へ是正(特装版seed是正・掲載scope外=ファンブック)", "commit": "11102cf3df", "at": "2026-11-26"}
+{"isbn13": "9784010234617", "slug_at_loss": "seton-doubutsuki", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784063335477", "slug_at_loss": "heroes", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784092966031", "slug_at_loss": "seton-doubutsuki", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784778104207", "slug_at_loss": "angel", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784845848454", "slug_at_loss": "sanada-juuyuushi", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784894862173", "slug_at_loss": "peace-mashuko", "reason": "canonicalの同名別作を除去(12/6・楽天+NDL著者が頁著者と重ならないタブ)。別作品=新規登録候補として記憶 split_mix_followup_2026_12_06 に控え", "commit": "dc060f58a0", "at": "2026-12-07"}
+{"isbn13": "9784048521550", "slug_at_loss": "kasuga-no-tsubone-1988", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784434040108", "slug_at_loss": "shinsengumi", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784834281897", "slug_at_loss": "kasuga-no-tsubone-1988", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784834281903", "slug_at_loss": "kasuga-no-tsubone-1988", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784861560385", "slug_at_loss": "kasuga-no-tsubone-1988", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784861560408", "slug_at_loss": "kasuga-no-tsubone-1988", "reason": "春日局・新選組の残りの同名別作タブを除去(12/6)。別作家の同名作品=頁の作品ではない", "commit": "c33db4e233", "at": "2026-12-07"}
+{"isbn13": "9784063774948", "slug_at_loss": "ultra-seven", "reason": "ウルトラセブン2頁を作画者別に分離・別作品(あきやま耕輝版/講談社テレビコミックス)を外す(12/6・NDL全件データで著者確認)", "commit": "10e631e3a2", "at": "2026-12-07"}
+{"isbn13": "9784063774955", "slug_at_loss": "ultra-seven", "reason": "ウルトラセブン2頁を作画者別に分離・別作品(あきやま耕輝版/講談社テレビコミックス)を外す(12/6・NDL全件データで著者確認)", "commit": "10e631e3a2", "at": "2026-12-07"}
+{"isbn13": "9784871203241", "slug_at_loss": "ultra-seven", "reason": "ウルトラセブン2頁を作画者別に分離・別作品(あきやま耕輝版/講談社テレビコミックス)を外す(12/6・NDL全件データで著者確認)", "commit": "10e631e3a2", "at": "2026-12-07"}
