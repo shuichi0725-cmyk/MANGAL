@@ -92,7 +92,7 @@
 - [版/刷タブ・在庫・電子割引](version_tabs_stock_ebook.md)
 - [うる星=版/巻/刷タブ規則](urusei_version_display_rules.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
-- [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(名前固定で解消を実験確認・本番化は裁定待ち)](r2_full_put_cause_webpack_runtime.md)
+- [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式を3経路に実装・次の週次=初回全量→その次で確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
