@@ -92,6 +92,7 @@
 - [版/刷タブ・在庫・電子割引](version_tabs_stock_ebook.md)
 - [うる星=版/巻/刷タブ規則](urusei_version_display_rules.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
+- [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
 - [⏳連載誌の残り(根拠台帳・11/7に5,152頁+11/14に350頁是正・保留は実質約700=1件ずつ)](magazine_corrections_mechanism.md)
