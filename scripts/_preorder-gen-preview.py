@@ -158,6 +158,7 @@ def _old_strip_vol_disp(t):
 
 # ★2026-07-09 全面作り直し: 整形は _preorder_draft_lib に一本化(副題分離/kana=楽天のみ捏造hold/pykakasi slug/@COMIC/英語保持)
 from _preorder_draft_lib import strip_kana_known_vol as _strip_kana_known_vol
+from _preorder_draft_lib import kana_is_title_copy as _kana_copy
 from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec
 from _preorder_draft_lib import new_work_hold_reason as _new_hold
 # ★上下巻ペアの1頁統合(2026-09-04 ひみつー佐世保事件型)。skill A2-2 の規定だが実装が無く、
@@ -287,6 +288,8 @@ for klass, r in targets:
         holds.append((klass, isbn, raw_title, "(仮)題未確定")); continue
     title = base
     kana = _clean_kana(r.get("titleKana"), subtitle, base)        # 楽天ヨミのみ・捏造(漢字/汚染)はNone=hold。base=長題32字誤hold回避
+    if _kana_copy(r.get("titleKana"), raw_title):                 # ★ヨミ欄=ラテン混じり題の写し(2026-12-08)=ヨミ無し扱い
+        kana = None
     # ★巻番号が既知の時だけ末尾巻数読みを剥がす(2026-09-14 聖弁護士…バツ「イチ」型)。題の読み自体が
     #   その尾で終わる場合(ケンイチ型)は触らない。
     # ★題から末尾の裸数字を剥がした時は、その数字を巻番号としてヨミ尾も剥がす(2026-10-13 「BRAIN ALIVE　1」→

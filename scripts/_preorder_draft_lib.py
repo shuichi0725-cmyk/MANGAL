@@ -706,3 +706,17 @@ def make_slug(base, kana_raw=None, existing=None):
     if existing is not None and slug in existing:
         return None                             # 衝突=hold(-2026で誤魔化さない)
     return slug
+
+
+def kana_is_title_copy(title_kana, title) -> bool:
+    """★楽天がヨミ欄に題をそのまま写しただけ(=ヨミ未登録)かつ題にラテン文字がある(2026-12-08 新設)。
+    Duel Masters Pure PLAY’S / デュエル・マスターズGT3 Glitch of The Twin / からぴちタウンへGO！！ のヨミが
+    題の写し(ラテン混じり)のまま clean_kana を素通りし、読みとして頁に入りかけた。
+    漢字の写しは clean_kana が既に落とす。カナだけの写し(スパークルトリガー)は正しい読みなので対象外。
+    → True なら hold(NDL照合キューで後から確定)。楽天予約2,917件で発火7件。"""
+    if not title_kana or not title:
+        return False
+    def _n(s):
+        return re.sub(r"[\s　]+", "", unicodedata.normalize("NFKC", str(s)))
+    k, t = _n(title_kana), _n(title)
+    return k == t and bool(re.search(r"[A-Za-z]", t))

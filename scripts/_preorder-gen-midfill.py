@@ -157,6 +157,7 @@ def _old_strip_vol_disp(t):
 
 # ★2026-07-09 整形は _preorder_draft_lib に一本化(gen-previewと同じ規律=捏造回避)
 from _preorder_draft_lib import strip_kana_known_vol as _strip_kana_known_vol
+from _preorder_draft_lib import kana_is_title_copy as _kana_copy
 from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec
 # ★既に他のドラフトの巻として入ったISBNは作らない(2026-10-03: gen-preview が同時発売の2巻以降を
 #   1巻の新作頁へ取り込むようにした= 同じ巻から2つ目の頁を作らないためのガード)。
@@ -186,6 +187,8 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
         holds.append((r.get("isbn"), r.get("title"), "(仮)題未確定")); continue
     title = _bt
     kana = _clean_kana(r.get("titleKana"), _sub, _bt)            # 楽天ヨミのみ・捏造(漢字/汚染)はNone=hold。base=長題32字誤hold回避
+    if _kana_copy(r.get("titleKana"), r.get("title")):           # ★ヨミ欄=ラテン混じり題の写し(2026-12-08)=ヨミ無し扱い
+        kana = None
     # ★巻番号が既知の時だけ末尾巻数読みを剥がす(2026-09-14 聖弁護士…バツ「イチ」型)。
     kana = _strip_kana_known_vol(kana, r.get("_vol"), None, _bt)
     ym = r.get("ym")
