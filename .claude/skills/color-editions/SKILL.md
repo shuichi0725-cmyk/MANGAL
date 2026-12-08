@@ -20,6 +20,7 @@ description: カラー版して/カラー版続けて=電子カラー版柱(Kobo
 1. python scripts/_kobo-color-harvest.py     # ★全量版(2026-08-03): {カラー版,フルカラー}×ジャンル再帰分割×多ソートunion(全上書き)
 1b. python scripts/_kobo-color-harvest.py --delta   # 差分(新着だけ追記・数分)=アイドル運転の柱⑪
 2. python scripts/_color-editions-build.py   # 束ね→本番照合→seed+public JSON+unmatched TSV ★表示復活=GO必須(上記)
+   ★2026-12-08〜 **週次手順1(_weekly-step1.py の step color-editions)が毎週自動で回す**(ユーザ依頼「週次で自動で増やしたい」)。一覧/ホームのコーナーだけが増える。頁の帯(ColorEditionNote)はマウント除去のまま。試し読み版(【…超試し読み】)はノイズ除外に追加済
 3. python scripts/_color-tameshiyomi.py --limit 30   # BookLive title_id収集(③試し読み・resumable)
 4. (3の後) 2を再実行 → JSON の b に結線
 5. commit+push(テスト環境)。本番=機能蒸留 or 週次(public/data/color-editions.json + チャンク)

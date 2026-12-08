@@ -29,7 +29,7 @@ PUB = ROOT / "public" / "data" / "color-editions.json"
 TAME = ROOT / "data" / "seeds" / "color-tameshiyomi.jsonl"
 UNMATCHED = ROOT / "docs" / "production-diagnostics" / "color-editions-unmatched.tsv"
 
-NOISE = re.compile(r"分冊|単話|話売|合本|セット|巻セット|【期間限定|お試し|無料|よりぬき|傑作選|特別編集")
+NOISE = re.compile(r"分冊|単話|話売|合本|セット|巻セット|【期間限定|お試し|試し読み|無料|よりぬき|傑作選|特別編集")
 COLOR_MARK = re.compile(r"[【\[（(［]?\s*(?:デジタル)?(?:フル|完全|オール|セミ|総)?カラー版\s*[】\])）］]?")
 # ★「フルカラー」等の版なし表記(2026-08-13): harvest側は検索語に入っていたのに本判定が
 #   「カラー版」substringのみで4,705冊/511群を丸ごと捨てていた。括弧付き【フルカラー】/(フルカラー)

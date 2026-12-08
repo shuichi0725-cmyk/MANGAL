@@ -101,6 +101,11 @@ STEPS = [
     #   入力 = 本番索引の themes + AniList dump + data/seeds/element-hidden.json + anilist-related-tags.json(関連作の引き継ぎ)。
     ("compass-hidden",    ["_build-compass-hidden.py"],
      "羅針盤の隠し要素 public/data/compass-hidden.v1.json(~15秒・モデル不使用。★索引から導出=list-indexの後)"),
+    # ★2026-12-08 ユーザ依頼「カラー版を週次で自動で増やしたい」: 旧 = 8/13 以降 build 未実行で、アイドル⑪の収集が本番に届かなかった。
+    #   入力 = .cache/kobo-color-raw.jsonl(⑪)+ 本番索引(manga-list-index/alt-index)。出力 = public/data/color-editions.json(一覧/ホームのコーナー)
+    #   + data/seeds/color-editions.yml + unmatched TSV。★頁のカラー版帯(ColorEditionNote)はマウント除去のまま=頁表示は増えない。
+    ("color-editions",    ["_color-editions-build.py"],
+     "カラー版一覧/ホームのコーナー(アイドル⑪の収集を本番頁と照合 ~数秒・★索引から導出=list-indexの後)"),
 ]
 
 # ★BookLive停止札(2026-08-31): 規制中はBookLive宛stepを自動skipして週次を完走させる。
