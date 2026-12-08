@@ -22,3 +22,5 @@ metadata:
 実験で組1・組2とも2ビルドが同じ名前 webpack-2362cfe208911d09.js → 頁1,259 全同一・ブラウザ遷移エラー0。結線 = `_weekly-postbuild.py` の最初・`_deploy-differential.py` と `_deploy-feature.py` の build OK 直後。
 見込み: 導入後2回目の週次から PUT ≒ 本文が変わった頁×2(12/3 なら約1.8万)+共通部品を変えた週だけ全量。日次で本番に出しても無料枠(月100万)に収まる計算。
 実験用 worktree(C:\Users\chiba shuichi\code\mangal-exp と -out / -data / -run*.ps1 / -patch.py)は不要になったら `git worktree remove` で消す。
+
+**12/9 週次(導入後初回・CODE週)**: 起動ファイル名 webpack-73346cb905dc5afc.js → webpack-451b3137c6b0b2c3.js(HTML 95,380件書換え=想定どおりの初回全量)。R2 PUT **109,948**(12/3 は 190,735)・本文が変わった頁 14,456・ビルド56.5分・空きメモリ底5.9GB。⏳次の週次で PUT が「本文が変わった頁×2」程度に落ちるか確認。
