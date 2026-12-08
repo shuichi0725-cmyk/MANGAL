@@ -16,6 +16,12 @@
   python scripts/_ndl-oai-delta.py            # 取得だけ(all.jsonl.gz は触らない)
   python scripts/_ndl-oai-delta.py --merge    # 取得してから all.jsonl.gz に合流
   python scripts/_ndl-oai-delta.py --merge-only <delta.jsonl.gz>
+  python scripts/_ndl-oai-delta.py --merge --min-hours 20   # ★アイドル運転の柱⑫(2026-12-08〜)
+アイドル運転向け(2026-12-08):
+  ・開始時刻は set ごとの続き(delta/cursor.json)。合流が済んだ set だけ進める=途中で429中断しても取りこぼさない
+  ・前回成功から --min-hours 経っていなければ何もせず終了(再起動を繰り返しても叩きすぎない)
+  ・二重起動はロック(delta/.lock)で後発が即終了(exit 3) / 連続429は exit 2(次の手すきで同コマンド)
+  ・all.jsonl.gz の控え(.bak-*)は新しい2本だけ残す(1本55MB)
 利用条件: NDLサーチAPIの利用条件に従う。並走させない(_rate_gate で他のNDL道具と間隔を共有)。
 """
 import argparse
@@ -47,6 +53,45 @@ ALL = os.path.join(CACHE, "all.jsonl.gz")
 DELTA = os.path.join(CACHE, "delta")
 BASE = "https://ndlsearch.ndl.go.jp/api/oaipmh"
 UA = "MANGAL-ndl-dump/1.0"
+CURSOR = os.path.join(DELTA, "cursor.json")
+LOCK = os.path.join(DELTA, ".lock")
+KEEP_BAK = 2
+
+
+def load_cursor():
+    try:
+        return json.load(open(CURSOR, encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def save_cursor(c):
+    os.makedirs(DELTA, exist_ok=True)
+    tmp = CURSOR + ".tmp"
+    json.dump(c, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.replace(tmp, CURSOR)
+
+
+def take_lock():
+    os.makedirs(DELTA, exist_ok=True)
+    try:
+        if time.time() - os.path.getmtime(LOCK) > 12 * 3600:   # 12時間超=落ちた残骸
+            os.remove(LOCK)
+    except FileNotFoundError:
+        pass
+    try:
+        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        print("使用中(別の _ndl-oai-delta が走っている)= 何もせず終了")
+        sys.exit(3)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+
+
+def prune_bak():
+    baks = sorted(f for f in os.listdir(CACHE) if f.startswith("all.jsonl.gz.bak-"))
+    for f in baks[:-KEEP_BAK]:
+        os.remove(os.path.join(CACHE, f))
 
 
 def _assert_c(p):
@@ -79,7 +124,8 @@ def fetch(params):
                 raise
         except (urllib.error.URLError, TimeoutError):
             pass
-    raise SystemExit("★NDL が4回続けて 429/失敗 = 中断(時間を置いて同じコマンドで最初から)")
+    print("★NDL が4回続けて 429/失敗 = 中断(次の手すきで同じコマンド=合流済みの set の続きから)", flush=True)
+    sys.exit(2)
 
 
 def harvest(frm, until, oai_set):
@@ -162,6 +208,7 @@ def merge(delta_path):
         for line in new.values():
             dst.write(line)
     os.replace(tmp, ALL)
+    prune_bak()
     print(f"合流: 元{n_old} / 置換(更新){n_rep} / 新規{len(new)} / 削除{n_rm} → {ALL}(元は {os.path.basename(bak)})")
 
 
@@ -170,20 +217,42 @@ def main():
     ap.add_argument("--from", dest="frm")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--merge-only")
+    ap.add_argument("--min-hours", type=float, default=0,
+                    help="前回成功(cursor)からこの時間たっていなければ何もしない(アイドル運転用)")
     ap.add_argument("--sets", default="iss-ndl-opac-national,iss-ndl-opac-inprocess",
                     help="OAI set(既定=全国書誌+整理中)。set無しの窓は論文・記事込みで1か月220万件=使えない")
     a = ap.parse_args()
     if a.merge_only:
         merge(a.merge_only)
         return
-    frm = a.frm or max_datestamp()
-    until = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    print(f"OAI-PMH 差分: {frm} → {until}", flush=True)
-    for s in a.sets.split(","):
-        print(f"== set {s}", flush=True)
-        out = harvest(frm, until, s)
-        if a.merge:
-            merge(out)
+    take_lock()
+    try:
+        cur = load_cursor()
+        now = datetime.datetime.now(datetime.timezone.utc)
+        until = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        sets = a.sets.split(",")
+        if a.min_hours and not a.frm and all(s in cur for s in sets):
+            last = min(datetime.datetime.strptime(cur[s], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+                       for s in sets)
+            h = (now - last).total_seconds() / 3600
+            if h < a.min_hours:
+                print(f"前回から {h:.1f} 時間(< {a.min_hours:g})= 今回は取らない")
+                return
+        base = None
+        for s in sets:
+            frm = a.frm or cur.get(s) or base or (base := max_datestamp())
+            print(f"== set {s}  OAI-PMH 差分: {frm} → {until}", flush=True)
+            out = harvest(frm, until, s)
+            if a.merge:
+                merge(out)
+                cur[s] = until
+                save_cursor(cur)
+        print("済: " + " / ".join(f"{s}→{cur.get(s, '(未合流)')}" for s in sets))
+    finally:
+        try:
+            os.remove(LOCK)
+        except FileNotFoundError:
+            pass
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 ---
 name: idle-run
-description: アイドル運転して=手すき時間の常設柱(試し読みexpand+ヨミ照合+完結判定+素材ハーベスト+AniList鮮度+巻説明recheck)をbackground起動。Geminiジャンル検品は幻覚多で退役(2026-07-20)。「やめて」で即停止・同語で再開。Sonnet運転前提
+description: アイドル運転して=手すき時間の常設柱(試し読みexpand+ヨミ照合+完結判定+素材ハーベスト+AniList鮮度+巻説明recheck+NDL差分足し)をbackground起動。Geminiジャンル検品は幻覚多で退役(2026-07-20)。「やめて」で即停止・同語で再開。Sonnet運転前提
 ---
 
 # アイドル運転 (= トリガー「アイドル運転して」/ 停止「やめて」。2026-07-14 ユーザ設計、07-15 柱を更新)
@@ -21,6 +21,7 @@ python scripts/_kana-digit-harvest.py --limit 30   # ⑧数字kana素材(フリ�
 python scripts/_check-recent-ongoing-volumes.py --limit 200   # ⑨続巻逆照合(連載中頁→楽天題検索。★2026-08-05巻抜け教訓4点移植済=剥き題/truncatedプローブ/帯救済/near記録。★2026-08-29「原作者名義のみ=原作小説」ゲート追加=帯救済の穴を封鎖。★2026-09-02: 例外時は結果行を書かない(旧=空trailで「既済」固定)/連続429=exit 2)
 python scripts/_placeholder-cover-refresh.py --all   # ⑩仮書影→実物の差し替え(★--all=queueが尽きるまで自走・再起動不要 2026-08-04。詳細=skill placeholder-cover-refresh)
 python scripts/_kobo-color-harvest.py --delta   # ⑪カラー版差分(Kobo新着だけ追記・数分で自然停止・詳細=skill color-editions)
+python scripts/_ndl-oai-delta.py --merge --min-hours 20   # ⑬NDL全件データの差分足し(OAI-PMH・1日1回まで・数分で自然停止・下記)
 ```
 
 ## ★★ 柱①(BookLive試し読み)は 2026-08-29 に規制事故を起こした = 触る前に必読
@@ -94,7 +95,14 @@ python scripts/_kobo-color-harvest.py --delta   # ⑪カラー版差分(Kobo新�
 - ③を無限ループ化しない(上記=NDL未収載の再照会浪費)
 
 ## セット構成 (= 将来増やせる)
-現在: ①試し読みexpand消化 ③NDLヨミ照合(1パス) ④完結判定 ⑤素材ハーベスト ⑥AniList鮮度維持+アニメ化フラグ差分(後段) ⑦巻説明recheck ⑧数字kana素材 ⑨続巻逆照合 ⑩仮書影差し替え ⑪カラー版差分
+現在: ①試し読みexpand消化 ③NDLヨミ照合(1パス) ④完結判定 ⑤素材ハーベスト ⑥AniList鮮度維持+アニメ化フラグ差分(後段) ⑦巻説明recheck ⑧数字kana素材 ⑨続巻逆照合 ⑩仮書影差し替え ⑪カラー版差分 ⑬NDL差分足し
+⑬**NDL全件データの差分足し**(=`_ndl-oai-delta.py` 2026-12-08柱化。ユーザ裁定「NDLダウンロードの仕組みをアイドル運転に」):
+  全件ファイル(月1・約26,400本・約23時間)を取り直す代わりに、OAI-PMH(set=全国書誌+整理中)で前回からの新規・更新だけを取り
+  `.cache/ndl-dump/all.jsonl.gz`(C:)へ合流する。★D: は使わない(置き場チェック内蔵)。
+  ・続き = set ごとのカーソル `.cache/ndl-dump/delta/cursor.json`(合流が済んだ set だけ進む=途中で止まっても取りこぼさない)
+  ・`--min-hours 20` = 前回から20時間未満なら何もせず即終了(exit 0)=手すきごとに再起動して構わない。1日分は約1,700件取得・約100件合流・数分
+  ・二重起動=後発が「使用中」で exit 3 / 連続429 = exit 2(待たずに他の柱へ。次の手すきで同コマンド)。③と同じ NDL ゲート(_rate_gate "ndl" 1.3秒)で直列化=並走可
+  ・控え(all.jsonl.gz.bak-*)は新しい2本だけ残す。全部 .cache = commit 不要。★set を外すと論文込みで月220万件=外さない
 (⑫JPROハーベスト=**同日退役** 2026-08-05 ユーザ裁定: 一括収穫→一括判定では偽穴・版取り違えを裁き切れず、
   成果は毎回Opusのper-case検死で出た。以後JPROは**Opusの検死道具**=skill jpro-harvest の per-case流を参照。
   収穫済み198slug分の素材=data/seeds/jpro-harvest.jsonl は温存・再収穫はしない)

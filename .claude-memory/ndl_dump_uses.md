@@ -1,6 +1,6 @@
 ---
 name: ndl-dump-uses
-description: NDL全件データ(OAI-PMH 2026-11-07版・D:\NDL 元26,408本/抜き出し .cache/ndl-dump/all.jsonl.gz 326k件)の使い道と 2026-11-25 の実施結果
+description: NDL全件データ(OAI-PMH 2026-11-07版・D:\NDL 元26,408本/抜き出し .cache/ndl-dump/all.jsonl.gz 326k件)の使い道と 2026-11-25 の実施結果(12/8〜OAI差分はアイドル柱⑬で毎日自動)
 metadata:
   type: project
 ---
@@ -29,3 +29,8 @@ NDL 全件ダウンロード(`scripts/_ndl-dump-extract.py`)= opensearch の 429
 - 11/06→12/07 の結果: 残す 1,321(全国書誌 ISBN一致858+漫画249・整理中 214)→ all.jsonl.gz 326,217→327,302(更新236・新規1,085)・最大 datestamp 2026-12-04。元は all.jsonl.gz.bak-20261208-011502。
 - 整理中の行も題ヨミ・年月あり。全国書誌に移る時は別 id で来る(重なり0)。次回は引数なしで前回の最大 datestamp から続く。
 - ★抜き出し道具 `_ndl-dump-extract.py` の元ファイル保管先は既定 D:/NDL のまま(全件を取り直す時は保管の要否をユーザに確認)。
+
+**2026-12-08 アイドル運転の柱⑬に組込**(ユーザ「今後はndlダウンロードの仕組みをアイドル運転に入れたい」): `python scripts/_ndl-oai-delta.py --merge --min-hours 20`。
+set ごとのカーソル `.cache/ndl-dump/delta/cursor.json`(合流済み set だけ進む)/ 20時間未満は即終了 / ロックで二重起動 exit 3 / 連続429 exit 2 / 控えは新しい2本だけ。
+初回の柱運転(12/07 15:42→12/08 05:00)= 取得1,700件・合流108件(全国書誌44+整理中64)・数分。all.jsonl.gz=327,410件。
+★注意: `_ndl-author-roles.py scan-dump` は extract/*.jsonl.gz を読む=差分は all.jsonl.gz にだけ入る。
