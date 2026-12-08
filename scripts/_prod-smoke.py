@@ -5,6 +5,10 @@
   python scripts/_prod-smoke.py             # 全チェック(contact POST含む)
   python scripts/_prod-smoke.py --no-post   # contact送信をskip(デプロイ直後以外の練習/検証用)
   python scripts/_prod-smoke.py --base https://... # ドメイン差し替え
+  python scripts/_prod-smoke.py --force-post  # 直近に送っていても contact POST する
+  ★contact POST は1回ごとにユーザへお問い合わせメールが1通届く(2026-12-09 ユーザ指摘「二回メール来てた」=
+    finalize が途中abort→再実行で疎通が2回走った)。成功したら .cache/smoke-contact-post.json に時刻を残し、
+    12時間以内の再実行では送らない(同じデプロイの検証は1通で足りる)。
 
 チェック(skill weekly-distill 手順5の機械化。FAILが1つでも exit 1):
   / , /manga/urusei-yatsura , /contact , /about → 200(HTMLは ?v= でedge cacheバイパス)
@@ -13,11 +17,13 @@
   /data/anniversaries.json → 200
   POST /api/contact {"body":"smoke"} → {"ok":true}
 """
-import json, sys, time, urllib.request, urllib.error
+import json, os, sys, time, urllib.request, urllib.error
 
 sys.stdout.reconfigure(encoding="utf-8")
 BASE = "https://mangal-db.com"
 results = []
+POST_STAMP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".cache", "smoke-contact-post.json")
+POST_WINDOW_H = 12
 
 
 def req(path, method="GET", body=None, bypass=False):
@@ -136,6 +142,15 @@ def main():
     else:
         check("/_next/static は長期immutable", "immutable" in _st_cc and _st_ma >= 86400, f"{_st_cc!r}")
 
+    if do_post and "--force-post" not in sys.argv:
+        try:
+            _last = json.load(open(POST_STAMP, encoding="utf-8"))
+            _age = (time.time() - _last["at"]) / 3600
+            if _last.get("base") == BASE and _age < POST_WINDOW_H:
+                do_post = False
+                print(f"  SKIP POST /api/contact (直近 {_age:.1f} 時間前に送信成功済み=メール二重送信を避ける。送るなら --force-post)")
+        except (FileNotFoundError, ValueError, KeyError):
+            pass
     if do_post:
         st, body, _ = req("/api/contact", method="POST", body={"body": "smoke"})
         okj = False
@@ -144,7 +159,10 @@ def main():
         except Exception:
             pass
         check('POST /api/contact → {"ok":true}', st == 200 and okj, f"got {st} {body[:80]!r}")
-    else:
+        if st == 200 and okj:
+            os.makedirs(os.path.dirname(POST_STAMP), exist_ok=True)
+            json.dump({"at": time.time(), "base": BASE}, open(POST_STAMP, "w", encoding="utf-8"))
+    elif "--no-post" in sys.argv:
         print("  SKIP POST /api/contact (--no-post)")
 
     ng = results.count(False)
