@@ -69,3 +69,10 @@ skill 実体 = `.claude/skills/<name>/SKILL.md`(git追跡。Opus 4.8 等でも�
 
 - **ISBNダブリの続き/ISBNダブリ潰して** = skill `isbn-dup-cleanup`(検出→層別→判定→適用→検証。進行状態=memory isbn-dup-cleanup-state)
 - **Kindle収穫して/続けて/止めて/どう?** = skill `kindle-harvest`(Creators APIでKindle版ASINを電子優先で収集・11秒/単位・429/403即停止・二重起動禁止・集めるだけ。Sonnet運転可)
+
+## 実験環境(2026-12-08〜)
+| 言い方 | やること |
+|---|---|
+| (サイトの改修全般) | 実験ブランチ `exp/site`(worktree `C:\Users\chiba shuichi\code\mangal-site-exp`)で直して push → https://exp-site.mangal-preview.pages.dev 。週次には出ない |
+| **「テスト環境に移して」** | `exp/site` を作業ブランチへ merge → push(テスト環境に出る・次の週次で本番)。★「テスト環境に出して」(=test-deploy・作品頁)とは別 |
+| 日次蒸留 | ★変わらずテスト環境(作業ブランチ)で行う |

@@ -7,4 +7,4 @@ metadata:
 2026-12-08 ユーザ裁定「以後、基本実験環境で改修を行う。テスト環境に移して、といわない限り修正中の機能は週次で上げないものとする。」
 仕組み: ブランチ `exp/site` / worktree `C:\Users\chiba shuichi\code\mangal-site-exp` / push で `.github/workflows/deploy-preview.yml` が同じ Pages プロジェクトの別アドレス https://exp-site.mangal-preview.pages.dev へ出す(作品データは作業ブランチの最新を取り込む)。
 **Why:** 旧=テスト環境に見せるための push が作業ブランチに入り、週次(作業ブランチから本番ビルド)で未確認の修正まで本番に出ていた。
-**How to apply:** コード(app/components/lib/public 等の見た目・機能)の改修は worktree で。「テスト環境に移して」= exp/site を作業ブランチへ merge→push。データ修正・scripts は作業ブランチのまま。「テスト環境に出して」(test-deploy=作品頁)と混同しない。関連 [[feedback_production_deploy_gate]] [[preview_deploy_github_actions]]
+**How to apply:** コード(app/components/lib/public 等の見た目・機能)の改修は worktree で。「テスト環境に移して」= exp/site を作業ブランチへ merge→push。データ修正・scripts は作業ブランチのまま。★日次蒸留も変わらずテスト環境(作業ブランチ)で(同日ユーザ指示)。「テスト環境に出して」(test-deploy=作品頁)と混同しない。関連 [[feedback_production_deploy_gate]] [[preview_deploy_github_actions]]

@@ -109,6 +109,13 @@
 
 ## 一般 protocol
 
+- ★★**サイトの改修(コード)は実験環境で行う**(2026-12-08 ユーザ裁定・恒久): 実験ブランチ **`exp/site`**(作業フォルダ = git worktree
+  `C:\Users\chiba shuichi\code\mangal-site-exp`)で直して push → **実験環境 https://exp-site.mangal-preview.pages.dev** に自動デプロイ
+  (作品データは作業ブランチの最新を使う)。★作業ブランチ(=テスト環境 mangal-preview.pages.dev・週次の本番ビルド元)には入れない
+  = **ユーザが「テスト環境に移して」と言うまで、修正中の機能は週次で本番に出ない**。「テスト環境に移して」= exp/site を作業ブランチへ merge → push
+  (→テスト環境に出る・次の週次で本番)。合流後は exp/site を作業ブランチに追随させてから次の改修へ。
+  ★**日次蒸留は変わらずテスト環境(作業ブランチ)で行う**(同日ユーザ指示)。データ修正(seed・反映)・日次/週次の道具(scripts)も作業ブランチ。
+  ★「テスト環境に**出して**」(=作品頁をpreviewへ入れる skill test-deploy)とは別の語。
 - branch は常に `claude/manga-database-affiliate-3x0ms` で作業
 - commit 時 push までセット (= ユーザが artifact を即取得できるよう)
 - **こまめに commit & push** (= Android リモート操作 中心、 小単位で 履歴 残す)
