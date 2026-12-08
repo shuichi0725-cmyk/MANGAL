@@ -13,6 +13,10 @@ on:
   push:
     branches:
       - claude/manga-database-affiliate-3x0ms
+      # ★実験環境(2026-12-08 ユーザ裁定「以後、基本実験環境で改修を行う」): exp/** は
+      #   同じ Pages プロジェクトの別アドレス(exp/site → https://exp-site.mangal-preview.pages.dev)へ出す。
+      #   週次は作業ブランチしかビルドしない = 実験ブランチの修正は「テスト環境に移して」(=作業ブランチへ合流)まで本番に出ない。
+      - "exp/**"
     paths:
       - ".preview-data/**"
       # ★画集 = build時に data/art-books から hydrate する(下記 Hydrate step)。
@@ -47,6 +51,15 @@ jobs:
       deployments: write
     steps:
       - uses: actions/checkout@v4
+
+      # ★実験ブランチは作品データだけ作業ブランチの最新を使う(実験ブランチ側のデータは古びるため)。コードは実験ブランチのまま。
+      - name: Use latest preview data from working branch (exp/** only)
+        if: startsWith(github.ref_name, 'exp/')
+        run: |
+          git fetch --depth=1 origin claude/manga-database-affiliate-3x0ms
+          rm -rf .preview-data
+          git checkout FETCH_HEAD -- .preview-data data/art-books data/tameshiyomi-map.json
+          echo "preview data from working branch: $(ls .preview-data/manga | wc -l) pages"
 
       - uses: actions/setup-node@v4
         with:
@@ -146,7 +159,10 @@ jobs:
           # 先に作成(既存なら無害にスキップ)。
           npx -y wrangler@4.100.0 pages project create mangal-preview \
             --production-branch=main || echo "(project already exists; continue)"
+          # 作業ブランチ = main(= mangal-preview.pages.dev) / exp/xxx = exp-xxx(= exp-xxx.mangal-preview.pages.dev)
+          if [ "${GITHUB_REF_NAME}" = "claude/manga-database-affiliate-3x0ms" ]; then PB=main; else PB=$(echo "${GITHUB_REF_NAME}" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]/-/g'); fi
+          echo "pages branch: $PB"
           npx -y wrangler@4.100.0 pages deploy out \
             --project-name=mangal-preview \
-            --branch=main \
+            --branch="$PB" \
             --commit-dirty=true
