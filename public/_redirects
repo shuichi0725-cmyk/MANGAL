@@ -2,68 +2,6 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
-/manga/81-banchi-no-inu /manga/81-bunch-no-inu 301
-/manga/abashiriikka /manga/abashiri-ikka 301
-/manga/adonisu-no-yuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
-/manga/adonisu-no-yuutsuna-hibi /manga/adonisu-no-yuuutsuna-hibi 301
-/manga/adonisu-no-yuuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
-/manga/bird-black-market /manga/bird-black-maaketto 301
-/manga/blue-dragon /manga/seiryuu 301
-/manga/blue-sakisaka-2006 /manga/blue-sakisaka 301
-/manga/buru-doragon /manga/seiryuu 301
-/manga/buya-jitsuroku-ando-gumi /manga/buya 301
-/manga/buya-jitsuroku-andou-gumi /manga/buya 301
-/manga/daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
-/manga/darwin-ga-kita /manga/enueichikee-darwin-ga-kita 301
-/manga/enueichikee-daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
-/manga/f1-guranpuri-tengoku /manga/guranpuri-tengoku 301
-/manga/f1-sokuho-guranpuri-tengoku /manga/guranpuri-tengoku 301
-/manga/f1-sokuhou-guranpuri-tengoku /manga/guranpuri-tengoku 301
-/manga/gold-2 /manga/gold-2004 301
-/manga/gold-3 /manga/gold-2004 301
-/manga/iyahaya-nantomo /manga/iyahayanantomo 301
-/manga/kaibutsu-kun /manga/kaibutsu-kun-1988 301
-/manga/kamui-den-2-yuu /manga/kamuidendainibu 301
-/manga/kamui-dendai-2bu /manga/kamuidendainibu 301
-/manga/kamui-gaiden-dai-1-bu /manga/kamui-gaiden 301
-/manga/kamui-gaiden-dai-2-bu /manga/kamui-gaiden 301
-/manga/kamuiden-zenshuu /manga/kamui-gaiden 301
-/manga/kamuigaiden /manga/kamui-gaiden 301
-/manga/koun-ryusui /manga/kouun-ryuusui 301
-/manga/koun-ryusui-jo-fuku /manga/kouun-ryuusui 301
-/manga/koun-ryusui-jofuku-nobunaga /manga/kouun-ryuusui 301
-/manga/koun-ryusui-nobunaga /manga/kouun-ryuusui 301
-/manga/kouun-ryuusui-jo-fuku /manga/kouun-ryuusui 301
-/manga/kouun-ryuusui-jofuku-nobunaga /manga/kouun-ryuusui 301
-/manga/kouun-ryuusui-nobunaga /manga/kouun-ryuusui 301
-/manga/manga-suikoden /manga/suikoden-2000 301
-/manga/milk-crown-2 /manga/milk-crown-2003 301
-/manga/musashi-motomiya-1977 /manga/musashi-motomiya 301
-/manga/piisu /manga/peace-mashuko 301
-/manga/sanada-juyushi /manga/sanada-juuyuushi 301
-/manga/seiryu /manga/seiryuu 301
-/manga/shiitondobutsuki /manga/seton-doubutsuki 301
-/manga/shiitondoubutsuki /manga/seton-doubutsuki 301
-/manga/shinsengumi-tezuka-1967 /manga/shinsengumi-tezuka 301
-/manga/skullman-the-skull-man /manga/sukaruman 301
-/manga/sorekara-1994 /manga/sorekara 301
-/manga/sugata-sanshiro /manga/sugata-sanshirou 301
-/manga/sugata-sanshiro-kawashima-1984 /manga/sugata-sanshirou 301
-/manga/tenshi-no-omo-tsubo /manga/tenshi-no-omou-tsubo 301
-/manga/tenshi-no-omotsubo /manga/tenshi-no-omou-tsubo 301
-/manga/tenshi-no-omoutsubo /manga/tenshi-no-omou-tsubo 301
-/manga/wairudo-7 /manga/wild-7 301
-/manga/wairudo-7-1969 /manga/wild-7 301
-/manga/wairudo-7-1970-71 /manga/wild-7 301
-/manga/wairudo-7-1972 /manga/wild-7 301
-/manga/wairudo-7-1973-74 /manga/wild-7 301
-/manga/wild-7-1969 /manga/wild-7 301
-/manga/wild-7-1970-71 /manga/wild-7 301
-/manga/wild-7-1972 /manga/wild-7 301
-/manga/wild-7-1973-74 /manga/wild-7 301
-/manga/yagyu-jubee-shisu /manga/yagyuu-juubei-shisu-2015 301
-/manga/yagyu-jubee-shisu-2015 /manga/yagyuu-juubei-shisu-2015 301
-/manga/yagyuu-juubei-shisu /manga/yagyuu-juubei-shisu-2015 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -424,6 +362,7 @@
 /manga/8-jo-kaanibaru /manga/8-jou-carnival 301
 /manga/8-sai-kara-hajimeru-mahogaku /manga/8-sai-kara-hajimeru-mahougaku 301
 /manga/80-banchi-no-inu /manga/80-bunch-no-inu 301
+/manga/81-banchi-no-inu /manga/81-bunch-no-inu 301
 /manga/81-diver /manga/hachiwan-diver 301
 /manga/81-yamada-yusuke-gekijo /manga/81-yamada-yuusuke-gekijou 301
 /manga/82-banchi-no-inu /manga/82-bunch-no-inu 301
@@ -497,6 +436,7 @@
 /manga/abare-tendo /manga/abare-tendou 301
 /manga/abarenbo-honya-san /manga/abarenbou-honya-san 301
 /manga/abarenbo-shonagon /manga/abarenbou-shounagon 301
+/manga/abashiriikka /manga/abashiri-ikka 301
 /manga/abekubo-kyoju-no-rifujin-na-kogi /manga/abekubo-kyouju-no-rifujin-na-kougi 301
 /manga/abenobashi-maho-shotengai /manga/abenobashi-mahou-shoutengai 301
 /manga/abesede-yojin /manga/abesede-youjin 301
@@ -554,6 +494,9 @@
 /manga/adeyaka-purinsu /manga/adeyaka-prince 301
 /manga/ado /manga/adou 301
 /manga/adobenchaa-2030-gakuen /manga/adventure-2030-gakuen 301
+/manga/adonisu-no-yuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
+/manga/adonisu-no-yuutsuna-hibi /manga/adonisu-no-yuuutsuna-hibi 301
+/manga/adonisu-no-yuuutsu-na-hibi /manga/adonisu-no-yuuutsuna-hibi 301
 /manga/adorenarin-kurabu /manga/adorenarin-club 301
 /manga/adoribu-oji /manga/adoribu-ouji 301
 /manga/adoribu-shine-kurabu /manga/adoribu-shine-club 301
@@ -2416,6 +2359,7 @@
 /manga/bird /manga/bird-1994 301
 /manga/bird-2 /manga/bird-1994 301
 /manga/bird-3 /manga/bird-1992 301
+/manga/bird-black-market /manga/bird-black-maaketto 301
 /manga/birei-koshaku-sama-wo-kudoite-koi-to-meijirareta-noni-yosogai-ni-dekiai-sarete-imasu /manga/birei-koushaku-sama-o-kudoite-koi-to-meijirareta-noni-yosougai-ni-dekiai-sarete-imasu 301
 /manga/birii-no-mori-jodi-no-ki /manga/billy-no-mori-jodi-no-ki 301
 /manga/birii-noto /manga/billy-note 301
@@ -2516,6 +2460,7 @@
 /manga/bloody-monday-season-2-zetsubo-no-hako /manga/bloody-monday-season2 301
 /manga/blue-aakaibu-geemu-kaihatsubu-daiboken /manga/blue-archive-game-kaihatsubu-daibouken 301
 /manga/blue-doroingu /manga/blue-drawing 301
+/manga/blue-dragon /manga/seiryuu 301
 /manga/blue-dragon-secret-trick /manga/blue-dragon-st 301
 /manga/blue-drop-tenshi-no-bokura /manga/blue-drop 301
 /manga/blue-fight-aoki-wakamono-tachi-no-breaking-down /manga/blue-fight 301
@@ -2525,6 +2470,7 @@
 /manga/blue-moon-blue-between-the-sheets /manga/blue-moon-blue 301
 /manga/blue-nananan-2020 /manga/blue-nananan 301
 /manga/blue-nesuto /manga/blue-nest 301
+/manga/blue-sakisaka-2006 /manga/blue-sakisaka 301
 /manga/blue-sky-playground /manga/blue-school-park 301
 /manga/blue-thermal-aonagi-daigaku-taiikukai-koukuu-bu /manga/blue-saamaru 301
 /manga/blush-dc-himitsu /manga/blush-dc 301
@@ -3024,6 +2970,7 @@
 /manga/burossamuzu /manga/blossoms 301
 /manga/burossamuzu-2007 /manga/blossoms-2007 301
 /manga/buru-aakaibu-benriya-68-gyomu-nisshi /manga/blue-archive-benriya-68-gyoumu-nisshi 301
+/manga/buru-doragon /manga/seiryuu 301
 /manga/buru-fuddo /manga/blue-fuddo 301
 /manga/buru-jasuteisu-koko-ni-ari /manga/blue-justice-koko-ni-ari 301
 /manga/buru-mun-ni-koi-o-shite /manga/blue-moon-ni-koi-o-shite 301
@@ -3081,6 +3028,8 @@
 /manga/buttobi-joshi-retsuden /manga/buttobi-joshi-rendetsu 301
 /manga/buttobi-sabaibaru /manga/buttobi-survival 301
 /manga/buttobi-shiipiiyu /manga/buttobi-shiipiiyuu 301
+/manga/buya-jitsuroku-ando-gumi /manga/buya 301
+/manga/buya-jitsuroku-andou-gumi /manga/buya 301
 /manga/buyobuyo /manga/buyo-buyo 301
 /manga/buyuden-2007 /manga/buyuuden 301
 /manga/buyuden-kitakita /manga/mahoujin-guruguru-gaiden-mai-yuuden-kitakita 301
@@ -3981,6 +3930,7 @@
 /manga/daarin-wa-80-sai /manga/darling-wa-80-sai 301
 /manga/daarin-wa-namamono-ni-tsuki /manga/darling-wa-namamono-ni-tsuki 301
 /manga/daateii-business-secret /manga/d-b-s 301
+/manga/daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
 /manga/daauin-jihen /manga/darwin-jihen 301
 /manga/daauin-no-taizai /manga/darwin-no-taizai 301
 /manga/daboshatsunoten /manga/dabo-shatsu-no-ten 301
@@ -4324,6 +4274,7 @@
 /manga/darui-yakyubu-wa-saboritai /manga/darui-yakyuubu-wa-saboritai 301
 /manga/daruma-shinryo-tan /manga/daruma-shinryou-tan 301
 /manga/daruma-tanaka-2004 /manga/daruma-tanaka 301
+/manga/darwin-ga-kita /manga/enueichikee-darwin-ga-kita 301
 /manga/dasee-to-iwareta-reijo-no-karei-naru-henshin /manga/dasee-to-iwareta-reijou-no-karei-naru-henshin 301
 /manga/dash-yonkuro /manga/dash-yonkurou 301
 /manga/dashichaimashousenpai /manga/dashichaimashou-senpai 301
@@ -5389,6 +5340,7 @@
 /manga/entotsuya-jakku /manga/entotsuya-jack 301
 /manga/enu-jii-konekushon /manga/enu-jii-connection 301
 /manga/enuaishiiyu-inochi-no-monogatari /manga/enuaishiiyuu-inochi-no-monogatari 301
+/manga/enueichikee-daauin-ga-kita /manga/enueichikee-darwin-ga-kita 301
 /manga/enueichikee-manga-kyoi-no-shouchu-jintai /manga/enueichikee-manga-kyoui-no-shouuchuu-jintai 301
 /manga/enueichikee-renzoku-terebi-shosetsu-natsuzora /manga/enueichikee-renzoku-terebi-shousetsu-natsuzora 301
 /manga/enueichikee-sono-toki-rekishi-ga-ugoita-2 /manga/nhk-sono-toki-rekishi-ga-ugoita 301
@@ -5560,6 +5512,9 @@
 /manga/ezakike-e-yokoso /manga/ezakike-e-youkoso 301
 /manga/f-1-boi /manga/f-1-boy 301
 /manga/f-no-meikyu /manga/f-no-meikyuu 301
+/manga/f1-guranpuri-tengoku /manga/guranpuri-tengoku 301
+/manga/f1-sokuho-guranpuri-tengoku /manga/guranpuri-tengoku 301
+/manga/f1-sokuhou-guranpuri-tengoku /manga/guranpuri-tengoku 301
 /manga/faaburu-konchuki /manga/faaburu-konchuuki 301
 /manga/faaburu-no-konchuki /manga/faaburu-no-konchuuki 301
 /manga/faamu-konchuki /manga/faamu-konchuuki 301
@@ -7232,6 +7187,8 @@
 /manga/gokutsuma-deizu /manga/gokutsuma-days 301
 /manga/gokuyuki /manga/gokuyuuki 301
 /manga/gokyu-shojo /manga/goukyuu-shoujo 301
+/manga/gold-2 /manga/gold-2004 301
+/manga/gold-3 /manga/gold-2004 301
 /manga/gold-4 /manga/gold-1997 301
 /manga/gold-pansaazu /manga/gold-panthers 301
 /manga/gold-rush /manga/goldrush 301
@@ -10526,6 +10483,7 @@
 /manga/iwato-ishitaro-no-reiseki-ki-tan /manga/iwato-ishitarou-no-reiseki-ki-tan 301
 /manga/iwayuru-akyu-senpan /manga/iwayuru-akyuu-senpan 301
 /manga/iwayuru-hitotsu-no-cho-san-shugi /manga/iwayuru-hitotsu-no-choo-san-shugi 301
+/manga/iyahaya-nantomo /manga/iyahayanantomo 301
 /manga/iyahayaatamikun-nottoiijiideizuobuzapurinsu /manga/iyahaya-atami-kun 301
 /manga/iyashi-no-rabu-doru-temugaroido /manga/iyashi-no-rabu-doll-temugaroido 301
 /manga/iyashi-otome-to-gokudo-oji /manga/iyashi-otome-to-gokudou-ouji 301
@@ -11426,6 +11384,7 @@
 /manga/kaiboi-imamiya-junkyoju-no-suiri /manga/kaiboui-imamiya-junkyouju-no-suiri 301
 /manga/kaibutsu-chudoku /manga/kaibutsu-chuudoku 301
 /manga/kaibutsu-koshaku-to-keiyaku-kojo /manga/kaibutsu-koushaku-to-keiyaku-koujo 301
+/manga/kaibutsu-kun /manga/kaibutsu-kun-1988 301
 /manga/kaibutsu-oji /manga/kaibutsu-ouji 301
 /manga/kaibutsu-ojo /manga/kaibutsu-joou 301
 /manga/kaibutsu-ojo-naitomea /manga/kaibutsu-joou-nightmare 301
@@ -11823,6 +11782,12 @@
 /manga/kamome-chansu /manga/kamome-chance 301
 /manga/kamon-kyofu /manga/kamon-kyoufu 301
 /manga/kamui-den-1-yuu /manga/kamui-den 301
+/manga/kamui-den-2-yuu /manga/kamuidendainibu 301
+/manga/kamui-dendai-2bu /manga/kamuidendainibu 301
+/manga/kamui-gaiden-dai-1-bu /manga/kamui-gaiden 301
+/manga/kamui-gaiden-dai-2-bu /manga/kamui-gaiden 301
+/manga/kamuiden-zenshuu /manga/kamui-gaiden 301
+/manga/kamuigaiden /manga/kamui-gaiden 301
 /manga/kan-kohii-no-megami /manga/kan-coffee-no-megami 301
 /manga/kan-mizuwakusei-nendaiki /manga/wakusei-nendaiki 301
 /manga/kan-wakusei-nendaiki /manga/wakusei-nendaiki 301
@@ -14513,6 +14478,10 @@
 /manga/koukyuu-o-tsuihousareta-sareta-kidai-no-akujo-wa-rikyuu-de-aiken-o-mofumofu-shitetai /manga/koukyuu-o-tsuihousareta-kidai-no-akujo-wa-rikyuu-de-aiken-o-mofumofu-shitetai 301
 /manga/koun-no-rihatsushi /manga/kouun-no-rihatsushi 301
 /manga/koun-oji-to-fun-reijo-ga-sosai-kekkon-shitara-dekiai-ga-hajimarimashita /manga/kouun-ouji-to-fuun-reijou-ga-sousai-kekkon-shitara-dekiai-ga-hajimarimashita 301
+/manga/koun-ryusui /manga/kouun-ryuusui 301
+/manga/koun-ryusui-jo-fuku /manga/kouun-ryuusui 301
+/manga/koun-ryusui-jofuku-nobunaga /manga/kouun-ryuusui 301
+/manga/koun-ryusui-nobunaga /manga/kouun-ryuusui 301
 /manga/kounchi-999-no-watashi-sokushi-maho-ga-zettai-ni-seiko-suru-no-de-sekai-saikyo-desu /manga/kouunchi-999-no-watashi-sokushi-mahou-ga-zettai-ni-seikou-suru-no-de-sekai-saikyou-desu 301
 /manga/kousetsu-hyakumonogatari /manga/kousetsu-hyaku-monogatari 301
 /manga/koushakukenoitatteheiwanaitsumonoshokutaku-katabutsukoushakuwagosainiko /manga/koushakuke-no-itatte-heiwa-na-itsumo-no-shokutaku-katabutsu-koushaku-wa-gosai-ni-komakaku 301
@@ -14520,6 +14489,9 @@
 /manga/koushakureijounorourakumisshon-maoutonoseiryakukekkongajinrui /manga/koushaku-reijou-no-rouraku-mission-maou-to-no-seiryaku-kekkon-ga-jinrui 301
 /manga/kousoku-esper-asano-2005 /manga/kousoku-esper-asano 301
 /manga/kouteiheikanoosewagakari-nyokangurashigashiawasesugitekoukyuukaraderare /manga/koutei-heika-no-osewagakari 301
+/manga/kouun-ryuusui-jo-fuku /manga/kouun-ryuusui 301
+/manga/kouun-ryuusui-jofuku-nobunaga /manga/kouun-ryuusui 301
+/manga/kouun-ryuusui-nobunaga /manga/kouun-ryuusui 301
 /manga/kouunnoshokichigaijounitakakattakoukouseigakanzumegachadeteniireta /manga/kouun-no-shokichi-ga-ijou-ni-takakatta-koukousei-ga-kanzume-gacha-de-te-ni-ireta 301
 /manga/kouwakokukakyuuden-akuyakuhimenitenseishitayoudesugaoshikatsuniisogashii /manga/kouwakoku-kakyuuden-akuyaku-hime-ni-tensei-shita-you-desu-ga-oshikatsu-ni-isogashii 301
 /manga/kowagari-reibaishi-to-ijiwaru-daifugo /manga/kowagari-reibaishi-to-ijiwaru-daifugou 301
@@ -16534,6 +16506,7 @@
 /manga/manga-shogakusei-no-jiyu-kenkyu /manga/manga-shougakusei-no-jiyuu-kenkyuu 301
 /manga/manga-showashi /manga/manga-shouwashi 301
 /manga/manga-sonshi-kanpishi-no-shiso /manga/manga-sonshi-kanpishi-no-shisou 301
+/manga/manga-suikoden /manga/suikoden-2000 301
 /manga/manga-tadoryoku /manga/manga-tadouryoku 301
 /manga/manga-taimu-kirara-karino /manga/manga-time-kirara-karino 301
 /manga/manga-taimu-mini /manga/manga-time-mini 301
@@ -17363,6 +17336,7 @@
 /manga/mikushimu-eleven /manga/mixim-11 301
 /manga/miles-kyo-monogatari /manga/miles-kyou-monogatari 301
 /manga/milgram-jikken-kangoku-to-kanshu-no-shoujo /manga/milgram 301
+/manga/milk-crown-2 /manga/milk-crown-2003 301
 /manga/milk-sato-2007 /manga/milk-sato 301
 /manga/milk-to-bitamin /manga/milk-to-vitamin 301
 /manga/milky-way-shimizu-1986 /manga/milky-way-shimizu 301
@@ -18174,6 +18148,7 @@
 /manga/musanso-no-famirii /manga/musanso-nou-family 301
 /manga/musasabi-no-fukushu /manga/musasabi-no-fukushuu 301
 /manga/musashi-den-isetsu-kengo-denki /manga/musashi-den-isetsu-kengou-denki 301
+/manga/musashi-motomiya-1977 /manga/musashi-motomiya 301
 /manga/museru-kurai-no-ai-wo-ageru /manga/museru-cry-no-ai-o-ageru 301
 /manga/musha-retsuden /manga/musha-rendetsu 301
 /manga/mushi-no-ojo-mayu-no-tabi /manga/mushi-no-joou-mayu-no-tabi 301
@@ -21344,6 +21319,7 @@
 /manga/piinatsu-dori /manga/piinatsu-doori 301
 /manga/piinattsu /manga/p-nuts 301
 /manga/piinattsu-mubingu-book /manga/peanuts-moving-book 301
+/manga/piisu /manga/peace-mashuko 301
 /manga/piisu-2004 /manga/peace 301
 /manga/piisu-maker-kurogane /manga/peace-maker-kurogane 301
 /manga/piisu-meekaa-kurogane /manga/peace-maker-kurogane 301
@@ -23366,6 +23342,7 @@
 /manga/samurai-supirittsu-dai-samurai-tamashii /manga/samurai-spirits-dai-samurai-tamashii 301
 /manga/samuraigan-gekko /manga/samuraigan-gekkou 301
 /manga/sanada-haato-bureido /manga/sanada-heart-blade 301
+/manga/sanada-juyushi /manga/sanada-juuyuushi 301
 /manga/sanada-kenryu /manga/sanada-kenryuu 301
 /manga/sanada-sengokushi-hikyo-no-mono /manga/sanada-sengokushi-hikyou-no-mono 301
 /manga/sanada-yukimura-nagasawa-2012 /manga/sanada-yukimura-nagasawa 301
@@ -23826,6 +23803,7 @@
 /manga/seiryaku-kekkon-no-hazu-ga-dekiai-danna-sama-ga-goshushin-sugite-rikon-wo-yurushite-kuremasen /manga/seiryaku-kekkon-no-hazu-ga-dekiai-danna-sama-ga-goshuushin-sugite-rikon-o-yurushite-kuremasen 301
 /manga/seiryo-saikyo-monogatari /manga/seiryou-saikyou-monogatari 301
 /manga/seiryo-saikyo-monogatari-rimiteddo /manga/seiryou-saikyou-monogatari-limited 301
+/manga/seiryu /manga/seiryuu 301
 /manga/seiryu-1992 /manga/seiryuu-1992 301
 /manga/seiryu-gakuen-danshi-chutobu /manga/seiryuu-gakuen-otoko-chuutoubu 301
 /manga/seiryu-no-saaga /manga/seiryuu-no-saga 301
@@ -24466,6 +24444,8 @@
 /manga/shiitagerareta-hanayome-wa-reitetsu-ryuo-sama-ni-dekiai-sareru /manga/shiitagerareta-hanayome-wa-reitetsu-ryuuou-sama-ni-dekiai-dekiaisareru 301
 /manga/shiitagerareta-hime-desuga-oji-sama-no-noroi-wo-toite-shiawase-ni-narimasu /manga/shiitagerareta-hime-desu-ouji-sama-no-noroi-o-toite-shiawase-ni-narimasu 301
 /manga/shiitagerareta-ichigo-hime-wa-seijo-no-rupu-ni-ichigo-de-aragau /manga/shiitagerareta-ichigo-hime-wa-seijo-no-loop-ni-ichigo-de-aragau 301
+/manga/shiitondobutsuki /manga/seton-doubutsuki 301
+/manga/shiitondoubutsuki /manga/seton-doubutsuki 301
 /manga/shiitsu-no-namima-de-miru-yume-mitai-na /manga/sheets-no-namima-de-miru-yume-mitai-na 301
 /manga/shiitsu-no-sukima-rabu-vaibusu /manga/sheets-no-sukima-rabu-vaibusu 301
 /manga/shiizunzu /manga/seasons-2011 301
@@ -25005,6 +24985,7 @@
 /manga/shinsengumi-kondo-isami /manga/shinsengumi-kondou-isami 301
 /manga/shinsengumi-okita-soji /manga/shinsengumi-okita-souji 301
 /manga/shinsengumi-shippuden /manga/shinsengumi-shippuuden 301
+/manga/shinsengumi-tezuka-1967 /manga/shinsengumi-tezuka 301
 /manga/shinsengumi-to-issho /manga/shinsengumi-to-isshokenmei 301
 /manga/shinsengumiyawa-okitasoshi /manga/shinsengumiyawa-okitasoushi 301
 /manga/shinsengumiyawakondoisami /manga/shinsengumi-yawa-kondou-isami 301
@@ -25985,6 +25966,7 @@
 /manga/skare-to-mkano-no-hoteishiki /manga/skare-to-mkano-no-houteishiki 301
 /manga/skill-build-online-hentai-sniper-ni-yoru-mmorpg-chousenki /manga/skill-build-online 301
 /manga/skip-ito-1987 /manga/skip-ito 301
+/manga/skullman-the-skull-man /manga/sukaruman 301
 /manga/skyhigh /manga/sky-high 301
 /manga/skyhigh-shinsho /manga/skyhigh-shinshou 301
 /manga/skyu-hiiro /manga/skyuu-hero 301
@@ -26250,6 +26232,7 @@
 /manga/sorehachottoishiikusuri /manga/sore-wa-chotto-oishii-kusuri 301
 /manga/sorehachottooishiikusuri /manga/sore-wa-chotto-oishii-kusuri 301
 /manga/sorei-no-annainin /manga/sourei-no-annainin 301
+/manga/sorekara-1994 /manga/sorekara 301
 /manga/soremite-soredemo-rei-ga-mitemitai /manga/soremite 301
 /manga/sorenki /manga/sourenki 301
 /manga/soretomo-taimu-leap-ni-suru /manga/soretomo-time-leap-ni-suru 301
@@ -26481,7 +26464,9 @@
 /manga/sugarcoat-toi /manga/sugarcoat-toui 301
 /manga/sugars-kurosaki-2007 /manga/sugars-kurosaki 301
 /manga/sugata-naki-shotai-zoku-sugata-naki-shotai /manga/sugata-naki-shoutai-zoku-sugata-naki-shoutai 301
+/manga/sugata-sanshiro /manga/sugata-sanshirou 301
 /manga/sugata-sanshiro-1987 /manga/sugata-sanshirou-1987 301
+/manga/sugata-sanshiro-kawashima-1984 /manga/sugata-sanshirou 301
 /manga/sugawa-maki-no-kyofu-gakko-densetsu /manga/sugawa-maki-no-kyoufu-gakkou-densetsu 301
 /manga/sugaya-mitsuru-no-kaiteiban-rotasu-1-2-3-nyumon /manga/sugaya-mitsuru-no-kaiteiban-lotus-1-2-3-nyuumon 301
 /manga/sugaya-mitsuru-no-manga-ichitaro-nyumon /manga/sugaya-mitsuru-no-manga-ichitarou-nyuumon 301
@@ -27802,6 +27787,9 @@
 /manga/tenshi-no-jijo /manga/tenshi-no-jijou 301
 /manga/tenshi-no-jikusen /manga/tenshi-no-jikuusen 301
 /manga/tenshi-no-kairo /manga/tenshi-no-kairou 301
+/manga/tenshi-no-omo-tsubo /manga/tenshi-no-omou-tsubo 301
+/manga/tenshi-no-omotsubo /manga/tenshi-no-omou-tsubo 301
+/manga/tenshi-no-omoutsubo /manga/tenshi-no-omou-tsubo 301
 /manga/tenshi-no-ruju /manga/tenshi-no-rouge 301
 /manga/tenshi-no-ryoriban /manga/tenshi-no-ryouriban 301
 /manga/tenshi-no-serenaade /manga/tenshi-no-serenade 301
@@ -29638,6 +29626,11 @@
 /manga/wahho-aiken-ume-no-hana /manga/wahhoo-aiken-ume-no-hana 301
 /manga/waidan-baa-de-aimasho /manga/waidan-baa-de-aimashou 301
 /manga/wain-karaa-monogatari /manga/wine-color-monogatari 301
+/manga/wairudo-7 /manga/wild-7 301
+/manga/wairudo-7-1969 /manga/wild-7 301
+/manga/wairudo-7-1970-71 /manga/wild-7 301
+/manga/wairudo-7-1972 /manga/wild-7 301
+/manga/wairudo-7-1973-74 /manga/wild-7 301
 /manga/wairudo-damon /manga/wild-damon 301
 /manga/wairudo-de-iko /manga/wild-de-ikou 301
 /manga/wairudo-etchi-de-ishiki-tonjau /manga/wild-etchi-de-ishiki-tonjau 301
@@ -29953,6 +29946,10 @@
 /manga/white-tiger-byakkotai-seibukaitaku-tan /manga/white-tiger 301
 /manga/who-i-am-kore-ga-jibun-da-to-iu-kagayaki /manga/who-i-am 301
 /manga/who-is-fuo /manga/who-is-fuou 301
+/manga/wild-7-1969 /manga/wild-7 301
+/manga/wild-7-1970-71 /manga/wild-7 301
+/manga/wild-7-1972 /manga/wild-7 301
+/manga/wild-7-1973-74 /manga/wild-7 301
 /manga/wild-arms-2nd-igunisshon-4-koma-manga-gekijo /manga/wild-arms-2nd-igunisshon-4-koma-manga-gekijou 301
 /manga/wild-arms-the-force-detoneetaa /manga/wild-arms-the-4th-detonator 301
 /manga/wild-cats-kobayashi-2001 /manga/wild-cats-kobayashi 301
@@ -30015,10 +30012,13 @@
 /manga/yagyu-hicho-kaze-no-sho /manga/yagyuu-hichou-kaze-no-show 301
 /manga/yagyu-hijoken-samon /manga/yagyuu-hijouken-samon 301
 /manga/yagyu-ichizoku-to-tatakatta-otoko /manga/yagyuu-ichizoku-to-tatakatta-otoko 301
+/manga/yagyu-jubee-shisu /manga/yagyuu-juubei-shisu-2015 301
+/manga/yagyu-jubee-shisu-2015 /manga/yagyuu-juubei-shisu-2015 301
 /manga/yagyu-kenkisho /manga/yagyuu-kenkishou 301
 /manga/yagyu-no-uta /manga/yagyuu-no-uta 301
 /manga/yagyu-rashinken /manga/yagyuu-rashinken 301
 /manga/yagyu-reppuken-renya /manga/yagyuu-reppuuken-renya 301
+/manga/yagyuu-juubei-shisu /manga/yagyuu-juubei-shisu-2015 301
 /manga/yajikita-gakuen-dochuki /manga/yajikita-gakuen-douchuuki 301
 /manga/yajikita-gakuen-dochuki-2 /manga/yajikita-gakuen-douchuuki-2 301
 /manga/yajikita-gakuen-dochuki-f /manga/yajikita-gakuen-douchuuki-final 301
