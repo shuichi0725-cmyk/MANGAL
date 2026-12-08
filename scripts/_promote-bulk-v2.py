@@ -23,6 +23,7 @@ import os
 import re
 import sqlite3
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -417,7 +418,11 @@ def get_release_date_supplement() -> dict:
                 except Exception:
                     continue
                 if d.get("date") and d.get("isbn13"):
-                    _REL_DATE_SUPP[_norm_isbn(d["isbn13"])] = d["date"]
+                    # ★2026-12-09 週次で実踏: NDL 由来の行に全角数字の年('１９９９')が42行あり、頁に入ると
+                    #   ビルドの検証で頁ごと skip された(私立荒磯高等学校生徒会執行部)。半角に揃え、形が合わない値は使わない。
+                    dv = unicodedata.normalize("NFKC", str(d["date"])).strip()
+                    if re.fullmatch(r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?", dv):
+                        _REL_DATE_SUPP[_norm_isbn(d["isbn13"])] = dv
     return _REL_DATE_SUPP
 
 
