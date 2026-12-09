@@ -88,8 +88,9 @@ python scripts/_weekly-mode.py    # exit 0=DATA / 1=SURFACE / 2=CODE (根拠フ�
 #   コード変更が無くても SURFACE週に格上げする(データ週はJSON面だけPUTで頁が建たず、サイトマップだけに載って404になる穴)。
 ```
 - **DATA週**(コード変更なし): 手順3〜6の代わりに**差分ルート**(数分・数千ops):
-  `_deploy-differential.py --weekly-json`(変更頁の部分ビルド+索引+calendar/shinkan/data/idxのJSON面PUT+prune+purge)
+  `set -o pipefail; python scripts/_deploy-differential.py --weekly-json 2>&1 | tee .cache/diffdeploy.log`(変更頁の部分ビルド+索引+calendar/shinkan/data/idxのJSON面PUT+prune+purge。★ログ名は固定=記録係が読む)
   → `_kv-redirects-sync.py` → `_weekly-finalize.py --data-week`(疎通+prune実証+snapshot)。
+  → `python scripts/_weekly-record.py`(★2026-12-09〜 DATA週も記録できる。今回分=前回の記録より後に書かれたログ・PUT数は R2 操作台帳の合計)。
   ★制約: トップ等の**面HTMLは先週のまま**(サーバ埋込の統計数値が1週古い。コーナーはclient fetchなので中身は新しい)。
 - **SURFACE週**(非漫画面コードのみ): DATA週手順+ `_deploy-feature.py`(機能蒸留)を1)と2)の間に。
 - **CODE週**(app/manga・layout・components・lib等): 従来どおり手順3〜6のフルビルド。
