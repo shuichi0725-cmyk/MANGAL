@@ -46817,19 +46817,6 @@ volumes:
   added_at: '2026-10-13'
   note: 楽天予約ハーベスト① slug=furitsumore-kodoku-na-shi-yo
 - series_keys:
-  - name:比村奇石|name:月曜日のたわわ
-  qid: null
-  number: 16
-  isbn13: '9784065465158'
-  release_date: '2027-01-04'
-  pages: null
-  publisher: 講談社
-  edition_type: standard
-  title_display: 月曜日のたわわ（16）青版
-  source: rakuten-preorder
-  added_at: '2026-10-13'
-  note: 楽天予約ハーベスト① slug=getsuyoubi-no-tawawa
-- series_keys:
   - qid:Q4348970|name:銀牙伝説-レクイエム
   qid: null
   number: 13
@@ -63310,3 +63297,27 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-09'
   note: 楽天予約 35巻(ex_mid保留=題に『ダンジョンに出会い…外伝』前置き)
+- series_keys:
+  - qid:Q7494264|name:整う音
+  number: 4
+  isbn13: '9784065459362'
+  release_date: '2026-12-22'
+  publisher: 講談社
+  edition_type: standard
+  title_display: もうひとつのピアノの森 整う音 4
+  source: rakuten-preorder
+  added_at: '2026-12-09'
+  note: 日次12/09 分類器⑦で発見(楽天予約harvest)
+- series_keys:
+  - name:比村奇石|name:月曜日のたわわ
+  qid: null
+  number: 16
+  isbn13: '9784065465172'
+  release_date: '2027-01-04'
+  pages: null
+  publisher: 講談社
+  edition_type: standard
+  title_display: 月曜日のたわわ（16）
+  source: rakuten-preorder
+  added_at: '2026-12-09'
+  note: 楽天予約ハーベスト① slug=getsuyoubi-no-tawawa(青版から通常版へ置換)
