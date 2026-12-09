@@ -89,6 +89,16 @@ if a.vol in page_numbers(stem, a.edition_type):
     sys.exit(f"skip: 同巻番号{a.vol}が頁の{a.edition_type}版に既在 stem={stem}(版違い/二重登録を疑う)")
 keys = keys_for_stem(stem)
 if not keys:
+    # ★予約頁出身(preorder-pages)は種2に series が無い=種4不可 → seed へ直接追記(2026-12-09 ELECEED 2-4 型)
+    from _preorder_page_append import is_preorder_produced, append_to_preorder_page
+    if is_preorder_produced(stem) and a.edition_type == "standard":
+        r = {"isbn": str(a.isbn), "title": a.title, "cover": a.cover,
+             "ym": (a.date or "")[:7] or None, "day": int(a.date[8:10]) if a.date and len(a.date) >= 10 else None}
+        why = append_to_preorder_page(stem, r, a.vol)
+        if why:
+            sys.exit(f"NG: 予約頁への直接追記不可 stem={stem}: {why}")
+        print(f"予約頁seed直接追記 OK: stem={stem} vol={a.vol} isbn={a.isbn}")
+        sys.exit(0)
     sys.exit(f"NG: series_key逆引き不可 stem={stem}")
 
 ent = {"series_keys": keys, "number": a.vol, "isbn13": str(a.isbn),

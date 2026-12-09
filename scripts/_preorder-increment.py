@@ -81,7 +81,7 @@ def norm(s):
 
 
 # apply-zokkan / classify と同じ特装版判定(続巻でも非掲載=再投入しない)
-SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付", re.I)
+SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付|[)）]\s*[青赤紫]版\s*$", re.I)   # ★色違い版(2026-12-09 月曜日のたわわ（16）青版=プレミアムKC が通常版の16巻に入っていた)
 ISBN_RE = re.compile(r"97[89]\d{10}")
 ISBN_EXCLUDE_FILES = ["volume-exclude.yml", "volume-exclude-isbn.yml", "art-book-exclude-isbn.yml", "preorder-deny.jsonl",
                       "anthology-drop.tsv", "american-comics-drop.tsv", "distill-drop-2026.tsv", "non-manga-drop.yml",

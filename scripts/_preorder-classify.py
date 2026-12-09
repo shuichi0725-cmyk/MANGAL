@@ -52,7 +52,7 @@ def auth_truncated(r):
 
 
 # ★特装版/限定版(2026-09-02): 続巻でも種4に入れない。通常版と同巻番号で二重化する(特装版混入11件の型)。
-SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付", re.I)
+SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付|[)）]\s*[青赤紫]版\s*$", re.I)   # ★色違い版(2026-12-09 月曜日のたわわ（16）青版=プレミアムKC が通常版の16巻に入っていた)
 
 
 def head_prefixes(base):
@@ -67,6 +67,22 @@ def head_prefixes(base):
         npre = norm(pre)
         if len(npre) >= 2 and npre != nb and pre not in out:
             out.append(pre)
+    return out
+
+
+def core_variants(base):
+    """★⑦次マッチ用の「題の芯」候補(2026-12-09)。
+    (a) 末尾の英字副題の飾りを外す: 咲ーSaki- → 咲 / 怜ーToki- → 怜(1字でも可=巻連続+著者+候補1件で守る)
+    (b) 末尾セグメント: 「親題 外伝 X」「親題　X」の X(正規化3字以上)。"""
+    b = unicodedata.normalize("NFKC", str(base or "")).strip()
+    out = []
+    m = re.match(r"^(.+?)\s*[ー\-‐−–—~〜]\s*[A-Za-z][A-Za-z0-9 .'!?]*\s*[ー\-‐−–—~〜]?$", b)
+    if m and norm(m.group(1)):
+        out.append(m.group(1).strip())
+    for m in re.finditer(r"外伝[\s　]*|[\s　]+", b):
+        tail = b[m.end():].strip()
+        if len(norm(tail)) >= 3 and tail not in out:
+            out.append(tail)
     return out
 
 
@@ -321,6 +337,27 @@ for r in rows:
             c, mx = _hits[0]
             r["_slug"] = c[si]
             r["reason"] = f"⑤著者表記ゆれ一致(頁著者={'/'.join(au_name(a) for a in (c[ai] or []))}, 頁max{mx}→巻{vol})"
+            out["zokkan"].append(r); continue
+    # ★⑦次マッチ(2026-12-09): 頁題が楽天題の「芯」だけの型。
+    #   (a) 英字副題の飾り: 咲ーSaki-(28) / 怜ーToki-(14) ⇔ 頁「咲」「怜」= 1字題なので③の先頭セグメント(2字以上)に掛からない
+    #   (b) 末尾セグメント: ダンジョンに出会いを…外伝　ソード・オラトリア(35) ⇔ 頁「ソード・オラトリア」= 親題が前に付く
+    #   ★著者overlap + ★巻連続(頁max+1..+3) + ★候補ちょうど1件 を必須にする(同名別作・スピンオフの誤結線を防ぐ)。
+    if r_auth and vol is not None and vol >= 2 and mvi is not None:
+        _h7 = {}
+        for _core in core_variants(_split_title(r["title"])["base"]):
+            for c in (page_by_title.get(norm(_core)) or []) + (page_by_loose.get(norm_loose(_core)) or []):
+                if not (r_auth & page_auths(c)):
+                    continue
+                try:
+                    mx = max(int(c[mvi] or 0), int(c[tvi] or 0) if tvi is not None else 0)
+                except Exception:
+                    mx = 0
+                if mx >= 1 and mx + 1 <= vol <= mx + 3:
+                    _h7[c[si]] = (c, mx, _core)
+        if len(_h7) == 1:
+            c, mx, _core = next(iter(_h7.values()))
+            r["_slug"] = c[si]
+            r["reason"] = f"⑦題の芯一致(芯={_core}, 頁max{mx}→巻{vol})"
             out["zokkan"].append(r); continue
     if vol is not None and vol >= 2:
         # ★版違いの途中巻(2026-10-08 佐武と市捕物控〈完全版〉（3）/ エロイカより愛をこめて Perfect Edition 2..8 型):
