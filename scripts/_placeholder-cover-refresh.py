@@ -159,6 +159,7 @@ def main() -> int:
                     help="★完走モード(2026-08-04 ユーザ要望「途中で止まる」): queueが尽きるまで"
                          "バッチを自動継続。運転者の再起動不要。実スロットル連続時のみ中断(exit 2)")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--no-harvest", action="store_true", help="日次の予約収集を使わず全部 API で聞く(従来の動き)")
     ap.add_argument("--dry", action="store_true", help="照会と見た目判定まで行い seed と done.json に書かない(確認用)")
     a = ap.parse_args()
 
@@ -194,6 +195,22 @@ def main() -> int:
     _norm = lambda u: re.sub(r"\?_ex=\d+x\d+$", "", u or "")  # noqa: E731
     t_rep = t_still = t_none = 0
     throttled = False
+    # ★日次の予約収集を使い回す(2026-12-10・週次 _cover-release-refresh と同じ規則): 日次蒸留の予約収集は
+    #   毎回、当月〜未来の本の現在の書影URL(同じ楽天Books APIの largeImageUrl)を取ってくる。収集が36時間以内なら
+    #   そこに在るISBNは楽天に聞かない(queueの約半分=1,142/2,146 が該当・12/10実測)。書影が無い行は API で聞く。
+    #   判定(見た目判定・seed追記・done記帳)は API の時と同じ。--no-harvest で従来どおり全部 API。
+    harv = {}
+    hp = os.path.join(ROOT, ".cache", "preorders", "preorders-latest-full.jsonl")
+    if not a.no_harvest and os.path.exists(hp) and time.time() - os.path.getmtime(hp) < 36 * 3600:
+        for ln in io.open(hp, encoding="utf-8"):
+            try:
+                o = json.loads(ln)
+            except Exception:
+                continue
+            if o.get("isbn") and o.get("cover"):
+                harv[str(o["isbn"])] = str(o["cover"])
+    n_harv = sum(1 for r in todo if r["isbn"] in harv)
+    print(f"日次の予約収集で済む巻: {n_harv}/{len(todo)}" + ("" if harv else "(収集が無い/36時間より古い=全部 API)"), flush=True)
     fout = io.StringIO() if a.dry else io.open(OUT, "a", encoding="utf-8", newline="\n")
     vis = collections.Counter()  # ★見た目判定の内訳
     # ★完走ループ(2026-08-04): --all はqueueが尽きるまでバッチを回し続ける(運転者の再起動不要)。
@@ -205,7 +222,8 @@ def main() -> int:
         for i, r in enumerate(batch, 1):
             isbn = r["isbn"]
             try:
-                d = rakuten_by_isbn(env, isbn)
+                d = ({"Items": [{"largeImageUrl": harv[isbn]}]} if isbn in harv
+                     else rakuten_by_isbn(env, isbn))
             except _LK.Throttled:
                 print("★楽天429が連続(実スロットル)→中断(次の手すきで再開)")
                 throttled = True
