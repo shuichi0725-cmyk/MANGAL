@@ -65,6 +65,7 @@
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
 - [⏳仕様書試作=欄の出どころ表(12/11 SHADOWED 0・問題9済・残り問題7/8=種3信頼度の方針)](spec_field_origins_pilot.md)
+- [★改名でseedが届かない型=12/11 37頁是正・改名後は_seed-rekey-renamed.py(⏳RiN頁なし疑い)](seed_rename_dead_keys_2026_12_11.md)
 - [⏳カムイ外伝型の横展開(#38・8/17一括canonicalの同名別作凍結・残りウルトラセブン等)](split_mix_followup_2026_12_06.md)
 - [seeds pyramid=全体構造](project_architecture_seeds.md)
 - [★統合台帳](intake_manifest_ledger_live.md)
