@@ -17,3 +17,4 @@ metadata:
 - NDL役割語マッピング: 原作→writer / 作画・画→artist / 著・漫画・作(単独時)→writer_artist / 編→editor。★複数creatorで[原作X+作画Y]なら X=writer,Y=artist(著/漫画でも作画側はartist)。
 - 役割不明で本当に分からない時は**捏造せず空/最小**にする(loadDataのauthors min(1)を満たせないなら、その作はページ化保留 or 役割を別途確認)。defaultで埋めない。
 - 関連: 表示要件(Zod author.role必須)を「一律default」で回避した反省。[[feedback_complete_data_before_ship]](全データ揃えてから載せる)とも整合。
+- ★新刊(予約頁)は NDL も「著・文・その他」の一律で役割が取れない(2026-12-10 実測)。根拠は**連載開始告知(PR TIMES/koubo 等)のクレジット行**。★楽天 author の並び順は原作→作画とは限らない(復讐姫=「やちうお/桃月とと」で漫画家が先)。

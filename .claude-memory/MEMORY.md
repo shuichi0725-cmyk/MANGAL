@@ -96,6 +96,7 @@
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式を3経路に実装・次の週次=初回全量→その次で確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
+- [⏳12/10返事待ち=異世界メンタルクリニック著者役割・対象読者A 24頁](pending_2026_12_10_author_demographic.md)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
 - [⏳連載誌の残り(根拠台帳・11/7に5,152頁+11/14に350頁是正・保留は実質約700=1件ずつ)](magazine_corrections_mechanism.md)
