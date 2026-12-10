@@ -152,6 +152,7 @@ status は不信任、synopsis は不使用なのに、demographic・magazine・
 
 **問題9. edition-overrides で title_kana だけ変えると title_romaji が旧ヨミのまま**
 romaji は override を当てる前のヨミから作られる。
+→ **2026-12-11 済**: 実測167頁(+ `_kana_force` 2頁)で、旧ヨミ=作者名のヨミ等のローマ字が残っていた(例 BUZZER BEATER=`inoue takehiko`)。override の title_kana に title_romaji の明示が無ければ直したヨミから作り直す・`_kana_force` も同様。169頁反映済。
 
 **問題10. 手で決めた値どうしの勝ち負けが、規則ではなくコードの順番で決まっている**
 - demographic: imprint-demographic の `realign` が edition-overrides より勝つ
@@ -169,7 +170,7 @@ romaji は override を当てる前のヨミから作られる。
 | 提案 | 状態 |
 |---|---|
 | 1. キーの約束を1本化 | **済**。`_seed_keys` / `_sget` / `_sin`(SRC slug を先に、無ければ公開 slug。公開 slug が別の頁の SRC 名と同じ69件は引かない)。author-overrides・magazine-corrections にも `_alias_expand`。4660行の seed_keep は公開 slug で引くよう修正。両方のキーがある時は従来どおり SRC 側が勝つ = いま出ている値は変わらない |
-| 2. 門番 | **済**。`scripts/_audit-seed-key-reach.py`(月次サニティ #37)。初回 UNREACHED 166 / SHADOWED 76 / AMBIGUOUS 50 |
+| 2. 門番 | **済**。`scripts/_audit-seed-key-reach.py`(月次サニティ #37)。初回 UNREACHED 166 / SHADOWED 76 / AMBIGUOUS 50。★2026-12-11 SHADOWED 76→0(公開slug側の死にキーを除去。うち3件は表示中のキャッチが別作品の内容だった=スティープルチェース編/タイガーマスク二世/それゆけ!異世界チート魔術師→公開slug側の正しい文へ差替。台帳 seed-key-reach-changelog.jsonl) |
 | 3. 再計算を1か所へ | **済**。`_final_years_status_publisher`(電子のみの巻の後で1回だけ): 年は volume-exclude / canonical の頁だけ本計算と同じ規則で、status の戻し・降格、ongoing なら year_ended=null、publishers は最終の版から(代表=最多巻・同数なら今の代表を残す)、edition-overrides の publisher が最後に勝つ。問題3・4・5・10(year_ended の一部)が解消 |
 
 dry-run の比較(本番には書いていない):
