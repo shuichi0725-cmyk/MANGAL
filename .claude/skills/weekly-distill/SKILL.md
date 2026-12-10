@@ -30,6 +30,10 @@ description: 週次蒸留=本番フルビルド+R2フルアップ。トリガー
 ```
 python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 1。--from <step>で再開・--listで計画)
 ```
+- ★**約1時間かかるので WMI でデタッチ起動する**(2026-12-10〜 `scripts/weekly/_step1.ps1`。ツールの run_in_background は約10分で kill される):
+  `$R="C:\Users\chiba shuichi\code\MANGAL"; Remove-Item "$R\.cache\weekly-step1.exit" -ErrorAction SilentlyContinue; Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$R\scripts\weekly\_step1.ps1`""; CurrentDirectory=$R}`
+  → `.cache/weekly-step1.exit` が出るまで前面で待つ。ログは `.cache/weekly-step1.log`(UTF-8)= 現在地と記録係が読む名前。
+  ★自前の ps1 を即席で書かない(12/10 実踏: 別名・UTF-16 のログになり、記録に手順1の所要が入らなかった)。
 - ★**生成器リストの正本は `scripts/_weekly-step1.py` の STEPS**。新しい生成器はそこへ足す
   (旧=skillの散文リストに人手追記→追記漏れ=恒久stale化、の構造を廃止)。
 - 内容: calendar本番/preview(当月自動・引数なし事故根絶) → cover-release-refresh --days 45 --ahead-months 1
