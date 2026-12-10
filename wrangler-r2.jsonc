@@ -2,7 +2,7 @@
 // デプロイ: wrangler deploy -c wrangler-r2.jsonc  (認証=OAuth `wrangler login`。.envトークンは解析専用)
 // ★name=mangal-r2 が本番(ドメイン紐付き)。旧name=mangalは別Worker(Workers Builds残骸)なので戻すな。
 //   バインディングはデプロイでこのファイルの内容に「置換」される=本番の実バインディング
-//   (BUCKET/LIKES/CONTACT/MAILER/MAIL_TO+secret PURGE_TOKEN)を全部書いておくこと(2026-07-29実測)。
+//   (BUCKET/CONTACT/REDIRECTS/MAILER/MAIL_TO+secret PURGE_TOKEN)を全部書いておくこと(2026-07-29実測)。
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mangal-r2",
@@ -14,7 +14,7 @@
     { "binding": "BUCKET", "bucket_name": "mangal-site" }
   ],
   "kv_namespaces": [
-    { "binding": "LIKES", "id": "751056d3bdc34407a93da3403b4591bd" },
+    // (LIKES=いいねKV 751056d3bdc34407a93da3403b4591bd は2026-12-11に結線を外した。namespace自体は残置)
     { "binding": "CONTACT", "id": "fa55f7ff0035427f87db144a032be3e7" },
     // ★alias 301(2026-08-14 リダイレクト層復旧): key redirects.json = {"/manga/旧": "/manga/新"}
     //   投入= python scripts/_kv-redirects-sync.py(週次のR2同期後)
