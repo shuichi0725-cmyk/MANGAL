@@ -3683,6 +3683,8 @@ def build_yml(
         o["title_kana"] = src_yml["_kana_force"]
     # title_romaji = 分かち書きかな(corr_segmented優先)からヘボン式生成。
     seg_kana = (corr or {}).get("title_kana_segmented") or raw_kana
+    if src_yml.get("_kana_force"):  # ★ヨミを強制した頁はローマ字も強制後のヨミから(仕様書 問題9 2026-12-11)
+        seg_kana = src_yml["_kana_force"]
     _rom = romanize_kana(_strip_pua(seg_kana))
     if not _rom and o["title"] and not re.search(r"[一-龠ぁ-んァ-ヶ]", o["title"]):
         # 漢字/かな を含まない=ラテン題(ZERO HOUR等)→ 題名小文字をromajiに
@@ -3975,6 +3977,10 @@ def build_yml(
             o["title"] = _eov["title"]
         if _eov.get("title_kana"):
             o["title_kana"] = _eov["title_kana"]
+            # ★ヨミだけ直した頁のローマ字が旧ヨミ(=作者名のヨミ等)のまま残っていた(仕様書 問題9・
+            #   2026-12-11 実測167頁)。title_romaji の明示が無ければ直したヨミから作り直す
+            if not _eov.get("title_romaji"):
+                o["title_romaji"] = romanize_kana(_strip_pua(_eov["title_kana"])) or o["title_romaji"]
         if _eov.get("title_romaji"):
             o["title_romaji"] = _eov["title_romaji"]
         # ★subtitle override(2026-09-03 王様の仕立て屋 4部分割): 副題は種3curate/種2代表行由来のため、
