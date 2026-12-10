@@ -142,7 +142,8 @@ def scope_out_rec(rec):
     t = str(rec.get("title") or "")
     if "グラフィックノベル" in t:
         return "翻訳グラフィックノベル(題に『グラフィックノベル』)=アメコミ翻訳=掲載scope外の疑い→人裁定"
-    if "ムック" in str(rec.get("seriesName") or ""):
+    # ★英字の Mook も同じ(2026-12-10 HAL'S MOTO FINAL = レーベル「Motor Magazine Mook」・紹介文なし)
+    if re.search(r"ムック|mook", str(rec.get("seriesName") or ""), re.I):
         return "レーベルがムック(雑誌扱いの関連書)=掲載scope外の疑い→人裁定"
     m = _ANIME_COMIC_CAPTION.search(str(rec.get("caption") or rec.get("itemCaption") or ""))
     if m:
