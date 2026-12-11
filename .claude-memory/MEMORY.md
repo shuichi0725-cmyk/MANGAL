@@ -27,7 +27,7 @@
 - [★記憶をgit永続化](memory_git_mirror.md)
 - [記憶とskillの棲み分け](feedback_memory_vs_skill_policy.md)
 - [★本番デプロイはトリガー待ち](feedback_production_deploy_gate.md)
-- [★サイト改修は実験環境exp/site(「テスト環境に移して」まで週次に出さない)](feedback_site_changes_in_exp_env.md)
+- [★サイト改修は実験環境exp/site(「テスト環境に移して」まで週次に出さない・12/11フックで機械止め)](feedback_site_changes_in_exp_env.md)
 - [★価格の静的表示禁止](feedback_no_static_prices.md)
 - [★本番3ルート=トリガー語のみ・「本番に出して」=出せる状態に](feedback_weekly_distill_exact_trigger_only.md)
 - [1件のバグ=型と疑う](feedback_one_bug_means_a_class.md)

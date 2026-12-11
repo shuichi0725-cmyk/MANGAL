@@ -115,6 +115,10 @@
   (作品データは作業ブランチの最新を使う)。★作業ブランチ(=テスト環境 mangal-preview.pages.dev・週次の本番ビルド元)には入れない
   = **ユーザが「テスト環境に移して」と言うまで、修正中の機能は週次で本番に出ない**。「テスト環境に移して」= exp/site を作業ブランチへ merge → push
   (→テスト環境に出る・次の週次で本番)。合流後は exp/site を作業ブランチに追随させてから次の改修へ。
+  ★**機械の番人(2026-12-11)**: `.claude/settings.json` の PreToolUse フック `.claude/hooks/guard-site-code.py` が、作業フォルダ(MANGAL)の
+  app/ components/ lib/ workers/ worker.js next.config package*.json tsconfig wrangler・public/ の手書き素材 への Edit/Write を止める
+  (public/data・_redirects・.json の生成物と data/ scripts/ docs/ は止めない)。急ぎで作業ブランチを直す時だけユーザ確認のうえ
+  `.cache/allow-site-edit-main` を置き、終わったら消す。シェル経由の書き換えは見ない=「うっかり」用。
   ★**日次蒸留は変わらずテスト環境(作業ブランチ)で行う**(同日ユーザ指示)。データ修正(seed・反映)・日次/週次の道具(scripts)も作業ブランチ。
   ★「テスト環境に**出して**」(=作品頁をpreviewへ入れる skill test-deploy)とは別の語。
 - branch は常に `claude/manga-database-affiliate-3x0ms` で作業
