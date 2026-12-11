@@ -196,6 +196,10 @@ def clean_title(title):
     # ★最終巻の印「(完)」は題ではない(2026-10-13 スクウェア・エニックスの楽天題「…（2）(完)」「…下巻(完)」)。
     #   残すと後ろの巻表示が末尾でなくなり _VOL_TAIL が何も剥がせず、題に「(2)(完)」が出る。
     t = re.sub(r"[\s　]*[（(]完[)）]\s*$", "", t).strip()
+    # ★ヨミ注記の【カナ】は題ではない(2026-12-11 実踏: 「THE A-MEN【ザ ア メン】（1）」の題に【ザ ア メン】が残った)。
+    #   ★英字の直後に来る、中身がカナ/空白/中黒だけの【】に限る(英字題のヨミ注記)。
+    #   【テイム】【パリイ】【ダンジョン】のような題の一部(カナ語の強調)は残す=楽天累積9,700題で突合して絞った。
+    t = re.sub(r"(?<=[A-Za-z])【[ァ-ヶー\s　・]+】", "", t).strip()
     sub = None
     # ★末尾の [巻番号 / @COMIC / 〜副題〜] を順不同で安定するまでループ除去(@COMIC後に(N)型に対応)
     for _ in range(5):
@@ -433,6 +437,16 @@ def clean_kana(kana, subtitle=None, base=None):
         return None
     k = unicodedata.normalize("NFKC", str(kana)).strip()
     k = _hira2kata(k)
+    # ★英字の副題(2026-12-11 実踏: 街ブラJOKER〜Discover The Next Gotham〜 → ヨミ「マチブラジョーカー ディスカバー ザ
+    #   ネクスト ゴッサム1」)。英字は下の機械読みで差し引けないので、楽天ヨミの空白(=語境界)を使い、副題の語数ぶん末尾の
+    #   区切りを落とす。副題が英字2語以上・ヨミの区切りが語数+1以上の時だけ。
+    if subtitle and re.fullmatch(r"[A-Za-z0-9'&.,!?\-]+(?:[\s　]+[A-Za-z0-9'&.,!?\-]+)+", subtitle.strip()):
+        _nw = len(subtitle.split())
+        _segs = re.sub(r"[\s　]*[\d０-９]+$", "", k).split()
+        # 落とす区切りが全部カタカナ・残る側に英字が無い時だけ(ヨミ欄に英字のまま入った楽天記録=デュエル・マスターズGT3型は触らない)
+        if (len(_segs) >= _nw + 1 and all(re.fullmatch(r"[ァ-ヶー・]+", x) for x in _segs[-_nw:])
+                and not re.search(r"[A-Za-z]", "".join(_segs[:-_nw]))):
+            k = " ".join(_segs[:-_nw])
     # ★副題が分離済みなら、ヨミ側の対の波ダッシュ「〜副題〜」(+後続の巻数)を先に落とす(2026-10-03 実踏:
     #   光の庭〜調香師と失われた香り〜 1 → 下の長音符正規化が開き側の〜を「ー」に変え「ヒカリノニワー」が残った)。
     #   対の〜は括弧であって長音ではない。単独の〜(と〜ふ型)は残るので下の正規化はそのまま効く。
@@ -531,8 +545,10 @@ def real_cover_and_date(isbn, covers_dict=None, live_fn=None, env=None, need_dat
                 m = re.search(r"(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?", str(it.get("salesDate") or ""))
                 if m:
                     date = f"{m.group(1)}-{int(m.group(2)):02d}" + (f"-{int(m.group(3)):02d}" if m.group(3) else "")
-        except Exception:
-            pass
+        except Exception as _e:
+            # ★黙って捨てない(2026-12-11 実踏: とりあえず、ヤりましょう2 の発売日が空のまま preview に出た)
+            import sys as _sys
+            print(f"  ★楽天照会失敗 {isbn}: {_e}(書影/発売日は空のまま)", file=_sys.stderr)
     return norm_cover_ex(cov), date
 
 
