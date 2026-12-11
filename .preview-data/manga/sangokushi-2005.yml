@@ -89,6 +89,40 @@ editions:
     cover_url: null
     release_date: 2013-02
     volume_label: 下
+- type: shinsoban
+  label: 赤壁の戦い(2008)
+  publisher: 世界文化社
+  imprint: アリババコミックス
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784418081301'
+    cover_url: null
+    release_date: '2008-09-19'
+    volume_label: 上
+  - number: 2
+    asin: null
+    isbn13: '9784418081318'
+    cover_url: null
+    release_date: '2008-09-19'
+    volume_label: 下
+- type: shinsoban
+  label: 決定版 オリジナル版(2016)
+  publisher: 世界文化社
+  imprint: アリババコミックス
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784418151424'
+    cover_url: null
+    release_date: 2016-01
+    volume_label: 上
+  - number: 2
+    asin: null
+    isbn13: '9784418151431'
+    cover_url: null
+    release_date: 2016-01
+    volume_label: 下
 publishers:
 - sekai-bunka
 genres_provisional: true
