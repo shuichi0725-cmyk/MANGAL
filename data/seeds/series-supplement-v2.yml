@@ -441204,14 +441204,13 @@ series:
   title_kana: ショキショウジョヨウネンサクヒン
   title_kana_segmented: ショキ ショウジョ ヨウネン サクヒン
   magazine: null
-  demographic: shoujo
+  demographic: kodomo
   genres:
-  - anthology
-  synopsis: 水野英子の初期少女・幼年作品を集めた作品集。
+  - fantasy
+  - comedy
+  synopsis: "トキワ荘時代の藤子・F・不二雄が少女誌と幼年誌に描いた初期作品集。「ゆりかちゃん」「光公子」「バラとゆびわ」などの初期少女作品13タイトルと、「よるの王子さま」「あきれたあきおくん」などの初期幼年作品19タイトルを収める。魔法や冒険、日常の笑いまで、さまざまなジャンルに挑んだ若き日の作品群。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Early Girl and Children's Works
 - key: qid:Q1140911|name:星のたてごと
   title_kana: ホシノタテゴト
   title_kana_segmented: ホシ ノ タテゴト
@@ -679977,16 +679976,16 @@ series:
   synopsis: 藤子・F・不二雄『ドラえもん』の海外版・英語版コミック。
   status: completed
 - key: qid:Q17572|name:SF・異色短編
-  title_kana: SFイショクタンペン
-  title_kana_segmented: SF イショク タンペン
-  demographic: shounen
+  title_kana: エスエフイショクタンペン
+  title_kana_segmented: エスエフ イショク タンペン
+  magazine: null
+  demographic: seinen
   genres:
   - sci-fi
   - drama
-  synopsis: 藤子・F・不二雄によるSF・異色短編集。短編漫画の名作を集成。
+  synopsis: "1969年、藤子・F・不二雄が初めて青年漫画誌『ビッグコミック』に発表した「ミノタウロスの皿」を皮切りに、『ビッグコミック』『漫画アクション』『SFマガジン』などに描いたSF・異色短編を発表順に集成。日常に紛れ込んだ奇妙な出来事や未来社会の歪みを、ユーモアと毒を交えて描く。全4巻。"
   status: completed
-  alternative_titles:
-    en: SF and Unusual Short Stories
+  anime_adapted: false
 - key: qid:Q17572|name:TVアニメ ドラえもん
   title_kana: TVアニメドラエモン
   title_kana_segmented: TV アニメ ドラエモン
@@ -680079,8 +680078,10 @@ series:
   magazine: null
   demographic: kodomo
   genres:
+  - samurai
   - comedy
-  synopsis: 藤子・F・不二雄しゃっくり丸。
+  - adventure
+  synopsis: "小さいころからしゃっくりが止まらない少年剣士しゃっくり丸。しゃっくりを止めるには思いきりびっくりするしかないと、驚くような冒険を求めて旅に出る。怪力の男や代官、竜さがしなど、道中で出会う騒動を笑いとやさしさで描く時代劇まんが。同じく珍道中ものの「やじさんきたさん」を併録。"
   status: completed
   anime_adapted: false
 - key: qid:Q17572|name:すすめピロン
@@ -680089,25 +680090,23 @@ series:
   magazine: null
   demographic: kodomo
   genres:
-  - comedy
-  synopsis: すすめピロン。
+  - sci-fi
+  - action
+  synopsis: "遠い星からやって来た少年ピロンは、真っ赤なマントをひるがえして空を飛び、不思議な力で悪者たちをやっつける。相棒のぴぴとともに、赤いクジラや恐竜、空飛ぶ円盤などをめぐる事件に挑む。『小学一年生』『小学二年生』に連載された初期のSFヒーローまんが。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Susume Piron
 - key: qid:Q17572|name:すすめロボケット
   title_kana: ススメロボケット
   title_kana_segmented: ススメ ロボケット
+  magazine: null
   demographic: kodomo
   genres:
   - sci-fi
-  - comedy
   - adventure
-  synopsis: 藤子・F・不二雄による、ロボケットの宇宙冒険を描く子ども向けSFコメディ。
+  - comedy
+  synopsis: "少年すすむと、空を飛びどんな難題にも挑む相棒ロボット・ロボケット。ふたりが泥棒退治から怪獣騒ぎ、宇宙の冒険まで次々と事件を解決していく。『幼稚園』や小学館の学年誌に連載され、「てぶくろてっちゃん」とともに小学館漫画賞を受けた子ども向けSFヒーローまんが。全3巻。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Susume Rocketman
 - key: qid:Q17572|name:ただしくつかおうことばづかい
   title_kana: タダシクツカオウコトバズカイ
   title_kana_segmented: タダシク ツカオウ コトバズカイ
@@ -680160,13 +680159,12 @@ series:
   magazine: null
   demographic: kodomo
   genres:
+  - sci-fi
   - adventure
   - comedy
-  synopsis: ドラえもんのスピンオフ。 ミクロサイズで冒険する子供向けコメディ作品。
+  synopsis: "ふだんはけんちゃんの腰のホルスターに収まり、ぽんとたたくと乗り込める大きさになるデルタ翼のロケット「ミクロ」。けんちゃんとまりこちゃんはミクロに乗って、悪だくみをする博士やそっくりロボットなどが起こす事件に立ち向かう。「すすめロボケット」に続いて学年誌に連載された、ギャグも満載の日常SFヒーローまんが。全2巻。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Jump Out Micro
 - key: qid:Q17572|name:のび太とふしぎ風使い
   title_kana: ノビタトフシギカゼツカイ
   title_kana_segmented: ノビタ ト フシギ カゼツカイ
@@ -680619,13 +680617,11 @@ series:
   magazine: null
   demographic: kodomo
   genres:
-  - adventure
   - fantasy
-  synopsis: ピーターパンコミカライズ。
+  - adventure
+  synopsis: "講談社の低学年向け学年誌『たのしい一年生』『たのしい二年生』の別冊付録として描かれた、世界名作童話の漫画化作品集。バリの「ぴーたーぱん」のほか、ハウフの「こうのとりになったおうさま」、ケストナーの「すけーとをはいたうま」、キプリングの「ジャングルブック」を収録する。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Peter Pan
 - key: qid:Q17572|name:みきおとミキオ
   title_kana: ミキオトミキオ
   title_kana_segmented: ミキオ ト ミキオ
@@ -681390,14 +681386,13 @@ series:
   title_kana: ベラボー
   title_kana_segmented: ベラボー
   magazine: null
-  demographic: kodomo
+  demographic: shounen
   genres:
+  - sci-fi
   - comedy
-  synopsis: 藤子・F・不二雄ベラボー。
+  synopsis: "浦島一郎くんが助けたカメのベラボーは、顔をふくらませて空を飛ぶ不思議な宇宙ガメだった。ベラボーを追ってたどり着いたのは、地下に広がる超ハイテクの秘密基地。一郎たちはそこを拠点に「ベラボータウン」をつくり、次々と騒動を巻き起こす。1968〜69年に『まんが王』に連載されたSFギャグまんが。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Belabo
 - key: qid:Q17572|name:ポコニャン
   title_kana: ポコニャン
   title_kana_segmented: ポコニャン
@@ -681503,31 +681498,28 @@ series:
   alternative_titles:
     en: Ulysses
 - key: qid:Q17572|name:ロケットGメン
-  title_kana: ロケットGメン
-  title_kana_segmented: ロケット Gメン
+  title_kana: ロケットジーメン
+  title_kana_segmented: ロケット ジーメン
   magazine: null
   demographic: kodomo
   genres:
-  - sci_fi
+  - sci-fi
+  - action
   - adventure
-  synopsis: ロケットGメン。
+  synopsis: "正義の少年「ロケットGメン」は、分離も合体も自由自在な万能ロケット「アロー号」に相棒ロボットのピックを乗せ、謎の海蛇や原子ロボットなど世界を脅かす敵と戦う。1話を数か月かけて描くスケールの大きなSF活劇。『小学二年生』に連載された。"
   status: completed
   anime_adapted: false
-  alternative_titles:
-    en: Rocket G-Men
 - key: qid:Q17572|name:ロケットけんちゃん
   title_kana: ロケットケンチャン
   title_kana_segmented: ロケット ケンチャン
+  magazine: null
   demographic: kodomo
   genres:
   - sci-fi
-  - comedy
   - adventure
-  synopsis: 藤子・F・不二雄の少年向け作品。ロケットに乗るけんちゃんの宇宙冒険。
+  synopsis: "ロケットに乗った少年けんちゃんが、ロボットの国や大男の国、アフリカの砂漠などへ出かけ、困っている人を助け悪者を退治していく。『小学一年生』から学年の繰り上がりにあわせて連載された、藤子・F・不二雄初の学年誌連載まんが。のちの「すすめロボケット」「パーマン」へと続く少年ヒーローものの出発点。全3巻。"
   status: completed
-  anime_adapted: true
-  alternative_titles:
-    en: Rocket Ken-chan
+  anime_adapted: false
 - key: qid:Q17572|name:中年スーパーマン左江内氏
   title_kana: チュウネンスーパーマンサエナイシ
   title_kana_segmented: チュウネン スーパーマン サエナイシ
@@ -681566,14 +681558,14 @@ series:
   status: completed
   anime_adapted: false
 - key: qid:Q17572|name:初期SF作品
-  title_kana: ショキSFサクヒン
-  title_kana_segmented: ショキ SF サクヒン
+  title_kana: ショキエスエフサクヒン
+  title_kana_segmented: ショキ エスエフ サクヒン
   magazine: null
-  demographic: seinen
+  demographic: shounen
   genres:
-  - sci_fi
-  - anthology
-  synopsis: 藤子・F・不二雄初期SF。
+  - sci-fi
+  - adventure
+  synopsis: "1950年代なかごろ、少年誌などに発表された藤子・F・不二雄の最初期のSF作品に、同じ時期のミステリーや冒険ものを加えた作品集。連載「海底人間メバル」をはじめ、上京前に描かれた「暴風の奇術」、「宇宙鉱脈」「幽霊ロケット」など、長く単行本に収められなかった作品を収録する。"
   status: completed
   anime_adapted: false
 - key: qid:Q17572|name:名犬ラッシー
@@ -681753,9 +681745,9 @@ series:
   magazine: null
   demographic: shounen
   genres:
-  - historical
+  - samurai
   - action
-  synopsis: 山びこ剣士。
+  synopsis: "昭和30年代の少年誌『漫画王』の付録などに発表された藤子・F・不二雄の時代劇まんがを集めた作品集。表題作「山びこ剣士」のほか、「竹光一刀流」「海の快剣士」「電光豆剣士」「かげろう剣士」「宝さがし武勇伝」を収録。痛快な剣劇アクションに、ひねりの効いたストーリーが光る。"
   status: completed
   anime_adapted: false
 - key: qid:Q17572|name:征地球論
@@ -926815,3 +926807,15 @@ series:
 - key: 'name:百地元|name:成仏させてよ!'
   alternative_titles:
     en: "Let's go nirvana"
+- key: name:久米みのる|name:スーパー
+  title: スーパー＝キャッティ
+  title_kana: スーパーキャッティ
+  title_kana_segmented: スーパー キャッティ
+  magazine: null
+  demographic: kodomo
+  genres:
+  - sci-fi
+  - action
+  synopsis: "遠い星からやって来たヒーロー猫キャッティが、海賊ドラゴン博士などの悪者に立ち向かう絵物語「スーパー＝キャッティ」(文/久米みのる)を収録。あわせて、西部を舞台にした痛快アクションまんが「かけろセントール」、江戸川乱歩が原作を書き下ろした「かいじん二十めんそう」を収める。『たのしい三年生』『たのしい四年生』などに掲載。"
+  status: completed
+  anime_adapted: false
