@@ -104,6 +104,7 @@
 | 36 | 拾ったのに頁に無い層 (カクリキ2型・7/24種4全消し型) | `scripts/_audit-harvested-not-on-page.py` | harvested-not-on-page.tsv | ★LOST/NO_PAGE/HARVEST の新規増加。種4の全版・楽天予約・予約頁seedに一度来た巻が頁に無い(isbn-lossは連続2回の差、巻抜けは途中欠けしか見ない)。確認済みは -ack.jsonl |
 | 37 | seedキー不達層 (改名頁型) | `scripts/_audit-seed-key-reach.py` | seed-key-reach.tsv | UNREACHED/SHADOWED/AMBIGUOUS の新規増加。頁の2つの名前(SRC/公開slug)の取り違えで seed が黙って効かない型。★改名で旧名のまま届かない分の是正= `scripts/_seed-rekey-renamed.py`(候補表→目視→`--apply`・版指定は手で) |
 | 38 | 頁の巻が別頁に丸ごと在る層 (カムイ外伝型) | `scripts/_audit-subset-pages.py` | subset-pages.tsv | **RESURRECTED 0**(page-dedup漏れの復活)+ FRAGMENT/FOREIGN の新規。★FOREIGN=同名別作の混入=統合禁止・混入巻を外す |
+| 39 | 新装版/完全版の別頁層 (7人のシェイクスピア型) | `scripts/_audit-reissue-split-pages.py` | reissue-split-pages.tsv | EXACT/PREFIX の新規。新装版・完全版・愛蔵版が元作品と**巻の重ならない別頁**(#38では見えない)。是正=1件ずつ楽天captionで同作確認→`extra-editions.yml`で元頁に版タブ+page-dedup。別頁でよい組は `reissue-split-ack.tsv` |
 
 - 既知の例外型: 再登録の別 ID 二重化 / MADB 形式変更 (= タグ消失・年→巻番号) / 成年誤 flag (= 新レーベル未カバー) / 雑誌漏れ (= cm105 凍結) / 巻番号水増し (= 下=3型)。
 

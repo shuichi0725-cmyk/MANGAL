@@ -771,6 +771,8 @@ DETECTORS = [
     # ★頁の巻がすべて別の1頁にも入っている(カムイ外伝型 2026-12-06): 断片頁・二重頁(FRAGMENT)/ 同名別作の混入(FOREIGN)/
     #   page-dedup で落としたはずの頁の復活(RESURRECTED = ワイルド7年別4頁型)。名前で見る #19/#33 では見えない。
     ("subset-pages", ["_audit-subset-pages.py"], "subset-pages.tsv", False),
+    # ★新装版/完全版/愛蔵版が元作品と巻の重ならない別頁に割れている(7人のシェイクスピア型 2026-12-11)。#38 では見えない。
+    ("reissue-split-pages", ["_audit-reissue-split-pages.py"], "reissue-split-pages.tsv", False),
 ]
 
 
