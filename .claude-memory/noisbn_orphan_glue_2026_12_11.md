@@ -22,7 +22,7 @@ merge-exceptions.yml blocks [頁の種2 sid(頁ISBNの逆引き), 孤児sid]。�
 - 姫: 主版まで川崎三枝子版 → canonical退役で茶木ひろみ2版に。スパイダーマン別版(1978)=光文社マーベル翻訳も除去。
 
 ## 残り(⏳)
-- ★藤子・F・不二雄大全集の取りこぼし: 種2のimprint「The complete works of Fujiko・F・Fujio」(=無し)が promote DROP_IMPRINT_LOWER_PATTERNS_NO_EQ ["complete works"](英訳全集よけ)に当たり49冊中41冊が非掲載(ドラえもん14-20・大長編4-6・SF異色短編1-4・ユリシーズ/少年船長ほか…)。手塚 THE COMPLETE WORKS は31/31掲載済。直すなら例外を入れて各作品頁へ(フルpromote級の影響)=ユーザ裁定待ち。
-- ユリシーズ頁: 本体=大全集「ユリシーズ／少年船長ほか」(2013・9784091435033)。上の取りこぼしで主sid 34129 が版ゼロ→桂たろ1955(中村書店)だけが残る。大全集を直せば [34129,86158] block で正しくなる。
+- ★藤子・F・不二雄大全集 = 12/11 是正(ユーザ「藤子・F・不二雄大全集直して」): 種2 imprint「The complete works of Fujiko・F・Fujio」が英訳全集よけ(complete works)に当たっていた。promote に `JA_COMPLETE_WORKS_IMPRINTS`(例外+表示名和文)を入れ、英字/並列表記とも **kanzenban「藤子・F・不二雄大全集」の別タブ**に固定(standardのままだと本編の同番号巻を押しのける=左江内氏で実測)。canonical が同じ巻を持つ頁は自動タブを出さない。override頁(doraemon 20巻/daichouhen-doraemon 6巻)は手でタブ追加。26頁反映・ISBN+41・消失0。ユリシーズ頁=大全集『ユリシーズ／少年船長ほか』に。パーマン=大全集8巻が揃った(前は8巻だけ通常版8巻に化けていた)。
+- ⏳大全集で**頁が無い**24冊(英字表記49冊中): SF・異色短編1-4/すすめロボケット1-3/とびだせミクロ1-2/ロケットけんちゃん1-3/すすめピロン/初期SF短編/初期少女・幼年作品集/ベラボー/しゃっくり丸/ロケットGメン/山びこ剣士/ぴーたーぱん/スーパー=キャッティ/UTOPIA(頁utopia-saigo-no-sekai-taisenは題違いで結線せず)/オバケのQ太郎6・9(obake-no-qtarou頁は東京ムービー新編集)。新規登録protocolか既存頁へextra-editionsで=未提案。
 - 検出器化はしていない(走査スクリプトは使い捨て)。
 関連: [[reissue_page_split_2026_12_11]] [[seed_rename_dead_keys_2026_12_11]]
