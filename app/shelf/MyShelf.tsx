@@ -326,6 +326,98 @@ function Row({
   );
 }
 
+/** 見せ方 F(2026-12-11 ユーザ裁定「Fにしてみて」): 小さな書影の格子の1冊。 押すと同じ行の下に詳しい段(Row)が開く。 長押し = 棚の操作 */
+function Mini({
+  d,
+  open,
+  onToggle,
+  onMenu,
+  readOnly,
+}: {
+  d: CardData;
+  open: boolean;
+  onToggle: () => void;
+  onMenu: () => void;
+  readOnly: boolean;
+}) {
+  const { item, m, note, live } = d;
+  const title = m?.title ?? (item.title || item.slug);
+  const cover = live?.cover ?? m?.cover ?? item.cover;
+  const press = useLongPress(onMenu);
+  const alert = !!note && (note.kind === "behind" || note.kind === "complete-behind");
+  const total = live?.total ?? (item.edition ? item.editionTotal : null) ?? m?.max_edition_volumes ?? null;
+  const label =
+    item.shelf === "own"
+      ? note?.total != null
+        ? `${item.owned ?? 0}/${note.total}`
+        : `${item.owned ?? 0}巻`
+      : total
+        ? `全${total}巻`
+        : m
+          ? (STATUS_LABEL[m.status] ?? "")
+          : "";
+  return (
+    <li className={`shelf-f-item${d.isNew ? " is-new" : ""}${open ? " is-open" : ""}`}>
+      <button
+        type="button"
+        className="shelf-f-btn shelf-press"
+        aria-expanded={open}
+        aria-label={`${title}(${label}${alert ? `・続き${note!.next.length}冊` : ""})`}
+        onClick={onToggle}
+        {...(readOnly ? {} : press)}
+      >
+        <Cover src={cover} title={title} />
+        {alert && <span className="shelf-f-badge">続き{note!.next.length}</span>}
+        <span className={`shelf-f-cnt${alert ? " is-alert" : ""}`}>{label}</span>
+      </button>
+    </li>
+  );
+}
+
+/** 「いまやること」の1行 = 続きが出た作品。 題名は作品頁へ、その場で Kindle・Amazon(次の巻) */
+function TodoRow({ d }: { d: CardData }) {
+  const { item, m, note, live } = d;
+  const title = m?.title ?? (item.title || item.slug);
+  const cover = live?.cover ?? m?.cover ?? item.cover;
+  const n = note!.next[0];
+  return (
+    <li className="shelf-todo-it">
+      <Link href={`/manga/${item.slug}`} prefetch={false} className="shelf-todo-link">
+        <Cover src={cover} title={title} />
+        <span className="shelf-c3-body">
+          <span className="shelf-c3-title">{title}</span>
+          {item.edition && <span className="shelf-c3-ed">{item.edition}</span>}
+          <span className="shelf-c3-note is-alert">{note!.text}</span>
+        </span>
+      </Link>
+      <div className="shelf-todo-buy">
+        <BuyLinks title={title} author={m?.authors[0]?.name} n={n} label={`次は${n}巻`} />
+      </div>
+    </li>
+  );
+}
+
+/** 格子の列数(CSS の .shelf-f-grid と同じ区切り)。 開いた段を「その行の下」に差し込むのに使う */
+function useCols() {
+  const [cols, setCols] = useState(4);
+  useEffect(() => {
+    const a = window.matchMedia("(min-width: 640px)");
+    const b = window.matchMedia("(min-width: 900px)");
+    const f = () => setCols(b.matches ? 8 : a.matches ? 6 : 4);
+    f();
+    a.addEventListener("change", f);
+    b.addEventListener("change", f);
+    return () => {
+      a.removeEventListener("change", f);
+      b.removeEventListener("change", f);
+    };
+  }, []);
+  return cols;
+}
+
+type ViewMode = "grid" | "rows";
+const VIEW_KEY = "mangal:shelf:view";
+
 /** 真鍮の銘板 = 集計3つ(lib/myShelf plaqueStats)。 */
 function Plaque({ stats }: { stats: PlaqueStats }) {
   return (
@@ -486,10 +578,15 @@ function Case({
   sections,
   importBar,
   select,
+  view,
+  onView,
 }: {
   id: ShelfId;
   cards: CardData[];
   readOnly: boolean;
+  /** 見せ方 = 書影の格子(F・既定)/ 段(今までの並び) */
+  view: ViewMode;
+  onView: (v: ViewMode) => void;
   onMenu: (key: string) => void;
   onOwned: (key: string, n: number) => void;
   onBought: (key: string) => void;
@@ -503,11 +600,13 @@ function Case({
   select: { has: (key: string) => boolean; toggle: (key: string) => void } | null;
 }) {
   const def = SHELVES.find((s) => s.id === id)!;
-  const row = (c: CardData) => {
+  const [open, setOpen] = useState<string | null>(null);
+  const cols = useCols();
+  const row = (c: CardData, keySuffix = "") => {
     const k = itemKey(c.item);
     return (
       <Row
-        key={k}
+        key={k + keySuffix}
         d={c}
         readOnly={readOnly}
         onMenu={() => onMenu(k)}
@@ -517,6 +616,39 @@ function Case({
       />
     );
   };
+  // ★おすすめを選ぶ間は段(チェックを付ける形)のまま
+  const asGrid = view === "grid" && !select;
+  /** 格子。 開いた本の詳しい段は、その本がある行の最後の後ろに全幅で差し込む(次の行が押し下がる) */
+  const grid = (list: CardData[]) => {
+    const oi = open ? list.findIndex((c) => itemKey(c.item) === open) : -1;
+    const at = oi < 0 ? -1 : Math.min(list.length, Math.ceil((oi + 1) / cols) * cols) - 1;
+    const out: React.ReactNode[] = [];
+    list.forEach((c, i) => {
+      const k = itemKey(c.item);
+      out.push(
+        <Mini
+          key={k}
+          d={c}
+          open={open === k}
+          onToggle={() => setOpen((o) => (o === k ? null : k))}
+          onMenu={() => onMenu(k)}
+          readOnly={readOnly}
+        />,
+      );
+      if (i === at) out.push(row(list[oi], ":open"));
+    });
+    return out;
+  };
+  const list = (cs: CardData[], key?: string) =>
+    asGrid ? (
+      <ul key={key} className="shelf-f-grid">
+        {grid(cs)}
+      </ul>
+    ) : (
+      <ul key={key} className="shelf-c3-rows">
+        {cs.map((c) => row(c))}
+      </ul>
+    );
   return (
     <div className="shelf-c3-case" role="tabpanel" aria-label={def.label}>
       <p className="shelf-c3-casenote">{def.note}</p>
@@ -526,6 +658,21 @@ function Case({
           <button type="button" onClick={importBar.onAck}>
             確認した
           </button>
+        </div>
+      )}
+      {cards.length > 0 && (
+        <div className="shelf-chips" role="group" aria-label="見せ方">
+          <span>見せ方</span>
+          {(
+            [
+              ["grid", "書影"],
+              ["rows", "段"],
+            ] as const
+          ).map(([v, label]) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => onView(v)}>
+              {label}
+            </button>
+          ))}
         </div>
       )}
       {cards.length > 1 && (
@@ -548,12 +695,10 @@ function Case({
                 <h3 className={`shelf-sec${sec.isNew ? " is-new" : ""}`}>
                   {sec.label} <small>{sec.cards.length}作</small>
                 </h3>
-                <ul className="shelf-c3-rows">{sec.cards.map(row)}</ul>
+                {list(sec.cards)}
               </section>
             ) : (
-              <ul key={sec.id} className="shelf-c3-rows">
-                {sec.cards.map(row)}
-              </ul>
+              list(sec.cards, sec.id)
             ),
           )}
           <p className="shelf-c3-pr">[PR] 店舗リンクにはアフィリエイト広告を含みます</p>
@@ -614,6 +759,9 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
 
   // ── 2026-11-17 見本 ①自動の仕切り / ②-5a 取り込みで増えた本 / ③バックアップ / ④おすすめを選ぶ ──
   const [mode, setMode] = useState<DivideMode>("none");
+  // 見せ方 F(2026-12-11): 既定 = 書影の格子。 「段」に変えたら端末に覚える
+  const [view, setView] = useState<ViewMode>("grid");
+  const [todoAll, setTodoAll] = useState(false);
   const [importMark, setImportMark] = useState<ImportMark | null>(null);
   const [backupMark, setBackupMark] = useState<BackupMark | null>(null);
   const [panel, setPanel] = useState<"backup" | "select" | null>(null);
@@ -636,6 +784,8 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
     if (v === "own" || v === "wish" || v === "curious") setTab(v);
     const d = readLocal(DIVIDE_KEY);
     if (isDivideMode(d)) setMode(d);
+    const vw = readLocal(VIEW_KEY);
+    if (vw === "grid" || vw === "rows") setView(vw);
     setImportMark(parseMark<ImportMark>(readLocal(IMPORT_MARK_KEY), ["at", "n", "ack"]));
     setBackupMark(parseMark<BackupMark>(readLocal(BACKUP_MARK_KEY), ["at", "sig"]));
     setOrigin(window.location.origin);
@@ -644,6 +794,10 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
   const chooseTab = (id: ShelfId) => {
     setTab(id);
     writeLocal(TAB_KEY, id);
+  };
+  const chooseView = (v: ViewMode) => {
+    setView(v);
+    writeLocal(VIEW_KEY, v);
   };
   const chooseMode = (m: DivideMode) => {
     setMode(m);
@@ -966,6 +1120,13 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
     .join("・");
   const selecting = panel === "select" && !viewing;
   const backupOpen = !viewing && (panel === "backup" || !persisted);
+  // 「いまやること」(見せ方 F): 自分の棚の「もってる」で続きが出ている作品(どのタブを見ていても)+バックアップの取り直し
+  const todoCards = viewing
+    ? []
+    : cardsOf("own").filter(
+        (c) => !c.lost && !!c.note && (c.note.kind === "behind" || c.note.kind === "complete-behind") && c.note.next.length > 0,
+      );
+  const todoBackup = !viewing && backupStale && !backupOpen;
 
   if (!ready) return <p className="mt-8 text-center text-sm text-ink/55">本棚を開いています…</p>;
 
@@ -1113,6 +1274,37 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
         </div>
       )}
 
+      {!selecting && (todoCards.length > 0 || todoBackup) && (
+        <section className="shelf-todo" aria-label="いまやること">
+          <h2>
+            いまやること <small>{todoCards.length + (todoBackup ? 1 : 0)}件</small>
+          </h2>
+          {todoCards.length > 0 && (
+            <ul>
+              {(todoAll ? todoCards : todoCards.slice(0, 3)).map((c) => (
+                <TodoRow key={itemKey(c.item)} d={c} />
+              ))}
+            </ul>
+          )}
+          {todoCards.length > 3 && (
+            <button type="button" className="shelf-todo-more" aria-expanded={todoAll} onClick={() => setTodoAll((v) => !v)}>
+              {todoAll ? "たたむ ▴" : `ほか ${todoCards.length - 3}作 ▾`}
+            </button>
+          )}
+          {todoBackup && (
+            <div className="shelf-todo-bk">
+              <span>
+                💾 {backupMark ? `前回のバックアップ(${md(backupMark.at)})のあと棚が変わりました` : "まだバックアップを取っていません"}
+              </span>
+              <button type="button" onClick={() => togglePanel("backup")}>
+                {backupMark ? "取り直す" : "取る"}
+              </button>
+            </div>
+          )}
+          {todoCards.length > 0 && <p className="shelf-c3-pr">[PR] 店舗リンクにはアフィリエイト広告を含みます</p>}
+        </section>
+      )}
+
       <div className="shelf-c3-tabs" role="tablist" aria-label="棚">
         {TAB_ORDER.map((id) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => chooseTab(id)} className="shelf-c3-tab">
@@ -1130,6 +1322,8 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
         onBought={boughtFirst}
         mode={mode}
         onMode={chooseMode}
+        view={view}
+        onView={chooseView}
         sections={sectionsOf(tabCards)}
         importBar={
           newCount > 0
