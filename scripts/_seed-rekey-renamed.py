@@ -54,8 +54,9 @@ SEEDS = {
 
 
 # ★人が見て「移さない」と決めたもの (seed, 旧キー) → 理由
-SKIP = {
-    ("tag-rakuten.yml", "rin"): "2026-12-11: 要素Drawingはハロルド作石『RiN』(漫画家志望)側。今の頁は新井英樹『RIN』(ボクシング)=別作",
+SKIP: dict = {
+    # (旧例) ("tag-rakuten.yml", "rin"): ハロルド作石『RiN』の要素が新井英樹『RIN』頁に届く形だった
+    #   → 2026-12-11 RiN を独立頁(rin-sakuishi2013)に分けて解消=キー rin は今の SRC で正しく届く
 }
 
 
