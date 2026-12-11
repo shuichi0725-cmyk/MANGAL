@@ -1,29 +1,32 @@
 ---
 name: reissue_page_split_2026_12_11
-description: 新装版/完全版/愛蔵版が元作品と別頁に割れる型(7人のシェイクスピア型)。12/11 横断走査で候補49組→同一作の版違い約16組。是正=series-merge separate_editions+page-dedup。Go待ち
+description: "新装版/完全版/愛蔵版が元作品と別頁に割れる型(7人のシェイクスピア型)。12/11 18頁是正・検出器#39新設。是正はextra-editions(separate_editionsは使わない)"
 metadata:
   node_type: memory
   type: project
   originSessionId: bb75d538-9443-4431-8eab-e87098c4bc99
-  modified: 2026-12-11T00:57:00.459Z
+  modified: 2026-12-11T02:12:28.525Z
 ---
 
-**⏳ 2026-12-11 ユーザ報告「七人のシェイクスピア新装版が分裂してる。同型もありそう」→ 調査済み・案を提示してGo待ち。**
+**2026-12-11 是正済**(ユーザ「七人のシェイクスピア新装版が分裂してる。同型もありそう」→表で案→「全部行う」)。反映・テスト環境投入済み、本番R2は次の週次。
 
 ## 型
-新装版・完全版・愛蔵版などが種2で**別series**(多くは同qid・題に「第一部」「1972」「リアルガール」等が付く)になり、
-頁を組むSRC stubもそれぞれに在るため、**元作品の頁とは別の頁**として出る。既存検出器は頁の中しか見ない(#7/#25/#26)か
-ISBN一致(#38)なので見えない。
-例: 7人のシェイクスピア(小学館6巻)⇔『新装版7人のシェイクスピア第一部』(講談社KCDX 3巻 2017)=別頁 `7-nin-no-shieikusupia`。
+新装版などが種2で別series(題に「第一部」「1972」「リアルガール」)・予約頁・源なし復元頁として入り、元作品とは**巻の重ならない別頁**になる。
+同type合流の番号衝突で元頁から消えた版(ハヤテ完全版・テニス完全版S2/3・女神さまっ新装版)が別頁に立つ形も同じ。#38(ISBN包含)では見えない。
 
-## 是正の形(7人で dry-run 実証済み)
-- `data/seeds/series-merge.yml` に merge_keys(両series_key) + `separate_editions: true` → 1頁に2版タブ(原版/KCDX(2017))。
-  ★separate_editions を付けないと同type(standard)合流で番号衝突=新装版が消える([[edition_typemerge_hides_volumes]])。
-- 統合後は両SRC stubが同じ中身を出す → 新装版側SRCを page-dedup drop + slug-aliases + _redirects([[drop_page_redirect_chain]])。
-- ★既に series-merge が在るのに割れている例 = ああっ女神さまっ(いいとこどり+新装版の頁 `aatsu-megamisamatsu` が SRC stub で別頁のまま)。
+## 是正の形(★決定)
+- 元頁に版タブ = `data/seeds/extra-editions.yml`(キー=SRC stem。元頁のタブは変えない・ISBN重複は自動skip)。
+  元頁が edition-overrides 固定(テニス)なら overrides の editions、canonical 固定(恐怖新聞)も extra-editions で足せる(canonical の後に適用)。
+- ★series-merge `separate_editions` は**使わない**: 元頁の他sidまで割れて幽霊タブ(一騎当千 Gum comics 2010)・タブ名がレーベル名化・ジャンルが合流で変わる(3D彼女)。dry-runで実測。
+- 別頁 = page-dedup drop + slug-aliases。予約頁は page-dedup が効かない(promoteの予約頁ループは見ない)→ preorder-pages から git rm で退役。
+- 別頁側に edition-canonical が在ると死にキーで #21 NG(サルまん)→ 退役。
 
-## 走査
-道具は scratchpad の使い捨て(reissue_split.py: 頁の巻の楽天題の過半が○○版 × 同筆頭著者 × 題一致/前方一致)。
-★英字題と和題の違い(DUEL MASTERS⇔デュエル・マスターズ愛蔵版)は拾えない=取りこぼし有り。常設検出器(#39)化はユーザに提案中。
-7人の元頁slug `7nin-no-7-eikusupia` は壊れたローマ字(第二部は 7-nin-no-shakespeare-…)=改名はユーザ確認待ち。
-関連: [[seed_rename_dead_keys_2026_12_11]](RiN 分割案も同日Go待ち)
+## 実施(18頁)
+7人のシェイクスピア(+slug `7nin-no-7-eikusupia`→`7-nin-no-shakespeare`・pub鍵seed3本を移設)/頭文字D/3D彼女/仁義S/五年生/D.B.S/キカイダー/イナズマン/恐怖新聞/BAROQUE/一騎当千/DUEL MASTERS(愛蔵版)/ハヤテ/天は赤い河のほとり/テニスS2・S3(S1の11-12巻も復活)/ああっ女神さまっ(新装版1-12巻も楽天から)/サルまん。
+台帳 = series-merge-changelog.jsonl op=reissue-split-merge・控え .cache/reissue-split-bak-20261211/。
+
+## 残り
+- 仮面ライダーアマゾン1974完全版=別作(すがやみつる版と石ノ森版)→ ack。
+- ⏳三国志決定版(シュガー佐藤 世界文化社 上下)=NDL429で未確認 / ⏳ODESSEY(岡田史子作品集の増補新装版)=判断保留。#39 TSVに残っている。
+- ★予約中の版(天は赤い愛蔵版7巻〜・恐怖新聞オリジナル版)は extra-editions が手書き=続刊は手で足す。日次蒸留が続刊で予約頁を作り直したら #39 が拾う。
+検出器 #39 `_audit-reissue-split-pages.py` / 別頁でよい組 = data/seeds/reissue-split-ack.tsv。関連: [[seed_rename_dead_keys_2026_12_11]](同日RiN分割)
