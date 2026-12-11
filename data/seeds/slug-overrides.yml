@@ -1,4 +1,8 @@
 overrides:
+  7nin-no-7-eikusupia:
+    at: '2026-12-11'
+    reason: 壊れたローマ字(7nin-no-7-eikusupia)を第二部 7-nin-no-shakespeare-non-sanz-droict に揃えて是正。ユーザ「全部行う」2026-12-11
+    slug: 7-nin-no-shakespeare
   faindaa:
     at: '2026-09-05'
     reason: カタカナ外来語のヘボン転写を英語綴りへ(CLEAR層=逆置換で現slugに戻る+カタカナ連が辞書で全被覆+日本語側のハイフン不変。ユーザGO 2026-09-05)
