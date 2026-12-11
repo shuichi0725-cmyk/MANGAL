@@ -864,8 +864,15 @@ def apply_edition_canonical(slug: str, editions: list, canon: dict) -> list:
     # standard/aizoban 以外の既存版(文庫等)は温存
     # ★suppress_types(2026-07-05 009): canonicalのextraと重複する既存タブを明示除去(opt-in)
     _sup = set(s.get("suppress_types") or [])
+    _have_c = {str(v.get("isbn13")) for o in out for v in (o.get("volumes") or []) if v.get("isbn13")}
     for e in editions:
         if e.get("type") not in ("standard", "aizoban") and e.get("type") not in _sup:
+            # ★日本語版全集の自動タブ(2026-12-11)は、canonical が同じ巻を既に持っていれば出さない
+            #   (ウメ星デンカ/新オバケのQ太郎は canonical に大全集タブを手で持つ=二重タブになる)。
+            if e.get("label") in JA_COMPLETE_WORKS_IMPRINTS.values():
+                _ei = {str(v.get("isbn13")) for v in (e.get("volumes") or []) if v.get("isbn13")}
+                if _ei and _ei <= _have_c:
+                    continue
             out.append(e)
     return out
 
@@ -1315,6 +1322,19 @@ DROP_IMPRINT_LOWER_PATTERNS = ["bilingual", "english", "novel", "novels", "remix
 # 並列表記 cases (= 「藤子・F・不二雄大全集 = The Complete Works of Fujiko・F・Fujio」)
 # は 日本語版 で keep。 「=」 含む imprint は drop 対象外。
 DROP_IMPRINT_LOWER_PATTERNS_NO_EQ = ["complete works"]
+# ★英字だけで書かれた**日本語版**全集レーベル(2026-12-11): 種2(MADB)は藤子・F・不二雄大全集の一部の巻を
+#   「=」並列表記なしの「The complete works of Fujiko・F・Fujio」で持つ(49冊・全て小学館9784091)。
+#   上の英訳全集よけに当たり41冊が非掲載だった(ドラえもん14-20・ユリシーズ等)。→ drop の対象外にし、表示名は和文へ。
+#   キーは lower()。値=表示レーベル名(_norm_imprint が置き換える)。
+JA_COMPLETE_WORKS_IMPRINTS = {"the complete works of fujiko・f・fujio": "藤子・F・不二雄大全集"}
+
+
+def _drop_by_no_eq(imp: str) -> bool:
+    """「=」並列表記の無い 'complete works' 系 = 英訳全集として落とすか(日本語版の例外は落とさない)。"""
+    imp_l = (imp or "").lower()
+    if "=" in (imp or "") or imp_l.strip() in JA_COMPLETE_WORKS_IMPRINTS:
+        return False
+    return any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ)
 # 漫画以外 series は MANGAL 掲載対象外 (= title prefix で detect)。
 # CLAUDE.md / MEMORY.md 大原則: 「通常版/ワイド版/文庫版/愛蔵版 等 漫画 only」
 DROP_TITLE_PREFIX_PATTERNS = [
@@ -1741,7 +1761,7 @@ def _build_publisher_cache(con: sqlite3.Connection) -> None:
         imp_l = imp.lower()
         if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
-        if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
+        if _drop_by_no_eq(imp):
             continue
         p = (isbn or "").replace("-", "")
         if len(p) >= 6:
@@ -3015,10 +3035,8 @@ def edition_passes_filter(ed_row: dict) -> bool:
         if pat in imp_l:
             return False
     # 'complete works' 等 「=」 並列表記 除く 英訳 全集 系
-    if "=" not in imp:
-        for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ:
-            if pat in imp_l:
-                return False
+    if _drop_by_no_eq(imp):
+        return False
     return True
 
 
@@ -3279,10 +3297,23 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 group_key = f"{effective_type}\x00imp{_k}"
             else:
                 group_key = f"{effective_type}\x00sid{ed['series_id']}"
+        _ed_label = ed["label"]
+        _jcw = JA_COMPLETE_WORKS_IMPRINTS.get((ed["imprint"] or "").strip().lower())
+        if not _jcw and _norm_imprint(ed["imprint"] or "") in JA_COMPLETE_WORKS_IMPRINTS.values():
+            # 同じ全集の「和文 = 欧文」並列表記の記録も同じタブへ(海の王子=3冊が2記録に分かれる)
+            _jcw = _norm_imprint(ed["imprint"])
+        if _jcw:
+            # ★英字表記の日本語版全集(藤子・F・不二雄大全集 2026-12-11): 種2は type=standard で持つため、
+            #   そのままだと本編の通常版と同typeで合流し、同じ巻番号の本編を押しのける(中年スーパーマン左江内氏の
+            #   中公1巻が大全集に化けた=dry-run実測)。既存の手当て(21エモン/ミキオとミキオの canonical)と同じく
+            #   kanzenban・ラベル「藤子・F・不二雄大全集」の別タブに固定する。
+            effective_type = "kanzenban"
+            group_key = f"kanzenban\x00imp{_jcw}"
+            _ed_label = _jcw
         by_type[group_key].append(
             {
                 "type": effective_type,
-                "label": ed["label"],
+                "label": _ed_label,
                 "imprint": ed["imprint"],
                 "year_started": ed["year_started"],
                 "year_ended": ed["year_ended"],
@@ -3581,6 +3612,7 @@ def _norm_imprint(s):
     if not s:
         return s
     out = _IMPRINT_SERIAL_RE.sub("", str(s)).rstrip(" ;；")
+    out = JA_COMPLETE_WORKS_IMPRINTS.get(out.strip().lower(), out)  # ★英字表記の日本語版全集→和文(2026-12-11)
     out = _norm_imprint_parallel(out)
     return out or s
 

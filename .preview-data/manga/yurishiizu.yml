@@ -3,8 +3,8 @@ slug: yurishiizu
 title: ユリシーズ
 title_kana: ユリシーズ
 title_romaji: yurishizu
-year_started: 1955
-year_ended: 1955
+year_started: 2013
+year_ended: 2013
 status: completed
 authors:
 - name: 藤子・F・不二雄
@@ -12,7 +12,7 @@ authors:
   kana: フジコフジオF
   romaji: fujikofujio
 original_authors: []
-publisher: (unknown)
+publisher: shogakukan
 magazine: null
 demographic: seinen
 genres:
@@ -23,16 +23,18 @@ alternative_titles:
   en: Ulysses
 wikidata_qid: Q17572
 editions:
-- type: standard
-  label: 通常版
-  imprint: ナカムラマンガシリーズ
+- type: kanzenban
+  label: 藤子・F・不二雄大全集
+  publisher: 小学館
+  imprint: 藤子・F・不二雄大全集
   volumes:
   - number: 1
     asin: null
-    isbn13: null
-    cover_url: null
-    release_date: 1955-06
-publishers: []
+    isbn13: '9784091435033'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5033/9784091435033_1_5.jpg?_ex=300x300
+    release_date: '2013-03-02'
+publishers:
+- shogakukan
 anilist_id: 79215
 genres_anilist:
 - Drama

@@ -196,7 +196,7 @@ def _imprint_dropped(P, imp):
         return True
     if any(p in imp_l for p in P.DROP_IMPRINT_LOWER_PATTERNS):
         return True
-    if "=" not in imp and any(p in imp_l for p in P.DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
+    if P._drop_by_no_eq(imp):
         return True
     return False
 
