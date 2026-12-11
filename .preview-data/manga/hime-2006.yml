@@ -3,8 +3,8 @@ slug: hime-2006
 title: 姫
 title_kana: ヒメ
 title_romaji: hime
-year_started: 1975
-year_ended: 1977
+year_started: 1986
+year_ended: 1986
 status: completed
 authors:
 - name: 茶木ひろみ
@@ -23,36 +23,6 @@ wikidata_qid: Q11617985
 editions:
 - type: standard
   label: 通常版
-  publisher: 不明
-  imprint: マーガレットコミックス
-  volumes:
-  - number: 0
-    asin: null
-    isbn13: null
-    cover_url: null
-    release_date: '1975-08-10'
-  - number: 3
-    asin: null
-    isbn13: null
-    cover_url: null
-    release_date: '1976-12-20'
-  - number: 4
-    asin: null
-    isbn13: null
-    cover_url: null
-    release_date: '1977-04-30'
-- type: bunkobon
-  label: ソノラマコミック文庫
-  publisher: 朝日ソノラマ
-  imprint: ソノラマコミック文庫
-  volumes:
-  - number: 1
-    asin: null
-    isbn13: '9784257723837'
-    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2577/25772383.jpg?_ex=300x300
-    release_date: 2006-09
-- type: shinsoban
-  label: マーガレットコミックス
   publisher: 集英社
   imprint: マーガレットコミックス
   volumes:
@@ -61,6 +31,16 @@ editions:
     isbn13: '9784088491868'
     cover_url: null
     release_date: '1986-07-25'
+- type: bunkobon
+  label: 文庫版
+  publisher: 朝日ソノラマ
+  imprint: ソノラマコミック文庫
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784257723837'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2577/25772383.jpg?_ex=200x200
+    release_date: 2006-09
 publishers:
 - asahi-sonorama
 - shueisha
