@@ -66,7 +66,7 @@
 ## 全体構造・台帳
 - [⏳仕様書試作=欄の出どころ表(12/11 SHADOWED 0・問題9済・残り問題7/8=種3信頼度の方針)](spec_field_origins_pilot.md)
 - [★新装版/完全版が別頁に割れる型=12/11 20頁是正(NDL手元で三国志決定版/ODESSEYも)・#39新設・是正はextra-editions](reissue_page_split_2026_12_11.md)
-- [⏳ISBN無し同題本が別作者の頁に貼り付く型=12/11 64頁是正・真田十勇士/姫は主版も是正・藤子F大全集もpromote例外で是正・残り=大全集の頁なし24冊](noisbn_orphan_glue_2026_12_11.md)
+- [⏳ISBN無し同題本が別作者の頁に貼り付く型=12/11 64頁是正・真田十勇士/姫は主版も是正・藤子F大全集もpromote例外+13頁新設で是正・⏳オバQ頁の著者/てんとう虫2015](noisbn_orphan_glue_2026_12_11.md)
 - [★改名でseedが届かない型=12/11 37頁是正・改名後は_seed-rekey-renamed.py(RiN=12/11独立頁rin-sakuishi2013で是正)](seed_rename_dead_keys_2026_12_11.md)
 - [⏳カムイ外伝型の横展開(#38・8/17一括canonicalの同名別作凍結・残りウルトラセブン等)](split_mix_followup_2026_12_06.md)
 - [seeds pyramid=全体構造](project_architecture_seeds.md)
