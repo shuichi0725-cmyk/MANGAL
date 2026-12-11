@@ -397,6 +397,18 @@ def main():
              #   古いstockが出続ける(2026-09-06 特装版コーナーに削除済みの巻が残っていた)。
              "public/data/anniversaries.json", "public/data/deluxe-stock.json",
              "public/data/aizouban-stock.json", "public/data/tokusouban-stock.json"])
+        # ★git add が .git への書込拒否(Permission denied / failed to insert into database = exit 128)で落ちると、
+        #   何もステージされないまま commit が「no changes added」で終わり、反映は「完了」と出る(2026-12-11 日次で実踏:
+        #   続巻81頁が未commitのまま残った)。ignored混在の exit 1 は従来どおり続行し、128 だけ1回やり直して、だめなら止める。
+        if run(["git", "diff", "--cached", "--quiet"]) == 0 and run(["git", "diff", "--quiet", "--", *seed_paths, "data/manga-list-index.json"]) != 0:
+            import time as _t
+            _t.sleep(3)
+            run(["git", "add", *seed_paths, ".preview-data", "data/manga-list-index.json", "data/manga-catch-index.json",
+                 "data/manga-alt-index.json", "data/manga-list-head.json", "data/tameshiyomi-map.json"])
+            if run(["git", "diff", "--cached", "--quiet"]) == 0:
+                print("★git add が何もステージできなかった(.git への書込拒否など)= commit せずに止める。"
+                      "git status を見て手で add/commit する", file=sys.stderr)
+                sys.exit(7)
         run(["git", "commit", "-q", "-m", a.msg])
         if a.push:
             run(["git", "push"])

@@ -18,3 +18,5 @@ metadata:
 **2026-12-07 フル作り直し済み(週次前・ユーザ「おすすめやって」)**: `intake.py --run --stages promote,edisup,special,volnumoverride,coverfill,isbnloss` を `_monthly-distill.py run custom` でデタッチ(14分)。変化334頁(年86/出版社76=最終passの設計どおり・書影 gif→jpg 89・あらすじ10等)・slug変化0・頁数不変。isbnloss の15件=12/6同名別作除去 → isbn-loss-acknowledged へ(1a6234c5ef)。控え `.cache/manga.v2-bak-20261207-prefull`。★Kindle収穫はフルpromote中に頁を読むので STOP→終了後に再起動した。次の週次(全量PUT週)で本番へ。
 
 **2026-12-11**: カムイ外伝の volume-exclude 2件は 12/6 の1頁統合(f027f2824e)で退役済=裁定不要。SHADOWED 76→0(死にキー除去・3件は表示中キャッチが別作品→正しい文へ。台帳 data/seeds/seed-key-reach-changelog.jsonl)。問題9=promote で override title_kana/_kana_force からローマ字を作り直す形に・169頁反映(作者名ローマ字が残っていた)。⏳残り=問題7・8(種3=AI fill をどこまで信じるか=方針裁定マター)・UNREACHED 166/AMBIGUOUS 50(大半は drop 頁の残骸)。
+
+**2026-12-11 問題8の実例(判断材料)**: 藤子・F・不二雄大全集の頁化で種3(AI fill)12件を見たら、あらすじが作り話(とびだせミクロ=「ドラえもんのスピンオフ」/初期少女・幼年作品=「水野英子の作品集」)、ジャンルに語彙外(sci_fi/anthology)、英題の誤訳(すすめロボケット=Susume Rocketman)、anime_adapted 誤り(ロケットけんちゃん=true)がそろっていた。頁が無い series の種3は誰の目も通っていない=頁化の時に全欄を一次情報で書き直す必要がある。⏳問題7・8の決めどころをユーザに整理して出す約束(12/11)。
