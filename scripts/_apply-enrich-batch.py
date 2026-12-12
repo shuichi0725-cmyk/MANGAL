@@ -148,16 +148,14 @@ for s, v in out.items():
             if s not in catch: catch[s] = c; ac += 1; touched = True
             if not cidx.get(s): cidx[s] = c; ai += 1
     if y:
-        aid = st.get('aid')
-        aid_layer = bool(aid and aid in synaid)   # ★この頁のあらすじはanilist層が優先=そちらへ書く
+        # ★2026-12-12: promote は 12/5 から**頁ごとのあらすじ(slug層 synopsis-slug-ja)を優先**し、
+        #   anilist層(synopsis-ja・aidキー=複数頁で共有)は slug層が空の時だけ・遮断表の頁には出さない。
+        #   旧「anilist層に既存キーがあれば slug層に書かない」は 12/5 以前の前提で、遮断頁(パパと踊ろう等)が
+        #   永久に空のまま残った。→ 常に slug層へ書く。requeue でも共有の anilist層は書き換えない(他頁を壊す)。
         if REQUEUE:
-            if aid_layer:
-                if synaid.get(aid) != y: synaid[aid] = y; ov_s += 1; ov_aid += 1; touched = True
-            elif syn.get(s) != y:
+            if syn.get(s) != y:
                 syn[s] = y; ov_s += 1; touched = True
         elif st.get('syn'): skip_syn += 1
-        elif aid_layer:
-            pass  # anilist層に既存キー=本文が在るので純粋追加モードでは触らない(上書きは--requeueで)
         else:
             if s not in syn: syn[s] = y; asn += 1; touched = True
     if ga:
