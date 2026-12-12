@@ -636,3 +636,832 @@ false_slugs:
   - zero-no-chukaima  # nowiki: ゼロのちゅかいま
   - zero-no-tsukaima-chevalier  # nowiki: ゼロの使い魔シュヴァリエ
   - zoids-planet-zi  # nowiki: ZOIDS惑星Zi
+  # ── 2026-12-12 ④裁定(仕様書6.6): 種3の「アニメ化あり」のうち、AniList(直接関係/シリーズ作品1hop)・アニメ化コーナーの季節データ・
+  #    Wikipedia(同著者記事のアニメ記述)・アニメイトタイムズ(題完全一致/題の一部+著者一致)・アニメ題完全一致 の全てで根拠なし 826頁。
+  #    同題記事が別著者(判断不能)は残した。 nowiki=記事なし / wiki_live=記事に実写化の記述のみ / wiki_none=記事にアニメの記述なし
+  - "100-ninme-no-sumaafu"  # nowiki: 100人めのスマーフ
+  - "20-seiki-shounen-no-wakiyaku"  # nowiki: 20世紀少年の脇役
+  - "4-ga-de-hakken-tamagotchi-4koma-gekijou"  # nowiki: まんがで発見!たまごっち爆笑4コマ劇場
+  - "4koma-chibimarukochan"  # nowiki: 4コマちびまる子ちゃん
+  - "a-peanuts-book-featuring-snoopy"  # nowiki: A PEANUTS BOOK featuring SNOOPY
+  - "a-peanuts-book-special-featuring-snoopy"  # nowiki: A Peanuts book special featuring Snoopy
+  - "aarupiijii-doraemon"  # nowiki: RPGドラえもん
+  - "aatsu-megamisamatsu-1988-2008"  # nowiki: 『ああっ女神さまっ』1988-2008
+  - "aatsu-megamisamatsu-colours"  # nowiki: ああっ女神さまっcolours
+  - "aatsu-megamisamatsu-complete"  # nowiki: ああっ女神さまっcomplete
+  - "ahiru-no-sora-akiyama-1987"  # nowiki: アヒルの空
+  - "ai-yori-aoshi-konpuriito-works"  # nowiki: 藍より青しコンプリート・ワークス
+  - "aishiteru-kizuna"  # nowiki: アイシテル -絆-
+  - "akadou-suzunosuke-maboroshi-tantei-billy-pack"  # nowiki: 赤胴鈴之介・まぼろし探偵・ビリーパック
+  - "akane-sasu-sekai-de-kimi-to-utau"  # nowiki: 茜さすセカイでキミと詠う
+  - "akira-club"  # nowiki: Akira club
+  - "all-colour-but-the-black"  # nowiki: All colour but the black
+  - "amagi-brilliant-park-ji-animation"  # nowiki: 甘城ブリリアントパーク The Animation
+  - "anata-ga-erabu-black-jack-best-40"  # nowiki: あなたが選ぶブラック・ジャックBEST40
+  - "ange-vierge-cross-links"  # nowiki: アンジュ・ヴィエルジュcross・L.I.N.K.s
+  - "angelique-retour"  # nowiki: アンジェリーク ルトゥール
+  - "angelique-sweet-memories"  # nowiki: アンジェリークsweet memories
+  - "anibus-ex-art-collection"  # nowiki: アニバスEXアートコレクション
+  - "animagear-2022"  # nowiki: アニマギアダブルエッジ
+  - "anime-atashinchi"  # nowiki: アニメあたしンち
+  - "anime-kureyon-shin-chan"  # nowiki: アニメクレヨンしんちゃん
+  - "anime-shin-atashinchi"  # nowiki: アニメ新あたしンち
+  - "ano-oroka-mono-nimo-kyakkou-o"  # nowiki: あの愚か者にも脚光を!
+  - "anpanman-ai-yuuki-yuujou"  # nowiki: アンパンマン愛・勇気・友情
+  - "anpanman-no-sekai"  # nowiki: アンパンマンの世界
+  - "anpanman-to-dadandan"  # nowiki: アンパンマンとだだんだん
+  - "anpanman-to-mimi-sensei"  # nowiki: アンパンマンとみみせんせい
+  - "anpanman-to-piichikumori"  # nowiki: アンパンマンとぴいちくもり
+  - "aooni"  # nowiki: 青鬼 元始編
+  - "aozora-shoujotai-gaiden"  # nowiki: 青空少女隊外伝
+  - "arc-the-lad-ii"  # nowiki: Arc The Lad Ⅱ
+  - "area-fairu-88"  # nowiki: エリアファイル88
+  - "ariel-comic"  # nowiki: ARIEL COMIC
+  - "aru-hareta-hi-ni"  # nowiki: あるはれたひに
+  - "asunaro-hakusho-2002"  # nowiki: あすなろ白書 学生編
+  - "asunaro-hakusho-2002-2"  # nowiki: あすなろ白書 社会人編
+  - "atarou-osomatsu"  # nowiki: ア太郎+おそ松
+  - "atchi-kocchi-tamagotchi"  # nowiki: あっちこっちたまごっち
+  - "atchi-kocchi-tamagotchi-carnival"  # nowiki: あっちこっちたまごっち!カーニバル☆
+  - "ayakashi-ayakashi"  # nowiki: 怪-ayakashi
+  - "ayatsuji-yukito-baasasu-kyougoku-natsuhiko"  # nowiki: 綾辻行人VS.(バーサス)京極夏彦
+  - "azur-lane-the-animation"  # nowiki: アズールレーンthe animation
+  - "b-biidaman-bakushouden"  # nowiki: Bビーダマン爆笑伝
+  - "b-biidaman-bakushouden-v"  # nowiki: Bビーダマン爆笑伝Ⅴ
+  - "b-boy-blues"  # nowiki: B-BOY BLUES
+  - "baacha-fighter-akira-no-kobushi"  # nowiki: バーチャファイター晶の拳
+  - "baacha-fighter-kage"  # nowiki: バーチャファイター影
+  - "baby-smurf"  # nowiki: ベビースマーフ
+  - "back-street-girls"  # nowiki: バックストリートガールズ
+  - "bakada-daigaku-nanoda"  # nowiki: バカ田大学なのだ!?
+  - "bakugan-bakuteku-furea"  # nowiki: 爆丸爆tech焔
+  - "bakugan-master-honoo-moetaroo"  # nowiki: 爆丸マスター炎もえたろー
+  - "bandori-girls-band-party-event-diary"  # nowiki: バンドリ!ガールズバンドパーティ!イベントダイアリー
+  - "bandori-girls-band-party-roselia-stage"  # nowiki: バンドリ!ガールズバンドパーティ!Roselia Stage
+  - "bar-lemon-heart-2015-2"  # nowiki: BARレモン・ハート 恋を彩る煌くお酒の巻
+  - "bar-lemon-heart-2016-2"  # nowiki: BARレモン・ハート 夫婦愛結びのお酒の巻
+  - "bar-lemon-heart-2016-3"  # nowiki: BARレモン・ハート 想いの色を纏うカクテルの巻
+  - "bartender-a-tokyo"  # nowiki: バーテンダーa Tokyo
+  - "batman-animated-adventures"  # nowiki: バットマン:アニメイテッド・アドベンチャー
+  - "batman-the-killing-joke"  # nowiki: バットマン キリングジョーク
+  - "batman-the-long-halloween"  # nowiki: バットマン ロング・ハロウィーン
+  - "battle-asuriitesu-daiundoukai-ex"  # nowiki: バトルアスリーテス大運動会EX
+  - "battle-athletes-daiundoukai-ad-4999"  # nowiki: バトルアスリーテス大運動会A.D.4999
+  - "battle-spirits-grand-knights"  # nowiki: バトルスピリッツグランドナイツ
+  - "bb-suit-sangokuden-senjin-kettouhen"  # nowiki: BB戦士三国伝 戦神決闘編
+  - "beast-wars-2"  # nowiki: ビーストウォーズⅡ
+  - "beruzebabu-maou-gaiden"  # nowiki: べるぜバブ魔王外伝
+  - "bessatsu-hetaria"  # nowiki: 別冊ヘタリア
+  - "bessatsu-rabu-kon-fan-book"  # nowiki: 別冊ラブ★コンfan book
+  - "beyblade-soul-taku-ando-show"  # nowiki: ベイブレード魂(ソウル)タク&ショウ
+  - "biibii-suit-sangokuden-eiyuu-gekitotsuhen"  # nowiki: BB戦士三国伝英雄激突編
+  - "bikkuriman-omoshiro-land"  # nowiki: ビックリマンおもしろランド
+  - "black-jack-daizenshuu"  # nowiki: ブラック・ジャック大全集
+  - "black-jack-historical-color-pieces"  # nowiki: ブラック・ジャックヒストリカル・カラー・ピーシズ
+  - "black-jack-missing-pieces"  # nowiki: ブラック・ジャックMISSING PIECES
+  - "black-jack-oavban"  # nowiki: BLACK JACK OAV版
+  - "black-jack-treasure-book"  # nowiki: Black Jack treasure book
+  - "black-lagoon-roberuta-hen"  # nowiki: BLACK LAGOON ロベルタ編
+  - "black-rockshooter-the-game"  # nowiki: BLACK★ROCKSHOOTER THE GAME
+  - "blame-and-so-on"  # nowiki: Blame! and so on
+  - "blazblue-variable-heart"  # nowiki: ブレイブルーヴァリアブルハート
+  - "blondie"  # nowiki: Blondie
+  - "bloody-monday-season2"  # nowiki: ブラッディ・マンディ Season2
+  - "blue-4-do-parodi-4koma-gekijou"  # nowiki: ブルーシードパロディ4コマ劇場
+  - "boboboobo-boobobon"  # nowiki: ボボボーボ・ボーボ本
+  - "bonokore"  # nowiki: ぼのコレ
+  - "booska-plus"  # nowiki: ブースカプラス
+  - "boys-be-next-season"  # nowiki: BOYS BE…next season
+  - "brave-story-shinsetsu"  # nowiki: ブレイブ・ストーリー新説
+  - "buronzu-shinsu-zetsuai"  # nowiki: BRONZE since絶愛
+  - "cafe-kichijouji-de"  # nowiki: Cafe´吉祥寺で
+  - "captain-tsubasa-kaigai-gekitouhen-in-calcio"  # nowiki: キャプテン翼海外激闘編in Calcio
+  - "card-fight-vangaado-0-start-setto"  # nowiki: カードファイト!!ヴァンガード0スタートセット
+  - "chain-chronicle-crimson"  # nowiki: チェインクロニクルクリムゾン
+  - "charlotte-the-4-komashiataa"  # nowiki: Charlotte The 4コマ
+  - "chibimaruko-chan-kimi-o-wasurenaiyo"  # nowiki: ちびまる子ちゃん キミを忘れないよ
+  - "chibimaruko-chan-no-heren-keraa"  # nowiki: ちびまる子ちゃんの ヘレン・ケラー
+  - "chibimaruko-chan-no-higuchi-ichiyou"  # nowiki: ちびまる子ちゃんの樋口一葉
+  - "chibimaruko-chan-no-nightingale"  # nowiki: ちびまる子ちゃんのナイチンゲール
+  - "chibishikaku-chan"  # nowiki: ちびしかくちゃん
+  - "chotto-dake-kaettekita-dokutaa-slump"  # nowiki: ちょっとだけかえってきたDr.SLUMP
+  - "chou-henkan-taisen-mojibakeru-g"  # nowiki: 超変換大戦もじバケるG
+  - "choujigen-geimu-neputeyuunu-hello-new-world"  # nowiki: 超次元ゲイムネプテューヌはろーにゅーわーるど
+  - "choujin-rokku-classic"  # nowiki: 超人ロックClassic
+  - "choujin-rokku-fuyu-no-niji"  # nowiki: 超人ロック冬の虹
+  - "choujin-rokku-gaiden"  # nowiki: 超人ロック外伝
+  - "choujin-rokku-hitoribocchi-no-princess"  # nowiki: 超人ロックひとりぼっちのプリンセス
+  - "choujin-rokku-menuetto"  # nowiki: 超人ロック メヌエット
+  - "choujin-rokku-neko-no-sanpo-hikiukemasu"  # nowiki: 超人ロック猫の散歩引き受けます
+  - "choujin-rokku-raiza"  # nowiki: 超人ロック ライザ
+  - "choujin-rokku-tenkuu-no-mahoushi"  # nowiki: 超人ロック 天空の魔法士
+  - "choujinrokku-bureinshurinkaa-fushishatachi"  # nowiki: 超人ロック ブレインシュリンカー/不死者たち
+  - "choujinrokku-kadetto"  # nowiki: 超人ロック カデット
+  - "choujinrokku-kouyanokishi"  # nowiki: 超人ロック 荒野の騎士
+  - "choujinrokku-kuranbeerunotsuki"  # nowiki: 超人ロック クランベールの月
+  - "choujinrokku-seishinnomon"  # nowiki: 超人ロック 星辰の門
+  - "choukanpon-bikkuriman"  # nowiki: 超完本ビックリマン
+  - "chrome-kidoutai-stand-alone-complex-tachikomana-hibi"  # nowiki: 攻殻機動隊STAND ALONE COMPLEXタチコマなヒビ
+  - "cinderella-girls-gekijou-waido"  # nowiki: シンデレラガールズ劇場わいど☆
+  - "clannad-comic-a-la-carte"  # nowiki: Clannadコミックアラカルト
+  - "cobra-wonder"  # nowiki: COBRA WONDER
+  - "comic-2-2-samurai-survivor"  # nowiki: コミック戦国無双2 サムライサバイバー
+  - "comic-angelique-carnival"  # nowiki: コミックアンジェリークカーニバル
+  - "comic-angelique-special-2-carnival"  # nowiki: コミックアンジェリークspecial 2カーニバル
+  - "comic-neo-romance-mix-4-koma-trading-romance"  # nowiki: コミックネオロマンスmix 4コマ トレーディングロマンス
+  - "comic-sengoku-musou-samurai-wars"  # nowiki: コミック戦国無双 サムライウォーズ
+  - "comics-project-ako-2"  # nowiki: コミックス プロジェクトA子2
+  - "cooking-papa-daininki-menyuu-series"  # nowiki: クッキングパパ 大人気メニューシリーズ
+  - "cooking-papa-no-dokusha-cooking"  # nowiki: クッキングパパの読者クッキング
+  - "cooking-papa-no-kore-ga-tabetai"  # nowiki: 「クッキングパパ」のこれが食べたい!
+  - "cosmosmurf"  # nowiki: コスモスマーフ
+  - "crescent-moon"  # nowiki: クレセント・ムーン
+  - "croket-banker-survival-version"  # nowiki: コロッケ!BSVer
+  - "cutie-honey-tennyo-densetsu"  # nowiki: キューティーハニー 天女伝説
+  - "cutie-honey-the-first"  # nowiki: キューティーハニーTHE FIRST
+  - "cutie-honey-the-origin"  # nowiki: キューティーハニーthe ORIGIN
+  - "cyborg-0-zeronain-zerozero-gakuen-kiki-ippatsu"  # nowiki: サイボーグ009 00学園危機一髪
+  - "cyborg-009-kamigami-to-no-tatakaihen"  # nowiki: サイボーグ009天使編・神々との闘い編
+  - "cyborg-009-sono-sekai"  # nowiki: サイボーグ009その世界
+  - "cyborg-kuro-chan-bangai-battle"  # nowiki: サイボーグクロちゃん 番外バトル
+  - "cyborg-kuro-chan-gekibaku-daizukan"  # nowiki: サイボーグクロちゃん激爆大図鑑
+  - "d-c-iii"  # nowiki: D.C. 〔Ⅲ〕
+  - "daichouhen-duel-masters"  # nowiki: 大長編 デュエルマスターズ
+  - "daikaijuu-gekitou-gamera-tai-barugon"  # nowiki: 大怪獣激闘ガメラ対バルゴン
+  - "daisuki-love-love-tamagotchi"  # nowiki: だいすきLOVE・LOVEたまごっち
+  - "daisuki-tamagotchi"  # nowiki: だいすき・たまごっち
+  - "daitoshokan-no-hitsujikai-library-4-you"  # nowiki: 大図書館の羊飼い Library 4 you
+  - "daremo-shiranai-anpanman"  # nowiki: だれも知らないアンパンマン
+  - "de-ji-kyaratto-dejiko-danyo"  # nowiki: デ・ジ・キャラットでじこだにょ
+  - "de-ji-kyaratto-ggbg-okawari"  # nowiki: デ・ジ・キャラット GGBG!おかわり!
+  - "de-ji-kyaratto-piyopiyo-piyoko-chan"  # nowiki: デ・ジ・キャラットぴよぴよぴよこちゃん
+  - "deltora-quest-special-book"  # nowiki: Deltora quest special book
+  - "dengeki-ganpareedo-march-za-comic"  # nowiki: 電撃ガンパレード・マーチTHE COMIC
+  - "denjarasu-jii-san-daichouhen-collection"  # nowiki: でんぢゃらすじーさん大長編これくしょん
+  - "devilman-no-sekai"  # nowiki: デビルマンの世界
+  - "di-gi-charat-dejiko-aramoodo"  # nowiki: でじこ☆あらもーど
+  - "di-gi-charat-ggbg"  # nowiki: デ・ジ・キャラット GGBG!
+  - "diaborikku-lovers-moa-blood-sakamaki-hen"  # nowiki: DiABOLiK LOVERS MORE,BLOOD 逆巻編
+  - "digimon-world-re-digitize-encode"  # nowiki: デジモンワールド Re:Digitize Encode
+  - "dn-angel-illustrations-feder"  # nowiki: D・N・ANGEL Illustrations FEDER
+  - "dogs"  # nowiki: DOGS
+  - "dogs-bullets-and-carnage"  # nowiki: ドッグス/バレッツ＆カーネイジ
+  - "dokushin-ooeru-no-subete"  # nowiki: 独身OLのすべて
+  - "dokutaa-chichibuya-datsu"  # nowiki: ドクター秩父山だっ!!
+  - "dolls-furontorain-doll-no-uta"  # nowiki: ドールズフロントライン人形之歌
+  - "dominion-keisatsu-senshatai-konfurikutohen"  # nowiki: ドミニオン 警察戦車隊 コンフリクト編
+  - "doraemon-comic-quiz"  # nowiki: ドラえもんコミッククイズ
+  - "doraemon-gonensei"  # nowiki: ドラえもん五年生
+  - "doraemon-himitsu-dougu-hyakka"  # nowiki: ドラえもんひみつ道具百科.
+  - "doraemon-ichinensei"  # nowiki: ドラえもん一年生
+  - "doraemon-kantou-45-ga-sakuhin-45"  # nowiki: ドラえもん巻頭まんが作品45
+  - "doraemon-kantou-manga-sakuhinshuu"  # nowiki: ドラえもん巻頭まんが作品集
+  - "doraemon-konchuu-dai-tanken"  # nowiki: ドラえもん昆虫大探検
+  - "doraemon-movie-collection"  # nowiki: ドラえもんムービーコレクション
+  - "doraemon-naze-nani-tanken-tai"  # nowiki: ドラえもん なぜなに探検隊
+  - "doraemon-ninensei"  # nowiki: ドラえもん二年生
+  - "doraemon-nobita-no-himitsu-dougu-hakubutsukan"  # nowiki: ドラえもんのび太のひみつ道具博物館
+  - "doraemon-nobita-no-kyouryuu-2006ds"  # nowiki: ドラえもん「のび太の恐竜2006DS」
+  - "doraemon-nobita-no-shin-makai-daibouken"  # nowiki: ドラえもん のび太の新魔界大冒険
+  - "doraemon-nobita-to-kiseki-no-shima"  # nowiki: ドラえもんのび太と奇跡の島
+  - "doraemon-rokunensei"  # nowiki: ドラえもん六年生
+  - "doraemon-sannensei"  # nowiki: ドラえもん三年生
+  - "doraemon-yonensei"  # nowiki: ドラえもん四年生
+  - "doraemon-za-doraemons-hyakka"  # nowiki: ドラえもんザ・ドラえもんズ百科
+  - "dragon-4-esuto-arukundesu-4koma-manga-gekijou"  # nowiki: ドラゴンクエストあるくんです 4コママンガ劇場
+  - "dragon-4-esuto-monsters-terii-no-wonderland-4koma-manga-gekijou"  # nowiki: ドラゴンクエストモンスターズ テリーのワンダーランド 4コママンガ劇場
+  - "dragon-ball-jump-fun-ga-eranda-best-scene-top-10"  # nowiki: Dragon ballジャンプファンが選んだベストシーンtop 10!!
+  - "dragon-ball-saiyajin-hen"  # nowiki: ドラゴンボール サイヤ人編
+  - "duel-masters-revolution"  # nowiki: デュエル・マスターズレボリューション
+  - "dungeons-and-dragons"  # nowiki: ダンジョンズ＆ドラゴンズ
+  - "eejanai-ka"  # nowiki: ええじゃない課
+  - "eguchi-hisashi-jump-works"  # nowiki: 江口寿史JUMP WORKS
+  - "eko-eko-azarak-2"  # nowiki: エコエコアザラク Ⅱ
+  - "enueichikee-darwin-ga-kita"  # nowiki: NHKダーウィンが来た!
+  - "enueichikee-manga-kyoui-no-shouuchuu-jintai"  # nowiki: NHKまんが 驚異の小宇宙人体
+  - "esudii-gundam-furu-color-gekigyou-fuyuyasumi"  # nowiki: SDガンダムフルカラー劇場冬やすみ
+  - "esudii-gundam-furu-color-gekigyou-haruyasumi"  # nowiki: SDガンダムフルカラー劇場 春休み
+  - "esudii-gundam-furu-color-gekigyou-natsuyasumi"  # nowiki: SDガンダムフルカラー劇場夏やすみ
+  - "esudii-gundam-sangokuden-brave-battle-uooriaazu"  # nowiki: SDガンダム三国伝ブレイブバトルウォーリアーズ
+  - "esudii-gundam-sangokuden-brave-battle-uooriaazu-souseiki"  # nowiki: SDガンダム三国伝brave battle warriors創世記
+  - "esudii-musha-gundam-fuuunroku"  # nowiki: SD武者ガンダム風雲録
+  - "f-final"  # nowiki: F Final
+  - "faindaa-no-hyouteki-kyarakutaazu-book"  # nowiki: ファインダーの標的キャラクターズブック
+  - "fate-grand-order-comic-collection"  # nowiki: Fate/grand orderコミックコレクション
+  - "final-fantasy-xii"  # nowiki: FINAL FANTASY Ⅻ
+  - "fubukinoashita"  # nowiki: ふぶきのあした
+  - "fukkatsu-dokutaa-chichibuyama"  # nowiki: 復活ドクター秩父山
+  - "fukkokubanhakabakitarouyoukidengeyashashitouhen"  # nowiki: 墓場鬼太郎 妖奇伝
+  - "ga-geijutsuka-art-dezain-works-koa-karikyuramu"  # nowiki: GA芸術科アートデザインワークスコア・カリキュラム
+  - "gachou-saraiya-goyou"  # nowiki: 画帖さらい屋五葉
+  - "gaden-souten-kouro"  # nowiki: 画伝蒼天航路
+  - "gakideka-the-best"  # nowiki: がきデカthe best
+  - "gakkyuuou-yamazaki-trauma-edition"  # nowiki: 学級王ヤマザキトラウマEdition
+  - "ganbare-domon-kun-gundam-party"  # nowiki: がんばれ!ドモンくんガンダムパーティー
+  - "gappon-ikoku-meiro-no-kurowaaze-memowaaru"  # nowiki: 合本異国迷路のクロワーゼmemoire
+  - "garo-makai-no-hana"  # nowiki: 牙狼-魔戒ノ花-
+  - "garou-densetsu-special-4-koma-daikoushin"  # nowiki: 餓狼伝説special 4コマ大行進
+  - "gegege-kazoku-no-shouzou"  # nowiki: ゲゲゲ家族の肖像
+  - "gegege-no-mori-no-kitarou"  # nowiki: ゲゲゲの森の鬼太郎
+  - "geist-crusher-first"  # nowiki: ガイストクラッシャーファースト
+  - "gekkan-kochikame"  # nowiki: 月刊こち亀
+  - "gensen-ningen-kousaten-212-bunnojuuyon"  # nowiki: 厳選人間交差点14/212
+  - "getter-robo-devolution"  # nowiki: ゲッターロボデヴォリューション
+  - "getter-robo-zensho"  # nowiki: ゲッターロボ全書
+  - "ginga-tetsudou-999-perfect-book"  # nowiki: 銀河鉄道999 perfect book
+  - "godzilla-vs-destoroyah"  # nowiki: コジラVSデストロイア
+  - "godzilla-vs-spacegodzilla"  # nowiki: コジラVSスペースゴジラ
+  - "gokudoo-kun-manyuuki-za-badesuto"  # nowiki: ゴクドーくん漫遊記THE BADDEST
+  - "gokuraku-mechamote-iinchou"  # nowiki: 極楽!!めちゃモテ委員長
+  - "golgo-13-supinofu-series"  # nowiki: ゴルゴ13スピンオフシリーズ
+  - "goma-chan-to-moa-chan"  # nowiki: ゴマちゃんとモアちゃん
+  - "goo-goo-tamagotchi-dream"  # nowiki: GOGO♪たまごっち!ドリーム
+  - "googoo-tamagotchi-best"  # nowiki: Gogo♪たまごっち!ベスト
+  - "goohoo-mafia-kajita-kun"  # nowiki: GOHOマフィア!梶田くん
+  - "grappler-baki-fighting"  # nowiki: グラップラー刃牙Fighting
+  - "great-mazinger-1974-75"  # nowiki: グレート・マジンガー1974-75
+  - "gujjobu-atto-comic"  # nowiki: GJ部@こみっく
+  - "gundam-jii-no-rekongisuta"  # nowiki: GundamGのレコンギスタ
+  - "guranburuu-fantasy-souken-no-kizuna"  # nowiki: GRANBLUE FANTASY双剣の絆
+  - "hachimitsu-to-clover-irasutoreeshonzu"  # nowiki: ハチミツとクローバーイラストレーションズ
+  - "hagane-no-renkinjutsushi-4koma"  # nowiki: 鋼の錬金術師4コマ
+  - "hajimete-no-doraemon"  # nowiki: はじめてのドラえもん
+  - "hakaba-kitarou-2"  # nowiki: 墓場鬼太郎2
+  - "hana-yori-dango-ff"  # nowiki: 花より男子FF
+  - "handsome-suit"  # nowiki: ハンサム・スーツ
+  - "harenchi-gakuen-the-company"  # nowiki: ハレンチ学園 ザ・カンパニー
+  - "henshin-ninja-arashi-1972"  # nowiki: 変身忍者嵐1972
+  - "henshin-ninja-arashi-gaiden"  # nowiki: 変身忍者嵐<外伝>
+  - "higurashi-no-naku-koro-ni-itagaki-hako-senshuu"  # nowiki: ひぐらしのなく頃に 板垣ハコ撰集
+  - "higurashi-no-naku-koroni-koi-utsushi-hen"  # nowiki: ひぐらしのなく頃に 恋映し編
+  - "hikkoshi-daimyou-sanzenri"  # nowiki: 引っ越し大名三千里
+  - "himitsu-no-akko-chan-bekkan"  # nowiki: ひみつのアッコちゃん別巻
+  - "himitsu-no-akko-chan-nakayoshiban"  # nowiki: ひみつのアッコちゃんなかよし版
+  - "himitsu-perfect-profile"  # nowiki: 秘密 パーフェクトプロファイル
+  - "hinekure-ryoushu-no-koufuku-tan"  # nowiki: ひねくれ領主の幸福譚
+  - "hiragana-osomatsu-kun"  # nowiki: ひらがなおそまつくん
+  - "hokuto-no-ken-kyuukyokuban"  # nowiki: 北斗の拳 究極版
+  - "honoo-no-toukyuuji-dodge-danpei-riroodeddo"  # nowiki: 炎の闘球児ドッジ弾平リローデッド
+  - "hoshi-no-kirby-64-4-koma-gyagu-battle"  # nowiki: 星のカービィ64 4コマギャグバトル
+  - "hoshi-no-kirby-pupupu-na-mainichi"  # nowiki: 星のカービィプププなまいにち
+  - "houkago-misorogia"  # nowiki: 放課後ミソロギア
+  - "houkago-pedal-hai-keidensu"  # nowiki: 放課後ペダルハイケイデンス
+  - "hyakka-ryouran-sengoku-otome-2019"  # nowiki: 百花繚乱戦国乙女
+  - "hyakka-ryouran-seven-supia"  # nowiki: 百花繚乱 セブン・スピア
+  - "idol-master-2-nemurihime"  # nowiki: アイドルマスター2 眠り姫
+  - "idol-master-2-the-world-is-all-one"  # nowiki: アイドルマスター2 the world is all one!!
+  - "iisutoken"  # nowiki: いーすとけん。
+  - "ike-inachuu-takkyuubu-20shuunen-memorial-box-omedetai"  # nowiki: 『行け!稲中卓球部』20周年メモリアルBOX「おめでたい。」
+  - "ikki-tousen-master-works"  # nowiki: 一騎当千master works
+  - "in-hand-prologue"  # nowiki: インハンドプロローグ
+  - "inazuma-eleven-special"  # nowiki: イナズマイレブンspecial
+  - "inosensu-mesozzu-oshii-mamoru-enshutsu-note"  # nowiki: 「イノセンス」methods押井守演出ノート
+  - "inosensu-sousaku-note"  # nowiki: イノセンス創作ノート
+  - "irasuto-album-georgie"  # nowiki: イラストアルバム・ジョージィ
+  - "jieriiandaasonkomikaraizutaizen"  # nowiki: ジェリー・アンダーソンコミカライズ大全
+  - "jigoku-shoujo-enma-ai-selection-gekikowa-story"  # nowiki: 地獄少女閻魔あいセレクション激こわストーリー
+  - "jojonium"  # nowiki: JOJONIUM
+  - "jouai-shima-kousaku"  # nowiki: 情愛島耕作
+  - "jungle-shounen-jan-bangaihen"  # nowiki: ジャングル少年ジャン番外編
+  - "jungle-taitei-reo"  # nowiki: ジャングル大帝レオ
+  - "juubei-chan-return"  # nowiki: 十兵衛ちゃん リターン
+  - "kachou-shima-kousaku-no-otoko-to-onna-no-seikou-houteishiki"  # nowiki: 課長島耕作の男と女の成功方程式
+  - "kaettekita-salesman"  # nowiki: 帰ッテキタせぇるすまん
+  - "kaiketsu-jouki-tanteidan-rinrin-special"  # nowiki: 快傑蒸気探偵団 鈴々スペシャル
+  - "kaiketsu-zorori-4koma-daisakusen"  # nowiki: かいけつゾロリ4コマ大作戦
+  - "kaiketsu-zorori-no-hadaka-no-ou-sama"  # nowiki: コミック版 かいけつゾロリのはだかの王さま
+  - "kaiten-mutenmaru"  # nowiki: 回転むてん丸
+  - "kaiten-mutenmaru-2015"  # nowiki: 回転むてん丸 第2章 ひかりの旅路
+  - "kaitou-joker-2025"  # nowiki: かいとうジョーカー
+  - "kaitou-lupin-den-abanchurie-toujou-hen"  # nowiki: 怪盗ルパン伝アバンチュリエ 登場編
+  - "kakkoii-shin-chan-special"  # nowiki: カッコイイしんちゃんスペシャル
+  - "kakumeiki-valvrave-ryuusei-no-valkyrie"  # nowiki: 革命機ヴァルヴレイヴ流星の乙女
+  - "kamakura-monogatari-best-episode"  # nowiki: 鎌倉ものがたりベストエピソード
+  - "kamakura-monogatari-eiga-destiny-kamakura-monogatari-gensaku-episoodoshuu"  # nowiki: 鎌倉ものがたり映画「DESTINY鎌倉ものがたり」原作エピソード集
+  - "kamakura-monogatari-magazine"  # nowiki: 鎌倉ものがたりマガジン
+  - "kamen-no-ninja-akakage-rimeinzu"  # nowiki: 仮面の忍者赤影Remains
+  - "kamen-rider-1971"  # nowiki: 仮面ライダー 1971
+  - "kamen-rider-amazon-1974"  # nowiki: 仮面ライダーアマゾン1974
+  - "kamen-rider-ex"  # nowiki: 仮面ライダーEX
+  - "kamen-rider-fukkoku-daizenshuu"  # nowiki: 仮面ライダー復刻大全集
+  - "kamen-rider-v3-x-1973-74"  # nowiki: 仮面ライダーV3/X 1973-74
+  - "kanon-premium-stories"  # nowiki: Kanonプレミアムストーリーズ
+  - "kanpon-bakeneko-anzu-chan"  # nowiki: 完本化け猫あんずちゃん
+  - "kantai-collection-kancolle-comic-a-ra-carte-kai"  # nowiki: 艦隊これくしょん-艦これ-コミックアラカルト改
+  - "kantai-collection-kancolle-oyakudachi-chinjufu-chousatai"  # nowiki: 艦隊これくしょん-艦これ-お役立ち!鎮守府調査隊
+  - "kanzenban-piinattsu-zenshuu"  # nowiki: 完全版ピーナッツ全集
+  - "kao-dorobou"  # nowiki: 顔泥棒
+  - "kappano-sanpei-mahou-danuki"  # nowiki: カッパの三平 魔法だぬき
+  - "kappano-sanpei-suiei-taikai"  # nowiki: カッパの三平 水泳大会
+  - "katsuo-chan-to-wakame-chan"  # nowiki: かつおちゃんとわかめちゃん
+  - "kemono-friends-comic-arakaruto"  # nowiki: けものフレンズコミックアラカルト
+  - "kenrou-densetsu-zen"  # nowiki: 犬狼伝説<全>
+  - "keroro-gunsou-4koma-daishuugou-de-arimasu"  # nowiki: ケロロ軍曹4コマ大集合であります!
+  - "keroro-pirates"  # nowiki: ケロロパイレーツ
+  - "kessen-getter-robo-jii"  # nowiki: 決戦!ゲッターロボG
+  - "kesshisen-7nin-rider"  # nowiki: 決死戦7人ライダー
+  - "kiba"  # nowiki: KIBA!
+  - "kikaider-02-special-graphics-edition"  # nowiki: キカイダー02Special Graphics Edition
+  - "kikansha-toomasu-mahou-no-senro"  # nowiki: きかんしゃトーマス魔法の線路
+  - "kikou-kiden-hiwou-senki"  # nowiki: 機巧奇伝ヒヲウ戦記
+  - "kimi-no-te-ga-sasayaite-iru-saishuushou"  # nowiki: 君の手がささやいている・最終章
+  - "king-smurf"  # nowiki: キングスマーフ
+  - "kirakira-hikaru-saishuushou"  # nowiki: きらきらひかる最終章
+  - "kiseki-no-deka-tomii-ando-matsu"  # nowiki: 奇跡の刑事トミー＆マツ
+  - "kitarou-ando-youkai-100-daikessen"  # nowiki: 鬼太郎&妖怪100大決戦
+  - "kitarou-no-jigoku-meguri"  # nowiki: 鬼太郎の地獄めぐり
+  - "kitarou-no-obake-ryokou"  # nowiki: 鬼太郎のお化け旅行
+  - "kitarou-no-sekai-obake-riyokou"  # nowiki: 鬼太郎の世界お化け旅行
+  - "kitarou-to-youkai-oozumou"  # nowiki: 鬼太郎と妖怪大相撲
+  - "kitarounobetonamusenki"  # nowiki: 鬼太郎のベトナム戦記
+  - "kitarouyawa"  # nowiki: 鬼太郎夜話
+  - "kogarashi-monjirou-best-collection"  # nowiki: 木枯し紋次郎ベストコレクション
+  - "koi-to-batsu"  # nowiki: 恋と罰
+  - "koibito-sumaafetto"  # nowiki: 恋人スマーフェット
+  - "koikoi-kyuujou-lovers"  # nowiki: こいコイ!～球場ラヴァーズ～
+  - "komikkuban-kaiketsu-zorori-no-arajin-to-mahou-no-lamp"  # nowiki: コミック版 かいけつゾロリのアラジンと魔法のランプ
+  - "komikkuban-kaiketsu-zorori-no-jack-to-mamenoki"  # nowiki: コミック版 かいけつゾロリのジャックと豆の木
+  - "komikkuban-kaiketsu-zorori-no-nemuri-no-mori-no-hime"  # nowiki: コミック版 かいけつゾロリの眠りの森の姫
+  - "konchuu-monogatari-piisuke-no-bouken"  # nowiki: 昆虫物語ピースケの冒険
+  - "konjiki-no-gasshuberu-himitsu-story-fairu"  # nowiki: 金色のガッシュベル!!ひみつストーリーファイル
+  - "koseiki-beast-sanjuushi-gaiden"  # nowiki: KO世紀ビースト三獣士外伝
+  - "koukidou-gensou-ganpareedo-march-4-koma-manga-gekijou"  # nowiki: 高機動幻想ガンパレード・マーチ 4コママンガ劇場
+  - "kubitsuri-kikyuu"  # nowiki: 首吊り気球
+  - "kureyon-shin-chan-anime-eigaban-gachinko-gyakushuu-no-robo-too-chan"  # nowiki: クレヨンしんちゃんアニメ映画版ガチンコ!逆襲のロボとーちゃん
+  - "kureyon-shin-chan-foo-biginaazu"  # nowiki: クレヨンしんちゃんFOR BEGINNERS!
+  - "kureyon-shin-chan-gachinko-gyakushuu-no-robotoo-chan"  # nowiki: クレヨンしんちゃんガチンコ!逆襲のロボとーちゃん
+  - "kureyon-shin-chan-gemu-book"  # nowiki: クレヨンしんちゃんゲームブック
+  - "kureyon-shin-chan-no-tanoshii-zo-eikaiwa"  # nowiki: クレヨンしんちゃんの楽しいゾ英会話
+  - "kureyon-shin-chan-za-anime"  # nowiki: クレヨンしんちゃんTheアニメ
+  - "kureyon-shin-chan-za-first-origin-teiibui-anime-ando-eigaka-episoodoshuu"  # nowiki: クレヨンしんちゃんザ・ファースト・オリジンTVアニメ&映画化エピソード集
+  - "kuro-majutsushi-kuroi-misa-ekoeko-azaraku"  # nowiki: 黒魔術師・黒井ミサ エコエコアザラク
+  - "kuroi-sumaafu"  # nowiki: 黒いスマーフ
+  - "kuroneko-ron-to-kurashitara"  # nowiki: 黒猫ろんと暮らしたら
+  - "kyoufu-shinbun-ushiro-no-hyakutarou"  # nowiki: 恐怖新聞・うしろの百太郎
+  - "kyuremu-vs-seikenshi-kerudio"  # nowiki: キュレムvs聖剣士ケルディオ
+  - "kyuukyoku-nipako-chan"  # nowiki: 究極!ニパ子ちゃん
+  - "l-dk-pink"  # nowiki: L・DK Pink
+  - "level-1-no-saikyou-kenja"  # nowiki: レベル1の最強賢者
+  - "long-riders-tanpenshuu"  # nowiki: ろんぐらいだぁす!短編集
+  - "lupin-iii-lupin-za-saado-itariaano"  # nowiki: ルパン三世 LUPIN THE THIRD ITALIANO
+  - "maasu-gaiden"  # nowiki: MARS外伝
+  - "maboroshi-tantei-dai3bu"  # nowiki: まぼろし探偵　第3部
+  - "maboroshi-tantei-daiichibu"  # nowiki: まぼろし探偵　第1部
+  - "maboroshi-tantei-dainibu"  # nowiki: まぼろし探偵　第2部
+  - "macross-f-dakishimete-ginga-no-hate-made"  # nowiki: マクロスF抱きしめて、銀河の果てまで。
+  - "macross-f-musume-dora"  # nowiki: マクロスF娘ドラ◎
+  - "macross-f-sms-monogatari"  # nowiki: マクロスFlontier S.M.S☆物語
+  - "macross-plus-tac-name"  # nowiki: マクロスプラス タックネーム
+  - "madara-ichi"  # nowiki: Madara壱
+  - "mahoraba-shiro"  # nowiki: まほらば白
+  - "mahou-shoujo-lyrical-nanoha-ace-za-comics"  # nowiki: 魔法少女リリカルなのはA's the comics
+  - "mahou-shoujo-lyrical-nanoha-material-musume-innocent-hyper-rea"  # nowiki: 魔法少女リリカルなのはマテリアル娘。INNOCENT HR
+  - "mahou-shoujo-lyrical-nanoha-material-musume-innocent-rea"  # nowiki: 魔法少女リリカルなのはマテリアル娘。 INNOCENT R
+  - "mahou-shoujo-lyrical-nanoha-material-musume-innocent-super-rea"  # nowiki: 魔法少女リリカルなのは マテリアル娘。 INNOCENT SR
+  - "maicching-machiko-sensei-black-box"  # nowiki: まいっちんぐマチコ先生ブラックボックス
+  - "maicching-machiko-sensei-white-box"  # nowiki: まいっちんぐマチコ先生ホワイトボックス
+  - "mairimashita-iruma-kun-gaiden-karuegohen"  # nowiki: 魔入りました!入間くん外伝-カルエゴ編-
+  - "mameshiba-puchitsu"  # nowiki: 豆しばぷちっ!
+  - "manga-kyoui-no-shouuchuu-jintai"  # nowiki: まんが驚異の小宇宙人体
+  - "mangaban-ikemen-sengoku"  # nowiki: 漫画版イケメン戦国
+  - "mangaban-nobushi-no-gourmet"  # nowiki: 漫画版野武士のグルメ
+  - "mangetsunoyoruni"  # nowiki: まんげつのよるに
+  - "maniazukan-saikometoraaeijibureikukorekushon"  # nowiki: サイコメトラーEijiブレイクコレクション
+  - "maou-dante-za-first"  # nowiki: 魔王ダンテ-ザ・ファースト-
+  - "maoyuu-maou-yuusha-comic-arakaruto"  # nowiki: まおゆう魔王勇者コミックアラカルト
+  - "mario-kaato-64-4-koma-manga-oukoku"  # nowiki: マリオカート64　4コマまんが王国
+  - "marugoto-manga-de-tamagotchi"  # nowiki: まるごとまんがでたまごっち
+  - "marumaru-osomatsu-kun"  # nowiki: まるまるおそ松くん
+  - "master-of-epic-comic-side"  # nowiki: マスターオブエピックコミックサイド
+  - "mazinger"  # nowiki: Mazinger
+  - "mazinger-z-1972-74"  # nowiki: マジンガーZ 1972-74
+  - "mazinger-z-visual-works"  # nowiki: マジンガーZ visual works
+  - "meitantei-conan-episode-wan-chiisakunatta-meitantei"  # nowiki: 名探偵コナンエピソード“ONE”小さくなった名探偵
+  - "meitantei-conan-hannin-o-oe"  # nowiki: 名たんていコナンはん人をおえ!!
+  - "meitantei-conan-junkoku-no-nightmare"  # nowiki: 名探偵コナン純黒の悪夢
+  - "meitantei-conan-kagaku-trick-book"  # nowiki: 名探偵コナン科学トリックBOOK
+  - "meitantei-conan-karakurenai-no-rabu-letter"  # nowiki: 名探偵コナンから紅の恋歌(ラブレター)
+  - "meitantei-conan-magic-kaito"  # nowiki: 名探偵コナン×まじっく快斗
+  - "meitantei-conan-mystery-quiz-book"  # nowiki: 名探偵コナンミステリークイズブック
+  - "meitantei-conan-vuiesu-kaitou-kid"  # nowiki: 名探偵コナンvs.怪盗キッド
+  - "meitantei-conan-wonder-quiz-book"  # nowiki: 名探偵コナンワンダークイズブック
+  - "memorial-tensai-bakabon"  # nowiki: メモリアル天才バカボン
+  - "merumo-chan"  # nowiki: メルモちゃん
+  - "microid-z-s"  # nowiki: ミクロイドZ/S
+  - "mikeneko-holmes-no-bouken"  # nowiki: 三毛猫ホームズの冒険
+  - "mikkii-no-itsudemo-happy"  # nowiki: ミッキーのいつでもハッピー
+  - "minami-no-teiou-young-hen-rikenkuukou"  # nowiki: ミナミの帝王　ヤング編 利権空港
+  - "minaraisumaafu"  # nowiki: 見習いスマーフ
+  - "minna-de-happy-tamagotchi"  # nowiki: みんなでハッピー☆たまごっち!
+  - "miracle-train"  # nowiki: ミラクル・トレイン
+  - "mitarai-kiyoshi-atto-seiro-no-umi"  # nowiki: 御手洗潔@星籠の海
+  - "mizuki-shigeru-youkai-manga-kitarou"  # nowiki: 水木しげる妖怪まんが鬼太郎
+  - "mizuki-shigeru-youkai-manga-kitarou-no-youkai-ryokou"  # nowiki: 水木しげる妖怪まんが鬼太郎の妖怪旅行
+  - "mizukishigerukashihonmangakanzenfukkokuban-hakabakitarou"  # nowiki: 水木しげる貸本漫画完全復刻版 墓場鬼太郎
+  - "mobile-4-gundam-4koma-furontorain"  # nowiki: 機動戦士ガンダム4コマ最前線
+  - "mobile-suit-gundam-episode-gaido"  # nowiki: 機動戦士ガンダムエピソードガイド
+  - "mobile-suit-gundam-jion-koukoku-younen-gakkou"  # nowiki: 機動戦士ガンダムジオン公国幼年学校
+  - "mobile-suit-gundam-the-movies"  # nowiki: Mobile suit Gundam the movies
+  - "mobile-suit-gundam-thunderbolt-chuuikishitouhen"  # nowiki: 機動戦士ガンダムサンダーボルト 宙域死闘編
+  - "mofi-no-naitari-warattari-omottari"  # nowiki: モフィの泣いたり笑ったり思ったり。
+  - "monhan-manga-pokapoka-airuumura"  # nowiki: モンハン漫画ぽかぽかアイルー村
+  - "moribi-manga-banashi"  # nowiki: 守美まんが昔ばなし
+  - "mou-hitotsu-no-anpanman-monogatari"  # nowiki: もうひとつのアンパンマン物語
+  - "musha-rendetsu"  # nowiki: 武者列伝 武化舞可編
+  - "mutant-turtles-classic-collection"  # nowiki: ミュータントタートルズクラシックコレクション
+  - "mutant-turtles-tv-adventure"  # nowiki: ミュータントタートルズTVアドベンチャー
+  - "muteki-ou-toraizenon-fire"  # nowiki: 無敵王トライゼノンファイアー
+  - "mutekiou-toraizenon-blaze"  # nowiki: 無敵王トライゼノンBLAZE
+  - "mutsugo-all-stars"  # nowiki: 6つ子オールスターズ!
+  - "muumin-no-bouken"  # nowiki: ムーミンのぼうけん
+  - "muumin-no-bouken-nikki"  # nowiki: ムーミンの冒険日記
+  - "nagai-gou-manga-daizenshuu"  # nowiki: 永井豪漫画大全集
+  - "nagero-kenichi"  # nowiki: なげろ健一
+  - "namekuji-shoujo"  # nowiki: なめくじ少女
+  - "nanoda-tensai-bakabon-no-oyaji"  # nowiki: なのだ!?天才バカボンのおやじ
+  - "naruto-hiden-kai-no-sho"  # nowiki: NARUTO秘伝・皆の書
+  - "naruto-naruto-juunen-hyakunin"  # nowiki: NARUTO-ナルト-十年百忍
+  - "national-kid"  # nowiki: ナショナル・キッド
+  - "nazo-no-kaibutsu-to-robot-kitarou"  # nowiki: 謎の怪物とロボット鬼太郎
+  - "neko-dakara-ne"  # nowiki: 猫だからね
+  - "neko-ramen-special"  # nowiki: 猫ラーメンspecial
+  - "neko-ramen-the-movie"  # nowiki: 猫ラーメンthe movie
+  - "nekoikusa-sangokushi-nyanko"  # nowiki: ねこ戦三国志にゃんこ
+  - "niea-7-recycle"  # nowiki: NieA_7 recycle
+  - "ninja-hattori-kun-himitsu-kouryakuhou"  # nowiki: 忍者ハットリくんひみつ攻略法
+  - "ninkuu-2nd-stage"  # nowiki: 忍空2nd stage
+  - "ninkuu-zero"  # nowiki: 忍空 零
+  - "nintama-rantarou-comic"  # nowiki: 忍たま乱太郎 コミック
+  - "nodame-illustrations"  # nowiki: Nodame Illustrations
+  - "nono-chan-no-tonari"  # nowiki: ののちゃんのとなり
+  - "nyarome"  # nowiki: ニャロメ!!
+  - "oborozuki-no-regorisu"  # nowiki: 朧月のレゴリス
+  - "ochaken-hot-time"  # nowiki: お茶犬ほっとタイム
+  - "ohi-sama"  # nowiki: 連続テレビ小説 おひさま
+  - "ojarumaru-4koma-4-ga-gekijou"  # nowiki: おじゃる丸 4コマンガ劇場
+  - "ojarumaru-gaiden-yabou-no-shoujo-mangaka-usui-sachiyo"  # nowiki: おじゃる丸外伝野望の少女マンガ家うすいさちよ
+  - "ojarumaru-yakusoku-no-natsu"  # nowiki: おじゃる丸 約束の夏
+  - "okashina-ano-ko-sarutobi-etsu-chan"  # nowiki: おかしなあの子 さるとびエッちゃん
+  - "omatase-piisu-denkiten"  # nowiki: おまたせ!ピース電器店
+  - "one-piece-episode-ace"  # nowiki: ONE PIECEエピソードエース
+  - "operation-w"  # nowiki: オペレーションW
+  - "ore-no-genjitsu-wa-love-game-ka-to-omottara-inochigake-no-game-datta"  # nowiki: 俺の現実は恋愛ゲーム??-かと思ったら命がけのゲームだった
+  - "oshare-majo-rabu-ando-berry"  # nowiki: オシャレ魔女・ラブandベリー
+  - "osomatsu-kun-saishinban"  # nowiki: 最新版 おそ松くん
+  - "osomatsu-kun-to-akatsuka-kaisaku-gekijou"  # nowiki: 「おそ松くん」とアカツカ怪作劇場
+  - "otakara-urayasu-tekkin-kazoku"  # nowiki: お宝!浦安鉄筋家族
+  - "otogi-no-kuni-shin-chan-special"  # nowiki: おとぎの国しんちゃんスペシャル
+  - "otome-youkai-zakuro-hana"  # nowiki: おとめ妖怪ざくろ 華
+  - "otona-no-gundam"  # nowiki: 大人のガンダム
+  - "ougonnotsubasa"  # nowiki: 黄金の翼
+  - "panda-to-inu"  # nowiki: パンダと犬
+  - "pandorahearts-there-is"  # nowiki: PandoraHearts「There is.」
+  - "pazudorama"  # nowiki: パズドラま!
+  - "peanuts-essence"  # nowiki: ピーナッツエッセンス
+  - "peanuts-essence-1996"  # nowiki: ピーナッツ・エッセンス
+  - "peanuts-moving-book"  # nowiki: PEANUTS MOVING BOOK
+  - "pingu-comic"  # nowiki: Pingu Comic
+  - "pokemon-heartgold-soulsilver"  # nowiki: ポケットモンスターハートゴールド ソウシルバー
+  - "pokemon-ruby-sapphire-2koma-2-ga-zenshuu"  # nowiki: ポケモンルビー・サファイア2コマまんが全集
+  - "pokkapoka-the-best"  # nowiki: ぽっかぽかTHE BEST
+  - "precure-manga-ehon"  # nowiki: プリキュアまんがえほん
+  - "princess-princess-premium"  # nowiki: プリンセス・プリンセス・プレミアム
+  - "prisma-illya-2wei"  # nowiki: プリズマ・イリヤ2wei!
+  - "psycho-pass-ss-sinners-of-the-system"  # nowiki: Psycho-pass SS (sinners of the system)
+  - "psychometrer-age-ganso-mitsu-chan-toujouhen"  # nowiki: サイコメトラーEIJI 元祖・みっちゃん登場編
+  - "puramo-kiyoushirou-shin"  # nowiki: 新・プラモ狂四郎
+  - "purizuma-iriya-3rei"  # nowiki: プリズマ☆イリヤ3rei!!
+  - "rabu-live-nijigasaki-gakuen-school-idol-doukoukai-kizuna-comic-book"  # nowiki: ラブライブ!虹ケ咲学園スクールアイドル同好会キズナComic Book
+  - "rabuhinazero"  # nowiki: ラブひな0
+  - "reborn-colore"  # nowiki: REBORN Colore!
+  - "red-shadow-akakage"  # nowiki: RED SHADOW赤影
+  - "rengou-kantai-shirei-choukan-yamamoto-isoroku"  # nowiki: 聯合艦隊司令長官山本五十六
+  - "ribbon-no-kishi-missing-piishizu"  # nowiki: リボンの騎士MISSING PIECES
+  - "ribbon-no-kishi-nakayoshiban"  # nowiki: リボンの騎士 なかよし版
+  - "rirakkuma-4kuma-4-ga"  # nowiki: リラックマ4クママンガ
+  - "robot-carnival"  # nowiki: ロボット・カーニバル
+  - "robot-deka-1973"  # nowiki: ロボット刑事1973
+  - "robot-ponkottsu-gou"  # nowiki: ロボットポンコッツ豪!
+  - "rokushin-gattai-god-mars"  # nowiki: 六神合体ゴットマーズ
+  - "rozen-maiden-entr-acte"  # nowiki: Rozen Maiden Entr'acte
+  - "rurouni-kenshin-another-stories"  # nowiki: るろうに剣心アナザーストーリーズ
+  - "rwby-official-manga-anthology"  # nowiki: RWBY OFFICIAL MANGA ANTHOLOGY
+  - "ryuujin-mabuyaa-pai-nu-shima"  # nowiki: 琉神マブヤー南風ぬ島
+  - "saint-beast"  # nowiki: Saint beast
+  - "saint-seiya-final-edition"  # nowiki: 聖闘士(セイント)星矢Final Edition
+  - "saishin-tensai-bakabon"  # nowiki: さいしん天才バカボン
+  - "saishinban-heisei-tensai-bakabon"  # nowiki: 最新版平成天才バカボン
+  - "saishinban-tensai-bakabon"  # nowiki: 最新版天才バカボン
+  - "saishinbanakuma-kun"  # nowiki: 最新版 悪魔くん
+  - "saiyuuki-ibun"  # nowiki: 最遊記異聞
+  - "saki-achigahen"  # nowiki: 咲 阿知賀編
+  - "sakura-taisen-dai-2-bu"  # nowiki: サクラ大戦 第2部
+  - "samurai-spirits-4koma-ketteiban"  # nowiki: サムライスピリッツ 4コマ決定版
+  - "sanchoume-no-yuuhi-bouken-shounen-book"  # nowiki: 三丁目の夕日冒険少年ブック
+  - "sapuri-extra"  # nowiki: サプリextra
+  - "sci-fi-harry-the-comic"  # nowiki: Sci-fi Harry the comic
+  - "sd-gundam-g-generation-zero-4-koma-kings"  # nowiki: SDガンダムGジェネレーション・ゼロ 4コマKINGS
+  - "sd-gundam-gekijou"  # nowiki: SDガンダム劇場
+  - "seiden-street-fighter-tsuu-bui"  # nowiki: 正伝ストリートファイターⅡV
+  - "seikou-shima-kousaku"  # nowiki: 成功島耕作
+  - "seito-sho-kun-1984"  # nowiki: 生徒諸君!外伝
+  - "seitokai-no-ichizon-otsu"  # nowiki: 生徒会の一存乙
+  - "sekirei-endearment"  # nowiki: SEKIREI-ENDEARMENT-
+  - "sengoku-basara-3-bloody-angel"  # nowiki: 戦国BASARA3 -Bloody Angel-
+  - "sengoku-basara-dokugan"  # nowiki: 戦国BASARAドクガン
+  - "sengoku-basara-rendetsu"  # nowiki: 戦国BASARA烈伝
+  - "sengoku-basara-soukyoku-no-mahoroba"  # nowiki: 戦国BASARA双極の幻(まほろば)
+  - "shadoubaasu-arisa-deyuerubaasu"  # nowiki: SHADOWVERSEありさデュエルバース
+  - "shima-kousaku-no-yuugana-1-nichi"  # nowiki: 島耕作の優雅な1日
+  - "shima-kousaku-zenshuu"  # nowiki: 島耕作全集
+  - "shimakko"  # nowiki: 島っ子
+  - "shin-chan-daihenshin-special"  # nowiki: しんちゃん大変身スペシャル
+  - "shin-eigaban-biibappu-highschool"  # nowiki: 新映画版ビー・バップ・ハイスクール
+  - "shin-ganbaraido-raita-kamen-rider-battle-gaiden-foozehen"  # nowiki: 新ガンバライド雷太 仮面ライダーバトル外伝　フォーゼ編
+  - "shin-kamen-no-ninja-akakage"  # nowiki: 新・仮面の忍者赤影
+  - "shin-kasumin"  # nowiki: 新カスミン
+  - "shin-koihime-musou-gaishi"  # nowiki: 真・恋姫・無双外史
+  - "shin-koihime-musou-otome-tairan"  # nowiki: 真・恋姫・無双 乙女大乱
+  - "shin-konpeki-no-kantai"  # nowiki: 新紺碧の艦隊
+  - "shin-mobile-senki-gundam-w-0-5-preventer-7"  # nowiki: 新機動戦記ガンダムW0.5PREVENTER-7
+  - "shin-obotchama-kun"  # nowiki: 新・おぼっちゃまくん
+  - "shin-shin-eigaban-bii-bop-highschool"  # nowiki: 新新映画版ビー・バップ・ハイスクール
+  - "shin-tokumei-kakarichou-tadano-hitoshi"  # nowiki: 新特命係長只野仁
+  - "shingeki-no-kyojin-furu-color-edition"  # nowiki: 進撃の巨人Full color edition
+  - "shinsengumi-peace-maker"  # nowiki: 新撰組peace maker
+  - "shinshaku-shinkei-kasanegafuchi"  # nowiki: 新釈・真景累ケ淵
+  - "shinsouban-gunnm"  # nowiki: 新装版銃夢(ガンム)
+  - "shiori-to-shimiko-nanika-ga-machi-ni-yatte-kuru"  # nowiki: 栞と紙魚子何かが街にやって来る
+  - "shiori-to-shimiko-no-hyakumonogatari"  # nowiki: 栞と紙魚子の百物語
+  - "shiori-to-shimiko-no-namakubi-jiken"  # nowiki: 栞と紙魚子の生首事件
+  - "shiori-to-shimiko-satsuriku-shishuu"  # nowiki: 栞と紙魚子殺戮詩集
+  - "shiori-to-shimiko-to-aoi-uma"  # nowiki: 栞と紙魚子と青い馬
+  - "shiori-to-shimiko-to-yoru-no-sakana"  # nowiki: 栞と紙魚子と夜の魚
+  - "shiritsu-tantei-hama-maiku-series"  # nowiki: 私立探偵濱マイクシリーズ
+  - "shougaku-ichinenseiban"  # nowiki: ユニコ 小学一年生版
+  - "shougeki-onea-ryuusei-no-rokkumeen"  # nowiki: 笑撃オンエア!!流星のロックメーン
+  - "shounan-bousouzoku"  # nowiki: 湘南暴走族
+  - "shoushin-shima-kousaku"  # nowiki: 昇進島耕作
+  - "shouta-no-sushi-2-world-stage"  # nowiki: 将太の寿司2 World Stage
+  - "shugo-chara-illustrations"  # nowiki: しゅごキャラ! illustrations
+  - "shura-no-koku"  # nowiki: 修羅の刻　寛永御前試合編
+  - "shura-no-toki-fuuun-bakumatsuhen"  # nowiki: 修羅の刻　風雲幕末編
+  - "sky-crawlers-innocent-aces"  # nowiki: スカイ・クロライノセン・テイセス
+  - "slam-dunk-10-days-after"  # nowiki: SLAM DUNK 10 DAYS AFTER
+  - "slayers-next-film-book"  # nowiki: スレイヤーズNEXT フィルムブック
+  - "smurf-symphony"  # nowiki: スマーフシンフォニー
+  - "snoopy"  # nowiki: SNOOPY
+  - "sore-ike-bonbaaman-jiettaazu"  # nowiki: それいけ!!ボンバーマンジェッターズ
+  - "souichi-no-noroi-no-nikki"  # nowiki: 双一の呪いの日記
+  - "soukai-no-kueisaa"  # nowiki: 蒼海のクエイサー
+  - "sousei-no-onmyouji-esudii-nyoritsuryou"  # nowiki: 双星の陰陽師SD如律令!!
+  - "spiral-alive-2008"  # nowiki: SPIRAL ALIVE
+  - "spiral-all-along"  # nowiki: SPIRAL ALL ALONG
+  - "star-ocean"  # nowiki: STAR OCEAN
+  - "starmyu-stardusts-dream"  # nowiki: スタミュStardust's Dream
+  - "street-fighter-4-4koma-manga-oukoku"  # nowiki: ストリートファイターⅡ 4コマまんが王国
+  - "street-fighter-tsuu-bui-rendetsu"  # nowiki: ストリートファイターⅡ V列伝
+  - "street-fighter-zero2-koma-gyagu-battle"  # nowiki: ストリートファイターZERO2 4コマギャグバトル
+  - "studio-jiburi-sakuhin-kanren-shiryoushuu"  # nowiki: スタジオジブリ作品関連資料集
+  - "submarine-707-legend-box"  # nowiki: サブマリン707レジェンドBOX
+  - "sumaafu-konto-shuu"  # nowiki: スマーフコント集
+  - "sumaafu-to-fushigi-na-tamago"  # nowiki: スマーフと不思議なタマゴ
+  - "sunuupii-no-motto-kiraku-ni"  # nowiki: スヌーピーのもっと気楽に
+  - "sunuupii-no-nonki-ga-ichiban"  # nowiki: スヌーピーののんきが一番
+  - "sunuupii-zenshuu"  # nowiki: スヌーピー全集
+  - "sunuupiitachi-no-yasashii-kankei"  # nowiki: スヌーピーたちのやさしい関係
+  - "super-jetter"  # nowiki: スーパー・ジェッター
+  - "super-mario-4-koma-manga-oukoku"  # nowiki: スーパーマリオ 4コマまんが王国
+  - "super-mario-64-4-koma-manga-oukoku"  # nowiki: スーパーマリオ64 4コマまんが王国
+  - "super-mario-yosshii-island-4-koma-manga-oukoku"  # nowiki: スーパーマリオヨッシーアイランド 4コマまんが王国
+  - "super-robot-comic-getter-robo-hen"  # nowiki: スーパーロボットコミック ゲッターロボ編
+  - "super-robot-comic-majingaazetto-hen"  # nowiki: スーパーロボットコミック マジンガーZ編
+  - "super-robot-comic-seisenshi-danbain-hen"  # nowiki: 聖戦士ダンバイン編
+  - "super-robot-rendetsu"  # nowiki: スーパーロボット烈伝
+  - "super-robot-taisen-oojii-ji-insupekutaa-record-obu-eeteiiekkusu-bad-beat-bankaa"  # nowiki: スーパーロボット大戦OG-ジ・インスペクター-Record of ATX BAD BEAT BUNKER
+  - "super-robot-taisen-oojii-saga-ryuukoou-denki-kanketsuhen"  # nowiki: スーパーロボット大戦OGサーガ龍虎王伝奇完結編
+  - "super-sentai-gahou"  # nowiki: スーパー戦隊画報
+  - "super-suto-4"  # nowiki: スーパーストⅡ　4コマ決定版
+  - "supoon-nihongoban"  # nowiki: SPAWN日本語版
+  - "suto-tsuu-bakushou-4-koma-gyagu-gaiden"  # nowiki: ストⅡ 爆笑!!4コマギャグ外伝
+  - "taanee-gundam-tsuki-no-kaze"  # nowiki: ターンエーガンダム月の風
+  - "tachiguishi-kaku-katariki"  # nowiki: 立喰師、かく語りき。
+  - "tactics-illustration-works"  # nowiki: tactics illustration works
+  - "tadaima-sanjou-yatterman"  # nowiki: ただいま参上!!ヤッターマン
+  - "taiyaku-sazae-san"  # nowiki: 対訳サザエさん
+  - "tales-obu-disuteinii-4-koma-manga-gekijou"  # nowiki: テイルズオブデスティニー　4コママンガ劇場
+  - "tales-of-etaania-premium-stories"  # nowiki: テイルズオブエターニア プレミアムストーリーズ
+  - "tales-of-symphonia-4-koma-kings"  # nowiki: テイルズオブシンフォニア4コマkings
+  - "tales-of-the-abyss-4-koma-kings"  # nowiki: テイルズオブジアビス 4コマkings
+  - "tales-of-vesperia-4-koma-kings"  # nowiki: テイルズオブヴェスペリア4コマKINGS
+  - "tameshite-atashinchi"  # nowiki: ためしてあたしンち
+  - "tantei-higurashi-tabito-no-kakushimono"  # nowiki: 探偵・日暮旅人の隠し物
+  - "tasogare-ryuuseigun-best-obu-best"  # nowiki: 黄昏流星群ベストオブベスト
+  - "tenchi-muyou-sasami-densetsu"  # nowiki: 天地無用!砂沙美伝説
+  - "tenka-hyakken-shun"  # nowiki: 天華百剣-瞬-
+  - "tennen-kokekkoo-no-sanpomichi"  # nowiki: 天然コケッコーの散歩路
+  - "tentai-suit-sanreddo-enu"  # nowiki: 天体戦士サンレッドN
+  - "tetsudouin-c-w-raburetaa"  # nowiki: 鉄道員C.W.ラブ・レター
+  - "tetsujin-28-go-deluxe"  # nowiki: 鉄人28号DELUXE
+  - "tetsukon-kinkuriito-all-in-one"  # nowiki: 鉄コン筋クリートAll in One
+  - "tetsuwan-atom-daizukan"  # nowiki: 鉄腕アトム大図鑑
+  - "tetsuwan-atom-original"  # nowiki: 鉄腕アトム ORIGINAL
+  - "tetsuwan-atom-puroroogu-shuusei"  # nowiki: 鉄腕アトム プロローグ集成
+  - "tezuka-osamu-marine-express"  # nowiki: 手塚治虫マリン・エクスプレス
+  - "the-drifters"  # nowiki: The drifters
+  - "the-mobile-police-patlabor"  # nowiki: The mobile police Patlabor
+  - "the-mobile-police-patlabor-pulsation"  # nowiki: The mobile police Patlabor pulsation
+  - "the-salesman-returns"  # nowiki: The Salesman Returns
+  - "the-ultimates"  # nowiki: アルティメッツ
+  - "tiger-ando-banii-chan"  # nowiki: タイガー＆バニーちゃん
+  - "time-killers"  # nowiki: time killers
+  - "to-heart-4-koma-manga-gekijou"  # nowiki: To heart4コママンガ劇場
+  - "tobe-isami-dash"  # nowiki: 飛べ!イサミダッシュ
+  - "tobikiri-tokusen-asari-chan"  # nowiki: とびきり特選あさりちゃん
+  - "toki-o-kakeru-mirai-san"  # nowiki: 時をかけるMiraiさん
+  - "tokumei-joshiana-namino-youko"  # nowiki: 特命女子アナ並野容子
+  - "tokumei-joshiana-namino-youko-final"  # nowiki: 特命女子アナ並野容子ファイナル
+  - "tokumei-kakarichou-tadano-hitoshi-final"  # nowiki: 特命係長只野仁ファイナル
+  - "tokumei-kakarichou-vs-tokumei-joshiana"  # nowiki: 特命係長vs特命女子アナ
+  - "tokumorikobo-chan"  # nowiki: 特盛!コボちゃん
+  - "tokyo-tarareba-musume-bangaihen-tararebaa"  # nowiki: 東京タラレバ娘番外編タラレBar
+  - "tokyo-tribe-classic"  # nowiki: Tokyo tribe classic
+  - "tonari-no-yamada-kun-zenshuu"  # nowiki: となりの山田くん 全集
+  - "toriko-gaiden"  # nowiki: トリコ外伝
+  - "toruneko-no-daibouken-2-fushigi-no-dungeon-4koma-2-ga-gekijou"  # nowiki: トルネコの大冒険2 不思議のダンジョン 4コママンガ劇場
+  - "totsugeki-papparatai-dynamite-special"  # nowiki: 突撃!パッパラ隊ダイナマイトスペシャル
+  - "tottemo-minimoni"  # nowiki: とっても!ミニモニ。
+  - "totteoki-chinpui"  # nowiki: とっておきチンプイ
+  - "totteoki-doraemon"  # nowiki: とっておきドラえもん
+  - "touken-ranbu-online-kizuna"  # nowiki: 刀剣乱舞-ONLINE-絆
+  - "touken-ranbu-shin-tan-hachisuka-kotetsu"  # nowiki: 刀剣乱舞真譚蜂須賀虎徹
+  - "transformers-classics"  # nowiki: トランスフォーマークラシックス
+  - "tsuioku-no-aashiveru"  # nowiki: 追憶のアーシヴェル
+  - "tsukiuta-gekijouban-rabbits-kingdom"  # nowiki: 「ツキウタ。」劇場版ラビッツキングダム
+  - "tsurikichi-sanpei-classic"  # nowiki: 釣りキチ三平classic
+  - "tsurikichi-sanpei-koshouzuri-selection"  # nowiki: 釣りキチ三平　湖沼釣りselection
+  - "tsurikichi-sanpei-umizuri-selection"  # nowiki: 釣りキチ三平　海釣りselection
+  - "tv-animation-major-characters-handbook-heroes"  # nowiki: TV ANIMATION MAJOR キャラクターズハンドブック HEROES
+  - "uchi-no-3-shimai-2012"  # nowiki: うちの3姉妹 番外編
+  - "uchuu-engine-gori-uchuu-engine-gori-tai-supekutoruman-supekutoruman"  # nowiki: 宇宙猿人ゴリ 宇宙猿人ゴリ対スペクトルマン スペクトルマン
+  - "ufo-robo-grendizer-1975-77"  # nowiki: UFOロボグレンダイザー1975-77
+  - "ultra-galaxy-daikaijuu-battle"  # nowiki: ウルトラギャラクシー 大怪獣バトル
+  - "ultra-ninpouchou-flash"  # nowiki: ウルトラ忍法帖（輝）
+  - "ultraman-80-uchuu-daisensou"  # nowiki: ウルトラマン80宇宙大戦争
+  - "ultraman-choutoushi-gekiden-shinshou"  # nowiki: ウルトラマン超闘士激伝新章
+  - "ultraman-the-next"  # nowiki: ウルトラマンTHE NEXT
+  - "uramiya-igai"  # nowiki: 怨み屋以外
+  - "ushi-ni-negai-o"  # nowiki: 牛に願いを
+  - "uzumaki-naruto"  # nowiki: UZUMAKI NARUTO
+  - "virtua-fighter-2-ten-stories"  # nowiki: VIRTUA FIGHTER 2 TEN STORIES
+  - "wakame-chan-ehon-no-sekai"  # nowiki: わかめちゃん絵本の世界
+  - "wakiyaku-reijou-ni-tensei-shimashita-ga-shinario-doori-niwa-ikasemasen"  # nowiki: 脇役令嬢に転生しましたがシナリオ通りにはいかせません!
+  - "whats-michael-no-neko-no-hon"  # nowiki: What's Michael?の猫の本
+  - "y-the-last-man"  # nowiki: Y:ザラストマン
+  - "yaguruma-kennosuke"  # nowiki: 矢車剣之助
+  - "yakushiji-ryouko-no-kaiki-file-suiyoubi-ni-goyoujin"  # nowiki: 薬師寺涼子の怪奇事件簿水妖日にご用心
+  - "yatterman-dengeki-daisakusen"  # nowiki: ヤッターマンデンゲキ大作戦!
+  - "yorinuki-katsuo-kun"  # nowiki: よりぬきカツオくん
+  - "yorinuki-masuo-san"  # nowiki: よりぬきマスオさん
+  - "yorinuki-namihei-san"  # nowiki: よりぬき波平さん
+  - "yorinuki-wakame-chan"  # nowiki: よりぬきワカメちゃん
+  - "yozakura-quartet-kyakuenshuu"  # nowiki: 夜桜四重奏-客演集-
+  - "yukemuri-sniper-part-2"  # nowiki: 湯けむりスナイパーpart 2
+  - "yuugiou-aaku-faibu"  # nowiki: 遊☆戯☆王アーク・ファイブ
+  - "yuugiou-arc-v-saikyoo-duelist-yuuya"  # nowiki: 遊☆戯☆王ARC-5最強デュエリスト遊矢!!
+  - "yuujou-densetsu-za-doraemons"  # nowiki: 友情伝説THE DORAEMONS
+  - "yuukan-club-arakaruto"  # nowiki: 有閑倶楽部あらかると
+  - "za-king-obu-fighters-3997-4koma-ketteiban"  # nowiki: ザ・キング・オブ・ファイターズ'97 4コマ決定版
+  - "zenin-shuugou-de-oorusutaa-nanoda"  # nowiki: 全員集合でオールスターなのだ!!
+  - "zoku-11-nin-iru"  # nowiki: 続・11人いる!
+  - "008-uchuutoshizerozerohachi"  # wiki_live: 空中都市008
+  - "age-35"  # wiki_live: Age,35
+  - "amakara-shan"  # wiki_live: 甘辛しゃん
+  - "boku-to-shippo-to-kagurazaka"  # wiki_live: 僕とシッポと神楽坂
+  - "chiimu-bachisuta-no-eikou"  # wiki_live: チーム・バチスタの栄光
+  - "chiwawa-chan"  # wiki_live: チワワちゃん
+  - "choukakou"  # wiki_live: 長歌行
+  - "chuunen-suupaaman-saenaishi"  # wiki_live: 中年スーパーマン左江内氏
+  - "densetsu-no-okaa-san"  # wiki_live: 伝説のお母さん
+  - "fukagawa-miodoori-kido-bangoya"  # wiki_live: 深川澪通り木戸番小屋
+  - "fuuun-raionmaru"  # wiki_live: 風雲ライオン丸
+  - "ghost-world"  # wiki_live: ゴーストワールド
+  - "gokumontou"  # wiki_live: 獄門島
+  - "hanasaki-mai-ga-damatte-nai"  # wiki_live: 花咲舞が黙ってない
+  - "harukana-machi-e"  # wiki_live: 遥かな町へ
+  - "henshin-ninja-arashi"  # wiki_live: 変身忍者嵐
+  - "himomen"  # wiki_live: ヒモメン
+  - "hiru-no-sento-zake"  # wiki_live: 昼のセント酒
+  - "hitsudan-hosutesu"  # wiki_live: 筆談ホステス
+  - "hoomuresu-chuugakusei"  # wiki_live: ホームレス中学生
+  - "inugamike-no-ichizoku"  # wiki_live: 犬神家の一族
+  - "kaettekita-ultraman"  # wiki_live: 帰ってきたウルトラマン
+  - "kaiteijin-8823"  # wiki_live: 海底人8823
+  - "kamen-rider-amazon"  # wiki_live: 仮面ライダーアマゾン
+  - "kamen-rider-ekkusu"  # wiki_live: 仮面ライダーX
+  - "kamen-rider-oozu"  # wiki_live: 仮面ライダーオーズ
+  - "kamen-rider-ryuuki"  # wiki_live: 仮面ライダー龍騎
+  - "kami-sama-no-karte"  # wiki_live: 神様のカルテ
+  - "kannasaan"  # wiki_live: カンナさーん!
+  - "kazoku-no-shokutaku"  # wiki_live: 家族の食卓
+  - "kiraware-matsuko-no-isshou"  # wiki_live: 嫌われ松子の一生
+  - "koi-suru-onnatachi"  # wiki_live: 恋する女たち
+  - "konya-wa-konoji-de"  # wiki_live: 今夜はコの字で
+  - "korede-iinoda"  # wiki_live: これでいいのだ
+  - "kurenai-shimizu-1999"  # wiki_live: 紅
+  - "kusakabesho-meikyuuka-omiya-san"  # wiki_live: 草壁署迷宮課おみやさん
+  - "minami-kun-wa-koibito"  # wiki_live: 南くんは恋人
+  - "mitsubachi-to-enrai"  # wiki_live: 蜜蜂と遠雷
+  - "miyazawa-kenji-no-shokutaku"  # wiki_live: 宮沢賢治の食卓
+  - "nemuri-kyoushirou"  # wiki_live: 眠狂四郎
+  - "ningen-no-shoumei"  # wiki_live: 人間の証明
+  - "nobushi-no-gourmet"  # wiki_live: 野武士のグルメ
+  - "nogiku-no-haka"  # wiki_live: 野菊の墓
+  - "omizu-no-hanamichi"  # wiki_live: お水の花道
+  - "onmitsukenshi"  # wiki_live: 隠密剣士
+  - "onyado-kawasemi"  # wiki_live: 御宿かわせみ
+  - "ore-wa-mada-honki-o-dashite-inai"  # wiki_live: 俺はまだ、本気を出していない
+  - "ore-wa-otoko-da"  # wiki_live: おれは男だ!
+  - "osen-mattou-o-uketsugi-tsunagu"  # wiki_live: おせん 真っ当を受け継ぎ繋ぐ。
+  - "psycho-doctor"  # wiki_live: サイコドクター
+  - "psycho-doctor-kai-kyousuke"  # wiki_live: サイコドクター楷恭介
+  - "shikakenin-fujieda-baian-saitou2002"  # wiki_live: 仕掛人藤枝梅安
+  - "shin-kamen-rider"  # wiki_live: 新・仮面ライダー
+  - "shinmimibukuro"  # wiki_live: 新耳袋
+  - "sugu-shinundakara"  # wiki_live: すぐ死ぬんだから
+  - "the-walking-dead"  # wiki_live: ウォーキング・デッド
+  - "toshiie-to-matsu"  # wiki_live: 利家とまつ
+  - "trace"  # wiki_live: トレース
+  - "ultra-q"  # wiki_live: ウルトラQ
+  - "ultraman-a"  # wiki_live: ウルトラマンA
+  - "yagyuu-bugeichou"  # wiki_live: 柳生武芸帳
+  - "yuyuu-wonderland"  # wiki_live: 湯遊ワンダーランド
+  - "300"  # wiki_none: スリーハンドレッド
+  - "6-kuman-6"  # wiki_none: ロックマン6
+  - "ai-o-kou-hito"  # wiki_none: 愛をこうひと
+  - "bakumatsu-junjou-den"  # wiki_none: 幕末純情伝
+  - "bakusou-senki-metal-walker"  # wiki_none: 爆走戦記メタルウォーカー
+  - "blue-dragon-ral-omega-grado"  # wiki_none: BLUE DRAGON ラルΩグラド
+  - "bukkomi-no-taku"  # wiki_none: 特攻の拓
+  - "chijin-no-ai"  # wiki_none: 痴人の愛
+  - "choukuu-tenshin-toranseizaa"  # wiki_none: 超空転神トランセイザー
+  - "daikaijuu-battle-ultra-adventure"  # wiki_none: 大怪獣バトルウルトラアドベンチャー
+  - "daimos"  # wiki_none: ダイモス
+  - "deguchi-no-naiumi"  # wiki_none: 出口のない海
+  - "diamond-no-burasu-seidou-koukou-suisougakubu"  # wiki_none: ダイヤのB!! 青道高校吹奏楽部
+  - "dotsuitarunen"  # wiki_none: どついたるねん
+  - "double-breed"  # wiki_none: ダブルブリッド
+  - "fukinshin-chan"  # wiki_none: フキンシンちゃん
+  - "gaburin"  # wiki_none: ガブリン
+  - "genten-papa"  # wiki_none: 減点パパ
+  - "giisu-hawaado-gaiden"  # wiki_none: ギース・ハワード外伝
+  - "hakkenshi"  # wiki_none: 八犬士
+  - "henshin-ninja-arashi-kai"  # wiki_none: 変身忍者嵐Χ
+  - "himitsu-sentai-gorenjaa-gokko"  # wiki_none: ひみつ戦隊ゴレンジャーごっこ
+  - "hoshi-no-kirby-pakutsu-to-daibakushou"  # wiki_none: 星のカービィ パクッと大爆ショー!!
+  - "hoshi-no-kirby-ukiuki-adventure"  # wiki_none: 星のカービィ ウキウキ大冒険
+  - "houtai-club"  # wiki_none: 包帯クラブ
+  - "hyakujuu-taisen-great-animal-kaizaa"  # wiki_none: 百獣大戦グレートアニマルカイザー
+  - "island"  # wiki_none: アイランド
+  - "jigyaku-no-uta"  # wiki_none: 自虐の詩
+  - "kabuto"  # wiki_none: カブト
+  - "kaitou-tenshi-twin-angel"  # wiki_none: 怪盗天使ツインエンジェル
+  - "kattobase-kiyohara-kun"  # wiki_none: かっとばせ!キヨハラくん
+  - "kenchou-no-hoshi"  # wiki_none: 県庁の星
+  - "kick-ass"  # wiki_none: キック・アス
+  - "kirakira-hikaru"  # wiki_none: きらきらひかる
+  - "kishi-gundam-seiden"  # wiki_none: 騎士ガンダム聖伝
+  - "kishiwada-shounen-gurentai"  # wiki_none: 岸和田少年愚連隊
+  - "kojin-jugyou"  # wiki_none: 個人授業
+  - "korosuke-no-kagaku-shitsumonbako"  # wiki_none: コロ助の科学質問箱
+  - "kyojinyou-shingeki-no-kyojin-attack-on-titan"  # wiki_none: 巨人用 進撃の巨人
+  - "meitantei-zukkoke-sanningumi"  # wiki_none: 名探偵ズッコケ三人組
+  - "metroid"  # wiki_none: メトロイド
+  - "minasaan-bonbaaman-desuyo"  # wiki_none: みなさ～ん!ボンバーマンですヨ!!
+  - "miracle-make-yuuji"  # wiki_none: ミラクルメイク勇司
+  - "naito-gundam-ougon-shinwa"  # wiki_none: 騎士ガンダム 黄金神話
+  - "rave-puruu-no-inunikki"  # wiki_none: RAVEプルーの犬日記
+  - "robot-ponkottsu-2"  # wiki_none: ロボットポンコッツ2
+  - "rockman"  # wiki_none: ロックマン
+  - "saishin-doraemon-himitsu-hyakka"  # wiki_none: 最新ドラえもんひみつ百科
+  - "sakura-no-sono-1994"  # wiki_none: 桜の園
+  - "satougashi-no-dangan-wa-uchinukenai"  # wiki_none: 砂糖菓子の弾丸は撃ちぬけない
+  - "sengoku-komachi-kurou-tan"  # wiki_none: 戦国小町苦労譚
+  - "sengokuhime"  # wiki_none: 戦極姫
+  - "shikoutei-ansatsu"  # wiki_none: 始皇帝暗殺
+  - "shin-kouchuu-tar-mushikingu"  # wiki_none: 新甲虫王者ムシキング
+  - "shin-naniwa-kinyuudou-gaiden-2015"  # wiki_none: 新ナニワ金融道外伝
+  - "shounen"  # wiki_none: 娼年
+  - "sin-city"  # wiki_none: シン・シティ
+  - "super-giants"  # wiki_none: スーパージャイアンツ
+  - "super-kuishinbou"  # wiki_none: スーパーくいしん坊
+  - "tekkon-zoids-koabatoru"  # wiki_none: 鉄魂!!ZOIDS核闘技
+  - "tetsujin-28gou-koutei-no-monshou"  # wiki_none: 鉄人28号 皇帝の紋章
+  - "todoroke-ichiban"  # wiki_none: とどろけ!一番
+  - "tokkou-zoids-shounentai"  # wiki_none: 特攻!!ゾイド少年隊
+  - "tsubakihime"  # wiki_none: 椿姫
+  - "white-album"  # wiki_none: ホワイトアルバム
+  - "world-heroes-1994"  # wiki_none: ワールドヒーローズ
+  - "yami-no-giisu"  # wiki_none: 闇のギース
+  - "zoids-batoraa-raiga"  # wiki_none: ゾイドバトラー雷牙
+  - "zoids-battle-card-suit-komandaa-teru"  # wiki_none: ZOIDSバトルカード戦士コマンダーTERU

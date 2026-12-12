@@ -2,6 +2,8 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/13-nichi-niha-hana-wo-kazatte /manga/13-nichi-niha-hana-o-kazatte 301
+/manga/20seiki-20-yonen /manga/20seiki-20-younen 301
 /manga/nijiiro-no-trotsky-1992 /manga/nijiiro-no-trotsky 301
 /manga/nijiironotorokkii /manga/nijiiro-no-trotsky 301
 /manga/obake-no-qtaro /manga/obake-no-qtarou 301
@@ -97,7 +99,6 @@
 /manga/13-dogs /manga/13dogs 301
 /manga/13-gakko-kaidan /manga/13-gakkou-kaidan 301
 /manga/13-game /manga/13game 301
-/manga/13-nichi-niha-hana-wo-kazatte /manga/13-nichi-niha-hana-o-kazatte 301
 /manga/130senchi-no-dandi /manga/130senchi-no-dandy 301
 /manga/13gatsu-no-yurei /manga/13gatsu-no-yuurei 301
 /manga/13go-hasshinseyo /manga/13gou-hasshinseyo 301
@@ -194,7 +195,6 @@
 /manga/202-nigoyojin /manga/202-nigoyoujin 301
 /manga/203goshitsu-no-jinkosan /manga/203goushitsu-no-jinkosan 301
 /manga/2050-raishisu-2050 /manga/crisis-2050 301
-/manga/20seiki-20-yonen /manga/20seiki-20-younen 301
 /manga/21-rudo-rasshu-21 /manga/21-rudo-rush-21 301
 /manga/21-seiki-shonen /manga/21-seiki-shounen 301
 /manga/21seiki-21-ga-taisho-serekushon /manga/21seiki-21-ga-taishou-selection 301
