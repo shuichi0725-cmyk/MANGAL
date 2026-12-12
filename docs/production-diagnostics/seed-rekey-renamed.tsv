@@ -1,9 +1,14 @@
 action	seed	old_key	new_key	note	title	author	value
 HOLD	catch-ja.json	ashiya-yamanote-odougu-geihinkan-comic	ashiyayamanoteodougugeihinkan-komikku	キーと同名のSRC頁が公開中=どちらの頁の値か要確認			"信長が愛したはずの白天目茶碗が、洋館の庭から出てきた。しかも本人は付喪神で、記憶がない。茶器たちのおしゃべりが賑やかな骨董ファンタジー。"
+HOLD	catch-ja.json	rin	rin-arai-2006	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	RIN	新井英樹	"「漫画家になる」——その夢だけを支えに、退屈な学園生活を送る高校生・伏見紀人。不思議な力を持つ少女・石堂凛と出会うとき、運命の扉が開く。"
 HOLD	catch-ja.json	shin-shiawase-no-jikan	shinshiawasenojikan	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	新・幸せの時間	国友やすゆき	"官能大河ロマン『幸せの時間』、その後を描く新章"
 HOLD	genre-enrich-2425.json	shin-shiawase-no-jikan	shinshiawasenojikan	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	新・幸せの時間	国友やすゆき	["drama", "suspense", "romance"]
 HOLD	genre-rakuten.yml	shin-shiawase-no-jikan	shinshiawasenojikan	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	新・幸せの時間	国友やすゆき	[{"genres": ["drama", "ecchi", "romance"]}]
 HOLD	synopsis-slug-ja.json	ashiya-yamanote-odougu-geihinkan-comic	ashiyayamanoteodougugeihinkan-komikku	キーと同名のSRC頁が公開中=どちらの頁の値か要確認			"神戸・芦屋山手の古い洋館に住む先生のもとへ、白天目茶碗の付喪神が現れる。織田信長が愛したとされ本能寺の変で失われたはずの品で、庭から掘り出された。当人に当時の記憶はなく、先生はシロさんと呼ぶ。"
+HOLD	synopsis-slug-ja.json	rin	rin-arai-2006	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	RIN	新井英樹	"「漫画家になる」という夢を胸に、冴えない高校生活を送る伏見紀人。夏休み、渾身の一作を携えて憧れの漫画誌「トーラス」の編集部を訪ねるが、評価は散々だった。それでも漫画に打ち込み続ける伏見と、不思議な力を持ち、自分の居場所を探してもがく少女・石堂凛。ふたりの出会いが、壮絶な運命の扉を開く。『BECK』のハロルド作石が描く
 HOLD	synopsis-slug-ja.json	shin-shiawase-no-jikan	shinshiawasenojikan	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	新・幸せの時間	国友やすゆき	"禁断の愛の果てに妻と義妹を失い服役した牧原良介。ロシアの女社長エレナの尽力で保釈され、二人の間には息子・優里が生まれた。時は流れ、美しく成長したセレブの一人息子・優里の人生が動き出す。"
-SKIP	tag-rakuten.yml	rin	rin-arai-2006	2026-12-11: 要素Drawingはハロルド作石『RiN』(漫画家志望)側。今の頁は新井英樹『RIN』(ボクシング)=別作	RIN	新井英樹	[{"tags": ["Drawing"]}]
+HOLD	tag-rakuten.yml	rin	rin-arai-2006	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	RIN	新井英樹	[{"tags": ["Drawing"]}]
 HOLD	tags-enrich-2425.json	shin-shiawase-no-jikan	shinshiawasenojikan	キーと同名のSRC頁が公開中=どちらの頁の値か要確認	新・幸せの時間	国友やすゆき	["官能", "不倫", "夫婦", "婚活"]
+SKIP	genre-enrich-2425.json	aizouban-sora-wa-akai-kawa-no-hotori	sora-wa-akai-kawa-no-hotori	愛蔵版頁の残骸。本編頁は AniList 由来のジャンルが在る(2026-12-13)	天は赤い河のほとり	篠原千絵	["romance", "historical", "fantasy"]
+SKIP	status-corrections.yml	hayate-no-gotoku-kanzenban	hayate-no-gotoku	完全版(2026完結)の完結年。本編ハヤテのごとく!(2017完結)へ移すと完結年を誤る(2026-12-13)	ハヤテのごとく!	畑健二郎	{"added_at": "2026-07-16", "evidence": "国民的執事コメディー完全版、完結巻！", "source": "rakuten-caption", "status": "completed", "vol": 27, "year_ended": 2026}
+SKIP	synopsis-slug-ja.json	aizouban-sora-wa-akai-kawa-no-hotori	sora-wa-akai-kawa-no-hotori	愛蔵版頁の残骸。本編頁には別層の正しいあらすじが出ている=移すと差し替わるだけ(2026-12-13)	天は赤い河のほとり	篠原千絵	"普通の中学生だった夕梨は、ある日突然、水たまりから伸びた手に掴まれ、古代オリエントのヒッタイト帝国へと連れ去られてしまう。異国の地で待つ運命を描く歴史ロマン。"

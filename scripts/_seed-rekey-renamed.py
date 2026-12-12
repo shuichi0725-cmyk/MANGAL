@@ -57,6 +57,12 @@ SEEDS = {
 SKIP: dict = {
     # (旧例) ("tag-rakuten.yml", "rin"): ハロルド作石『RiN』の要素が新井英樹『RIN』頁に届く形だった
     #   → 2026-12-11 RiN を独立頁(rin-sakuishi2013)に分けて解消=キー rin は今の SRC で正しく届く
+    ("status-corrections.yml", "hayate-no-gotoku-kanzenban"):
+        "完全版(2026完結)の完結年。本編ハヤテのごとく!(2017完結)へ移すと完結年を誤る(2026-12-13)",
+    ("synopsis-slug-ja.json", "aizouban-sora-wa-akai-kawa-no-hotori"):
+        "愛蔵版頁の残骸。本編頁には別層の正しいあらすじが出ている=移すと差し替わるだけ(2026-12-13)",
+    ("genre-enrich-2425.json", "aizouban-sora-wa-akai-kawa-no-hotori"):
+        "愛蔵版頁の残骸。本編頁は AniList 由来のジャンルが在る(2026-12-13)",
 }
 
 

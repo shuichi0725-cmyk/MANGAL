@@ -10,6 +10,7 @@ AMBIGUOUS	catch-ja.json	iyahaya-atami-kun	SRC頁 iyahaya-atami-kun に効く(改
 AMBIGUOUS	catch-ja.json	kenja-no-deshi-o-nanoru-kenja	SRC頁 kenja-no-deshi-o-nanoru-kenja に効く(改名頁 kenja-no-deshi-o-nanoru-kenja-2025 には届かない)
 AMBIGUOUS	catch-ja.json	koutei-heika-no-osewagakari	SRC頁 koutei-heika-no-osewagakari に効く(改名頁 kouteiheikanoosewagakari-nyokangurashigashiawasesugitekoukyuukaraderare には届かない)
 AMBIGUOUS	catch-ja.json	meitantei-conan-meikyuu-no-kurosuroodo	SRC頁 meitantei-conan-meikyuu-no-kurosuroodo に効く(改名頁 meitantei-conan-meikyuu-no-kurosuroodo-2017 には届かない)
+AMBIGUOUS	catch-ja.json	rin	SRC頁 rin に効く(改名頁 rin-arai-2006 には届かない)
 AMBIGUOUS	catch-ja.json	ryojou-mystery-special	SRC頁 ryojou-mystery-special に効く(改名頁 ryojou-mystery-special-2020 には届かない)
 AMBIGUOUS	catch-ja.json	shin-shiawase-no-jikan	SRC頁 shin-shiawase-no-jikan に効く(改名頁 shinshiawasenojikan には届かない)
 AMBIGUOUS	catch-ja.json	take-it-easy	SRC頁 take-it-easy に効く(改名頁 take-it-easy-2000 には届かない)
@@ -27,12 +28,14 @@ AMBIGUOUS	synopsis-slug-ja.json	ashiya-yamanote-odougu-geihinkan-comic	SRC頁 as
 AMBIGUOUS	synopsis-slug-ja.json	herubooi	SRC頁 herubooi に効く(改名頁 herubooi-2010 には届かない)
 AMBIGUOUS	synopsis-slug-ja.json	kenja-no-deshi-o-nanoru-kenja	SRC頁 kenja-no-deshi-o-nanoru-kenja に効く(改名頁 kenja-no-deshi-o-nanoru-kenja-2025 には届かない)
 AMBIGUOUS	synopsis-slug-ja.json	meitantei-conan-meikyuu-no-kurosuroodo	SRC頁 meitantei-conan-meikyuu-no-kurosuroodo に効く(改名頁 meitantei-conan-meikyuu-no-kurosuroodo-2017 には届かない)
+AMBIGUOUS	synopsis-slug-ja.json	rin	SRC頁 rin に効く(改名頁 rin-arai-2006 には届かない)
 AMBIGUOUS	synopsis-slug-ja.json	ryojou-mystery-special	SRC頁 ryojou-mystery-special に効く(改名頁 ryojou-mystery-special-2020 には届かない)
 AMBIGUOUS	synopsis-slug-ja.json	shin-shiawase-no-jikan	SRC頁 shin-shiawase-no-jikan に効く(改名頁 shinshiawasenojikan には届かない)
 AMBIGUOUS	tag-rakuten.yml	koigakubo-kun-ni-hajimete-o-ubawaremashita	SRC頁 koigakubo-kun-ni-hajimete-o-ubawaremashita に効く(改名頁 koigakubo-kun-ni-hajimete-o-ubawaremashita-2023 には届かない)
 AMBIGUOUS	tag-rakuten.yml	monkey-peak-the-rock	SRC頁 monkey-peak-the-rock に効く(改名頁 monkey-peak-the-rock-2020 には届かない)
 AMBIGUOUS	tag-rakuten.yml	rin	SRC頁 rin に効く(改名頁 rin-arai-2006 には届かない)
 AMBIGUOUS	tags-enrich-2425.json	shin-shiawase-no-jikan	SRC頁 shin-shiawase-no-jikan に効く(改名頁 shinshiawasenojikan には届かない)
+UNREACHED	catch-ja.json	aizouban-sora-wa-akai-kawa-no-hotori	
 UNREACHED	catch-ja.json	akatsukinohimaritokuma-furukaraamanga	
 UNREACHED	catch-ja.json	arasaamajutsushinoyuruuihaaremuraifu-burakkushachikugaisekaidejiyuuki	
 UNREACHED	catch-ja.json	azuraerukenojinanwahanma	
@@ -112,7 +115,9 @@ UNREACHED	edition-overrides.json	_dead_oborojuuninchou
 UNREACHED	edition-overrides.json	_dead_oneesamatooyobitsu	
 UNREACHED	edition-overrides.json	_dead_sentomassuru	
 UNREACHED	edition-overrides.json	_dead_yasujinodochuukenhajikou	
+UNREACHED	genre-append.yml	hayate-no-gotoku-kanzenban	
 UNREACHED	genre-enrich-2425.json	123-npopo	
+UNREACHED	genre-enrich-2425.json	aizouban-sora-wa-akai-kawa-no-hotori	
 UNREACHED	genre-enrich-2425.json	chouryuu-senki-zaurosu-naito-katsu2000	
 UNREACHED	genre-enrich-2425.json	hunter-hunter-togashi2018	
 UNREACHED	genre-enrich-2425.json	king-and-baron-plus-vamupiiru-tokubetsuhen	
@@ -133,6 +138,8 @@ UNREACHED	genre-rakuten.yml	mobile-suit-zeta-gundam-difain-char-azunaburu-aka-no
 UNREACHED	genre-rakuten.yml	oujinosairen	
 UNREACHED	genre-rakuten.yml	out-mizutamakoto	
 UNREACHED	genre-rakuten.yml	usotsuki-koushaku-reijou-o-oshinokete-ouji-no-konyakusha-ni-natta-onna-ni-tensei	
+UNREACHED	status-corrections.yml	hayate-no-gotoku-kanzenban	
+UNREACHED	synopsis-slug-ja.json	aizouban-sora-wa-akai-kawa-no-hotori	
 UNREACHED	synopsis-slug-ja.json	boukensha-party-o-tsuihousareta-kaifukushi-no-shoujo-o-hirotte-ikusei-shitara-masaka-no	
 UNREACHED	synopsis-slug-ja.json	chouryuu-senki-zaurosu-naito-katsu2000	
 UNREACHED	synopsis-slug-ja.json	esu-kyuu-kanteishi-nanoni-party-tsuihousareta-node-nekomimi-musume-to-nougyou-surooraifu	
@@ -143,8 +150,10 @@ UNREACHED	synopsis-slug-ja.json	mobile-suit-zeta-gundam-difain-char-azunaburu-ak
 UNREACHED	synopsis-slug-ja.json	shiawase-saita-arisaka2003	
 UNREACHED	synopsis-slug-ja.json	sono-hen-no-kusa-demo-kuttoke-to-tsuihousareta-munou-skill-shokubutsu-kui-mochi-tenseisha	
 UNREACHED	synopsis-slug-ja.json	tsuihousareta-moto-zatsuyou-gakari-kikakugai-no-gijutsu-de-saikou-no-shuuzenshi-to-yobareru	
+UNREACHED	tags-enrich-2425.json	aizouban-sora-wa-akai-kawa-no-hotori	
 UNREACHED	tags-enrich-2425.json	esu-kyuu-party-kara-tsuihousareta-sareta-kariudo-jitsu-wa-sekai-saikyou	
 UNREACHED	tags-enrich-2425.json	guild-o-tsuihousareta-kedo-mofumofu-shinjuu-ni-sazukatta-kami-skill-randamu-renkin-de-saikyou	
+UNREACHED	tags-enrich-2425.json	hayate-no-gotoku-kanzenban	
 UNREACHED	tags-enrich-2425.json	kabeyaku-nado-fuyou-to-tsuihousareta-s-kyuu-boukensha-dorei-kaihou-skill-o-kushi-shite	
 UNREACHED	tags-enrich-2425.json	katte-ni-yuusha-party-no-anbu-o-ninatte-itakedo-fuyou-da-to-tsuihousareta-node-hontou-ni	
 UNREACHED	tags-enrich-2425.json	mizu-mahou-nante-tsukaenai-to-tsuihousareta-kedo-mizu-ga-bannou-dato-kigatsuki-mizu-no-kenja	
