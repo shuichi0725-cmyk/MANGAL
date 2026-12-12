@@ -469,6 +469,9 @@ def _artists(W, b):
     return {W.norm(x) for x in names if len(W.norm(x)) >= 2}
 
 
+MAG_FIELDS = ("掲載誌", "連載", "掲載サイト", "掲載誌（又は連載）", "掲載", "連載誌", "掲載紙")
+
+
 def judge_article(W, title, art, orig, article, wt, by_qid, bl=None):
     """→ ("hit", [hits]) / ("none", 理由)。 bl = 先に切り出した Infobox 欄(ダンプ判定用)。"""
     bl = W.blocks(wt) if bl is None else bl
@@ -476,7 +479,8 @@ def judge_article(W, title, art, orig, article, wt, by_qid, bl=None):
         return "none", "漫画のInfoboxなし"
     best = None
     for b in bl:
-        mv = b.get("掲載誌") or b.get("掲載サイト") or b.get("掲載誌（又は連載）") or ""
+        # ★古い Infobox は誌名欄が「連載」(約400欄・よつばと!/HELLSING/カードキャプターさくら等)。 2026-12-13 まで読んでいなかった
+        mv = next((b[k] for k in MAG_FIELDS if (b.get(k) or "").strip()), "")
         bt = b.get("タイトル") or re.sub(r"\s*\([^)]*\)$", "", article)
         single_q = by_qid and len(bl) == 1
         if not tsim(W, title, bt) and not single_q:
@@ -535,9 +539,21 @@ def _wiki_done():
     """判定済みの (slug|記事名)。 同じ本文を2回判定しない(再開用)。"""
     p = os.path.join(EV, "wiki-article.jsonl")
     done = set()
+    redo = "--redo-no-field" in sys.argv     # 「掲載誌の欄なし」だった記事だけ判定し直す(欄名を足した時・2026-12-13)
+    last = {}
     if os.path.exists(p):
         for line in open(p, encoding="utf-8"):
-            done.update(json.loads(line).get("keys", []))
+            r = json.loads(line)
+            done.update(r.get("keys", []))
+            if redo:
+                for part in (r.get("ref") or "").split(" / "):
+                    art, sep, why = part.rpartition(": ")
+                    if sep:
+                        last[f"{r['slug']}|{art}"] = why
+    if redo:
+        again = {k for k, why in last.items() if why == "掲載誌の欄なし"}
+        print(f"  --redo-no-field: 判定し直す {len(again):,} 件", flush=True)
+        done -= again
     return done
 
 
