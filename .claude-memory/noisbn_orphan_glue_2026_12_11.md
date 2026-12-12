@@ -24,6 +24,6 @@ merge-exceptions.yml blocks [頁の種2 sid(頁ISBNの逆引き), 孤児sid]。�
 ## 残り(⏳)
 - ★藤子・F・不二雄大全集 = 12/11 是正(ユーザ「藤子・F・不二雄大全集直して」): 種2 imprint「The complete works of Fujiko・F・Fujio」が英訳全集よけ(complete works)に当たっていた。promote に `JA_COMPLETE_WORKS_IMPRINTS`(例外+表示名和文)を入れ、英字/並列表記とも **kanzenban「藤子・F・不二雄大全集」の別タブ**に固定(standardのままだと本編の同番号巻を押しのける=左江内氏で実測)。canonical が同じ巻を持つ頁は自動タブを出さない。override頁(doraemon 20巻/daichouhen-doraemon 6巻)は手でタブ追加。26頁反映・ISBN+41・消失0。ユリシーズ頁=大全集『ユリシーズ／少年船長ほか』に。パーマン=大全集8巻が揃った(前は8巻だけ通常版8巻に化けていた)。
 - 大全集の残り24冊も12/11是正(ユーザ「進めて」): 題違い2件はextra-editions(オバQ=大全集12巻/UTOPIA=中公1991+大全集)、大全集のみ13作品は頁化(SRC stubは data/manga に在ったが版ゼロで出ていなかった=source-pagesへ恒久化)。題/ヨミ=MADB+Wikipedia「藤子・F・不二雄大全集」収録表(書誌表に巻ごとの初出誌=対象読者の根拠)。種3は別作品のあらすじ/語彙外ジャンルの誤fillだった→書き直し。著者欄=解説者/装丁者→author-overrides。英字入り題は _kana_force(エスエフ/ジーメン)。NDL liveは429で未照会(手元NDL全件に大全集は無い)。
-- ⏳オバケのQ太郎頁(obake-no-qtarou): 著者が「東京ムービー」・タブ名「虫コミックス」で中身は中公20巻。藤子F名義のてんとう虫コミックス2015全12巻(sid34080)も非掲載。未着手(報告済)。
+- ✅オバケのQ太郎頁 = 2026-12-12 是正(53601b4281・ユーザ「go」)。edition-overrides で 著者=藤子・F・不二雄+藤子不二雄Ⓐ(現行版名義・海の王子と同形)/てんとう虫2015全12巻(+12巻すごろく付き限定版variant・7/7 page-dedupでobake-no-qtarou-2009ごと消えていた)/虫コミックス12(ISBNなし)/FFランド新編集20(タブ名是正)/ヨミ オバケノキュータロウ/1964-1967。まんが文庫2冊(東京ムービー/上崎美恵子名義・ISBN日付なし)は外した。大全集はextra-editionsのまま。根拠=手元Wikipedia単行本節(全巻ISBN)+NDL+楽天。★ISBNの無い版はpromoteが出版社を引けない(edition_pub_nameはISBN由来)=タブに社名が出ない・コードは直していない。
 - 検出器化はしていない(走査スクリプトは使い捨て)。
 関連: [[reissue_page_split_2026_12_11]] [[seed_rename_dead_keys_2026_12_11]]
