@@ -1,6 +1,6 @@
 ---
 name: spec_field_origins_pilot
-description: 仕様書の試作第1弾(頁の欄ごとの出どころ表)=docs/spec-page-field-origins.md。12/12 問題7・8を裁定どおり実施(状態=種3不使用/連載誌=根拠なしは空欄)・⏳アニメ化の次の裁定待ち
+description: 仕様書の試作第1弾(頁の欄ごとの出どころ表)=docs/spec-page-field-origins.md。12/12 問題7・8を裁定どおり実施(状態=種3不使用/連載誌=根拠なしは空欄/アニメ化=根拠なし826頁false・季節データ結線151頁に印)
 metadata:
   node_type: memory
   type: project
@@ -27,6 +27,14 @@ metadata:
 - ①状態: promote で種3 status 不使用(新刊12か月内=連載中/12〜24か月は AniList 連載中だけ連載中/24か月超は完結・AniList 保護もやめた)。1,961頁反映=連載中→完結555・完結→連載中173。★種3の休載が消えるので Wikipedia で休載中確認の6作(NANA/美味しんぼ/バガボンド/X/BASTARD!!/HUNTER×HUNTER)を status-corrections に hiatus。
 - ②連載誌: promote は種3誌名を根拠台帳(magazine-evidence)の強い根拠に同じ誌が在る時だけ使い、無ければ空欄(レーベル推定 BRAND_TO_MAGAZINE でも埋めない=20世紀少年がビッグコミックに化けた)。804頁が空欄。★台帳の Wikipedia 照合は「連載=」欄と表記ゆれを取りこぼす → 漫画記事冒頭に誌名の132頁を wiki-article.jsonl(via wiki-head-mention)に記録して残した。台帳 seed3-trust-changelog.jsonl(1,532行)。
 - ③対象読者: 変更なし。
-- ④アニメ化: 測定のみ。「あり」5,346頁=確認3,813(71%)/記事にアニメ記述なし161(実写のみ66)/著者不一致160/根拠なし1,212(4コマ・画集・スピンオフ多)。8/11 前例(anime-adapted-overrides false_slugs)あり。⏳**次の裁定待ち**(案: 記述なし161→false / 根拠なしは AniList 結線460に franchise 1hop を掛けてから false / 著者不一致は残す)。
+- ④アニメ化: 測定のみ。「あり」5,346頁=確認3,813(71%)/記事にアニメ記述なし161(実写のみ66)/著者不一致160/根拠なし1,212(4コマ・画集・スピンオフ多)。8/11 前例(anime-adapted-overrides false_slugs)あり。
 - ★reflect の罠を直した: `slug変更検知` が SRC名=別頁の公開slug(rin)の時に別頁の索引と alias を消していた → slug-overrides の行き先は purge しない。
 - ★promote --dry-run を --only-file で回すと、manga.dryrun(古い控え)に無い予約頁3,129頁が補充コピーされる(本番 manga.v2 では起きない)。使ったら git clean -f data/manga.dryrun + checkout。
+
+**2026-12-12 ④実施**(ユーザ「④進めて」): ユーザ指摘「アニメイトの情報も元にしていた」→ アニメイトタイムズ(animatetimes-seasons.jsonl)も照合に追加。
+- ★頁の印は**季節データ(anime-season-links.jsonl=アニメ化コーナーの結線)を読んでいなかった**→ promote に union 追加(本流+予約頁・override より後)。151頁に印(ラノベ原作の漫画版が主=AniListのアニメ関係が原作小説側)。★links の slug は **SRC stem**(join の map がファイル名)=照合は `_sin`。
+- 誤結線3行を accepts の slug:null で止めた(ヴァイス・サヴァイヴ→『＆』/ハッスルパンチ1965→堀田あきお1993)。
+- 多層ゲート(AniList直接/他関係/1hop・季節・Wiki・アニメイト題完全一致/題一部+著者・アニメ題一致)で根拠なし **826頁を false_slugs へ**(629→1,455)。題だけの部分一致は数えない(誤一致が混ざる)。台帳 anime-flag-changelog.jsonl(977行)。
+- 未着手の論点: アニメ原作の漫画版(なのはA's THE COMICS 等)は AniList に関係が無いと false。意味の問題。
+- ★**②の実装の誤りを同日是正**: 種3 の誌名が連載誌一覧のキーでない(生表記「週刊少年ジャンプ」・未登録キー)時まで「レーベル推定もしない」にしていた→19頁が空欄に化けた(ケロロ軍曹/D.Gray-man/おお振り/ヒストリエ/日常/BLUE DRAGON等)。対象を「有効キーで実際に表示されていた時」に絞り123頁作り直し=復元。検算=②前の索引比で連載誌の変化は空欄化793頁だけ・全て裁定どおり。★教訓: 「〜の時は推定しない」を足す時は、その値が元から表示されていたかを条件に入れる。索引の前後比較(全欄)で想定外の欄変化を必ず見る=アニメ化の反映で「他の欄が変わった9頁」から見つかった。
+- 完結なのに完結年なし=元から532頁(①で+1)。未着手。

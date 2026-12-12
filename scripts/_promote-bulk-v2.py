@@ -3924,8 +3924,12 @@ def build_yml(
     mag_cand = (seed3 or {}).get("magazine") or src_yml.get("magazine")
     # ★2026-12-12 ユーザ裁定②A: 種3 の誌名は強い根拠に同じ誌が在る時だけ使う。無ければ**空欄**
     #   (レーベル名からの推定でも埋めない=推定表は粗い: 20世紀少年 スピリッツ→ビッグコミック 等。dry-run で227頁が別の値に化けた)
+    #   ★同日の是正: 種3 の値が連載誌一覧のキーでない(「週刊少年ジャンプ」の生表記・未登録キー)時は
+    #   元から表示に使われず下の旧yml→レーベル推定へ落ちていた = 裁定の対象外(推定も止めない)。
+    #   これを外していなかったため BLUE DRAGON ラルΩグラド(強い根拠=ジャンプ)等が空欄に化けた。
     _s3_mag_dropped = False
-    if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine"):
+    if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine") \
+            and (not valid_mags or mag_cand in valid_mags):
         _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
         if mag_cand not in _ev:
             mag_cand = src_yml.get("magazine")
@@ -4374,8 +4378,24 @@ def main():
         _animeov = yaml.safe_load(_animeov_path.read_text(encoding="utf-8")) or {}
     except FileNotFoundError:
         _animeov = {}
-    anime_override_false = set(_animeov.get("false_slugs") or [])
+    anime_override_false = set(str(s) for s in (_animeov.get("false_slugs") or []))
     anime_override_pages = 0
+    # ★アニメ化フラグ×季節データ(2026-12-12 ④裁定): アニメ化コーナー(anime-season-links.jsonl =
+    #   AniList季節+アニメイトタイムズ+裁定accept)に結線済みの頁は旗も立てる(コーナーに居るのに頁に
+    #   印が無い食い違い=152頁の是正)。 ラノベ原作の漫画版はAniListのアニメ関係が原作小説側に付くため
+    #   enrich union では届かない。 override(false_slugs)より後に適用=結線があれば true(自己修復)。
+    #   キー=SRC stem(_anime-season-join.py の map がファイル名)。 誤結線は accepts の slug:null で止める。
+    _season_links_path = ROOT / "data" / "seeds" / "anime-season-links.jsonl"
+    anime_season_slugs = set()
+    if _season_links_path.exists():
+        for _l in _season_links_path.read_text(encoding="utf-8").splitlines():
+            try:
+                _s = json.loads(_l).get("slug")
+            except Exception:
+                continue
+            if _s:
+                anime_season_slugs.add(str(_s))
+    anime_season_pages = 0
     print(f"  catch コピー map: {len(catch_map):,} slug", file=sys.stderr)
 
     # 作品(work)Wikidata QID map = {anilist_id(str): {"qid","label"}}。
@@ -4613,6 +4633,9 @@ def main():
         if _sin(anime_override_false, slug) and new_yml.get("anime_adapted"):
             new_yml.pop("anime_adapted", None)
             anime_override_pages += 1
+        if _sin(anime_season_slugs, slug) and not new_yml.get("anime_adapted"):
+            new_yml["anime_adapted"] = True
+            anime_season_pages += 1
         # ★AniList enrich(productionization): main series_key 優先で anilist_id/synonyms/
         #   genres_anilist/tags を本番に付与(箱を埋める)。 種3不変・match-v14 由来。
         # ★per頁遮断(2026-08-17 ギャラ型): 同一クラスタに原作とリメイクが同居し頁分離した場合、
@@ -5041,6 +5064,7 @@ def main():
           file=sys.stderr)
     print(f"  synopsis 種a和訳 付与: {synopsis_pages}(残りは空=種3 AI文不使用)", file=sys.stderr)
     print(f"  synopsis 種a和訳 遮断(共有aidの本体でない頁): {synopsis_block_pages}", file=sys.stderr)
+    print(f"  アニメ化: 否定override {anime_override_pages} / 季節データ結線で付与 {anime_season_pages}", file=sys.stderr)
     print(f"  catch コピー付与: {catch_pages}", file=sys.stderr)
     print(f"  synopsis(slug seed)付与: {synslug_pages}", file=sys.stderr)
     print(f"  著者修正(新刊・連結是正): {author_reparse_pages}", file=sys.stderr)
@@ -5129,6 +5153,10 @@ def main():
                     _pd["work_wikidata_qid"] = _wq0["qid"]
                 _touched = True
                 _pp_anilist += 1
+            # ★アニメ化×季節データ(2026-12-12): 本流と同じく コーナー結線済みなら旗を立てる
+            if _sin(anime_season_slugs, _stem) and not _pd.get("anime_adapted"):
+                _pd["anime_adapted"] = True
+                _touched = True
             # ★掲載誌の per-case 是正も本流と同じくここに通す(2026-08-08 実害・下のジャンルと同型)。
             #   予約頁は種2を通らない=L2818の決定点に来ないため、magazine-corrections.yml に
             #   正しく書いても**頁の magazine が空のまま**だった(ひぐらし新規4頁で silent 空振り)。
