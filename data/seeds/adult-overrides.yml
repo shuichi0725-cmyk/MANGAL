@@ -434,3 +434,15 @@ overrides:
     evidence: "ユーザ裁定=ドロップ(2026-08-05)。松文館ガールズポップコレクションの18禁TLアンソロジー(頁の要素にも18禁表示)。掲載除外優先度①成年誌"
     title: '誰にも言えない(秘)'
     added_at: "2026-08-05"
+  - series_key: 'name:美和卯月|name:エンジェルブラッド'
+    force_adult: true
+    reason: user_ruling_nonlisting
+    evidence: "ユーザ裁定=成年向けならドロップ(2026-12-12)。MADB contentRating=成年コミック(2・3・5巻 ISBN 4885708281/4885708591/488570927X)・楽天一般カタログ不在。東京三世社DO-COMICS。adult_score=0ですり抜けていた"
+    title: 'エンジェルブラッド'
+    added_at: "2026-12-12"
+  - series_key: 'name:美和卯月|name:エンジェル・ブラッド'
+    force_adult: true
+    reason: user_ruling_nonlisting
+    evidence: "同上(4巻 ISBN 4885708877 の別series_key)"
+    title: 'エンジェル・ブラッド'
+    added_at: "2026-12-12"
