@@ -1,6 +1,6 @@
 ---
 name: external_enrich_state
-description: "【進行中】外部エンリッチ(skill external-enrich)の対象リストと進捗。2026-09-04時点: 5巻以上×2010年以降=消化済、5巻以上×2009年以前=1,285件中555行。★7巻帯2周とも高歩留まり(95%/85%)。次バッチ番号=9463"
+description: "【進行中】外部エンリッチ(skill external-enrich)の進捗。12/12 r2=未着手262頁(5巻以上×2009年以前の残り)のうち書いた65・保留29・残り168(再開手順は本文)。次バッチ番号=9473"
 metadata: 
   node_type: memory
   type: project
@@ -218,3 +218,19 @@ Wikipedia が無くても **電子書店の作品紹介(cmoa/bookwalker/piccoma/
 - 1回18〜20行、うち書けるのは **10〜17作**。残りは境界か材料なし。
 
 関連: [[enrich_newest_seam_exhausted]] [[enrich_7k_resume_state]] [[catch_synopsis_enrich_pending]]
+
+## ★2026-12-12 r2(ユーザ「外部エンリッチ262続けて」→「きりのよいとこでとめて」で停止)
+- 9月以降の Sonnet v2(6,030作)で 1,285行の多くが埋まり、**未着手は262頁**に(作業リスト `docs/production-diagnostics/enrich-backlog-5vol-pre2010-r2.tsv`)。
+  多くは 12/5 の共有あらすじ遮断で詳細が消えた頁か、12/2 以降にできた頁。
+- 進め方(効率化): ①楽天キャッシュ+手元Wikipediaダンプを1パス(`ext_evidence.py`)→ ②Web材料の器(.cache/web-material の採用段落+生テキスト)を束ねる(`ext_collect.py`)
+  → ③材料なしの頁だけ 魚search 1回+門を通したfetch+紀伊國屋ISBN(`ext_web.py`・再開可)→ ④Opusが読んで `mkbatch.py` で s/c/y を作り build→web-batch→apply。
+  ★道具一式と途中状態は **`.cache/ext-r2/`**(ext_mats.json / ext_web.jsonl / remaining.tsv / b94NN.json / h94NN.json)。
+- 結果: batch-9463〜9472 で **65頁**(キャッチ60・詳細40)・保留29(境界22=アンソロジー/再録選集/ゲーム4コマ集/アニメコミック/小説誌、成人向け5、材料なし1、他)。
+- **残り168頁**(`.cache/ext-r2/remaining.tsv` の状態列): Web収集済み・未読 57(w76〜132) / 収集済みだが材料なし43(→マンガペディア・コミックシーモア等に絞った2回目の検索が要る) /
+  手元材料が雑音37(Web収集が要る) / Web未収集31。★検索1回だと中古販売の一覧ばかり当たる(書けたのは約2割)=2回目は `「題」 作者 マンガペディア` 等で狙う。
+- ★道具の是正: `_apply-enrich-batch.py` が「anilist層にあらすじがある頁は slug層に書かない」(12/5 以前の前提)のままで、
+  共有あらすじ遮断頁が永久に空だった → 常に slug層へ(requeue でも共有の anilist層は書き換えない)。
+- ★成人向け(adult_us)は書かない(12/2裁定)。r2 で JUNK/赤い糸に一度書いて取り消した=**書く前に adult_us を確認**(`.cache/ext-r2/adult_us.json`)。
+- ★見つけた誤り(未是正): RiNG(市野治美・ファンタジー)の既存キャッチが鈴木光司『リング』の内容=別作品 / Blue Moon(森脇真末味)の既存キャッチが英一&英二シリーズと食い違う疑い /
+  スーパーマリオ64 の詳細がゲームの説明だった(→ requeue で差替済)。
+- ★マンバ・BookLive は検索の要約文(snippet)に出ても材料に使わない(取得を止めているサイト)。自サイト mangal-db.com は検索結果から除外。

@@ -125,7 +125,7 @@
 - [⏳ジャンル品質改善](genre_quality_improvement.md)
 - [⏳ジャンル・要素の全件見直し](element_review_queue_state.md)
 - [⏳長期連載の要素=Web収集の試し](long_series_web_harvest_trial.md)
-- [⏳外部エンリッチ(Wiki+魚)](external_enrich_state.md)
+- [⏳外部エンリッチ(Wiki+魚・12/12 r2=262頁中65頁書いて停止・残り168は .cache/ext-r2)](external_enrich_state.md)
 - [⏳エンリッチ7k再開](enrich_7k_resume_state.md)
 - [⏳本文頁の書影を縦横比で](cover_sample_page_aspect_todo.md)
 - [⏳著者誤混入](author_not_in_volumes_audit.md)
