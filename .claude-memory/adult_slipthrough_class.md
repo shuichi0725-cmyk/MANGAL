@@ -22,3 +22,11 @@ metadata:
 - 裁定: 35頁force_adult+ice-lolly+ゲームコミックコレクション(=実はゲームアンソロ。楽天棚割りの雑さで混入=非成年の偽陽性1件)。
 - **書影の裏技**: 楽天隔離商品もCDN画像は生きている(`cabinet/{isbn[-4:]}/{isbn13}_1_2.jpg`型をHEAD200+目視で採用可。身代わりなんてお断りで実証)。
 - ストア判定は割れる(Amazonのみ一般=りとうのうみ/ぱら★いぞ等)。ユーザ方針=「みんな怪しいなら全drop」。BLの楽天隔離は過剰適用なのでBLレーベルは候補に入れない。
+
+## 2026-12-12 追記: MADB本単位の成年指定で全頁を照合(第2の網)
+- 発端: エンジェル・ブラッド(adult_score=0)のすり抜け → ユーザ「1」= MADB raw の `schema:contentRating`/description「成年コミック」(本単位・日本の成年マーク=一次情報)と本番頁の ISBN を突合。dbsearch は robots.txt で Claude 系を全拒否=使えない。
+- 道具 = `scripts/_audit-adult-madb-slipthrough.py`(読み取りのみ・1パス)→ `docs/production-diagnostics/adult-madb-slipthrough(-groups).tsv`。MADB 1.2.21=既知ISBN 356,631/成年 7,628 → 本番64頁。
+- 裁定「1全部 2残す 3残す 4drop」(e1f2d07fc9): A=全巻成年×成年系版元 45頁drop(楽天に古い成年本が残る10頁も)/B=大手一般版元で全巻成年(TO HEAVEN 講談社・ヘビィメタ女子高生 スコラ)=残す/C=一部の巻だけ成年15頁(お元気クリニック・百八の恋等=巻・版単位の成年)=残す/D=Change!(5/31 force_adult:false)を覆して drop(true が優先)。
+- ★罠: 「全巻成年」でも頁の名義が別作品のことがある = sakura-2020(西加奈子原作さくら 小学館2020)にいずみきょうた『Sakura』(成年)が題一致で混入 → drop せず merge-exceptions [44800,132504]+volume-exclude で巻だけ外した。見分け方 = 頁の `_skey` の series が巻の series に無い。
+- ★検算: drop 後 `promote --dry-run --only <stems>` で dropped_adult=件数・regenerated 0 を確認(終わったら git clean+checkout data/manga.dryrun)。
+- ⏳次の MADB raw(1.2.22〜)を入れたら再実行し、新規の「全巻成年」だけ1件ずつ裁定。
