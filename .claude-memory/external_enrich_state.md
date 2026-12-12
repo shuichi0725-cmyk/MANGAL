@@ -245,4 +245,4 @@ Wikipedia が無くても **電子書店の作品紹介(cmoa/bookwalker/piccoma/
 - 未是正の宿題(ユーザ裁定): 境界30頁の掲載可否(アンソロジー/再録選集=特選コボちゃん型/ゲーム4コマ集/アニメコミック/読者コーナー/小説誌)。
 - 12/12 要確認3の裁定(ユーザ「2別作なので消して/3成年向けならドロップ」): RiNG=誤キャッチ+要素Cursesを削除(catch-ja/catch索引/tags-enrich・台帳 enrich-requeue-changelog)。
   エンジェル・ブラッド=MADB成年コミック(3/4巻)・楽天不在→ adult-overrides force_adult(2 series_key)で drop。Caution!=MADB成年指定なし・楽天一般カタログ全5巻在=成年でない→掲載継続・文は書かない。
-  ★エンジェル・ブラッドは MADB が成年指定なのに種2 adult_score=0(adult_signals 行なし)ですり抜けていた=同型の取りこぼしが他にもある疑い(未測定)。
+  ★エンジェル・ブラッドは MADB が成年指定なのに種2 adult_score=0(adult_signals 行なし)ですり抜けていた → 12/12 MADB本単位の成年指定で全頁を照合=64頁・裁定済み(A45+Change! drop・さくらは巻だけ除外)=[[adult-slipthrough-class]]。
