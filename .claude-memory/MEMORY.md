@@ -64,7 +64,7 @@
 - [★先読みは想定どおり(スマホも可・通信量で止めない・物差しは使った時のレスポンス)](feedback_prefetch_is_intended.md)
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
-- [⏳仕様書試作=欄の出どころ表(12/11 SHADOWED 0・問題9済・12/12 問題7/8の決めどころを6章に提出=状態/連載誌/対象読者/アニメ化の裁定待ち)](spec_field_origins_pilot.md)
+- [⏳仕様書試作=欄の出どころ表(12/12 問題7/8実施=状態は種3不使用・連載誌は根拠なし空欄・⏳アニメ化の次の裁定待ち)](spec_field_origins_pilot.md)
 - [★新装版/完全版が別頁に割れる型=12/11 20頁是正(NDL手元で三国志決定版/ODESSEYも)・#39新設・是正はextra-editions](reissue_page_split_2026_12_11.md)
 - [⏳12/11日次の持ち越し(NDL429で見送り3工程・新作保留7・魔王さまslug)+反映git add失敗の罠](daily_2026_12_11_carryover.md)
 - [⏳ISBN無し同題本が別作者の頁に貼り付く型=12/11 64頁是正・真田十勇士/姫は主版も是正・藤子F大全集もpromote例外+13頁新設で是正・オバQ頁も12/12是正](noisbn_orphan_glue_2026_12_11.md)

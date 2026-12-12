@@ -273,9 +273,23 @@ def main():
     # ★slug変更(slug-override)検知: 内部slugがSRC stemと違う頁は、旧stem名の索引エントリが
     #   残留し二重表示になる(SHERLOCK sherlock-ooinaru-game→sherlock事故 2026-07-08)。
     #   内部slug≠stem の stem を remove に追加し旧エントリを purge。
+    # ★2026-12-12 実踏: SRC名 rin(ハロルド作石 RiN → 公開 rin-sakuishi2013)を purge したら、別の頁
+    #   (新井英樹 RIN = SRC rin-arai-2006 → 公開 rin)の索引エントリと、そこ宛ての alias 2件まで消えた。
+    #   SRC名が「別の頁の公開slug」になっている時は purge しない(slug-overrides の行き先で判定)。
+    try:
+        import yaml as _y
+        _ov = _y.safe_load(open(os.path.join(ROOT, "data", "seeds", "slug-overrides.yml"), encoding="utf-8")) or {}
+        _ov = _ov.get("overrides", _ov) if isinstance(_ov, dict) else {}
+        _taken = {str((v or {}).get("slug")) for v in _ov.values() if isinstance(v, dict) and (v or {}).get("slug")}
+    except Exception as _e:
+        print(f"  ★slug-overrides を読めない({_e}) = slug変更purge を止める(誤purge防止)", flush=True)
+        _taken = None
     for st in only:
         isl = internal_slug(st, MV2)
         if isl != st and st not in remove_slugs:
+            if _taken is None or st in _taken:
+                print(f"  slug変更検知: {st} → {isl} だが {st} は別の頁の公開slug = purge しない", flush=True)
+                continue
             remove_slugs.append(st)
             print(f"  slug変更検知: {st} → {isl} (旧slug索引purge)", flush=True)
     upd = ",".join(only)

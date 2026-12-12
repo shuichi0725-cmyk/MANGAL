@@ -2909,8 +2909,9 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
       1. 年(volume-exclude / canonical で版が組み直された頁だけ): started=全巻min /
          ended=通常版(無ければ全版)の巻ごと初版日で最大巻番号の年。
          edition-overrides の年明示・status-corrections 頁は触らない(終了年が空でも ongoing でなければ埋める)。
-      2. 完結→連載中の戻し(最新巻の初版が12か月内)/ 連載中→完結の降格(AniList FINISHED >
-         BookLive > AniList RELEASING は保護 > 24か月新刊なし)。status-corrections 頁は触らない。
+      2. 完結→連載中の戻し(最新巻の初版が12か月内、または24か月内で AniList RELEASING)/ 連載中→完結の降格
+         (AniList FINISHED > BookLive > 24か月新刊なし[AniList RELEASING でも] > 12〜24か月で AniList RELEASING でない)。
+         status-corrections 頁は触らない。★種3 の status は使わない(2026-12-12 ユーザ裁定①A)。
          降格時の year_ended は edition-overrides の明示 > 最新巻初版の年 > AniList endYear > year_started。
       3. ongoing なら year_ended = null(どの経路で入った値でも)。
       4. publishers = 最終の版の社キー(代表=最多巻)。edition-overrides の publisher 明示が最後に勝つ。
@@ -2940,27 +2941,31 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
                 o["year_ended"] = int(pvm[max(pvm)][:4])
     reopen, demote = False, None
     if not sc:
+        # ★2026-12-12 ユーザ裁定①A(仕様書 6.1): 種3 を見ない統一規則。
+        #   完結是正 > AniList/BookLive 完結 > 新刊12か月内=連載中 > 12〜24か月前は AniList 連載中なら連載中 > それ以外は完結。
+        #   ★24か月超は AniList 連載中でも守らない(8/18 の保護をやめた: 最新巻2018年の作品にも RELEASING が付く=古い作品では当てにならない)。
+        #   以前は「完結」の頁を見直さなかったため、種3=完結だと AniList 連載中が効かなかった(12〜24か月で171頁)。
+        lf = _latest_first_print(o)
+        _today = datetime.date.today()
+        recent12 = bool(lf) and lf[:10] >= (_today - datetime.timedelta(days=365)).isoformat()[: len(lf[:10])]
+        recent24 = bool(lf) and lf[:10] >= (_today - datetime.timedelta(days=730)).isoformat()[: len(lf[:10])]
+        ast = _load_anilist_status().get(str(o.get("anilist_id") or ""))
+        blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(o.get("slug") or "")
+        _releasing = bool(ast) and ast[0] == "RELEASING"
         if o.get("status") == "completed":
-            lf0 = _latest_first_print(o)
-            cut0 = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
-            if lf0 and lf0[:10] >= cut0[: len(lf0[:10])]:
+            if recent12 or (recent24 and _releasing and not blev):
                 o["status"] = "ongoing"
                 reopen = True
         if o.get("status") == "ongoing":
-            ast = _load_anilist_status().get(str(o.get("anilist_id") or ""))
-            blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(o.get("slug") or "")
-            lf = _latest_first_print(o)
-            recent24 = bool(lf) and lf[:10] >= (
-                datetime.date.today() - datetime.timedelta(days=730)).isoformat()[: len(lf[:10])]
             why = None
             if ast and ast[0] in ("FINISHED", "CANCELLED"):
                 why = ("anilist", ast[1])
             elif blev:
                 why = ("booklive", None)
-            elif ast and ast[0] == "RELEASING":
-                why = None
             elif not recent24:
                 why = ("stale24", None)
+            elif not recent12 and not _releasing:
+                why = ("stale12", None)
             if why:
                 o["status"] = "completed"
                 lfy = int(lf[:4]) if lf[:4].isdigit() else None
@@ -3005,6 +3010,38 @@ def _load_magazine_corrections() -> dict:
 
 
 _MAG_CORR = _load_magazine_corrections()
+
+# ★連載誌の強い根拠(2026-12-12 ユーザ裁定②A・仕様書 6.2): 種3 の magazine は、根拠台帳
+#   (data/seeds/magazine-evidence/ = scripts/_magazine-ledger.py の正本)の**強い根拠**に同じ誌が在る時だけ使う。
+#   強い根拠 = MADB 初出欄 / MADB 目次 / Wikipedia(作品記事・掲載作品一覧)/ 人の裁定。楽天説明文は弱い根拠なので数えない
+#   (台帳の「根拠なし・楽天だけ一致」と同じ線引き)。根拠のある頁で種3の誌名の当たりは約5割だった(1,194 対 1,003)。
+#   根拠が後から見つかれば(台帳の sweep)次の promote で自動的に出る。キー = 台帳の slug(=公開slug)。
+_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual")
+
+
+def _load_magazine_strong_evidence() -> dict:
+    out: dict = {}
+    d = ROOT / "data" / "seeds" / "magazine-evidence"
+    for src in _MAG_STRONG_SOURCES:
+        p = d / f"{src}.jsonl"
+        if not p.exists():
+            continue
+        with p.open(encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if not r.get("slug"):
+                    continue
+                for h in r.get("hits") or []:
+                    m = h.get("mag")
+                    if m and not str(m).startswith("?"):
+                        out.setdefault(r["slug"], set()).add(m)
+    return _alias_expand(out)
+
+
+_MAG_STRONG = _load_magazine_strong_evidence()
 
 
 def get_authors(con: sqlite3.Connection, series_id: int) -> list[dict]:
@@ -3798,7 +3835,10 @@ def build_yml(
         #   判定 = 「standard版の初版(per_vol_min_date)で新しい巻番号が直近12ヶ月内に出たか」。
         #   出ていれば連載中 / 出ていなければ完結。真の完結は status-corrections(Wiki検証+
         #   完結判定caption=証拠ベース)が最優先で上書きする。新装版/復刻は初版minを動かさないので誤爆しない。
-        _st = (seed3 or {}).get("status") or src_yml.get("status")
+        # ★2026-12-12 ユーザ裁定①A(仕様書 6.1): 種3 の status は見ない。12〜24か月前で AniList の答えが分かる
+        #   1,212頁で種3の当たりは60%=「全部完結」(61%)より良くなかった。SRC stub に status 欄は無い(0/7万)。
+        #   ここは「新刊12か月内=連載中・それ以外=完結」だけ。AniList/BookLive は最終pass(_final_years_status_publisher)。
+        _st = None
         _latest_first = ""
         try:
             if per_vol_min_date:
@@ -3882,11 +3922,19 @@ def build_yml(
     # master 未定義時は 旧 yml に fallback、 それでも未定義なら brand から推定、
     # 最後に null
     mag_cand = (seed3 or {}).get("magazine") or src_yml.get("magazine")
+    # ★2026-12-12 ユーザ裁定②A: 種3 の誌名は強い根拠に同じ誌が在る時だけ使う。無ければ**空欄**
+    #   (レーベル名からの推定でも埋めない=推定表は粗い: 20世紀少年 スピリッツ→ビッグコミック 等。dry-run で227頁が別の値に化けた)
+    _s3_mag_dropped = False
+    if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine"):
+        _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
+        if mag_cand not in _ev:
+            mag_cand = src_yml.get("magazine")
+            _s3_mag_dropped = True
     if mag_cand and valid_mags and mag_cand not in valid_mags:
         old_mag = src_yml.get("magazine")
         mag_cand = old_mag if old_mag and old_mag in valid_mags else None
     # brand → magazine 推定 (= 種3 fill 漏れ 補完)
-    if not mag_cand:
+    if not mag_cand and not _s3_mag_dropped:
         mag_cand = infer_magazine_from_brand(editions, valid_mags)
     # ★magazine-corrections(2026-08-07): 外部権威で確認した誤記を最優先で上書き(種3不変)
     _mc = _MAG_CORR.get(o["slug"])
@@ -4258,7 +4306,7 @@ def main():
     # AniList enrich(productionization)= series_key → {anilist_id, synonyms, genres_anilist, tags}
     enrich_map = _load_anilist_enrich_map()
     enrich_pages = 0
-    status_demote_pages = {"anilist": 0, "booklive": 0, "stale24": 0}
+    status_demote_pages = {"anilist": 0, "booklive": 0, "stale24": 0, "stale12": 0}
     status_reopen_pages = 0
     print(f"  anilist enrich map: {len(enrich_map):,} series_key", file=sys.stderr)
     # synopsis 和訳 map = {anilist_id(str): ja}。 種a description の日本語要約。
@@ -4987,7 +5035,8 @@ def main():
     print(f"  anilist enrich(id/synonyms/genres/tags 付与): {enrich_pages}", file=sys.stderr)
     print(f"  他言語名(other_names 非空): {other_names_pages}", file=sys.stderr)
     print(f"  連載中→完結 降格(外部権威層): anilist={status_demote_pages['anilist']} "
-          f"booklive={status_demote_pages['booklive']} stale24={status_demote_pages['stale24']}", file=sys.stderr)
+          f"booklive={status_demote_pages['booklive']} stale24={status_demote_pages['stale24']} "
+          f"stale12(12〜24か月・AniList連載中でない)={status_demote_pages['stale12']}", file=sys.stderr)
     print(f"  完結→連載中 戻し(足した巻が直近12ヶ月): {status_reopen_pages}(うち証拠ありは上の降格で完結に再確定)",
           file=sys.stderr)
     print(f"  synopsis 種a和訳 付与: {synopsis_pages}(残りは空=種3 AI文不使用)", file=sys.stderr)

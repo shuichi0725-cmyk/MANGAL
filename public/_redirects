@@ -2,6 +2,10 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/nijiiro-no-trotsky-1992 /manga/nijiiro-no-trotsky 301
+/manga/nijiironotorokkii /manga/nijiiro-no-trotsky 301
+/manga/obake-no-qtaro /manga/obake-no-qtarou 301
+/manga/obake-no-qtaro-2009 /manga/obake-no-qtarou 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -19018,14 +19022,12 @@
 /manga/nijiiro-dandi /manga/nijiiro-dandy 301
 /manga/nijiiro-days-uchiuchi-2010 /manga/nijiiro-days-uchiuchi 301
 /manga/nijiiro-geemu-maker /manga/nijiiro-game-maker 301
-/manga/nijiiro-no-trotsky-1992 /manga/nijiiro-no-trotsky 301
 /manga/nijiiro-raamen /manga/nijiiro-ramen 301
 /manga/nijiiro-sukuranburu /manga/nijiiro-scramble 301
 /manga/nijiiro-tantei-koharu-chenji /manga/nijiiro-tantei-koharu-change 301
 /manga/nijiiro-taun /manga/nijiiro-town 301
 /manga/nijiiro-togarashi /manga/nijiiro-tougarashi 301
 /manga/nijiiro-zenereeshon /manga/nijiiro-generation 301
-/manga/nijiironotorokkii /manga/nijiiro-no-trotsky 301
 /manga/nijiko-rarabai /manga/nijiko-lullaby 301
 /manga/nijikoshi-iincho /manga/nijikoshi-iinchou 301
 /manga/nijino-sanchi-no-howaito-suwan /manga/nijino-san-no-white-swan 301
@@ -19540,8 +19542,6 @@
 /manga/obake-apaato /manga/obake-apartment 301
 /manga/obake-michi-za-endo /manga/obake-michi-za-end 301
 /manga/obake-no-mura-chan /manga/obake-no-muura-chan 301
-/manga/obake-no-qtaro /manga/obake-no-qtarou 301
-/manga/obake-no-qtaro-2009 /manga/obake-no-qtarou 301
 /manga/obake-resutoran /manga/obake-restaurant 301
 /manga/obake-uchu-daisenso /manga/obake-uchuu-daisensou 301
 /manga/obake-yakyu-chiimu /manga/obake-yakyuu-team 301

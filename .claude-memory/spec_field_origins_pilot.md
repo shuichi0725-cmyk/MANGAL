@@ -1,6 +1,6 @@
 ---
 name: spec_field_origins_pilot
-description: 仕様書の試作第1弾(頁の欄ごとの出どころ表)=docs/spec-page-field-origins.md。12/12 問題7・8の決めどころを6章に提出=裁定待ち
+description: 仕様書の試作第1弾(頁の欄ごとの出どころ表)=docs/spec-page-field-origins.md。12/12 問題7・8を裁定どおり実施(状態=種3不使用/連載誌=根拠なしは空欄)・⏳アニメ化の次の裁定待ち
 metadata:
   node_type: memory
   type: project
@@ -22,3 +22,11 @@ metadata:
 **2026-12-11 問題8の実例(判断材料)**: 藤子・F・不二雄大全集の頁化で種3(AI fill)12件を見たら、あらすじが作り話(とびだせミクロ=「ドラえもんのスピンオフ」/初期少女・幼年作品=「水野英子の作品集」)、ジャンルに語彙外(sci_fi/anthology)、英題の誤訳(すすめロボケット=Susume Rocketman)、anime_adapted 誤り(ロケットけんちゃん=true)がそろっていた。頁が無い series の種3は誰の目も通っていない=頁化の時に全欄を一次情報で書き直す必要がある。⏳問題7・8の決めどころをユーザに整理して出す約束(12/11)。
 
 **2026-12-12 問題7・8の決めどころを提出**(ユーザ「456やって」)= 仕様書 docs/spec-page-field-origins.md **6章**。全頁1パスの実測: 連載状態=種3が左右する頁約2,260(12〜24か月でAniListの答えが分かる1,212頁で種3の当たり60%・「全部完結」でも61%=種3は機械規則より良くない。種3=完結だとAniList連載中が効かない171頁)/連載誌=種3がそのまま出るのは2,083頁・裏付けなし698・当たり約5割/対象読者=種3そのまま61,978頁・確かめられる範囲で3件に2件/アニメ化=絞り込みは全部種3(4,438頁・AniList結線なし1,255)/出版社=種3に欄が無い(問題8の記述は誤り・訂正済)/ジャンル・英題・あらすじは裁定済み。案: 状態A(種3を見ない・24か月超のAniList保護もやめる)/連載誌A(698を空欄)/対象読者A(今のまま)/アニメ化A(先に機械で確かめる)。⏳**ユーザ裁定待ち**。★罠: 頁ymlの anilist_id は editions より後ろに在る=行読みを editions で打ち切ると数え落とす(12/12 一度「1頁だけ」と誤報→訂正)。
+
+**2026-12-12 裁定「①A ②A ③A ④A」→ 実施**(仕様書 6.6):
+- ①状態: promote で種3 status 不使用(新刊12か月内=連載中/12〜24か月は AniList 連載中だけ連載中/24か月超は完結・AniList 保護もやめた)。1,961頁反映=連載中→完結555・完結→連載中173。★種3の休載が消えるので Wikipedia で休載中確認の6作(NANA/美味しんぼ/バガボンド/X/BASTARD!!/HUNTER×HUNTER)を status-corrections に hiatus。
+- ②連載誌: promote は種3誌名を根拠台帳(magazine-evidence)の強い根拠に同じ誌が在る時だけ使い、無ければ空欄(レーベル推定 BRAND_TO_MAGAZINE でも埋めない=20世紀少年がビッグコミックに化けた)。804頁が空欄。★台帳の Wikipedia 照合は「連載=」欄と表記ゆれを取りこぼす → 漫画記事冒頭に誌名の132頁を wiki-article.jsonl(via wiki-head-mention)に記録して残した。台帳 seed3-trust-changelog.jsonl(1,532行)。
+- ③対象読者: 変更なし。
+- ④アニメ化: 測定のみ。「あり」5,346頁=確認3,813(71%)/記事にアニメ記述なし161(実写のみ66)/著者不一致160/根拠なし1,212(4コマ・画集・スピンオフ多)。8/11 前例(anime-adapted-overrides false_slugs)あり。⏳**次の裁定待ち**(案: 記述なし161→false / 根拠なしは AniList 結線460に franchise 1hop を掛けてから false / 著者不一致は残す)。
+- ★reflect の罠を直した: `slug変更検知` が SRC名=別頁の公開slug(rin)の時に別頁の索引と alias を消していた → slug-overrides の行き先は purge しない。
+- ★promote --dry-run を --only-file で回すと、manga.dryrun(古い控え)に無い予約頁3,129頁が補充コピーされる(本番 manga.v2 では起きない)。使ったら git clean -f data/manga.dryrun + checkout。
