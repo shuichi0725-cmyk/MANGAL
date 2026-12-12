@@ -97,7 +97,7 @@
 - [版/刷タブ・在庫・電子割引](version_tabs_stock_ebook.md)
 - [うる星=版/巻/刷タブ規則](urusei_version_display_rules.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
-- [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式を3経路に実装・次の週次=初回全量→その次で確認)](r2_full_put_cause_webpack_runtime.md)
+- [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式・12/12 DATA週で名前の安定を確認・⏳CODE週で効き目確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
