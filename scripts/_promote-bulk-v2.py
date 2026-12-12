@@ -2930,7 +2930,8 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
         # ★終了年が空でも、連載中でなければ計算する(2026-12-06 81番地の犬: 完結なのに終了年が空のまま残った)。
         #   ongoing はこの後の 3. で null に戻るので、ここで埋めても害はない。
         if (o.get("year_ended") is not None or o.get("status") != "ongoing") and not sc and eov.get("year_ended") is None:
-            stds = [e for e in eds if e.get("type") == "standard"] or eds
+            stds = [e for e in eds if e.get("type") == "standard"
+                    and any(v.get("number") and v.get("release_date") for v in (e.get("volumes") or []))] or eds
             pvm: dict = {}
             for e in stds:
                 for v in (e.get("volumes") or []):
@@ -3799,13 +3800,20 @@ def build_yml(
             if y:
                 all_years.append(y)
     o["year_started"] = min(all_years) if all_years else src_yml.get("year_started", 2000)
+    if not all_years:
+        # ★この時点で日付のある巻が無い = 年は仮(既定2000)。 発売日は最終pass(_final_fill_page)で入ることがあるので、
+        #   充填の後に年・状態を計算し直す印(2026-12-13: 1000日のディアナ=1988刊なのに開始年2000・完結年なし等 約490頁)
+        o["_years_default"] = True
 
     # year_ended: standard edition の 「最大 vol number の 初版 date」 (= 真の 連載完結年)
     # standard edition が ない (= 文庫/愛蔵 のみ 等) 場合は 全 editions
     # vol 1 の 「reissue date 2000」 が 混入 する のを 避ける ため、 各 vol の MIN
     # (= 初版) を 取り、 最大 vol number の date を 採用
     if editions:
-        standard_eds = [ed for ed in editions if ed.get("type") == "standard"]
+        # ★通常版の巻に日付が1つも無い時は全版から取る(2026-12-13: 通常版=日付なし・文庫=日付ありの頁 約400 で
+        #   完結なのに完結年が空だった。くそババア!!/ヒッピーちゃん 等)
+        standard_eds = [ed for ed in editions if ed.get("type") == "standard"
+                        and any(v.get("number") and v.get("release_date") for v in ed["volumes"])]
         target_eds = standard_eds if standard_eds else editions
         per_vol_min_date: dict = {}
         for ed in target_eds:
@@ -4950,6 +4958,15 @@ def main():
         if _demote:
             status_demote_pages[_demote] += 1
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
+        if new_yml.pop("_years_default", False):
+            # ★年が仮(日付のある巻が無かった)の頁: 最終充填で日付が入ったら、年・状態をその日付で計算し直す
+            if any(v.get("release_date") for e in (new_yml.get("editions") or [])
+                   for vs in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]
+                   for v in vs):
+                _r2, _d2 = _final_years_status_publisher(new_yml, slug, True)
+                stats["years_after_fill"] = stats.get("years_after_fill", 0) + 1
+                if _r2:
+                    status_reopen_pages += 1
         # ★同名タブの回避 (2026-08-29 ユーザ報告 orenosora型): 1頁に **まったく同じ label の版**が
         #   2つ以上並ぶことがある(同じレーベルで刷を重ねた別run / 種2のクラスタ分裂の残骸)。
         #   読者にはどちらがどちらか判別できないので、**表示名だけ**に初刊年を足して区別する。
