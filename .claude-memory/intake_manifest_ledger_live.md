@@ -29,3 +29,6 @@ metadata:
 - ★slug-overrides.ymlヘッダに2形式の説明追記(flat=歴史記録inert/overrides:=有効)。
 - ★reflectにcanonical衝突警告(golgo/釣りバカはedition-overrides無効)。
 - 集約済: operations.jsonl 3,725→9,959操作(最新=2026-07-02)。holes-snapshotも再取得。
+
+## 2026-12-13 operations.jsonl を月ごとの gzip に分割
+1本 53.7MB(GitHub推奨50MB超・集約のたびに全体を書き直し=commitごとに50MBのblob)→ `data/seeds/intake-manifest/operations/YYYY-MM.jsonl.gz`(計約5.2MB・mtime=0の決まったバイト列・変わった月だけ書く)。読み書きは `scripts/_ops_io.py`(iter_ops/write_ops/stamp_mtime)。`_ledger.py` `--stale` は `operations/_stamp.json` の時刻で判定。
