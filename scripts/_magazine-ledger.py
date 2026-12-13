@@ -786,10 +786,13 @@ def _au_mags(seg, ignore=()):
     cands += [re.sub(r"[0-9０-９]{2,4}年.*$", "", x).strip() for x in re.split(r"[、,，/／・\s→]", seg)]
     out = []
     for c in cands:
-        c = c.strip().strip("『』「」（）()[]［］-‐－–—:：　 ")
+        c0 = c.strip()
+        c = c0.strip("『』「」（）()[]［］-‐－–—:：　 ")
         if len(c) < 2 or _AU_LABEL.search(c):
             continue
-        k = resolve(c)
+        k = resolve(c0)                    # 記号を落とす前の名前で先に引く(「ガンガン戦-IXA-」の末尾の - は誌名の一部 12/13)
+        if not k or k.startswith("?"):
+            k = resolve(c)
         if k and not k.startswith("?") and all(k != o[0] for o in out):
             out.append((k, c))
     return out
