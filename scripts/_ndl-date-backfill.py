@@ -13,7 +13,7 @@ NDL は古い絶版巻も収録(楽天は絶版を載せない)ため、 ここ�
 使い方: python scripts/_ndl-date-backfill.py            # 全6,097件
         python scripts/_ndl-date-backfill.py 500        # 先頭500件だけ(検証用)
 """
-import sys, os, json, time, re, html, urllib.request, urllib.parse, sqlite3
+import sys, os, json, time, re, html, urllib.request, urllib.parse, sqlite3, unicodedata
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -26,10 +26,13 @@ SLEEP = 1.2  # ★楽天Books API と同じ叩き速度(1.2秒/req=~0.83req/秒)
 
 
 def norm_date(raw: str) -> str | None:
-    """NDL dcterms:date ('1994.6' / '1994' / '1994.12' / '平成6' 等) → 'YYYY-MM' or 'YYYY'。"""
+    """NDL dcterms:date ('1994.6' / '1994' / '1994.12' / '平成6' 等) → 'YYYY-MM' or 'YYYY'。
+    ★2026-12-13: NDL は推定の日付を角かっこで書く('[2023.2]')・著作年は 'c2015'。 先頭一致で読んでいたため
+      これらが全部 null になっていた(手元NDLで214冊に日付があった)= 角かっこ・c/© を外してから読む。"""
     if not raw:
         return None
-    s = raw.strip()
+    s = unicodedata.normalize("NFKC", raw).strip()
+    s = re.sub(r"^[\[(]?\s*(?:c|©)?\s*", "", s, flags=re.I).replace("]", "").replace(")", "")
     m = re.match(r"(\d{4})[.\-/年]\s*(\d{1,2})", s)
     if m:
         return f"{m.group(1)}-{int(m.group(2)):02d}"
