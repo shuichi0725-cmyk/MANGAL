@@ -5017,28 +5017,19 @@ def main():
             status_reopen_pages += 1
         if _demote:
             status_demote_pages[_demote] += 1
-        def _std_dated(_o):
-            return any(v.get("number") and v.get("release_date") for e in (_o.get("editions") or [])
-                       if e.get("type") == "standard" for v in (e.get("volumes") or []))
-        _std_before = _std_dated(new_yml)
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
-        _years_default = new_yml.pop("_years_default", False)
-        if not _years_default and not _std_before and _std_dated(new_yml):
-            # ★2026-12-13 Angel型: 年の計算の時点で通常版に日付のある巻が無く(=文庫など別の版の年で完結年が決まった)、
-            #   最終充填で通常版に日付が入った頁は、通常版の日付で年・状態を計算し直す(Angel=文庫の1996→通常版7巻の1993)。
-            _r3, _d3 = _final_years_status_publisher(new_yml, slug, True)
-            stats["years_after_std_fill"] = stats.get("years_after_std_fill", 0) + 1
-            if _r3:
-                status_reopen_pages += 1
-        if _years_default:
-            # ★年が仮(日付のある巻が無かった)の頁: 最終充填で日付が入ったら、年・状態をその日付で計算し直す
-            if any(v.get("release_date") for e in (new_yml.get("editions") or [])
-                   for vs in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]
-                   for v in vs):
-                _r2, _d2 = _final_years_status_publisher(new_yml, slug, True)
-                stats["years_after_fill"] = stats.get("years_after_fill", 0) + 1
-                if _r2:
-                    status_reopen_pages += 1
+        new_yml.pop("_years_default", None)
+        # ★2026-12-13: 年・状態は「最終的に表示する巻」で最後に必ず1回計算し直す。
+        #   build_yml の年は版の組み直し(特装版差し替え・重複整理)や最終充填(発売日)の**前**の巻で計算されるため、
+        #   通常版の最終巻と1年ずれる頁(9番目のムサシ レッドスクランブル 2014↔2015 等)・巻に日付が無く種3の年が残る頁
+        #   (DOGS 2014↔2001 等)・Angel型(文庫の年)・仮の2000年 が出ていた。 この関数は人の指定(edition-overrides の年・
+        #   status-corrections の頁)を守り、日付が無ければ今の値を残すので、毎回呼んでも害は無い。
+        _y0 = (new_yml.get("year_started"), new_yml.get("year_ended"), new_yml.get("status"))
+        _r3, _d3 = _final_years_status_publisher(new_yml, slug, True)
+        if (new_yml.get("year_started"), new_yml.get("year_ended"), new_yml.get("status")) != _y0:
+            stats["years_final_recalc"] = stats.get("years_final_recalc", 0) + 1
+        if _r3:
+            status_reopen_pages += 1
         # ★同名タブの回避 (2026-08-29 ユーザ報告 orenosora型): 1頁に **まったく同じ label の版**が
         #   2つ以上並ぶことがある(同じレーベルで刷を重ねた別run / 種2のクラスタ分裂の残骸)。
         #   読者にはどちらがどちらか判別できないので、**表示名だけ**に初刊年を足して区別する。
