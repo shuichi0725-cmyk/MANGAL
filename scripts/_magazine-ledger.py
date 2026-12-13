@@ -763,7 +763,8 @@ def _au_segment(after, is_table):
         return "".join(out)[1:]
     if is_table:
         return " ".join(a.split("||")[1:3])
-    return a[:30]
+    # 直後の30字は、最初の括弧の手前まで(括弧の中は次の作品のことがある: 「Bite Maker 〜王様のΩ〜 AK（2023年『マンガワン』…」12/13)
+    return re.split(r"[（(]", a[:30])[0]
 
 
 def _au_mags(seg):
@@ -788,7 +789,9 @@ def _au_find(c, v):
     while i >= 0:
         lb = i == 0 or c[i - 1] in _AU_BOUND_L
         j = i + len(v)
-        rb = j >= len(c) or c[j] in _AU_BOUND_R
+        rest = c[j:].lstrip(" 　")
+        # 空白の後に文字が続く = もっと長い別の題(「Bite Maker」⊂「Bite Maker AK」12/13)。空白の後が括弧・区切り・行末なら題の終わり
+        rb = j >= len(c) or (c[j] in _AU_BOUND_R and c[j] not in " 　") or (c[j] in " 　" and (not rest or rest[0] in _AU_BOUND_R or rest[0] in "-‐－–—―~〜～"))
         if lb and rb:
             return i
         i = c.find(v, i + 1)
