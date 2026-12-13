@@ -4981,8 +4981,20 @@ def main():
             status_reopen_pages += 1
         if _demote:
             status_demote_pages[_demote] += 1
+        def _std_dated(_o):
+            return any(v.get("number") and v.get("release_date") for e in (_o.get("editions") or [])
+                       if e.get("type") == "standard" for v in (e.get("volumes") or []))
+        _std_before = _std_dated(new_yml)
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
-        if new_yml.pop("_years_default", False):
+        _years_default = new_yml.pop("_years_default", False)
+        if not _years_default and not _std_before and _std_dated(new_yml):
+            # ★2026-12-13 Angel型: 年の計算の時点で通常版に日付のある巻が無く(=文庫など別の版の年で完結年が決まった)、
+            #   最終充填で通常版に日付が入った頁は、通常版の日付で年・状態を計算し直す(Angel=文庫の1996→通常版7巻の1993)。
+            _r3, _d3 = _final_years_status_publisher(new_yml, slug, True)
+            stats["years_after_std_fill"] = stats.get("years_after_std_fill", 0) + 1
+            if _r3:
+                status_reopen_pages += 1
+        if _years_default:
             # ★年が仮(日付のある巻が無かった)の頁: 最終充填で日付が入ったら、年・状態をその日付で計算し直す
             if any(v.get("release_date") for e in (new_yml.get("editions") or [])
                    for vs in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]
