@@ -3019,7 +3019,8 @@ _MAG_CORR = _load_magazine_corrections()
 #   根拠が後から見つかれば(台帳の sweep)次の promote で自動的に出る。キー = 台帳の slug(=公開slug)。
 #   ★2026-12-13: Wikipedia 作者記事の作品一覧(wiki-author)を追加。強い根拠のある 5,607頁で初出誌の一致 94.6%
 #   (読み方は _magazine-ledger.py author_article_hits。種3と作者記事の2つが同じ誌を言う時に種3を使う=64頁で戻る)。
-_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual", "wiki-author")
+#   ★同日: Wikipedia 雑誌の記事の連載作品(wiki-magazine・全誌)も追加。MADB/作品記事のある 7,328頁で一致 94.3%。
+_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual", "wiki-author", "wiki-magazine")
 
 
 def _load_magazine_strong_evidence() -> dict:

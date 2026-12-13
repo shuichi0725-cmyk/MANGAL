@@ -17,6 +17,7 @@
   python scripts/_magazine-ledger.py sweep-wiki-local          # Wikipedia 作品記事: 手元に在る本文だけで判定(ネットに出ない)
   python scripts/_magazine-ledger.py sweep-wiki-dump           # ★本命: 手元の本文ダンプ(scripts/_wiki_local.py が C: に置く)で全頁を判定。 API は使わない(15回ほどで429)
   python scripts/_magazine-ledger.py sweep-wiki-author         # Wikipedia 作者記事の作品一覧(手元の本文ダンプ。 2026-12-13)
+  python scripts/_magazine-ledger.py sweep-wiki-magazine       # Wikipedia 雑誌の記事の連載作品(全誌・手元の本文ダンプ。 2026-12-13)
   python scripts/_magazine-ledger.py import-legacy   # 2026-11-04 までの Wikipedia 照合 / 上書きの根拠を取り込む(1回だけ)
   python scripts/_magazine-ledger.py build           # 一覧表 + 集計
 NDL は連載誌を持たない(2026-11-04 実測: MADB 内の NDL 由来 29,398 冊で初出 0 / live 5 冊も type:book だけ)= ソースにしない。
@@ -38,6 +39,7 @@ SOURCES = [  # (key, 表の列名, 強い根拠か)
     ("wiki-article", "Wiki記事", True),
     ("manual", "人の裁定", True),
     ("wiki-author", "Wiki作者記事", True),  # 2026-12-13: 強い根拠のある5,607頁で初出誌の一致 94.6%
+    ("wiki-magazine", "Wiki雑誌記事", True),  # 2026-12-13: 全誌の誌の記事の連載作品。MADB/作品記事のある 7,328頁で一致 94.3%
     ("rakuten-caption", "楽天説明", False),   # 弱い = 作者の前作の誌を書いている説明が混ざる
 ]
 SWEEP = {"madb-shoshutsu", "madb-mokuji", "rakuten-caption"}
@@ -876,6 +878,128 @@ def sweep_wiki_author():
     print(f"  {dict(c)}")
 
 
+# ---------------------------------------------------------------- sweep: Wikipedia 雑誌の記事の連載作品(2026-12-13)
+# ★wiki-list(11/4)は13記事だけ。 雑誌マスタの全誌について、 誌の記事(「名」「名 (雑誌)」)と「名〜連載作品の一覧」を手元の本文ダンプで読み、
+#   一覧の行・表の行に**題と作者が同じ行に並ぶ**頁を拾う(ユーザ指摘 12/13「雑誌名のwikiなどに連載漫画が載っているケースがある」)。
+#   ★読まない節(見出しを上位までさかのぼる): 読み切り・増刊・別冊・姉妹誌・派生・出張・アニメ/映像化 等 / 見出しが別の誌の名(週刊少年マガジンの
+#   記事の中の「マガジンポケット」の節=曜日別の小見出しの上位)。 題の候補 = 表は最初の2欄・一覧の行は行頭と最初の『』だけ
+#   (注記の「『暗殺教室』のスピンオフ」で親作品を拾わない)。 「から移籍/出張/読み切り/番外」の行は sub。
+_MG_SKIPH = re.compile(r"読み切り|読切|増刊|別冊|姉妹誌|関連|派生|出張|付録|ふろく|コミックス|単行本|レーベル|編集|歴代|発行部数|脚注|出典|参考|外部リンク|アニメ|映像化|実写|ドラマ|メディア|ゲーム|受賞|賞")
+_MG_SUB = re.compile(r"から移籍|より移籍|移籍して|出張|読み切り|読切|増刊|番外|特別編|ゲスト|再掲載|再録|再掲|復刻")
+
+
+def _mg_tn(t):
+    return re.sub(r"[\s　・:：\-‐－〜~～「」『』()（）!！?？☆★♪、。,.]", "", unicodedata.normalize("NFKC", t or "")).lower()
+
+
+def _mg_an(a):
+    return re.sub(r"[\s　・=＝]", "", unicodedata.normalize("NFKC", a or ""))
+
+
+def _mg_clean(ln):
+    ln = re.sub(r"<ref[^>]*/>", "", ln)
+    ln = re.sub(r"<ref[^>]*>.*?</ref>", "", ln)
+    ln = re.sub(r"\{\{[^{}]*\}\}", "", ln)
+    ln = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", ln)
+    return re.sub(r"'{2,}", "", ln)
+
+
+def _mg_cands(c):
+    out = []
+    if c.lstrip().startswith(("|", "!")):
+        cells = [x.strip() for x in re.split(r"\|\||!!|\|", c) if x.strip()]
+        cells = [x for x in cells if not re.match(r"^(style|rowspan|colspan|align)=", x)]
+        out += [re.sub(r"^[!#*:\s]+", "", x) for x in cells[:2]]
+    else:
+        body = re.sub(r"^[*#:\s]+", "", c)
+        out.append(re.split(r"[（(／/：:]|\s[-–—]\s|※", body)[0])
+        m = re.search(r"『([^』]+)』", body)
+        if m:
+            out.append(m.group(1))
+    res = set()
+    for x in out:
+        x = re.sub(r"<[^>]+>", "", x).split("/")[-1].strip()
+        for y in (x, re.sub(r"\s*[〜~～\-‐－].*[〜~～\-‐－]\s*$", "", x)):
+            k = _mg_tn(y)
+            if len(k) >= 2:
+                res.add(k)
+    return res
+
+
+def _mg_other_mag(head, key):
+    h = re.sub(r"=+", "", head).strip()
+    h = re.sub(r"(の)?(連載|掲載)?作品.*$|一覧$", "", h).strip()
+    if not h:
+        return False
+    k = resolve(h)
+    return bool(k) and not k.startswith("?") and k != key
+
+
+def magazine_articles(W):
+    """誌のキー → [(記事名, 本文)]。 誌の記事は名前で引いて、 記事名が同じ誌に引ける時(または「名 (雑誌)」)だけ使う。"""
+    arts = defaultdict(list)
+    for key, v in MAG.items():
+        name = v.get("name") or ""
+        if not name:
+            continue
+        for c in (name, name + " (雑誌)", name + " (漫画雑誌)"):
+            g = W.get(c)
+            if not g or DISAMBIG.search(g[1]):
+                continue
+            if resolve(re.sub(r"\s*\([^)]*\)$", "", g[0])) == key or g[0] in (name + " (雑誌)", name + " (漫画雑誌)"):
+                arts[key].append(g)
+                break
+        for t in W.prefix(name, 40):
+            if re.search(r"連載作品|掲載作品|作品の一覧|作品一覧", t) and t.startswith(name):
+                g = W.get(t)
+                if g and g[0] not in [a for a, _ in arts[key]]:
+                    arts[key].append(g)
+    return arts
+
+
+def sweep_wiki_magazine():
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import _wiki_local as W
+    if not W.dump_date():
+        sys.exit("★手元の Wikipedia ダンプが無い = python scripts/_wiki_local.py update を先に")
+    pages = load_pages()
+    _, roles = page_files()
+    tidx = defaultdict(list)
+    for s, p in pages.items():
+        k = _mg_tn(p["title"])
+        if len(k) >= 2:
+            tidx[k].append(s)
+    pnames = {s: {_mg_an(n) for n, r in (roles.get(s) or [[x, ""] for x in p["names"]]) if len(_mg_an(n)) >= 2} for s, p in pages.items()}
+    arts = magazine_articles(W)
+    print(f"  記事のある誌 {len(arts)} / {len(MAG)}・記事 {sum(len(v) for v in arts.values())}", flush=True)
+    hits = defaultdict(dict)
+    for key, al in arts.items():
+        for at, text in al:
+            stack, skip = [], False
+            for raw in text.splitlines():
+                if raw.startswith("="):
+                    lv = len(raw) - len(raw.lstrip("="))
+                    stack = [x for x in stack if x[0] < lv] + [(lv, raw)]
+                    skip = any(_MG_SKIPH.search(h) or _mg_other_mag(h, key) for _, h in stack)
+                    continue
+                if skip or not raw.startswith(("*", "#", "|", "!", ":")):
+                    continue
+                c = _mg_clean(raw)
+                cn = _mg_an(c)
+                for k in _mg_cands(c):
+                    for s in tidx.get(k, ()):
+                        if not any(n in cn for n in pnames[s]):
+                            continue
+                        sub = bool(_MG_SUB.search(c))
+                        prev = hits[s].get(key)
+                        if prev is None or (prev.get("sub") and not sub):
+                            hits[s][key] = {"mag": key, "raw": at, "n": 1, "ref": c.strip()[:120], **({"sub": True} if sub else {})}
+    rows = {s: list(hits[s].values()) if s in hits else [] for s in pages}
+    write_sweep("wiki-magazine", {"source": "wiki-magazine", "checked_at": TODAY, "data_as_of": f"ja.wikipedia 本文ダンプ {W.dump_date()}",
+                                  "method": "雑誌マスタ全誌の誌の記事+「〜連載作品の一覧」の一覧/表の行で、題と作者が同じ行に並ぶ頁。読み切り・増刊・姉妹誌・別の誌の見出しの節は読まない",
+                                  "via": "sweep-wiki-magazine"}, rows)
+
+
 # ---------------------------------------------------------------- 11/4 までの結果の取り込み(1回だけ)
 WIKI_LIST = {"wsj-list": ("weekly-shonen-jump", "週刊少年ジャンプ連載作品の一覧"),
              "wsm-list": ("weekly-shonen-magazine", "週刊少年マガジン連載作品の一覧"),
@@ -1086,5 +1210,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if AMBIG and cmd != "build":
         print("  ※2誌に当たる書き方(使わない):", AMBIG)
-    {"sweep-madb": sweep_madb, "sweep-rakuten": sweep_rakuten, "sweep-wiki-local": sweep_wiki_local, "sweep-wiki-dump": sweep_wiki_dump, "sweep-wiki-author": sweep_wiki_author,
+    {"sweep-madb": sweep_madb, "sweep-rakuten": sweep_rakuten, "sweep-wiki-local": sweep_wiki_local, "sweep-wiki-dump": sweep_wiki_dump, "sweep-wiki-author": sweep_wiki_author, "sweep-wiki-magazine": sweep_wiki_magazine,
      "import-legacy": import_legacy, "build": build}.get(cmd, lambda: sys.exit(__doc__))()
