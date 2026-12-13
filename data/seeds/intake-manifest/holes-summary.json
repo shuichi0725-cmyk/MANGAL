@@ -2,9 +2,9 @@
  "generated_for": "data/manga.v2",
  "generated_at": "2026-12-13",
  "pages": 70295,
- "pages_no_holes": 6555,
+ "pages_no_holes": 6617,
  "by_field": {
-  "magazine": 42493,
+  "magazine": 42135,
   "anilist_unmatched": 32465,
   "alt_title_en": 31847,
   "release_date_month_only": 30428,
@@ -13,13 +13,13 @@
   "cover_all_missing": 10855,
   "synonyms_japanese": 4013,
   "author_kana_missing": 2235,
-  "demographic": 1597,
+  "demographic": 1590,
   "genres": 986,
   "author_unknown": 82
  },
  "by_severity": {
-  "T2": 199388,
-  "T0": 2583,
+  "T2": 199030,
+  "T0": 2576,
   "T1": 2317
  },
  "t0_blockers": [
@@ -3316,10 +3316,6 @@
    "field": "demographic"
   },
   {
-   "slug": "kagetorakunwamodorenai",
-   "field": "demographic"
-  },
-  {
    "slug": "kagi-no-kakaru-tengoku",
    "field": "genres"
   },
@@ -4948,10 +4944,6 @@
    "field": "demographic"
   },
   {
-   "slug": "maison-death-heights",
-   "field": "demographic"
-  },
-  {
    "slug": "maison-do-yumenonaka-no-mahou-no-o-heya",
    "field": "demographic"
   },
@@ -5218,10 +5210,6 @@
   {
    "slug": "maou-sama-ri-ri-revenge",
    "field": "genres"
-  },
-  {
-   "slug": "maou-to-hajimeru-rpg",
-   "field": "demographic"
   },
   {
    "slug": "marble-room-ni-tojikomete",
@@ -6658,10 +6646,6 @@
   {
    "slug": "otonari-no-tenshi-sama-after-the-rain",
    "field": "genres"
-  },
-  {
-   "slug": "otonari-san-no-gyaru-ga-boku-o-horesasetaku-te-zenryoku-sugiru",
-   "field": "demographic"
   },
   {
    "slug": "otsubone-sama-misoji-ol-no-tenshoku",
@@ -8185,10 +8169,6 @@
   },
   {
    "slug": "snow-drop-sanbe2026",
-   "field": "demographic"
-  },
-  {
-   "slug": "snow-drop-sanbe2026",
    "field": "genres"
   },
   {
@@ -9580,10 +9560,6 @@
    "field": "demographic"
   },
   {
-   "slug": "unbreakable",
-   "field": "demographic"
-  },
-  {
    "slug": "undead-san-no-bukiyouna-seishun",
    "field": "demographic"
   },
@@ -10109,10 +10085,6 @@
   },
   {
    "slug": "youjo-na-majo-to-mori-no-kuma-san",
-   "field": "demographic"
-  },
-  {
-   "slug": "youkatsu",
    "field": "demographic"
   },
   {

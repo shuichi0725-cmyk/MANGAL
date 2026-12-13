@@ -32,3 +32,5 @@ metadata:
 
 ## 2026-12-13 operations.jsonl を月ごとの gzip に分割
 1本 53.7MB(GitHub推奨50MB超・集約のたびに全体を書き直し=commitごとに50MBのblob)→ `data/seeds/intake-manifest/operations/YYYY-MM.jsonl.gz`(計約5.2MB・mtime=0の決まったバイト列・変わった月だけ書く)。読み書きは `scripts/_ops_io.py`(iter_ops/write_ops/stamp_mtime)。`_ledger.py` `--stale` は `operations/_stamp.json` の時刻で判定。
+
+**2026-12-13**: `_intake-manifest-audit.py` は .cache にしか書かない = git に残すのは **`python scripts/_holes-persist.py`**(gzip は mtime=0・集計 holes-summary.json も作り前回との差を出す)→ 2ファイルを add/commit。 決まり3はこの2コマンドで1組。 operations は月ごとの gzip に分割済(`_ops_io.py`)。
