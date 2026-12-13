@@ -403,3 +403,8 @@ slug-overrides の行き先にある名前は purge しないように修正・�
     人の決めた値(edition-overrides の demographic / imprint-demographic.yml の realign)は動かさない。
   ⑥**連載状態は雑誌の記事を使わない**(今の規則=新刊の時期と AniList のまま)。食い違いの一覧は
     `docs/production-diagnostics/status-vs-magazine-article-2026-12-13.tsv`(目で確かめる用)。
+- **同日・ユーザ「123進めて」**: ①作者記事の読み取りの取りこぼしを直した(副題を飛ばす・別名で英字副題・レーベルの後の括弧・記号つき誌名。
+  誤りの型も封じた=隠し注記・人名・初出が一覧に無い誌・題+副題が別の頁の題)→ 14,707頁・95.4%(c2720e79e0・891abe51e0)
+  ②今日取り消した127頁: 69頁は規則で戻り、15頁を作者記事を読んで人の裁定(manual)で是正、43頁は根拠なしのまま
+  ③**年・状態は最終的に表示する巻で最後に必ず1回計算し直す**(promote・b275b5a4ad)= 通常版の最終巻とずれる89頁を是正。
+  人の指定した年(edition-overrides 180・status-corrections 72)は対象外。
