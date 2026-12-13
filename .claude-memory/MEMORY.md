@@ -32,7 +32,7 @@
 - [★本番3ルート=トリガー語のみ・「本番に出して」=出せる状態に](feedback_weekly_distill_exact_trigger_only.md)
 - [1件のバグ=型と疑う](feedback_one_bug_means_a_class.md)
 - [検出器の件数≠仕事量](feedback_raw_count_is_not_worklist.md)
-- [★seed追記の「: 」はquote](seed_yaml_colon_quoting.md)
+- [★seed追記の「: 」とキー(数字slug)はquote](seed_yaml_colon_quoting.md)
 - [★overridesキー=公開slug](edition_overrides_key_is_public_slug.md)
 - [★canonicalキー=SRC slug](edition_canonical_key_is_src_slug.md)
 - [★頁dropはリダイレクトも張替](drop_page_redirect_chain.md)
@@ -64,7 +64,7 @@
 - [★先読みは想定どおり(スマホも可・通信量で止めない・物差しは使った時のレスポンス)](feedback_prefetch_is_intended.md)
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
-- [仕様書試作=欄の出どころ表(12/12 問題7/8実施=状態は種3不使用・連載誌は根拠なし空欄・アニメ化は根拠なし826頁false+季節データ結線に印・12/13 レーベル推定/仮の2000年=根拠の取れた頁から是正(日付62・連載誌1,529+種3復帰121・作者記事/雑誌の記事を根拠に追加)・⏳空欄・根拠あり13,347ほか指示待ち)](spec_field_origins_pilot.md)
+- [仕様書試作=欄の出どころ表(12/12 問題7/8実施=状態は種3不使用・連載誌は根拠なし空欄・アニメ化は根拠なし826頁false+季節データ結線に印・12/13 レーベル推定/仮の2000年=根拠の取れた頁から是正(日付62・連載誌1,529+種3復帰121+空欄6,565埋め・作者記事/雑誌の記事を根拠に追加)・⏳保留/食い違い1,043ほか指示待ち)](spec_field_origins_pilot.md)
 - [★新装版/完全版が別頁に割れる型=12/11 20頁是正(NDL手元で三国志決定版/ODESSEYも)・#39新設・是正はextra-editions](reissue_page_split_2026_12_11.md)
 - [⏳12/11日次の持ち越し(NDL429で見送り3工程・新作保留7・魔王さまslug)+反映git add失敗の罠](daily_2026_12_11_carryover.md)
 - [⏳ISBN無し同題本が別作者の頁に貼り付く型=12/11 64頁是正・真田十勇士/姫は主版も是正・藤子F大全集もpromote例外+13頁新設で是正・オバQ頁も12/12是正](noisbn_orphan_glue_2026_12_11.md)

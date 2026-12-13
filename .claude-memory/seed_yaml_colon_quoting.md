@@ -29,3 +29,8 @@ YAML seed(volumes-supplement / volume-exclude / edition-canonical 等)へ文字�
   ★**題名・NDLの書名をそのまま値にする時が一番踏む**(「題 : 副題」形式)。
 - `data/seeds/edition-overrides.json` は **`json.dumps(ensure_ascii=False, indent=1)` + 末尾改行**。indent=2 で書き戻すと全体が書式差分になり**8万行の diff**になった(中身は同じ)。
   `_volgap-apply-fill.py` は書き戻し前に元の書式と一致するか assert している = 自作の書き込みも同じ書式で。
+
+**2026-12-13 追加(同じ根の別の型)**: **キー(slug)も quote する**。magazine-corrections に `  99:` `  5080:` と書いた行が YAML で**数字**として読まれ、
+promote の `dict.get("99")` に当たらず**黙って効かなかった**(1,001頁+6,565頁の一括追記で2件)。`true/no/on/null` 型の slug も同じ。
+追記後の検証は `safe_load` が通るだけでなく **「文字列でないキー」が0** であることまで見る。反映後は「書いた件数」と「索引で変わった頁数」が合うかを必ず照合する
+(1,001 対 1,000 のずれを一度見落とした)。
