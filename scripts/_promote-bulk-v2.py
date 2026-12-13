@@ -3023,6 +3023,21 @@ _MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-li
 def _load_magazine_strong_evidence() -> dict:
     out: dict = {}
     d = ROOT / "data" / "seeds" / "magazine-evidence"
+    # ★2026-12-13: 台帳の hits は記録した日の別名表で引いた値のまま(「?YOU」= 当時マスタに無かった)。
+    #   一覧表(_magazine-ledger.py build)は clean_hits で今の別名表に引き直していたが、promote は古い「?」のまま読んでいた
+    #   = 後から誌や別名を足しても頁に効かなかった(とんがり帽子のアトリエ=月刊モーニングtwo 等)。同じ関数で引き直す。
+    _clean = None
+    _path0 = list(sys.path)   # 台帳の道具は読み込み時に scripts/magazine-verify を sys.path へ足す = 後の import を横取りさせない
+    try:
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location("_magledger_for_promote", ROOT / "scripts" / "_magazine-ledger.py")
+        _mlm = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(_mlm)
+        _clean = _mlm.clean_hits
+    except Exception as _e:
+        print(f"  ! 連載誌の根拠台帳: 別名表を読めない({_e})= 記録どおりの値で読む", file=sys.stderr)
+    finally:
+        sys.path[:] = _path0
     for src in _MAG_STRONG_SOURCES:
         p = d / f"{src}.jsonl"
         if not p.exists():
@@ -3035,7 +3050,13 @@ def _load_magazine_strong_evidence() -> dict:
                     continue
                 if not r.get("slug"):
                     continue
-                for h in r.get("hits") or []:
+                _hs = r.get("hits") or []
+                if _clean and any(str(h.get("mag") or "").startswith("?") for h in _hs):
+                    try:
+                        _hs = _clean([dict(h) for h in _hs if h.get("mag")])
+                    except Exception:
+                        pass
+                for h in _hs:
                     m = h.get("mag")
                     if m and not str(m).startswith("?"):
                         out.setdefault(r["slug"], set()).add(m)

@@ -2023,3 +2023,32 @@ zokan-flowers:
   name: '増刊flowers'
   publisher: 'shogakukan'
   demographic: josei
+# ★2026-12-13 根拠台帳(Wikipedia 作品記事)に出てくるのにマスタに無かった誌(レーベル推定の誌名が出ていた頁の是正用)
+you:
+  name: 'YOU'
+  publisher: 'shueisha'
+  demographic: josei
+yanmaga-web:
+  name: 'ヤンマガWeb'
+  publisher: 'kodansha'
+  demographic: seinen
+moba-man:
+  name: 'モバMAN'
+  publisher: 'shogakukan'
+  demographic: seinen
+manga-mee:
+  name: 'マンガMee'
+  publisher: 'shueisha'
+  demographic: shoujo
+ciao-plus:
+  name: 'ちゃおプラス'
+  publisher: 'shogakukan'
+  demographic: shoujo
+jump-giga:
+  name: 'ジャンプGIGA'
+  publisher: 'shueisha'
+  demographic: shounen
+dash-x-comic-web:
+  name: '水曜日はまったりダッシュエックスコミック'
+  publisher: 'shueisha'
+  demographic: seinen
