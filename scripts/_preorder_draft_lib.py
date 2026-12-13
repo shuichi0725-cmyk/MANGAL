@@ -188,9 +188,35 @@ def new_work_hold_reason(rec):
     return None
 
 
+_BONUS_PREFIX = re.compile(r"^【楽天ブックス限定(?:デジタル)?特典】[\s　]*")
+
+
+def _strip_trailing_paren(t):
+    """末尾の括弧ひと組(入れ子ごと)を落とす。末尾が ) でなければそのまま。"""
+    t = t.rstrip()
+    if not t.endswith(")"):
+        return t
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] == ")":
+            depth += 1
+        elif t[i] == "(":
+            depth -= 1
+            if depth == 0:
+                return t[:i].rstrip() or t
+    return t
+
+
 def clean_title(title):
     """→ (base, subtitle, provisional). provisional=True なら (仮)=hold対象。"""
     t = unicodedata.normalize("NFKC", str(title or "")).strip()
+    # ★楽天の限定特典つき商品の題(2026-12-14 実踏: 「【楽天ブックス限定デジタル特典】国際線外資系CA、 カフェ店長になる
+    #   (描きおろし画像データ(限定動画QRコードつき))」がそのまま題になった)。本体は普通のISBNの本=題だけ戻す:
+    #   先頭の【楽天ブックス限定(デジタル)特典】・末尾の特典の説明(入れ子の括弧ごと)・読点のあとの空白を落とす。
+    #   この前置きの付いた題だけに効かせる(楽天累積9,711題で 978/979 始まりは4題)。
+    if _BONUS_PREFIX.match(t):
+        t = _strip_trailing_paren(_BONUS_PREFIX.sub("", t))
+        t = re.sub(r"(?<=[、。])[\s　]+", "", t)
     prov = bool(_PROV.search(t))
     t = _PROV.sub("", t).strip()
     # ★最終巻の印「(完)」は題ではない(2026-10-13 スクウェア・エニックスの楽天題「…（2）(完)」「…下巻(完)」)。
