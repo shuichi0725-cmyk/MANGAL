@@ -3017,7 +3017,9 @@ _MAG_CORR = _load_magazine_corrections()
 #   強い根拠 = MADB 初出欄 / MADB 目次 / Wikipedia(作品記事・掲載作品一覧)/ 人の裁定。楽天説明文は弱い根拠なので数えない
 #   (台帳の「根拠なし・楽天だけ一致」と同じ線引き)。根拠のある頁で種3の誌名の当たりは約5割だった(1,194 対 1,003)。
 #   根拠が後から見つかれば(台帳の sweep)次の promote で自動的に出る。キー = 台帳の slug(=公開slug)。
-_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual")
+#   ★2026-12-13: Wikipedia 作者記事の作品一覧(wiki-author)を追加。強い根拠のある 5,607頁で初出誌の一致 94.6%
+#   (読み方は _magazine-ledger.py author_article_hits。種3と作者記事の2つが同じ誌を言う時に種3を使う=64頁で戻る)。
+_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual", "wiki-author")
 
 
 def _load_magazine_strong_evidence() -> dict:

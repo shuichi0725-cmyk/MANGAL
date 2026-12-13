@@ -16,6 +16,7 @@
   python scripts/_magazine-ledger.py sweep-rakuten   # 楽天の商品説明(手元 .cache/rakuten-isbn-delta.jsonl)
   python scripts/_magazine-ledger.py sweep-wiki-local          # Wikipedia 作品記事: 手元に在る本文だけで判定(ネットに出ない)
   python scripts/_magazine-ledger.py sweep-wiki-dump           # ★本命: 手元の本文ダンプ(scripts/_wiki_local.py が C: に置く)で全頁を判定。 API は使わない(15回ほどで429)
+  python scripts/_magazine-ledger.py sweep-wiki-author         # Wikipedia 作者記事の作品一覧(手元の本文ダンプ。 2026-12-13)
   python scripts/_magazine-ledger.py import-legacy   # 2026-11-04 までの Wikipedia 照合 / 上書きの根拠を取り込む(1回だけ)
   python scripts/_magazine-ledger.py build           # 一覧表 + 集計
 NDL は連載誌を持たない(2026-11-04 実測: MADB 内の NDL 由来 29,398 冊で初出 0 / live 5 冊も type:book だけ)= ソースにしない。
@@ -36,6 +37,7 @@ SOURCES = [  # (key, 表の列名, 強い根拠か)
     ("wiki-list", "Wiki一覧", True),
     ("wiki-article", "Wiki記事", True),
     ("manual", "人の裁定", True),
+    ("wiki-author", "Wiki作者記事", True),  # 2026-12-13: 強い根拠のある5,607頁で初出誌の一致 94.6%
     ("rakuten-caption", "楽天説明", False),   # 弱い = 作者の前作の誌を書いている説明が混ざる
 ]
 SWEEP = {"madb-shoshutsu", "madb-mokuji", "rakuten-caption"}
@@ -720,6 +722,160 @@ def sweep_wiki_dump():
     print(f"  掲載誌あり {c['hit']:,} / 記事はあるが掲載誌なし・欄が合わない {c['none']:,} / 漫画の記事なし {c['absent']:,}")
 
 
+# ---------------------------------------------------------------- sweep: Wikipedia 作者記事の作品一覧(2026-12-13)
+# ★作品記事が無い小さな作品でも、作者(作画者)の記事の作品一覧に「『題』(1985年 - 1986年、『週刊マーガレット』)」の形で
+#   誌名が書いてあることが多い。 作品記事・連載作品一覧で拾えなかった頁(レーベル推定 7,249頁)の 28% に当たる(12/13 測定)。
+#   読み方: ①一覧の行(* # |)で題の直後の括弧/表の次の2欄 → ②本文の行で題の前後40字に「連載/掲載/発表」がある時だけその範囲。
+#   [[記事名|表示]] は記事名が誌として引ければ記事名で読む(「[[マーガレット (雑誌)|週刊マーガレット]]」型)。
+#   ★レーベル名(〜コミックス・文庫)は誌として数えない(レーベル推定と同じことしか言えない)。
+_AU_LABEL = re.compile(r"コミックス|コミック文庫|文庫|COMICS|Comics|comics|KC$|レーベル|叢書|ノベルス")
+_AU_BOUND_L = set("『「*#| 　'\"(（、,・:：/／>]")
+_AU_BOUND_R = set("』」）)（( 　、,，・:：/／'\"[<|")
+
+
+def _au_clean(ln):
+    def lk(m):
+        tgt, disp = m.group(1), m.group(2)
+        k = resolve(tgt)
+        return tgt if k and not k.startswith("?") else disp
+    ln = re.sub(r"<ref[^>]*/>", "", ln)
+    ln = re.sub(r"<ref[^>]*>.*?</ref>", "", ln)
+    ln = re.sub(r"\{\{[^{}]*\}\}", "", ln)
+    ln = re.sub(r"\[\[([^\]|]*)\|([^\]]*)\]\]", lk, ln)
+    ln = re.sub(r"\[\[([^\]]*)\]\]", r"\1", ln)
+    return re.sub(r"'{2,}", "", ln)
+
+
+def _au_segment(after, is_table):
+    a = after.lstrip("」』\"” 　")
+    if a[:1] in "（(":
+        depth, out = 0, []
+        for ch in a:
+            if ch in "（(":
+                depth += 1
+            elif ch in "）)":
+                depth -= 1
+                if depth == 0:
+                    break
+            out.append(ch)
+        return "".join(out)[1:]
+    if is_table:
+        return " ".join(a.split("||")[1:3])
+    return a[:30]
+
+
+def _au_mags(seg):
+    """→ [(key, 原表記)](書かれた順・重複なし)。 引けない誌名・レーベル名は数えない。"""
+    seg = re.sub(r"[・･]\s*(コミックス|コミック文庫|文庫|COMICS|Comics)", r"", seg)   # 「ヤングジャンプ・コミックス」= レーベル(誌として読まない)
+    cands = re.findall(r"『([^』]+)』", seg) + re.findall(r"「([^」]+)」", seg)
+    cands += [re.sub(r"[0-9０-９]{2,4}年.*$", "", x).strip() for x in re.split(r"[、,，/／・\s→]", seg)]
+    out = []
+    for c in cands:
+        c = c.strip().strip("『』「」（）()[]［］-‐－–—:：　 ")
+        if len(c) < 2 or _AU_LABEL.search(c):
+            continue
+        k = resolve(c)
+        if k and not k.startswith("?") and all(k != o[0] for o in out):
+            out.append((k, c))
+    return out
+
+
+def _au_find(c, v):
+    """題 v が行 c の中に「題として」現れる位置(前後が題の続きでない)。 無ければ -1。"""
+    i = c.find(v)
+    while i >= 0:
+        lb = i == 0 or c[i - 1] in _AU_BOUND_L
+        j = i + len(v)
+        rb = j >= len(c) or c[j] in _AU_BOUND_R
+        if lb and rb:
+            return i
+        i = c.find(v, i + 1)
+    return -1
+
+
+def author_article_hits(W, title, names, cache):
+    """作者記事(names の順)から題の連載誌を読む → (hits, ref)。 hits の先頭が初出、 2つ目以降は sub。"""
+    variants = [title, re.sub(r"[\s　]", "", title)]
+    head = re.split(r"[\s　~〜～\-‐－:：]", title)[0]
+    if len(head) >= 3:
+        variants.append(head)
+    variants = [v for v in dict.fromkeys(variants) if len(v) >= 2]
+    had = False
+    for nm in names:
+        if nm not in cache:
+            g = None
+            for cand in (nm, nm.replace(" ", "").replace("　", ""), nm + " (漫画家)", nm.replace(" ", "") + " (漫画家)"):
+                x = W.get(cand)
+                if x and not DISAMBIG.search(x[1]):
+                    g = x
+                    break
+            cache[nm] = (g[0], [(ln, _au_clean(ln)) for ln in g[1].splitlines()]) if g else None
+        art = cache[nm]
+        if not art:
+            continue
+        had = True
+        for strict in (True, False):
+            for raw, c in art[1]:
+                if strict and not raw.startswith(("*", "#", "|")):
+                    continue
+                for v in variants:
+                    if not strict and len(v) < 3:
+                        continue
+                    pos = _au_find(c, v)
+                    if pos < 0:
+                        continue
+                    seg = _au_segment(c[pos + len(v):], c.startswith("|"))
+                    how = "一覧" if strict else "本文"
+                    # 本文の行は「題の直後の括弧」だけ(直後30字は別の作品の誌を拾う=名無しは一体誰でしょう?)
+                    ms = _au_mags(seg) if strict or c[pos + len(v):].lstrip("」』\"” 　")[:1] in "（(" else []
+                    if not ms and not strict:
+                        # ★本文は「題と同じ文」に誌名と連載/掲載/発表があり、ほかの作品名(『』「」)が混じらない時だけ
+                        #   (12/13: 「2016年、『サンデーうぇぶり』にて『ぼっち博士…』の原作を担当」を別の作品の題で拾った)
+                        a0 = c.rfind("。", 0, pos) + 1
+                        b0 = c.find("。", pos + len(v))
+                        sent = c[a0: b0 if b0 >= 0 else len(c)]
+                        if re.search(r"連載|掲載|発表", sent):
+                            ms = _au_mags(sent)
+                            others = [x for x in re.findall(r"『([^』]+)』", sent)
+                                      if x not in variants and not (resolve(x) and not resolve(x).startswith("?"))
+                                      and not any(x.startswith(vv) or vv.startswith(x) for vv in variants)]
+                            # 文に誌が2つ以上(「『りぼん』での活動を終えた後『マーガレット』で…」=東京ANGELS)・再掲載は読まない
+                            if others or len(ms) != 1 or re.search(r"再掲載|再録|再掲", sent):
+                                ms = []
+                            seg = sent
+                    if ms and re.search(r"試し読み|試読|先行公開|先行配信", seg):
+                        ms = []                        # 連載誌ではない(miroirs=少年ジャンプ+で試し読み公開)
+                    if ms:
+                        ref = f"{art[0]}({how}): {seg.strip()[:100]}"
+                        return [{"mag": k, "raw": r, "n": 1, "ref": ref, "how": how, **({"sub": True} if i else {})}
+                                for i, (k, r) in enumerate(ms)], ref
+    return [], ("作者記事に題はあるが誌名なし/題なし" if had else "作者記事なし")
+
+
+def sweep_wiki_author():
+    """全頁: 作画者(無ければ原作者)の Wikipedia 記事の作品一覧から連載誌を読む(手元の本文ダンプ・ネットに出ない)。"""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import _wiki_local as W
+    if not W.dump_date():
+        sys.exit("★手元の Wikipedia ダンプが無い = python scripts/_wiki_local.py update を先に")
+    pages = load_pages()
+    _, roles = page_files()
+    rows, cache, c = {}, {}, Counter()
+    for i, (slug, p) in enumerate(sorted(pages.items()), 1):
+        ppl = roles.get(slug) or [[n, ""] for n in p["names"]]
+        names = [n for n, r in ppl if r in ("artist", "writer_artist", "")] + [n for n, r in ppl if r not in ("artist", "writer_artist", "")]
+        names = [n for n in dict.fromkeys(names) if n][:3]
+        hits, ref = author_article_hits(W, p["title"], names, cache) if p["title"] else ([], "")
+        rows[slug] = hits
+        c["誌あり" if hits else ref] += 1
+        if i % 5000 == 0:
+            print(f"  {i:,}/{len(pages):,} {dict(c)}", flush=True)
+    write_sweep("wiki-author", {"source": "wiki-author", "checked_at": TODAY, "data_as_of": f"ja.wikipedia 本文ダンプ {W.dump_date()}",
+                                "method": "作画者(無ければ原作者)の記事の作品一覧の行で題の直後の括弧/表の欄、または本文で題の前後40字(連載/掲載/発表)の誌名。レーベル名は数えない",
+                                "via": "sweep-wiki-author"}, rows)
+    print(f"  {dict(c)}")
+
+
 # ---------------------------------------------------------------- 11/4 までの結果の取り込み(1回だけ)
 WIKI_LIST = {"wsj-list": ("weekly-shonen-jump", "週刊少年ジャンプ連載作品の一覧"),
              "wsm-list": ("weekly-shonen-magazine", "週刊少年マガジン連載作品の一覧"),
@@ -930,5 +1086,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if AMBIG and cmd != "build":
         print("  ※2誌に当たる書き方(使わない):", AMBIG)
-    {"sweep-madb": sweep_madb, "sweep-rakuten": sweep_rakuten, "sweep-wiki-local": sweep_wiki_local, "sweep-wiki-dump": sweep_wiki_dump,
+    {"sweep-madb": sweep_madb, "sweep-rakuten": sweep_rakuten, "sweep-wiki-local": sweep_wiki_local, "sweep-wiki-dump": sweep_wiki_dump, "sweep-wiki-author": sweep_wiki_author,
      "import-legacy": import_legacy, "build": build}.get(cmd, lambda: sys.exit(__doc__))()
