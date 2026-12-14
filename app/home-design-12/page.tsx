@@ -100,9 +100,7 @@ export default function Design12() {
       {/* ここから下は案11と完全同一(コーナー順・データ・リンク不変) */}
       {/* ★Amazon セールバナー(2026-11-24・期限で自動消滅・SaleBanner の SALE を差し替えて使い回す) */}
       <SaleBanner className="mt-4" />
-      <AnimeSeasonCorner />
-      <DailyFeatureCorner />
-
+      {/* ★2026-12-14 ユーザ指示: 新刊 → アニメ化 → 特集 の順(旧 = アニメ化 → 特集 → 新刊) */}
       <section className="mt-4 px-4">
         <Tile className="p-3.5">
           <div className="flex items-baseline justify-between">
@@ -121,6 +119,9 @@ export default function Design12() {
           />
         </Tile>
       </section>
+
+      <AnimeSeasonCorner />
+      <DailyFeatureCorner />
 
       {/* ★2026-09-14 ユーザ指示: カレンダー(CalendarView)と タイムマシン(TimeMachine)を
           PC/スマホとも完全撤去。ホームは1つのレスポンシブ実装なので両方から消える。
