@@ -82,7 +82,8 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
         const label = `${Number(ym.slice(5))}/${hit.n}発売`;
         setDayLabel(hit.n === day ? `きょう ${label}` : label);
         setPicks(
-          shuffle(hit.items.slice()).slice(0, SHOW).map((it) => ({
+          // ★2026-12-15 ユーザ指示: 発売日の分は**全部**出す(旧 = ランダム12冊)。横スクロールの見た目は不変・書影は next/image の遅延読み込み
+          shuffle(hit.items.slice()).map((it) => ({
             slug: it[0],
             title: it[2],
             authors: it[5] ?? "",
