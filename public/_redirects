@@ -2,14 +2,6 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
-/manga/13-nichi-niha-hana-wo-kazatte /manga/13-nichi-niha-hana-o-kazatte 301
-/manga/20seiki-20-yonen /manga/20seiki-20-younen 301
-/manga/keroro-gunso /manga/keroro-gunsou 301
-/manga/nijiiro-no-trotsky-1992 /manga/nijiiro-no-trotsky 301
-/manga/nijiironotorokkii /manga/nijiiro-no-trotsky 301
-/manga/obake-no-qtaro /manga/obake-no-qtarou 301
-/manga/obake-no-qtaro-2009 /manga/obake-no-qtarou 301
-/manga/tomodachi-no-imoto-ga-ore-ni-dake-uzai /manga/tomodachi-no-imouto-ga-ore-ni-dake-uzai 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -101,6 +93,7 @@
 /manga/13-dogs /manga/13dogs 301
 /manga/13-gakko-kaidan /manga/13-gakkou-kaidan 301
 /manga/13-game /manga/13game 301
+/manga/13-nichi-niha-hana-wo-kazatte /manga/13-nichi-niha-hana-o-kazatte 301
 /manga/130senchi-no-dandi /manga/130senchi-no-dandy 301
 /manga/13gatsu-no-yurei /manga/13gatsu-no-yuurei 301
 /manga/13go-hasshinseyo /manga/13gou-hasshinseyo 301
@@ -197,6 +190,7 @@
 /manga/202-nigoyojin /manga/202-nigoyoujin 301
 /manga/203goshitsu-no-jinkosan /manga/203goushitsu-no-jinkosan 301
 /manga/2050-raishisu-2050 /manga/crisis-2050 301
+/manga/20seiki-20-yonen /manga/20seiki-20-younen 301
 /manga/21-rudo-rasshu-21 /manga/21-rudo-rush-21 301
 /manga/21-seiki-shonen /manga/21-seiki-shounen 301
 /manga/21seiki-21-ga-taisho-serekushon /manga/21seiki-21-ga-taishou-selection 301
@@ -12544,6 +12538,7 @@
 /manga/keppeki-shonen-kanzen-sobi /manga/keppeki-shounen-kanzen-soubi 301
 /manga/kero-chan-biyori /manga/kero-chan-hiyori 301
 /manga/kerokero-chaimu /manga/kerokero-chime 301
+/manga/keroro-gunso /manga/keroro-gunsou 301
 /manga/kesaran-nanigashi-to-supuya-san /manga/kesaran-nanigashi-to-suupuya-san 301
 /manga/keseran-oji-ni-koi-shiteru /manga/keseran-ouji-ni-koi-shiteru 301
 /manga/keseran-pasaran-romansu-no-izumi /manga/keseran-pasaran-romance-no-izumi 301
@@ -18994,12 +18989,14 @@
 /manga/nijiiro-dandi /manga/nijiiro-dandy 301
 /manga/nijiiro-days-uchiuchi-2010 /manga/nijiiro-days-uchiuchi 301
 /manga/nijiiro-geemu-maker /manga/nijiiro-game-maker 301
+/manga/nijiiro-no-trotsky-1992 /manga/nijiiro-no-trotsky 301
 /manga/nijiiro-raamen /manga/nijiiro-ramen 301
 /manga/nijiiro-sukuranburu /manga/nijiiro-scramble 301
 /manga/nijiiro-tantei-koharu-chenji /manga/nijiiro-tantei-koharu-change 301
 /manga/nijiiro-taun /manga/nijiiro-town 301
 /manga/nijiiro-togarashi /manga/nijiiro-tougarashi 301
 /manga/nijiiro-zenereeshon /manga/nijiiro-generation 301
+/manga/nijiironotorokkii /manga/nijiiro-no-trotsky 301
 /manga/nijiko-rarabai /manga/nijiko-lullaby 301
 /manga/nijikoshi-iincho /manga/nijikoshi-iinchou 301
 /manga/nijino-sanchi-no-howaito-suwan /manga/nijino-san-no-white-swan 301
@@ -19514,6 +19511,8 @@
 /manga/obake-apaato /manga/obake-apartment 301
 /manga/obake-michi-za-endo /manga/obake-michi-za-end 301
 /manga/obake-no-mura-chan /manga/obake-no-muura-chan 301
+/manga/obake-no-qtaro /manga/obake-no-qtarou 301
+/manga/obake-no-qtaro-2009 /manga/obake-no-qtarou 301
 /manga/obake-resutoran /manga/obake-restaurant 301
 /manga/obake-uchu-daisenso /manga/obake-uchuu-daisensou 301
 /manga/obake-yakyu-chiimu /manga/obake-yakyuu-team 301
@@ -28379,6 +28378,7 @@
 /manga/tomodachi-gokko-yamada-2016 /manga/tomodachi-gokko-yamada 301
 /manga/tomodachi-ijo /manga/tomodachi-ijou 301
 /manga/tomodachi-ijo-koibito-miman /manga/tomodachi-ijou-koibito-miman 301
+/manga/tomodachi-no-imoto-ga-ore-ni-dake-uzai /manga/tomodachi-no-imouto-ga-ore-ni-dake-uzai 301
 /manga/tomodachi-o-tsukuro /manga/tomodachi-o-tsukurou 301
 /manga/tomodachi-pazuru /manga/tomodachi-puzzle 301
 /manga/tomodachi-rain /manga/tomodachi-line 301
