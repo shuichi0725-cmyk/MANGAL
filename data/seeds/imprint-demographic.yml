@@ -4582,3 +4582,16 @@ realign:
   hoshi-yomi-hime-wa-karigurashi-sanshoku-hirune-inbou-tsuki: josei  # 旧 空 根拠 レーベル=女性
   ma-houritsu-gakkou-no-reijin-shitsuji: josei  # 旧 空 根拠 レーベル=女性
   shitasaki-ni-amagami: josei  # 旧 空 根拠 レーベル=女性
+# ★2026-12-15 人の裁定で確定(②): 男性向けレーベルだが少年誌連載なので少年のまま(2026-11-27 ユーザ裁定)。realign に値を書く = 一覧に二度と出ない
+  hisshou-dungeon-unei-houhou: shounen  # 月刊少年シリウス連載
+  hazure-hantei-kara-hajimatta-cheat-majutsushi-seikatsu: shounen  # マンガUP!連載
+# ★2026-12-15 確かさA(_demographic-worklist.py --seed-a): 裏付けのある根拠だけで決まり食い違いなし
+  bokura-wa-minna: shoujo  # 旧 shounen 根拠 連載誌=少女
+  futari-no-derby-sasaki-2017: shounen  # 旧 seinen 根拠 連載誌=少年
+  houkago-kagura-vibes: shounen  # 旧 seinen 根拠 連載誌=少年
+  kuronosu: shounen  # 旧 shoujo 根拠 連載誌=少年
+  monogatari-no-kuromaku-ni-tensei-shite: shounen  # 旧 josei 根拠 連載誌=少年
+  sai-ren: seinen  # 旧 shoujo 根拠 連載誌=青年
+  saigo-no-negai-ni-tsuki-ga-naku: shounen  # 旧 shoujo 根拠 連載誌=少年
+  shikabanegatana: shounen  # 旧 seinen 根拠 連載誌=少年
+  yuuryou-bukken-mou-dame-sou: shounen  # 旧 seinen 根拠 連載誌=少年

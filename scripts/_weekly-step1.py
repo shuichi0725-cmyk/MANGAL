@@ -16,6 +16,7 @@
     promote --only-file を自動連鎖(差し替え書影を頁へ反映してから索引を焼く)
   - cover-unreflected: 終了後 .cache/cover-unreflected-slugs.txt が非空なら同じく promote を自動連鎖
   - completion-released: 承認済みの完結候補のうち最終巻が発売された分を適用 → 非空なら promote を自動連鎖
+  - demographic-worklist: 対象読者の確かさAを seed realign へ自動追記 → 非空なら promote を自動連鎖(2026-12-15)
 """
 from __future__ import annotations
 import argparse
@@ -85,8 +86,8 @@ STEPS = [
     #   適用は「反映して」のGOの後(seed realign へ追記 → reflect)。日次で作った新頁もここで自動的に一覧に載る。
     ("magazine-ledger",   ["_magazine-ledger.py", "build"],
      "連載誌の根拠台帳の表を焼き直す(~20秒・読み取り専用)"),
-    ("demographic-worklist", ["_demographic-worklist.py"],
-     "対象読者の調査一覧+確かさA/B(~1分・読み取り専用。docs/production-diagnostics/demographic-worklist*.)"),
+    ("demographic-worklist", ["_demographic-worklist.py", "--seed-a", "--auto"],
+     "対象読者の調査一覧+確かさA/B(~1分)。★確かさAは seed realign へ自動追記→非空なら promote 自動連鎖(2026-12-15 ユーザ裁定・300頁超は書かない)"),
     ("masters-json",      ["gen-masters-json.ts"],
      "左レール用マスタJSON(publishers+magazines 48.6KB を全頁RSCから外す受け皿。★2026-09-09新設)"),
     ("list-index",        ["_build-list-index.py", "data/manga.v2", "data"],
@@ -213,6 +214,14 @@ def main() -> None:
                 run_step("completion-released-promote",
                          ["_promote-bulk-v2.py", "--only-file", str(rel)])
                 print(f"  (発売された最終巻で完結にした {len(slugs)} 頁を再生成)")
+        if name == "demographic-worklist":
+            # ★対象読者の確かさAの自動適用(2026-12-15 ユーザ裁定)。空の --only-file で promote を呼ばない(空--only=全消し事故の型)
+            dsa = ROOT / ".cache" / "demographic-seed-a.txt"
+            slugs = [l for l in dsa.read_text(encoding="utf-8").splitlines() if l.strip()] if dsa.exists() else []
+            if slugs:
+                run_step("demographic-seed-a-promote",
+                         ["_promote-bulk-v2.py", "--only-file", str(dsa)])
+                print(f"  (対象読者 確かさA {len(slugs)} 頁を seed に書いて再生成)")
 
     print(f"\n{'=' * 70}\n✓ 手順1 完了。次: 生成物commit+push → art-books昇格diff確認 → "
           f"python scripts/_weekly-preflight.py --fix")

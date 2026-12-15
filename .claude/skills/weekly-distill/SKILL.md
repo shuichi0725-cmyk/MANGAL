@@ -225,10 +225,11 @@ python scripts/_weekly-record.py      # finalize の後に1回。ログを .cach
 
 ### 7. 報告
 工程表(ビルド頁数/PUT数/疎通結果)で完了報告。異常は隠さずそのまま。
-- ★対象読者(2026-11-27 ユーザ裁定「たして」): step1 の `demographic-worklist` が出す **「確かさA(食い違い+空)= N 頁」** を報告に1行入れる。
-  N>0 なら「適用しますか」と聞くだけ(週次の中では適用しない)。GO後 = `python scripts/_demographic-worklist.py --seed-a`
-  → `.cache/demographic-seed-a.txt` を400頁ずつ `_reflect-targeted.py --only` で反映(次の週次で本番へ)。
-  B(連載誌の裏付けなし)・根拠なしは埋めない。経緯=記憶 t0_holes_are_intentional_empties。
+- ★対象読者(2026-12-15 ユーザ裁定「①②お願い」で**自動化**): step1 の `demographic-worklist` が `--seed-a --auto` で
+  確かさA(裏付けのある根拠だけで決まり食い違いなし)を seed realign へ自動追記し、`demographic-seed-a-promote` が頁を再生成する(GOは聞かない)。
+  報告には「対象読者 確かさA を自動で直した: N 頁」を1行。★**300頁を超えた週は自動で書かない**(根拠側=連載誌台帳/レーベル表の変化か異常)
+  → log の「★確かさA … 自動適用しない」を見たら中身を確かめてユーザに聞く → GO後 `python scripts/_demographic-worklist.py --seed-a`(上限なし)→ 400頁ずつ反映。
+  人が裁定した頁(少年誌連載なので少年のまま 等)は realign に値を書く = 一覧に二度と出ない。B(連載誌の裏付けなし)・根拠なしは埋めない。経緯=記憶 t0_holes_are_intentional_empties。
 
 ## ★成功判定 (= 完了主張の前にこの数字を全部言えること)
 - preflight exit 0 / out/manga ≈ **132k files**(≥120kがfinalize下限) / R2 PUT数(全量=レイアウト週・少数=データ週)
