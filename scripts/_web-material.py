@@ -20,7 +20,7 @@
     runs.jsonl          … 流した記録(いつ・何作・失敗)
 ★集めるのは _element-harvest.py auto(Haiku が開く頁と採る段落を番号で指すだけ。 文面は道具が原文から切り出す)。
   要素・ジャンルは付けない。 付与は後で器から(_element-assign.py)。
-★順番 = 巻数5以上・見える要素3以下の頁を巻数の多い順(ユーザ指示 2026-10-29「巻数の多いものから」)。
+★順番 = 巻数4以上(2026-12-17〜・旧5以上)・見える要素3以下の頁を巻数の多い順(ユーザ指示 2026-10-29「巻数の多いものから」)。
 ★流し方の罠(2026-10-29 実踏): 子の標準入力は切る(DEVNULL。 継ぐと claude -p が固まる)/ 1作15分で打ち切り / 3作続けて失敗したら止める。
 """
 import argparse, datetime, glob, importlib.util, json, os, shutil, subprocess, sys, time
@@ -34,7 +34,7 @@ RUNS = os.path.join(HOME, "runs.jsonl")
 MODEL = "claude-haiku-5-5"
 VERSION = "w0.1"
 STEP_TIMEOUT = 900
-MIN_VOLS, MAX_ELEMS = 5, 3
+MIN_VOLS, MAX_ELEMS = 4, 3  # ★2026-12-17 ユーザ指示「範囲を4巻だけ広げて・3巻以下は今のまま」(旧 5)
 JUDGE_MODEL = "claude-haiku-5-5"  # ★2026-10-30 ユーザ裁定「Aでいく」= 付与案は Haiku(20作の比べ: Sonnet の1/8の費用・語は多いが芯の付けすぎ → 付与 v0.21 で決まりを補強)
 JUDGE_LEDGER = os.path.join(WORK, "assign-ledger.jsonl")  # _element-assign.py が EH_ROOT=WORK の時に書く台帳
 
@@ -100,7 +100,7 @@ def put(stem, title, rec):
 
 
 def targets():
-    """巻数5以上・見える要素3以下の頁を、巻数の多い順(同数は stem 順)。 索引 = 本番の一覧索引。"""
+    """巻数4以上・見える要素3以下の頁を、巻数の多い順(同数は stem 順)。 索引 = 本番の一覧索引。"""
     with open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8") as f:
         d = json.load(f)
     I = {k: i for i, k in enumerate(d["f"])}

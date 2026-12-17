@@ -23,12 +23,20 @@ RE_NUM = re.compile(r'^\s+- number: (\d+)')
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--min-vols', type=int, default=2)
+ap.add_argument('--max-vols', type=int, default=0, help='0=上限なし。4巻だけの層 = --min-vols 4 --max-vols 4(2026-12-17 ユーザ指示「4巻だけ広げて・3巻以下は今のまま」)')
+ap.add_argument('--skip-held', action='store_true', help='enrich-hold.tsv に理由付きで保留済みの頁を出さない(周回で調べ直さない)')
 ap.add_argument('--since', type=int, default=0)
 ap.add_argument('--until', type=int, default=0, help='basis の年が YYYY 以下(=それ以前の作品だけ)')
 ap.add_argument('--basis', choices=['first', 'latest', 'any'], default='first')
 ap.add_argument('--missing', choices=['both', 'any'], default='both')
 ap.add_argument('-o', '--out', default=os.path.join(ROOT, '.cache', 'enrich-backlog.tsv'))
 a = ap.parse_args()
+HELD = set()
+if a.skip_held:
+    _hp = os.path.join(ROOT, 'docs', 'production-diagnostics', 'enrich-hold.tsv')
+    if os.path.exists(_hp):
+        for _l in io.open(_hp, encoding='utf-8'):
+            HELD.add(_l.split('	', 1)[0].strip())
 
 rows = []
 for fn in sorted(os.listdir(SRC)):
@@ -71,7 +79,7 @@ for fn in sorted(os.listdir(SRC)):
                 genres.append(line[2:].strip())
             elif line and not line.startswith(' '):
                 in_gen = False
-    if len(nums) < a.min_vols or not dates:
+    if len(nums) < a.min_vols or (a.max_vols and len(nums) > a.max_vols) or not dates or fn[:-4] in HELD:
         continue
     first, latest = min(dates), max(dates)
     yf, yl = int(first[:4]), int(latest[:4])
