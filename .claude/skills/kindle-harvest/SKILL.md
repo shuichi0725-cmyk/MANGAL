@@ -44,6 +44,24 @@ touch .cache/kindle-asin/harvest/STOP
 - 順番は決まった種で混ぜた順(人気順ではない)。`done.txt` に済んだ頁を書くので、止めても次は続きから。
 - 速さの目安: 12秒/回 = 1日 最大約7,200回。実際の枠(TPD)は売上で上下し、超えると429で止まる(11/25 観察=直近24時間5,193回でも429が出た)。
 
+## ★keywords 取り直し (= 2026-12-20 追加。1巡目のあと)
+
+1巡目の title 指定検索は**毎日一定で28%が NoResults**(時間帯の偏りなし=規制ではない・API の癖)。keywords 指定なら出る
+(KAPPEI 若杉公徳= title 0件 → keywords 4件)。title 検索が全部0件だった頁だけを keywords で取り直す。
+トリガー = 「Kindle取り直して」「Kindle取り直し続けて」(止める=「Kindle収穫止めて」と同じ STOP 札)。★ユーザの GO なしに始めない。
+
+```
+# 対象を作る(API は呼ばない・生応答を1回なめる ~数分)。12,029頁(2026-12-20)
+python scripts/_kindle-asin-harvest.py kw-targets
+# 回す(background・続きから。間隔12秒・二重起動ガード・200以外で即停止は harvest と同じ)
+python scripts/_kindle-asin-harvest.py harvest-kw >> .cache/kindle-asin/harvest/run-kw-$(date +%Y%m%d%H%M).log 2>&1
+# 現在地(status の最後の行に「keywords 取り直し: 対象/済/残」)
+python scripts/_kindle-asin-harvest.py status
+```
+- 1頁1検索(題+作者の keywords)。結果が10件で題の合う物が続く時だけ次の頁をめくる。目安 約1.2万回 = 約40時間。
+- 結果は `candidates.jsonl` に追記(`"via": "kw"`・同じ巻は後の行が勝つ)。済みは `kw-done.txt`。生応答は kind=`kindle-search-kw`。
+- 照合(judge_page)は1巡目と同じ。照合の直し(版の一致・別頁題・題の長さ上限)は別の宿題 [[kindle_harvest_round1_audit]]。
+
 ## 出力 (= すべて `.cache/kindle-asin/harvest/`、git 外)
 
 | ファイル | 中身 |

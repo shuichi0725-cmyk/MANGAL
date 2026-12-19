@@ -25,3 +25,5 @@ metadata:
 
 **Why:** 適用前に精度を確かめないと、Kindleボタンが別の版・別の作品を開く(正確さが目的)。
 **How to apply:** 適用は安全側153,604巻から(ユーザGO後)。直す順番は ①判定の直し(版の一致・別頁題・長さ上限)を生応答で判定し直す=API不要 → ②keywords で空振り頁を取り直す(ユーザの「Kindle収穫続けて」相当のGOが要る)。[[kindle_link_browser_not_app]] [[feedback_kindle_no_scheduled_start]]
+
+**12/20 追記**: ②の道具を用意した(始めていない)= `_kindle-asin-harvest.py kw-targets`(対象12,029頁を作成済み)→ `harvest-kw`。トリガー「Kindle取り直して」(skill kindle-harvest)。

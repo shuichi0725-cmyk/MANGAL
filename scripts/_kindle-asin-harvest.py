@@ -558,18 +558,25 @@ def judge_page(pi, items):
     return out
 
 
-def search_kindle(pi, with_author):
+def search_kindle(pi, with_author, kw=False):
+    """kw=True = keywords 指定の検索(2026-12-20 追加)。 title 指定の検索は毎日一定で28%が NoResults を返す癖があり
+    (時間帯の偏りなし=規制ではない)、 keywords なら出る(KAPPEI 若杉公徳= title 0件 → keywords 4件)。"""
     items = []
     pa, nt = norm(pi["author"]), norm(pi["title"])
     for page in range(1, 11):
-        if with_author:
+        if kw:
+            q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+            if with_author:
+                q = f"{q} {pi['author']}"
+            req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
+        elif with_author:
             req = {"title": pi["title"], "author": pi["author"], "searchIndex": "KindleStore", "itemCount": 10,
                    "itemPage": page, "resources": FULL}
         else:
             q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
             req = {"title": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
         st, resp = call("searchItems", req)
-        save_raw("kindle-search" + ("" if with_author else "-titleonly"), req, st, resp, pi["src"])
+        save_raw("kindle-search" + ("-kw" if kw else "") + ("" if with_author else "-titleonly"), req, st, resp, pi["src"])
         if st != 200:
             break
         its = (resp.get("searchResult") or {}).get("items") or []
@@ -702,6 +709,91 @@ def harvest(order_seed, max_pages, kindle_only=False):
           f" 無{stat['paper_ng']} / skip{stat['skip']} / 呼出{dict(CALLS)} / 24h {_used_24h()}単位", flush=True)
 
 
+KW_TARGETS = os.path.join(HV, "kw-targets.txt")  # keywords で取り直す頁(title 検索が全部0件だった頁)
+KW_DONE = os.path.join(HV, "kw-done.txt")        # keywords で済んだ頁
+
+
+def kw_targets(order_seed):
+    """生応答(raw/*.jsonl.gz)を1回なめて、 title 検索(作者つき・題だけ)が全部0件だった頁を kw-targets.txt に書く。 API は呼ばない。
+    ★kw 検索の記録(kind=kindle-search-kw*)は数えない=取り直し後に作り直しても対象は変わらない(済みは kw-done.txt で飛ばす)。"""
+    import gzip, glob
+    hit, seen = set(), set()
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
+        for ln in gzip.open(f, "rt", encoding="utf-8"):
+            h = ln[:200]
+            if '"kind": "kindle-search' not in h or '"kind": "kindle-search-kw' in h:
+                continue
+            o = json.loads(ln)
+            s = o.get("slug")
+            if not s or o.get("status") != 200:
+                continue
+            seen.add(s)
+            if ((o.get("resp") or {}).get("searchResult") or {}).get("items"):
+                hit.add(s)
+    d = os.path.join(ROOT, "data", "manga.v2")
+    live = {f[:-4] for f in os.listdir(d) if f.endswith(".yml")}
+    tg = sorted((seen - hit) & live)
+    random.Random(order_seed).shuffle(tg)  # ★人気順にしない
+    with open(KW_TARGETS, "w", encoding="utf-8", newline="\n") as fo:
+        fo.write("\n".join(tg) + "\n")
+    print(f"title 検索した頁 {len(seen)} / うち全部0件 {len(seen - hit)} / 今ある頁に絞って {len(tg)} → {KW_TARGETS}")
+
+
+def harvest_kw(max_pages):
+    """kw-targets.txt の頁を keywords 検索で取り直す。 間隔・二重起動ガード・STOP札・200以外で即停止は harvest と同じ(call() 経由)。
+    結果は candidates.jsonl に追記(同じ巻は後の行が勝つ= status / 適用はそのまま読める)。 紙の照会はしない。"""
+    if _another_running():
+        raise SystemExit("台帳に5分以内の呼出あり = 別の収穫が走っている。二重起動しない(止めるなら STOP ファイル)")
+    if not os.path.exists(KW_TARGETS):
+        raise SystemExit("kw-targets.txt が無い。先に kw-targets を打つ(API は呼ばない)")
+    if os.path.exists(STOPF):
+        os.remove(STOPF)
+    done = set(open(KW_DONE, encoding="utf-8").read().split()) if os.path.exists(KW_DONE) else set()
+    tg = open(KW_TARGETS, encoding="utf-8").read().split()
+    todo = [s for s in tg if s not in done]
+    d = os.path.join(ROOT, "data", "manga.v2")
+    print(f"keywords 取り直し: 対象{len(tg)}頁 / 済{len(tg) - len(todo)} / 残{len(todo)} / 直近24時間 {_used_24h()} 単位", flush=True)
+    stat, n, t0 = Counter(), 0, time.time()
+    try:
+        for s in todo:
+            if max_pages and n >= max_pages:
+                break
+            if os.path.exists(STOPF):
+                print(f"[{time.strftime('%H:%M')}] STOP ファイルを見て停止", flush=True)
+                os.remove(STOPF)
+                break
+            p = os.path.join(d, s + ".yml")
+            if not os.path.exists(p):
+                continue
+            pi = page_info(p)
+            if pi is not None and pi["author"] in ("(unknown)", "unknown", "不明"):
+                pi["author"] = ""
+            if pi is None:
+                with open(KW_DONE, "a", encoding="utf-8") as fo:
+                    fo.write(s + "\n")
+                stat["skip"] += 1
+                continue
+            # 1頁1検索が基本(題+作者の keywords)。 作者は照合側でも確かめる。
+            items = search_kindle(pi, with_author=bool(pi["author"]), kw=True)
+            rows = judge_page(pi, items)
+            with open(CAND, "a", encoding="utf-8") as fo:
+                for r in rows:
+                    fo.write(json.dumps({**r, "at": time.strftime("%Y-%m-%d"), "via": "kw"}, ensure_ascii=False) + "\n")
+                    stat[r["verdict"]] += 1
+            with open(KW_DONE, "a", encoding="utf-8") as fo:
+                fo.write(pi["src"] + "\n")
+            n += 1
+            stat["hitpage"] += bool(items)
+            if n % 50 == 0:
+                el = time.time() - t0
+                print(f"[{time.strftime('%H:%M')}] {n}頁 (結果あり{stat['hitpage']}) / 巻 採る{stat['take']} 見直し{stat['review']}"
+                      f" なし{stat['none']} / 呼出{CALLS['searchItems']} / {el / n:.1f}秒/頁 / 24h {_used_24h()}単位", flush=True)
+    except SystemExit as e:
+        print(f"停止: {e}", flush=True)
+    print(f"\n今回 {n}頁 (結果あり{stat['hitpage']}) / 巻 採る{stat['take']} 見直し{stat['review']} なし{stat['none']}"
+          f" / skip{stat['skip']} / 呼出{dict(CALLS)} / 24h {_used_24h()}単位", flush=True)
+
+
 def summary():
     c, seen = Counter(), {}
     if os.path.exists(CAND):
@@ -719,6 +811,10 @@ def summary():
     run = "走っている" if _another_running() else "止まっている"
     print(f"[{run}] 全{total}頁中 済 {done}頁 (残{total - done}) / 巻: 採る {c['take']} / 見直し {c['review']} / なし {c['none']} / 紙の商品頁: {dict(p)}"
           f" / 直近24時間の呼出 {_used_24h()} / 予算 {DAILY_BUDGET}")
+    if os.path.exists(KW_TARGETS):
+        tg = open(KW_TARGETS, encoding="utf-8").read().split()
+        kd = set(open(KW_DONE, encoding="utf-8").read().split()) if os.path.exists(KW_DONE) else set()
+        print(f"keywords 取り直し: 対象 {len(tg)}頁 / 済 {sum(1 for s in tg if s in kd)} / 残 {sum(1 for s in tg if s not in kd)}")
 
 
 # ---------------- 実行 ----------------
@@ -790,9 +886,17 @@ def main():
     hv = sub.add_parser("harvest"); hv.add_argument("--max-pages", type=int, default=0); hv.add_argument("--seed", type=int, default=20261121)
     hv.add_argument("--kindle-only", action="store_true", help="紙の照会をしない(電子優先)")
     sub.add_parser("status")
+    kt = sub.add_parser("kw-targets", help="title検索が全部0件だった頁を生応答から選ぶ(API不要)")
+    kt.add_argument("--seed", type=int, default=20261220)
+    hk = sub.add_parser("harvest-kw", help="kw-targets の頁を keywords 検索で取り直す(続きから)")
+    hk.add_argument("--max-pages", type=int, default=0)
     a = ap.parse_args()
     if a.cmd == "harvest":
         return harvest(a.seed, a.max_pages, a.kindle_only)
+    if a.cmd == "kw-targets":
+        return kw_targets(a.seed)
+    if a.cmd == "harvest-kw":
+        return harvest_kw(a.max_pages)
     if a.cmd == "status":
         return summary()
     print("自サイトの頁を読み込み中…", flush=True)
