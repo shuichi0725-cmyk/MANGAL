@@ -1,6 +1,6 @@
 ---
 name: daily_2026_12_11_carryover
-description: "日次蒸留の持ち越し(最新=12/14: NDLの429でB見送り・ヨミ照合の残り・新作保留3・おせん7巻の1年延期の真偽・魔王さまslugの-1-)と反映git add失敗の罠"
+description: "日次蒸留の持ち越し(最新=12/19: NDL429でヨミ照合の残り・ドリフト芯15の適用・Bを見送り|12/14: NDLの429でB見送り・ヨミ照合の残り・新作保留3・おせん7巻の1年延期の真偽・魔王さまslugの-1-)と反映git add失敗の罠"
 metadata:
   node_type: memory
   type: project
@@ -22,3 +22,7 @@ metadata:
 
 ★罠: `_reflect-targeted.py --commit-only` の git add が .git 書込拒否で落ちても「完了」と出た → 12/11 に exit 7 で止める修正済。反映後は git status を見る。
 関連 [[noisbn_orphan_glue_2026_12_11]] [[spec_field_origins_pilot]]
+
+## 2026-12-19 日次
+- NDLが連続429 → ヨミ照合は確定6/不一致5/未収載33/照会失敗10で中断。手順10.6はドリフト監査だけ(芯15=POSTPONED12・ADVANCED7・NOT_LISTED5)・適用とBは見送り。NDLが戻ったら「手順8→10.6適用→B」を1本ずつ。
+- 続巻160頁・新作55頁本番化・保留頁再訪23頁。生成器3型修正(ヨミ「／N」尾・閉じかぎ巻番号・長題slug切れ)。高野聖(赤井千歳/泉鏡花・KADOKAWA 9784049525977)は紹介文もレーベルも無く外した=紹介文が付いたら再投入で拾う。
