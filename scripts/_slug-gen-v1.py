@@ -56,7 +56,12 @@ def split_honorific(word):
 def kana_slug(seg):
     """segmented kana → ヘボン hyphen slug(★2026-06-10 規則: 長音保持/ヲ=o)。"""
     parts = []
-    for w in seg.split():
+    _ws = seg.split()
+    # ★題の最後の語の促音(「手に負えないッ!」のッ)は音が無い = 落とす(2026-12-19: oenaitsu)。
+    #   語の途中の ッ は触らない(おっさん/一旦 のように分かち書きが促音を割った所を壊さない)。
+    if _ws and len(_ws[-1]) > 1 and _ws[-1][-1] in "ッっ" and _ws[-1].rstrip("ッっ"):
+        _ws[-1] = _ws[-1].rstrip("ッっ")
+    for w in _ws:
         for sub in split_honorific(w):
             r = SR.token_roman(sub)
             if r:

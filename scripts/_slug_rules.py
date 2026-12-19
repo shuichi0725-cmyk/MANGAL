@@ -72,7 +72,20 @@ def _dict_value(tok):
         return None
     if 2 * len(core) < len(hep(tok)):   # 切断ガード (スローライフ→life 型)
         return None
+    # ★和語の読みが英綴りとして入った誤りを弾く(2026-12-19 月次1.2.23: ヘンキョウハク→henkyou /
+    #   ツイホウ→tsuihousareta / オウジョ→joou で頁の slug が化けた)。 値が「ローマ字として読める」かつ
+    #   ヘボンの頭/尻が切れた・伸びた・文字の並べ替え = 和語の取り違え(実測46語・英単語の誤爆はマリン/ユートピアだけ)。
+    _h = hep(tok)
+    if (tok not in _DICT_AFFIX_OK and core != _h and _ROMAJI_RE.match(core)
+            and (_h.startswith(core) or core.startswith(_h) or _h.endswith(core) or core.endswith(_h)
+                 or sorted(core) == sorted(_h))):
+        return None
     return v
+
+
+_ROMAJI_RE = re.compile(r"^(?:(?:kk|ss|tt|pp|cc|gg|zz|dd|bb|hh|jj|mm|rr|yy|ww|ff)?"
+                        r"(?:sh|ch|ts|ky|gy|ny|hy|by|py|my|ry|j|f|[kgsztdnhbpmyrw])?[aiueo]|n)+$")
+_DICT_AFFIX_OK = {"マリン", "ユートピア"}   # 上のガードに掛かるが正しい英綴り(marine / utopia)
 
 
 def token_roman(tok):

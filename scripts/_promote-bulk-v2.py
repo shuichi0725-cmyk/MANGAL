@@ -173,6 +173,48 @@ def _special_fix_map():
                     _SPECIAL_FIX[si] = c
     return _SPECIAL_FIX
 
+# ★特装版が通常版を押し出す型(2026-12-19 月次1.2.23 実踏6件: ちいかわ9/僕ヤバ14/花子くん26 ほか)。
+#   種4に通常版が在るのに、MADB が同じ番号で特装版・限定版を登録すると、下の「同番号が種2に在れば種4を足さない」
+#   ガードで通常版が退役し、頁の主巻が特装版になる。 種2(MADB)の巻には版の別を示す欄が無いので、
+#   楽天の題(手元の題索引 + 予約収穫の履歴)で「特装版/限定版…」を名乗るかを見る。
+#   ★手元に無い PC では題が引けない = 従来どおり(種2優先)に倒れる(誤って入れ替えない側)。
+_SPECIAL_SWAPS: list = []   # (通常版ISBN, 特装版ISBN) = 今回入れ替えた巻(終了時に件数を出す)
+_SPECIAL_TITLE_RE = re.compile(r"特装版|限定版|特別版|豪華版|同梱版|特装|限定")
+_RAKUTEN_TITLES = None
+def _rakuten_title(isbn):
+    global _RAKUTEN_TITLES
+    if _RAKUTEN_TITLES is None:
+        _RAKUTEN_TITLES = {}
+        try:
+            _p = ROOT / ".cache" / "isbn-title-map.json"
+            if _p.exists():
+                _RAKUTEN_TITLES.update(json.loads(_p.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+        try:
+            _p = ROOT / ".cache" / "preorders" / "harvest-history.jsonl"
+            if _p.exists():
+                for _ln in _p.read_text(encoding="utf-8").splitlines():
+                    if _ln.startswith("{"):
+                        try:
+                            _d = json.loads(_ln)
+                        except Exception:
+                            continue
+                        if _d.get("isbn") and _d.get("title"):
+                            _RAKUTEN_TITLES.setdefault(str(_d["isbn"]), _d["title"])
+        except Exception:
+            pass
+    return str(_RAKUTEN_TITLES.get(str(isbn or "")) or "")
+
+
+def _special_label(title):
+    m = _SPECIAL_TITLE_RE.search(title or "")
+    if not m:
+        return None
+    w = m.group(0)
+    return w if w.endswith("版") else w + "版"
+
+
 _SPECIAL_BY_NORMAL = None
 def _special_by_normal():
     global _SPECIAL_BY_NORMAL
@@ -1197,6 +1239,8 @@ def load_volumes_supplement(con: sqlite3.Connection) -> dict[int, list[dict]]:
                 "_edition_label": entry.get("edition_label"),
                 # ★_imprint = imprint(任意・separate_editions合流用) → 無ければ publisher fallback(後方互換)
                 "_imprint": entry.get("imprint") or entry.get("publisher") or "",
+                # ★_title = 種4の巻題(楽天題)。特装版が通常版を押し出す型の判定に使う(2026-12-19)
+                "_title": entry.get("title_display") or "",
             }
             for sid in sids:
                 out.setdefault(sid, []).append(vol_dict)
@@ -3473,6 +3517,27 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 _i = v.get("isbn13")
                 return _i is not None and _norm_isbn(_i) not in _all_excluded_isbns()
             existing_nums = {v.get("number") for v in ed_group[0]["volumes"] if _occupies(v)}
+            # ★特装版が通常版を押し出す型(上の _rakuten_title の注記): 同番号を握る種2の巻が楽天題で特装版/限定版を
+            #   名乗り、種4の巻は名乗らない(種4題・楽天題とも)なら、種4(通常版)を主にして種2の巻は variants へ。
+            #   同じ出版者記号(ISBN 5-6桁目)の時だけ(別社の本=別作品の取り違えを入れ替えない)。
+            if _num in existing_nums and clean_vol.get("isbn13"):
+                _ci = _norm_isbn(clean_vol["isbn13"])
+                _occ = next((v for v in ed_group[0]["volumes"]
+                             if v.get("number") == _num and _occupies(v)), None)
+                _oi = _norm_isbn(_occ.get("isbn13")) if _occ else ""
+                _ot = _rakuten_title(_oi) if _oi else ""
+                _ct = (supp_vol.get("_title") or "") + " " + _rakuten_title(_ci)
+                if (_occ is not None and _oi and _oi != _ci and _oi[4:6] == _ci[4:6]
+                        and _special_label(_ot) and not _special_label(_ct)
+                        and not (_occ.get("variants") or [])):
+                    clean_vol["variants"] = [{"label": _special_label(_ot), "isbn13": _oi,
+                                              "cover_url": _occ.get("cover_url") or _cover_for(_oi),
+                                              "price": None}]
+                    if not clean_vol.get("release_date") and _occ.get("release_date"):
+                        clean_vol["release_date"] = _occ["release_date"]
+                    ed_group[0]["volumes"] = [v for v in ed_group[0]["volumes"] if v is not _occ]
+                    existing_nums.discard(_num)
+                    _SPECIAL_SWAPS.append((_ci, _oi))
             if _num not in existing_nums:
                 if clean_vol.get("isbn13"):
                     ed_group[0]["volumes"] = [v for v in ed_group[0]["volumes"]
@@ -3500,6 +3565,22 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             for v in ed["volumes"]:
                 n = v["number"]
                 cur_v = by_num.get(n)
+                # ★同番号の取り合いで片方だけが楽天題で特装版/限定版を名乗るなら、名乗らない方(通常版)を主に
+                #   (2026-12-19 ちいかわ9: 特装版の発売日が早く「最古日」で勝って通常版が消えた)。 同じ出版者記号の時だけ。
+                if cur_v is not None and v.get("isbn13") and cur_v.get("isbn13"):
+                    _vi, _ki = _norm_isbn(v["isbn13"]), _norm_isbn(cur_v["isbn13"])
+                    if _vi != _ki and _vi[4:6] == _ki[4:6]:
+                        _vs = _special_label(_rakuten_title(_vi) + " " + (v.get("title_display") or ""))
+                        _ks = _special_label(_rakuten_title(_ki) + " " + (cur_v.get("title_display") or ""))
+                        if bool(_vs) != bool(_ks):
+                            _norm_v, _spec_v, _lab = (cur_v, v, _vs) if _vs else (v, cur_v, _ks)
+                            if not (_norm_v.get("variants") or []):
+                                _norm_v["variants"] = [{"label": _lab, "isbn13": _norm_isbn(_spec_v["isbn13"]),
+                                                        "cover_url": _spec_v.get("cover_url") or _cover_for(_spec_v["isbn13"]),
+                                                        "price": None}]
+                                _SPECIAL_SWAPS.append((_norm_isbn(_norm_v["isbn13"]), _norm_isbn(_spec_v["isbn13"])))
+                            by_num[n] = _norm_v
+                            continue
                 if cur_v is None or _dedup_key(v.get("isbn13"), v.get("release_date")) < _dedup_key(cur_v.get("isbn13"), cur_v.get("release_date")):
                     by_num[n] = v
         merged_vols = [by_num[n] for n in sorted(by_num.keys())]
@@ -5449,6 +5530,7 @@ def main():
           f"作画の役割を直した {_ROLE_FIX_STATS['fixed']}人 / うち最終段で拾った頁 {_ROLE_FIX_STATS.get('pass2', 0)})", file=sys.stderr)
     print(f"  文字参照を戻した頁: {_TEXT_FIX_STATS['pages']} (切れたレーベル名 直した {_TEXT_FIX_STATS['imprint_fixed']}版 / "
           f"空にした {_TEXT_FIX_STATS['imprint_cleared']}版)", file=sys.stderr)
+    print(f"  特装版→通常版の入れ替え(種4の通常版を主に): {len(_SPECIAL_SWAPS)}巻", file=sys.stderr)
     print(f"\nwrote {stats['regenerated']} yml to {OUT_DIR}", file=sys.stderr)
 
     # ★版補完seed(editions-supplement.yml)の再適用 = --only 時だけ(2026-10-04 週次preflightで実踏)。
