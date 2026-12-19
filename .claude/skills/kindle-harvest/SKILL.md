@@ -60,7 +60,19 @@ python scripts/_kindle-asin-harvest.py status
 ```
 - 1頁1検索(題+作者の keywords)。結果が10件で題の合う物が続く時だけ次の頁をめくる。目安 約1.2万回 = 約40時間。
 - 結果は `candidates.jsonl` に追記(`"via": "kw"`・同じ巻は後の行が勝つ)。済みは `kw-done.txt`。生応答は kind=`kindle-search-kw`。
-- 照合(judge_page)は1巡目と同じ。照合の直し(版の一致・別頁題・題の長さ上限)は別の宿題 [[kindle_harvest_round1_audit]]。
+- ★12/20 7:40 起動の取り直しは旧い照合で `candidates.jsonl` に書く。**正の判定は下の rejudge の出力**(生応答から作り直すので kw 分も入る)。
+
+## ★判定し直し rejudge (= 2026-12-20 追加・API不要・約3分)
+
+```
+python scripts/_kindle-asin-harvest.py rejudge   # → harvest/candidates-v2.jsonl(毎回上書き)。収穫中に打ってもよい
+```
+- 保存した生応答(raw/*.jsonl.gz の全検索)で全頁を今の照合で判定し直す。**適用はこの v2 から**(candidates.jsonl は収穫の追記ログ扱い)。
+- 照合の直し(12/20): ①副題が後ろに付く形は長さ上限を外す(響〜小説家になる方法〜) ②Kindle題が別の頁の題そのもの=続編/新〜/外伝は当てない
+  ③版の一致=文庫/ワイド/愛蔵/完全/新装 の版にはその語を含むKindleだけ・通常版に新装版/完全版Kindleは見直し(日付が合っても)
+  ④同じ頁の別の版に同じASIN=1つの版だけ ⑤頁をまたぐ同ASIN=題が完全一致する頁だけ ⑥前置き(新〜・〇〇全集)は日付が合う時だけ・題の途中一致は見直し
+  ⑦話売り(act.N/storyNN/#N/話販売)を除く ⑧異体字(﨑髙德…)を両側で揃える。見直しは `why` 欄に理由。
+- 取り直し(harvest-kw)が終わったら rejudge をもう一度打つ。
 
 ## 出力 (= すべて `.cache/kindle-asin/harvest/`、git 外)
 
