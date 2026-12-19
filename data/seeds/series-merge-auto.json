@@ -9219,6 +9219,7 @@
 "main": "異世界で愛されすぎて困ってます!",
 "merge_keys": [
 "name:SyeriKaie|name:異世界で愛されすぎて困ってます!",
+"name:おもちDX|name:異世界で愛されすぎて困ってます!",
 "name:コオリ|name:異世界で愛されすぎて困ってます!",
 "name:山森ぽてと|name:異世界で愛されすぎて困ってます!",
 "name:山森ぽてと|name:異世界で愛されすぎて困ってます!|sub:異世界BLアンソロジー"
@@ -12469,6 +12470,14 @@
 "merge_keys": [
 "name:tomomi|name:八月九日僕は君に喰われる。",
 "name:tomomi漫画家|name:八月九日僕は君に喰われる。"
+],
+"note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
+},
+{
+"main": "眼下は昏い京王線です",
+"merge_keys": [
+"name:tom等|name:眼下は昏い京王線です",
+"name:芦花公園|name:眼下は昏い京王線です"
 ],
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
@@ -55969,6 +55978,14 @@
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
 {
+"main": "旅ボン",
+"merge_keys": [
+"name:ボンボヤージュ1973-|name:旅ボン",
+"name:ボンボヤージュ|name:旅ボン"
+],
+"note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
+},
+{
 "main": "まんがで!にゃんこ大戦争",
 "merge_keys": [
 "name:ポノス株式会社|name:まんがで!にゃんこ大戦争",
@@ -57894,6 +57911,15 @@
 "merge_keys": [
 "name:ミタマイ|name:異世界勇者の殺人遊戯",
 "name:有馬明香|name:異世界勇者の殺人遊戯"
+],
+"note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
+},
+{
+"main": "ルックバック",
+"merge_keys": [
+"name:ミックスグリーン|name:ルックバック",
+"name:中嶋竜|name:ルックバック",
+"qid:Q24864023|name:ルックバック"
 ],
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
@@ -70056,6 +70082,14 @@
 "merge_keys": [
 "name:佐乃夕斗|name:極楽街",
 "name:佐乃夕斗|name:極楽街."
+],
+"note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
+},
+{
+"main": "まいぜんシスターズ4コマまんが",
+"merge_keys": [
+"name:佐久間さのすけ|name:まいぜんシスターズ4コマまんが",
+"qid:Q105703965|name:まいぜんシスターズ4コマまんが"
 ],
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
@@ -108400,6 +108434,14 @@
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
 {
+"main": "異世界帰りの勇者が現代最強!",
+"merge_keys": [
+"name:白石新|name:異世界帰りの勇者が現代最強!",
+"qid:Q11268246|name:異世界帰りの勇者が現代最強!"
+],
+"note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
+},
+{
 "main": "追放された転生貴族、外れスキルで内政無双",
 "merge_keys": [
 "name:白石新|name:追放された転生貴族、外れスキルで内政無双",
@@ -120748,7 +120790,7 @@
 "note": "auto: subset-author + (clean-title|kana) (_gen-author-set-merges.py)"
 },
 {
-"main": "アサギロ",
+"main": "アサギロ～浅葱狼～",
 "merge_keys": [
 "name:黒木香|name:アサギロ",
 "qid:Q11330302|name:アサギロ",

@@ -1,3 +1,7 @@
+# 種4 auto = MADB取込もれ巻の**蓄積台帳** (日次zokkan/巻抜けfill/NDL確認の合流先)。
+# 手動版 data/seeds/volumes-supplement.yml は不変。 promote/audit が両方 load。
+# ★全消し禁止: _register-seed4-ndl.py は source: ndl-auto の entry だけを差し替え、
+#   他 source (rakuten-preorder/rakuten-local/rakuten-live 等) は必ず保存する (2026-08-26恒久修正)。
 schema_version: 1
 generator: ndl-auto
 volumes:
@@ -64697,3 +64701,14 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-16'
   note: 楽天予約題に巻番号なし。既刊1-3巻と同題(1-3は（N）付き)・同作者・同社・同価格770円・ISBN連番帯(09-873150/873262/873395→873690)で4巻と判断(2026-12-16 ユーザ指摘「四巻だと思う」で調査)
+- series_keys:
+  - qid:Q11342349|name:俺の花婿はお前じゃない
+  number: 1
+  isbn13: '9784757583214'
+  release_date: '2022-12-21'
+  publisher: スクウェア・エニックス
+  edition_type: standard
+  title_display: 俺の花婿はお前じゃない
+  source: vol0-first
+  added_at: '2026-12-19'
+  note: number=0の1巻が2巻(完・2026-11)到着で不可視化(泣かせたくて型)。月次1.2.23のisbnlossで検出。楽天題=シリーズ題・2022-12<2巻→巻1として復元
