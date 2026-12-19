@@ -1,7 +1,3 @@
-# 種4 auto = MADB取込もれ巻の**蓄積台帳** (日次zokkan/巻抜けfill/NDL確認の合流先)。
-# 手動版 data/seeds/volumes-supplement.yml は不変。 promote/audit が両方 load。
-# ★全消し禁止: _register-seed4-ndl.py は source: ndl-auto の entry だけを差し替え、
-#   他 source (rakuten-preorder/rakuten-local/rakuten-live 等) は必ず保存する (2026-08-26恒久修正)。
 schema_version: 1
 generator: ndl-auto
 volumes:
@@ -64712,3 +64708,1632 @@ volumes:
   source: vol0-first
   added_at: '2026-12-19'
   note: number=0の1巻が2巻(完・2026-11)到着で不可視化(泣かせたくて型)。月次1.2.23のisbnlossで検出。楽天題=シリーズ題・2022-12<2巻→巻1として復元
+- series_keys:
+  - qid:Q2908735|name:10年ぶりに再会したクソガキは清純美少女JKに成長していた
+  qid: null
+  number: 4
+  isbn13: '9784824020260'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 10年ぶりに再会したクソガキは清純美少女JKに成長していた 4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=10nenburi-ni-saikai-shita-kusogaki-wa-seijun-bishoujo-jk-ni-seichou-shiteita
+- series_keys:
+  - name:ゆうなぎ|name:8歳から始める魔法学
+  - name:乃希|name:8歳から始める魔法学
+  qid: null
+  number: 7
+  isbn13: '9784824020338'
+  release_date: '2027-02-08'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 8歳から始める魔法学 7
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=8-sai-kara-hajimeru-mahougaku
+- series_keys:
+  - qid:Q69635182|name:あかね噺
+  qid: null
+  number: 26
+  isbn13: '9784088853475'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: あかね噺　26
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=akane-banashi
+- series_keys:
+  - name:えんじ|name:悪人面したB級冒険者
+  - qid:Q17220059|name:悪人面したB級冒険者|sub:主人公とその幼馴染たちのパパになる.
+  qid: null
+  number: 6
+  isbn13: '9784049526721'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 悪人面したB級冒険者 主人公とその幼馴染たちのパパになる 6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=akuninzura-shita-biikyuu-boukensha
+- series_keys:
+  - name:谷本今日|name:UNDER DOCTOR
+  qid: null
+  number: 4
+  isbn13: '9784088853468'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: UNDER DOCTOR　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=andaadokutaa
+- series_keys:
+  - qid:Q11232766|name:アンサー
+  qid: null
+  number: 13
+  isbn13: '9784088433615'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: アンサー　13
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=answer
+- series_keys:
+  - qid:Q3201024|name:あらばけ!荒吐グングンパーク
+  qid: null
+  number: 3
+  isbn13: '9784088852140'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: あらばけ！ 荒吐グングンパーク　3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=arabake-arahabaki-gungun-park
+- series_keys:
+  - qid:Q20042398|name:文豪ストレイドッグスわん!
+  qid: null
+  number: 16
+  isbn13: '9784041182055'
+  release_date: '2027-03-04'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 文豪ストレイドッグス　わん！　（16）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=bungou-stray-dogs-wan
+- series_keys:
+  - name:ホーム社|name:ちびまる子ちゃん
+  - qid:Q1155646|name:ちびまる子ちゃん
+  qid: null
+  number: 19
+  isbn13: '9784088678580'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ちびまる子ちゃん　19
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=chibi-maruko-chan
+- series_keys:
+  - name:白土悠介|name:クラス転移したら、なぜか引きこもりの俺まで異世界に連れてかれたんだが
+  qid: null
+  number: 4
+  isbn13: '9784824020253'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: クラス転移したら、なぜか引きこもりの俺まで異世界に連れてかれたんだが 4　〜俺だけのユニークギフト『自宅』は異世界最強でした〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=class-ten-i-shitara-naze-ka-hikikomori-no-ore-made-isekai-ni-tsuretekaretandaga stem=class-teni-shitara-naze-ka-hikikomori-no-ore-made-isekai-ni-tsuretekaretandaga
+- series_keys:
+  - name:空木おむ|name:誰にも愛されなかった醜穢令嬢が幸せになるまで
+  qid: null
+  number: 5
+  isbn13: '9784824020369'
+  release_date: '2027-02-08'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 誰にも愛されなかった醜穢令嬢が幸せになるまで 5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=dare-nimo-aisarenakatta-shuuwai-reijou-ga-shiawase-ni-naru-made
+- series_keys:
+  - name:秋野桜花|name:ドクターチルドレン
+  qid: null
+  number: 14
+  isbn13: '9784065468050'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: 講談社
+  edition_type: standard
+  title_display: ドクターチルドレン〜小児外科医〜（14）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=doctor-children-shouni-gekai
+- series_keys:
+  - name:奥たまむし|name:どれが恋かがわからない
+  qid: null
+  number: 8
+  isbn13: '9784046610744'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: どれが恋かがわからない　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=dore-ga-koi-ka-ga-wakaranai
+- series_keys:
+  - qid:Q3082793|name:ドラゴンクエスト ダイの大冒険-勇者アバンと獄炎の魔王-
+  qid: null
+  number: 17
+  isbn13: '9784088853512'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ドラゴンクエスト ダイの大冒険 勇者アバンと獄炎の魔王　17
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=dragon-quest-dai-no-daibouken-yuusha-aban-to-gokuen-no-maou
+- series_keys:
+  - name:市川苦楽|name:ドラマクイン
+  qid: null
+  number: 9
+  isbn13: '9784088853611'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ドラマクイン　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=drama-queen
+- series_keys:
+  - name:蔡河ケイ|name:英雄機関
+  qid: null
+  number: 8
+  isbn13: '9784088853642'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 英雄機関　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=eiyuu-kikan
+- series_keys:
+  - name:ひそな|name:S級ギルドを追放されたけど、実は俺だけドラゴンの言葉がわかるので、気付いたときには竜騎士の頂点を極めてました。
+  - name:白狼|name:S級ギルドを追放されたけど、実は俺だけドラゴンの言葉がわかるので、気付いたときには竜騎士の頂点を極めてました。
+  qid: null
+  number: 9
+  isbn13: '9784049526714'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: S級ギルドを追放されたけど、実は俺だけドラゴンの言葉がわかるので、気付いたときには竜騎士の頂点を極めてました。 9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=esukyuu-guild-o-tsuihousareta-kedo-jitsu-wa-ore-dake-dragon-no-kotoba-ga-wakaru-no-de-kizuita-toki
+- series_keys:
+  - qid:Q116936815|name:不可抗力のI LOVE YOU
+  qid: null
+  number: 10
+  isbn13: '9784088433226'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 不可抗力のI LOVE YOU　10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=fukakouryoku-no-ai-love-yuu
+- series_keys:
+  - name:さおとめやぎ|name:夫婦のヒケツは晩酌です
+  qid: null
+  number: 5
+  isbn13: '9784088945231'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 夫婦のヒケツは晩酌です　5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=fuufu-no-hiketsu-wa-banshaku-desu
+- series_keys:
+  - qid:Q24876376|name:月刊トリレンマ
+  qid: null
+  number: 4
+  isbn13: '9784088943886'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 月刊トリレンマ　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=gekkan-torirenma
+- series_keys:
+  - name:ミートスパ土本|name:限界OL霧切ギリ子
+  qid: null
+  number: 4
+  isbn13: '9784088853802'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 限界OL霧切ギリ子　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=genkai-ol-kirigiri-giriko
+- series_keys:
+  - qid:Q11345845|name:ギルド追放された雑用係の下剋上
+  - qid:Q11345845|name:ギルド追放された雑用係の下剋上|sub:超万能な生活スキルで世界最強
+  - qid:Q11345845|name:ギルド追放された雑用係の下剋上|sub:超万能な生活スキルで世界最強.
+  qid: null
+  number: 9
+  isbn13: '9784088944906'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ギルド追放された雑用係の下剋上　9 〜超万能な生活スキルで世界最強〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=guild-tsuihousareta-zatsuyougakari-no-gekokujou
+- series_keys:
+  - qid:Q6455305|name:ギャグマンガ日和GB
+  qid: null
+  number: 10
+  isbn13: '9784088853772'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 増田こうすけ劇場 ギャグマンガ日和GB　10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=gyagu-manga-hiyori-jiibii
+- series_keys:
+  - qid:Q18226089|name:はじめてのおにいちゃん
+  qid: null
+  number: 6
+  isbn13: '9784088678597'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: はじめてのおにいちゃん　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=hajimete-no-onii-chan
+- series_keys:
+  - qid:Q11260291|name:反逆コメンテーターエンドウさん
+  qid: null
+  number: 5
+  isbn13: '9784046610072'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 反逆コメンテーターエンドウさん 5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=hangyaku-komenteetaa-endou-san
+- series_keys:
+  - name:KWKM|name:外れスキル「影が薄い」を持つギルド職員が、実は伝説の暗殺者
+  qid: null
+  number: 10
+  isbn13: '9784049526738'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 外れスキル「影が薄い」を持つギルド職員が、実は伝説の暗殺者 10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=hazure-skill-kage-ga-usui-o-motsu-guild-shokuin-ga-jitsu-wa-densetsu-no-ansatsusha
+- series_keys:
+  - name:gum|name:辺境の魔法薬師
+  qid: null
+  number: 3
+  isbn13: '9784049526905'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 辺境の魔法薬師 〜自由気ままな異世界ものづくり日記〜 3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=henkyou-no-mahou-kusushi
+- series_keys:
+  - qid:Q97031321|name:姫ケ崎櫻子は今日も不憫可愛い
+  - qid:Q97031321|name:姫ヶ崎櫻子は今日も不憫可愛い
+  qid: null
+  number: 8
+  isbn13: '9784046610751'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 姫ヶ崎櫻子は今日も不憫可愛い　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=himegasaki-sakurako-wa-kyou-mo-fubin-kawaii
+- series_keys:
+  - name:円城寺真己|name:イリオス
+  qid: null
+  number: 15
+  isbn13: '9784088945088'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: イリオス　15
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=ilios
+- series_keys:
+  - name:市丸きすけ|name:田舎のホームセンター男の自由な異世界生活
+  qid: null
+  number: 17
+  isbn13: '9784041182079'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 田舎のホームセンター男の自由な異世界生活　（17）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=inaka-no-home-center-otoko-no-jiyuu-na-isekai-seikatsu
+- series_keys:
+  - name:バラマツヒトミ|name:陰キャの俺が席替えでS級美少女に囲まれたら秘密の関係が始まった。
+  qid: null
+  number: 5
+  isbn13: '9784041183113'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 陰キャの俺が席替えでS級美少女に囲まれたら秘密の関係が始まった。 （5）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=inkya-no-ore-ga-sekigae-de-s-kyuu-bishoujo-ni-kakomaretara-himitsu-no-kankei-ga-hajimatta
+- series_keys:
+  - name:転|name:異世界居酒屋「のぶ」
+  qid: null
+  number: 23
+  isbn13: '9784041181416'
+  release_date: '2027-03-04'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 異世界居酒屋「のぶ」　（23）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=isekai-izakaya-nobu
+- series_keys:
+  - name:北欧ゆう|name:異世界リーマン
+  qid: null
+  number: 3
+  isbn13: '9784098551293'
+  release_date: '2027-02-12'
+  pages: null
+  publisher: 小学館
+  edition_type: standard
+  title_display: 異世界リーマン 3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=isekai-riiman
+- series_keys: &id067
+  - qid:Q102247018|name:異世界サムライ
+  qid: null
+  number: 9
+  isbn13: '9784046609939'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 異世界サムライ　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=isekai-samurai
+- series_keys: *id067
+  qid: null
+  number: 10
+  isbn13: '9784046609946'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 異世界サムライ　10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=isekai-samurai
+- series_keys:
+  - qid:Q16263825|name:一式さんは恋を知りたい。
+  - qid:Q16263825|name:一式さんは恋を知りたい。.
+  qid: null
+  number: 12
+  isbn13: '9784041182093'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 一式さんは恋を知りたい。 （12）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=isshiki-san-wa-koi-o-shiritai
+- series_keys:
+  - name:五十嵐恭平|name:いとこのお姉ちゃんに甘えちゃう?
+  qid: null
+  number: 7
+  isbn13: '9784088945309'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: いとこのお姉ちゃんに甘えちゃう？　7
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=itoko-no-onee-chan-ni-amaechau
+- series_keys:
+  - qid:Q2532959|name:岩元先輩ノ推薦
+  qid: null
+  number: 16
+  isbn13: '9784088945330'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 岩元先輩ノ推薦　16
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=iwamoto-senpai-no-suisen
+- series_keys:
+  - name:凪水そう|name:イズミと竜の図鑑
+  qid: null
+  number: 4
+  isbn13: '9784046608949'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: イズミと竜の図鑑　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=izumi-to-ryuu-no-zukan
+- series_keys:
+  - name:友山アキ|name:弱小国家の英雄王子
+  qid: null
+  number: 5
+  isbn13: '9784824020314'
+  release_date: '2027-02-08'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 弱小国家の英雄王子 5　〜最強の魔術師だけど、さっさと国出て自由に生きてぇぇ！〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=jakushou-kokka-no-eiyuu-ouji
+- series_keys:
+  - qid:Q55536130|name:女子高生除霊師アカネ!
+  qid: null
+  number: 5
+  isbn13: '9784088945200'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 女子高生除霊師アカネ！　5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=joshi-joshikousei-joreishi-akane
+- series_keys:
+  - qid:Q55541674|name:ジャンケットバンク
+  qid: null
+  number: 24
+  isbn13: '9784088945118'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ジャンケットバンク　24
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=junket-bank
+- series_keys:
+  - name:kanco|name:陰の実力者になりたくて!マスターオブガーデン～七陰列伝～
+  qid: null
+  number: 5
+  isbn13: '9784041181119'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 陰の実力者になりたくて！マスターオブガーデン〜七陰列伝〜（5）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kage-no-jitsuryokusha-ni-naritakute-master-of-garden-nanakage-rendetsu
+- series_keys:
+  - qid:Q98082991|name:紙屋院文は博徒になりたい!
+  qid: null
+  number: 3
+  isbn13: '9784824020246'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 紙屋院文は博徒になりたい！ 3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kamiyain-fumi-wa-bakuto-ni-naritai
+- series_keys:
+  - name:夏原武|name:カモのネギには毒がある|sub:加茂教授の人間経済学講義
+  - name:夏原武|name:カモのネギには毒がある|sub:加茂教授の人間経済学講義.
+  qid: null
+  number: 16
+  isbn13: '9784088945156'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: カモのネギには毒がある　16 加茂教授の人間経済学講義
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kamo-no-negi-niwa-doku-ga-aru
+- series_keys:
+  - qid:Q1192471|name:ケロロ軍曹
+  qid: null
+  number: 36
+  isbn13: '9784041182017'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: ケロロ軍曹　（36）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=keroro-gunsou
+- series_keys:
+  - qid:Q116936941|name:君を忘れる恋がしたい
+  qid: null
+  number: 10
+  isbn13: '9784088433516'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 君を忘れる恋がしたい　10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kimi-o-wasureru-koi-ga-shitai
+- series_keys:
+  - name:紫良河みあび|name:恋するふたりは牙を隠す
+  qid: null
+  number: 2
+  isbn13: '9784041182116'
+  release_date: '2027-03-04'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 恋するふたりは牙を隠す〜ギャップがありすぎるカップルの話〜　2
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=koisuru-futari-wa-kiba-o-kakusu
+- series_keys:
+  - qid:Q11589660|name:ココハ家族ガキエル町
+  qid: null
+  number: 4
+  isbn13: '9784088946023'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ココハ家族ガキエル町　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=koko-wa-kazoku-ga-kieru-machi
+- series_keys:
+  - name:krage|name:婚約回避のため、声を出さないと決めました!!
+  - name:soy|name:婚約回避のため、声を出さないと決めました!!
+  qid: null
+  number: 4
+  isbn13: '9784046610157'
+  release_date: '2027-02-17'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 婚約回避のため、声を出さないと決めました!!　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=konyaku-kaihi-no-tame-koe-o-dasanai-to-kimemashita
+- series_keys:
+  - name:越智屋ノマ|name:氷の侯爵令嬢は、魔狼騎士に甘やかに溶かされる
+  qid: null
+  number: 3
+  isbn13: '9784046610133'
+  release_date: '2027-02-17'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 氷の侯爵令嬢は、魔狼騎士に甘やかに溶かされる3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=koori-no-koushaku-reijou-wa-marou-kishi-ni-amayaka-ni-tokasareru
+- series_keys:
+  - qid:Q5359621|name:これ描いて死ね
+  qid: null
+  number: 11
+  isbn13: '9784098551439'
+  release_date: '2027-02-12'
+  pages: null
+  publisher: 小学館
+  edition_type: standard
+  title_display: これ描いて死ね 11
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kore-kaite-shine
+- series_keys:
+  - name:Hyuga|name:これってハラスメントですか?
+  qid: null
+  number: 6
+  isbn13: '9784088945163'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: これってハラスメントですか？　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=korette-harassment-desu-ka
+- series_keys:
+  - name:おおもりあめ|name:皇帝の孫に転生する皇帝
+  - name:三木なずな|name:皇帝の孫に転生する皇帝
+  qid: null
+  number: 9
+  isbn13: '9784088945286'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 皇帝の孫に転生する皇帝　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=koutei-no-mago-ni-tensei-suru-koutei
+- series_keys:
+  - qid:Q11535004|name:極北のゲロイ
+  qid: null
+  number: 3
+  isbn13: '9784098551422'
+  release_date: '2027-02-12'
+  pages: null
+  publisher: 小学館
+  edition_type: standard
+  title_display: 極北のゲロイ 3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kyokuhoku-no-geroi
+- series_keys:
+  - name:鍋島テツヒロ|name:境界迷宮と異界の魔術師
+  qid: null
+  number: 17
+  isbn13: '9784824020284'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 境界迷宮と異界の魔術師 17
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=kyoukai-meikyuu-to-ikai-no-majutsushi
+- series_keys:
+  - name:ふーみ|name:LV999の村人
+  qid: null
+  number: 22
+  isbn13: '9784041181102'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: LV999の村人　（22）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=lv999-no-murabito
+- series_keys:
+  - name:Spider Lily|name:リコリス・リコイル
+  - name:備前やすのり|name:リコリス・リコイル
+  qid: null
+  number: 10
+  isbn13: '9784046609878'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: リコリス・リコイル　10
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=lycoris-recoil
+- series_keys:
+  - name:大鳥雄介|name:MAD
+  qid: null
+  number: 9
+  isbn13: '9784088854168'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: MAD　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mad
+- series_keys:
+  - qid:Q58139770|name:魔男のイチ
+  qid: null
+  number: 12
+  isbn13: '9784088853505'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 魔男のイチ　12
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=madan-no-ichi
+- series_keys:
+  - name:あおいくじら|name:メルヘンクラウン
+  qid: null
+  number: 6
+  isbn13: '9784088945132'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: メルヘンクラウン　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=maerchen-crown
+- series_keys:
+  - qid:Q11620798|name:マリリンは、いなくなった
+  qid: null
+  number: 11
+  isbn13: '9784088433561'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: マリリンは、いなくなった　11
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=marilyn-wa-inakunatta
+- series_keys:
+  - name:アトラス|name:メタファー:リファンタジオ
+  qid: null
+  number: 6
+  isbn13: '9784088853529'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: メタファー：リファンタジオ　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=metaphor-refantazio
+- series_keys:
+  - name:Aipub. 2025|name:未プレイの乙女ゲームに転生した平凡令嬢は聖なる刺繍の糸を刺す
+  qid: null
+  number: 4
+  isbn13: '9784088945064'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 未プレイの乙女ゲームに転生した平凡令嬢は聖なる刺繍の糸を刺す　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mi-play-no-otome-game-ni-tensei-shita-heibon-reijou-wa-seinaru-shishuu-no-ito-o-sasu
+- series_keys:
+  - name:ながワサビ64|name:未実装のラスボス達が仲間になりました。
+  - qid:Q11264441|name:未実装のラスボス達が仲間になりました。
+  qid: null
+  number: 8
+  isbn13: '9784049526813'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 未実装のラスボス達が仲間になりました。 8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mijissou-no-rasubosu-tachi-ga-nakama-ni-narimashita
+- series_keys:
+  - qid:Q11379815|name:3日に1回はユーレイ視る人の怖い話
+  qid: null
+  number: 2
+  isbn13: '9784022759085'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: 朝日新聞出版
+  edition_type: standard
+  title_display: 3日に1回はユーレイ視る人の怖い話2
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mikka-ni-1-kai-wa-yuurei-miru-hito-no-kowai-hanashi
+- series_keys:
+  - name:狭山ひびき|name:未来で冷遇妃になるはずなのに、なんだか様子がおかしいのですが…
+  - name:狭山ひびき|name:未来で冷遇妃になるはずなのに、なんだか様子がおかしいのですが….
+  qid: null
+  number: 5
+  isbn13: '9784088944272'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 未来で冷遇妃になるはずなのに、なんだか様子がおかしいのですが…　5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mirai-de-reiguuhi-ni-naru-hazu-nanoni-nandaka-yousu-ga-okashii-no-desu
+- series_keys:
+  - name:mono-zo|name:水魔法ぐらいしか取り柄がないけど現代知識があれば充分だよね?
+  qid: null
+  number: 4
+  isbn13: '9784049526707'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 水魔法ぐらいしか取り柄がないけど現代知識があれば充分だよね？ 4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mizu-mahou-gurai-shika-torie-ga-naikedo-gendai-chishiki-ga-areba-juubun-da-yone
+- series_keys:
+  - name:富野喜幸|name:機動戦士ガンダム
+  - qid:Q8019333|name:Mobile suit gundam F90
+  qid: null
+  number: 5
+  isbn13: '9784041179413'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 機動戦士ガンダム 閃光のハサウェイ（5）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mobile-suit-gundam
+- series_keys:
+  - name:フジイナオキ|name:機動戦士ガンダムF90クラスター
+  qid: null
+  number: 6
+  isbn13: '9784041182796'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 機動戦士ガンダムF90クラスター（6）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mobile-suit-gundam-f90-cluster
+- series_keys:
+  - qid:Q1062486|name:機動戦士ガンダムラストホライズン
+  qid: null
+  number: 8
+  isbn13: '9784088945170'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 機動戦士ガンダム ラストホライズン　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=mobile-suit-gundam-last-horizon
+- series_keys:
+  - name:こうじ|name:元勇者は静かに暮らしたい
+  - name:鍋島テツヒロ|name:元勇者は静かに暮らしたい
+  - name:鍋島テツヒロ|name:元勇者は静かに暮らしたい.
+  qid: null
+  number: 7
+  isbn13: '9784088945040'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 元勇者は静かに暮らしたい　7
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=moto-yuusha-wa-shizuka-ni-kurashitai
+- series_keys:
+  - name:一分咲|name:無能才女は悪女になりたい
+  - name:藤村ゆかこ|name:無能才女は悪女になりたい|sub:義妹の身代わりで嫁いだ令嬢、公爵様の溺愛に気づかない
+  qid: null
+  number: 5
+  isbn13: '9784046609625'
+  release_date: '2027-02-17'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 無能才女は悪女になりたい 5 〜義妹の身代わりで嫁いだ令嬢、公爵様の溺愛に気づかない〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=munou-saijo-wa-akujo-ni-naritai
+- series_keys:
+  - name:チーコ|name:嘆きの亡霊は引退したい|sub:最弱ハンターによる最強パーティ育成術
+  qid: null
+  number: 14
+  isbn13: '9784049527124'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 嘆きの亡霊は引退したい 〜最弱ハンターによる最強パーティ育成術〜 （14）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=nageki-no-bourei-wa-intai-shitai
+- series_keys:
+  - name:ゆき哉|name:二度と家には帰りません!
+  qid: null
+  number: 11
+  isbn13: '9784824020376'
+  release_date: '2027-02-08'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 二度と家には帰りません！ 11
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=nido-to-ie-niwa-kaerimasen
+- series_keys:
+  - qid:Q113567750|name:忍者と殺し屋のふたりぐらし
+  qid: null
+  number: 7
+  isbn13: '9784049526776'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 忍者と殺し屋のふたりぐらし（7）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=ninja-to-koroshiya-no-futari-gurashi
+- series_keys:
+  - name:Garuku|name:ニトの怠惰な異世界症候群
+  qid: null
+  number: 9
+  isbn13: '9784046608901'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: ニトの怠惰な異世界症候群 〜最弱職＜ヒーラー＞なのに最強はチートですか？〜　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=nito-no-taida-na-isekai-shoukougun
+- series_keys:
+  - name:すかいふぁーむ|name:俺だけ不遇スキルの異世界召喚叛逆記|sub:最弱スキル〈吸収〉が全てを飲み込むまで
+  - name:すかいふぁーむ|name:俺だけ不遇スキルの異世界召喚叛逆記|sub:最弱スキル〈吸収〉が全てを飲み込むまで.
+  qid: null
+  number: 21
+  isbn13: '9784088945262'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 俺だけ不遇スキルの異世界召喚叛逆記　21 〜最弱スキル【吸収】が全てを飲み込むまで〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki
+- series_keys:
+  - name:いちたか|name:俺にトラウマを与えた女子達がチラチラ見てくるけど、残念ですが手遅れです
+  - name:緜|name:俺にトラウマを与えた女子達がチラチラ見てくるけど、残念ですが手遅れです
+  qid: null
+  number: 8
+  isbn13: '9784824020277'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 俺にトラウマを与えた女子達がチラチラ見てくるけど、残念ですが手遅れです 8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=ore-ni-trauma-o-ataeta-joshi-tachi-ga-chirachira-mitekuru-kedo-zannen-desu-teokure-desu
+- series_keys:
+  - name:ヒゲ|name:幼馴染彼女のモラハラがひどいんで絶縁宣言してやった
+  - name:斧名田マニマニ|name:幼馴染彼女のモラハラがひどいんで絶縁宣言してやった|sub:自分らしく生きることにしたら、なぜか隣の席の隠れ美少女から告白された
+  - name:斧名田マニマニ|name:幼馴染彼女のモラハラがひどいんで絶縁宣言してやった|sub:自分らしく生きることにしたら、なぜか隣の席の隠れ美少女から告白された.
+  qid: null
+  number: 7
+  isbn13: '9784088944944'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 幼馴染彼女のモラハラがひどいんで絶縁宣言してやった　7 〜自分らしく生きることにしたら、なぜか隣の席の隠れ美少女から告白された〜
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=osananajimi-kanojo-no-morahara-ga-hidoinde-zetsuen-sengen-shiteyatta
+- series_keys:
+  - name:紺矢ユキオ|name:幼なじみの高校生のあいだに肉体関係は成立するか。
+  qid: null
+  number: 6
+  isbn13: '9784049527063'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 幼なじみの高校生のあいだに肉体関係は成立するか。（6）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=osananajimi-no-koukousei-no-aida-ni-nikutai-kankei-wa-seiritsu-suruka
+- series_keys:
+  - name:久園亀代|name:男子禁制ゲーム世界で俺がやるべき唯一のこと
+  qid: null
+  number: 4
+  isbn13: '9784049527070'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 男子禁制ゲーム世界で俺がやるべき唯一のこと(4) 百合の間に挟まる男として転生してしまいました
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=otoko-kinsei-game-sekai-de-ore-ga-yarubeki-yuiitsu-no-koto
+- series_keys:
+  - name:ゆとと|name:王都の行き止まりカフェ『隠れ家』
+  qid: null
+  number: 4
+  isbn13: '9784046609083'
+  release_date: '2027-02-17'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 王都の行き止まりカフェ『隠れ家』 〜うっかり魔法使いになった私の店に筆頭文官様がくつろぎに来ます〜　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=outo-no-ikidomari-cafe-kakurega
+- series_keys:
+  - qid:Q11658055|name:終わりのセラフ
+  qid: null
+  number: 37
+  isbn13: '9784088853567'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 終わりのセラフ　37
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=owari-no-seraph
+- series_keys:
+  - name:バンダイナムコゲームス|name:ぷちます!
+  - qid:Q9147019|name:ぷちます!
+  qid: null
+  number: 16
+  isbn13: '9784049526912'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: ぷちます!（16）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=puchimasu
+- series_keys:
+  - name:アンギャマン|name:ラーメン赤猫
+  - name:アンギャマン|name:ラーメン赤猫.
+  qid: null
+  number: 17
+  isbn13: '9784088854021'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ラーメン赤猫　17
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=ramen-akaneko
+- series_keys:
+  - name:ともつか治臣|name:令和のダラさん
+  - name:ともつか治臣|name:令和のダラさん.
+  qid: null
+  number: 9
+  isbn13: '9784046610461'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 令和のダラさん 9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=reiwa-no-dara-san
+- series_keys:
+  - name:保志あかり|name:歴史に残る悪女になるぞ|sub:悪役令嬢になるほど王子の溺愛は加速するようです!
+  - name:早瀬ジュン|name:歴史に残る悪女になるぞ|sub:悪役令嬢になるほど王子の溺愛は加速するようです!
+  qid: null
+  number: 8
+  isbn13: '9784045004483'
+  release_date: '2027-03-01'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 歴史に残る悪女になるぞ 悪役令嬢になるほど王子の溺愛は加速するようです！　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=rekishi-ni-nokoru-akujo-ni-naruzo
+- series_keys:
+  - name:住吉九|name:サンキューピッチ
+  qid: null
+  number: 8
+  isbn13: '9784088853598'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: サンキューピッチ　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=sankyuu-pitch
+- series_keys:
+  - name:fame|name:世界最速のレベルアップ
+  - name:八又ナガト|name:世界最速のレベルアップ
+  qid: null
+  number: 11
+  isbn13: '9784041182024'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 世界最速のレベルアップ　（11）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=sekai-saisoku-no-level-up
+- series_keys:
+  - name:十一屋翠|name:先日勇者から助けて頂いた聖剣ですが
+  qid: null
+  number: 2
+  isbn13: '9784046604934'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 先日勇者から助けて頂いた聖剣ですが 2
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=senjitsu-yuusha-kara-tasukete-itadaita-seiken-desu
+- series_keys:
+  - qid:Q999229|name:新機動戦記ガンダムW0.5PREVENTER-7
+  qid: null
+  number: 2
+  isbn13: '9784041179420'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 新機動戦記ガンダムW　0．5　PREVENTER-7（2）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=shin-mobile-senki-gundam-w-0-5-preventer-7
+- series_keys:
+  - name:Tam-U|name:信者ゼロの女神サマと始める異世界攻略
+  qid: null
+  number: 12
+  isbn13: '9784824020345'
+  release_date: '2027-02-08'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: 信者ゼロの女神サマと始める異世界攻略 12
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku
+- series_keys:
+  - name:眞行内さゆこ|name:シンコンクエスト
+  qid: null
+  number: 3
+  isbn13: '9784049526646'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: シンコンクエスト3 魔王の娘は真面目勇者を堕としたい
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=shinkon-quest
+- series_keys:
+  - name:たけぐし一本|name:しのびごと
+  qid: null
+  number: 11
+  isbn13: '9784088853482'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: しのびごと　11
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=shinobigoto
+- series_keys:
+  - qid:Q11463124|name:揃わない家族
+  qid: null
+  number: 3
+  isbn13: '9784420155090'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社クリエイティブ
+  edition_type: standard
+  title_display: 揃わない家族　3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=sorowanai-kazoku
+- series_keys:
+  - name:仁藤あかね|name:捨てられ聖女の異世界ごはん旅|sub:隠れスキルでキャンピングカーを召喚しました
+  - name:小神奈々|name:捨てられ聖女の異世界ごはん旅|sub:隠れスキルでキャンピングカーを召喚しました
+  qid: null
+  number: 5
+  isbn13: '9784045004049'
+  release_date: '2027-03-01'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 捨てられ聖女の異世界ごはん旅 隠れスキルでキャンピングカーを召喚しました　5
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=suterare-seijo-no-isekai-gohan-tabi
+- series_keys:
+  - name:abec|name:ソードアート・オンラインユナイタル・リング
+  - name:カネツキマサト|name:ソードアート・オンラインユナイタル・リング
+  qid: null
+  number: 5
+  isbn13: '9784041179550'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: ソードアート・オンライン ユナイタル・リング　（5）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=sword-art-online-unital-ring
+- series_keys:
+  - name:小賀ちさと|name:只野工業高校の日常
+  qid: null
+  number: 16
+  isbn13: '9784088945347'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 只野工業高校の日常　16
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tadano-kougiyou-koukou-no-nichijou
+- series_keys:
+  - qid:Q9008743|name:たまのこしいれ
+  - qid:Q9008743|name:たまのこしいれ|sub:アシガールEDO
+  qid: null
+  number: 6
+  isbn13: '9784088433707'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: たまのこしいれ -アシガールEDO-　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tama-no-koshiire
+- series_keys:
+  - name:kaworu|name:田中家、転生する。
+  - name:加藤ミチル|name:田中家、転生する。
+  qid: null
+  number: 9
+  isbn13: '9784046611826'
+  release_date: '2027-02-17'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 田中家、転生する。 9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tanaka-ke-tensei-suru
+- series_keys:
+  - name:日野彰|name:転生アラサー女子の異世改活
+  qid: null
+  number: 5
+  isbn13: '9784088945354'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 転生アラサー女子の異世改活　5 政略結婚は嫌なので、雑学知識で楽しい改革ライフを決行しちゃいます！
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tensei-arasa-joshi-no-ise-kaikatsu
+- series_keys:
+  - name:三木なずな|name:転生ゴブリンだけど質問ある?
+  qid: null
+  number: 17
+  isbn13: '9784088944227'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 転生ゴブリンだけど質問ある？　17
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tensei-goblin-dakedo-shitsumon-aru
+- series_keys:
+  - name:みっつばー|name:転生したらスライムだった件異聞|sub:魔国暮らしのトリニティ
+  qid: null
+  number: 15
+  isbn13: '9784065467947'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: 講談社
+  edition_type: standard
+  title_display: 転生したらスライムだった件　異聞　〜魔国暮らしのトリニティ〜（15）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tensei-shitara-slime-datta-ken-ibun
+- series_keys:
+  - name:貴家悠|name:テラフォーマーズ
+  qid: null
+  number: 25
+  isbn13: '9784088945125'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: テラフォーマーズ　25
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=terra-formars
+- series_keys:
+  - qid:Q11552274|name:テトテトテ
+  qid: null
+  number: 9
+  isbn13: '9784088433547'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: テトテトテ　9
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tetotetote
+- series_keys:
+  - qid:Q3813166|name:突風とビート
+  qid: null
+  number: 6
+  isbn13: '9784088433424'
+  release_date: '2027-02-25'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 突風とビート　6
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=toppuu-to-beat
+- series_keys:
+  - qid:Q9321046|name:都市伝説解体センターParallel File
+  qid: null
+  number: 4
+  isbn13: '9784088944579'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 都市伝説解体センター Parallel File　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=toshi-densetsu-kaitai-center-parallel-file
+- series_keys:
+  - name:雨神|name:塔の管理をしてみよう
+  qid: null
+  number: 32
+  isbn13: '9784046609908'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 塔の管理をしてみよう　32
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tou-no-kanri-o-shitemiyou
+- series_keys:
+  - name:ZUN|name:東方酔蝶華|sub:ロータスイーター達の酔醒
+  qid: null
+  number: 11
+  isbn13: '9784041181058'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 東方酔蝶華 〜ロータスイーター達の酔醒　11
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=touhou-suichouka
+- series_keys:
+  - name:荒井竜馬|name:追放系の悪役パーティのリーダーに転生したので、ざまぁされる前に自分を追放しました。
+  qid: null
+  number: 2
+  isbn13: '9784046611307'
+  release_date: '2027-02-22'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 追放系の悪役パーティのリーダーに転生したので、ざまぁされる前に自分を追放しました。 〜スキルを奪う『スティール』って悪役過ぎるけど強すぎる〜　2
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tsuihoukei-no-akuyaku-party-no-leader-ni-tensei-shita-node-zamaa-dekiaisareru-mae-ni-jibun-o-tsuihousareta-shimashita
+- series_keys:
+  - name:冨月一乃|name:追放された氷の聖女は暴炎の王子に娶られる
+  qid: null
+  number: 3
+  isbn13: '9784778086565'
+  release_date: '2027-03-11'
+  pages: null
+  publisher: 小学館クリエイティブ
+  edition_type: standard
+  title_display: 追放された氷の聖女は暴炎の王子に娶られる　3
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tsuihousareta-koori-no-seijo-wa-bouen-no-ouji-ni-metorareru
+- series_keys:
+  - qid:Q11567840|name:つらねこ
+  - qid:Q11567840|name:つらねこ.
+  qid: null
+  number: 5
+  isbn13: '9784045004308'
+  release_date: '2027-02-19'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: つらねこ　（5）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tsura-neko
+- series_keys:
+  - qid:Q6381494|name:釣って食べたいギャル澤さん
+  qid: null
+  number: 8
+  isbn13: '9784088945224'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 釣って食べたいギャル澤さん　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=tsutte-tabetai-gyaruzawa-san
+- series_keys:
+  - name:Cygames|name:ウマ娘プリティーダービースターブロッサム
+  qid: null
+  number: 8
+  isbn13: '9784088945248'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ウマ娘 プリティーダービー スターブロッサム　8
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=umamusume-pretty-derby-star-blossom
+- series_keys:
+  - qid:Q11513813|name:私のHな履歴書みてください
+  qid: null
+  number: 15
+  isbn13: '9784088945194'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 私のHな履歴書みてください　15
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=watashi-no-eichi-na-rirekisho-mitekudasai
+- series_keys:
+  - qid:Q11513813|name:私と相性良い人、いませんか?
+  qid: null
+  number: 4
+  isbn13: '9784088945187'
+  release_date: '2027-02-18'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: 私と相性良い人、いませんか？　4
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=watashi-to-aishou-yoi-hito-imasenka
+- series_keys: &id068
+  - qid:Q6487870|name:ウィッチウォッチ
+  qid: null
+  number: 29
+  isbn13: '9784088853703'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ウィッチウォッチ　29
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=witch-watch
+- series_keys: *id068
+  qid: null
+  number: 30
+  isbn13: '9784088853710'
+  release_date: '2027-02-04'
+  pages: null
+  publisher: 集英社
+  edition_type: standard
+  title_display: ウィッチウォッチ　30
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=witch-watch
+- series_keys:
+  - name:Nardack|name:ワールド・ティーチャー
+  qid: null
+  number: 18
+  isbn13: '9784824020291'
+  release_date: '2027-01-20'
+  pages: null
+  publisher: オーバーラップ
+  edition_type: standard
+  title_display: ワールド・ティーチャー 異世界式教育エージェント 18
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=world-teacher
+- series_keys:
+  - name:小林嵩人|name:野人転生|sub:KARATE SURVIVOR IN ANOTHER WORLD
+  qid: null
+  number: 13
+  isbn13: '9784049527094'
+  release_date: '2027-02-27'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 野人転生（13）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=yajin-tensei
+- series_keys:
+  - name:篠月しのぶ|name:幼女戦記
+  qid: null
+  number: 36
+  isbn13: '9784041178904'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 幼女戦記　36
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=youjo-senki
+- series_keys:
+  - name:おちゃう|name:勇者召喚に巻き込まれたけど、異世界は平和でした
+  qid: null
+  number: 11
+  isbn13: '9784041170779'
+  release_date: '2027-02-26'
+  pages: null
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 勇者召喚に巻き込まれたけど、異世界は平和でした　（11）
+  source: rakuten-preorder
+  added_at: '2026-12-19'
+  note: 楽天予約ハーベスト① slug=yuusha-shoukan-ni-makikomareta-kedo-isekai-wa-heiwa-deshita
