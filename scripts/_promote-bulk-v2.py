@@ -974,16 +974,19 @@ def _load_anilist_enrich_map() -> dict:
 
 # ★知らない引数は即abort(2026-12-05 事故): `--help` が無視されてフルモード(=開始時に manga.v2 全削除)に
 #   落ち、 2分で 66k→8k 頁に減った。 引数解析が手書きなので、 未知の旗を黙って捨てるとフルに落ちる。
+# ★直接実行した時だけ見る(2026-12-19): 監査道具(15本)が drop条件を読むためにこのファイルを import すると、
+#   その道具自身の旗(--rebuild 等)で abort していた(月次サニティ orphan-new-series が rc=2 で黙って旧TSVのまま)。
 _KNOWN_FLAGS = {"--dry-run", "--only", "--only-file"}
-_unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in _KNOWN_FLAGS]
-if _unknown or any(a in ("-h", "--help") for a in sys.argv[1:]):
-    print(f"[abort] 未知の引数 {_unknown}。 使い方: 引数なし=フル(manga.v2 全削除→再生成・~110分) / "
-          f"--only a,b / --only-file path / --dry-run(別dir)。 フルには落とさず終了。", file=sys.stderr)
-    sys.exit(2)
-for _flag in ("--only", "--only-file"):
-    if _flag in sys.argv and sys.argv.index(_flag) + 1 >= len(sys.argv):
-        print(f"[abort] {_flag} に値が無い。 フルには落とさず終了。", file=sys.stderr)
+if __name__ == "__main__":
+    _unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in _KNOWN_FLAGS]
+    if _unknown or any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(f"[abort] 未知の引数 {_unknown}。 使い方: 引数なし=フル(manga.v2 全削除→再生成・~110分) / "
+              f"--only a,b / --only-file path / --dry-run(別dir)。 フルには落とさず終了。", file=sys.stderr)
         sys.exit(2)
+    for _flag in ("--only", "--only-file"):
+        if _flag in sys.argv and sys.argv.index(_flag) + 1 >= len(sys.argv):
+            print(f"[abort] {_flag} に値が無い。 フルには落とさず終了。", file=sys.stderr)
+            sys.exit(2)
 
 # --dry-run = 別 dir に出力 (= 既存上書きしない、 diff 比較用)
 if "--dry-run" in sys.argv:
