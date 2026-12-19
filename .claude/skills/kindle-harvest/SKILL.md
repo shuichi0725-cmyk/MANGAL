@@ -60,7 +60,7 @@ python scripts/_kindle-asin-harvest.py status
 ```
 - 1頁1検索(題+作者の keywords)。結果が10件で題の合う物が続く時だけ次の頁をめくる。目安 約1.2万回 = 約40時間。
 - 結果は `candidates.jsonl` に追記(`"via": "kw"`・同じ巻は後の行が勝つ)。済みは `kw-done.txt`。生応答は kind=`kindle-search-kw`。
-- ★12/20 7:40 起動の取り直しは旧い照合で `candidates.jsonl` に書く。**正の判定は下の rejudge の出力**(生応答から作り直すので kw 分も入る)。
+- 12/20 7:40〜の初回分(338頁)は旧い照合で書いた。★12/20 以降の再開は rejudge と同じ照合(起動時に一覧索引から題索引を作る)で書く。それでも**正の判定は下の rejudge の出力**(頁をまたぐ同ASINは rejudge だけが見る・kw 分も生応答から入る)。
 
 ## ★判定し直し rejudge (= 2026-12-20 追加・API不要・約3分)
 

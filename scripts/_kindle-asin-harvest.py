@@ -785,6 +785,24 @@ def kw_targets(order_seed):
     print(f"title 検索した頁 {len(seen)} / うち全部0件 {len(seen - hit)} / 今ある頁に絞って {len(tg)} → {KW_TARGETS}")
 
 
+def _fill_title_index():
+    """★2026-12-20 TITLE_INDEX(norm(題) → {公開slug, SRC})を一覧索引から埋める(数秒)。 harvest-kw と rejudge で同じ物を使う
+    = 取り直しも rejudge と同じ照合(Kindle題が別の頁の題そのもの=続編/新〜/外伝は当てない)で書く。"""
+    o = json.load(open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))
+    i_s, i_t = o["f"].index("slug"), o["f"].index("title")
+    pub2src = {}
+    try:
+        for src, pub in json.load(open(os.path.join(ROOT, ".cache", "prod-page-slugs.json"), encoding="utf-8")).items():
+            pub2src[pub] = src
+    except Exception:
+        pass
+    TITLE_INDEX.clear()
+    for r in o["d"]:
+        if r[i_s] and r[i_t]:
+            TITLE_INDEX.setdefault(norm(str(r[i_t])), set()).update({r[i_s], pub2src.get(r[i_s], r[i_s])})
+    return len(TITLE_INDEX)
+
+
 def harvest_kw(max_pages):
     """kw-targets.txt の頁を keywords 検索で取り直す。 間隔・二重起動ガード・STOP札・200以外で即停止は harvest と同じ(call() 経由)。
     結果は candidates.jsonl に追記(同じ巻は後の行が勝つ= status / 適用はそのまま読める)。 紙の照会はしない。"""
@@ -799,6 +817,7 @@ def harvest_kw(max_pages):
     todo = [s for s in tg if s not in done]
     d = os.path.join(ROOT, "data", "manga.v2")
     print(f"keywords 取り直し: 対象{len(tg)}頁 / 済{len(tg) - len(todo)} / 残{len(todo)} / 直近24時間 {_used_24h()} 単位", flush=True)
+    print(f"照合用の題索引 {_fill_title_index()}題(rejudge と同じ照合で判定する)", flush=True)
     stat, n, t0 = Counter(), 0, time.time()
     try:
         for s in todo:
@@ -873,8 +892,8 @@ def rejudge():
                 if pi["author"] in ("(unknown)", "unknown", "不明"):
                     pi["author"] = ""
                 pis.append(pi)
-    TITLE_INDEX.clear()
-    for pi in pis:
+    _fill_title_index()
+    for pi in pis:  # 頁ファイルの題(索引と表記が違う時の取りこぼし防止)も足す
         TITLE_INDEX.setdefault(norm(pi["title"]), set()).update({pi["slug"], pi["src"]})
     print(f"頁 {len(pis)} を読み込み ({time.time() - t0:.0f}秒)", flush=True)
     out = []
