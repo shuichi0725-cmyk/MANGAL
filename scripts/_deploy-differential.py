@@ -326,6 +326,13 @@ def main():
     if r.returncode != 0:
         print("★abort: build失敗"); print((r.stdout or "")[-1500:]); print((r.stderr or "")[-800:]); sys.exit(6)
     print("build OK")
+    # ★部分ビルドの印(2026-12-19): この out/ は変わった漫画頁だけの一時データで作った=一覧/コーナー面は空のまま残る
+    #   (本番へは選択PUTなので出ない)。 月次サニティの ssr-content がこれを読んで /titles を FAIL にした誤検知を防ぐ。
+    try:
+        with open(os.path.join(OUT, ".mangal-partial-build"), "w", encoding="utf-8") as _pf:
+            _pf.write("diff-deploy partial build")
+    except Exception:
+        pass
     # ★起動ファイル名の安定化(2026-12-07・週次 postbuild と同じ): 意味が同じなら同じ名前=本番の起動ファイルをそのまま参照できる。
     try:
         import _stable_runtime_name

@@ -246,6 +246,14 @@ def main() -> int:
         return 0
 
     targets, picked = collect(a.sample, a.full, a.seed)
+    # ★部分ビルドの out/(DATA週の差分ルート = _deploy-differential.py が印を置く)では一覧/コーナー面が空のまま残る
+    #   (本番へは選択PUTなので出ない)。 印が index.html より新しい = 最後のビルドが部分 → 漫画頁だけ検査する(2026-12-19 /titles 誤検知)
+    _pm = os.path.join(OUT, ".mangal-partial-build")
+    _ix = os.path.join(OUT, "index.html")
+    if os.path.exists(_pm) and (not os.path.exists(_ix) or os.path.getmtime(_pm) >= os.path.getmtime(_ix)):
+        _n0 = len(targets)
+        targets = [p for p in targets if os.sep + "manga" + os.sep in p or "/manga/" in p]
+        print(f"  ★最後のビルドは部分ビルド(DATA週の差分ルート)= 一覧/コーナー面は検査しない(漫画頁 {len(targets):,}/{_n0:,} だけ)")
     print(f"検査対象 {len(targets):,}頁")
     for k, (n, tot) in picked.items():
         print(f"  {k:12} {n:>6,} / {tot:,}" + ("" if n == tot else "  (サンプリング)"))

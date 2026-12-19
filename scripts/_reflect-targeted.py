@@ -103,6 +103,11 @@ def main():
                     for _v in _vs:
                         if _v.get("isbn13"):
                             _is.add(str(_v["isbn13"]))
+                        # ★巻の版違い(特装版/限定版)も頁に載っている(2026-12-19: 特装版→通常版の入れ替え97頁で
+                        #   variants へ移った38冊を「消えた」と数えて push を止めた。 _audit-isbn-loss は11/26に同じ是正済)
+                        for _va in (_v.get("variants") or []):
+                            if isinstance(_va, dict) and _va.get("isbn13"):
+                                _is.add(str(_va["isbn13"]))
             snap[_st] = {"isbn": _is, "editions": _lbl,
                          "vols": sum(len(_e.get("volumes") or []) for _e in (_d.get("editions") or []))}
         return snap

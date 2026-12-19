@@ -270,7 +270,18 @@ def main():
 
     todo, skip = [], collections.Counter()
     hold_gate = []
+    # ★掲載対象外の台帳(non-manga-drop.yml)に載った series_key は頁の元を作らない(2026-12-19 実踏:
+    #   劇場版アニメコミック/複数作家アンソロジーとして外した2件の源頁を、次の --run がまた作っていた)
+    try:
+        import yaml as _y0
+        _nm = _y0.safe_load((ROOT / "data" / "seeds" / "non-manga-drop.yml").read_text(encoding="utf-8")) or {}
+        _drop_keys = {str(e.get("series_key")) for e in (_nm.get("non_manga") or []) if isinstance(e, dict)}
+    except Exception:
+        _drop_keys = set()
     for sid, vv in sorted(vols.items()):
+        if meta[sid][0] in _drop_keys:
+            skip["掲載対象外(non-manga-drop)"] += 1
+            continue
         if any(ib in live for ib, _, _ in vv):
             skip["既に本番に在る(ISBN一致)"] += 1
             continue
@@ -326,11 +337,15 @@ def main():
         kana = seg = None
         ndl_ck = []
         ndl_creators = []
+        ndl_failed = False
         # ★ヨミ: NDL(分かち書き) → 楽天(連結) の順
         for ib, _, _ in vv[:2]:
             try:
-                recs = L.ndl_live_retry(f'isbn="{ib}"', maximum=3)
+                recs = L.ndl_live_retry(f'isbn="{ib}"', maximum=3, raise_on_error=True)
             except Exception:
+                # ★NDLの失敗(時間切れ等・再試行後も)は「書誌なし」と区別する(2026-12-19): ヨミ不明の保留にすると
+                #   本当に読みが無い作品と見分けがつかず、次の実行で拾い直す対象からも漏れる
+                ndl_failed = True
                 recs = []
             for r in recs:
                 if r.get("creators_kana"):
@@ -360,7 +375,8 @@ def main():
                         rk_item = it
                     break
         if not kana:
-            hold.append((key, title, "ヨミ不明(NDL/楽天とも無し)"))
+            hold.append((key, title, "NDL照会失敗(時間切れ等)=次回 --run で取り直す" if ndl_failed
+                         else "ヨミ不明(NDL/楽天とも無し)"))
             continue
         if key in ovr:
             base, src_kind, conf, _ratio = ovr[key], "manual-override", "high", ""
