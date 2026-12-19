@@ -211,6 +211,15 @@ def main():
         if sid_ in sids:
             db_authors[sid_].append(nm)
 
+    # ★索引が頁より古ければ作り直す(2026-12-19: 今日作った頁の ISBN が載っていない古い索引を読み、
+    #   頁化済みの作品を「未掲載=頁化候補/保留」と出し直していた。 _audit-vol0-hidden-first と同じ型)
+    _mv2 = ROOT / "data" / "manga.v2"
+    _newest = max((e.stat().st_mtime for e in os.scandir(_mv2) if e.name.endswith(".yml")), default=0)
+    if not LIVE_ISBN.exists() or LIVE_ISBN.stat().st_mtime < _newest:
+        print("ISBN索引が頁より古い/無い → 作り直す(_exists.py --build)", flush=True)
+        _sp = importlib.util.spec_from_file_location("_exists_mod", ROOT / "scripts" / "_exists.py")
+        _em = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_em)
+        _em.build()
     live = json.loads(LIVE_ISBN.read_text(encoding="utf-8")) if LIVE_ISBN.exists() else {}
     rk = {}
     if HARVEST.exists():

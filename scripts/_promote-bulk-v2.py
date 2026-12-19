@@ -1424,6 +1424,16 @@ DROP_IMPRINT_PATTERNS = ["My first big", "コンビニ", "増刊", "同人", "�
 # ★"collection box" = 全巻BOXセットの構成員レコード(単品流通なし・ISBN無しが常。
 #   多重人格探偵サイコcollection box:愛蔵版 が幽霊vol10-12の別editionとして本番に出た 2026-08-26実踏)。
 DROP_IMPRINT_LOWER_PATTERNS = ["bilingual", "english", "novel", "novels", "remix", "collection box"]
+# ★'novel' の網から外すレーベル(2026-12-19): ころから社「Korocolor's graphicnovel with basue」= 韓国グラフィックノベルの
+#   日本語版(チング/カデギ/ブラを燃やす。恋をする/大邱の夜、ソウルの夜・全て9784907)。 manhwa の日本語版は掲載対象なのに
+#   「graphicnovel」の novel で版ごと消えていた。 英語版(VIZ/CADENCE)・アメコミ翻訳(graphic novel=ベルリン)は従来どおり落とす。
+_DROP_LOWER_EXEMPT = ("korocolor's graphicnovel",)
+
+
+def _lower_for_drop(imp_l):
+    for _x in _DROP_LOWER_EXEMPT:
+        imp_l = imp_l.replace(_x, "")
+    return imp_l
 # 'complete works' は 英訳 全集 で 多用 (= 「TEZUKA OSAMU THE COMPLETE WORKS」、
 # 「The complete works of Fujiko・F・Fujio」 等)。 但し 日本語 imprint で 「= English」
 # 並列表記 cases (= 「藤子・F・不二雄大全集 = The Complete Works of Fujiko・F・Fujio」)
@@ -1866,7 +1876,7 @@ def _build_publisher_cache(con: sqlite3.Connection) -> None:
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
         if _drop_by_no_eq(imp):
             continue
@@ -2552,7 +2562,7 @@ def _get_major_publisher_prefix_legacy(con: sqlite3.Connection, series_id: int) 
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
         if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
             continue
@@ -2586,7 +2596,7 @@ def _get_publisher_prefixes_legacy(con: sqlite3.Connection, series_id: int) -> s
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
         if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
             continue
@@ -3201,7 +3211,7 @@ def edition_passes_filter(ed_row: dict) -> bool:
             return False
     imp_l = imp.lower()
     for pat in DROP_IMPRINT_LOWER_PATTERNS:
-        if pat in imp_l:
+        if pat in _lower_for_drop(imp_l):
             return False
     # 'complete works' 等 「=」 並列表記 除く 英訳 全集 系
     if _drop_by_no_eq(imp):
