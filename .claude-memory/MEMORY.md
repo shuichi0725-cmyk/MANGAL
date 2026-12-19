@@ -100,7 +100,7 @@
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式・12/12 DATA週で名前の安定を確認・⏳CODE週で効き目確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
-- [⏳月次1.2.23の残り(特装版が通常版を押し出す型=ガード未修正・slug生成器バグ・頁化保留8)](distill_2026_12_1223.md)
+- [⏳月次1.2.23の残り(頁化保留8・特装版押し出し/slug生成器は12/19是正済)](distill_2026_12_1223.md)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
 - [⏳連載誌の残り(12/13 作者記事・雑誌の記事を根拠に足し約1万頁是正・道具 ledger_apply3.py・残り=空欄根拠あり5,478/食い違い783/出どころ無し約4,100)](magazine_corrections_mechanism.md)
