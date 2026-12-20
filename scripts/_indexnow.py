@@ -25,7 +25,7 @@
 
 手動:
   python scripts/_indexnow.py --status           # pending 件数・鍵ファイルの本番生存
-  python scripts/_indexnow.py --drain [--dry] [--max N]   # pending を送信(既定 10,000/回)
+  python scripts/_indexnow.py --drain [--dry] [--max N]   # pending を全部送信(500件ずつ・2秒間隔)
   python scripts/_indexnow.py --urls /a,/b       # 任意URL(パス)を即送信
   python scripts/_indexnow.py --clear            # pending を捨てる(422等が続く時の人手リセット)
   python scripts/_indexnow.py --selftest
@@ -55,8 +55,12 @@ PENDING = os.path.join(ROOT, ".cache", "indexnow-pending.json")
 #   上げた後は `--rebuild-ledger out` で、通知なしに今の配信物から作り直す。
 CONTENT = os.path.join(ROOT, ".cache", "indexnow-content.v2.json")
 LOG = os.path.join(ROOT, ".cache", "indexnow-log.jsonl")
-CHUNK = 10000            # 1 POST の上限(仕様)
-MAX_PER_DRAIN = 10000    # 1回の drain で送る上限(超過分は pending に残して次回。 黙って捨てない)
+# ★2026-12-20 Bing Webmaster の指摘(「バッチモードは避けて」+「最近のページが送信されていない」)で改訂:
+#   旧 = 1 POST 1万件・1 drain 1万件まで → 週次で2.3万件変わると1万件だけ送り、残りは次のデプロイ(2日後)まで持ち越していた。
+#   新 = 1 POST は小分け(CHUNK)・POST の間を空ける(GAP_SEC)・1回の drain で溜まった分を全部送り切る。
+CHUNK = 500              # 1 POST の件数(仕様上限は 10,000。 Bing はまとめ送りを嫌う)
+GAP_SEC = 2.0            # POST と POST の間の待ち(9万件でも約6分)
+MAX_PER_DRAIN = 200000   # 1回の drain で送る上限(実質無制限=送り切る。 超過分は pending に残して次回。 黙って捨てない)
 UA = "Mozilla/5.0 (compatible; MANGAL-deploy/1.0; +https://mangal-db.com/about)"
 
 # 送らない頁: 開発用の面(sitemap にも載せていない)・404・placeholder・本棚(noindex・中身は端末ごと。2026-10-31)
@@ -382,7 +386,7 @@ def sanitize_urls(urls):
 
 
 def submit(urls, dry=False, verify=True):
-    """URL(パス)群を ≤10,000 ずつ POST。 戻り = (受理したURLのlist, 失敗URL数, 人向け要約)。
+    """URL(パス)群を CHUNK(500)ずつ・GAP_SEC 間隔で POST。 戻り = (受理したURLのlist, 失敗URL数, 人向け要約)。
     鍵未配信なら送らず ([], len, 理由) を返す(呼び手は pending に留める)。
 
     ★戻りが「件数」でなく「受理したURLそのもの」なのは意図的 (2026-09-04 修正):
@@ -409,6 +413,8 @@ def submit(urls, dry=False, verify=True):
     notes = []
     for i in range(0, len(urls), CHUNK):
         part = urls[i:i + CHUNK]
+        if i:
+            time.sleep(GAP_SEC)
         code, msg = _post(key, part)
         if code == 429:  # 送りすぎ → 少し待って1回だけ再試行
             time.sleep(5)
@@ -431,7 +437,7 @@ def submit(urls, dry=False, verify=True):
 def drain(dry=False, verify=True, max_urls=MAX_PER_DRAIN, exclude=None, purge=False):
     """pending を送信し、受理分だけ pending から消す。 戻り=人向け要約。
 
-    ★max_urls = 1回で送る上限(既定 10,000 = 1 POST)。 本文ハッシュ層(pending_add_files)を抜けて
+    ★max_urls = 1回で送る上限(既定 200,000 = 実質送り切る。2026-12-20 までは 10,000 で持ち越していた)。 本文ハッシュ層(pending_add_files)を抜けて
       なお巨大になる唯一の場合 = テンプレート改修等で**本当に全頁の内容が変わった**時。
       その時も一度に9万を投げず、古い順に上限まで送って残りは pending に留める(= 次の drain で継続)。
       黙って切り捨てず、必ず残数を表示する。
