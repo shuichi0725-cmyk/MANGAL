@@ -7,6 +7,8 @@ import MarqueeTitle from "./MarqueeTitle";
 import { useMangaIndex } from "@/lib/useMangaIndex";
 
 const SHOW = 12;
+/** ★2026-12-20 案C(ページめくり): 4列×2段=8冊ずつ ‹ › でめくる。コーナーの高さが日によって変わらない */
+const PER = 8;
 
 export type MonthPick = {
   slug: string;
@@ -44,6 +46,7 @@ function shuffle<T>(a: T[]): T[] {
 export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
   const [picks, setPicks] = useState<MonthPick[]>(pool.slice(0, SHOW));
   const [dayLabel, setDayLabel] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
   const index = useMangaIndex();
 
   useEffect(() => {
@@ -82,7 +85,7 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
         const label = `${Number(ym.slice(5))}/${hit.n}発売`;
         setDayLabel(hit.n === day ? `きょう ${label}` : label);
         setPicks(
-          // ★2026-12-15 ユーザ指示: 発売日の分は**全部**出す(旧 = ランダム12冊)。横スクロールの見た目は不変・書影は next/image の遅延読み込み
+          // ★2026-12-15 ユーザ指示: 発売日の分は**全部**出す(旧 = ランダム12冊)。★2026-12-20 案C=8冊ずつページめくり(横スクロールをやめた)
           shuffle(hit.items.slice()).map((it) => ({
             slug: it[0],
             title: it[2],
@@ -101,7 +104,14 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
     };
   }, [pool, index]);
 
+  useEffect(() => setPage(0), [picks]);
+
   if (picks.length === 0) return null;
+  const pages = Math.max(1, Math.ceil(picks.length / PER));
+  const cur = Math.min(page, pages - 1);
+  const shown = picks.slice(cur * PER, cur * PER + PER);
+  // 最終ページの空きは見えない枠で埋める(2段に満たない時もコーナーの高さを変えない)
+  const fill = pages > 1 ? PER - shown.length : 0;
 
   return (
     <>
@@ -110,17 +120,16 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
           🗓 {dayLabel}の新刊 {picks.length}冊
         </p>
       )}
-      {/* ★scroll-pl: snapは左paddingを無視して端に吸着する→スナップ位置にも14px余白(2026-07-16 ユーザ指摘) */}
-      <ul className="-mx-3.5 mt-2.5 flex gap-3 overflow-x-auto no-scrollbar px-3.5 pb-1 snap-x scroll-pl-3.5">
-        {picks.map((r) => (
-          <li key={r.slug} className="w-[96px] shrink-0 snap-start">
+      <ul className="mt-2.5 grid grid-cols-4 gap-x-2.5 gap-y-3">
+        {shown.map((r) => (
+          <li key={r.slug} className="min-w-0">
             <Link
               href={`/manga/${r.slug}${r.number ? `#v${r.number}` : ""}`}
               className="block group spring-press"
             >
               <div className="relative aspect-[2/3] w-full overflow-hidden rounded border border-[var(--color-line)] bg-[var(--color-surface-2)]">
                 {r.cover ? (
-                  <CoverImage src={r.cover} alt={r.title} sizes="96px" />
+                  <CoverImage src={r.cover} alt={r.title} sizes="25vw" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center p-2 text-center text-[11px] leading-tight text-ink/45">
                     {r.title.slice(0, 28)}
@@ -133,7 +142,38 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
             </Link>
           </li>
         ))}
+        {Array.from({ length: fill }, (_, i) => (
+          <li key={`fill-${i}`} aria-hidden className="invisible min-w-0">
+            <div className="aspect-[2/3] w-full" />
+            <p className="mt-1 text-[12px] leading-snug">&nbsp;</p>
+            <p className="text-[10px]">&nbsp;</p>
+            <p className="text-[10px]">&nbsp;</p>
+          </li>
+        ))}
       </ul>
+      {pages > 1 && (
+        <div className="mt-2.5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            aria-label="前の8冊"
+            onClick={() => setPage((cur - 1 + pages) % pages)}
+            className="spring-press h-8 w-10 rounded border border-[var(--color-line)] text-[16px] font-bold text-ink/80 hover:text-[var(--color-accent)]"
+          >
+            ‹
+          </button>
+          <span className="min-w-[3.5em] text-center text-[12px] font-semibold tabular-nums text-ink/70">
+            {cur + 1} / {pages}
+          </span>
+          <button
+            type="button"
+            aria-label="次の8冊"
+            onClick={() => setPage((cur + 1) % pages)}
+            className="spring-press h-8 w-10 rounded border border-[var(--color-line)] text-[16px] font-bold text-ink/80 hover:text-[var(--color-accent)]"
+          >
+            ›
+          </button>
+        </div>
+      )}
     </>
   );
 }
