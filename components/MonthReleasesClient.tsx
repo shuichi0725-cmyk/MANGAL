@@ -135,9 +135,12 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
                     {r.title.slice(0, 28)}
                   </div>
                 )}
+                {/* ★2026-12-20 案2: 巻は書影の右下に重ねる(発売日は見出しにあるのでカードには出さない) */}
+                <span className="absolute bottom-[3px] right-[3px] rounded-[3px] border border-[var(--color-accent)]/50 bg-black/80 px-[5px] py-px text-[10px] font-extrabold leading-tight text-[var(--color-accent)]">
+                  {r.number ? `${r.number}巻` : "新刊"}
+                </span>
               </div>
               <MarqueeTitle text={r.title} className="mt-1 text-[12px] leading-snug text-ink/85 group-hover:text-[var(--color-accent)]" />
-              <p className="truncate text-[10px] font-semibold text-[var(--color-accent)]">{r.sub}</p>
               <p className="truncate text-[10px] text-ink/50">{r.authors}</p>
             </Link>
           </li>
@@ -146,7 +149,6 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
           <li key={`fill-${i}`} aria-hidden className="invisible min-w-0">
             <div className="aspect-[2/3] w-full" />
             <p className="mt-1 text-[12px] leading-snug">&nbsp;</p>
-            <p className="text-[10px]">&nbsp;</p>
             <p className="text-[10px]">&nbsp;</p>
           </li>
         ))}
