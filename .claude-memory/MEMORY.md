@@ -60,6 +60,7 @@
 - [★Amazonリンク=エラー回避>ブラウザ](kindle_link_browser_not_app.md)
 - [★Kindle収穫は予約起動しない・Haiku/12秒/上限なし/エラー即停止](feedback_kindle_no_scheduled_start.md)
 - [★仏BD翻訳は載せない](scope_bd_translation_not_listed.md)
+- [★コンビニ限定は絶対drop・アンソロ疑い/成人疑いもdrop(本当にあった系120頁12/21)](scope_konbini_anthology_adult_drop.md)
 - [★非掲載はnon-manga-drop.ymlへ(tsvは未結線)](amecomi_drop_tsv_not_wired.md)
 - [★先読みは想定どおり(スマホも可・通信量で止めない・物差しは使った時のレスポンス)](feedback_prefetch_is_intended.md)
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
