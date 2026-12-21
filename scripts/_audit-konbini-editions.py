@@ -50,11 +50,29 @@ HIGH = re.compile(
     r'ヤングジャンプ・コミックスセレクション|My ?First ?BIG.*|マイファーストビッグ.*|'
     r'Comic魂.*|コミック魂.*|はちどり版|'
     r'(SPコミックス[ 　.]*)?SP ?(ポケットワイド|pocket ?wide)|SPコミックス[ 　.]*ポケットワイド|'
-    r'My ?first ?wide|マイファーストワイド|(King ?series ?)?漫画スーパーワイド)$', re.I)
+    r'My ?first ?wide|マイファーストワイド|(King ?series ?)?漫画スーパーワイド|'
+    # ★2026-12-21 追補(Wikipedia「コンビニコミック」「少年画報社」の出版社別レーベル一覧=手元ダンプ 2026-12-01 で裏取り)。
+    #   ユーザ裁定 2026-12-21「コンビニ限定は絶対ドロップ」= C(単独版)も落とす対象になった。
+    #   落とし方: 単独頁=non-manga-drop.yml(reason konbini_reprint) / 混在=volume-exclude.yml(★必ず巻ごとに楽天叢書名で確認=
+    #   種2の版ラベルが誤っている型あり: 女帝の「Gコミックス」版の中身9-24巻はニチブン/芳文社の普通版だった)
+    r'.*coins ?アクション ?オリジナル.*|.*Coinsアクションオリジナル.*|アクションコミックス ?Coins|'
+    r'(芳文社|まんがタイム)?(マイパル|MY ?PAL) ?(コミックス|COMICS)|My ?first ?casual|ブルーコミックス|'
+    r'集英社マンガ総集編シリーズ|にゃん ?COMI|(パチスロ)?Gコミックス|Y[KC] ?(ベスト|best)( ?(コミックス|wide))?|'
+    r'コアコミックス|アリババ ?コミックス( ?SPECIAL)?|セブンアリババ文庫|クライ ?max ?シリーズ|マイウェイコミックス|'
+    r'ムーコミックス|Kadokawa絶品コミック|MFRシリーズ|Tokuma favorite comics|Judy comics wide|'
+    r'Kibo comics[ :]*casual ?wide|.*Chukoコミック ?lite|Bunch ?world|(Primo)?アイランド・?コミックス ?(PRIMO)?)$', re.I)
 # ★裁定済み = 候補には当たるが**コンビニ廉価本ではない**と証拠つきで確認したもの(2026-08-30)。
 #   再掲すると毎回同じ調査をやり直すことになるので、根拠を添えてここに固定する。
 SETTLED = {
-    "ぶんか社コミック文庫": "判型=文庫(28/28)・価格中央869円。ぶんか社の通常の文庫レーベル",
+    # --- 2026-12-21 Wikipedia/ネットで裁定(コンビニではない) ---
+    "ホラーコミックススペシャル": "秋田書店 1991創刊『サスペリア』系のB6判の通常レーベル(Wikipedia「秋田書店」)",
+    "HORROR COMICS SPECIAL": "同上(英字表記)",
+    "A.L.C.SELECTION": "秋田レディースコミックスセレクション=Wikipediaで通常レーベル扱い・733円・電子版あり",
+    "A.L.C. selection": "同上",
+    "少年サンデーコミックススペシャル": "通常の新刊にも使う(ハヤテ完全版・コナン特別編集 990円)。レーベル一律では決めない",
+    "マンサンコミックス": "『漫画サンデー』の通常単行本レーベル(実業之日本社)",
+    "On blue comics": "祥伝社のBLレーベル(小学館ブルーコミックスとは別)",
+    "ぶんか社コミック文庫":"判型=文庫(28/28)・価格中央869円。ぶんか社の通常の文庫レーベル",
     "青林堂オンデマンド": "オンデマンド出版(絶版の受注生産復刻)。コンビニ流通ではない",
     "山岸凉子スペシャルセレクション": "1320円・潮出版社 希望コミックス。作家別の作品集で廉価本ではない",
     "秋田コミックスセレクト": "★1984年刊・641〜748円・叢書=秋田コミックス・セレクト。"
@@ -98,7 +116,8 @@ def main():
             eds[(c[I["slug"]], c[I["ed_idx"]])].append(c)
 
     cands = {k: v for k, v in eds.items()
-             if CAND.search((v[0][I["ed_imprint"]] or "") + " " + (v[0][I["ed_label"]] or ""))}
+             if CAND.search((v[0][I["ed_imprint"]] or "") + " " + (v[0][I["ed_label"]] or ""))
+             or HIGH.match((v[0][I["ed_imprint"]] or "").strip())}
     want = {c[I["isbn13"]] for v in cands.values() for c in v if c[I["isbn13"]]}
     info = {}
     with io.open(RAK, encoding="utf-8", errors="replace") as f:

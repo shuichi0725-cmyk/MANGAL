@@ -20,3 +20,11 @@ metadata:
 - 表 = docs/production-diagnostics/hontou-ni-atta-drop-2026-12-21.tsv(commit f851673b21 の次)。
 
 関連: [[exclusion_priority_policy]] [[konbini_sweep_2026_08_state]] [[amecomi_drop_tsv_not_wired]] [[drop_page_redirect_chain]]
+
+## 2026-12-21 続き = コンビニ版の全体掃引(ユーザ「wikiやネットで可能なかぎりしらべてすすめて」)
+- 根拠 = Wikipedia「コンビニコミック」の出版社別レーベル一覧(手元ダンプ)+「少年画報社」(YKベスト=コンビニ)。検出器 `_audit-konbini-editions.py` の HIGH/SETTLED に焼いた。
+- 実施: コンビニ版だけの頁 **255頁** を non-manga-drop(konbini_reprint)で外した(commit d14c0dc5c0)。混在12頁は volume-exclude で巻だけ抜いた(+extra-editions の5版を除去)。
+- ★罠: 種2の版ラベルを信じない。女帝の「Gコミックス」版の中身は9-24巻が普通版(ニチブン1152円/芳文社607円)だった=誤って抜いて戻した。**混在は巻ごとに楽天叢書名・価格で確認**。
+- ★罠: 巻を抜くと number-dedup で隠れていた同版の別ISBNが浮く(COBRA MFR・乾いて候)→ 種2から版の全ISBNを一括で抜く。extra-editions 由来の版は volume-exclude の後に足し直されるので本体から消す。
+- 非コンビニと裁定: ホラーコミックススペシャル(秋田サスペリア系)/A.L.C.SELECTION/少年サンデーコミックススペシャル/マンサンコミックス/on BLUE/秋田コミックスセレクト。
+- ⏳残り: canonical頁のコンビニ版 約25版(本体yml直し)/全版コンビニの頁2(項羽と劉邦・三国志諸葛孔明2002)/本編とkey共有の2頁(鎌倉ものがたり推理編・新女苦道伝れい=page-dedup)/リッキー台風/続戦国自衛隊(同数で主版不明)/楽天叢書名だけ一致3(ブッダ・キューティーハニー・キジトラ猫)/蒼コミックスBLACK BUNKO(未確定)。表= docs/production-diagnostics/konbini-mixed-2026-12-21.tsv
