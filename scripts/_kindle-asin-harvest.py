@@ -350,6 +350,7 @@ def match_author(pages, items):
             continue
         base, n = vol_of(it["title"])
         kin.append({**it, "base": norm(base), "n": n, "color": "カラー" in it["title"],
+                    "colored": _is_color_ed(it["title"]), "notmanga": _not_manga(it.get("nodes")),
                     "au": [norm(a) for a in it.get("authors") or [] if a]})
     # 上中下 → 番号(同じ本体題に「中」があれば 下=3、無ければ 下=2)
     has_mid = {k["base"] for k in kin if k["n"] == "M"}
@@ -389,7 +390,11 @@ def match_author(pages, items):
                 dd = days(dt, k["date"]) if dt and k["date"] else None
                 tier = 0 if (dd is not None and dd <= 62) else 1
                 note = ""
-                if pos == "infix":
+                if k["notmanga"]:
+                    note = "not_manga"
+                elif k["colored"] and not _is_color_ed(str(pg.get("label") or "") + " " + str(pg.get("title") or "")):
+                    note = "color"
+                elif pos == "infix":
                     note = "infix"
                 elif pos == "prefix" and tier:
                     note = "prefix"
@@ -437,7 +442,42 @@ def _item_brief(it):
     return {"asin": it["asin"], "title": (ii.get("title") or {}).get("displayValue", ""),
             "date": ((ii.get("contentInfo") or {}).get("publicationDate") or {}).get("displayValue", "")[:10],
             "binding": ((ii.get("classifications") or {}).get("binding") or {}).get("displayValue", ""),
-            "authors": [c.get("name") for c in ((ii.get("byLineInfo") or {}).get("contributors") or [])]}
+            "authors": [c.get("name") for c in ((ii.get("byLineInfo") or {}).get("contributors") or [])],
+            "nodes": sorted({x for b in ((it.get("browseNodeInfo") or {}).get("browseNodes") or [])
+                             for x in _chain_all(b)})}
+
+
+def _chain_all(bn):
+    out = []
+    while bn:
+        out += [bn.get("displayName", ""), bn.get("contextFreeName", "")]
+        bn = bn.get("ancestor")
+    return out
+
+
+# ★2026-12-22 ユーザ「カラー版と取り違え/漫画と思ったらラノベ、この二つは回避したい」。
+#   ①Kindle題がカラー版そのもの(カラー版/フルカラー/セミカラー…)で、頁・版がカラー版でない → 見直し(why=color)。
+#     おまけ表記(【電子限定描き下ろしカラーイラスト付き】【電子限定フルカラー漫画付き】)は版ではないので除いて見る。
+#   ②Kindle側がマンガ/コミックの売り場に無く、小説・文芸・書籍の売り場に在る → 見直し(why=not_manga)。
+#     売り場の分類が無い物(TL/BL/成人の漫画に多い)は判定しない(=従来どおり)。
+_COLOR_ED = re.compile(r"カラー版|フルカラー|オールカラー|セミカラー|パートカラー|総カラー|full ?colou?r|極彩色|彩色版|着色版|カラー化|カラー単行本", re.I)
+_COLOR_BONUS = re.compile(r"[【\[(（][^】\])）]*(?:イラスト|漫画|マンガ|ページ|口絵|特典)[^】\])）]*[】\])）]")
+_MANGA_NODES = {"Amazonマンガ", "マンガ", "コミック", "BLマンガ", "TLマンガ", "少年マンガ", "青年マンガ", "少女マンガ",
+                "女性マンガ", "アダルトマンガ"}
+_BOOK_NODES = {"ライトノベル", "小説・文芸", "日本の小説・文芸", "文芸作品", "ボーイズラブノベルス", "小説・サブカルチャー",
+               "アダルト小説・サブカルチャー", "小説", "英米の小説・文芸", "文学・評論", "趣味・実用", "ノンフィクション",
+               "新書・文庫", "ビジネス・経済", "人文・思想", "歴史・地理", "社会・政治"}
+
+
+def _is_color_ed(title):
+    return bool(_COLOR_ED.search(_COLOR_BONUS.sub("", unicodedata.normalize("NFKC", title or ""))))
+
+
+def _not_manga(nodes):
+    ns = set(nodes or [])
+    if not ns or ns & _MANGA_NODES:
+        return False
+    return bool(ns & _BOOK_NODES) or any(x.startswith("Kindle書籍タイトル") for x in ns)
 
 
 def harvest_page(pg, author):

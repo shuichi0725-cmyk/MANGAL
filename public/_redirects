@@ -2,6 +2,9 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/gotobun-no-hanayome /manga/gotoubun-no-hanayome 301
+/manga/hayate-no-gotoku-kanzenban /manga/hayate-no-gotoku 301
+/manga/reberu-1-de-idomu-shibari-purei /manga/level-1-de-idomu-shibari-play 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -7249,7 +7252,6 @@
 /manga/goto-hayako-no-saiban-byu-nikki /manga/gotou-hayako-no-saiban-byuu-nikki 301
 /manga/goto-matabee /manga/gotou-matabee 301
 /manga/goto-san-wa-furimukasetai /manga/gotou-san-wa-furimukasetai 301
-/manga/gotobun-no-hanayome /manga/gotoubun-no-hanayome 301
 /manga/gotoge-koyoharu-tanpenshu /manga/gotouge-koyoharu-tanpenshuu 301
 /manga/gotoku-shunju /manga/gotoku-shunjuu 301
 /manga/gotoshu-sama-to-yogoto-nureru-mitsugi /manga/gotoushu-sama-to-yogoto-nureru-mitsugi 301
@@ -8244,7 +8246,6 @@
 /manga/hayamirasenjinnobashaumadaisakusenbisu /manga/hayami-rasenjin-no-bashauma-daisakusen-bis 301
 /manga/hayano-sensei-no-aijo-hyogen-ga-kyo-mo-okashii /manga/hayano-sensei-no-aijou-hyougen-ga-kyou-mo-okashii 301
 /manga/hayate-kurosu-bureedo-2-yaan /manga/hayate-cross-blade-2-yaan 301
-/manga/hayate-no-gotoku-kanzenban /manga/hayate-no-gotoku 301
 /manga/hayate-x-blade /manga/hayate-cross-blade 301
 /manga/hayato-18-ban-shobu /manga/hayato-18-ban-shoubu 301
 /manga/hayawakari-komikku-sangokushi /manga/hayawakari-comic-sangokushi 301
@@ -21723,7 +21724,6 @@
 /manga/reberu-0-no-muno-tansakusha-to-sagesumaretemo-jitsu-wa-sekai-saikyo-desu /manga/level-0-no-munou-tansakusha-to-sagesumaretemo-jitsu-wa-sekai-saikyou-desu 301
 /manga/reberu-1-dakedo-yuniiku-sukiru-de-saikyo-desu /manga/level-1-dakedo-yuniiku-skill-de-saikyou-desu 301
 /manga/reberu-1-dakedo-yuniiku-sukiru-de-saikyo-desu-2 /manga/level-1-dakedo-yuniiku-skill-de-saikyou-desu 301
-/manga/reberu-1-de-idomu-shibari-purei /manga/level-1-de-idomu-shibari-play 301
 /manga/reberu-1-kara-hajimaru-shokan-muso /manga/level-1-kara-hajimaru-shoukan-musou 301
 /manga/reberu-1-no-dakarekata /manga/level-1-no-dakarekata 301
 /manga/reberu-1-no-saikyo-kenja /manga/level-1-no-saikyou-kenja 301
