@@ -17,23 +17,6 @@ volumes:
 - number: 6
   release_date: '1983-10'
 extra_editions:
-- type: wideban
-  label: King series 漫画スーパーワイド
-  imprint: King series 漫画スーパーワイド
-  publisher: 小池書院
-  volumes:
-  - number: 1
-    isbn13: '9784862257727'
-    release_date: '2011-09'
-  - number: 2
-    isbn13: '9784862257734'
-    release_date: '2011-09'
-  - number: 3
-    isbn13: '9784862257741'
-    release_date: '2011-10'
-  - number: 4
-    isbn13: '9784862257772'
-    release_date: '2011-10'
 - type: shinsoban
   label: King series(小池書院)
   imprint: King series
