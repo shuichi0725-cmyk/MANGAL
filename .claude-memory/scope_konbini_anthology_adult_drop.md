@@ -30,3 +30,4 @@ metadata:
 - 続き(同日・ユーザ「つづけて!」): canonical 33頁の extra_editions からコンビニ版を除去(本体yml)/全版コンビニの5頁を非掲載(手塚治虫のこわい本・項羽と劉邦・三国志諸葛孔明2002・鎌倉ものがたり推理編・新女苦道伝れい。後2者は本編とkey共有→page-dedup+alias)/楽天叢書名で接ぎ木を確認した6頁の巻を除去(ブッダ9-10・キューティーハニー2-3・キジトラ猫・続戦国自衛隊8-10・ルパン三世H3・かってにシロクマ2015新装)。死にキーになった canonical 3本(tanpenshuu・za-sanbiki-no-samurai・tezuka-osamu-no-kowai-hon)を退役。
 - 非コンビニ追加裁定: 蒼コミックスBLACK BUNKO(蒼馬社 怪奇恐怖全集の文庫)/Sebunコミックス(世界文化社880円)。
 - これで当日の候補表(konbini-mixed-2026-12-21.tsv)は全件処理済み。次の掃引は `_audit-konbini-editions.py`(★volume-flat.tsv が古いと新頁を見ない=先に作り直す)。
+- 12/21 照合表(volume-flat.tsv)を作り直して再掃引: 新たに ねこぱんちデカ盛(にゃんCOMI)非掲載・仁義S新装版(秋田トップコミックスWIDE 662円=12/11に extra-editions で付いた)除去・鎌倉ものがたり推理編は予約頁seedから復活していたので seed撤去+deny。★頁dropは preorder-pages seed も残っていないか確認すること。再掃引後 = A 0 / B 1(女帝=種2がGコミックスと誤ラベル・実際はニチブンコミックス921円=残す既知例外) / D 0。

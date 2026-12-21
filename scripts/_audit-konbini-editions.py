@@ -45,7 +45,7 @@ OUT = os.path.join(ROOT, "docs", "production-diagnostics", "konbini-triage.tsv")
 HIGH = re.compile(
     r'^(KPC|KPC ?mini|講談社プラチナコミックス|プラチナS・girlセレクション|'
     r'Shueisha ?home ?remix|集英社ホームリミックス|Birz ?comics ?remix|'
-    r'(食)?Akita ?top ?comics( ?wide)?|秋田トップコミックス|'
+    r'(食)?Akita ?top ?comics( ?wide)?|秋田トップコミックス( ?WIDE)?|'
     r'ジャンプ[ 　]?(・)?コミック(ス)?[ 　]?(・)?セレクション|ジャンプC・セレクション.*|'
     r'ヤングジャンプ・コミックスセレクション|My ?First ?BIG.*|マイファーストビッグ.*|'
     r'Comic魂.*|コミック魂.*|はちどり版|'
