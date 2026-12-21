@@ -464,6 +464,7 @@ def clean_kana(kana, subtitle=None, base=None):
         return None
     k = unicodedata.normalize("NFKC", str(kana)).strip()
     k = _hira2kata(k)
+    _raw_segs = k.split()   # 楽天ヨミの空白=語境界(下の副題差し引きの裏付けに使う)
     # ★英字の副題(2026-12-11 実踏: 街ブラJOKER〜Discover The Next Gotham〜 → ヨミ「マチブラジョーカー ディスカバー ザ
     #   ネクスト ゴッサム1」)。英字は下の機械読みで差し引けないので、楽天ヨミの空白(=語境界)を使い、副題の語数ぶん末尾の
     #   区切りを落とす。副題が英字2語以上・ヨミの区切りが語数+1以上の時だけ。
@@ -502,6 +503,21 @@ def clean_kana(kana, subtitle=None, base=None):
             k = k[:-len(sr)]
         elif sr and len(sr) >= 5 and sr[:len(sr) * 3 // 4] in k:  # 部分一致(読みズレ許容)
             k = k[:k.index(sr[:len(sr) * 3 // 4])]
+        elif sr and len(sr) >= 8:
+            # ★副題の途中で機械読みがずれる型(2026-12-21 実踏: 最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜
+            #   愛し=楽天アイシ/機械イトシ → 3/4 一致が効かずヨミに副題が丸ごと残った)。
+            #   末尾から副題読みと同じ長さ(±2)の位置で、先頭の半分以上が一致し、かつ★その位置が楽天ヨミの
+            #   空白(語境界)の直後である所だけ切る(空白の裏付けが無いと 呪術廻戦/ 型の半端な切れ方をした)。
+            _h = max(5, len(sr) // 2)
+            _bounds = set()
+            _acc = 0
+            for _sg in _raw_segs[:-1]:
+                _acc += len(re.sub(r"[（）()・:：!！?？、。,\.「」『』〜～~]", "", _sg))
+                _bounds.add(_acc)
+            for _p in range(max(1, len(k) - len(sr) - 2), max(1, len(k) - len(sr) + 3)):
+                if _p in _bounds and k[_p:_p + _h] == sr[:_h]:
+                    k = k[:_p]
+                    break
     for _ in range(3):
         k2 = _VOL_KANA.sub("", _ATCOMIC_KANA.sub("", k))
         k2 = re.sub(r"\d+$", "", k2)
