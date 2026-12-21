@@ -3563,9 +3563,13 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 _oi = _norm_isbn(_occ.get("isbn13")) if _occ else ""
                 _ot = _rakuten_title(_oi) if _oi else ""
                 _ct = (supp_vol.get("_title") or "") + " " + _rakuten_title(_ci)
+                # ★特装版是正seedに通常版の登録が在る巻は seed が正(下流で通常版ISBNへ差し替わる)= ここで入れ替えない
+                #   (2026-12-22 五等分14型: 別の巻を主にすると seed の差し替えが効かず通常版ISBNが消えた)。
+                _sf_occ = _special_fix_map().get(_oi) if _oi else None
                 if (_occ is not None and _oi and _oi != _ci and _oi[4:6] == _ci[4:6]
                         and _special_label(_ot) and not _special_label(_ct)
-                        and not (_occ.get("variants") or [])):
+                        and not (_occ.get("variants") or [])
+                        and not (_sf_occ and str(_sf_occ.get("normal_isbn") or "") != _ci)):
                     clean_vol["variants"] = [{"label": _special_label(_ot), "isbn13": _oi,
                                               "cover_url": _occ.get("cover_url") or _cover_for(_oi),
                                               "price": None}]
@@ -3605,7 +3609,10 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 #   (2026-12-19 ちいかわ9: 特装版の発売日が早く「最古日」で勝って通常版が消えた)。 同じ出版者記号の時だけ。
                 if cur_v is not None and v.get("isbn13") and cur_v.get("isbn13"):
                     _vi, _ki = _norm_isbn(v["isbn13"]), _norm_isbn(cur_v["isbn13"])
-                    if _vi != _ki and _vi[4:6] == _ki[4:6]:
+                    # ★特装版是正seedに載る特装版ISBNとの取り合いは、従来の選択(最古日)→seedで通常版ISBNへ差し替え に任せる
+                    #   (2026-12-22 五等分の花嫁14: 特装版14 vs フルカラー版14 で後者を主にし、seed の通常版14が消えた・10頁)。
+                    _sfm_m = _special_fix_map()
+                    if _vi != _ki and _vi[4:6] == _ki[4:6] and _vi not in _sfm_m and _ki not in _sfm_m:
                         _vs = _special_label(_rakuten_title(_vi) + " " + (v.get("title_display") or ""))
                         _ks = _special_label(_rakuten_title(_ki) + " " + (cur_v.get("title_display") or ""))
                         if bool(_vs) != bool(_ks):
