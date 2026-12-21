@@ -4438,3 +4438,13 @@ dedup:
   title: 虹色のトロッキー
   isbns: 3
   note: '2026-12-12 題誤記(トロッキー)の別頁=潮出版社 希望コミックス1-3巻だけの断片。本頁の通常版1-3巻が双葉愛蔵版にすり替わっていた分をedition-overridesで潮全8集に組み直し統合。ユーザ「go」'
+- drop: kamakura-monogatari-suirihen-bun-buku-chagama
+  canonical: kamakura-monogatari
+  title: 鎌倉ものがたり・推理編 ぶんぶく茶釜
+  isbns: 1
+  note: '2026-12-21 Coinsアクションオリジナル(双葉社コンビニ版)だけの頁=非掲載。series_keyが本編と共有のため page-dedup で止める。ユーザ裁定「コンビニ限定は絶対ドロップ」'
+- drop: shin-onna-kudouden-rei
+  canonical: onna-kudouden-rei
+  title: 新女苦道伝れい
+  isbns: 3
+  note: '2026-12-21 Comic魂別冊(コンビニ版)だけの頁=非掲載。series_keyの1つが本編と共有のため page-dedup でも止める。ユーザ裁定「コンビニ限定は絶対ドロップ」'
