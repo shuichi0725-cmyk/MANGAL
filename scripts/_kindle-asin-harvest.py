@@ -641,6 +641,38 @@ def judge_page(pi, items):
         for o in lst[1:]:
             if o["edition"] != lst[0]["edition"]:
                 o["verdict"], o["why"] = "review", "asin_dup_edition"
+    # ★2026-12-22 冊数の違う版(ユーザ共有: Dr.スランプ= JC 全18巻・文庫 全9巻・Kindle は「JC DIGITAL」の名で全9巻=文庫の区切り)。
+    #   Amazon は電子化の元になった版の発売日を Kindle 側に載せる。 ある版の全巻が Kindle と巻番号+日付±62日(A)で揃い、
+    #   版の語(文庫/愛蔵…)が Kindle 題に無いだけで見直しになっていて、 Kindle 側にその版の冊数より先の巻が無いなら
+    #   → その版に採る(why=date_edition)。 同じASINを日付のずれた別の版(B)に当てていた分は見直しへ(why=date_edition_other)。
+    kmax = defaultdict(int)
+    for it in items:
+        b, n = vol_of(it.get("title") or "")
+        if isinstance(n, int):
+            kb = norm(b)
+            kmax[kb] = max(kmax[kb], n)
+    by_ed = defaultdict(list)
+    for o in out:
+        by_ed[o["edition"]].append(o)
+    for ed, vs in by_ed.items():
+        if not vs or not all(o["verdict"] == "review" and o["why"] == "edition" and str(o["grade"]).startswith("A") for o in vs):
+            continue
+        asins = [o["kindle_asin"] for o in vs]
+        if len(set(asins)) != len(asins):
+            continue
+        nums = [o["number"] for o in vs]
+        top = max(kmax.get(norm(vol_of(o["kindle_title"])[0]), 0) for o in vs)
+        if top > max(nums):
+            continue
+        # 別の版でも日付が合って(A)採っているなら、どちらの版か決められない = 触らない
+        if any(o["edition"] != ed and o["verdict"] == "take" and o["grade"] == "A" and o["kindle_asin"] in set(asins) for o in out):
+            continue
+        for o in vs:
+            o["verdict"], o["grade"], o["why"] = "take", "A", "date_edition"
+        aset = set(asins)
+        for o in out:
+            if o["edition"] != ed and o["verdict"] == "take" and o["kindle_asin"] in aset and o["grade"] != "A":
+                o["verdict"], o["why"] = "review", "date_edition_other"
     return out
 
 
