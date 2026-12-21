@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 755047e6-7296-4808-a51c-66191261d420
-  modified: 2026-12-19T22:16:56.447Z
+  modified: 2026-12-21T20:00:06.880Z
 ---
 
 2026-12-20 1巡目完了(自然終了・done 70,449頁)。seed `data/seeds/kindle-asin.jsonl` は2行のまま=**まだ何も適用していない**。
@@ -27,4 +27,5 @@ metadata:
 **How to apply:** 適用は安全側153,604巻から(ユーザGO後)。直す順番は ①判定の直し(版の一致・別頁題・長さ上限)を生応答で判定し直す=API不要 → ②keywords で空振り頁を取り直す(ユーザの「Kindle収穫続けて」相当のGOが要る)。[[kindle_link_browser_not_app]] [[feedback_kindle_no_scheduled_start]]
 
 **12/20 追記**: ②の道具を用意した(始めていない)= `_kindle-asin-harvest.py kw-targets`(対象12,029頁を作成済み)→ `harvest-kw`。トリガー「Kindle取り直して」(skill kindle-harvest)。
+**12/22 取り直し完了+rejudge再実行**: 取り直しは12/22 01:40ごろ自然に終了(済11,994/対象12,029・残り35頁=12/21〜22にコンビニ版などで消した頁)。keywords でも NoResults 11,448 / 結果あり 547(4.6%)=title空振りの大半は**本当にKindle版が無い**頁だった。「採る」が増えたのは長い題(なろう系・副題つき)の 266巻/119頁だけ(抜き取りで正しい)。rejudge 後の v2 = 採る166,999 / 見直し21,613 / なし79,798(12/20の v2 は `candidates-v2.prev-20261220.jsonl` に控え)。**seed 適用はまだ=ユーザGO待ち**。
 **12/20 ①実施**: 照合を直し `rejudge`(API不要)で全頁判定し直し → `candidates-v2.jsonl` = 採る166,918 / 見直し21,683 / なし80,829(旧 採る173,193)。旧の採る→見直し11,835・→なし605、なし→採る4,536・見直し→採る1,616。見直しの理由= edition 10,356 / B版そろわず 3,558 / ambiguous 2,955 / asin_dup_edition 1,710 / reissue 1,670 / prefix 1,139 / infix 221 / cross_page 74。採るの中の同ASIN重複=0。取り直し(12/20 7:40起動・旧照合で書く)が終わったら rejudge を再実行→ v2 から適用(ユーザGO)。
