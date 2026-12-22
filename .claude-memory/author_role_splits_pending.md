@@ -9,3 +9,7 @@ metadata:
 **版の重複** 4頁(tenka-musou / kousaka-shachou… / ouji-sama-no-dakimakura / yappa-ningen…)= volumes-supplement(deluxe)と volumes-supplement-offset(standard)に同じISBN → offset 側の edition_type を deluxe に。ほか neo-devilman・2001yamonogatari・watari・inasaku。
 **鵺**(nue-1998)後編 = 9784091912251(楽天・小学館文庫 1998-06)を種4へ3巻として追加。
 **Why:** ユーザ「1と2すすめて」(調査と案まで)。**How to apply:** Goが出たらKindle131巻+Web材料2,428頁と一緒に1回で反映。[[feedback_confirm_merges_per_group]]
+
+## 2026-12-22 ユーザ「両方はい」= seed は適用済み・頁への反映だけ残り
+- 著者57頁(author-overrides)・版の重複8頁・鵺3巻(種4)・掲載外3頁(z-mazinger=イタリア語版 / rozen-maiden-entr-acte / yosshii-story-4-koma…=アンソロジー)。退避 `.cache/percase-20261222-bak/`。
+- 反映(Kindle131巻+Web材料2,428頁と1回で): `--only-file` に `.cache/wm1222/reflect-percase.txt`(66頁)も合わせる・`--drop z-mazinger,rozen-maiden-entr-acte,yosshii-story-4-koma-gyagu-battle-nikoniko-hen`。反映後に著者のヨミと、各頁の版タブを確かめる。

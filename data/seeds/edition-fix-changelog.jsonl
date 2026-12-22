@@ -484,3 +484,12 @@
 {"op": "konbini_edition_exclude", "slug": "jingi-s", "at": "2026-12-21", "isbns": ["9784253249485", "9784253249492", "9784253249508", "9784253249515", "9784253249522", "9784253249539", "9784253249546", "9784253249553"], "before": "新装版(2018) 秋田トップコミックスWIDE 8冊", "after": "除去(volume-exclude)", "note": "7月の hold16 では『唯一の実体』だったが、今は本編YCC全19巻が同頁にある"}
 {"op": "extra_edition_drop_konbini", "slug": "jingi-s", "at": "2026-12-21", "before": "extra-editions に 新装版(2018) 秋田トップコミックスWIDE 8冊(12/11 7人のシェイクスピア型で追加)", "after": "除去(コンビニ判 662円)", "revert": ".cache/extra-editions.yml.bak-konbini-jingi-20261221"}
 {"slug": "daitokai-ni-hoero", "op": "isbn-fix", "number": 9, "before": "9784049247268", "after": "9784049247367", "evidence": "楽天「大都会にほえろ 第9巻」楠桂 1998-06-17", "at": "2026-12-22"}
+{"op": "supp-edition-type", "slug": "tenka-musou", "isbn13": "9784088594514", "before": "standard", "after": "deluxe", "reason": "同じ巻が種4の2ファイルに別の版で登録=タブ重複", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "supp-edition-type", "slug": "kousaka-shachou-wa-gaman-dekinai", "isbn13": "9784065372364", "before": "standard", "after": "deluxe", "reason": "同じ巻が種4の2ファイルに別の版で登録=タブ重複", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "supp-edition-type", "slug": "ouji-sama-no-dakimakura", "isbn13": "9784799767122", "before": "standard", "after": "deluxe", "reason": "同じ巻が種4の2ファイルに別の版で登録=タブ重複", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "supp-edition-type", "slug": "yappa-ningen-yamete-seikai-dawa", "isbn13": "9784065382059", "before": "standard", "after": "deluxe", "reason": "同じ巻が種4の2ファイルに別の版で登録=タブ重複", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "canonical-dup-edition", "slug": "neo-devilman", "after": "講談社漫画文庫(9784063600087の1冊だけ)=講談社漫画ブンコ上巻と同じ本→タブを外す", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "canonical-dup-edition", "slug": "2001yamonogatari", "after": "Signal special edition high-end(9784334901424)=光文社コミック叢書signal上巻と同じ本→タブを外す", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "canonical-dup-edition", "slug": "watari", "after": "1977年講談社漫画文庫7巻から1984年小学館文庫7巻のISBN 9784091900470 を外す", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "edition-override", "slug": "inasaku", "after": "デラックス版の1タブだけ", "go": "両方はい 2026-12-22", "at": "2026-12-22"}
+{"op": "volume-add", "slug": "nue-1998", "isbn13": "9784091912251", "number": 3, "go": "両方はい 2026-12-22", "at": "2026-12-22"}
