@@ -31,6 +31,17 @@ import { BR_KEYS, BR_CACHE_PREFIX, planBrIndex } from "./br-index.js";
 // ★HSTS(2026-08-17 https一本化と同時): ブラウザに以後1年httpを踏ませない。
 //   サブドメイン運用が未確定のため includeSubDomains は付けない。
 const HSTS = "max-age=31536000";
+// ★全応答に付ける安全系ヘッダ(2026-12-22)。
+//   nosniff = 種類を推測して実行させない(contentType の表に無い拡張子の JS/CSS は読めなくなるので、足す時は表にも足す)。
+//   referrer = ブラウザの既定と同じ値を明示しただけ。 購入リンクの成果計測が参照元を見るため no-referrer 系にはしない。
+const SECURITY_HEADERS = {
+  "strict-transport-security": HSTS,
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+};
+function setSecurity(headers) {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+}
 const HTML_CACHE = "public, max-age=60, s-maxage=86400";
 const IMMUTABLE = "public, max-age=31536000, immutable"; // /_next/static 等ハッシュ付き
 const ASSET = "public, max-age=86400, s-maxage=604800";
@@ -67,6 +78,7 @@ function contentType(key) {
   if (key.endsWith(".svg")) return "image/svg+xml";
   if (key.endsWith(".webp")) return "image/webp";
   if (key.endsWith(".png")) return "image/png";
+  if (/\.jpe?g$/.test(key)) return "image/jpeg";
   if (key.endsWith(".woff2")) return "font/woff2";
   if (key.endsWith(".xml")) return "application/xml; charset=utf-8";
   if (key.endsWith(".txt")) return "text/plain; charset=utf-8";
@@ -240,7 +252,7 @@ ${rec.body}`;
     //    ★「いま配っている元」の判定は従来の経路がエッジに焼いた元の応答から読む = 鮮度は従来とまったく同じ。
     //      事前圧縮版もエッジに焼く(/__br/ 下・名前に中身の MD5)= 定常では R2 に当てない。
     if (url.pathname.startsWith(BR_CACHE_PREFIX)) {
-      return new Response("Not Found", { status: 404, headers: { "strict-transport-security": HSTS } });
+      return new Response("Not Found", { status: 404, headers: { ...SECURITY_HEADERS } });
     }
     try {
       const brTarget = pathToKey(url.pathname);
@@ -248,7 +260,7 @@ ${rec.body}`;
         const base = new Headers();
         base.set("content-type", contentType(brTarget));
         base.set("cache-control", isListIndexKey(brTarget) ? INDEX_BROWSER_CACHE : cacheControl(brTarget));
-        base.set("strict-transport-security", HSTS);
+        setSecurity(base);
         const plan = await planBrIndex(request, env, brTarget, base, {
           cache: caches.default,
           origKey: new Request(url.toString(), request), // ② と同じキー = 従来の経路がエッジに焼いた元
@@ -279,14 +291,14 @@ ${rec.body}`;
       const nf = await env.BUCKET.get("404.html");
       return new Response(nf ? nf.body : "Not Found", {
         status: 404,
-        headers: { "content-type": "text/html; charset=utf-8", "strict-transport-security": HSTS },
+        headers: { "content-type": "text/html; charset=utf-8", ...SECURITY_HEADERS },
       });
     }
 
     const headers = new Headers();
     headers.set("content-type", contentType(key));
     headers.set("cache-control", cacheControl(key));
-    headers.set("strict-transport-security", HSTS);
+    setSecurity(headers);
     if (obj.httpEtag) headers.set("etag", obj.httpEtag);
 
     // ④ geo(adult_us): 非日本かつ adult_us ページは出さない(将来。 ADULT_US_SLUGS 必要)。

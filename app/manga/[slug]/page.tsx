@@ -15,6 +15,7 @@ import MangaFacts, { MangaSynopsis } from "@/components/MangaFacts";
 import { kanaSameAsTitle, yearStatusLabel } from "@/lib/format";
 import { buildOnlyMangaSlugs, loadAllManga, loadTagI18n, loadWameiTags } from "@/lib/loadData";
 import { coverUrl } from "@/lib/schema";
+import { bigCover } from "@/lib/volCovers";
 import { EDITION_LABELS } from "@/lib/edition";
 import { otherNamesView } from "@/lib/otherNames";
 import { workSameAs } from "@/lib/sameAs";
@@ -223,7 +224,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       // ★書影が無い頁(実測10,837件=15.7%)も既定OG画像で覆う(2026-09-14 SEO穴③)。
       //   ルートの openGraph.images を継承させるより、頁側で明示した方が上書き規則に依存しない。
       images: cover
-        ? [{ url: cover }]
+        ? [{ url: bigCover(cover) ?? cover }] // ★共有カード用に 600px 版(元の 200px 版は実寸128×200で粗い・2026-12-22)
         : [{ url: `${SITE}/og-default.png`, width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
     },
     twitter: { card: "summary_large_image" },
@@ -331,7 +332,7 @@ export default async function MangaDetailPage({
     "@type": "ComicSeries",
     name: manga.title,
     url: `https://mangal-db.com/manga/${manga.slug}`,
-    ...(cover ? { image: cover } : {}),
+    ...(cover ? { image: bigCover(cover) ?? cover } : {}),
     author: (manga.authors ?? []).map((a) => ({ "@type": "Person", name: a.name })),
     ...(workSameAs(manga).length ? { sameAs: workSameAs(manga) } : {}),
     ...(publisher ? { publisher: { "@type": "Organization", name: publisher.name } } : {}),
