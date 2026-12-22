@@ -1,6 +1,6 @@
 ---
 name: magazine_corrections_mechanism
-description: 【新設】掲載誌の per-case 上書き seed = magazine-corrections.yml。種3のmagazineは根拠なしのAI fillで誤りが多い。スーパージャンプ調査で空欄106/別誌20を検出(未着手)
+description: 掲載誌の上書き seed = magazine-corrections.yml(約1.83万件)と根拠台帳 magazine-evidence。12/13 に作者記事・雑誌の記事を強い根拠に追加し約1万頁を埋め・是正。道具=scripts/magazine-verify/ledger_apply3.py
 metadata: 
   node_type: memory
   type: project
@@ -116,3 +116,16 @@ ja.wikipedia「スーパージャンプ」掲載作品一覧 **144作** × 本�
   ③**移籍後の出版社の頁**(はやて×ブレード 集英社頁→電撃大王)= 頁の社が別の候補・今の誌の社と同じ時は触らない ④初出欄の並行連載(学年誌)・移籍(エムエム三太)= 3倍の線。
 - ★`ledger_apply.py apply` は BUGFIX 6頁をもう一度書き換えに行く(fixed_note が重なる)= 11/7 以降は使わず apply2 を使う(F0 として FILL/FIX を取り込む)。
 - 残り(11/14 数え直し・HOLD 1,290): 割れる354(うち約250は今の誌が候補の中 = 誤りではない)/ 出版社違い304(ほぼ新しい作品の Wiki記事だけ)/ Wiki一覧だけ216(出版社違い116+行の読み直しで落ちた分)/ 今の誌も記載71 / 楽天別誌16 / 上書き済み329(済)。 残りは1件ずつ読む作業。
+
+## 2026-12-13 根拠を2つ足して約1万頁(ユーザ「ネットなどで調べられない？」→「すすめて」→「雑誌名のwikiに…」→「13,347をつかって」→「順番にすすめて」→「123進めて」)
+- **新しい強い根拠**(台帳 SOURCES と promote `_MAG_STRONG_SOURCES` の両方): `wiki-author.jsonl`(作者記事の作品一覧・14,708頁・当たり率95.4%)/
+  `wiki-magazine.jsonl`(全誌の誌の記事+「〜連載作品の一覧」・22,754頁・94.3%)。読み方と「読まない型」は `data/seeds/magazine-evidence/README.md`。
+  取り直し = `python scripts/_magazine-ledger.py sweep-wiki-author`(約45分)/ `sweep-wiki-magazine`(30秒)。
+- **promote は台帳の「?誌名」を今の別名表で引き直す**(clean_hits)= 誌・別名を足せば次の反映から効く。 雑誌マスタは 12/13 に +17誌(YOU・Kiss・デザート 等)・別名 +31。
+- 当てた分: レーベル推定の是正 1,529 + 空欄埋め 約8,400 + 食い違い是正 約310 + 種3の誌が戻る 約120。 ★取り消し127頁(作者記事の読み取りを締めて根拠が消えた)→69は規則で戻り・15は manual・43は根拠なし。
+- **道具(リポジトリ)**: `scripts/magazine-verify/ledger_apply3.py blank|conflict [--apply]`(規則=1誌にそろう・出版社一致・注記なし・根拠1つの時は誌ごとの当たり率90%以上)/
+  `ledger_recheck_author.py`(作者記事を読み直したら今日の訂正の根拠が残るか確かめ・`--apply` で取り消し)/ `ledger_author_precision.py`(当たり率)。
+  ★反映は `_reflect-targeted.py --only-file`(★`--push` を使わない=anniversaries.json を巻き込む)。 書いた件数と索引で変わった頁数を必ず照合(1件ずれ=YAML キーが数字の slug だった)。
+- ★台帳を読み直したら、根拠が消えた頁は作り直すまで古い表示のまま(次のフルpromoteで黙って変わる)= 古い版の台帳と比べて作り直す。
+- 残り(12/13 夕): 空欄・根拠あり 5,478(当たり率を測れない2,272・出版社不一致2,018・割れる764)/ マスタに無い誌 832 / 食い違い 783 / レーベル推定で出どころ無し 約4,100(Web)。
+- 対象読者も連載誌に合わせる規則になった(⑤・[[spec_field_origins_pilot]])= 誌を直すと対象読者も変わる。

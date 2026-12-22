@@ -125,6 +125,14 @@ for _k, _v in _pubs.items():
         for _a in _v.get("aliases") or []: _name2key[_ud.normalize("NFKC", _a)] = _k
 def _pubkey(name):
     return _name2key.get(_ud.normalize("NFKC", str(name or "")))
+def _jp_registrant(isbn13):
+    """ISBN の日本の出版者記号(9784+可変長)。_apply-subtitle-orphan-volume.py と同じ区切り。"""
+    s = str(isbn13 or "")
+    if not s.startswith("9784") or len(s) != 13:
+        return s[:8]
+    b = s[4:]
+    ln = 2 if int(b[:2]) <= 19 else 3 if int(b[:3]) <= 699 else 4 if int(b[:4]) <= 8499 else 5 if int(b[:5]) <= 89999 else 6 if int(b[:6]) <= 949999 else 7
+    return "9784" + b[:ln]
 def author_names(s):
     out = []
     # ★著者欄の出版社注記「（GAノベル／SBクリエイティブ刊）」「(ファンタジア文庫/KADOKAWA刊)」を分割前に落とす(2026-11-14:
@@ -239,6 +247,26 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
             rd = rd or _d2
         # ★harvest の生coverは 200x200 で降ってくる= 300x300 へ引き上げる(2026-09-19。下げない裁定)
         volumes.append({"number": v, "asin": None, "isbn13": ib, "cover_url": _norm_cover_ex(cov), "release_date": rd})
+    # ★同名の別作品の巻を回収していないか(2026-12-14 ネリヤカナヤ型: キリエ/KADOKAWA 2027 の2巻に、朱鱶マサムネ/メディアックス
+    #   2008-09 の同名作の1・3巻が題の一致だけで回収され、別作品の混ざった頁が本番に出た)。題の完全一致は同名別作を区別できない。
+    #   出版者記号の違いだけでは止めない(同じ社が記号を使い切って新記号に移るのは普通=ex_mid 785頁中84頁)。
+    #   止めるのは ①記号の違う回収巻が予約巻より後の番号に居る(記号の移行ではあり得ない並び)
+    #   ②記号の違う回収巻の最新年と予約巻の年が6年以上離れる ③巻順に発売年が2年以上さかのぼる、のどれか。
+    _self_reg = _jp_registrant(r["isbn"])
+    _yr = {x["number"]: int(str(x["release_date"])[:4]) for x in volumes if x.get("release_date") and str(x["release_date"])[:4].isdigit()}
+    _foreign = sorted(x["number"] for x in volumes if x["isbn13"] != r["isbn"] and _jp_registrant(x["isbn13"]) != _self_reg)
+    _why = None
+    if _foreign and max(_foreign) > r["_vol"]:
+        _why = f"記号の違う回収巻{_foreign[:6]}が予約巻{r['_vol']}より後"
+    elif _foreign and any(v in _yr for v in _foreign) and int(ym[:4]) - max(_yr[v] for v in _foreign if v in _yr) >= 6:
+        _why = f"記号の違う回収巻{_foreign[:6]}と予約巻の年が6年以上離れる"
+    else:
+        _ord = [_yr[v] for v in ns if v in _yr]
+        if any(b <= a - 2 for a, b in zip(_ord, _ord[1:])):
+            _why = f"巻順に発売年がさかのぼる {_ord[:8]}"
+    if _why:
+        existing.discard(slug)
+        holds.append((r.get("isbn"), title, f"同名の別作品/別版を回収した疑い({_why})→人裁定")); continue
     authors = []
     for i2, name in enumerate(auths):
         a = {"name": name, "role": "writer_artist"}  # schema必須。共著の原作/作画分離はNDL照合時に是正

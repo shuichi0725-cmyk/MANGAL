@@ -30,6 +30,10 @@ description: 週次蒸留=本番フルビルド+R2フルアップ。トリガー
 ```
 python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 1。--from <step>で再開・--listで計画)
 ```
+- ★**約1時間かかるので WMI でデタッチ起動する**(2026-12-10〜 `scripts/weekly/_step1.ps1`。ツールの run_in_background は約10分で kill される):
+  `$R="C:\Users\chiba shuichi\code\MANGAL"; Remove-Item "$R\.cache\weekly-step1.exit" -ErrorAction SilentlyContinue; Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$R\scripts\weekly\_step1.ps1`""; CurrentDirectory=$R}`
+  → `.cache/weekly-step1.exit` が出るまで前面で待つ。ログは `.cache/weekly-step1.log`(UTF-8)= 現在地と記録係が読む名前。
+  ★自前の ps1 を即席で書かない(12/10 実踏: 別名・UTF-16 のログになり、記録に手順1の所要が入らなかった)。
 - ★**生成器リストの正本は `scripts/_weekly-step1.py` の STEPS**。新しい生成器はそこへ足す
   (旧=skillの散文リストに人手追記→追記漏れ=恒久stale化、の構造を廃止)。
 - 内容: calendar本番/preview(当月自動・引数なし事故根絶) → cover-release-refresh --days 45 --ahead-months 1
@@ -88,8 +92,9 @@ python scripts/_weekly-mode.py    # exit 0=DATA / 1=SURFACE / 2=CODE (根拠フ�
 #   コード変更が無くても SURFACE週に格上げする(データ週はJSON面だけPUTで頁が建たず、サイトマップだけに載って404になる穴)。
 ```
 - **DATA週**(コード変更なし): 手順3〜6の代わりに**差分ルート**(数分・数千ops):
-  `_deploy-differential.py --weekly-json`(変更頁の部分ビルド+索引+calendar/shinkan/data/idxのJSON面PUT+prune+purge)
+  `set -o pipefail; python scripts/_deploy-differential.py --weekly-json 2>&1 | tee .cache/diffdeploy.log`(変更頁の部分ビルド+索引+calendar/shinkan/data/idxのJSON面PUT+prune+purge。★ログ名は固定=記録係が読む)
   → `_kv-redirects-sync.py` → `_weekly-finalize.py --data-week`(疎通+prune実証+snapshot)。
+  → `python scripts/_weekly-record.py`(★2026-12-09〜 DATA週も記録できる。今回分=前回の記録より後に書かれたログ・PUT数は R2 操作台帳の合計)。
   ★制約: トップ等の**面HTMLは先週のまま**(サーバ埋込の統計数値が1週古い。コーナーはclient fetchなので中身は新しい)。
 - **SURFACE週**(非漫画面コードのみ): DATA週手順+ `_deploy-feature.py`(機能蒸留)を1)と2)の間に。
 - **CODE週**(app/manga・layout・components・lib等): 従来どおり手順3〜6のフルビルド。
@@ -220,10 +225,11 @@ python scripts/_weekly-record.py      # finalize の後に1回。ログを .cach
 
 ### 7. 報告
 工程表(ビルド頁数/PUT数/疎通結果)で完了報告。異常は隠さずそのまま。
-- ★対象読者(2026-11-27 ユーザ裁定「たして」): step1 の `demographic-worklist` が出す **「確かさA(食い違い+空)= N 頁」** を報告に1行入れる。
-  N>0 なら「適用しますか」と聞くだけ(週次の中では適用しない)。GO後 = `python scripts/_demographic-worklist.py --seed-a`
-  → `.cache/demographic-seed-a.txt` を400頁ずつ `_reflect-targeted.py --only` で反映(次の週次で本番へ)。
-  B(連載誌の裏付けなし)・根拠なしは埋めない。経緯=記憶 t0_holes_are_intentional_empties。
+- ★対象読者(2026-12-15 ユーザ裁定「①②お願い」で**自動化**): step1 の `demographic-worklist` が `--seed-a --auto` で
+  確かさA(裏付けのある根拠だけで決まり食い違いなし)を seed realign へ自動追記し、`demographic-seed-a-promote` が頁を再生成する(GOは聞かない)。
+  報告には「対象読者 確かさA を自動で直した: N 頁」を1行。★**300頁を超えた週は自動で書かない**(根拠側=連載誌台帳/レーベル表の変化か異常)
+  → log の「★確かさA … 自動適用しない」を見たら中身を確かめてユーザに聞く → GO後 `python scripts/_demographic-worklist.py --seed-a`(上限なし)→ 400頁ずつ反映。
+  人が裁定した頁(少年誌連載なので少年のまま 等)は realign に値を書く = 一覧に二度と出ない。B(連載誌の裏付けなし)・根拠なしは埋めない。経緯=記憶 t0_holes_are_intentional_empties。
 
 ## ★成功判定 (= 完了主張の前にこの数字を全部言えること)
 - preflight exit 0 / out/manga ≈ **132k files**(≥120kがfinalize下限) / R2 PUT数(全量=レイアウト週・少数=データ週)

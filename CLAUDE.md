@@ -15,7 +15,7 @@
 ### 厳守ルール (= 2026-07-02 自動化で形骸化対策済)
 
 1. **本番ページ (`data/manga.v2` / `.preview-data`) を触る cleanup/intake 操作は、 操作専用 `*-changelog.jsonl` に1行記録** (= 既存慣習。 slug / 操作 / before→after / at / 可逆backup 必須)。
-2. `operations.jsonl` への集約は ★**`_reflect-targeted.py --push` が自動実行**(2026-07-02〜)。 反映フローに乗れば手動不要。 反映を通らない大作業だけ手動 `python scripts/_manifest-consolidate-ops.py`。 鮮度確認= `python scripts/_ledger.py --stale`。
+2. 統合台帳 `operations/`(月ごとの gzip・2026-12-13 に1本の operations.jsonl 53.7MB から分割。読むのは `scripts/_ops_io.py` の `iter_ops()`)への集約は ★**`_reflect-targeted.py --push` が自動実行**(2026-07-02〜)。 反映フローに乗れば手動不要。 反映を通らない大作業だけ手動 `python scripts/_manifest-consolidate-ops.py`。 鮮度確認= `python scripts/_ledger.py --stale`。
 3. **大きめ作業後 `python scripts/_intake-manifest-audit.py`** → holes 取り直し、 `holes-snapshot.jsonl.gz` + `holes-summary.json` を git に**永続化** (= .cache 置きっぱで消さない)。
 4. **新しい cleanup を始める前に ★`python scripts/_ledger.py <slug>`** (= このslugの操作履歴[op_source別]+holes を一発表示。 9千行の目grepは形骸化するためツールで引く)。
 4b. ★**本番存在チェックは `python scripts/_exists.py`** (--title/--slug=一覧索引で即答 / --isbn=ISBN索引.cache/isbn-page-index.json、大量照合前に--build)。 **生ファイル66k走査は禁止**(遅い・索引→台帳→ファイルの順)。
@@ -102,8 +102,9 @@
 | 34 | 源(SRC)なし頁層 | `scripts/_audit-orphan-source-pages.py` | orphan-source-pages.tsv | **件数の増加**。源が無い頁は次のフルpromoteで**公開中のまま黙って消える**。復元は源stub(_skey=頁ISBNの種2逆引き)だが★親シリーズを指すと別頁と重複 |
 | 35 | 固定頁の新刊取りこぼし層 (SHIORI EXPERIENCE型) | `scripts/_audit-frozen-page-new-volumes.py` | frozen-page-new-volumes.tsv | ★heavy(楽天live)。手で巻を固定した頁(overrides/canonical)に出ていない新刊。足すのは1件ずつ確かめて=overridesは巻の並び/canonicalは本体へ |
 | 36 | 拾ったのに頁に無い層 (カクリキ2型・7/24種4全消し型) | `scripts/_audit-harvested-not-on-page.py` | harvested-not-on-page.tsv | ★LOST/NO_PAGE/HARVEST の新規増加。種4の全版・楽天予約・予約頁seedに一度来た巻が頁に無い(isbn-lossは連続2回の差、巻抜けは途中欠けしか見ない)。確認済みは -ack.jsonl |
-| 37 | seedキー不達層 (改名頁型) | `scripts/_audit-seed-key-reach.py` | seed-key-reach.tsv | UNREACHED/SHADOWED/AMBIGUOUS の新規増加。頁の2つの名前(SRC/公開slug)の取り違えで seed が黙って効かない型 |
+| 37 | seedキー不達層 (改名頁型) | `scripts/_audit-seed-key-reach.py` | seed-key-reach.tsv | UNREACHED/SHADOWED/AMBIGUOUS の新規増加。頁の2つの名前(SRC/公開slug)の取り違えで seed が黙って効かない型。★改名で旧名のまま届かない分の是正= `scripts/_seed-rekey-renamed.py`(候補表→目視→`--apply`・版指定は手で) |
 | 38 | 頁の巻が別頁に丸ごと在る層 (カムイ外伝型) | `scripts/_audit-subset-pages.py` | subset-pages.tsv | **RESURRECTED 0**(page-dedup漏れの復活)+ FRAGMENT/FOREIGN の新規。★FOREIGN=同名別作の混入=統合禁止・混入巻を外す |
+| 39 | 新装版/完全版の別頁層 (7人のシェイクスピア型) | `scripts/_audit-reissue-split-pages.py` | reissue-split-pages.tsv | EXACT/PREFIX の新規。新装版・完全版・愛蔵版が元作品と**巻の重ならない別頁**(#38では見えない)。是正=1件ずつ楽天captionで同作確認→`extra-editions.yml`で元頁に版タブ+page-dedup。別頁でよい組は `reissue-split-ack.tsv` |
 
 - 既知の例外型: 再登録の別 ID 二重化 / MADB 形式変更 (= タグ消失・年→巻番号) / 成年誤 flag (= 新レーベル未カバー) / 雑誌漏れ (= cm105 凍結) / 巻番号水増し (= 下=3型)。
 
@@ -114,6 +115,10 @@
   (作品データは作業ブランチの最新を使う)。★作業ブランチ(=テスト環境 mangal-preview.pages.dev・週次の本番ビルド元)には入れない
   = **ユーザが「テスト環境に移して」と言うまで、修正中の機能は週次で本番に出ない**。「テスト環境に移して」= exp/site を作業ブランチへ merge → push
   (→テスト環境に出る・次の週次で本番)。合流後は exp/site を作業ブランチに追随させてから次の改修へ。
+  ★**機械の番人(2026-12-11)**: `.claude/settings.json` の PreToolUse フック `.claude/hooks/guard-site-code.py` が、作業フォルダ(MANGAL)の
+  app/ components/ lib/ workers/ worker.js next.config package*.json tsconfig wrangler・public/ の手書き素材 への Edit/Write を止める
+  (public/data・_redirects・.json の生成物と data/ scripts/ docs/ は止めない)。急ぎで作業ブランチを直す時だけユーザ確認のうえ
+  `.cache/allow-site-edit-main` を置き、終わったら消す。シェル経由の書き換えは見ない=「うっかり」用。
   ★**日次蒸留は変わらずテスト環境(作業ブランチ)で行う**(同日ユーザ指示)。データ修正(seed・反映)・日次/週次の道具(scripts)も作業ブランチ。
   ★「テスト環境に**出して**」(=作品頁をpreviewへ入れる skill test-deploy)とは別の語。
 - branch は常に `claude/manga-database-affiliate-3x0ms` で作業

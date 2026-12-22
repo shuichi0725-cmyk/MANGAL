@@ -51,6 +51,7 @@ _VOL_TAIL = re.compile(
     r"|[\s　]*\d{1,3}\s*[（(]コミックス[)）]"            # ★N（コミックス）(2026-10-08 酔っ払い令嬢…3（コミックス）型)
     r"|[\s　]*[（(]コミック[)）][\s　]*\d{0,3}"          # ★（コミック）1(2026-11-25 学園一かわいい後輩の…。（コミック）1 型=GAコミック)
     r"|(?<=[^\d〜～][〜～])\d{1,3}"                           # ★閉じ〜直後の数字(2026-11-25 “愛されない運命”…〜時戻り王妃の二度目の結婚〜1 型。split_title は確定扱い)
+    r"|(?<=[」』])\d{1,3}"                                    # ★閉じかぎ直後の数字(2026-12-19 「ねえ、俺だけにして？」1 型。楽天累積で該当4題=全部巻番号・本番題に該当0)
     r"|(?<=。)\d{1,3}"                                       # ★句点直後の数字(2026-12-06 乙女ゲームの悪役貴族に…買ってみた。1 型。楽天累積で36題=全部巻番号。全角ピリオド．は Vol．N があるので含めない)
     r"(?:[\s　]+(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|ELEVEN|TWELVE))?"
     r")\s*$", re.I)
@@ -142,7 +143,8 @@ def scope_out_rec(rec):
     t = str(rec.get("title") or "")
     if "グラフィックノベル" in t:
         return "翻訳グラフィックノベル(題に『グラフィックノベル』)=アメコミ翻訳=掲載scope外の疑い→人裁定"
-    if "ムック" in str(rec.get("seriesName") or ""):
+    # ★英字の Mook も同じ(2026-12-10 HAL'S MOTO FINAL = レーベル「Motor Magazine Mook」・紹介文なし)
+    if re.search(r"ムック|mook", str(rec.get("seriesName") or ""), re.I):
         return "レーベルがムック(雑誌扱いの関連書)=掲載scope外の疑い→人裁定"
     m = _ANIME_COMIC_CAPTION.search(str(rec.get("caption") or rec.get("itemCaption") or ""))
     if m:
@@ -187,14 +189,44 @@ def new_work_hold_reason(rec):
     return None
 
 
+_BONUS_PREFIX = re.compile(r"^【楽天ブックス限定(?:デジタル)?特典】[\s　]*")
+
+
+def _strip_trailing_paren(t):
+    """末尾の括弧ひと組(入れ子ごと)を落とす。末尾が ) でなければそのまま。"""
+    t = t.rstrip()
+    if not t.endswith(")"):
+        return t
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] == ")":
+            depth += 1
+        elif t[i] == "(":
+            depth -= 1
+            if depth == 0:
+                return t[:i].rstrip() or t
+    return t
+
+
 def clean_title(title):
     """→ (base, subtitle, provisional). provisional=True なら (仮)=hold対象。"""
     t = unicodedata.normalize("NFKC", str(title or "")).strip()
+    # ★楽天の限定特典つき商品の題(2026-12-14 実踏: 「【楽天ブックス限定デジタル特典】国際線外資系CA、 カフェ店長になる
+    #   (描きおろし画像データ(限定動画QRコードつき))」がそのまま題になった)。本体は普通のISBNの本=題だけ戻す:
+    #   先頭の【楽天ブックス限定(デジタル)特典】・末尾の特典の説明(入れ子の括弧ごと)・読点のあとの空白を落とす。
+    #   この前置きの付いた題だけに効かせる(楽天累積9,711題で 978/979 始まりは4題)。
+    if _BONUS_PREFIX.match(t):
+        t = _strip_trailing_paren(_BONUS_PREFIX.sub("", t))
+        t = re.sub(r"(?<=[、。])[\s　]+", "", t)
     prov = bool(_PROV.search(t))
     t = _PROV.sub("", t).strip()
     # ★最終巻の印「(完)」は題ではない(2026-10-13 スクウェア・エニックスの楽天題「…（2）(完)」「…下巻(完)」)。
     #   残すと後ろの巻表示が末尾でなくなり _VOL_TAIL が何も剥がせず、題に「(2)(完)」が出る。
     t = re.sub(r"[\s　]*[（(]完[)）]\s*$", "", t).strip()
+    # ★ヨミ注記の【カナ】は題ではない(2026-12-11 実踏: 「THE A-MEN【ザ ア メン】（1）」の題に【ザ ア メン】が残った)。
+    #   ★英字の直後に来る、中身がカナ/空白/中黒だけの【】に限る(英字題のヨミ注記)。
+    #   【テイム】【パリイ】【ダンジョン】のような題の一部(カナ語の強調)は残す=楽天累積9,700題で突合して絞った。
+    t = re.sub(r"(?<=[A-Za-z])【[ァ-ヶー\s　・]+】", "", t).strip()
     sub = None
     # ★末尾の [巻番号 / @COMIC / 〜副題〜] を順不同で安定するまでループ除去(@COMIC後に(N)型に対応)
     for _ in range(5):
@@ -432,6 +464,17 @@ def clean_kana(kana, subtitle=None, base=None):
         return None
     k = unicodedata.normalize("NFKC", str(kana)).strip()
     k = _hira2kata(k)
+    _raw_segs = k.split()   # 楽天ヨミの空白=語境界(下の副題差し引きの裏付けに使う)
+    # ★英字の副題(2026-12-11 実踏: 街ブラJOKER〜Discover The Next Gotham〜 → ヨミ「マチブラジョーカー ディスカバー ザ
+    #   ネクスト ゴッサム1」)。英字は下の機械読みで差し引けないので、楽天ヨミの空白(=語境界)を使い、副題の語数ぶん末尾の
+    #   区切りを落とす。副題が英字2語以上・ヨミの区切りが語数+1以上の時だけ。
+    if subtitle and re.fullmatch(r"[A-Za-z0-9'&.,!?\-]+(?:[\s　]+[A-Za-z0-9'&.,!?\-]+)+", subtitle.strip()):
+        _nw = len(subtitle.split())
+        _segs = re.sub(r"[\s　]*[\d０-９]+$", "", k).split()
+        # 落とす区切りが全部カタカナ・残る側に英字が無い時だけ(ヨミ欄に英字のまま入った楽天記録=デュエル・マスターズGT3型は触らない)
+        if (len(_segs) >= _nw + 1 and all(re.fullmatch(r"[ァ-ヶー・]+", x) for x in _segs[-_nw:])
+                and not re.search(r"[A-Za-z]", "".join(_segs[:-_nw]))):
+            k = " ".join(_segs[:-_nw])
     # ★副題が分離済みなら、ヨミ側の対の波ダッシュ「〜副題〜」(+後続の巻数)を先に落とす(2026-10-03 実踏:
     #   光の庭〜調香師と失われた香り〜 1 → 下の長音符正規化が開き側の〜を「ー」に変え「ヒカリノニワー」が残った)。
     #   対の〜は括弧であって長音ではない。単独の〜(と〜ふ型)は残るので下の正規化はそのまま効く。
@@ -441,7 +484,10 @@ def clean_kana(kana, subtitle=None, base=None):
     #   ヨミ欄でカナとカナの間に来る〜/～は長音以外に意味を持てないので「ー」へ正規化する。
     #   (カナ以外に挟まれた〜は範囲記号のことがあるので触らない)
     k = re.sub(r"(?<=[ァ-ヶー])[〜～](?=[ァ-ヶー])", "ー", k)
-    k = re.sub(r"[\s　（）()・:：!！?？、。,\.]+", "", k)   # 空白=語境界→除去・記号除去
+    # ★集英社の楽天ヨミは巻を「／1」で付ける(2026-12-19 実踏: 天才姉妹 1 → テンサイシマイ／1 → 「テンサイシマイ/」が残った)。
+    #   NFKC で ／→/ 。スラッシュ+巻数の尾を先に落とす(下の記号除去は / を持たず、数字だけ消えて / が残っていた)。
+    k = re.sub(r"[\s　]*/[\s　]*\d+[\s　]*$", "", k)
+    k = re.sub(r"[\s　（）()・:：!！?？、。,\.「」『』]+", "", k)   # 空白=語境界→除去・記号除去
     # 末尾の @COMIC読み/巻読み/裸数字 をループ除去
     for _ in range(4):
         k2 = _ATCOMIC_KANA.sub("", k)
@@ -457,6 +503,21 @@ def clean_kana(kana, subtitle=None, base=None):
             k = k[:-len(sr)]
         elif sr and len(sr) >= 5 and sr[:len(sr) * 3 // 4] in k:  # 部分一致(読みズレ許容)
             k = k[:k.index(sr[:len(sr) * 3 // 4])]
+        elif sr and len(sr) >= 8:
+            # ★副題の途中で機械読みがずれる型(2026-12-21 実踏: 最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜
+            #   愛し=楽天アイシ/機械イトシ → 3/4 一致が効かずヨミに副題が丸ごと残った)。
+            #   末尾から副題読みと同じ長さ(±2)の位置で、先頭の半分以上が一致し、かつ★その位置が楽天ヨミの
+            #   空白(語境界)の直後である所だけ切る(空白の裏付けが無いと 呪術廻戦/ 型の半端な切れ方をした)。
+            _h = max(5, len(sr) // 2)
+            _bounds = set()
+            _acc = 0
+            for _sg in _raw_segs[:-1]:
+                _acc += len(re.sub(r"[（）()・:：!！?？、。,\.「」『』〜～~]", "", _sg))
+                _bounds.add(_acc)
+            for _p in range(max(1, len(k) - len(sr) - 2), max(1, len(k) - len(sr) + 3)):
+                if _p in _bounds and k[_p:_p + _h] == sr[:_h]:
+                    k = k[:_p]
+                    break
     for _ in range(3):
         k2 = _VOL_KANA.sub("", _ATCOMIC_KANA.sub("", k))
         k2 = re.sub(r"\d+$", "", k2)
@@ -530,8 +591,10 @@ def real_cover_and_date(isbn, covers_dict=None, live_fn=None, env=None, need_dat
                 m = re.search(r"(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?", str(it.get("salesDate") or ""))
                 if m:
                     date = f"{m.group(1)}-{int(m.group(2)):02d}" + (f"-{int(m.group(3)):02d}" if m.group(3) else "")
-        except Exception:
-            pass
+        except Exception as _e:
+            # ★黙って捨てない(2026-12-11 実踏: とりあえず、ヤりましょう2 の発売日が空のまま preview に出た)
+            import sys as _sys
+            print(f"  ★楽天照会失敗 {isbn}: {_e}(書影/発売日は空のまま)", file=_sys.stderr)
     return norm_cover_ex(cov), date
 
 
@@ -681,6 +744,13 @@ def make_slug(base, kana_raw=None, existing=None):
                 _has_latin = bool(re.search(r"[A-Za-z]", str(base)))
                 # ★2026-08-24 根治(ユーザ発見SLUG_MUSH30件): _fix側にも題側と同じ長さガードを通す
                 #   (それまでヨミ再構成slugは70字カット・語境界検査を素通りして80字塊が出荷されていた)。
+                # ★2026-12-19 実踏(異世界では子どもができるとわかり、…してみた話 → slug「isekai-de」):
+                #   助詞分割がずれて(では の ハ が「先頭1文字は助詞にしない」で飛ばされ、末尾ハナシの ハ まで飲み込む)
+                #   60字の無分割塊ができ、下の70字カットが塊ごと捨てて2語だけ残った。後段の塊ガード(15字)は
+                #   カット後に見るので素通りしていた。**カット前に**塊を見て、塊があればヨミ基点は採用しない。
+                if max((len(x) for x in _fix.split("-")), default=0) >= 15:
+                    _fix = None
+            if _fix:
                 if len(_fix) > 70:
                     _cut = _fix[:70]
                     if "-" in _cut[1:]:

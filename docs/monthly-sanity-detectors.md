@@ -234,3 +234,19 @@
 - ★頁を外したら必ず `page-dedup.yml` に登録する。登録しないと次のフル promote で復活する(ワイルド7年別4頁 = 8/8 廃止→12/6 発見、U12 = 9/21)。
 - 初回(2026-12-06・ワイルド7再廃止の後): RESURRECTED 0 / FRAGMENT 13 / FOREIGN 8。
 - 月次で見るもの = RESURRECTED **0**、FRAGMENT/FOREIGN の新規。是正は1件ずつ外部書誌で確かめて(統合= page-dedup+override / 混入= volume-exclude+移設)。
+
+## 39. 新装版/完全版が元作品と別頁に割れている層(7人のシェイクスピア型)
+
+- 検出器 = `scripts/_audit-reissue-split-pages.py` / 出力 = `docs/production-diagnostics/reissue-split-pages.tsv`(ISBN索引 `.cache/isbn-page-index.json` と題マップを使う・数秒)
+- 型: 新装版・完全版・愛蔵版が種2で**別 series**(題に「第一部」「1972」「リアルガール」等)・予約頁・源なし復元頁として入り、元作品とは**別の頁**になる。
+  巻が重ならないので #38(ISBN の包含)でも、頁の中を見る #7/#25/#26/#30 でも見えない。同type合流で番号衝突して元頁から消えた版(ハヤテ完全版・テニス完全版)が予約頁として別に立つ形も同じ。
+- 発端(2026-12-11 ユーザ報告「七人のシェイクスピア新装版が分裂してる。同型もありそう」): 走査で18頁を是正
+  (7人のシェイクスピア/頭文字D/3D彼女/仁義S/五年生/D.B.S/キカイダー/イナズマン/恐怖新聞/BAROQUE/一騎当千/DUEL MASTERS/ハヤテ/天は赤い河のほとり/テニスの王子様S2・S3/ああっ女神さまっ/サルまん)。
+- 判定: 頁の巻の楽天題の過半が「○○版」を名乗る × 同じ筆頭著者の頁の題と一致(EXACT)/前方一致(PREFIX)。
+  ★英字題と和題の違い(DUEL MASTERS ⇔ デュエル・マスターズ愛蔵版)は拾えない。PREFIX は続編・外伝が大半。
+- 是正(自動適用禁止): 楽天 caption で同じ作品と確かめる → `data/seeds/extra-editions.yml` で元頁に版タブ(元頁が edition-overrides 固定なら overrides の editions)
+  → 別頁は `page-dedup.yml`(予約頁は preorder-pages から退役)+ `slug-aliases.yml`。
+  ★series-merge の `separate_editions` は使わない(元頁の他の sid まで割れて幽霊タブが出る・タブ名がレーベル名になる。2026-12-11 一騎当千で実測)。
+- 別頁のままでよい組(続編・外伝・別作)は `data/seeds/reissue-split-ack.tsv` に理由つきで書く(検出器が黙る)。
+- 初回(2026-12-11・是正後): EXACT 1(三国志決定版=NDL429で未確認)/ PREFIX 1(ODESSEY=岡田史子作品集の増補新装版=判断保留)/ 確認済み除外31組。
+- 月次で見るもの = EXACT/PREFIX の新規。★予約中の版(天は赤い河のほとり愛蔵版・恐怖新聞オリジナル版)は extra-editions が手書き=続刊は手で足す(#35 は overrides/canonical しか見ない)。

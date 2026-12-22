@@ -97,6 +97,19 @@ def _load_reasons():
                     add(d.get("isbn13"), f"acknowledged({str(d.get('reason', ''))[:60]})")
                 except Exception:
                     pass
+    # ★種4の特装版退役(2026-12-09 月曜日のたわわ16 青版): _preorder-apply-zokkan.py が通常版で置換した特装版。
+    #   退役台帳に replaced_by(通常版ISBN)付きで残る=正当な除去。これを読まず週次 preflight が FAIL した。
+    p = os.path.join(ROOT, "data", "seeds", "volumes-supplement-retire-changelog.jsonl")
+    if os.path.exists(p):
+        for ln in open(p, encoding="utf-8"):
+            ln = ln.strip()
+            if ln.startswith("{"):
+                try:
+                    d = json.loads(ln)
+                except Exception:
+                    continue
+                if d.get("op") == "retire_special_edition" and d.get("replaced_by"):
+                    add(d.get("isbn13"), f"種4特装版退役(通常版{d.get('replaced_by')}で置換)")
     return isbns, notes
 
 

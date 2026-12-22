@@ -81,6 +81,10 @@ def _is_role(w):
     return bool(parts) and all(any(x.endswith(t) for t in ROLE_TAILS) for x in parts)
 
 
+_ORG_RE = re.compile(r"^NHK|NHK|株式会社|有限会社|エンタープライズ|製作委員会|委員会$|プロジェクト$|[Pp]roject$|"
+                     r"放送|テレビ|東映|東宝|サンライズ|バンダイ|ナムコ|カプコン|セガ|コナミ|任天堂|(株)|\(株\)|㈱")
+
+
 def classify(role):
     """役割語を「・」で割り、部分ごとに 著/原作側/作画側/協力 を決めて合成する(「企画」の「画」を作画と読まない)。"""
     if not role or role in ("文・絵", "作・絵", "著・画"):
@@ -246,6 +250,11 @@ def decide(rec):
     bad = [p["name"] for k, p in people.items() if k not in ours and (re.search(r"\s", p["name"].strip()) or re.search(r"(コミックス|編集部|プロダクション)$", p["name"].strip()))]
     if bad:
         return None, "NDLにだけ居る名前が変則(役割語の割り残し・団体名): " + "/".join(bad)
+    # ★団体名が「著」だけで載っている = 原作(版権元)のクレジット(2026-12-19 とべ!イサミ: NHK/NHKエンタープライズ21 が
+    #   漫画家の長谷川裕一と並んで「作・画」になっていた)。 団体は絵を描かないので、作画側にせず原作側へ寄せる。
+    for p in people.values():
+        if p["kinds"] == {"main"} and _ORG_RE.search(p["name"].strip()):
+            p["kinds"] = {"writer"}
     has_writer = any("writer" in p["kinds"] for p in people.values())
     authors, credits = [], []
     for k, p in people.items():

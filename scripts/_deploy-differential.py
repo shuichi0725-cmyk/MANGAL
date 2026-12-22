@@ -243,7 +243,7 @@ def main():
         for name in vcp:
             body = open(os.path.join(ROOT, "data", name), "rb").read()
             s3.put_object(Bucket=BUCKET, Key=name, Body=body, ContentType=CT[".json"])
-            manifest[name] = hashlib.sha256(body).hexdigest()[:20]
+            manifest[name] = hashlib.sha256(body).hexdigest()   # ★全長(2026-12-09: r2-sync は64桁で記録・20桁を書くと次のフル同期で上げ直しになる)
         json.dump(manifest, open(MANIFEST, "w", encoding="utf-8"))
         print(f"PUT {len(vcp)} (巻の書影のみ) / manifest更新(marker は頁の基準なので触らない)")
         try:
@@ -326,6 +326,13 @@ def main():
     if r.returncode != 0:
         print("★abort: build失敗"); print((r.stdout or "")[-1500:]); print((r.stderr or "")[-800:]); sys.exit(6)
     print("build OK")
+    # ★部分ビルドの印(2026-12-19): この out/ は変わった漫画頁だけの一時データで作った=一覧/コーナー面は空のまま残る
+    #   (本番へは選択PUTなので出ない)。 月次サニティの ssr-content がこれを読んで /titles を FAIL にした誤検知を防ぐ。
+    try:
+        with open(os.path.join(OUT, ".mangal-partial-build"), "w", encoding="utf-8") as _pf:
+            _pf.write("diff-deploy partial build")
+    except Exception:
+        pass
     # ★起動ファイル名の安定化(2026-12-07・週次 postbuild と同じ): 意味が同じなら同じ名前=本番の起動ファイルをそのまま参照できる。
     try:
         import _stable_runtime_name
@@ -359,7 +366,7 @@ def main():
                 body = open(lp, "rb").read()
                 ctype = "application/javascript" if k.endswith(".js") else "text/css"
                 s3.put_object(Bucket=BUCKET, Key=k.replace("%5B", "[").replace("%5D", "]"), Body=body, ContentType=ctype)
-                manifest[k.replace("%5B", "[").replace("%5D", "]")] = hashlib.sha256(body).hexdigest()[:20]
+                manifest[k.replace("%5B", "[").replace("%5D", "]")] = hashlib.sha256(body).hexdigest()
             print(f"チャンク追加PUT: {len(missing_assets)}件(純粋追加・旧頁無傷) → 部分反映続行")
         else:
             print("チャンク実測検証: 参照資産すべて本番に実在 → 部分反映は安全")
@@ -406,7 +413,7 @@ def main():
         ext = os.path.splitext(key)[1]
         body = open(lp, "rb").read()
         s3.put_object(Bucket=BUCKET, Key=key, Body=body, ContentType=CT.get(ext, "application/octet-stream"))
-        manifest[key] = hashlib.sha256(body).hexdigest()[:20]
+        manifest[key] = hashlib.sha256(body).hexdigest()
     print(f"PUT {len(puts)} (頁{len(inner)}×2 + 索引{len(IDX)} + 巻の書影{len(vc_put)})")
     # ★索引の事前圧縮版(2026-11-17・scripts/_index_br.py)。 元を PUT した後に置く・失敗しても止めない
     try:
@@ -467,8 +474,10 @@ def main():
                     rel = os.path.relpath(p, src_dir).replace("\\", "/")
                     key = f"{prefix}/{rel}"
                     body = open(p, "rb").read()
-                    h = hashlib.sha256(body).hexdigest()[:20]
-                    if manifest.get(key) == h:
+                    h = hashlib.sha256(body).hexdigest()
+                    # ★先頭20桁で比べる(2026-12-09 週次リハーサルで発覚: manifest は r2-sync が64桁で書き、ここは20桁で
+                    #   完全一致を見ていた=中身が同じでも毎回 shinkan/data/idx 全215本を上げ直していた。実差分は11本)
+                    if manifest.get(key, "")[:20] == h[:20]:
                         continue
                     s3.put_object(Bucket=BUCKET, Key=key, Body=body, ContentType="application/json")
                     manifest[key] = h

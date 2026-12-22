@@ -40,6 +40,22 @@ def base_url(u: str) -> str:
     return u.split("?", 1)[0].strip().strip("'\"")
 
 
+# 楽天は同じ本の書影を差し替えると末尾の版番号を上げる(…/9784065438114_1_13.jpg → _1_18.jpg)。
+_RAKUTEN_VER = re.compile(r"^(.*_\d+)_(\d+)(\.[A-Za-z]+)$")
+
+
+def is_reflected(want: str, have: str) -> bool:
+    """頁の書影が seed と同じ、または同じ楽天書影の新しい版なら反映済み。
+    ★2026-12-10: 版番号だけ新しい頁(cover-refresh が先に新版を書いた)を「未反映」と数え、
+      毎週3頁を無駄に作り直していた(薬屋のひとりごと/花野井くん/王子様のともだち)。"""
+    if want == have:
+        return True
+    mw, mh = _RAKUTEN_VER.match(want), _RAKUTEN_VER.match(have)
+    if mw and mh and mw.group(1) == mh.group(1) and mw.group(3) == mh.group(3):
+        return int(mh.group(2)) >= int(mw.group(2))
+    return False
+
+
 def load_seed() -> dict[str, dict]:
     """ISBN13 -> 最終行 (最終行勝ち)"""
     folded: dict[str, dict] = {}
@@ -164,7 +180,7 @@ def main() -> int:
                 continue
             want = base_url(str(row.get("cover_url") or ""))
             have = base_url(vols.get(isbn) or "")
-            if want and want != have:
+            if want and not is_reflected(want, have):
                 unreflected.setdefault(slug, []).append((isbn, have, want))
             else:
                 ok += 1

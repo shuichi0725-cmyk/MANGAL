@@ -65,9 +65,16 @@ def main() -> None:
     ap.add_argument("--only", default="", help="--apply を頁slug(カンマ区切り)に絞る(per-case 用。2026-09-23)")
     a = ap.parse_args()
 
-    if not os.path.exists(PAGE_IDX):
-        print(f"ABORT: {PAGE_IDX} が無い → python scripts/_exists.py --build")
-        sys.exit(2)
+    # ★索引が頁より古ければ作り直す(2026-12-19 月次1.2.23: 俺の花婿の1巻が promote で消えたのに、promote 前の索引を読んで
+    #   ONPAGE=見えていると誤判定した)。 頁の最終更新(manga.v2 の最新 mtime)と比べる。
+    _mv2 = os.path.join(ROOT, "data", "manga.v2")
+    _newest = max((e.stat().st_mtime for e in os.scandir(_mv2) if e.name.endswith(".yml")), default=0)
+    if not os.path.exists(PAGE_IDX) or os.path.getmtime(PAGE_IDX) < _newest:
+        print("ISBN索引が頁より古い/無い → 作り直す(_exists.py --build)", flush=True)
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location("_exists_mod", os.path.join(ROOT, "scripts", "_exists.py"))
+        _em = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_em)
+        _em.build()
     page_idx = json.load(io.open(PAGE_IDX, encoding="utf-8"))
     title_map = json.load(io.open(TITLE_MAP, encoding="utf-8")) if os.path.exists(TITLE_MAP) else {}
 
@@ -101,10 +108,25 @@ def main() -> None:
     s_key = {sid: k for sid, k in c.execute("SELECT id, series_key FROM series")}
 
     page_vols_cache: dict = {}
+    # ★公開slug → 頁ファイル(2026-12-19: 改名頁はファイル名=SRC名で公開slugと違う。 slug.yml を開いて「無い」=
+    #   巻なし扱いになり、1巻が別の版に出ている頁を HIDDEN_FIX と誤判定していた=孤独のグルメ/リボンの騎士 等5件)
+    _slug_file: dict = {}
+    for _e in os.scandir(_mv2):
+        if not _e.name.endswith(".yml"):
+            continue
+        try:
+            with io.open(_e.path, encoding="utf-8") as _f:
+                for _ in range(4):
+                    _l = _f.readline()
+                    if _l.startswith("slug:"):
+                        _slug_file[_l[5:].strip().strip("'\"")] = _e.path
+                        break
+        except Exception:
+            pass
 
     def page_volnums(slug):
         if slug not in page_vols_cache:
-            p = os.path.join(ROOT, "data", "manga.v2", slug + ".yml")
+            p = _slug_file.get(slug) or os.path.join(ROOT, "data", "manga.v2", slug + ".yml")
             nums = set()
             if os.path.exists(p):
                 try:

@@ -67,3 +67,4 @@ metadata:
 - [旧作の日付が後年刷に化ける](old_work_reprint_date_class.md)
 - [canonicalのISBN連番採番は後年ムック化で誤る(ボルト&ナット)](canonical_isbn_sequence_renumber_trap.md)
 - [1巻が無い=大半は叢書番号の単独本(12/7 volnum-overrideをpromoteへ結線・モンでき統合・ハイパーレストラン1-2)](volgap_lead_series_number_type.md)
+- [同巻番号の全巻再刊が種4で隠れる→版タブ化(マーニー/若いモンは)](seed4_reissue_same_number_edition_tab.md)

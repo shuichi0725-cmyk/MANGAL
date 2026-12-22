@@ -244,15 +244,22 @@ def ndl_live_retry(query, *, backoff=(3, 10, 30, 90), **kw):
     """★長時間ジョブ用: NDLの429/瞬断を backoff 再試行で吸収する(対話用 ndl_live は429で即exit)。
     2026-07-25: 楽天で同じ型の事故(429即exitで柱が73分で停止)を踏んだのでNDL側にも用意。
     NDLの回復は楽天より遅い(時間単位)ので待ちを長めに取る。"""
+    # ★時間切れ・瞬断も再試行する(2026-12-19 月次頁化で実踏): 旧実装は ndl_live が失敗を [] に化けさせるため
+    #   429 以外は一度も再試行されず、タイムアウト18回がそのまま「ヨミ不明」の保留になった。
+    #   中では必ず例外で受け、全部失敗した時だけ呼び側の約束どおり(raise_on_error=False なら [])に戻す。
+    want_raise = kw.pop("raise_on_error", False)
     last = None
     for i, wait_s in enumerate(backoff):
         try:
-            return ndl_live(query, exit_on_429=False, **kw)
+            return ndl_live(query, exit_on_429=False, raise_on_error=True, **kw)
         except Exception as e:
             last = e
             if i < len(backoff) - 1:
                 time.sleep(wait_s)
-    raise last
+    if want_raise or isinstance(last, Throttled):
+        raise last
+    print(f"  NDL query失敗(再試行{len(backoff)}回とも・続行可): {last}")
+    return []
 
 
 # ---------- main ----------

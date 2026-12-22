@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """統合台帳クエリ = 「このslug、過去に何をした?」を一発で引く。
 
-台帳(operations.jsonl)は9千行超で目grepは形骸化する → cleanup着手前はこれで確認する。
+台帳(operations/ 月ごとの gzip)は数万行で目grepは形骸化する → cleanup着手前はこれで確認する。
 CLAUDE.md 統合台帳 厳守ルール4の実行手段。
 
 使い方:
@@ -13,14 +13,15 @@ import sys, json, gzip, os, glob
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(ROOT, "data", "seeds", "intake-manifest")
-OPS = os.path.join(MAN, "operations.jsonl")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _ops_io import iter_ops, stamp_mtime
 HOLES = os.path.join(MAN, "holes-snapshot.jsonl.gz")
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--stale" in sys.argv:
         newer = [f for f in glob.glob(os.path.join(ROOT, "data", "seeds", "*changelog*.jsonl"))
-                 if os.path.getmtime(f) > os.path.getmtime(OPS)]
+                 if os.path.getmtime(f) > stamp_mtime()]
         if newer:
             print(f"★未集約changelog {len(newer)}件 → python scripts/_manifest-consolidate-ops.py を回す:")
             for f in newer: print("  " + os.path.basename(f))
@@ -34,9 +35,7 @@ def main():
 
     # 操作履歴
     hits = []
-    for ln in open(OPS, encoding="utf-8"):
-        try: o = json.loads(ln)
-        except Exception: continue
+    for o in iter_ops():
         s = str(o.get("slug") or "")
         rel = str(o.get("related") or "")
         if q in s or q in rel:

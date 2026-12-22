@@ -34,3 +34,5 @@ NDL 全件ダウンロード(`scripts/_ndl-dump-extract.py`)= opensearch の 429
 set ごとのカーソル `.cache/ndl-dump/delta/cursor.json`(合流済み set だけ進む)/ 20時間未満は即終了 / ロックで二重起動 exit 3 / 連続429 exit 2 / 控えは新しい2本だけ。
 初回の柱運転(12/07 15:42→12/08 05:00)= 取得1,700件・合流108件(全国書誌44+整理中64)・数分。all.jsonl.gz=327,410件。
 ★注意: `_ndl-author-roles.py scan-dump` は extract/*.jsonl.gz を読む=差分は all.jsonl.gz にだけ入る。
+
+**2026-12-13**: NDL の推定日付は角かっこ「[2023.2]」・著作年「c2015」で書かれる。`_ndl-date-backfill.py` は先頭一致で読んでいて null にしていた(手元で214冊に日付あり)→是正済み。NDL は連載誌を持たない(32.7万件中、注記に連載/掲載/初出は53件)。

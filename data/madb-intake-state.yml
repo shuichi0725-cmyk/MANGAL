@@ -4,27 +4,33 @@
 # リリースは月次(毎月17〜22日頃)。GitHub release 経路は月次で十分(日次=楽天予約/NDL新着の別経路)。
 last_intake:
   source_repo: mediaarts-db/dataset
-  release_tag: 1.2.22
-  release_published: '2026-11-20'
-  db_built_at: '2026-11-23'
-  prev_tag: 1.2.21
+  release_tag: 1.2.23
+  release_published: '2026-12-18'
+  db_built_at: '2026-12-19'
+  prev_tag: 1.2.22
   asset: metadata101_json.zip + metadata504_json.zip
-  merge_manifest: C:\Users\chiba shuichi\code\MANGAL/.cache/madb-distill/merge-manifest-1.2.22-2026-11-23.json
-  db_backup: C:\Users\chiba shuichi\code\MANGAL/.cache/db-v2.sqlite.bak-distill-20261123-065503
+  merge_manifest: C:\Users\chiba shuichi\code\MANGAL/.cache/madb-distill/merge-manifest-1.2.23-2026-12-19.json
+  db_backup: C:\Users\chiba shuichi\code\MANGAL/.cache/db-v2.sqlite.bak-distill-20261219-085554
   stats:
-    new_series: 393
-    append_series: 904
-    vol_new_series: 408
-    vol_append: 931
-    ed_new: 423
-    total_new_vol: 1339
+    new_series: 169
+    append_series: 361
+    vol_new_series: 180
+    vol_append: 379
+    ed_new: 187
+    total_new_vol: 559
   seed1:
-    new_ids: 1405
-    new_isbns: 1368
+    new_ids: 585
+    new_isbns: 579
     vanished_ids: 0
     vanished_isbns: 0
-  go_sign: ok
+  go_sign: すすめて
 history:
+- tag: 1.2.23
+  at: '2026-12-19'
+  new_series: 169
+  append_series: 361
+  total_new_vol: 559
+  prev_tag: 1.2.22
 - tag: 1.2.22
   at: '2026-11-23'
   new_series: 393

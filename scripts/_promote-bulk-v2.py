@@ -23,6 +23,7 @@ import os
 import re
 import sqlite3
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -114,6 +115,40 @@ def _fill_demographic_from_imprint(d, stem=None):
     d["demographic"] = vals.pop()
     return True
 
+
+_MAG_DEMO = None
+def _mag_demo_map():
+    global _MAG_DEMO
+    if _MAG_DEMO is None:
+        _m = yaml.safe_load((ROOT / "data" / "magazines.yml").read_text(encoding="utf-8")) or {}
+        _MAG_DEMO = {k: v.get("demographic") for k, v in _m.items() if isinstance(v, dict) and v.get("demographic")}
+    return _MAG_DEMO
+
+
+def _demographic_from_magazine(d, stem=None):
+    """★2026-12-13 ユーザ裁定「誌に合わせる」(仕様書 6.8・12/12 の③A=対象読者は変えない を改めた):
+    連載誌に強い根拠がある頁は、対象読者を誌の対象読者(data/magazines.yml)に合わせる。 変えたら True。
+    強い根拠 = 根拠台帳の強い根拠にその誌が在る / magazine-corrections でその誌に直した頁。
+    人の決めた値は動かさない = edition-overrides の demographic / imprint-demographic.yml の realign。"""
+    mag = d.get("magazine")
+    if not mag:
+        return False
+    md = _mag_demo_map().get(mag)
+    if not md or d.get("demographic") == md:
+        return False
+    slug = d.get("slug") or ""
+    keys = [k for k in dict.fromkeys((slug, stem or "", _slug_override(slug))) if k]
+    ev = any(mag in (_MAG_STRONG.get(k) or ()) for k in keys) or \
+        any((_MAG_CORR.get(k) or {}).get("magazine") == mag for k in keys)
+    if not ev:
+        return False
+    if any((_load_edition_overrides().get(k) or {}).get("demographic") for k in keys):
+        return False
+    if any(k in _imprint_demographic_map()["realign"] for k in keys):
+        return False
+    d["demographic"] = md
+    return True
+
 # ★特装版是正 seed(案B: 通常版を主に・特装はvariants併存)。 6ファイルを順に読み後勝ち。
 #   旧 _special_edition_fix_apply.py の直接パッチはフルpromoteで消えた(2026-07-03発覚)→promote内蔵で恒久化。
 _SPECIAL_FIX = None
@@ -137,6 +172,74 @@ def _special_fix_map():
                 if si:
                     _SPECIAL_FIX[si] = c
     return _SPECIAL_FIX
+
+# ★特装版が通常版を押し出す型(2026-12-19 月次1.2.23 実踏6件: ちいかわ9/僕ヤバ14/花子くん26 ほか)。
+#   種4に通常版が在るのに、MADB が同じ番号で特装版・限定版を登録すると、下の「同番号が種2に在れば種4を足さない」
+#   ガードで通常版が退役し、頁の主巻が特装版になる。 種2(MADB)の巻には版の別を示す欄が無いので、
+#   楽天の題(手元の題索引 + 予約収穫の履歴)で「特装版/限定版…」を名乗るかを見る。
+#   ★手元に無い PC では題が引けない = 従来どおり(種2優先)に倒れる(誤って入れ替えない側)。
+_SPECIAL_SWAPS: list = []   # (通常版ISBN, 特装版ISBN) = 今回入れ替えた巻(終了時に件数を出す)
+_SPECIAL_TITLE_RE = re.compile(r"特装版|限定版|特別版|豪華版|同梱版|特装|限定")
+_RAKUTEN_TITLES = None
+def _rakuten_title(isbn):
+    global _RAKUTEN_TITLES
+    if _RAKUTEN_TITLES is None:
+        _RAKUTEN_TITLES = {}
+        try:
+            _p = ROOT / ".cache" / "isbn-title-map.json"
+            if _p.exists():
+                _RAKUTEN_TITLES.update(json.loads(_p.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+        try:
+            _p = ROOT / ".cache" / "preorders" / "harvest-history.jsonl"
+            if _p.exists():
+                for _ln in _p.read_text(encoding="utf-8").splitlines():
+                    if _ln.startswith("{"):
+                        try:
+                            _d = json.loads(_ln)
+                        except Exception:
+                            continue
+                        if _d.get("isbn") and _d.get("title"):
+                            _RAKUTEN_TITLES.setdefault(str(_d["isbn"]), _d["title"])
+        except Exception:
+            pass
+    return str(_RAKUTEN_TITLES.get(str(isbn or "")) or "")
+
+
+def _special_label(title):
+    m = _SPECIAL_TITLE_RE.search(title or "")
+    if not m:
+        return None
+    w = m.group(0)
+    return w if w.endswith("版") else w + "版"
+
+
+# ★団体名の作者が「作・画」で載る型(2026-12-19 全頁で83件: バンダイナムコ系/サンライズ/コナミ/セガ/日本放送協会/製作委員会…)。
+#   MADB の既定役割 writer_artist のまま残ったもの。 団体は絵を描かない = 人の作者が別に居れば原作側(original_authors)へ回す。
+#   ★団体だけの頁は触らない(誰が描いたか分からないのに作画を空にしない)。 ペンネームは名指しで除く。
+_ORG_AUTHOR_RE = re.compile(
+    r"株式会社|有限会社|\(株\)|（株）|㈱|製作委員会|制作委員会|^日本放送協会$|^NHK|エンタープライズ|エンターテインメント|"
+    r"エンタテインメント|フィルムワークス|ピクチャーズ|アニメーション$|ゲームス$|テイルズスタジオ|^サンライズ$|^任天堂$|"
+    r"^ナムコ$|^バンダイ|^セガ(?:\s*\(|$)|^コナミ|^東映|^東宝")
+_ORG_AUTHOR_PENNAME = {"渡辺電機(株)", "渡辺電機（株）"}
+_ORG_AUTHOR_STATS = {"pages": 0, "moved": 0}
+
+
+def _org_authors_to_original(y):
+    auth = y.get("authors") or []
+    org = [a for a in auth if a.get("role") in ("writer_artist", "artist")
+           and str(a.get("name") or "") not in _ORG_AUTHOR_PENNAME and _ORG_AUTHOR_RE.search(str(a.get("name") or ""))]
+    if not org or len(org) == len(auth):
+        return False
+    y["authors"] = [a for a in auth if a not in org]
+    have = {str(a.get("name")) for a in (y.get("original_authors") or [])}
+    y["original_authors"] = list(y.get("original_authors") or []) + [
+        {**a, "role": "writer"} for a in org if str(a.get("name")) not in have]
+    _ORG_AUTHOR_STATS["pages"] += 1
+    _ORG_AUTHOR_STATS["moved"] += len(org)
+    return True
+
 
 _SPECIAL_BY_NORMAL = None
 def _special_by_normal():
@@ -417,7 +520,11 @@ def get_release_date_supplement() -> dict:
                 except Exception:
                     continue
                 if d.get("date") and d.get("isbn13"):
-                    _REL_DATE_SUPP[_norm_isbn(d["isbn13"])] = d["date"]
+                    # ★2026-12-09 週次で実踏: NDL 由来の行に全角数字の年('１９９９')が42行あり、頁に入ると
+                    #   ビルドの検証で頁ごと skip された(私立荒磯高等学校生徒会執行部)。半角に揃え、形が合わない値は使わない。
+                    dv = unicodedata.normalize("NFKC", str(d["date"])).strip()
+                    if re.fullmatch(r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?", dv):
+                        _REL_DATE_SUPP[_norm_isbn(d["isbn13"])] = dv
     return _REL_DATE_SUPP
 
 
@@ -859,8 +966,15 @@ def apply_edition_canonical(slug: str, editions: list, canon: dict) -> list:
     # standard/aizoban 以外の既存版(文庫等)は温存
     # ★suppress_types(2026-07-05 009): canonicalのextraと重複する既存タブを明示除去(opt-in)
     _sup = set(s.get("suppress_types") or [])
+    _have_c = {str(v.get("isbn13")) for o in out for v in (o.get("volumes") or []) if v.get("isbn13")}
     for e in editions:
         if e.get("type") not in ("standard", "aizoban") and e.get("type") not in _sup:
+            # ★日本語版全集の自動タブ(2026-12-11)は、canonical が同じ巻を既に持っていれば出さない
+            #   (ウメ星デンカ/新オバケのQ太郎は canonical に大全集タブを手で持つ=二重タブになる)。
+            if e.get("label") in JA_COMPLETE_WORKS_IMPRINTS.values():
+                _ei = {str(v.get("isbn13")) for v in (e.get("volumes") or []) if v.get("isbn13")}
+                if _ei and _ei <= _have_c:
+                    continue
             out.append(e)
     return out
 
@@ -928,16 +1042,19 @@ def _load_anilist_enrich_map() -> dict:
 
 # ★知らない引数は即abort(2026-12-05 事故): `--help` が無視されてフルモード(=開始時に manga.v2 全削除)に
 #   落ち、 2分で 66k→8k 頁に減った。 引数解析が手書きなので、 未知の旗を黙って捨てるとフルに落ちる。
+# ★直接実行した時だけ見る(2026-12-19): 監査道具(15本)が drop条件を読むためにこのファイルを import すると、
+#   その道具自身の旗(--rebuild 等)で abort していた(月次サニティ orphan-new-series が rc=2 で黙って旧TSVのまま)。
 _KNOWN_FLAGS = {"--dry-run", "--only", "--only-file"}
-_unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in _KNOWN_FLAGS]
-if _unknown or any(a in ("-h", "--help") for a in sys.argv[1:]):
-    print(f"[abort] 未知の引数 {_unknown}。 使い方: 引数なし=フル(manga.v2 全削除→再生成・~110分) / "
-          f"--only a,b / --only-file path / --dry-run(別dir)。 フルには落とさず終了。", file=sys.stderr)
-    sys.exit(2)
-for _flag in ("--only", "--only-file"):
-    if _flag in sys.argv and sys.argv.index(_flag) + 1 >= len(sys.argv):
-        print(f"[abort] {_flag} に値が無い。 フルには落とさず終了。", file=sys.stderr)
+if __name__ == "__main__":
+    _unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in _KNOWN_FLAGS]
+    if _unknown or any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(f"[abort] 未知の引数 {_unknown}。 使い方: 引数なし=フル(manga.v2 全削除→再生成・~110分) / "
+              f"--only a,b / --only-file path / --dry-run(別dir)。 フルには落とさず終了。", file=sys.stderr)
         sys.exit(2)
+    for _flag in ("--only", "--only-file"):
+        if _flag in sys.argv and sys.argv.index(_flag) + 1 >= len(sys.argv):
+            print(f"[abort] {_flag} に値が無い。 フルには落とさず終了。", file=sys.stderr)
+            sys.exit(2)
 
 # --dry-run = 別 dir に出力 (= 既存上書きしない、 diff 比較用)
 if "--dry-run" in sys.argv:
@@ -1148,6 +1265,8 @@ def load_volumes_supplement(con: sqlite3.Connection) -> dict[int, list[dict]]:
                 "_edition_label": entry.get("edition_label"),
                 # ★_imprint = imprint(任意・separate_editions合流用) → 無ければ publisher fallback(後方互換)
                 "_imprint": entry.get("imprint") or entry.get("publisher") or "",
+                # ★_title = 種4の巻題(楽天題)。特装版が通常版を押し出す型の判定に使う(2026-12-19)
+                "_title": entry.get("title_display") or "",
             }
             for sid in sids:
                 out.setdefault(sid, []).append(vol_dict)
@@ -1305,11 +1424,34 @@ DROP_IMPRINT_PATTERNS = ["My first big", "コンビニ", "増刊", "同人", "�
 # ★"collection box" = 全巻BOXセットの構成員レコード(単品流通なし・ISBN無しが常。
 #   多重人格探偵サイコcollection box:愛蔵版 が幽霊vol10-12の別editionとして本番に出た 2026-08-26実踏)。
 DROP_IMPRINT_LOWER_PATTERNS = ["bilingual", "english", "novel", "novels", "remix", "collection box"]
+# ★'novel' の網から外すレーベル(2026-12-19): ころから社「Korocolor's graphicnovel with basue」= 韓国グラフィックノベルの
+#   日本語版(チング/カデギ/ブラを燃やす。恋をする/大邱の夜、ソウルの夜・全て9784907)。 manhwa の日本語版は掲載対象なのに
+#   「graphicnovel」の novel で版ごと消えていた。 英語版(VIZ/CADENCE)・アメコミ翻訳(graphic novel=ベルリン)は従来どおり落とす。
+_DROP_LOWER_EXEMPT = ("korocolor's graphicnovel",)
+
+
+def _lower_for_drop(imp_l):
+    for _x in _DROP_LOWER_EXEMPT:
+        imp_l = imp_l.replace(_x, "")
+    return imp_l
 # 'complete works' は 英訳 全集 で 多用 (= 「TEZUKA OSAMU THE COMPLETE WORKS」、
 # 「The complete works of Fujiko・F・Fujio」 等)。 但し 日本語 imprint で 「= English」
 # 並列表記 cases (= 「藤子・F・不二雄大全集 = The Complete Works of Fujiko・F・Fujio」)
 # は 日本語版 で keep。 「=」 含む imprint は drop 対象外。
 DROP_IMPRINT_LOWER_PATTERNS_NO_EQ = ["complete works"]
+# ★英字だけで書かれた**日本語版**全集レーベル(2026-12-11): 種2(MADB)は藤子・F・不二雄大全集の一部の巻を
+#   「=」並列表記なしの「The complete works of Fujiko・F・Fujio」で持つ(49冊・全て小学館9784091)。
+#   上の英訳全集よけに当たり41冊が非掲載だった(ドラえもん14-20・ユリシーズ等)。→ drop の対象外にし、表示名は和文へ。
+#   キーは lower()。値=表示レーベル名(_norm_imprint が置き換える)。
+JA_COMPLETE_WORKS_IMPRINTS = {"the complete works of fujiko・f・fujio": "藤子・F・不二雄大全集"}
+
+
+def _drop_by_no_eq(imp: str) -> bool:
+    """「=」並列表記の無い 'complete works' 系 = 英訳全集として落とすか(日本語版の例外は落とさない)。"""
+    imp_l = (imp or "").lower()
+    if "=" in (imp or "") or imp_l.strip() in JA_COMPLETE_WORKS_IMPRINTS:
+        return False
+    return any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ)
 # 漫画以外 series は MANGAL 掲載対象外 (= title prefix で detect)。
 # CLAUDE.md / MEMORY.md 大原則: 「通常版/ワイド版/文庫版/愛蔵版 等 漫画 only」
 DROP_TITLE_PREFIX_PATTERNS = [
@@ -1734,9 +1876,9 @@ def _build_publisher_cache(con: sqlite3.Connection) -> None:
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
-        if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
+        if _drop_by_no_eq(imp):
             continue
         p = (isbn or "").replace("-", "")
         if len(p) >= 6:
@@ -2420,7 +2562,7 @@ def _get_major_publisher_prefix_legacy(con: sqlite3.Connection, series_id: int) 
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
         if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
             continue
@@ -2454,7 +2596,7 @@ def _get_publisher_prefixes_legacy(con: sqlite3.Connection, series_id: int) -> s
         if any(pat in imp for pat in DROP_IMPRINT_PATTERNS):
             continue
         imp_l = imp.lower()
-        if any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS):
+        if any(pat in _lower_for_drop(imp_l) for pat in DROP_IMPRINT_LOWER_PATTERNS):
             continue
         if "=" not in imp and any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ):
             continue
@@ -2884,8 +3026,9 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
       1. 年(volume-exclude / canonical で版が組み直された頁だけ): started=全巻min /
          ended=通常版(無ければ全版)の巻ごと初版日で最大巻番号の年。
          edition-overrides の年明示・status-corrections 頁は触らない(終了年が空でも ongoing でなければ埋める)。
-      2. 完結→連載中の戻し(最新巻の初版が12か月内)/ 連載中→完結の降格(AniList FINISHED >
-         BookLive > AniList RELEASING は保護 > 24か月新刊なし)。status-corrections 頁は触らない。
+      2. 完結→連載中の戻し(最新巻の初版が12か月内、または24か月内で AniList RELEASING)/ 連載中→完結の降格
+         (AniList FINISHED > BookLive > 24か月新刊なし[AniList RELEASING でも] > 12〜24か月で AniList RELEASING でない)。
+         status-corrections 頁は触らない。★種3 の status は使わない(2026-12-12 ユーザ裁定①A)。
          降格時の year_ended は edition-overrides の明示 > 最新巻初版の年 > AniList endYear > year_started。
       3. ongoing なら year_ended = null(どの経路で入った値でも)。
       4. publishers = 最終の版の社キー(代表=最多巻)。edition-overrides の publisher 明示が最後に勝つ。
@@ -2904,7 +3047,8 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
         # ★終了年が空でも、連載中でなければ計算する(2026-12-06 81番地の犬: 完結なのに終了年が空のまま残った)。
         #   ongoing はこの後の 3. で null に戻るので、ここで埋めても害はない。
         if (o.get("year_ended") is not None or o.get("status") != "ongoing") and not sc and eov.get("year_ended") is None:
-            stds = [e for e in eds if e.get("type") == "standard"] or eds
+            stds = [e for e in eds if e.get("type") == "standard"
+                    and any(v.get("number") and v.get("release_date") for v in (e.get("volumes") or []))] or eds
             pvm: dict = {}
             for e in stds:
                 for v in (e.get("volumes") or []):
@@ -2915,27 +3059,31 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
                 o["year_ended"] = int(pvm[max(pvm)][:4])
     reopen, demote = False, None
     if not sc:
+        # ★2026-12-12 ユーザ裁定①A(仕様書 6.1): 種3 を見ない統一規則。
+        #   完結是正 > AniList/BookLive 完結 > 新刊12か月内=連載中 > 12〜24か月前は AniList 連載中なら連載中 > それ以外は完結。
+        #   ★24か月超は AniList 連載中でも守らない(8/18 の保護をやめた: 最新巻2018年の作品にも RELEASING が付く=古い作品では当てにならない)。
+        #   以前は「完結」の頁を見直さなかったため、種3=完結だと AniList 連載中が効かなかった(12〜24か月で171頁)。
+        lf = _latest_first_print(o)
+        _today = datetime.date.today()
+        recent12 = bool(lf) and lf[:10] >= (_today - datetime.timedelta(days=365)).isoformat()[: len(lf[:10])]
+        recent24 = bool(lf) and lf[:10] >= (_today - datetime.timedelta(days=730)).isoformat()[: len(lf[:10])]
+        ast = _load_anilist_status().get(str(o.get("anilist_id") or ""))
+        blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(o.get("slug") or "")
+        _releasing = bool(ast) and ast[0] == "RELEASING"
         if o.get("status") == "completed":
-            lf0 = _latest_first_print(o)
-            cut0 = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
-            if lf0 and lf0[:10] >= cut0[: len(lf0[:10])]:
+            if recent12 or (recent24 and _releasing and not blev):
                 o["status"] = "ongoing"
                 reopen = True
         if o.get("status") == "ongoing":
-            ast = _load_anilist_status().get(str(o.get("anilist_id") or ""))
-            blev = _load_booklive_completed().get(slug) or _load_booklive_completed().get(o.get("slug") or "")
-            lf = _latest_first_print(o)
-            recent24 = bool(lf) and lf[:10] >= (
-                datetime.date.today() - datetime.timedelta(days=730)).isoformat()[: len(lf[:10])]
             why = None
             if ast and ast[0] in ("FINISHED", "CANCELLED"):
                 why = ("anilist", ast[1])
             elif blev:
                 why = ("booklive", None)
-            elif ast and ast[0] == "RELEASING":
-                why = None
             elif not recent24:
                 why = ("stale24", None)
+            elif not recent12 and not _releasing:
+                why = ("stale12", None)
             if why:
                 o["status"] = "completed"
                 lfy = int(lf[:4]) if lf[:4].isdigit() else None
@@ -2981,6 +3129,62 @@ def _load_magazine_corrections() -> dict:
 
 _MAG_CORR = _load_magazine_corrections()
 
+# ★連載誌の強い根拠(2026-12-12 ユーザ裁定②A・仕様書 6.2): 種3 の magazine は、根拠台帳
+#   (data/seeds/magazine-evidence/ = scripts/_magazine-ledger.py の正本)の**強い根拠**に同じ誌が在る時だけ使う。
+#   強い根拠 = MADB 初出欄 / MADB 目次 / Wikipedia(作品記事・掲載作品一覧)/ 人の裁定。楽天説明文は弱い根拠なので数えない
+#   (台帳の「根拠なし・楽天だけ一致」と同じ線引き)。根拠のある頁で種3の誌名の当たりは約5割だった(1,194 対 1,003)。
+#   根拠が後から見つかれば(台帳の sweep)次の promote で自動的に出る。キー = 台帳の slug(=公開slug)。
+#   ★2026-12-13: Wikipedia 作者記事の作品一覧(wiki-author)を追加。強い根拠のある 5,607頁で初出誌の一致 94.6%
+#   (読み方は _magazine-ledger.py author_article_hits。種3と作者記事の2つが同じ誌を言う時に種3を使う=64頁で戻る)。
+#   ★同日: Wikipedia 雑誌の記事の連載作品(wiki-magazine・全誌)も追加。MADB/作品記事のある 7,328頁で一致 94.3%。
+_MAG_STRONG_SOURCES = ("madb-shoshutsu", "madb-mokuji", "wiki-article", "wiki-list", "manual", "wiki-author", "wiki-magazine")
+
+
+def _load_magazine_strong_evidence() -> dict:
+    out: dict = {}
+    d = ROOT / "data" / "seeds" / "magazine-evidence"
+    # ★2026-12-13: 台帳の hits は記録した日の別名表で引いた値のまま(「?YOU」= 当時マスタに無かった)。
+    #   一覧表(_magazine-ledger.py build)は clean_hits で今の別名表に引き直していたが、promote は古い「?」のまま読んでいた
+    #   = 後から誌や別名を足しても頁に効かなかった(とんがり帽子のアトリエ=月刊モーニングtwo 等)。同じ関数で引き直す。
+    _clean = None
+    _path0 = list(sys.path)   # 台帳の道具は読み込み時に scripts/magazine-verify を sys.path へ足す = 後の import を横取りさせない
+    try:
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location("_magledger_for_promote", ROOT / "scripts" / "_magazine-ledger.py")
+        _mlm = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(_mlm)
+        _clean = _mlm.clean_hits
+    except Exception as _e:
+        print(f"  ! 連載誌の根拠台帳: 別名表を読めない({_e})= 記録どおりの値で読む", file=sys.stderr)
+    finally:
+        sys.path[:] = _path0
+    for src in _MAG_STRONG_SOURCES:
+        p = d / f"{src}.jsonl"
+        if not p.exists():
+            continue
+        with p.open(encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if not r.get("slug"):
+                    continue
+                _hs = r.get("hits") or []
+                if _clean and any(str(h.get("mag") or "").startswith("?") for h in _hs):
+                    try:
+                        _hs = _clean([dict(h) for h in _hs if h.get("mag")])
+                    except Exception:
+                        pass
+                for h in _hs:
+                    m = h.get("mag")
+                    if m and not str(m).startswith("?"):
+                        out.setdefault(r["slug"], set()).add(m)
+    return _alias_expand(out)
+
+
+_MAG_STRONG = _load_magazine_strong_evidence()
+
 
 def get_authors(con: sqlite3.Connection, series_id: int) -> list[dict]:
     cur = con.cursor()
@@ -3007,13 +3211,11 @@ def edition_passes_filter(ed_row: dict) -> bool:
             return False
     imp_l = imp.lower()
     for pat in DROP_IMPRINT_LOWER_PATTERNS:
-        if pat in imp_l:
+        if pat in _lower_for_drop(imp_l):
             return False
     # 'complete works' 等 「=」 並列表記 除く 英訳 全集 系
-    if "=" not in imp:
-        for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ:
-            if pat in imp_l:
-                return False
+    if _drop_by_no_eq(imp):
+        return False
     return True
 
 
@@ -3274,10 +3476,23 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 group_key = f"{effective_type}\x00imp{_k}"
             else:
                 group_key = f"{effective_type}\x00sid{ed['series_id']}"
+        _ed_label = ed["label"]
+        _jcw = JA_COMPLETE_WORKS_IMPRINTS.get((ed["imprint"] or "").strip().lower())
+        if not _jcw and _norm_imprint(ed["imprint"] or "") in JA_COMPLETE_WORKS_IMPRINTS.values():
+            # 同じ全集の「和文 = 欧文」並列表記の記録も同じタブへ(海の王子=3冊が2記録に分かれる)
+            _jcw = _norm_imprint(ed["imprint"])
+        if _jcw:
+            # ★英字表記の日本語版全集(藤子・F・不二雄大全集 2026-12-11): 種2は type=standard で持つため、
+            #   そのままだと本編の通常版と同typeで合流し、同じ巻番号の本編を押しのける(中年スーパーマン左江内氏の
+            #   中公1巻が大全集に化けた=dry-run実測)。既存の手当て(21エモン/ミキオとミキオの canonical)と同じく
+            #   kanzenban・ラベル「藤子・F・不二雄大全集」の別タブに固定する。
+            effective_type = "kanzenban"
+            group_key = f"kanzenban\x00imp{_jcw}"
+            _ed_label = _jcw
         by_type[group_key].append(
             {
                 "type": effective_type,
-                "label": ed["label"],
+                "label": _ed_label,
                 "imprint": ed["imprint"],
                 "year_started": ed["year_started"],
                 "year_ended": ed["year_ended"],
@@ -3338,6 +3553,31 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 _i = v.get("isbn13")
                 return _i is not None and _norm_isbn(_i) not in _all_excluded_isbns()
             existing_nums = {v.get("number") for v in ed_group[0]["volumes"] if _occupies(v)}
+            # ★特装版が通常版を押し出す型(上の _rakuten_title の注記): 同番号を握る種2の巻が楽天題で特装版/限定版を
+            #   名乗り、種4の巻は名乗らない(種4題・楽天題とも)なら、種4(通常版)を主にして種2の巻は variants へ。
+            #   同じ出版者記号(ISBN 5-6桁目)の時だけ(別社の本=別作品の取り違えを入れ替えない)。
+            if _num in existing_nums and clean_vol.get("isbn13"):
+                _ci = _norm_isbn(clean_vol["isbn13"])
+                _occ = next((v for v in ed_group[0]["volumes"]
+                             if v.get("number") == _num and _occupies(v)), None)
+                _oi = _norm_isbn(_occ.get("isbn13")) if _occ else ""
+                _ot = _rakuten_title(_oi) if _oi else ""
+                _ct = (supp_vol.get("_title") or "") + " " + _rakuten_title(_ci)
+                # ★特装版是正seedに通常版の登録が在る巻は seed が正(下流で通常版ISBNへ差し替わる)= ここで入れ替えない
+                #   (2026-12-22 五等分14型: 別の巻を主にすると seed の差し替えが効かず通常版ISBNが消えた)。
+                _sf_occ = _special_fix_map().get(_oi) if _oi else None
+                if (_occ is not None and _oi and _oi != _ci and _oi[4:6] == _ci[4:6]
+                        and _special_label(_ot) and not _special_label(_ct)
+                        and not (_occ.get("variants") or [])
+                        and not (_sf_occ and str(_sf_occ.get("normal_isbn") or "") != _ci)):
+                    clean_vol["variants"] = [{"label": _special_label(_ot), "isbn13": _oi,
+                                              "cover_url": _occ.get("cover_url") or _cover_for(_oi),
+                                              "price": None}]
+                    if not clean_vol.get("release_date") and _occ.get("release_date"):
+                        clean_vol["release_date"] = _occ["release_date"]
+                    ed_group[0]["volumes"] = [v for v in ed_group[0]["volumes"] if v is not _occ]
+                    existing_nums.discard(_num)
+                    _SPECIAL_SWAPS.append((_ci, _oi))
             if _num not in existing_nums:
                 if clean_vol.get("isbn13"):
                     ed_group[0]["volumes"] = [v for v in ed_group[0]["volumes"]
@@ -3365,6 +3605,25 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             for v in ed["volumes"]:
                 n = v["number"]
                 cur_v = by_num.get(n)
+                # ★同番号の取り合いで片方だけが楽天題で特装版/限定版を名乗るなら、名乗らない方(通常版)を主に
+                #   (2026-12-19 ちいかわ9: 特装版の発売日が早く「最古日」で勝って通常版が消えた)。 同じ出版者記号の時だけ。
+                if cur_v is not None and v.get("isbn13") and cur_v.get("isbn13"):
+                    _vi, _ki = _norm_isbn(v["isbn13"]), _norm_isbn(cur_v["isbn13"])
+                    # ★特装版是正seedに載る特装版ISBNとの取り合いは、従来の選択(最古日)→seedで通常版ISBNへ差し替え に任せる
+                    #   (2026-12-22 五等分の花嫁14: 特装版14 vs フルカラー版14 で後者を主にし、seed の通常版14が消えた・10頁)。
+                    _sfm_m = _special_fix_map()
+                    if _vi != _ki and _vi[4:6] == _ki[4:6] and _vi not in _sfm_m and _ki not in _sfm_m:
+                        _vs = _special_label(_rakuten_title(_vi) + " " + (v.get("title_display") or ""))
+                        _ks = _special_label(_rakuten_title(_ki) + " " + (cur_v.get("title_display") or ""))
+                        if bool(_vs) != bool(_ks):
+                            _norm_v, _spec_v, _lab = (cur_v, v, _vs) if _vs else (v, cur_v, _ks)
+                            if not (_norm_v.get("variants") or []):
+                                _norm_v["variants"] = [{"label": _lab, "isbn13": _norm_isbn(_spec_v["isbn13"]),
+                                                        "cover_url": _spec_v.get("cover_url") or _cover_for(_spec_v["isbn13"]),
+                                                        "price": None}]
+                                _SPECIAL_SWAPS.append((_norm_isbn(_norm_v["isbn13"]), _norm_isbn(_spec_v["isbn13"])))
+                            by_num[n] = _norm_v
+                            continue
                 if cur_v is None or _dedup_key(v.get("isbn13"), v.get("release_date")) < _dedup_key(cur_v.get("isbn13"), cur_v.get("release_date")):
                     by_num[n] = v
         merged_vols = [by_num[n] for n in sorted(by_num.keys())]
@@ -3576,6 +3835,7 @@ def _norm_imprint(s):
     if not s:
         return s
     out = _IMPRINT_SERIAL_RE.sub("", str(s)).rstrip(" ;；")
+    out = JA_COMPLETE_WORKS_IMPRINTS.get(out.strip().lower(), out)  # ★英字表記の日本語版全集→和文(2026-12-11)
     out = _norm_imprint_parallel(out)
     return out or s
 
@@ -3678,6 +3938,8 @@ def build_yml(
         o["title_kana"] = src_yml["_kana_force"]
     # title_romaji = 分かち書きかな(corr_segmented優先)からヘボン式生成。
     seg_kana = (corr or {}).get("title_kana_segmented") or raw_kana
+    if src_yml.get("_kana_force"):  # ★ヨミを強制した頁はローマ字も強制後のヨミから(仕様書 問題9 2026-12-11)
+        seg_kana = src_yml["_kana_force"]
     _rom = romanize_kana(_strip_pua(seg_kana))
     if not _rom and o["title"] and not re.search(r"[一-龠ぁ-んァ-ヶ]", o["title"]):
         # 漢字/かな を含まない=ラテン題(ZERO HOUR等)→ 題名小文字をromajiに
@@ -3723,13 +3985,20 @@ def build_yml(
             if y:
                 all_years.append(y)
     o["year_started"] = min(all_years) if all_years else src_yml.get("year_started", 2000)
+    if not all_years:
+        # ★この時点で日付のある巻が無い = 年は仮(既定2000)。 発売日は最終pass(_final_fill_page)で入ることがあるので、
+        #   充填の後に年・状態を計算し直す印(2026-12-13: 1000日のディアナ=1988刊なのに開始年2000・完結年なし等 約490頁)
+        o["_years_default"] = True
 
     # year_ended: standard edition の 「最大 vol number の 初版 date」 (= 真の 連載完結年)
     # standard edition が ない (= 文庫/愛蔵 のみ 等) 場合は 全 editions
     # vol 1 の 「reissue date 2000」 が 混入 する のを 避ける ため、 各 vol の MIN
     # (= 初版) を 取り、 最大 vol number の date を 採用
     if editions:
-        standard_eds = [ed for ed in editions if ed.get("type") == "standard"]
+        # ★通常版の巻に日付が1つも無い時は全版から取る(2026-12-13: 通常版=日付なし・文庫=日付ありの頁 約400 で
+        #   完結なのに完結年が空だった。くそババア!!/ヒッピーちゃん 等)
+        standard_eds = [ed for ed in editions if ed.get("type") == "standard"
+                        and any(v.get("number") and v.get("release_date") for v in ed["volumes"])]
         target_eds = standard_eds if standard_eds else editions
         per_vol_min_date: dict = {}
         for ed in target_eds:
@@ -3759,7 +4028,10 @@ def build_yml(
         #   判定 = 「standard版の初版(per_vol_min_date)で新しい巻番号が直近12ヶ月内に出たか」。
         #   出ていれば連載中 / 出ていなければ完結。真の完結は status-corrections(Wiki検証+
         #   完結判定caption=証拠ベース)が最優先で上書きする。新装版/復刻は初版minを動かさないので誤爆しない。
-        _st = (seed3 or {}).get("status") or src_yml.get("status")
+        # ★2026-12-12 ユーザ裁定①A(仕様書 6.1): 種3 の status は見ない。12〜24か月前で AniList の答えが分かる
+        #   1,212頁で種3の当たりは60%=「全部完結」(61%)より良くなかった。SRC stub に status 欄は無い(0/7万)。
+        #   ここは「新刊12か月内=連載中・それ以外=完結」だけ。AniList/BookLive は最終pass(_final_years_status_publisher)。
+        _st = None
         _latest_first = ""
         try:
             if per_vol_min_date:
@@ -3843,11 +4115,23 @@ def build_yml(
     # master 未定義時は 旧 yml に fallback、 それでも未定義なら brand から推定、
     # 最後に null
     mag_cand = (seed3 or {}).get("magazine") or src_yml.get("magazine")
+    # ★2026-12-12 ユーザ裁定②A: 種3 の誌名は強い根拠に同じ誌が在る時だけ使う。無ければ**空欄**
+    #   (レーベル名からの推定でも埋めない=推定表は粗い: 20世紀少年 スピリッツ→ビッグコミック 等。dry-run で227頁が別の値に化けた)
+    #   ★同日の是正: 種3 の値が連載誌一覧のキーでない(「週刊少年ジャンプ」の生表記・未登録キー)時は
+    #   元から表示に使われず下の旧yml→レーベル推定へ落ちていた = 裁定の対象外(推定も止めない)。
+    #   これを外していなかったため BLUE DRAGON ラルΩグラド(強い根拠=ジャンプ)等が空欄に化けた。
+    _s3_mag_dropped = False
+    if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine") \
+            and (not valid_mags or mag_cand in valid_mags):
+        _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
+        if mag_cand not in _ev:
+            mag_cand = src_yml.get("magazine")
+            _s3_mag_dropped = True
     if mag_cand and valid_mags and mag_cand not in valid_mags:
         old_mag = src_yml.get("magazine")
         mag_cand = old_mag if old_mag and old_mag in valid_mags else None
     # brand → magazine 推定 (= 種3 fill 漏れ 補完)
-    if not mag_cand:
+    if not mag_cand and not _s3_mag_dropped:
         mag_cand = infer_magazine_from_brand(editions, valid_mags)
     # ★magazine-corrections(2026-08-07): 外部権威で確認した誤記を最優先で上書き(種3不変)
     _mc = _MAG_CORR.get(o["slug"])
@@ -3970,6 +4254,10 @@ def build_yml(
             o["title"] = _eov["title"]
         if _eov.get("title_kana"):
             o["title_kana"] = _eov["title_kana"]
+            # ★ヨミだけ直した頁のローマ字が旧ヨミ(=作者名のヨミ等)のまま残っていた(仕様書 問題9・
+            #   2026-12-11 実測167頁)。title_romaji の明示が無ければ直したヨミから作り直す
+            if not _eov.get("title_romaji"):
+                o["title_romaji"] = romanize_kana(_strip_pua(_eov["title_kana"])) or o["title_romaji"]
         if _eov.get("title_romaji"):
             o["title_romaji"] = _eov["title_romaji"]
         # ★subtitle override(2026-09-03 王様の仕立て屋 4部分割): 副題は種3curate/種2代表行由来のため、
@@ -4215,7 +4503,7 @@ def main():
     # AniList enrich(productionization)= series_key → {anilist_id, synonyms, genres_anilist, tags}
     enrich_map = _load_anilist_enrich_map()
     enrich_pages = 0
-    status_demote_pages = {"anilist": 0, "booklive": 0, "stale24": 0}
+    status_demote_pages = {"anilist": 0, "booklive": 0, "stale24": 0, "stale12": 0}
     status_reopen_pages = 0
     print(f"  anilist enrich map: {len(enrich_map):,} series_key", file=sys.stderr)
     # synopsis 和訳 map = {anilist_id(str): ja}。 種a description の日本語要約。
@@ -4283,8 +4571,24 @@ def main():
         _animeov = yaml.safe_load(_animeov_path.read_text(encoding="utf-8")) or {}
     except FileNotFoundError:
         _animeov = {}
-    anime_override_false = set(_animeov.get("false_slugs") or [])
+    anime_override_false = set(str(s) for s in (_animeov.get("false_slugs") or []))
     anime_override_pages = 0
+    # ★アニメ化フラグ×季節データ(2026-12-12 ④裁定): アニメ化コーナー(anime-season-links.jsonl =
+    #   AniList季節+アニメイトタイムズ+裁定accept)に結線済みの頁は旗も立てる(コーナーに居るのに頁に
+    #   印が無い食い違い=152頁の是正)。 ラノベ原作の漫画版はAniListのアニメ関係が原作小説側に付くため
+    #   enrich union では届かない。 override(false_slugs)より後に適用=結線があれば true(自己修復)。
+    #   キー=SRC stem(_anime-season-join.py の map がファイル名)。 誤結線は accepts の slug:null で止める。
+    _season_links_path = ROOT / "data" / "seeds" / "anime-season-links.jsonl"
+    anime_season_slugs = set()
+    if _season_links_path.exists():
+        for _l in _season_links_path.read_text(encoding="utf-8").splitlines():
+            try:
+                _s = json.loads(_l).get("slug")
+            except Exception:
+                continue
+            if _s:
+                anime_season_slugs.add(str(_s))
+    anime_season_pages = 0
     print(f"  catch コピー map: {len(catch_map):,} slug", file=sys.stderr)
 
     # 作品(work)Wikidata QID map = {anilist_id(str): {"qid","label"}}。
@@ -4522,6 +4826,9 @@ def main():
         if _sin(anime_override_false, slug) and new_yml.get("anime_adapted"):
             new_yml.pop("anime_adapted", None)
             anime_override_pages += 1
+        if _sin(anime_season_slugs, slug) and not new_yml.get("anime_adapted"):
+            new_yml["anime_adapted"] = True
+            anime_season_pages += 1
         # ★AniList enrich(productionization): main series_key 優先で anilist_id/synonyms/
         #   genres_anilist/tags を本番に付与(箱を埋める)。 種3不変・match-v14 由来。
         # ★per頁遮断(2026-08-17 ギャラ型): 同一クラスタに原作とリメイクが同居し頁分離した場合、
@@ -4700,6 +5007,8 @@ def main():
         #   対応表(seeds/imprint-demographic.yml)で埋める。既に値がある頁は書き換えない(fill only)。
         #   混在レーベルは表に載せない=空のまま(7/13裁定「不明は空」を守る)。
         _fill_demographic_from_imprint(new_yml, slug)
+        if _demographic_from_magazine(new_yml, slug):  # ★2026-12-13 裁定: 連載誌に強い根拠がある頁は誌の対象読者に合わせる
+            stats["demo_from_magazine"] = stats.get("demo_from_magazine", 0) + 1
         # ★著者ヨミ・巻ごとの最終充填は _final_fill_page へ(下の書影最終充填の位置で1回呼ぶ)
         # ★特装版是正 最終pass(standardのみ): special ISBN→通常版差替+variants併存(書影無し補正はskip=空タイル回避)
         _sfm = _special_fix_map()
@@ -4836,6 +5145,18 @@ def main():
         if _demote:
             status_demote_pages[_demote] += 1
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
+        new_yml.pop("_years_default", None)
+        # ★2026-12-13: 年・状態は「最終的に表示する巻」で最後に必ず1回計算し直す。
+        #   build_yml の年は版の組み直し(特装版差し替え・重複整理)や最終充填(発売日)の**前**の巻で計算されるため、
+        #   通常版の最終巻と1年ずれる頁(9番目のムサシ レッドスクランブル 2014↔2015 等)・巻に日付が無く種3の年が残る頁
+        #   (DOGS 2014↔2001 等)・Angel型(文庫の年)・仮の2000年 が出ていた。 この関数は人の指定(edition-overrides の年・
+        #   status-corrections の頁)を守り、日付が無ければ今の値を残すので、毎回呼んでも害は無い。
+        _y0 = (new_yml.get("year_started"), new_yml.get("year_ended"), new_yml.get("status"))
+        _r3, _d3 = _final_years_status_publisher(new_yml, slug, True)
+        if (new_yml.get("year_started"), new_yml.get("year_ended"), new_yml.get("status")) != _y0:
+            stats["years_final_recalc"] = stats.get("years_final_recalc", 0) + 1
+        if _r3:
+            status_reopen_pages += 1
         # ★同名タブの回避 (2026-08-29 ユーザ報告 orenosora型): 1頁に **まったく同じ label の版**が
         #   2つ以上並ぶことがある(同じレーベルで刷を重ねた別run / 種2のクラスタ分裂の残骸)。
         #   読者にはどちらがどちらか判別できないので、**表示名だけ**に初刊年を足して区別する。
@@ -4872,6 +5193,7 @@ def main():
         if new_yml["other_names"]:
             other_names_pages += 1
         new_yml = _fix_page_text(new_yml)  # ★文字参照・切れたレーベル名(2026-11-04)= 全工程の後
+        _org_authors_to_original(new_yml)  # ★団体名の作者=原作側へ(2026-12-19)= 著者を触る全工程の後
         out_path = OUT_DIR / f"{slug}.yml"
         with out_path.open("w", encoding="utf-8") as f:
             f.write("# Regenerated by scripts/_promote-bulk-v2.py (= path B' step G)\n")
@@ -4944,11 +5266,13 @@ def main():
     print(f"  anilist enrich(id/synonyms/genres/tags 付与): {enrich_pages}", file=sys.stderr)
     print(f"  他言語名(other_names 非空): {other_names_pages}", file=sys.stderr)
     print(f"  連載中→完結 降格(外部権威層): anilist={status_demote_pages['anilist']} "
-          f"booklive={status_demote_pages['booklive']} stale24={status_demote_pages['stale24']}", file=sys.stderr)
+          f"booklive={status_demote_pages['booklive']} stale24={status_demote_pages['stale24']} "
+          f"stale12(12〜24か月・AniList連載中でない)={status_demote_pages['stale12']}", file=sys.stderr)
     print(f"  完結→連載中 戻し(足した巻が直近12ヶ月): {status_reopen_pages}(うち証拠ありは上の降格で完結に再確定)",
           file=sys.stderr)
     print(f"  synopsis 種a和訳 付与: {synopsis_pages}(残りは空=種3 AI文不使用)", file=sys.stderr)
     print(f"  synopsis 種a和訳 遮断(共有aidの本体でない頁): {synopsis_block_pages}", file=sys.stderr)
+    print(f"  アニメ化: 否定override {anime_override_pages} / 季節データ結線で付与 {anime_season_pages}", file=sys.stderr)
     print(f"  catch コピー付与: {catch_pages}", file=sys.stderr)
     print(f"  synopsis(slug seed)付与: {synslug_pages}", file=sys.stderr)
     print(f"  著者修正(新刊・連結是正): {author_reparse_pages}", file=sys.stderr)
@@ -5037,6 +5361,10 @@ def main():
                     _pd["work_wikidata_qid"] = _wq0["qid"]
                 _touched = True
                 _pp_anilist += 1
+            # ★アニメ化×季節データ(2026-12-12): 本流と同じく コーナー結線済みなら旗を立てる
+            if _sin(anime_season_slugs, _stem) and not _pd.get("anime_adapted"):
+                _pd["anime_adapted"] = True
+                _touched = True
             # ★掲載誌の per-case 是正も本流と同じくここに通す(2026-08-08 実害・下のジャンルと同型)。
             #   予約頁は種2を通らない=L2818の決定点に来ないため、magazine-corrections.yml に
             #   正しく書いても**頁の magazine が空のまま**だった(ひぐらし新規4頁で silent 空振り)。
@@ -5232,6 +5560,10 @@ def main():
             # ★対象読者もレーベル対応表で(2026-11-27・「予約頁は本流を通らない」穴の11件目にしない)
             if _fill_demographic_from_imprint(_pd, _stem):
                 _touched = True
+            if _demographic_from_magazine(_pd, _stem):  # ★2026-12-13 裁定(本流と同じ・予約頁の穴にしない)
+                _touched = True
+            if _org_authors_to_original(_pd):  # ★団体名の作者=原作側へ(本流と同じ)
+                _touched = True
             with _dst.open("w", encoding="utf-8") as _fh:
                 _fh.write("# Regenerated by scripts/_promote-bulk-v2.py (= preorder-pages合流+seed適用)\n")
                 yaml.dump(_pd, _fh, allow_unicode=True, sort_keys=False, default_flow_style=False)
@@ -5244,6 +5576,8 @@ def main():
           f"作画の役割を直した {_ROLE_FIX_STATS['fixed']}人 / うち最終段で拾った頁 {_ROLE_FIX_STATS.get('pass2', 0)})", file=sys.stderr)
     print(f"  文字参照を戻した頁: {_TEXT_FIX_STATS['pages']} (切れたレーベル名 直した {_TEXT_FIX_STATS['imprint_fixed']}版 / "
           f"空にした {_TEXT_FIX_STATS['imprint_cleared']}版)", file=sys.stderr)
+    print(f"  特装版→通常版の入れ替え(種4の通常版を主に): {len(_SPECIAL_SWAPS)}巻", file=sys.stderr)
+    print(f"  団体名の作者を原作側へ: {_ORG_AUTHOR_STATS['pages']}頁 / {_ORG_AUTHOR_STATS['moved']}件", file=sys.stderr)
     print(f"\nwrote {stats['regenerated']} yml to {OUT_DIR}", file=sys.stderr)
 
     # ★版補完seed(editions-supplement.yml)の再適用 = --only 時だけ(2026-10-04 週次preflightで実踏)。

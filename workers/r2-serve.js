@@ -150,28 +150,7 @@ export default {
 
     // (旧/go 302中継と/go-test実験頁は2026-07-29撤去: App Links奪取は最終URLパスで決まり
     //  中継無関係と実機確定→ボタンは/dp直リンク化で中継不要に。経緯=記憶kindle-link-browser-not-app)
-    // ★いいねAPI(匿名カウンタ・PIIゼロ。 KV=LIKES)。 静的配信より前・キャッシュしない。
-    if (url.pathname === "/api/like" && env.LIKES) {
-      if (request.method === "GET") {
-        const id = url.searchParams.get("id") || "";
-        const v = id ? parseInt((await env.LIKES.get(`like:${id}`)) || "0", 10) : 0;
-        return new Response(JSON.stringify({ id, count: v }), {
-          headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS },
-        });
-      }
-      if (request.method === "POST") {
-        let id = "";
-        try { id = String((await request.json()).id || ""); } catch {}
-        if (!id || id.length > 80) return new Response("bad request", { status: 400 });
-        const key = `like:${id}`;
-        const v = parseInt((await env.LIKES.get(key)) || "0", 10) + 1;
-        await env.LIKES.put(key, String(v));
-        return new Response(JSON.stringify({ id, count: v }), {
-          headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS },
-        });
-      }
-      return new Response("Method Not Allowed", { status: 405 });
-    }
+    // (旧いいねAPI /api/like は2026-11-28ボタン廃止→12-11撤去。累計8票・控え=.cache/like-retire-20261128/。経緯=記憶like_button_retired)
 
     // ★edge cache purge(差分反映エンジン用 2026-07-04。 PURGE_TOKEN認証・対象パスのみ)
     if (url.pathname === "/api/purge" && request.method === "POST") {

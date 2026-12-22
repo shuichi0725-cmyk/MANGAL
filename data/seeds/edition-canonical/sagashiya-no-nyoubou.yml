@@ -18,16 +18,3 @@ volumes:
   isbn13: '9784845824229'
   release_date: '2005-02-24'
 extra_editions:
-- type: wideban
-  label: 'SPポケットワイド(2013)'
-  imprint: 'SPコミックス ポケットワイド'
-  publisher: リイド社
-  volumes:
-  - number: 1
-    isbn13: '9784845843756'
-    release_date: '2013-03'
-    volume_label: 'お江戸で東奔西走編'
-  - number: 2
-    isbn13: '9784845843763'
-    release_date: '2013-04'
-    volume_label: 'お江戸で日々是好日編'

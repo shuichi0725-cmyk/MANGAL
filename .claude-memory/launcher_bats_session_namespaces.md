@@ -21,3 +21,4 @@ metadata:
 - ★**2026-07-28b 選定順の恒久修正**(「三つとも直近ログを読まなくなった」実害): 旧実装の**mtime順は「誤って開いただけ」でも最新化する**ため、一度旧セッションを掴むと以後ずっと旧を選び続ける自己強化バグ(07-28朝、3窓全部が一世代前のログに接続)。修正= `candidates()` が**「最後の本線assistant発言のtimestamp」(会話の実時刻)順**で選定。ほか2点: 末尾`<synthetic>`(APIエラー擬似応答)でもファイルを捨てず遡る(旧=セッション孤児化)/tail読みOSErrorは0.3s×3 retry(窓閉じ直後のロック)。`_session-log.py`の「N個前」も同じ`candidates()`順。
 - 関連: [[feedback_mobile_permission_hang]]。アイドル運転=skill idle-run(Sonnet運転前提)。
 - ★**エフォート(effort)は3本とも指定しない = CLI の既定のまま**(2026-09-23 ユーザ裁定「ディフォルトで変えないまま」)。モデル切替で「高→中」に見えた件の答え。固定したくなったら CLI 引数 `--effort <low|medium|high|xhigh|max>` を bat に足すだけ(ユーザ判断)。
+- ★**2026-12-22 モデルを5.6へ**(ユーザ依頼): opus.bat=`claude-opus-5-6[1m]` / sonnet.bat=`claude-sonnet-5-6`(上の5.5の記述は旧)。MANGAL・mangal-exp・mangal-site-exp の3フォルダとも変更。mangal-exp だけ detached HEAD のため**未commit=わざと**。`claude update` で 2.1.354・警告なしを確認。

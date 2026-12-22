@@ -2023,3 +2023,73 @@ zokan-flowers:
   name: '増刊flowers'
   publisher: 'shogakukan'
   demographic: josei
+# ★2026-12-13 根拠台帳(Wikipedia 作品記事)に出てくるのにマスタに無かった誌(レーベル推定の誌名が出ていた頁の是正用)
+you:
+  name: 'YOU'
+  publisher: 'shueisha'
+  demographic: josei
+yanmaga-web:
+  name: 'ヤンマガWeb'
+  publisher: 'kodansha'
+  demographic: seinen
+moba-man:
+  name: 'モバMAN'
+  publisher: 'shogakukan'
+  demographic: seinen
+manga-mee:
+  name: 'マンガMee'
+  publisher: 'shueisha'
+  demographic: shoujo
+ciao-plus:
+  name: 'ちゃおプラス'
+  publisher: 'shogakukan'
+  demographic: shoujo
+jump-giga:
+  name: 'ジャンプGIGA'
+  publisher: 'shueisha'
+  demographic: shounen
+dash-x-comic-web:
+  name: '水曜日はまったりダッシュエックスコミック'
+  publisher: 'shueisha'
+  demographic: seinen
+# ★2026-12-13(2) 根拠台帳に出てくるのにマスタに無かった誌のうち、Wikipedia に雑誌の記事(基礎情報 雑誌)があり出版社・対象読者が読めたもの
+kiss:
+  name: 'Kiss'
+  publisher: 'kodansha'
+  demographic: josei
+dessert:
+  name: 'デザート'
+  publisher: 'kodansha'
+  demographic: shoujo
+mimi:
+  name: 'mimi'
+  publisher: 'kodansha'
+  demographic: shoujo
+hibana:
+  name: 'ヒバナ'
+  publisher: 'shogakukan'
+  demographic: seinen
+one-more-kiss:
+  name: 'One more Kiss'
+  publisher: 'kodansha'
+  demographic: josei
+halloween:
+  name: 'ハロウィン'
+  publisher: 'asahi-sonorama'
+  demographic: shoujo
+grapefruit:
+  name: 'グレープフルーツ'
+  publisher: 'shinshokan'
+  demographic: shoujo
+tanoshii-youchien:
+  name: 'たのしい幼稚園'
+  publisher: 'kodansha'
+  demographic: kodomo
+disneyland:
+  name: 'ディズニーランド'
+  publisher: 'kodansha'
+  demographic: kodomo
+jump-next:
+  name: 'ジャンプNEXT!'
+  publisher: 'shueisha'
+  demographic: shounen

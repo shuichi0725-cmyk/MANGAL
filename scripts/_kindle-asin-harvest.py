@@ -297,14 +297,18 @@ def load_pages():
 
 
 # ---------------- 照合 ----------------
+# ★2026-12-20 異体字(川﨑⇔川崎型で作者照合が外れていた)。 両側に同じく掛ける。
+_ITAIJI = str.maketrans("﨑髙德邊邉濵澤齋齊槇櫻嶋冨黑條眞彌遙", "崎高徳辺辺浜沢斎斉槙桜島富黒条真弥遥")
+
+
 def norm(s):
-    s = unicodedata.normalize("NFKC", s or "").lower()
+    s = unicodedata.normalize("NFKC", s or "").lower().translate(_ITAIJI)
     s = re.sub(r"【[^】]*】", "", s)  # ★【男女比1:100】型: 両側から同じく外す(Kindle 側だけ外すと題が合わなくなる)
     return re.sub(r"[\s・:：!！?？、。,.\-‐―ー~〜'\"「」『』【】\[\]()（）]", "", s)
 
 
 _LABEL = re.compile(r"\s*[\(（][^()（）]*(コミックス|comics|文庫|digital|ＤＩＧＩＴＡＬ|ブックス|books|レーベル|シリーズ)[^()（）]*[\)）]\s*$", re.I)
-_BAD = re.compile(r"分冊|単話|話売り|連載版|第\d+話|特装|限定版|試し読み|無料|お試し|合本|セット|画集|ファンブック|公式ガイド|小説|ノベル|ベストセレクション|傑作選|傑作集|総集編|名作選|アンソロジー", re.I)
+_BAD = re.compile(r"分冊|単話|話売り|連載版|第\d+話|特装|限定版|試し読み|無料|お試し|合本|セット|画集|ファンブック|公式ガイド|小説|ノベル|ベストセレクション|傑作選|傑作集|総集編|名作選|アンソロジー|話販売|act\.\s*\d|\bstory\s*\d{1,3}\b|[\s　]#\d", re.I)  # ★12/20 話売り(act.N/storyNN/#N)
 
 
 _UEGE = {"上": "U", "前編": "U", "前": "U", "中": "M", "下": "S", "後編": "S", "後": "S"}
@@ -346,6 +350,7 @@ def match_author(pages, items):
             continue
         base, n = vol_of(it["title"])
         kin.append({**it, "base": norm(base), "n": n, "color": "カラー" in it["title"],
+                    "colored": _is_color_ed(it["title"]), "notmanga": _not_manga(it.get("nodes")),
                     "au": [norm(a) for a in it.get("authors") or [] if a]})
     # 上中下 → 番号(同じ本体題に「中」があれば 下=3、無ければ 下=2)
     has_mid = {k["base"] for k in kin if k["n"] == "M"}
@@ -369,24 +374,57 @@ def match_author(pages, items):
                     continue
                 if k["n"] is None and k["base"] != nt:  # 巻番号なしのKindle題は題が完全一致の時だけ
                     continue
-                if len(k["base"]) > len(nt) * 2.2 + 6:  # 題が長すぎる=別作品(外伝・関連本)の疑い
+                # ★2026-12-20 題の位置: exact / suffix(後ろに副題=「響〜小説家になる方法〜」) / prefix(前置き=新〜・もっと〜・〇〇全集) / infix
+                pos = ("exact" if k["base"] == nt else "suffix" if k["base"].startswith(nt)
+                       else "prefix" if k["base"].endswith(nt) else "infix")
+                # 長さ上限は副題が後ろに付く形には掛けない(長い副題を捨てて 4,720巻を取り逃していた)
+                if pos != "suffix" and len(k["base"]) > len(nt) * 2.2 + 6:  # 題が長すぎる=別作品(外伝・関連本)の疑い
+                    continue
+                # ★Kindle題が「別の頁の題」そのもの = 続編/新〜/外伝(死と彼女とぼく ゆかり・新のぞき屋型)→ この頁には当てない
+                if pos != "exact" and TITLE_INDEX and (TITLE_INDEX.get(k["base"], set()) - {pg["slug"], pg.get("src")}):
                     continue
                 if k["n"] is not None and k["n"] != int(num):
                     continue
                 if k["n"] is None and not single and int(num) != 1:
                     continue
                 dd = days(dt, k["date"]) if dt and k["date"] else None
-                cands.append((0 if (dd is not None and dd <= 62) else 1, k["color"], dd if dd is not None else 99999, k))
-            cands.sort(key=lambda x: (x[0], x[1], x[2]))
+                tier = 0 if (dd is not None and dd <= 62) else 1
+                note = ""
+                if k["notmanga"]:
+                    note = "not_manga"
+                elif k["colored"] and not _is_color_ed(str(pg.get("label") or "") + " " + str(pg.get("title") or "")):
+                    note = "color"
+                elif pos == "infix":
+                    note = "infix"
+                elif pos == "prefix" and tier:
+                    note = "prefix"
+                # ★版の一致(文庫版の巻に通常版のKindleを当てない=巻の中身が違う)。 日付が合って(A)も通さない
+                #   (12/20 実測: 文庫版にJC DIGITALがAで955巻=版の付け違いか偶然。 正確さ優先で見直しへ)
+                if not note:
+                    lab = str(pg.get("label") or "").lower()
+                    kt = unicodedata.normalize("NFKC", k["title"]).lower()
+                    w = next((ws for ws in _ED_WORDS if any(x in lab for x in ws)), None)
+                    if w and not any(x in kt for x in w):
+                        note = "edition"
+                    elif not w and _REISSUE.search(kt):
+                        note = "reissue"
+                cands.append((tier, bool(note), k["color"], dd if dd is not None else 99999, k, note))
+            cands.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
             if cands:
                 g = "A" if cands[0][0] == 0 else "B"
-                k = cands[0][3]
-                amb = len([c for c in cands if c[0] == cands[0][0] and c[1] == cands[0][1]]) > 1
-                rows.append((pg["slug"], pg["title"], int(num), isbn, dt, g + ("?" if amb else ""), k["asin"], k["date"],
-                             k["title"], cands[0][2]))
+                k = cands[0][4]
+                amb = len([c for c in cands if c[0] == cands[0][0] and c[1] == cands[0][1] and c[2] == cands[0][2]]) > 1
+                note = cands[0][5]
+                rows.append((pg["slug"], pg["title"], int(num), isbn, dt, g + ("?" if (amb or note) else ""), k["asin"], k["date"],
+                             k["title"], cands[0][3], note or ("ambiguous" if amb else "")))
             else:
-                rows.append((pg["slug"], pg["title"], int(num), isbn, dt, "-", "", "", "", ""))
+                rows.append((pg["slug"], pg["title"], int(num), isbn, dt, "-", "", "", "", "", ""))
     return rows
+
+
+_ED_WORDS = [("文庫",), ("ワイド", "wide"), ("愛蔵",), ("完全",), ("新装",)]
+_REISSUE = re.compile(r"新装版|完全版|愛蔵版|文庫版|ワイド版|文庫全集")
+TITLE_INDEX = {}  # norm(題) → {slug,...}。 rejudge が埋める(収穫中は空=従来どおり)
 
 
 # ---------------- 頁モード(題名+第1作者で Kindle 検索 + 紙ISBNを getItems) ----------------
@@ -404,7 +442,42 @@ def _item_brief(it):
     return {"asin": it["asin"], "title": (ii.get("title") or {}).get("displayValue", ""),
             "date": ((ii.get("contentInfo") or {}).get("publicationDate") or {}).get("displayValue", "")[:10],
             "binding": ((ii.get("classifications") or {}).get("binding") or {}).get("displayValue", ""),
-            "authors": [c.get("name") for c in ((ii.get("byLineInfo") or {}).get("contributors") or [])]}
+            "authors": [c.get("name") for c in ((ii.get("byLineInfo") or {}).get("contributors") or [])],
+            "nodes": sorted({x for b in ((it.get("browseNodeInfo") or {}).get("browseNodes") or [])
+                             for x in _chain_all(b)})}
+
+
+def _chain_all(bn):
+    out = []
+    while bn:
+        out += [bn.get("displayName", ""), bn.get("contextFreeName", "")]
+        bn = bn.get("ancestor")
+    return out
+
+
+# ★2026-12-22 ユーザ「カラー版と取り違え/漫画と思ったらラノベ、この二つは回避したい」。
+#   ①Kindle題がカラー版そのもの(カラー版/フルカラー/セミカラー…)で、頁・版がカラー版でない → 見直し(why=color)。
+#     おまけ表記(【電子限定描き下ろしカラーイラスト付き】【電子限定フルカラー漫画付き】)は版ではないので除いて見る。
+#   ②Kindle側がマンガ/コミックの売り場に無く、小説・文芸・書籍の売り場に在る → 見直し(why=not_manga)。
+#     売り場の分類が無い物(TL/BL/成人の漫画に多い)は判定しない(=従来どおり)。
+_COLOR_ED = re.compile(r"カラー版|フルカラー|オールカラー|セミカラー|パートカラー|総カラー|full ?colou?r|極彩色|彩色版|着色版|カラー化|カラー単行本", re.I)
+_COLOR_BONUS = re.compile(r"[【\[(（][^】\])）]*(?:イラスト|漫画|マンガ|ページ|口絵|特典)[^】\])）]*[】\])）]")
+_MANGA_NODES = {"Amazonマンガ", "マンガ", "コミック", "BLマンガ", "TLマンガ", "少年マンガ", "青年マンガ", "少女マンガ",
+                "女性マンガ", "アダルトマンガ"}
+_BOOK_NODES = {"ライトノベル", "小説・文芸", "日本の小説・文芸", "文芸作品", "ボーイズラブノベルス", "小説・サブカルチャー",
+               "アダルト小説・サブカルチャー", "小説", "英米の小説・文芸", "文学・評論", "趣味・実用", "ノンフィクション",
+               "新書・文庫", "ビジネス・経済", "人文・思想", "歴史・地理", "社会・政治"}
+
+
+def _is_color_ed(title):
+    return bool(_COLOR_ED.search(_COLOR_BONUS.sub("", unicodedata.normalize("NFKC", title or ""))))
+
+
+def _not_manga(nodes):
+    ns = set(nodes or [])
+    if not ns or ns & _MANGA_NODES:
+        return False
+    return bool(ns & _BOOK_NODES) or any(x.startswith("Kindle書籍タイトル") for x in ns)
 
 
 def harvest_page(pg, author):
@@ -536,7 +609,7 @@ def judge_page(pi, items):
     """→ [{isbn13, number, edition, verdict(take/review/none), grade, asin, ...}]"""
     out = []
     for ed in pi["eds"]:
-        pg = {"slug": pi["slug"], "title": pi["title"], "author": pi["author"],
+        pg = {"slug": pi["slug"], "src": pi["src"], "title": pi["title"], "author": pi["author"], "label": ed["label"],
               "vols": [(n, i, dt) for n, i, dt, _ in ed["vols"]]}
         rows = match_author([pg], items)
         graded = [r for r in rows if r[5] != "-"]
@@ -554,22 +627,109 @@ def judge_page(pi, items):
                 v = "take" if complete else "review"
             out.append({"src": pi["src"], "slug": pi["slug"], "edition": ed["label"], "number": r[2], "isbn13": r[3],
                         "our_date": r[4], "grade": g, "verdict": v, "kindle_asin": r[6], "kindle_date": r[7],
-                        "kindle_title": r[8], "days": r[9], "already": cur or None})
+                        "kindle_title": r[8], "days": r[9], "already": cur or None, "why": r[10]})
+    # ★2026-12-20 同じ頁の別の版に同じASIN(通常版6巻と文庫版6巻の両方に通常版Kindle6巻)= 1つの版だけに残す。
+    #   残す順 = 理由なし > A > 日付差が小さい。 他は見直し(why=asin_dup_edition)。
+    by = defaultdict(list)
+    for o in out:
+        if o["verdict"] == "take":
+            by[o["kindle_asin"]].append(o)
+    for lst in by.values():
+        if len({o["edition"] for o in lst}) < 2:
+            continue
+        lst.sort(key=lambda o: (o["grade"] != "A", o["days"] if isinstance(o["days"], int) else 99999))
+        for o in lst[1:]:
+            if o["edition"] != lst[0]["edition"]:
+                o["verdict"], o["why"] = "review", "asin_dup_edition"
+    # ★2026-12-22 冊数の違う版(ユーザ共有: Dr.スランプ= JC 全18巻・文庫 全9巻・Kindle は「JC DIGITAL」の名で全9巻=文庫の区切り)。
+    #   Amazon は電子化の元になった版の発売日を Kindle 側に載せる。 ある版の全巻が Kindle と巻番号+日付±62日(A)で揃い、
+    #   版の語(文庫/愛蔵…)が Kindle 題に無いだけで見直しになっていて、 Kindle 側にその版の冊数より先の巻が無いなら
+    #   → その版に採る(why=date_edition)。 同じASINを日付のずれた別の版(B)に当てていた分は見直しへ(why=date_edition_other)。
+    kmax = defaultdict(int)
+    for it in items:
+        b, n = vol_of(it.get("title") or "")
+        if isinstance(n, int):
+            kb = norm(b)
+            kmax[kb] = max(kmax[kb], n)
+    by_ed = defaultdict(list)
+    for o in out:
+        by_ed[o["edition"]].append(o)
+    for ed, vs in by_ed.items():
+        if not vs or not all(o["verdict"] == "review" and o["why"] == "edition" and str(o["grade"]).startswith("A") for o in vs):
+            continue
+        asins = [o["kindle_asin"] for o in vs]
+        if len(set(asins)) != len(asins):
+            continue
+        nums = [o["number"] for o in vs]
+        top = max(kmax.get(norm(vol_of(o["kindle_title"])[0]), 0) for o in vs)
+        if top > max(nums):
+            continue
+        # 別の版でも日付が合って(A)採っているなら、どちらの版か決められない = 触らない
+        if any(o["edition"] != ed and o["verdict"] == "take" and o["grade"] == "A" and o["kindle_asin"] in set(asins) for o in out):
+            continue
+        for o in vs:
+            o["verdict"], o["grade"], o["why"] = "take", "A", "date_edition"
+        aset = set(asins)
+        for o in out:
+            if o["edition"] != ed and o["verdict"] == "take" and o["kindle_asin"] in aset and o["grade"] != "A":
+                o["verdict"], o["why"] = "review", "date_edition_other"
+    # ★2026-12-22 最終チェックの4型(ユーザGO「1だけ進めて」)= 違う巻を開かせない側に倒して見直しへ。
+    #   episode      = 雑誌掲載版/プチキス等の話売り・分冊(A でも外す)
+    #   other_ed_date= B で、Kindle の日付が別の版の同じ巻に ±62日で合う(クロカン文庫版型)
+    #   older_source = B で、Kindle の日付が 2010年より前かつ紙より2年以上早い(古い版が元= 巨人の星KCスペシャル型)
+    #   kindle_more  = B で、Kindle の方がその版より巻が多い(冊数の違う版・話売りの連番)。 同じ版に日付一致(A)が在れば触らない
+    n_max = defaultdict(int)
+    for it in items:
+        if _BAD.search(it.get("title") or ""):
+            continue
+        b, n = vol_of(it.get("title") or "")
+        if isinstance(n, int) and n < 1000:
+            n_max[norm(b)] = max(n_max[norm(b)], n)
+    for ed, vs in by_ed.items():
+        has_a = any(o["verdict"] == "take" and o["grade"] == "A" for o in vs)
+        b_take = [o for o in vs if o["verdict"] == "take" and o["grade"] == "B"]
+        more = max((n_max.get(norm(vol_of(o["kindle_title"])[0]), 0) for o in b_take), default=0) > max(o["number"] for o in vs)
+        for o in vs:
+            if o["verdict"] != "take":
+                continue
+            if _EPISODE.search(o["kindle_title"]):
+                o["verdict"], o["why"] = "review", "episode"
+                continue
+            if o["grade"] != "B":
+                continue
+            kd, od = o["kindle_date"] or "", o["our_date"] or ""
+            if kd and any(x["edition"] != ed and x["number"] == o["number"] and x["our_date"]
+                          and (days(x["our_date"], kd) if days(x["our_date"], kd) is not None else 999) <= 62 for x in out):
+                o["verdict"], o["why"] = "review", "other_ed_date"
+            elif kd and od and kd[:4] < "2010" and int(od[:4]) - int(kd[:4]) >= 2:
+                o["verdict"], o["why"] = "review", "older_source"
+            elif more and not has_a:
+                o["verdict"], o["why"] = "review", "kindle_more"
     return out
 
 
-def search_kindle(pi, with_author):
+_EPISODE = re.compile(r"雑誌掲載版|プチキス|プチララ|【短編】")
+
+
+def search_kindle(pi, with_author, kw=False):
+    """kw=True = keywords 指定の検索(2026-12-20 追加)。 title 指定の検索は毎日一定で28%が NoResults を返す癖があり
+    (時間帯の偏りなし=規制ではない)、 keywords なら出る(KAPPEI 若杉公徳= title 0件 → keywords 4件)。"""
     items = []
     pa, nt = norm(pi["author"]), norm(pi["title"])
     for page in range(1, 11):
-        if with_author:
+        if kw:
+            q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+            if with_author:
+                q = f"{q} {pi['author']}"
+            req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
+        elif with_author:
             req = {"title": pi["title"], "author": pi["author"], "searchIndex": "KindleStore", "itemCount": 10,
                    "itemPage": page, "resources": FULL}
         else:
             q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
             req = {"title": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
         st, resp = call("searchItems", req)
-        save_raw("kindle-search" + ("" if with_author else "-titleonly"), req, st, resp, pi["src"])
+        save_raw("kindle-search" + ("-kw" if kw else "") + ("" if with_author else "-titleonly"), req, st, resp, pi["src"])
         if st != 200:
             break
         its = (resp.get("searchResult") or {}).get("items") or []
@@ -702,6 +862,361 @@ def harvest(order_seed, max_pages, kindle_only=False):
           f" 無{stat['paper_ng']} / skip{stat['skip']} / 呼出{dict(CALLS)} / 24h {_used_24h()}単位", flush=True)
 
 
+KW_TARGETS = os.path.join(HV, "kw-targets.txt")  # keywords で取り直す頁(title 検索が全部0件だった頁)
+KW_DONE = os.path.join(HV, "kw-done.txt")        # keywords で済んだ頁
+
+
+def kw_targets(order_seed):
+    """生応答(raw/*.jsonl.gz)を1回なめて、 title 検索(作者つき・題だけ)が全部0件だった頁を kw-targets.txt に書く。 API は呼ばない。
+    ★kw 検索の記録(kind=kindle-search-kw*)は数えない=取り直し後に作り直しても対象は変わらない(済みは kw-done.txt で飛ばす)。"""
+    import gzip, glob
+    hit, seen = set(), set()
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
+        for ln in gzip.open(f, "rt", encoding="utf-8"):
+            h = ln[:200]
+            if '"kind": "kindle-search' not in h or '"kind": "kindle-search-kw' in h:
+                continue
+            o = json.loads(ln)
+            s = o.get("slug")
+            if not s or o.get("status") != 200:
+                continue
+            seen.add(s)
+            if ((o.get("resp") or {}).get("searchResult") or {}).get("items"):
+                hit.add(s)
+    d = os.path.join(ROOT, "data", "manga.v2")
+    live = {f[:-4] for f in os.listdir(d) if f.endswith(".yml")}
+    tg = sorted((seen - hit) & live)
+    random.Random(order_seed).shuffle(tg)  # ★人気順にしない
+    with open(KW_TARGETS, "w", encoding="utf-8", newline="\n") as fo:
+        fo.write("\n".join(tg) + "\n")
+    print(f"title 検索した頁 {len(seen)} / うち全部0件 {len(seen - hit)} / 今ある頁に絞って {len(tg)} → {KW_TARGETS}")
+
+
+def _fill_title_index():
+    """★2026-12-20 TITLE_INDEX(norm(題) → {公開slug, SRC})を一覧索引から埋める(数秒)。 harvest-kw と rejudge で同じ物を使う
+    = 取り直しも rejudge と同じ照合(Kindle題が別の頁の題そのもの=続編/新〜/外伝は当てない)で書く。"""
+    o = json.load(open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))
+    i_s, i_t = o["f"].index("slug"), o["f"].index("title")
+    pub2src = {}
+    try:
+        for src, pub in json.load(open(os.path.join(ROOT, ".cache", "prod-page-slugs.json"), encoding="utf-8")).items():
+            pub2src[pub] = src
+    except Exception:
+        pass
+    TITLE_INDEX.clear()
+    for r in o["d"]:
+        if r[i_s] and r[i_t]:
+            TITLE_INDEX.setdefault(norm(str(r[i_t])), set()).update({r[i_s], pub2src.get(r[i_s], r[i_s])})
+    return len(TITLE_INDEX)
+
+
+def harvest_kw(max_pages):
+    """kw-targets.txt の頁を keywords 検索で取り直す。 間隔・二重起動ガード・STOP札・200以外で即停止は harvest と同じ(call() 経由)。
+    結果は candidates.jsonl に追記(同じ巻は後の行が勝つ= status / 適用はそのまま読める)。 紙の照会はしない。"""
+    if _another_running():
+        raise SystemExit("台帳に5分以内の呼出あり = 別の収穫が走っている。二重起動しない(止めるなら STOP ファイル)")
+    if not os.path.exists(KW_TARGETS):
+        raise SystemExit("kw-targets.txt が無い。先に kw-targets を打つ(API は呼ばない)")
+    if os.path.exists(STOPF):
+        os.remove(STOPF)
+    done = set(open(KW_DONE, encoding="utf-8").read().split()) if os.path.exists(KW_DONE) else set()
+    tg = open(KW_TARGETS, encoding="utf-8").read().split()
+    todo = [s for s in tg if s not in done]
+    d = os.path.join(ROOT, "data", "manga.v2")
+    print(f"keywords 取り直し: 対象{len(tg)}頁 / 済{len(tg) - len(todo)} / 残{len(todo)} / 直近24時間 {_used_24h()} 単位", flush=True)
+    print(f"照合用の題索引 {_fill_title_index()}題(rejudge と同じ照合で判定する)", flush=True)
+    stat, n, t0 = Counter(), 0, time.time()
+    try:
+        for s in todo:
+            if max_pages and n >= max_pages:
+                break
+            if os.path.exists(STOPF):
+                print(f"[{time.strftime('%H:%M')}] STOP ファイルを見て停止", flush=True)
+                os.remove(STOPF)
+                break
+            p = os.path.join(d, s + ".yml")
+            if not os.path.exists(p):
+                continue
+            pi = page_info(p)
+            if pi is not None and pi["author"] in ("(unknown)", "unknown", "不明"):
+                pi["author"] = ""
+            if pi is None:
+                with open(KW_DONE, "a", encoding="utf-8") as fo:
+                    fo.write(s + "\n")
+                stat["skip"] += 1
+                continue
+            # 1頁1検索が基本(題+作者の keywords)。 作者は照合側でも確かめる。
+            items = search_kindle(pi, with_author=bool(pi["author"]), kw=True)
+            rows = judge_page(pi, items)
+            with open(CAND, "a", encoding="utf-8") as fo:
+                for r in rows:
+                    fo.write(json.dumps({**r, "at": time.strftime("%Y-%m-%d"), "via": "kw"}, ensure_ascii=False) + "\n")
+                    stat[r["verdict"]] += 1
+            with open(KW_DONE, "a", encoding="utf-8") as fo:
+                fo.write(pi["src"] + "\n")
+            n += 1
+            stat["hitpage"] += bool(items)
+            if n % 50 == 0:
+                el = time.time() - t0
+                print(f"[{time.strftime('%H:%M')}] {n}頁 (結果あり{stat['hitpage']}) / 巻 採る{stat['take']} 見直し{stat['review']}"
+                      f" なし{stat['none']} / 呼出{CALLS['searchItems']} / {el / n:.1f}秒/頁 / 24h {_used_24h()}単位", flush=True)
+    except SystemExit as e:
+        print(f"停止: {e}", flush=True)
+    print(f"\n今回 {n}頁 (結果あり{stat['hitpage']}) / 巻 採る{stat['take']} 見直し{stat['review']} なし{stat['none']}"
+          f" / skip{stat['skip']} / 呼出{dict(CALLS)} / 24h {_used_24h()}単位", flush=True)
+
+
+CAND2 = os.path.join(HV, "candidates-v2.jsonl")  # rejudge の出力(生応答から作り直す派生物・毎回上書き)
+
+
+# ---------------- 穴埋め(2026-12-22 新設): 巻番号つきの検索 ----------------
+GAP_TARGETS = os.path.join(HV, "gap-targets.jsonl")  # 1行1件 {key, src, mode(page/vol), number, type}
+GAP_DONE = os.path.join(HV, "gap-done.txt")          # 済んだ key(1行1件)
+GAP_LOG = os.path.join(HV, "gap-results.jsonl")      # 1件ごとの結果(記録用。 正の判定は rejudge)
+_VOL_KIND = "kindle-search-kw-vol"                   # rejudge は kindle-search* を全部読む / kw-targets は kw* を数えない
+
+
+def gap_targets(order_seed):
+    """取り直す価値のある巻を選ぶ(API は呼ばない)。 candidates-v2.jsonl の「なし」のうち
+    capped = 検索が100件(10頁)で打ち切られた頁の巻 / mid = 前後の巻は採れているのに抜けた巻 / released = 照会した後に発売された巻
+    + new_page = まだ一度も照会していない頁。 発売前の巻は入れない(発売後に打ち直せば released で入る)。"""
+    import gzip, glob
+    if not os.path.exists(CAND2):
+        raise SystemExit("candidates-v2.jsonl が無い。先に rejudge を打つ(API は呼ばない)")
+    age = (time.time() - os.path.getmtime(CAND2)) / 86400
+    if age > 3:
+        print(f"★candidates-v2.jsonl が {age:.0f}日前の物。 先に rejudge を打つと正確になる", flush=True)
+    capped, last = set(), {}
+    rx = re.compile(r'"at": "([^"]+)", "kind": "(kindle-search[^"]*)", "slug": "([^"]+)"')
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
+        for ln in gzip.open(f, "rt", encoding="utf-8"):
+            m = rx.search(ln[:400])
+            if not m or m.group(2).startswith(_VOL_KIND) or '"status": 200' not in ln[:3000]:
+                continue
+            at, _, src = m.groups()
+            last[src] = max(last.get(src, ""), at[:10])
+            if '"itemPage": 10,' in ln[:3000] and len(((json.loads(ln).get("resp") or {}).get("searchResult") or {}).get("items") or []) == 10:
+                capped.add(src)
+    today = time.strftime("%Y-%m-%d")
+    d = os.path.join(ROOT, "data", "manga.v2")
+    live = {f[:-4] for f in os.listdir(d) if f.endswith(".yml")}
+    by = defaultdict(list)
+    for ln in open(CAND2, encoding="utf-8"):
+        r = json.loads(ln)
+        if r["src"] in live:
+            by[(r["src"], r["edition"])].append(r)
+    units = {}
+    for (src, _), vs in by.items():
+        tk = [v["number"] for v in vs if v["verdict"] == "take"]
+        for v in vs:
+            od, q = v["our_date"] or "", last.get(src, "")
+            if v["verdict"] != "none" or od[:len(od)] > today[:len(od)]:
+                continue
+            if src in capped:
+                ty = "capped"
+            elif tk and min(tk) < v["number"] < max(tk):
+                ty = "mid"
+            elif q and len(od) >= 7 and (od > q if len(od) >= 10 else od >= q[:7]):
+                ty = "released"
+            else:
+                continue
+            k = f"{src}|{int(v['number'])}" + (f"|{od}" if ty == "released" else "")
+            units.setdefault((src, int(v["number"])), {"key": k, "src": src, "mode": "vol", "number": int(v["number"]), "type": ty})
+    done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
+    out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
+    out += list(units.values())
+    pages = sorted({u["src"] for u in out})
+    random.Random(order_seed).shuffle(pages)  # ★人気順にしない
+    g = defaultdict(list)
+    for u in out:
+        g[u["src"]].append(u)
+    with open(GAP_TARGETS, "w", encoding="utf-8", newline="\n") as fo:
+        for s in pages:
+            for u in sorted(g[s], key=lambda u: u["number"] or 0):
+                fo.write(json.dumps(u, ensure_ascii=False) + "\n")
+    c = Counter(u["type"] for u in out)
+    print(f"穴埋めの対象 {len(out)}件 / {len(pages)}頁 {dict(c)} → {GAP_TARGETS}")
+    print(f"最大 約{len(out) * 12.4 / 3600:.1f}時間(隣の巻が一緒に見つかった分・3回続けて何も出ない頁は飛ばすので、実際はこれより短い)")
+
+
+def _gap_left():
+    if not os.path.exists(GAP_TARGETS):
+        return None, []
+    tg = [json.loads(ln) for ln in open(GAP_TARGETS, encoding="utf-8") if ln.strip()]
+    dn = set(open(GAP_DONE, encoding="utf-8").read().splitlines()) if os.path.exists(GAP_DONE) else set()
+    return tg, [u for u in tg if u["key"] not in dn]
+
+
+def search_vol(pi, number):
+    """題+巻番号+作者 の keywords 検索を1回。"""
+    q = " ".join(x for x in (re.sub(r"[!！?？]+", " ", pi["title"]).strip(), str(number), pi["author"]) if x)
+    req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": 1, "resources": FULL}
+    st, resp = call("searchItems", req)
+    save_raw(_VOL_KIND, req, st, resp, pi["src"])
+    return [_item_brief(x) for x in ((resp.get("searchResult") or {}).get("items") or [])] if st == 200 else []
+
+
+def harvest_gap(max_calls):
+    """gap-targets.jsonl を続きから回す。 間隔・二重起動ガード・STOP札・200以外で即停止は harvest と同じ(call() 経由)。
+    頁の中は 最初→最後→真ん中→残り の順。 応答に入っていた隣の巻は検索せずに済みにする。
+    3回引いて題と作者の合う物が1件も無い頁は、残りの巻を引かない(Kindle版が無い頁に何十回も使わない)。"""
+    if _another_running():
+        raise SystemExit("台帳に5分以内の呼出あり = 別の収穫が走っている。二重起動しない(止めるなら STOP ファイル)")
+    tg, todo = _gap_left()
+    if tg is None:
+        raise SystemExit("gap-targets.jsonl が無い。先に gap-targets を打つ(API は呼ばない)")
+    if os.path.exists(STOPF):
+        os.remove(STOPF)
+    print(f"穴埋め: 対象{len(tg)}件 / 済{len(tg) - len(todo)} / 残{len(todo)} / 直近24時間 {_used_24h()} 単位", flush=True)
+    print(f"照合用の題索引 {_fill_title_index()}題", flush=True)
+    g = defaultdict(list)
+    for u in todo:
+        g[u["src"]].append(u)
+    stat, t0, npage = Counter(), time.time(), 0
+
+    def finish(u, res):
+        with open(GAP_LOG, "a", encoding="utf-8") as fo:
+            fo.write(json.dumps({**u, "result": res, "at": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False) + "\n")
+        with open(GAP_DONE, "a", encoding="utf-8") as fo:
+            fo.write(u["key"] + "\n")
+        stat[res] += 1
+
+    def stop_now():
+        if os.path.exists(STOPF):
+            print(f"[{time.strftime('%H:%M')}] STOP ファイルを見て停止", flush=True)
+            os.remove(STOPF)
+            return True
+        return bool(max_calls) and CALLS["searchItems"] >= max_calls
+
+    halted = False
+    try:
+        for src, us in g.items():
+            if halted or stop_now():
+                break
+            p = os.path.join(ROOT, "data", "manga.v2", src + ".yml")
+            if not os.path.exists(p):
+                continue  # 作り直し中などで一時的に無い = 済みにせず次回へ
+            pi = page_info(p)
+            if pi is None:
+                for u in us:
+                    finish(u, "skip")
+                if any(u["mode"] == "page" for u in us):
+                    with open(DONE, "a", encoding="utf-8") as fo:
+                        fo.write(src + "\n")
+                continue
+            if pi["author"] in ("(unknown)", "unknown", "不明"):
+                pi["author"] = ""
+            pg = [u for u in us if u["mode"] == "page"]
+            if pg:  # 未照会の頁 = 1巡目と同じ2段の検索
+                items = search_kindle(pi, with_author=bool(pi["author"]))
+                if pi["author"] and not any(r["verdict"] != "none" for r in judge_page(pi, items)):
+                    items += search_kindle(pi, with_author=False)
+                hit = any(r["verdict"] != "none" for r in judge_page(pi, items))
+                finish(pg[0], "hit" if hit else "none")
+                with open(DONE, "a", encoding="utf-8") as fo:
+                    fo.write(src + "\n")
+            vs = [u for u in us if u["mode"] == "vol"]
+            order = [vs[0], vs[-1], vs[len(vs) // 2]] + vs if vs else []
+            nt, pa = norm(pi["title"]), norm(pi["author"])
+            seen, got, tried, related = set(), set(), 0, False
+            for u in order:
+                if u["key"] in seen:
+                    continue
+                if u["number"] in got:
+                    finish(u, "hit_neighbor"); seen.add(u["key"])
+                    continue
+                if tried >= 3 and not related:
+                    finish(u, "gave_up"); seen.add(u["key"])
+                    continue
+                if stop_now():
+                    halted = True
+                    break
+                items = search_vol(pi, u["number"])
+                tried += 1
+                related = related or any(nt and nt in norm(vol_of(b["title"])[0]) and
+                                         (not pa or any(pa in norm(a) or norm(a) in pa for a in b["authors"] if a)) for b in items)
+                got |= {int(r["number"]) for r in judge_page(pi, items) if r["kindle_asin"]}
+                finish(u, "hit" if u["number"] in got else "none"); seen.add(u["key"])
+            npage += 1
+            if npage % 25 == 0:
+                print(f"[{time.strftime('%H:%M')}] {npage}/{len(g)}頁 / {dict(stat)} / 呼出{CALLS['searchItems']}"
+                      f" / {(time.time() - t0) / 60:.0f}分 / 24h {_used_24h()}単位", flush=True)
+    except SystemExit as e:
+        print(f"停止: {e}", flush=True)
+    print(f"\n今回 {npage}頁 / {dict(stat)} / 呼出{dict(CALLS)} / 残{len(_gap_left()[1])}件 / 24h {_used_24h()}単位", flush=True)
+
+
+def rejudge():
+    """★2026-12-20 API を呼ばずに、 保存した生応答(raw/*.jsonl.gz の全検索)で全頁を判定し直す → candidates-v2.jsonl。
+    今の照合(副題の長さ上限なし・別頁題の除外・版の一致・同ASINの版重複・話売り・異体字)で作る。 収穫中でも走らせてよい
+    (candidates.jsonl には触らない)。 頁をまたぐ同ASIN = Kindle題がその頁の題と完全一致する頁だけ残し、 他は見直し。"""
+    import gzip, glob
+    import yaml  # noqa
+    t0 = time.time()
+    items, seen = defaultdict(dict), set()
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
+        for ln in gzip.open(f, "rt", encoding="utf-8"):
+            if '"kind": "kindle-search' not in ln[:200]:
+                continue
+            o = json.loads(ln)
+            s = o.get("slug")
+            if not s or o.get("status") != 200:
+                continue
+            seen.add(s)
+            for it in ((o.get("resp") or {}).get("searchResult") or {}).get("items") or []:
+                b = _item_brief(it)
+                items[s][b["asin"]] = b
+    print(f"生応答: 検索した頁 {len(seen)} / 結果のある頁 {len(items)} ({time.time() - t0:.0f}秒)", flush=True)
+    d = os.path.join(ROOT, "data", "manga.v2")
+    pis = []
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".yml") and f[:-4] in seen:
+            pi = page_info(os.path.join(d, f))
+            if pi is not None:
+                if pi["author"] in ("(unknown)", "unknown", "不明"):
+                    pi["author"] = ""
+                pis.append(pi)
+    _fill_title_index()
+    for pi in pis:  # 頁ファイルの題(索引と表記が違う時の取りこぼし防止)も足す
+        TITLE_INDEX.setdefault(norm(pi["title"]), set()).update({pi["slug"], pi["src"]})
+    print(f"頁 {len(pis)} を読み込み ({time.time() - t0:.0f}秒)", flush=True)
+    out = []
+    for pi in pis:
+        out += judge_page(pi, list(items.get(pi["src"], {}).values()))
+    # 頁をまたぐ同ASIN
+    title_of = {pi["src"]: norm(pi["title"]) for pi in pis}
+    by = defaultdict(list)
+    for o in out:
+        if o["verdict"] == "take":
+            by[o["kindle_asin"]].append(o)
+    for lst in by.values():
+        if len({o["src"] for o in lst}) < 2:
+            continue
+        kb = norm(vol_of(lst[0]["kindle_title"])[0])
+        ex = {o["src"] for o in lst if title_of.get(o["src"]) == kb}
+        for o in lst:
+            if len(ex) != 1 or o["src"] not in ex:
+                o["verdict"], o["why"] = "review", "cross_page_asin"
+    with open(CAND2, "w", encoding="utf-8", newline="\n") as fo:
+        for o in out:
+            fo.write(json.dumps({**o, "at": time.strftime("%Y-%m-%d")}, ensure_ascii=False) + "\n")
+    # 旧判定(candidates.jsonl の最後の行)との比較
+    old = {}
+    if os.path.exists(CAND):
+        for ln in open(CAND, encoding="utf-8"):
+            r = json.loads(ln)
+            old[(r["src"], r["edition"], r["number"], r["isbn13"])] = r["verdict"]
+    tr, c, why = Counter(), Counter(), Counter()
+    for o in out:
+        c[o["verdict"]] += 1
+        tr[(old.get((o["src"], o["edition"], o["number"], o["isbn13"]), "-"), o["verdict"])] += 1
+        if o["verdict"] == "review":
+            why[o.get("why") or "B(版の巻がそろわない)"] += 1
+    print(f"新判定: 採る {c['take']} / 見直し {c['review']} / なし {c['none']}  → {CAND2} ({time.time() - t0:.0f}秒)")
+    print("見直しの理由:", dict(why.most_common()))
+    print("旧→新:", ", ".join(f"{a}→{b} {n}" for (a, b), n in tr.most_common()))
+
+
 def summary():
     c, seen = Counter(), {}
     if os.path.exists(CAND):
@@ -719,6 +1234,13 @@ def summary():
     run = "走っている" if _another_running() else "止まっている"
     print(f"[{run}] 全{total}頁中 済 {done}頁 (残{total - done}) / 巻: 採る {c['take']} / 見直し {c['review']} / なし {c['none']} / 紙の商品頁: {dict(p)}"
           f" / 直近24時間の呼出 {_used_24h()} / 予算 {DAILY_BUDGET}")
+    if os.path.exists(KW_TARGETS):
+        tg = open(KW_TARGETS, encoding="utf-8").read().split()
+        kd = set(open(KW_DONE, encoding="utf-8").read().split()) if os.path.exists(KW_DONE) else set()
+        print(f"keywords 取り直し: 対象 {len(tg)}頁 / 済 {sum(1 for s in tg if s in kd)} / 残 {sum(1 for s in tg if s not in kd)}")
+    gt, gl = _gap_left()
+    if gt is not None:
+        print(f"穴埋め(巻番号つき): 対象 {len(gt)}件 / 済 {len(gt) - len(gl)} / 残 {len(gl)}")
 
 
 # ---------------- 実行 ----------------
@@ -790,9 +1312,28 @@ def main():
     hv = sub.add_parser("harvest"); hv.add_argument("--max-pages", type=int, default=0); hv.add_argument("--seed", type=int, default=20261121)
     hv.add_argument("--kindle-only", action="store_true", help="紙の照会をしない(電子優先)")
     sub.add_parser("status")
+    sub.add_parser("rejudge", help="保存した生応答で全頁を判定し直す(API不要)→ candidates-v2.jsonl")
+    kt = sub.add_parser("kw-targets", help="title検索が全部0件だった頁を生応答から選ぶ(API不要)")
+    kt.add_argument("--seed", type=int, default=20261220)
+    hk = sub.add_parser("harvest-kw", help="kw-targets の頁を keywords 検索で取り直す(続きから)")
+    hk.add_argument("--max-pages", type=int, default=0)
+    gt = sub.add_parser("gap-targets", help="巻番号つきで取り直す巻を選ぶ(API不要)")
+    gt.add_argument("--seed", type=int, default=20261222)
+    hg = sub.add_parser("harvest-gap", help="gap-targets を巻番号つき検索で回す(続きから)")
+    hg.add_argument("--max-calls", type=int, default=0)
     a = ap.parse_args()
+    if a.cmd == "gap-targets":
+        return gap_targets(a.seed)
+    if a.cmd == "harvest-gap":
+        return harvest_gap(a.max_calls)
     if a.cmd == "harvest":
         return harvest(a.seed, a.max_pages, a.kindle_only)
+    if a.cmd == "rejudge":
+        return rejudge()
+    if a.cmd == "kw-targets":
+        return kw_targets(a.seed)
+    if a.cmd == "harvest-kw":
+        return harvest_kw(a.max_pages)
     if a.cmd == "status":
         return summary()
     print("自サイトの頁を読み込み中…", flush=True)

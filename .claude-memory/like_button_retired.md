@@ -1,6 +1,6 @@
 ---
 name: like-button-retired
-description: 【⏳後片付け】今日の一冊のいいねボタンを2026-11-28廃止(累計8回・過去ログは開くたび537回GET)。本番反映後に Worker /api/like と KV LIKES を外す
+description: 【済12/11】今日の一冊のいいねボタンを2026-11-28廃止(累計8回・過去ログは開くたび537回GET)。本番反映後に Worker /api/like と KV LIKES を外す
 metadata:
   type: project
 ---
@@ -15,3 +15,5 @@ metadata:
 2. その後 `workers/r2-serve.js` の `/api/like` 分岐と `wrangler-r2.jsonc` の LIKES binding を外し `python scripts/_deploy-worker.py` で出し直す。KV namespace 自体の削除はユーザに確認してから。
 
 **Why:** 使われない機能が問い合わせ回数だけを食っていた。 **How to apply:** 「いいね」を復活させたくなったら1頁1回でまとめて数を取る形にする(1ボタン1GETは再発させない)。[[cloudflare_billing]]
+
+**2026-12-11 済**: ボタン撤去コードが本番(12/9 code_commit)に入ったのを確認後、`/api/like` 分岐と wrangler-r2.jsonc の LIKES 結線を外し `_deploy-worker.py` で出し直し(Version aca06a14・/api/like=404・_prod-smoke PASS16/FAIL0・commit 2204c4fd04)。KV namespace 751056d3… 自体は残置(消すならユーザ確認)。

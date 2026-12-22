@@ -35,6 +35,8 @@ import sys as _sys_h
 if any(_a in ("-h", "--help") for _a in _sys_h.argv[1:]):   # ★--help で本体を走らせない(2026-10-03 apply-zokkan を誤実行し touched を空で上書き)
     print(__doc__ or "(no doc)"); _sys_h.exit(0)
 import json, os, re, sys, time, datetime, urllib.request, urllib.parse, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _rate_gate  # ★楽天の全呼出で共有するプロセス間ゲート(2026-12-10)
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, ".cache", "preorders")
@@ -75,18 +77,33 @@ def _get(path, params):
     req.add_header("Referer", ORIGIN + "/")
     req.add_header("Origin", ORIGIN)
     req.add_header("User-Agent", "Mozilla/5.0")
-    for attempt in range(3):
+    # ★2026-12-10: 楽天の全呼出が共有するプロセス間ゲート(_rate_gate "rakuten")を通す。
+    #   旧=このscriptだけ自前の1.1秒ペースで、アイドル運転の楽天柱(⑦⑨⑩⑪=ゲート経由1.3秒)と並走すると
+    #   同じ app-id の合算が約1.7回/秒になり 429 → 日次は1回目の429で即中断・柱⑩も連続429で中断、の衝突型だった。
+    #   ★単発429は規制ではない(skill daily-distill)= 10→30→90秒待って再試行し、4回続いた時だけ中断(exit 2)。
+    n429 = 0
+    attempt = 0
+    while attempt < 3:
         wait = _LAST_CALL + RATE * (1 if attempt == 0 else attempt + 2) - time.time()
         if wait > 0:
             time.sleep(wait)
+        _rate_gate.wait("rakuten", RATE)
         _LAST_CALL = time.time()
         try:
             N_CALLS += 1
             return json.loads(urllib.request.urlopen(req, timeout=25).read())
         except Exception as e:
             if isinstance(e, urllib.error.HTTPError) and e.code == 429:  # ★厳密判定(偽429対策2026-08-03: 文字列マッチはJSON崩れの「column 429」を誤検知)
-                print("★429→中断"); sys.exit(2)
+                n429 += 1
+                if n429 >= 4:
+                    print("★429が4回続いた→中断"); sys.exit(2)
+                back = (10, 30, 90)[n429 - 1]
+                print(f"  (429 {n429}回目→{back}秒待って再試行)", flush=True)
+                time.sleep(back)
+                _LAST_CALL = time.time()
+                continue  # ★429は試行回数に数えない(瞬断の3回とは別勘定)
             _LAST_CALL = time.time()
+            attempt += 1
     return None
 
 

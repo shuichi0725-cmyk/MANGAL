@@ -104,6 +104,14 @@ for slug, cands in sorted(by_slug.items()):
         for a in cands:
             holds.append(("M_頁ファイル無(override疑い)", a))
         continue
+    # ★2026-12-16: 予約頁(preorder-pages)出身の頁は種2に series が無く、種4を足しても頁に出ない
+    #   (成り上がり英雄の無人島奇譚2 が種4に入ったまま頁は1巻のまま=実踏)。 黙って種4に書かず hold P に出す
+    #   → data/seeds/preorder-pages/<slug>.yml へ直接追記(記帳 preorder-page-zokkan-changelog op=preorder_page_zokkan_append)。
+    if os.path.exists(f"{ROOT}/data/seeds/preorder-pages/{slug}.yml"):
+        for a in cands:
+            if str(a["isbn"]) not in st["isbns"] and str(a["isbn"]) not in have4:
+                holds.append(("P_予約頁(種4不可=preorder-pagesへ直接追記)", a))
+        continue
     ks = None
     mx = max([n for n in st["nums"] if isinstance(n, int)] or [0])
     expect = mx + 1

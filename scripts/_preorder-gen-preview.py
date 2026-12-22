@@ -137,6 +137,13 @@ if WHICH in ("new1a", "both"):
 if WHICH in ("new1b", "both"):
     targets += [("new1b", r) for r in cls["new1b"]]
 if ONLY_ISBN is not None:
+    # ★--isbn 指定時は requeue_hold(前回 slug生成不可 等で保留した新作)からも拾う(2026-12-14: 12/11 に slug生成不可で
+    #   保留した新作5件に preorder-slug-manual.tsv で slug を与えても、翌日以降は分類が「再投入」になり new1a/new1b に
+    #   載らないため出す道が無かった。midfill の --isbn と同じ形)。無指定の実行は従来どおり=過去の保留を毎回ドラフト化しない。
+    for _r in cls.get("requeue_hold", []):
+        _m = re.match(r"再投入=(new1a|new1b)", str(_r.get("reason") or ""))
+        if _m and WHICH in (_m.group(1), "both") and str(_r.get("isbn")) in ONLY_ISBN:
+            targets.append((_m.group(1), _r))
     targets = [(k, r) for k, r in targets if str(r.get("isbn")) in ONLY_ISBN]
 targets = targets[:LIMIT]
 

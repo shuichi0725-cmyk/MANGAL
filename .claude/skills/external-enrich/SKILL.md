@@ -18,7 +18,11 @@ skill `enrich-catch-synopsis` の**材料源を差し替えた柱**。
 | リスト | 生成コマンド | 状態 |
 |---|---|---|
 | 5巻以上×2010年以降 | `--min-vols 5 --since 2010 --basis any` | 消化済(残は保留のみ) |
-| 5巻以上×2009年以前 | `--min-vols 5 --until 2009 --basis latest` | **進行中** |
+| 5巻以上×2009年以前 | `--min-vols 5 --until 2009 --basis latest` | 消化済(残は保留のみ) |
+| 5巻以上の新規残り(保留除く) | `--min-vols 5 --basis any --missing any --skip-held` → `enrich-backlog-5vol-rest.tsv` | **進行中**(2026-12-17 時点62) |
+| ★**4巻だけ**(2026-12-17 ユーザ指示「4巻だけ広げて・3巻以下は今のまま」) | `--min-vols 4 --max-vols 4 --basis any --missing any --skip-held` → `enrich-backlog-4vol.tsv` | **進行中**(552) |
+
+★**3巻以下へは広げない**(ユーザ裁定)。`--skip-held` = enrich-hold.tsv の保留頁を除く(調べ直し防止)。
 
 ```
 python scripts/_enrich-backlog-scan.py --min-vols 5 --until 2009 --basis latest --missing any \

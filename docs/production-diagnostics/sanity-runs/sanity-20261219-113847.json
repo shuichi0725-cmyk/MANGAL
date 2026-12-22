@@ -1,0 +1,284 @@
+{
+ "at": "2026-12-19 11:38:47",
+ "tag": "1.2.23",
+ "results": {
+  "isbn-loss": {
+   "rc": 0,
+   "rows": 2,
+   "secs": 52.6,
+   "tail": [
+    "ISBN消失監視: 消失 2 件 / うち★理由なし 0 件",
+    "→ docs\\production-diagnostics\\isbn-loss.tsv"
+   ]
+  },
+  "solo-truncated": {
+   "rc": 0,
+   "rows": 30,
+   "secs": 55.1,
+   "tail": [
+    "走査70350頁 → 単巻切り詰め疑い 30件: DUP_ELSEWHERE=2 / NO_EVIDENCE=28",
+    "→ C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\solo-truncated.tsv"
+   ]
+  },
+  "volume-numbering": {
+   "rc": 0,
+   "rows": null,
+   "secs": 21.6,
+   "tail": [
+    "「Sexy effect 96」 standard 番号[96] 1冊 max96",
+    "「女子高生チヨ（64）」 standard 番号[64] 1冊 max64"
+   ],
+   "auto_fixed": 1722,
+   "missing_half": 54,
+   "gap_other": 6383
+  },
+  "title-eq-author": {
+   "rc": 0,
+   "rows": 11,
+   "secs": 257.2,
+   "tail": [
+    "スキャン 70350 / title==著者名 11件 → C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\title-eq-author.tsv",
+    "★該当は実タイトル/副題脱落の疑い(NDL by-ISBNで実題確認 → title/kana是正 or 抜粋本drop)"
+   ]
+  },
+  "foreign-editions": {
+   "rc": 0,
+   "rows": null,
+   "secs": 2.9,
+   "tail": [
+    "検算NG(typo疑い=報告のみ): 新規 0 / 全 0",
+    "(報告のみ。 --apply で safe を non-manga-drop.yml へ純粋追加)"
+   ]
+  },
+  "price-pack": {
+   "rc": 1,
+   "rows": 100,
+   "secs": 18.7,
+   "tail": [
+    "9784087920918  白妖の娘 : 完全版. 上巻  [ISBN(set)] → /byakuyou-no-musume",
+    "9784757589278  ACCA13区監察課10th anniversary book : letter  [ISBN(set)] → /acca-13-ku-kansatsuka-10th-anniversary-book"
+   ]
+  },
+  "vol0-hidden-first": {
+   "rc": 0,
+   "rows": 907,
+   "secs": 1.7,
+   "tail": [
+    "→ docs\\production-diagnostics\\vol0-hidden-first.tsv",
+    "(--apply で HIDDEN_FIX 5 件を楽天題ゲート→種4-auto純粋追加)"
+   ]
+  },
+  "orphan-new-series": {
+   "rc": 2,
+   "rows": 879,
+   "secs": 13.2,
+   "tail": [
+    "[2/3] promote の drop条件を読み込み ...",
+    "[abort] 未知の引数 ['--rebuild']。 使い方: 引数なし=フル(manga.v2 全削除→再生成・~110分) / --only a,b / --only-file path / --dry-run(別dir)。 フルには落とさず終了。"
+   ]
+  },
+  "shu2-unlisted-volumes": {
+   "rc": 0,
+   "rows": 93,
+   "secs": 24.8,
+   "tail": [
+    "→ C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\half-volume-candidates.tsv",
+    "★トリニティ15.5 と同型はこちらで直撃する(種2駆動だと DUP に埋まる)。"
+   ]
+  },
+  "edition-lead-gap": {
+   "rc": 0,
+   "rows": 51,
+   "secs": 45.9,
+   "tail": [
+    "経路: {'seed4': 23, 'canon:volumes': 10, 'canon:extra[0]': 5, 'canon:extra[2]': 5, 'canon:extra[1]': 4, 'overrides': 2, 'canon:extra[7]': 1, 'canon:extra[4]': 1}",
+    "欠け巻数: {1: 33, 3: 6, 2: 4, 7: 3, 4: 2, 10: 2, 5: 1}"
+   ]
+  },
+  "intra-page-run-split": {
+   "rc": 0,
+   "rows": 8,
+   "secs": 44.6,
+   "tail": [
+    "tier: {'B': 5, 'C': 3}",
+    "canonical seed: {'有': 6, '無': 2}"
+   ]
+  },
+  "doujin-selection": {
+   "rc": 0,
+   "rows": 154,
+   "secs": 14.3,
+   "tail": [
+    "走査 818,456 item / 「同人」を含む本番掲載本 154",
+    "該当頁 29 (うち seriesName一致 = 強い信号 0) → C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\doujin-selection.tsv"
+   ]
+  },
+  "edition-canonical": {
+   "rc": 1,
+   "rows": null,
+   "secs": 16.0,
+   "tail": [
+    "data/manga.v2/premier.yml が無い(= 死にキー)",
+    "edition-canonical: 786 本 / 異常 4 本"
+   ]
+  },
+  "year-suffix-dup": {
+   "rc": 0,
+   "rows": 58,
+   "secs": 1.2,
+   "tail": [
+    "CLUSTER_SPLIT = per-case統合worklist / REDO_LEFTOVER = 機械削除可(要GO) / NO_OVERLAP = 概ね正当",
+    "→ docs\\production-diagnostics\\year-suffix-dup.tsv"
+   ]
+  },
+  "canonical-imprint-split": {
+   "rc": 0,
+   "rows": 107,
+   "secs": 45.2,
+   "tail": [
+    "巻番号: {'重複': 103, '相補': 4}",
+    "canonical: {'有': 91, '無': 16}"
+   ]
+  },
+  "edition-run-split": {
+   "rc": 0,
+   "rows": 10,
+   "secs": 44.9,
+   "tail": [
+    "刊行runが版タブに割れている疑い: 10 ペア / 10 頁 → C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\edition-run-split.tsv",
+    "tier: {'B': 10}"
+   ]
+  },
+  "numeral-variant-split": {
+   "rc": 0,
+   "rows": 24,
+   "secs": 47.2,
+   "tail": [
+    "走査70350頁 → DUP=4 / SEQ?=20",
+    "→ C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\numeral-variant-split.tsv"
+   ]
+  },
+  "vol-date-regression": {
+   "rc": 0,
+   "rows": 16,
+   "secs": 45.7,
+   "tail": [
+    "scan 60000/70350",
+    "scan 70000/70350"
+   ]
+  },
+  "deluxe-label-split": {
+   "rc": 0,
+   "rows": 371,
+   "secs": 16.3,
+   "tail": [
+    "分類: SPLIT(統合候補)=184 / DUP(汚染)=7 / PARALLEL(別版の可能性・自動統合禁止)=180",
+    "→ C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\deluxe-label-split.tsv"
+   ]
+  },
+  "cover-dup": {
+   "rc": 0,
+   "rows": 14,
+   "secs": 45.9,
+   "tail": [
+    "tenka-musou | 天下無双 | 2巻が重複画像",
+    "yappa-ningen-yamete-seikai-dawa | やっぱ人間やめて正解だわ | 2巻が重複画像"
+   ]
+  },
+  "kana-from-other-volume": {
+   "rc": 0,
+   "rows": 5,
+   "secs": 260.1,
+   "tail": [
+    "nagi: 題='椰' ヨミ='ナギ' ← 犯人巻題='梛（ナギ）'",
+    "t-patrol-bon: 題='T・Pぼん' ヨミ='タイムパトロールボン' ← 犯人巻題='T・P（タイム・パトロール）ぼん'"
+   ]
+  },
+  "excerpt-subtitle": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "edition-mix": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "author-not-in-volumes": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "subtitle-orphan-volume": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "seed1-lost": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "anilist-verify-gate": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "furigana": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "ssr-content": {
+   "rc": 1,
+   "rows": null,
+   "secs": 14.0,
+   "tail": [
+    "FAIL /titles",
+    "本文が空同然(頁固有54字 < 床150 / 本文489−シェル435)=クライアント専用描画の疑い"
+   ]
+  },
+  "orphan-source-pages": {
+   "rc": 0,
+   "rows": null,
+   "secs": 1.4,
+   "tail": [
+    "★源なし頁(次のフルpromoteで消える): 0",
+    "→ C:\\Users\\chiba shuichi\\code\\MANGAL\\docs\\production-diagnostics\\orphan-source-pages.tsv"
+   ]
+  },
+  "duplicate-slug-files": {
+   "rc": 0,
+   "rows": 0,
+   "secs": 12.1,
+   "tail": [
+    "★同一slugを名乗るファイルが複数: 0 組",
+    "→ docs\\production-diagnostics\\duplicate-slug-files.tsv"
+   ]
+  },
+  "frozen-page-new-volumes": {
+   "skipped": "heavy(--heavy で実行)"
+  },
+  "harvested-not-on-page": {
+   "rc": 0,
+   "rows": 317,
+   "secs": 62.2,
+   "tail": [
+    "NUM_PRESENT    123",
+    "→ docs\\production-diagnostics\\harvested-not-on-page.tsv  ★の新規増加=要対応(LOST/HARVEST は頁に足す・NO_PAGE は行き先を決める)"
+   ]
+  },
+  "seed-key-reach": {
+   "rc": 0,
+   "rows": 161,
+   "secs": 15.8,
+   "tail": [
+    "tags-hide.json                   both    1,616          0         0          0",
+    "計: UNREACHED 125 / SHADOWED 0 / AMBIGUOUS 36  → docs\\production-diagnostics\\seed-key-reach.tsv"
+   ]
+  },
+  "subset-pages": {
+   "rc": 0,
+   "rows": 0,
+   "secs": 0.9,
+   "tail": [
+    "RESURRECTED 0 / FRAGMENT 0 / FOREIGN 0  → docs\\production-diagnostics\\subset-pages.tsv"
+   ]
+  },
+  "reissue-split-pages": {
+   "rc": 0,
+   "rows": 0,
+   "secs": 1.7,
+   "tail": [
+    "新装版/完全版の別頁候補: EXACT 0 / PREFIX 0(確認済み除外 32組)",
+    "→ docs\\production-diagnostics\\reissue-split-pages.tsv"
+   ]
+  }
+ }
+}

@@ -116,6 +116,16 @@ def main():
         _rows = [(i, json.loads(l)) for i, l in enumerate(_lines)
                  if l.strip() and not l.lstrip().startswith("#")]
         _gone_idx, _alive = [], []
+        # ★2026-12-09 実踏: R2 からは消えているのに edge cache(HTML s-maxage=86400)が HIT で 200 を返し abort した
+        #   (kamui-gaiden-dai-1-bu age=39133 等3頁)。プローブの前に、その頁の URL だけ purge する。
+        try:
+            sys.path.insert(0, os.path.join(ROOT, "scripts"))
+            import _indexnow as _inx
+            _pu = [f"https://mangal-db.com/manga/{d.get('slug')}" for _, d in _rows if d.get("slug")]
+            if _pu:
+                _inx.purge_urls(_pu + [u + ".txt" for u in _pu])
+        except Exception as _e:
+            print(f"  (prune待ち頁の事前purgeに失敗: {_e} = そのままプローブ)")
         for _i, _d in _rows:
             _slug = _d.get("slug")
             if not _slug:

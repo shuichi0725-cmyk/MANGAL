@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTO = os.path.join(ROOT, "data", "seeds", "volumes-supplement-auto.yml")
 RETIRE_LOG = os.path.join(ROOT, "data", "seeds", "volumes-supplement-retire-changelog.jsonl")
 TODAY = datetime.date.today().isoformat()
-SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付", re.I)
+SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付|[)）]\s*[青赤紫]版\s*$", re.I)   # ★色違い版(2026-12-09 月曜日のたわわ（16）青版=プレミアムKC が通常版の16巻に入っていた)
 
 cls = json.load(open(f"{ROOT}/.cache/preorders/classified.json", encoding="utf-8"))
 doc = yaml.safe_load(open(AUTO, encoding="utf-8")) or {"volumes": []}
@@ -88,6 +88,21 @@ def page_numbers(stem):
     PAGE_NUMS[stem] = nums
     return nums
 
+def page_isbns_at(stem, num):
+    """頁の standard 版で巻番号 num を持つ巻の ISBN 集合(2026-12-09: 特装版→通常版置換の判定用)。"""
+    p = f"{ROOT}/data/manga.v2/{stem}.yml"
+    out = set()
+    if os.path.exists(p):
+        d = yaml.safe_load(open(p, encoding="utf-8")) or {}
+        for e in d.get("editions") or []:
+            if (e.get("type") or "standard") != "standard":
+                continue
+            for v in e.get("volumes") or []:
+                if v.get("number") == num:
+                    out.add(str(v.get("isbn13")))
+    return out
+
+
 def keys_for_slug(slug):
     """既存頁のISBNからseries_key群を逆引き(先頭数冊で十分)。slug は SRC stem。"""
     p = f"{ROOT}/data/manga.v2/{slug}.yml"
@@ -104,113 +119,7 @@ def keys_for_slug(slug):
             break
     return sorted(ks) or None
 
-PP_LOG = os.path.join(ROOT, "data", "seeds", "preorder-page-zokkan-changelog.jsonl")
-
-
-def is_preorder_produced(stem):
-    """頁が予約頁 seed から作られるか = preorder-pages/<stem>.yml が在り、本流の元頁(data/manga・source-pages)が無い。
-    promote の予約合流は「本流が同じ stem を書いた時」だけ seed を退く(自己retire)ので、元頁が無ければ seed が頁の正。"""
-    return (os.path.exists(f"{ROOT}/data/seeds/preorder-pages/{stem}.yml")
-            and not os.path.exists(f"{ROOT}/data/manga/{stem}.yml")
-            and not os.path.exists(f"{ROOT}/data/seeds/source-pages/{stem}.yml"))
-
-
-def release_date_of(r):
-    rd = r.get("ym")
-    if rd and r.get("day"):
-        rd = f"{rd}-{r['day']:02d}"
-    return rd
-
-
-from _preorder_title_lib import split_title as _split_title
-
-
-def part_label(r, labels):
-    """★上下巻の巻ラベル(2026-10-08 ＃介護ロボットが人類を削減している（下巻）型)。題が上/中/下なら
-    頁の既存ラベルの書き方(「上」か「上巻」)に合わせて返す。上下でなければ None。"""
-    part = _split_title(r.get("title"))["part"]
-    if part not in ("上", "中", "下"):
-        return None
-    return part + ("巻" if any(str(x).endswith("巻") for x in labels if x) else "")
-
-
-def append_to_preorder_page(stem, r, vol):
-    """予約頁 seed の通常版の巻の並びに1冊差し込む。成功=None / 失敗=保留理由。"""
-    import copy, shutil
-    pp = f"{ROOT}/data/seeds/preorder-pages/{stem}.yml"
-    txt = open(pp, encoding="utf-8").read()
-    d0 = yaml.safe_load(txt) or {}
-    eds = d0.get("editions") or []
-    std = [i for i, e in enumerate(eds) if (e.get("type") or "standard") == "standard"]
-    if len(std) != 1:
-        return f"予約頁の通常版が{len(std)}個(足し先を決められない)"
-    vols = eds[std[0]].get("volumes") or []
-    if any(str(v.get("isbn13")) == str(r["isbn"]) for e in eds for v in e.get("volumes") or []):
-        return "既在"   # 既に seed に在る=何もしない(呼び側は簿に書かない)
-    nums = [v.get("number") for v in vols if isinstance(v.get("number"), int)]
-    if int(vol) in nums:
-        return f"同巻番号{vol}既在(予約頁)"
-    mx = max(nums or [0])
-    if int(vol) > mx + 3:   # 途中の欠けを埋める巻は通す(同じ回に3巻・4巻が逆順で来る型)。遠い飛び番だけ止める
-        return f"巻が飛びすぎ(予約頁max{mx}→{vol}=全巻回収側)"
-    cov = r.get("cover") if r.get("cover") and "noimage" not in str(r.get("cover")) else None
-    newv = {"number": int(vol), "asin": None, "isbn13": str(r["isbn"]), "cover_url": cov,
-            "release_date": release_date_of(r)}
-    lab = part_label(r, [v.get("volume_label") for v in vols])
-    # ★上巻だけ先に頁化された頁(巻1・ラベル無し)へ下巻/中巻が来たら、巻1にも「上」を付けて揃える
-    label_first = bool(lab and lab[0] in "中下" and nums == [1] and not vols[0].get("volume_label"))
-    if lab:
-        newv["volume_label"] = lab
-    # 通常版の volumes ブロックの末尾を探す(editions は col0 の「- 」、版のキーは2字下げ、巻は「  - 」+4字下げ)
-    lines = txt.split("\n")
-    try:
-        ei = lines.index("editions:")
-    except ValueError:
-        return "editions: 行が無い(差し込めない)"
-    starts, j = [], ei + 1
-    while j < len(lines) and (lines[j].startswith("- ") or lines[j].startswith("  ") or lines[j] == ""):
-        if lines[j].startswith("- "):
-            starts.append(j)
-        j += 1
-    span_end = starts[std[0] + 1] if std[0] + 1 < len(starts) else j
-    vi = next((k for k in range(starts[std[0]], span_end) if lines[k].startswith("  volumes:")), None)
-    if vi is None:
-        return "volumes: 行が無い(差し込めない)"
-    snippet = ["  " + ln for ln in yaml.dump([newv], allow_unicode=True, sort_keys=False, width=200).rstrip("\n").split("\n")]
-    if lines[vi].strip() == "volumes: []":
-        lines[vi:vi + 1] = ["  volumes:"] + snippet
-    else:
-        k = vi + 1
-        while k < span_end and (lines[k].startswith("  - ") or lines[k].startswith("    ")):
-            k += 1
-        lines[k:k] = snippet
-        if label_first:
-            # 巻1の項目(「  - number: 1」から次の「  - 」の手前まで)の末尾に1行足す
-            s1 = next((x for x in range(vi + 1, k) if lines[x] == "  - number: 1"), None)
-            if s1 is None:
-                return "上巻ラベルの差し込み先(巻1)が見つからない"
-            e1 = s1 + 1
-            while e1 < k and lines[e1].startswith("    "):
-                e1 += 1
-            lines[e1:e1] = ["    volume_label: " + lab.replace(lab[0], "上", 1)]
-    new_txt = "\n".join(lines)
-    want = copy.deepcopy(d0)
-    want["editions"][std[0]].setdefault("volumes", []).append(newv)
-    if label_first:
-        want["editions"][std[0]]["volumes"][0]["volume_label"] = lab.replace(lab[0], "上", 1)
-    if yaml.safe_load(new_txt) != want:
-        return "差し込み検算NG(読み直した内容が1冊追加と一致しない)"
-    bak_dir = os.path.join(ROOT, ".cache", f"preorder-page-zokkan-bak-{TODAY}")
-    os.makedirs(bak_dir, exist_ok=True)
-    if not os.path.exists(os.path.join(bak_dir, f"{stem}.yml")):
-        shutil.copy2(pp, os.path.join(bak_dir, f"{stem}.yml"))
-    open(pp, "w", encoding="utf-8").write(new_txt)
-    with open(PP_LOG, "a", encoding="utf-8") as f:
-        f.write(json.dumps({"op": "preorder_page_zokkan_append", "slug": stem, "isbn13": str(r["isbn"]), "number": int(vol),
-                            "before": None, "after": newv, "at": TODAY, "reversible": True,
-                            "backup": os.path.relpath(os.path.join(bak_dir, f"{stem}.yml"), ROOT),
-                            "source": "rakuten-preorder", "title": r.get("title")}, ensure_ascii=False) + "\n")
-    return None
+from _preorder_page_append import PP_LOG, is_preorder_produced, release_date_of, part_label, append_to_preorder_page   # ★2026-12-09 切り出し(transfer-continuation と共用)
 
 
 OVR_P = os.path.join(ROOT, "data", "seeds", "edition-overrides.json")
@@ -359,7 +268,9 @@ for r in sorted(cls["zokkan"], key=lambda x: (str(x.get("_slug") or ""), x.get("
                 and set(v.get("series_keys") or []) & set(ks) and str(v.get("isbn13")) != isbn]
     if int(vol) in page_numbers(stem) or dup_auto:
         specials = [v for v in dup_auto if SPECIAL_ED.search(str(v.get("title_display") or ""))]
-        if dup_auto and len(specials) == len(dup_auto) and int(vol) not in page_numbers(stem):
+        # ★頁に在る同巻が特装版entry自身なら置換してよい(2026-12-09: 旧条件「頁に同巻が無い」は種4反映後は常に偽=置換が一度も働かず
+        #   たわわ16 青版が通常版の位置に居座った)。頁の同巻に特装版以外のISBNが在る時だけ止める。
+        if dup_auto and len(specials) == len(dup_auto) and not (page_isbns_at(stem, int(vol)) - {str(v.get("isbn13")) for v in specials}):
             # 既在が特装版entryだけ → 通常版で置換(特装版entryを退役+台帳)
             for v in specials:
                 doc["volumes"].remove(v)

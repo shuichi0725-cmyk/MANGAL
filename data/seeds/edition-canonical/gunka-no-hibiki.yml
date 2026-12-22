@@ -12,19 +12,6 @@ volumes:
   release_date: '1991-07-24'
 extra_editions:
 - type: shinsoban
-  label: アリババコミックス
-  imprint: アリババコミックス
-  publisher: 世界文化社
-  volumes:
-  - number: 1
-    isbn13: '9784418021192'
-    release_date: 2002-05
-    volume_label: 上巻
-  - number: 2
-    isbn13: '9784418021208'
-    release_date: 2002-05
-    volume_label: 下巻
-- type: shinsoban
   label: トクマ・コミックス
   imprint: トクマ・コミックス
   publisher: 不明

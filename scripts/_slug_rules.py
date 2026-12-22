@@ -62,7 +62,7 @@ _DICT_BLACKLIST = {"サン", "クン", "チャン", "サマ", "ドノ", "セン�
 
 def _dict_value(tok):
     """埋込カタカナ外来語の英綴り (ガード通過時のみ)。 不採用なら None。"""
-    if len(tok) < 3 or not _KATA_RE.match(tok) or tok in _DICT_BLACKLIST:
+    if len(tok) < 3 or not _KATA_RE.match(tok) or tok in _DICT_BLACKLIST or tok in _DICT_DENY:
         return None
     v = KATA_DICT.get(tok)
     if not v or not _VAL_RE.match(v):
@@ -72,7 +72,31 @@ def _dict_value(tok):
         return None
     if 2 * len(core) < len(hep(tok)):   # 切断ガード (スローライフ→life 型)
         return None
+    # ★和語の読みが英綴りとして入った誤りを弾く(2026-12-19 月次1.2.23: ヘンキョウハク→henkyou /
+    #   ツイホウ→tsuihousareta / オウジョ→joou で頁の slug が化けた)。 値が「ローマ字として読める」かつ
+    #   ヘボンの頭/尻が切れた・伸びた・文字の並べ替え = 和語の取り違え(実測46語・英単語の誤爆はマリン/ユートピアだけ)。
+    _h = hep(tok)
+    if (tok not in _DICT_AFFIX_OK and core != _h and _ROMAJI_RE.match(core)
+            and (_h.startswith(core) or core.startswith(_h) or _h.endswith(core) or core.endswith(_h)
+                 or sorted(core) == sorted(_h))):
+        return None
     return v
+
+
+_ROMAJI_RE = re.compile(r"^(?:(?:kk|ss|tt|pp|cc|gg|zz|dd|bb|hh|jj|mm|rr|yy|ww|ff)?"
+                        r"(?:sh|ch|ts|ky|gy|ny|hy|by|py|my|ry|j|f|[kgsztdnhbpmyrw])?[aiueo]|n)+$")
+_DICT_AFFIX_OK = {"マリン", "ユートピア", "ヨンコマ"}   # 上のガードに掛かるが正しい(marine / utopia / 4コマ=4-koma)
+#   ★ワタクシ→watashi は NDL のヨミの決まり(私=ワタクシ)を実際の読みに戻す働きなので止めない(_DICT_DENY に入れない)
+
+# ★学習辞書の「意味で訳した/別の読みにすり替わった」誤り(2026-12-19 目視裁定・ローマ字として読める値293語から)。
+#   音の似かたでは英単語(make/fate/house)と切り分けられないので名指しで止める → ヘボン(ヨミどおり)に倒れる。
+_DICT_DENY = {
+    "ダンシ", "ガング", "ケイジ", "ギマイ", "リリス", "セイボ", "ケンメイ", "リユウ", "テツメン", "キンイロ",
+    "ゲンソウキョク", "サンセイ", "カケヌケル", "ショモウ", "ヤクシ", "クスシ",
+    "ショウケイ", "ガイシャ", "ドケイ", "ソウザブロウ", "メイサクセン", "ナナオ", "ツバメ", "ジュウシチサイ",
+    "アヤコ", "ビヨリ", "ガエリ", "カリュウド", "シャッキング", "カンベエ", "ジュウベエ", "トーボ", "デース",
+    "チヤン", "タノミ",
+}
 
 
 def token_roman(tok):

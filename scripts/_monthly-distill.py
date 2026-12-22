@@ -771,6 +771,8 @@ DETECTORS = [
     # ★頁の巻がすべて別の1頁にも入っている(カムイ外伝型 2026-12-06): 断片頁・二重頁(FRAGMENT)/ 同名別作の混入(FOREIGN)/
     #   page-dedup で落としたはずの頁の復活(RESURRECTED = ワイルド7年別4頁型)。名前で見る #19/#33 では見えない。
     ("subset-pages", ["_audit-subset-pages.py"], "subset-pages.tsv", False),
+    # ★新装版/完全版/愛蔵版が元作品と巻の重ならない別頁に割れている(7人のシェイクスピア型 2026-12-11)。#38 では見えない。
+    ("reissue-split-pages", ["_audit-reissue-split-pages.py"], "reissue-split-pages.tsv", False),
 ]
 
 
@@ -899,6 +901,18 @@ def main() -> None:
         phase2(a)
     elif a.cmd == "run":
         if a.stage == "intake":
+            # ★Kindle収穫と重ねない(2026-12-19 実踏): intake のフルpromote は manga.v2 を全消し→再生成するので、
+            #   走っている Kindle 収穫は残り頁を「作り直し中」として全部飛ばし、エラー無しで終わる(429停止と取り違えやすい)。
+            #   収穫は予約起動しない約束なので、こちらで止めて再開を促すのではなく、起動を断って知らせる。
+            _kl = ROOT / ".cache" / "kindle-asin" / "calls.log"
+            try:
+                _last = float(_kl.read_text(encoding="utf-8").strip().splitlines()[-1].split()[0]) if _kl.exists() else 0
+            except Exception:
+                _last = 0
+            if _last and time.time() - _last < 600 and "--allow-kindle" not in a.rest:
+                die("Kindle収穫が走っている(calls.log の最終呼出が10分以内)。intake のフルpromoteは manga.v2 を全消しするので、"
+                    "収穫が残り頁を飛ばして黙って終わる。「Kindle収穫止めて」で止めてから起動する"
+                    "(重ねてよいなら run intake -- --allow-kindle)", 3)
             cmd = [PY, str(SCRIPTS / "intake.py"), "--run"]
         elif a.stage == "anilist":
             cmd = [PY, str(Path(__file__).resolve()), "anilist-seq"]

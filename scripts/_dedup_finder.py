@@ -24,11 +24,10 @@ af = ROOT/'data/seeds/dup-merge-alias.yml'
 if af.exists():
     a = yaml.safe_load(af.read_text(encoding='utf-8')) or {}
     done |= set(a.keys())
-opf = ROOT/'data/seeds/intake-manifest/operations.jsonl'
-if opf.exists():
-    for l in opf.open(encoding='utf-8'):
-        try: o = json.loads(l)
-        except: continue
+sys.path.insert(0, str(ROOT/'scripts'))
+from _ops_io import iter_ops
+if True:
+    for o in iter_ops():
         if o.get('slug') and o.get('op_source') in ('isbn-dup', 'dup-merge', 'samename-dedup', 'dup-strip'):
             done.add(o['slug'])
 

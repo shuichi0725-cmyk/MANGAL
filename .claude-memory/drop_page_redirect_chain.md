@@ -43,3 +43,7 @@ Cloudflare の `_redirects` は連鎖を辿らない。
 - 実害: ワイルド7の年別4頁(8/8 廃止)が12/6に本番へ戻っていた(U12 も 9/21 に同じ型)。検出器 #38 `_audit-subset-pages.py` の RESURRECTED がこの番人。
 - 手順 = page-dedup.yml に `drop: <SRC stem> / canonical: <公開slug>` → slug-aliases.yml → reflect `--drop`。
 
+## ★2026-12-11 追記: slug-aliases の追記は reflect --drop より**前**に
+- `_reflect-targeted.py --drop` の alias_drop_dead は「最終行先が今回 drop した slug で、その slug 自体の alias が無い」行を**消す**。
+  統合 drop なのに `drop→後継` の alias を書く前に reflect を回すと、旧romaji→drop頁 の alias が消える(ODESSEY: odyssey-senkyuhyaku…→odessey-1966-2005 が消えた → 手で odessey-1966-2003 に張替えて復元)。
+- 順番 = page-dedup + slug-aliases(drop→後継)を書く → reflect --drop。

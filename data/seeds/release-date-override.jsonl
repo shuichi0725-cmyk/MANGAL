@@ -828,9 +828,9 @@
 {"isbn13": "9784063227055", "date": "1977-03-10", "slug": "candy-candy", "vol": 5, "reason": "date-disorder", "src_isbn": "9784061082687", "at": "2026-06-27"}
 {"isbn13": "9784061083158", "date": "1978-11-20", "slug": "candy-candy", "vol": 8, "reason": "date-disorder", "src_isbn": "9784061083158", "at": "2026-06-27"}
 {"isbn13": "9784061083257", "date": "1979-03-10", "slug": "candy-candy", "vol": 9, "reason": "date-disorder", "src_isbn": "9784061083257", "at": "2026-06-27"}
-{"isbn13": "9784575302165", "date": "1992-06-30", "slug": "nijiiro-no-trotsky", "vol": 1, "reason": "date-disorder", "src_isbn": "9784267902352", "at": "2026-06-27"}
-{"isbn13": "9784575302172", "date": "1992-12-05", "slug": "nijiiro-no-trotsky", "vol": 2, "reason": "date-disorder", "src_isbn": "9784267902406", "at": "2026-06-27"}
-{"isbn13": "9784575302332", "date": "1993-07-10", "slug": "nijiiro-no-trotsky", "vol": 3, "reason": "date-disorder", "src_isbn": "9784267902550", "at": "2026-06-27"}
+{"isbn13": "9784267902352", "date": "1992-06-30", "slug": "nijiiro-no-trotsky", "vol": 1, "reason": "date-disorder", "src_isbn": "9784267902352", "at": "2026-06-27", "retarget": "2026-12-12 双葉愛蔵版ISBNに誤付与→本来の潮版へ"}
+{"isbn13": "9784267902406", "date": "1992-12-05", "slug": "nijiiro-no-trotsky", "vol": 2, "reason": "date-disorder", "src_isbn": "9784267902406", "at": "2026-06-27", "retarget": "2026-12-12 双葉愛蔵版ISBNに誤付与→本来の潮版へ"}
+{"isbn13": "9784267902550", "date": "1993-07-10", "slug": "nijiiro-no-trotsky", "vol": 3, "reason": "date-disorder", "src_isbn": "9784267902550", "at": "2026-06-27", "retarget": "2026-12-12 双葉愛蔵版ISBNに誤付与→本来の潮版へ"}
 {"isbn13": "9784267902659", "date": "1994-05-17", "slug": "nijiiro-no-trotsky", "vol": 4, "reason": "date-disorder", "src_isbn": "9784267902659", "at": "2026-06-27"}
 {"isbn13": "9784267902840", "date": "1995-05-30", "slug": "nijiiro-no-trotsky", "vol": 5, "reason": "date-disorder", "src_isbn": "9784267902840", "at": "2026-06-27"}
 {"isbn13": "9784267902925", "date": "1995-09-10", "slug": "nijiiro-no-trotsky", "vol": 6, "reason": "date-disorder", "src_isbn": "9784267902925", "at": "2026-06-27"}
@@ -13748,3 +13748,17 @@
 {"isbn13": "9784575441420", "date": "2027-02-17", "slug": "futari-hitokumi-ni-natte-kudasai", "vol": 3, "reason": "preorder-date-drift", "was": "2027-01-28", "src": "rakuten-over-stale-ndl", "at": "2026-12-06"}
 {"isbn13": "9784866699011", "date": "2027-03-31", "slug": "kono-otoko-wa-jinsei-saidai-no-ayamachi-desu", "vol": 13, "reason": "preorder-date-drift", "was": "2027-01-22", "src": "rakuten-over-stale-ndl", "at": "2026-12-06"}
 {"isbn13": "9784098736300", "date": "2026-12-24", "slug": "sheahapi", "vol": 3, "reason": "preorder-date-drift", "was": "2026-12-25", "src": "rakuten-only", "at": "2026-12-06"}
+{"isbn13": "9784824208477", "date": "2027-01-06", "slug": "tensei-shita-onna-mafia-wa-isekai-de-heibon-ni-kurashitai", "vol": 7, "reason": "preorder-date-drift", "was": "2026-12-04", "src": "rakuten-over-stale-ndl", "at": "2026-12-14"}
+{"isbn13": "9784045003974", "date": "2027-02-19", "slug": "tsuki-no-tenement", "vol": 1, "reason": "preorder-date-drift", "was": "2027-01-20", "src": "rakuten-over-stale-ndl", "at": "2026-12-14"}
+{"isbn13": "9784065466032", "date": "2027-04-06", "slug": "sekitou-elegy-2024", "vol": 1, "reason": "preorder-date-drift", "was": "2027-02-05", "src": "rakuten+ndl", "at": "2026-12-14"}
+{"isbn13": "9784344858077", "date": "2028-03-24", "slug": "osen-wana-hito", "vol": 7, "reason": "preorder-date-drift", "was": "2027-03-24", "src": "rakuten-over-stale-ndl", "at": "2026-12-14"}
+{"isbn13": "9784065465646", "date": "2027-04-08", "slug": "hataraku-saibou-dental", "vol": 1, "reason": "preorder-date-drift", "was": "2027-04-09", "src": "rakuten+ndl", "at": "2026-12-14"}
+{"isbn13": "9784065470497", "date": "2027-04-08", "slug": "hoshi-no-tsubame", "vol": 1, "reason": "preorder-date-drift", "was": "2027-04-09", "src": "rakuten+ndl", "at": "2026-12-14"}
+{"isbn13": "9784253022897", "date": "2027-03-27", "slug": "akuyaku-reijou-no-ani-ni-tensei-shimashita", "vol": 10, "reason": "preorder-date-drift", "was": "2027-02-26", "src": "rakuten+ndl", "at": "2026-12-16"}
+{"isbn13": "9784041180082", "date": "2026-12-25", "slug": "ochitara-aishite", "vol": 1, "reason": "preorder-date-drift", "was": "2026-12-28", "src": "rakuten-over-stale-ndl", "at": "2026-12-16"}
+{"isbn13": "9784041180099", "date": "2026-12-25", "slug": "super-lovers", "vol": 22, "reason": "preorder-date-drift", "was": "2026-12-28", "src": "rakuten-over-stale-ndl", "at": "2026-12-16"}
+{"isbn13": "9784041181225", "date": "2027-02-24", "slug": "ou-no-niwa", "vol": 1, "reason": "preorder-date-drift", "was": "2027-01-22", "src": "rakuten-over-stale-ndl", "at": "2026-12-21"}
+{"isbn13": "9784041181232", "date": "2027-02-24", "slug": "ou-no-niwa", "vol": 2, "reason": "preorder-date-drift", "was": "2027-01-22", "src": "rakuten-over-stale-ndl", "at": "2026-12-21"}
+{"isbn13": "9784301010340", "date": "2027-03-05", "slug": "otonari-no-tenshi-sama-after-the-rain", "vol": 4, "reason": "preorder-date-drift", "was": "2027-02-05", "src": "rakuten-over-stale-ndl", "at": "2026-12-21"}
+{"isbn13": "9784301009108", "date": "2027-03-05", "slug": "otonari-no-tenshi-sama-ni-itsunomanika-dame-ningen-ni-sareteita-ken", "vol": 8, "reason": "preorder-date-drift", "was": "2027-02-05", "src": "rakuten-over-stale-ndl", "at": "2026-12-21"}
+{"isbn13": "9784040767482", "date": "2027-03-09", "slug": "isekai-yurutsu-to-survival-seikatsu", "vol": 11, "reason": "preorder-date-drift", "was": "2027-02-09", "src": "rakuten+ndl", "at": "2026-12-21"}

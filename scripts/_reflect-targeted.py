@@ -103,6 +103,11 @@ def main():
                     for _v in _vs:
                         if _v.get("isbn13"):
                             _is.add(str(_v["isbn13"]))
+                        # ★巻の版違い(特装版/限定版)も頁に載っている(2026-12-19: 特装版→通常版の入れ替え97頁で
+                        #   variants へ移った38冊を「消えた」と数えて push を止めた。 _audit-isbn-loss は11/26に同じ是正済)
+                        for _va in (_v.get("variants") or []):
+                            if isinstance(_va, dict) and _va.get("isbn13"):
+                                _is.add(str(_va["isbn13"]))
             snap[_st] = {"isbn": _is, "editions": _lbl,
                          "vols": sum(len(_e.get("volumes") or []) for _e in (_d.get("editions") or []))}
         return snap
@@ -273,9 +278,23 @@ def main():
     # ★slug変更(slug-override)検知: 内部slugがSRC stemと違う頁は、旧stem名の索引エントリが
     #   残留し二重表示になる(SHERLOCK sherlock-ooinaru-game→sherlock事故 2026-07-08)。
     #   内部slug≠stem の stem を remove に追加し旧エントリを purge。
+    # ★2026-12-12 実踏: SRC名 rin(ハロルド作石 RiN → 公開 rin-sakuishi2013)を purge したら、別の頁
+    #   (新井英樹 RIN = SRC rin-arai-2006 → 公開 rin)の索引エントリと、そこ宛ての alias 2件まで消えた。
+    #   SRC名が「別の頁の公開slug」になっている時は purge しない(slug-overrides の行き先で判定)。
+    try:
+        import yaml as _y
+        _ov = _y.safe_load(open(os.path.join(ROOT, "data", "seeds", "slug-overrides.yml"), encoding="utf-8")) or {}
+        _ov = _ov.get("overrides", _ov) if isinstance(_ov, dict) else {}
+        _taken = {str((v or {}).get("slug")) for v in _ov.values() if isinstance(v, dict) and (v or {}).get("slug")}
+    except Exception as _e:
+        print(f"  ★slug-overrides を読めない({_e}) = slug変更purge を止める(誤purge防止)", flush=True)
+        _taken = None
     for st in only:
         isl = internal_slug(st, MV2)
         if isl != st and st not in remove_slugs:
+            if _taken is None or st in _taken:
+                print(f"  slug変更検知: {st} → {isl} だが {st} は別の頁の公開slug = purge しない", flush=True)
+                continue
             remove_slugs.append(st)
             print(f"  slug変更検知: {st} → {isl} (旧slug索引purge)", flush=True)
     upd = ",".join(only)
@@ -397,6 +416,18 @@ def main():
              #   古いstockが出続ける(2026-09-06 特装版コーナーに削除済みの巻が残っていた)。
              "public/data/anniversaries.json", "public/data/deluxe-stock.json",
              "public/data/aizouban-stock.json", "public/data/tokusouban-stock.json"])
+        # ★git add が .git への書込拒否(Permission denied / failed to insert into database = exit 128)で落ちると、
+        #   何もステージされないまま commit が「no changes added」で終わり、反映は「完了」と出る(2026-12-11 日次で実踏:
+        #   続巻81頁が未commitのまま残った)。ignored混在の exit 1 は従来どおり続行し、128 だけ1回やり直して、だめなら止める。
+        if run(["git", "diff", "--cached", "--quiet"]) == 0 and run(["git", "diff", "--quiet", "--", *seed_paths, "data/manga-list-index.json"]) != 0:
+            import time as _t
+            _t.sleep(3)
+            run(["git", "add", *seed_paths, ".preview-data", "data/manga-list-index.json", "data/manga-catch-index.json",
+                 "data/manga-alt-index.json", "data/manga-list-head.json", "data/tameshiyomi-map.json"])
+            if run(["git", "diff", "--cached", "--quiet"]) == 0:
+                print("★git add が何もステージできなかった(.git への書込拒否など)= commit せずに止める。"
+                      "git status を見て手で add/commit する", file=sys.stderr)
+                sys.exit(7)
         run(["git", "commit", "-q", "-m", a.msg])
         if a.push:
             run(["git", "push"])

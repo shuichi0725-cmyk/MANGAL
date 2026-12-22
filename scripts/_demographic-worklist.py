@@ -24,7 +24,9 @@ kind(調査の種類):
     ★NDL は連載誌を持たない(magazine-evidence/README)= 裏付けに使わない。
 
 使い方: python scripts/_demographic-worklist.py            (一覧を作るだけ。週次 step1 が毎週回す)
-      python scripts/_demographic-worklist.py --seed-a   (★ユーザGO後: 確かさAを seed realign へ追記)
+      python scripts/_demographic-worklist.py --seed-a   (確かさAを seed realign へ追記・上限なし)
+      python scripts/_demographic-worklist.py --seed-a --auto (★週次 step1 が毎週これを回す=自動適用・300頁超は書かない)
+  ★人が裁定した頁(例: 少年誌連載なので少年のまま)は realign に値を書いておく = 一覧に二度と出ない(②・2026-12-15)
 結果を seed へ書くのは別工程(imprint-demographic.yml の realign へ、ユーザ裁定の後)。
 """
 import glob
@@ -212,20 +214,30 @@ def main():
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     print(f"→ {OUT_TSV.relative_to(ROOT)} ({len(rows)} 行)")
     a_new = [r for r in rows if r[1] == "A" and r[0] in ("conflict", "empty") and r[6] in JA_KEY]
-    print(f"確かさA(食い違い+空)= {len(a_new)} 頁" + ("  → 適用は ユーザGO後に --seed-a → 反映して" if a_new else ""))
+    print(f"確かさA(食い違い+空)= {len(a_new)} 頁" + ("  → 週次は --seed-a --auto で自動適用(手動なら --seed-a → 反映して)" if a_new else ""))
     return a_new
 
 
 JA_KEY = {v: k for k, v in LABEL_JA.items()}
+AUTO_MAX = 300  # 週次の自動適用の上限(11/27以降の実績 24/7/11頁。超えたら根拠側の異常を疑い人が見る)
 
 
-def seed_a(a_rows):
-    """確かさA の頁を imprint-demographic.yml の realign へ追記(+changelog)。 ★ユーザGOの後だけ使う。
+def seed_a(a_rows, auto=False):
+    """確かさA の頁を imprint-demographic.yml の realign へ追記(+changelog)。
+    ★2026-12-15 ユーザ裁定「①お願い」: 週次 step1 が --seed-a --auto で毎週自動適用する(GO待ちをやめた)。
+      --auto は AUTO_MAX 頁を超えたら書かない(安全弁)。手動の --seed-a は上限なし。
     追記した stem を .cache/demographic-seed-a.txt に書く(= _reflect-targeted.py --only に渡す)。"""
     import shutil
     from datetime import date
+    out = ROOT / ".cache" / "demographic-seed-a.txt"
+    out.write_text("", encoding="utf-8")  # ★毎回空にしてから書く(前回分を週次が再生成しないように)
     if not a_rows:
         print("確かさA の新規なし = 何もしない")
+        return
+    if auto and len(a_rows) > AUTO_MAX:
+        # ★安全弁: 一度に大量のAは根拠側(連載誌の台帳・レーベル表)の変化か異常。自動では書かず人に見せる
+        print(f"★確かさA {len(a_rows)} 頁 > 自動の上限 {AUTO_MAX} = 自動適用しない。"
+              f"中身を見て python scripts/_demographic-worklist.py --seed-a(上限なし)→ 反映して")
         return
     seed = ROOT / "data" / "seeds" / "imprint-demographic.yml"
     today = date.today().isoformat()
@@ -241,7 +253,7 @@ def seed_a(a_rows):
                                 "evidence": r[7], "revert": "imprint-demographic.yml の realign から外して反映"},
                                ensure_ascii=False) + "\n")
     out = ROOT / ".cache" / "demographic-seed-a.txt"
-    out.write_text("\n".join(r[2] for r in a_rows) + "\n", encoding="utf-8")
+    out.write_text("\n".join(r[2] for r in a_rows) + "\n", encoding="utf-8", newline="\n")  # ★CRLFだと stem に \r が付く
     print(f"realign へ {len(a_rows)} 頁追記 → 反映対象 {out.relative_to(ROOT)}"
           f"(多い時は400頁ずつ _reflect-targeted.py --only)")
 
@@ -249,4 +261,4 @@ def seed_a(a_rows):
 if __name__ == "__main__":
     a = main()
     if "--seed-a" in sys.argv[1:]:
-        seed_a(a)
+        seed_a(a, auto="--auto" in sys.argv[1:])
