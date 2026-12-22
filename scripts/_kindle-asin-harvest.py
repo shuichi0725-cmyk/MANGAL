@@ -314,7 +314,40 @@ _BAD = re.compile(r"分冊|単話|話売り|連載版|第\d+話|特装|限定版
 _UEGE = {"上": "U", "前編": "U", "前": "U", "中": "M", "下": "S", "後編": "S", "後": "S"}
 
 
+_PAREN_TAIL = re.compile(r"\s*\((?!\d+\)$)[^()]*\)\s*$")
+_MID_VOL = (re.compile(r"^(.+?)\s*\((\d{1,3})\)\s*\D.*$"),
+            re.compile(r"^(.+?)\s*第?(\d{1,3})巻?\s*[~〜:：―—].*$"),
+            re.compile(r"^(.+?)\s+第?(\d{1,3})巻?\s+\D.*$"))
+
+
 def vol_of(t):
+    """Kindle題 → (本体題, 巻番号)。 _vol_strict で番号が読めない時だけ ゆるい読み方(_vol_loose)を使う。"""
+    b, n = _vol_strict(t)
+    return (b, n) if n is not None else _vol_loose(t, b)
+
+
+def _vol_loose(t, base):
+    """★2026-12-22 「なし」の約半分がここだった(抜き取り 新しい24頁中 約12頁)。 読めなかった形:
+    ①レーベル名に「コミックス」が無い =「野湯ガール(1) (やわらかスピリッツ)」「想幻の都 1巻 (HARTA COMIX)」
+    ②番号の後ろに副題や題の繰り返し =「黒鳶の聖者 1 ~追放された…~」「モブサイコ100(7) モブサイコ100」
+    ★ここで読んだ物は match_author が 発売日±62日の時だけ採る(ずれる物は見直し why=loose)。"""
+    x = re.sub(r"[【\[][^】\]]*[】\]]", "", unicodedata.normalize("NFKC", t)).strip()
+    for _ in range(3):
+        y = _PAREN_TAIL.sub("", x).strip()
+        if y == x or not y:
+            break
+        x = y
+        b, n = _vol_strict(x)
+        if n is not None:
+            return b, n
+    for rx in _MID_VOL:
+        m = rx.match(x)
+        if m:
+            return m.group(1).strip(), int(m.group(2))
+    return (x or base), None
+
+
+def _vol_strict(t):
     """Kindle題 → (本体題, 巻番号 or None or "U"/"M"/"S"=上中下)。
     ★2026-11-21 「完全版 紳士協定を結ぼう! 上【電子特典付き】」を読めなかった → 【…】[…]を外し、上中下/前後編を読む。"""
     t = unicodedata.normalize("NFKC", t)
@@ -349,7 +382,7 @@ def match_author(pages, items):
         if _BAD.search(it["title"]):
             continue
         base, n = vol_of(it["title"])
-        kin.append({**it, "base": norm(base), "n": n, "color": "カラー" in it["title"],
+        kin.append({**it, "base": norm(base), "n": n, "loose": _vol_strict(it["title"]) != (base, n), "color": "カラー" in it["title"],
                     "colored": _is_color_ed(it["title"]), "notmanga": _not_manga(it.get("nodes")),
                     "au": [norm(a) for a in it.get("authors") or [] if a]})
     # 上中下 → 番号(同じ本体題に「中」があれば 下=3、無ければ 下=2)
@@ -372,8 +405,12 @@ def match_author(pages, items):
                 # ★作者は空白・中黒を抜いて照合(Amazon「こうじま 奈月」⇔ サイト「こうじま奈月」 2026-11-21)
                 if pa and k["au"] and not any(pa in a or a in pa for a in k["au"]):
                     continue
+                loose = k["loose"]
                 if k["n"] is None and k["base"] != nt:  # 巻番号なしのKindle題は題が完全一致の時だけ
-                    continue
+                    # ★12/22 例外 = 1冊だけの頁で「題+副題」・作者も一致(お多福来い来い~てんてんの落語案内~)。 日付が合う時だけ採る
+                    if not (single and k["base"].startswith(nt) and pa and k["au"]):
+                        continue
+                    loose = True
                 # ★2026-12-20 題の位置: exact / suffix(後ろに副題=「響〜小説家になる方法〜」) / prefix(前置き=新〜・もっと〜・〇〇全集) / infix
                 pos = ("exact" if k["base"] == nt else "suffix" if k["base"].startswith(nt)
                        else "prefix" if k["base"].endswith(nt) else "infix")
@@ -394,6 +431,8 @@ def match_author(pages, items):
                     note = "not_manga"
                 elif k["colored"] and not _is_color_ed(str(pg.get("label") or "") + " " + str(pg.get("title") or "")):
                     note = "color"
+                elif loose and tier:
+                    note = "loose"
                 elif pos == "infix":
                     note = "infix"
                 elif pos == "prefix" and tier:
@@ -993,6 +1032,8 @@ _VOL_KIND = "kindle-search-kw-vol"                   # rejudge は kindle-search
 def gap_targets(order_seed):
     """取り直す価値のある巻を選ぶ(API は呼ばない)。 candidates-v2.jsonl の「なし」のうち
     capped = 検索が100件(10頁)で打ち切られた頁の巻 / mid = 前後の巻は採れているのに抜けた巻 / released = 照会した後に発売された巻
+    edge = 同じ版の別の巻は採れているのに、端(1巻側/最新側)だけ抜けた巻(2026-12-22 追加。 巻番号つきでは未照会だった)
+    retry = 巻番号つきで一度引いて出なかった巻(前後の巻は採れている)を、作者名を外した別の言い方で1回だけ引き直す(form=2)
     + new_page = まだ一度も照会していない頁。 発売前の巻は入れない(発売後に打ち直せば released で入る)。"""
     import gzip, glob
     if not os.path.exists(CAND2):
@@ -1020,6 +1061,13 @@ def gap_targets(order_seed):
         if r["src"] in live:
             by[(r["src"], r["edition"])].append(r)
     units = {}
+    # 巻番号つきで実際に引いて出なかった巻(gave_up=引いていない は含めない)
+    asked = set()
+    if os.path.exists(GAP_LOG):
+        for ln in open(GAP_LOG, encoding="utf-8"):
+            g = json.loads(ln)
+            if g["mode"] == "vol" and g["result"] == "none":
+                asked.add(f"{g['src']}|{g['number']}")
     for (src, _), vs in by.items():
         tk = [v["number"] for v in vs if v["verdict"] == "take"]
         for v in vs:
@@ -1032,10 +1080,17 @@ def gap_targets(order_seed):
                 ty = "mid"
             elif q and len(od) >= 7 and (od > q if len(od) >= 10 else od >= q[:7]):
                 ty = "released"
+            elif tk:
+                ty = "edge"
             else:
                 continue
             k = f"{src}|{int(v['number'])}" + (f"|{od}" if ty == "released" else "")
-            units.setdefault((src, int(v["number"])), {"key": k, "src": src, "mode": "vol", "number": int(v["number"]), "type": ty})
+            u = {"key": k, "src": src, "mode": "vol", "number": int(v["number"]), "type": ty}
+            if ty == "edge":  # 12/22 の試し=作者つきで出なかった4巻が、作者を外した form=2 では4巻とも出た → 端は最初から form=2
+                u.update(key=f"{src}|{int(v['number'])}|f2", form=2)
+            if tk and f"{src}|{int(v['number'])}" in asked:  # 一度引いた巻 = 言い方を変えて1回だけ(済みなら _gap_left が外す)
+                u.update(key=f"{src}|{int(v['number'])}|f2", type="retry", form=2)
+            units.setdefault((src, int(v["number"])), u)
     done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
     out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
     out += list(units.values())
@@ -1061,9 +1116,10 @@ def _gap_left():
     return tg, [u for u in tg if u["key"] not in dn]
 
 
-def search_vol(pi, number):
-    """題+巻番号+作者 の keywords 検索を1回。"""
-    q = " ".join(x for x in (re.sub(r"[!！?？]+", " ", pi["title"]).strip(), str(number), pi["author"]) if x)
+def search_vol(pi, number, form=1):
+    """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし)。"""
+    t = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+    q = f"{t}（{number}）" if form == 2 else " ".join(x for x in (t, str(number), pi["author"]) if x)
     req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": 1, "resources": FULL}
     st, resp = call("searchItems", req)
     save_raw(_VOL_KIND, req, st, resp, pi["src"])
@@ -1145,7 +1201,7 @@ def harvest_gap(max_calls):
                 if stop_now():
                     halted = True
                     break
-                items = search_vol(pi, u["number"])
+                items = search_vol(pi, u["number"], u.get("form", 1))
                 tried += 1
                 related = related or any(nt and nt in norm(vol_of(b["title"])[0]) and
                                          (not pa or any(pa in norm(a) or norm(a) in pa for a in b["authors"] if a)) for b in items)
