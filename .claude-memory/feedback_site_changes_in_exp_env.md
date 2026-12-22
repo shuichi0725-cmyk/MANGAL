@@ -12,3 +12,7 @@ metadata:
 
 
 **作業フォルダの準備(12/12実踏)**: exp worktree には node_modules が無い → `MANGAL/node_modules` へのジャンクションを張って使う(gitignore済み)。eslint は入っていないので lint は回せない(typecheck・ビルドで代替)。
+
+**★2026-12-22 node_modules は実験側専用に変更(上の「ジャンクションで使う」は廃止)**: ジャンクションのまま npm install すると作業フォルダ(日次・週次で使用中)の依存まで変わるため、リンクを外して実体を置いた。exp/site は next 15.5.31 / fast-xml-parser 4.5.7(70bdd0fb78)。「テスト環境に移して」で合流したら**作業フォルダ側の node_modules も差し替えが要る**(合流だけでは旧 next のまま週次ビルドになる)。
+★このPCでは素の `npm install` / `npm ci` が better-sqlite3 の組み立てで落ちる(Visual Studio 無し)。`--ignore-scripts` を付け、別フォルダで組み立ててから差し替える。better_sqlite3.node・wrangler dev(workerd)は 12/22 時点で起動できない(前者は Windows のアプリ制御が遮断・後者は spawn UNKNOWN=原因未確認)。
+★ビルドと tsc を同時に流すと .next/types の作り直しで tsc が偽の失敗になる=tsc は単独で。
