@@ -673,7 +673,42 @@ def judge_page(pi, items):
         for o in out:
             if o["edition"] != ed and o["verdict"] == "take" and o["kindle_asin"] in aset and o["grade"] != "A":
                 o["verdict"], o["why"] = "review", "date_edition_other"
+    # ★2026-12-22 最終チェックの4型(ユーザGO「1だけ進めて」)= 違う巻を開かせない側に倒して見直しへ。
+    #   episode      = 雑誌掲載版/プチキス等の話売り・分冊(A でも外す)
+    #   other_ed_date= B で、Kindle の日付が別の版の同じ巻に ±62日で合う(クロカン文庫版型)
+    #   older_source = B で、Kindle の日付が 2010年より前かつ紙より2年以上早い(古い版が元= 巨人の星KCスペシャル型)
+    #   kindle_more  = B で、Kindle の方がその版より巻が多い(冊数の違う版・話売りの連番)。 同じ版に日付一致(A)が在れば触らない
+    n_max = defaultdict(int)
+    for it in items:
+        if _BAD.search(it.get("title") or ""):
+            continue
+        b, n = vol_of(it.get("title") or "")
+        if isinstance(n, int) and n < 1000:
+            n_max[norm(b)] = max(n_max[norm(b)], n)
+    for ed, vs in by_ed.items():
+        has_a = any(o["verdict"] == "take" and o["grade"] == "A" for o in vs)
+        b_take = [o for o in vs if o["verdict"] == "take" and o["grade"] == "B"]
+        more = max((n_max.get(norm(vol_of(o["kindle_title"])[0]), 0) for o in b_take), default=0) > max(o["number"] for o in vs)
+        for o in vs:
+            if o["verdict"] != "take":
+                continue
+            if _EPISODE.search(o["kindle_title"]):
+                o["verdict"], o["why"] = "review", "episode"
+                continue
+            if o["grade"] != "B":
+                continue
+            kd, od = o["kindle_date"] or "", o["our_date"] or ""
+            if kd and any(x["edition"] != ed and x["number"] == o["number"] and x["our_date"]
+                          and (days(x["our_date"], kd) if days(x["our_date"], kd) is not None else 999) <= 62 for x in out):
+                o["verdict"], o["why"] = "review", "other_ed_date"
+            elif kd and od and kd[:4] < "2010" and int(od[:4]) - int(kd[:4]) >= 2:
+                o["verdict"], o["why"] = "review", "older_source"
+            elif more and not has_a:
+                o["verdict"], o["why"] = "review", "kindle_more"
     return out
+
+
+_EPISODE = re.compile(r"雑誌掲載版|プチキス|プチララ|【短編】")
 
 
 def search_kindle(pi, with_author, kw=False):
