@@ -4,20 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import CoverImage from "./CoverImage";
 import MarqueeTitle from "./MarqueeTitle";
+import { groupPicks, type MonthPick } from "@/lib/monthPicks";
 import { useMangaIndex } from "@/lib/useMangaIndex";
 
 const SHOW = 12;
-/** ★2026-12-20 案C(ページめくり): 4列×2段=8冊ずつ ‹ › でめくる。コーナーの高さが日によって変わらない */
+/** ★2026-12-20 案C(ページめくり): 4列×2段=8枚ずつ ‹ › でめくる。コーナーの高さが日によって変わらない */
 const PER = 8;
-
-export type MonthPick = {
-  slug: string;
-  title: string;
-  authors: string;
-  number: number | null; // 当月に出る巻番号(リンクの #v フォーカス用)
-  sub: string; // 「3巻・7/18発売」等の表示文字列(server側で組立済)
-  cover: string | null;
-};
 
 /** /shinkan/{ym}.json の行 = [slug, vol, title, cover, isbn13, authors, publisher, imprint] */
 type ShinkanItem = [string, number | null, string, string | null, string | null, string, string, string];
@@ -44,8 +36,9 @@ function shuffle<T>(a: T[]): T[] {
  *  死リンク防止: 一覧索引に居るslugだけ表示(preview=subsetでも安全)。
  *  リンクは #v<巻番号> 付き=作品ページで当月巻(最新刊)にフォーカス。 */
 export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
-  const [picks, setPicks] = useState<MonthPick[]>(pool.slice(0, SHOW));
+  const [picks, setPicks] = useState<MonthPick[]>(() => groupPicks(pool.slice(0, SHOW)));
   const [dayLabel, setDayLabel] = useState<string | null>(null);
+  const [books, setBooks] = useState(0); // その日に出る冊数(札は作品ごとにまとめるので枚数とは違う)
   const [page, setPage] = useState(0);
   const index = useMangaIndex();
 
@@ -79,25 +72,27 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
         // 索引guardで全滅(=preview subset等)の時だけguard無しで再選定(本番はguard付きで確定)
         const hit = pick(true) ?? pick(false);
         if (!hit) {
-          setPicks(shuffle(pool.slice()).slice(0, SHOW));
+          setPicks(groupPicks(shuffle(pool.slice()).slice(0, SHOW)));
           return;
         }
         const label = `${Number(ym.slice(5))}/${hit.n}発売`;
         setDayLabel(hit.n === day ? `きょう ${label}` : label);
+        setBooks(hit.items.length);
         setPicks(
+          // ★2026-12-22: 同じ作品の複数巻は1枚に・文字だけの仮書影は後ろへ(lib/monthPicks.ts)。
+          //   旧 = 作品名を key にしたまま同作の札が複数並び、めくると前の札が消えずに残っていた(8冊のはずが10冊)。
           // ★2026-12-15 ユーザ指示: 発売日の分は**全部**出す(旧 = ランダム12冊)。★2026-12-20 案C=8冊ずつページめくり(横スクロールをやめた)
-          shuffle(hit.items.slice()).map((it) => ({
+          groupPicks(shuffle(hit.items.slice()).map((it) => ({
             slug: it[0],
             title: it[2],
             authors: it[5] ?? "",
             number: it[1],
-            sub: `${it[1] ? `${it[1]}巻` : "新刊"}・${label}`,
             cover: it[3],
-          })),
+          }))),
         );
       })
       .catch(() => {
-        if (!dead) setPicks(shuffle(pool.slice()).slice(0, SHOW));
+        if (!dead) setPicks(groupPicks(shuffle(pool.slice()).slice(0, SHOW)));
       });
     return () => {
       dead = true;
@@ -117,7 +112,7 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
     <>
       {dayLabel && (
         <p className="mt-1 text-[11px] font-bold text-[var(--color-accent)]">
-          🗓 {dayLabel}の新刊 {picks.length}冊
+          🗓 {dayLabel}の新刊 {books}冊
         </p>
       )}
       <ul className="mt-2.5 grid grid-cols-4 gap-x-2.5 gap-y-3">
@@ -137,7 +132,7 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
                 )}
                 {/* ★2026-12-20 案2: 巻は書影の右下に重ねる(発売日は見出しにあるのでカードには出さない) */}
                 <span className="absolute bottom-[3px] right-[3px] rounded-[3px] border border-[var(--color-accent)]/50 bg-black/80 px-[5px] py-px text-[10px] font-extrabold leading-tight text-[var(--color-accent)]">
-                  {r.number ? `${r.number}巻` : "新刊"}
+                  {r.vols ?? "新刊"}
                 </span>
               </div>
               <MarqueeTitle text={r.title} className="mt-1 text-[12px] leading-snug text-ink/85 group-hover:text-[var(--color-accent)]" />
@@ -157,7 +152,7 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
         <div className="mt-2.5 flex items-center justify-center gap-4">
           <button
             type="button"
-            aria-label="前の8冊"
+            aria-label="前のページ"
             onClick={() => setPage((cur - 1 + pages) % pages)}
             className="spring-press h-8 w-10 rounded border border-[var(--color-line)] text-[16px] font-bold text-ink/80 hover:text-[var(--color-accent)]"
           >
@@ -168,7 +163,7 @@ export default function MonthReleasesClient({ pool }: { pool: MonthPick[] }) {
           </span>
           <button
             type="button"
-            aria-label="次の8冊"
+            aria-label="次のページ"
             onClick={() => setPage((cur + 1) % pages)}
             className="spring-press h-8 w-10 rounded border border-[var(--color-line)] text-[16px] font-bold text-ink/80 hover:text-[var(--color-accent)]"
           >

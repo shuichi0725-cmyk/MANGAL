@@ -5,7 +5,7 @@ import { AizoubanCorner, TokusoubanCorner } from "@/components/EditionCorners";
 import DestinyPickMock from "@/components/DestinyPickMock";
 import MonthReleasesClient from "@/components/MonthReleasesClient";
 import FilterRail from "@/components/FilterRail";
-import { bundle, seeded, volCount, thisMonthReleases, releaseDayLabel } from "@/lib/homeDesign";
+import { bundle, seeded, volCount, thisMonthReleases } from "@/lib/homeDesign";
 import WeekendFeature from "@/components/WeekendFeature";
 import { coverUrl } from "@/lib/schema";
 import { loadAiReviews } from "@/lib/loadData";
@@ -113,7 +113,6 @@ export default function Design12() {
               title: r.m.title,
               authors: (r.m.authors ?? []).map((a) => a.name).join("・"),
               number: r.number,
-              sub: `${r.number ? `${r.number}巻` : "新刊"}${releaseDayLabel(r.date) ? `・${releaseDayLabel(r.date)}` : ""}`,
               cover: r.cover,
             }))}
           />
