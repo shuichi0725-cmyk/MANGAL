@@ -634,10 +634,24 @@ def judge_page(pi, items):
     for o in out:
         if o["verdict"] == "take":
             by[o["kindle_asin"]].append(o)
+    # ★2026-12-22 ゴルゴ13型: 本体(SPコミックス)は185巻以降の25巻が日付一致なのに、偶然1巻だけ日付の合ったコンパクト版が
+    #   「全巻そろい」で本体の分まで取っていた。 日付の合う巻が5巻以上かつ他の版の3倍以上ある版 = 電子の元 → その版を先に。
+    acnt = Counter(o["edition"] for o in out if o["verdict"] == "take" and o["grade"] == "A")
+    top = acnt.most_common(2)
+    main_ed = top[0][0] if top and top[0][1] >= 5 and top[0][1] >= 3 * (top[1][1] if len(top) > 1 else 0) else None
+    if main_ed is not None:
+        # 本体側の B は「全巻そろい」でなくても、同じ題の Kindle が同じ番号で日付一致している続き物なので採る(下の⑫〜⑮は従来どおり通す)
+        dup = {a for a, l in by.items() if any(o["edition"] != main_ed for o in l)}
+        abase = {norm(vol_of(o["kindle_title"])[0]) for o in out if o["edition"] == main_ed and o["verdict"] == "take" and o["grade"] == "A"}
+        for o in out:
+            if (o["edition"] == main_ed and o["grade"] == "B" and o["verdict"] == "review" and not o["why"]
+                    and o["kindle_asin"] in dup and norm(vol_of(o["kindle_title"])[0]) in abase):
+                o["verdict"] = "take"
+                by[o["kindle_asin"]].append(o)
     for lst in by.values():
         if len({o["edition"] for o in lst}) < 2:
             continue
-        lst.sort(key=lambda o: (o["grade"] != "A", o["days"] if isinstance(o["days"], int) else 99999))
+        lst.sort(key=lambda o: (main_ed is not None and o["edition"] != main_ed, o["grade"] != "A", o["days"] if isinstance(o["days"], int) else 99999))
         for o in lst[1:]:
             if o["edition"] != lst[0]["edition"]:
                 o["verdict"], o["why"] = "review", "asin_dup_edition"
@@ -1194,6 +1208,10 @@ def rejudge():
             continue
         kb = norm(vol_of(lst[0]["kindle_title"])[0])
         ex = {o["src"] for o in lst if title_of.get(o["src"]) == kb}
+        # ★2026-12-22 題が完全一致する頁が無い時は、発売日の合う頁(A)が1つだけならその頁(「〜第8部 ジョジョリオン 25」=
+        #   ジョジョリオンの頁はA・ジョジョ本編の頁はB。 以前は両方とも見直しに落ちて、正しい方まで外れていた)
+        if len(ex) != 1:
+            ex = {o["src"] for o in lst if o["grade"] == "A"}
         for o in lst:
             if len(ex) != 1 or o["src"] not in ex:
                 o["verdict"], o["why"] = "review", "cross_page_asin"
