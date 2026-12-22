@@ -298,11 +298,25 @@ def load_pages():
 
 # ---------------- 照合 ----------------
 # ★2026-12-20 異体字(川﨑⇔川崎型で作者照合が外れていた)。 両側に同じく掛ける。
-_ITAIJI = str.maketrans("﨑髙德邊邉濵澤齋齊槇櫻嶋冨黑條眞彌遙", "崎高徳辺辺浜沢斎斉槙桜島富黒条真弥遥")
+_ITAIJI = str.maketrans("﨑髙德邊邉濵澤齋齊槇櫻嶋冨黑條眞彌遙ヶヵ", "崎高徳辺辺浜沢斎斉槙桜島富黒条真弥遥ケカ")
+# ★2026-12-23 題の中のふりがな=「2.5次元の誘惑(リリサ)」「しょせん他人事(ひとごと)ですから」(NDL/MADB の題の書き方)。
+#   Amazon の題には無いので、検索も照合も外れて 205作のうち187作が Kindle 0 だった → 検索語と照合の両方から外す。
+#   版や別の本を表す語のカッコは外さない。
+_RUBY = re.compile(r"(?<=[^\s(（])[(（](?!(?:スペシャル|カラー|フルカラー|モノクロ|ワイド|デラックス|コミック|コミックス|マンガ|まんが|"
+                   r"リメイク|セレクト|アンコール|ノベル|オフィシャルカードゲーム|プチ|ライト|リターンズ)[)）])[ぁ-ゖァ-ヺー・゛゜]+[)）]")
+
+
+_STRIP_RUBY = [False]   # 照合で外すか。 judge_page が「なし」の巻だけ True で見直す
+#   (常に外すと、Kindle の題にもカナが在る「Crying（クライング）フリーマン」型 30巻が逆に外れた)
+
+
+def _no_ruby(s):
+    return _RUBY.sub("", s or "")
+
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKC", s or "").lower().translate(_ITAIJI)
+    s = (_no_ruby if _STRIP_RUBY[0] else str)(unicodedata.normalize("NFKC", s or "")).lower().translate(_ITAIJI)
     s = re.sub(r"【[^】]*】", "", s)  # ★【男女比1:100】型: 両側から同じく外す(Kindle 側だけ外すと題が合わなくなる)
     return re.sub(r"[\s・:：!！?？、。,.\-‐―ー~〜'\"「」『』【】\[\]()（）]", "", s)
 
@@ -650,10 +664,52 @@ def page_info(path):
     if not eds or not d.get("title"):
         return None
     return {"slug": d.get("slug") or os.path.basename(path)[:-4], "src": os.path.basename(path)[:-4],
-            "title": str(d["title"]), "author": au, "eds": eds}
+            "title": str(d["title"]), "author": au, "eds": eds,
+            "authors": [str(a.get("name") or "") for k in ("authors", "original_authors") for a in (d.get(k) or []) if a.get("name")]}
 
 
 def judge_page(pi, items):
+    """_judge_page_au の後、題にふりがなが在る頁(「2.5次元の誘惑(リリサ)」)だけ、「なし」の巻をふりがな抜きで見直す。"""
+    out = _judge_page_au(pi, items)
+    if not _RUBY.search(unicodedata.normalize("NFKC", pi["title"])) or all(o["verdict"] != "none" for o in out):
+        return out
+    _STRIP_RUBY[0] = True
+    try:
+        alt = {(o["edition"], o["number"], o["isbn13"]): o for o in _judge_page_au(pi, items)}
+    finally:
+        _STRIP_RUBY[0] = False
+    used = {o["kindle_asin"] for o in out if o["kindle_asin"]}
+    for i, o in enumerate(out):
+        a = alt.get((o["edition"], o["number"], o["isbn13"]))
+        if o["verdict"] == "none" and a and a["verdict"] != "none" and a["kindle_asin"] not in used:
+            out[i] = a
+    return out
+
+
+def _judge_page_au(pi, items):
+    """_judge_page_one(先頭の著者で照合)+ ★2026-12-23「なし」の巻だけ著者を外してもう一度見る。
+    先頭の著者1人だけと比べていたため、原作/作画の片方だけが Kindle に載る頁・表記ゆれ(内田かおる/内田カヲル)・
+    頁の著者欠け(ヤンキー君と科学ごはん=監修者だけ)で、題+巻+発売日が全部合う 1,387巻/419頁を「なし」にしていた。
+    足すのは 題+巻+日付±62日(A・理由なし)の物だけ:
+      頁の著者の誰か1人が合う → 採る(why=author_alt) / 誰とも合わない → 見直し(why=author・同題の別作が混ざる=Only you 型)"""
+    out = _judge_page_one(pi, items)
+    if not pi["author"] or all(o["verdict"] != "none" for o in out):
+        return out
+    used = {o["kindle_asin"] for o in out if o["verdict"] == "take"}
+    alt = {(o["edition"], o["number"], o["isbn13"]): o for o in _judge_page_one({**pi, "author": ""}, items)
+           if o["verdict"] == "take" and o["grade"] == "A" and o["kindle_asin"] not in used}
+    au_of = {it["asin"]: [norm(a) for a in it.get("authors") or [] if a] for it in items}
+    pa = [x for x in (norm(a) for a in pi.get("authors") or []) if x]
+    for i, o in enumerate(out):
+        a = alt.get((o["edition"], o["number"], o["isbn13"])) if o["verdict"] == "none" else None
+        if a is None:
+            continue
+        hit = any(x in y or y in x for x in pa for y in au_of.get(a["kindle_asin"], []) if y)
+        out[i] = {**a, "verdict": "take" if hit else "review", "why": "author_alt" if hit else "author"}
+    return out
+
+
+def _judge_page_one(pi, items):
     """→ [{isbn13, number, edition, verdict(take/review/none), grade, asin, ...}]"""
     out = []
     for ed in pi["eds"]:
@@ -780,15 +836,15 @@ def search_kindle(pi, with_author, kw=False):
     pa, nt = norm(pi["author"]), norm(pi["title"])
     for page in range(1, 11):
         if kw:
-            q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+            q = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
             if with_author:
                 q = f"{q} {pi['author']}"
             req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
         elif with_author:
-            req = {"title": pi["title"], "author": pi["author"], "searchIndex": "KindleStore", "itemCount": 10,
+            req = {"title": _no_ruby(pi["title"]), "author": pi["author"], "searchIndex": "KindleStore", "itemCount": 10,
                    "itemPage": page, "resources": FULL}
         else:
-            q = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+            q = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
             req = {"title": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
         st, resp = call("searchItems", req)
         save_raw("kindle-search" + ("-kw" if kw else "") + ("" if with_author else "-titleonly"), req, st, resp, pi["src"])
@@ -1103,6 +1159,13 @@ def gap_targets(order_seed):
     done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
     out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
     out += list(units.values())
+    # ruby = 題にふりがなが在り(「2.5次元の誘惑(リリサ)」)まだ1巻も採れていない頁。 検索語からふりがなを外して頁ごと1回だけ引き直す(2026-12-23)
+    any_ok = {s for (s, _), vs in by.items() if any(v["verdict"] != "none" for v in vs)}
+    slug_of = {s: vs[0]["slug"] for (s, _), vs in by.items()}
+    ttl = {r[0]: r[1] for r in json.load(open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))["d"]}
+    out += [{"key": f"{s}|page|ruby", "src": s, "mode": "page", "number": None, "type": "ruby"}
+            for s in sorted({s for s, _ in by} - any_ok)
+            if s in done and _RUBY.search(unicodedata.normalize("NFKC", ttl.get(slug_of[s], "")))]
     pages = sorted({u["src"] for u in out})
     random.Random(order_seed).shuffle(pages)  # ★人気順にしない
     g = defaultdict(list)
@@ -1127,7 +1190,7 @@ def _gap_left():
 
 def search_vol(pi, number, form=1):
     """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし)。"""
-    t = re.sub(r"[!！?？]+", " ", pi["title"]).strip()
+    t = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
     q = f"{t}（{number}）" if form == 2 else " ".join(x for x in (t, str(number), pi["author"]) if x)
     req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": 1, "resources": FULL}
     st, resp = call("searchItems", req)
