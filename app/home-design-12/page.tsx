@@ -89,6 +89,32 @@ export default function Design12() {
 
       <HeroD3 total={manga.length} books={totalBooks} />
 
+      {/* ★探す入口(2026-12-22 ユーザ裁定 = 見本A「ボタン3つ」)。 一番下の4枚はそのまま残す
+          (本棚は上段ナビに在るのでここには置かない)。 */}
+      <nav aria-label="ほかの探し方" className="mt-3 grid grid-cols-3 gap-2 px-4">
+        {([
+          ["一覧表", "/list", "全作品の一覧表", "M4 5h16M4 10h16M4 15h16M4 20h16M9 5v15"],
+          ["ジャンル", "/genre", "ジャンル別の作品一覧", "M4 4h7l9 9-7 7-9-9zM8 8h.01"],
+          ["50音", "/authors", "著者の50音さくいん", null],
+        ] as const).map(([label, href, title, d]) => (
+          <Link
+            key={href}
+            href={href}
+            title={title}
+            className="spring-press flex h-[42px] items-center justify-center gap-[7px] border border-[var(--color-line)] bg-[var(--color-surface)] text-[13px] font-bold text-ink hover:border-[var(--color-accent)]"
+          >
+            {d ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px] shrink-0" style={{ stroke: "var(--color-accent)", fill: "none", strokeWidth: 1.9 }}>
+                <path d={d} />
+              </svg>
+            ) : (
+              <span aria-hidden="true" className="text-[16px] leading-none text-[var(--color-accent)]">あ</span>
+            )}
+            {label}
+          </Link>
+        ))}
+      </nav>
+
       {/* ★カテゴリ8枚(アニメ化/完結/連載中/児童/少年/青年/少女/女性)は撤去(2026-11-26 ユーザ相談→テストで試す)。
           行き先の /browse に同じ並び(CategoryHub)があり、PCは左のFilterRailでも絞れる。スマホで画面の約半分を使っていた。
           戻す時は git log で本コミットを引く。 */}
