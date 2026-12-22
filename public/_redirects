@@ -2,9 +2,14 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/gorugo-13 /manga/golgo-13 301
 /manga/gotobun-no-hanayome /manga/gotoubun-no-hanayome 301
 /manga/hayate-no-gotoku-kanzenban /manga/hayate-no-gotoku 301
+/manga/kochira-katsushikaku-kameari-koen-mae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
+/manga/kochira-katsushikaku-kameari-koenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
+/manga/kochira-katsushikaku-kameari-kouenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/reberu-1-de-idomu-shibari-purei /manga/level-1-de-idomu-shibari-play 301
+/manga/yu-no-hana-tsubame /manga/yu-no-hana-tubame 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -7221,7 +7226,6 @@
 /manga/gorufu-no-hohoemi /manga/golf-no-hohoemi 301
 /manga/gorufu-to-iu-yamai-ni-kiku-kusuri-wa-nai /manga/golf-to-iu-yamai-ni-kiku-kusuri-wa-nai 301
 /manga/gorufu-wa-mentaru /manga/golf-wa-mental 301
-/manga/gorugo-13 /manga/golgo-13 301
 /manga/gorugo-13-supinofu-shiriizu /manga/golgo-13-supinofu-series 301
 /manga/gorugo-sanchi /manga/golgo-san 301
 /manga/goryo-toshi-oki-den /manga/goryou-toushi-ooki-den 301
@@ -13315,9 +13319,6 @@
 /manga/kochikame-senryobako /manga/kochikame-senryoubako 301
 /manga/kochira-ai-oto-seyo /manga/kochira-ai-outou-seyo 301
 /manga/kochira-kara-iremashoka-are-o /manga/kochira-kara-iremashouka-are-o 301
-/manga/kochira-katsushikaku-kameari-koen-mae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
-/manga/kochira-katsushikaku-kameari-koenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
-/manga/kochira-katsushikaku-kameari-kouenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/kochira-kofuku-anshin-iinkai-desu /manga/kochira-koufuku-anshin-iinkai-desu 301
 /manga/kochira-kokyu-hikage-no-uranai-beya /manga/kochira-koukyuu-hikage-no-uranai-beya 301
 /manga/kochira-ninjo-minseika /manga/kochira-ninjou-minseika 301
@@ -30506,7 +30507,6 @@
 /manga/yu-hevun-keibi-burakku /manga/yuu-heaven-keibi-black 301
 /manga/yu-m-ee-mikakunin-sogo-kakutogi /manga/yuu-m-ee-mikakunin-sougou-kakutougi 301
 /manga/yu-mo-kekkon-akirametara /manga/yuu-mou-kekkon-akirametara 301
-/manga/yu-no-hana-tsubame /manga/yu-no-hana-tubame 301
 /manga/yu-shibusugi-gijutsu-seisakujo /manga/yuu-shibusugi-gijutsu-seisakujo 301
 /manga/yu-shiina-hyakkaten /manga/yuu-shiina-hyakkaten 301
 /manga/yu-tan /manga/yuu-tan 301
