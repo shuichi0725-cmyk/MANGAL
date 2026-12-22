@@ -147,6 +147,7 @@
 - [⏳OTOMO全集=全巻発売後に一括(11/24裁定)](otomo_complete_works_pending.md)
 - [⏳三世代/今週ストック](sansedai_featured_stock_state.md)
 - [⏳オーフェン見直し](oofen_franchise_state.md)
+- [⏳著者欄に「企画」「K」=57頁の是正案・版の重複8頁・鵺の後編(12/22 案まで・Go待ち)](author_role_splits_pending.md)
 ## 厳守(★・他分野から)
 - [★月次=_monthly-distill](monthly_distill_orchestrator.md)
 - [★クラスタ単位=シリーズ](clustering_unit_is_series.md)
