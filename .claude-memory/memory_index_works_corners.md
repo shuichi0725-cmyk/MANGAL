@@ -28,3 +28,4 @@ metadata:
 - [アンゴルモア=続編の博多編が同じ版に同番号で同居→分離](angolmois_hakata_split.md)
 - [⏳羅針盤の隠し要素v1(近さにだけ使う・番号だけのファイル)](compass_hidden_elements.md)
 - [使い方ページ/guide=写真はUI変更で古くなる](usage_guide_page.md)
+- [ホームの「今日の一冊」3枠はまとめない(意図した配置)](feedback_home_daily_picks_stay_separate.md)
