@@ -101,7 +101,7 @@
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式・12/12 DATA週で名前の安定を確認・⏳CODE週で効き目確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
 ## 未完(⏳・他分野から)
-- [⏳Kindle(12/22夜: 906巻+10,946巻は反映済・⏳見直し131巻はGO済=穴埋め後に_kindle-asin-review-apply.py・⏳穴埋め2回目1,908件=ユーザがSonnetに「Kindle穴埋めして」→Opusが見直し)](kindle_harvest_round1_audit.md)
+- [⏳Kindle(12/22夜: 906巻+10,946巻は反映済・⏳見直し131巻はGO済=_kindle-asin-review-apply.py・穴埋め2回目は12/23完了⏳186巻の適用はOpus見直し+GO)](kindle_harvest_round1_audit.md)
 - [⏳月次1.2.23の残り(保留は0に・slug付け直し1,043頁の裁定待ち・チング役割/ころから3作)](distill_2026_12_1223.md)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
