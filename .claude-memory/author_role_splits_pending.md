@@ -13,3 +13,6 @@ metadata:
 ## 2026-12-22 ユーザ「両方はい」= seed は適用済み・頁への反映だけ残り
 - 著者57頁(author-overrides)・版の重複8頁・鵺3巻(種4)・掲載外3頁(z-mazinger=イタリア語版 / rozen-maiden-entr-acte / yosshii-story-4-koma…=アンソロジー)。退避 `.cache/percase-20261222-bak/`。
 - 反映(Kindle131巻+Web材料2,428頁と1回で): `--only-file` に `.cache/wm1222/reflect-percase.txt`(66頁)も合わせる・`--drop z-mazinger,rozen-maiden-entr-acte,yosshii-story-4-koma-gyagu-battle-nikoniko-hen`。反映後に著者のヨミと、各頁の版タブを確かめる。
+
+**12/23 反映済**(本番は次の週次)。★author-overrides.json は `author-reparse-2026.json`(55頁)と `preorder-pages/*.yml` に**後勝ちされる**=直しても効かない(王家の紋章・退役魔法騎士で実踏)。著者を直したら反映後に頁の著者を必ず照合する。role=writer は頁では original_authors に出る(正常)。
+⏳未調査: 予約頁の著者に1文字 = jinsei-gyakuten-uwaki…ichi『D』/ konna-hazu-ja-nakatta『D』/ ore-no-ai-o-yome『0』。退役魔法騎士の題ヨミ末尾に「イチ」(巻番号)が混入。
