@@ -127,7 +127,7 @@
 - [Sonnetでキャッチ+詳細v2(全6,030作流し終え・9801〜9827適用・頁反映は週次)](catch_sonnet_tool_state.md)
 - [⏳ジャンル品質改善](genre_quality_improvement.md)
 - [⏳ジャンル・要素の全件見直し](element_review_queue_state.md)
-- [⏳長期連載の要素=Web収集の試し](long_series_web_harvest_trial.md)
+- [⏳Web材料=13,338作 全部付与済12/22・頁への反映はKindle131巻と一緒に](long_series_web_harvest_trial.md)
 - [⏳外部エンリッチ(Wiki+魚・12/17 r3+r4で4巻層まで一巡=書いた265/保留350・次batch 9490・境界と成人疑いは裁定待ち)](external_enrich_state.md)
 - [⏳エンリッチ7k再開](enrich_7k_resume_state.md)
 - [⏳本文頁の書影を縦横比で](cover_sample_page_aspect_todo.md)
