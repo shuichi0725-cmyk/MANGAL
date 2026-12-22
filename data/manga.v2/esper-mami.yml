@@ -196,46 +196,55 @@ editions:
     isbn13: '9784091423153'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3153/9784091423153_1_13.jpg?_ex=300x300
     release_date: '2017-02-28'
+    kindle_asin: B06X191J7Q
   - number: 2
     asin: null
     isbn13: '9784091423160'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3160/9784091423160_1_13.jpg?_ex=300x300
     release_date: '2017-02-28'
+    kindle_asin: B06X3VPJ5G
   - number: 3
     asin: null
     isbn13: '9784091423177'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3177/9784091423177_1_13.jpg?_ex=300x300
     release_date: '2017-03-28'
+    kindle_asin: B06X8ZQC4L
   - number: 4
     asin: null
     isbn13: '9784091423184'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3184/9784091423184_1_13.jpg?_ex=300x300
     release_date: '2017-04-28'
+    kindle_asin: B06X191LQD
   - number: 5
     asin: null
     isbn13: '9784091423191'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3191/9784091423191_1_13.jpg?_ex=300x300
     release_date: '2017-05-26'
+    kindle_asin: B06WLL47LY
   - number: 6
     asin: null
     isbn13: '9784091423207'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3207/9784091423207_1_13.jpg?_ex=300x300
     release_date: '2017-06-28'
+    kindle_asin: B06WP5C4SQ
   - number: 7
     asin: null
     isbn13: '9784091423238'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3238/9784091423238_1_13.jpg?_ex=300x300
     release_date: '2017-07-28'
+    kindle_asin: B06VVHG1LC
   - number: 8
     asin: null
     isbn13: '9784091423245'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3245/9784091423245_1_13.jpg?_ex=300x300
     release_date: '2017-08-28'
+    kindle_asin: B06W2KCKPV
   - number: 9
     asin: null
     isbn13: '9784091423252'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3252/9784091423252_1_13.jpg?_ex=300x300
     release_date: '2017-09-28'
+    kindle_asin: B06VVHG2RQ
 - type: aizoban
   label: 藤子・F・不二雄大全集
   publisher: 小学館
@@ -246,26 +255,31 @@ editions:
     isbn13: '9784091434067'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4067/9784091434067_1_13.jpg?_ex=300x300
     release_date: '2009-08-25'
+    kindle_asin: B09CGR7XLK
   - number: 2
     asin: null
     isbn13: '9784091434128'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4128/9784091434128_1_20.jpg?_ex=300x300
     release_date: 2009-11
+    kindle_asin: B09CGR2FMT
   - number: 3
     asin: null
     isbn13: '9784091434227'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4227/9784091434227.jpg?_ex=300x300
     release_date: '2010-02-25'
+    kindle_asin: B09CGVTYYS
   - number: 4
     asin: null
     isbn13: '9784091434272'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4272/9784091434272_1_21.jpg?_ex=300x300
     release_date: '2010-04-23'
+    kindle_asin: B09CGQVTXP
   - number: 5
     asin: null
     isbn13: '9784091434326'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4326/9784091434326_1_13.jpg?_ex=300x300
     release_date: '2010-06-25'
+    kindle_asin: B09CGRYC4Q
 - type: bunkobon
   label: 小学館コロコロ文庫
   publisher: 小学館
@@ -329,7 +343,7 @@ tags:
 - name: 超能力
   category: AI
   rank: 55
-popularity: 213
+popularity: 232
 work_wikidata_qid: Q1323883
 other_names:
 - lang: en
