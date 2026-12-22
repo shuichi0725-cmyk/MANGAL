@@ -969,6 +969,183 @@ def harvest_kw(max_pages):
 CAND2 = os.path.join(HV, "candidates-v2.jsonl")  # rejudge の出力(生応答から作り直す派生物・毎回上書き)
 
 
+# ---------------- 穴埋め(2026-12-22 新設): 巻番号つきの検索 ----------------
+GAP_TARGETS = os.path.join(HV, "gap-targets.jsonl")  # 1行1件 {key, src, mode(page/vol), number, type}
+GAP_DONE = os.path.join(HV, "gap-done.txt")          # 済んだ key(1行1件)
+GAP_LOG = os.path.join(HV, "gap-results.jsonl")      # 1件ごとの結果(記録用。 正の判定は rejudge)
+_VOL_KIND = "kindle-search-kw-vol"                   # rejudge は kindle-search* を全部読む / kw-targets は kw* を数えない
+
+
+def gap_targets(order_seed):
+    """取り直す価値のある巻を選ぶ(API は呼ばない)。 candidates-v2.jsonl の「なし」のうち
+    capped = 検索が100件(10頁)で打ち切られた頁の巻 / mid = 前後の巻は採れているのに抜けた巻 / released = 照会した後に発売された巻
+    + new_page = まだ一度も照会していない頁。 発売前の巻は入れない(発売後に打ち直せば released で入る)。"""
+    import gzip, glob
+    if not os.path.exists(CAND2):
+        raise SystemExit("candidates-v2.jsonl が無い。先に rejudge を打つ(API は呼ばない)")
+    age = (time.time() - os.path.getmtime(CAND2)) / 86400
+    if age > 3:
+        print(f"★candidates-v2.jsonl が {age:.0f}日前の物。 先に rejudge を打つと正確になる", flush=True)
+    capped, last = set(), {}
+    rx = re.compile(r'"at": "([^"]+)", "kind": "(kindle-search[^"]*)", "slug": "([^"]+)"')
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
+        for ln in gzip.open(f, "rt", encoding="utf-8"):
+            m = rx.search(ln[:400])
+            if not m or m.group(2).startswith(_VOL_KIND) or '"status": 200' not in ln[:3000]:
+                continue
+            at, _, src = m.groups()
+            last[src] = max(last.get(src, ""), at[:10])
+            if '"itemPage": 10,' in ln[:3000] and len(((json.loads(ln).get("resp") or {}).get("searchResult") or {}).get("items") or []) == 10:
+                capped.add(src)
+    today = time.strftime("%Y-%m-%d")
+    d = os.path.join(ROOT, "data", "manga.v2")
+    live = {f[:-4] for f in os.listdir(d) if f.endswith(".yml")}
+    by = defaultdict(list)
+    for ln in open(CAND2, encoding="utf-8"):
+        r = json.loads(ln)
+        if r["src"] in live:
+            by[(r["src"], r["edition"])].append(r)
+    units = {}
+    for (src, _), vs in by.items():
+        tk = [v["number"] for v in vs if v["verdict"] == "take"]
+        for v in vs:
+            od, q = v["our_date"] or "", last.get(src, "")
+            if v["verdict"] != "none" or od[:len(od)] > today[:len(od)]:
+                continue
+            if src in capped:
+                ty = "capped"
+            elif tk and min(tk) < v["number"] < max(tk):
+                ty = "mid"
+            elif q and len(od) >= 7 and (od > q if len(od) >= 10 else od >= q[:7]):
+                ty = "released"
+            else:
+                continue
+            k = f"{src}|{int(v['number'])}" + (f"|{od}" if ty == "released" else "")
+            units.setdefault((src, int(v["number"])), {"key": k, "src": src, "mode": "vol", "number": int(v["number"]), "type": ty})
+    done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
+    out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
+    out += list(units.values())
+    pages = sorted({u["src"] for u in out})
+    random.Random(order_seed).shuffle(pages)  # ★人気順にしない
+    g = defaultdict(list)
+    for u in out:
+        g[u["src"]].append(u)
+    with open(GAP_TARGETS, "w", encoding="utf-8", newline="\n") as fo:
+        for s in pages:
+            for u in sorted(g[s], key=lambda u: u["number"] or 0):
+                fo.write(json.dumps(u, ensure_ascii=False) + "\n")
+    c = Counter(u["type"] for u in out)
+    print(f"穴埋めの対象 {len(out)}件 / {len(pages)}頁 {dict(c)} → {GAP_TARGETS}")
+    print(f"最大 約{len(out) * 12.4 / 3600:.1f}時間(隣の巻が一緒に見つかった分・3回続けて何も出ない頁は飛ばすので、実際はこれより短い)")
+
+
+def _gap_left():
+    if not os.path.exists(GAP_TARGETS):
+        return None, []
+    tg = [json.loads(ln) for ln in open(GAP_TARGETS, encoding="utf-8") if ln.strip()]
+    dn = set(open(GAP_DONE, encoding="utf-8").read().splitlines()) if os.path.exists(GAP_DONE) else set()
+    return tg, [u for u in tg if u["key"] not in dn]
+
+
+def search_vol(pi, number):
+    """題+巻番号+作者 の keywords 検索を1回。"""
+    q = " ".join(x for x in (re.sub(r"[!！?？]+", " ", pi["title"]).strip(), str(number), pi["author"]) if x)
+    req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": 1, "resources": FULL}
+    st, resp = call("searchItems", req)
+    save_raw(_VOL_KIND, req, st, resp, pi["src"])
+    return [_item_brief(x) for x in ((resp.get("searchResult") or {}).get("items") or [])] if st == 200 else []
+
+
+def harvest_gap(max_calls):
+    """gap-targets.jsonl を続きから回す。 間隔・二重起動ガード・STOP札・200以外で即停止は harvest と同じ(call() 経由)。
+    頁の中は 最初→最後→真ん中→残り の順。 応答に入っていた隣の巻は検索せずに済みにする。
+    3回引いて題と作者の合う物が1件も無い頁は、残りの巻を引かない(Kindle版が無い頁に何十回も使わない)。"""
+    if _another_running():
+        raise SystemExit("台帳に5分以内の呼出あり = 別の収穫が走っている。二重起動しない(止めるなら STOP ファイル)")
+    tg, todo = _gap_left()
+    if tg is None:
+        raise SystemExit("gap-targets.jsonl が無い。先に gap-targets を打つ(API は呼ばない)")
+    if os.path.exists(STOPF):
+        os.remove(STOPF)
+    print(f"穴埋め: 対象{len(tg)}件 / 済{len(tg) - len(todo)} / 残{len(todo)} / 直近24時間 {_used_24h()} 単位", flush=True)
+    print(f"照合用の題索引 {_fill_title_index()}題", flush=True)
+    g = defaultdict(list)
+    for u in todo:
+        g[u["src"]].append(u)
+    stat, t0, npage = Counter(), time.time(), 0
+
+    def finish(u, res):
+        with open(GAP_LOG, "a", encoding="utf-8") as fo:
+            fo.write(json.dumps({**u, "result": res, "at": time.strftime("%Y-%m-%d %H:%M:%S")}, ensure_ascii=False) + "\n")
+        with open(GAP_DONE, "a", encoding="utf-8") as fo:
+            fo.write(u["key"] + "\n")
+        stat[res] += 1
+
+    def stop_now():
+        if os.path.exists(STOPF):
+            print(f"[{time.strftime('%H:%M')}] STOP ファイルを見て停止", flush=True)
+            os.remove(STOPF)
+            return True
+        return bool(max_calls) and CALLS["searchItems"] >= max_calls
+
+    halted = False
+    try:
+        for src, us in g.items():
+            if halted or stop_now():
+                break
+            p = os.path.join(ROOT, "data", "manga.v2", src + ".yml")
+            if not os.path.exists(p):
+                continue  # 作り直し中などで一時的に無い = 済みにせず次回へ
+            pi = page_info(p)
+            if pi is None:
+                for u in us:
+                    finish(u, "skip")
+                if any(u["mode"] == "page" for u in us):
+                    with open(DONE, "a", encoding="utf-8") as fo:
+                        fo.write(src + "\n")
+                continue
+            if pi["author"] in ("(unknown)", "unknown", "不明"):
+                pi["author"] = ""
+            pg = [u for u in us if u["mode"] == "page"]
+            if pg:  # 未照会の頁 = 1巡目と同じ2段の検索
+                items = search_kindle(pi, with_author=bool(pi["author"]))
+                if pi["author"] and not any(r["verdict"] != "none" for r in judge_page(pi, items)):
+                    items += search_kindle(pi, with_author=False)
+                hit = any(r["verdict"] != "none" for r in judge_page(pi, items))
+                finish(pg[0], "hit" if hit else "none")
+                with open(DONE, "a", encoding="utf-8") as fo:
+                    fo.write(src + "\n")
+            vs = [u for u in us if u["mode"] == "vol"]
+            order = [vs[0], vs[-1], vs[len(vs) // 2]] + vs if vs else []
+            nt, pa = norm(pi["title"]), norm(pi["author"])
+            seen, got, tried, related = set(), set(), 0, False
+            for u in order:
+                if u["key"] in seen:
+                    continue
+                if u["number"] in got:
+                    finish(u, "hit_neighbor"); seen.add(u["key"])
+                    continue
+                if tried >= 3 and not related:
+                    finish(u, "gave_up"); seen.add(u["key"])
+                    continue
+                if stop_now():
+                    halted = True
+                    break
+                items = search_vol(pi, u["number"])
+                tried += 1
+                related = related or any(nt and nt in norm(vol_of(b["title"])[0]) and
+                                         (not pa or any(pa in norm(a) or norm(a) in pa for a in b["authors"] if a)) for b in items)
+                got |= {int(r["number"]) for r in judge_page(pi, items) if r["kindle_asin"]}
+                finish(u, "hit" if u["number"] in got else "none"); seen.add(u["key"])
+            npage += 1
+            if npage % 25 == 0:
+                print(f"[{time.strftime('%H:%M')}] {npage}/{len(g)}頁 / {dict(stat)} / 呼出{CALLS['searchItems']}"
+                      f" / {(time.time() - t0) / 60:.0f}分 / 24h {_used_24h()}単位", flush=True)
+    except SystemExit as e:
+        print(f"停止: {e}", flush=True)
+    print(f"\n今回 {npage}頁 / {dict(stat)} / 呼出{dict(CALLS)} / 残{len(_gap_left()[1])}件 / 24h {_used_24h()}単位", flush=True)
+
+
 def rejudge():
     """★2026-12-20 API を呼ばずに、 保存した生応答(raw/*.jsonl.gz の全検索)で全頁を判定し直す → candidates-v2.jsonl。
     今の照合(副題の長さ上限なし・別頁題の除外・版の一致・同ASINの版重複・話売り・異体字)で作る。 収穫中でも走らせてよい
@@ -1061,6 +1238,9 @@ def summary():
         tg = open(KW_TARGETS, encoding="utf-8").read().split()
         kd = set(open(KW_DONE, encoding="utf-8").read().split()) if os.path.exists(KW_DONE) else set()
         print(f"keywords 取り直し: 対象 {len(tg)}頁 / 済 {sum(1 for s in tg if s in kd)} / 残 {sum(1 for s in tg if s not in kd)}")
+    gt, gl = _gap_left()
+    if gt is not None:
+        print(f"穴埋め(巻番号つき): 対象 {len(gt)}件 / 済 {len(gt) - len(gl)} / 残 {len(gl)}")
 
 
 # ---------------- 実行 ----------------
@@ -1137,7 +1317,15 @@ def main():
     kt.add_argument("--seed", type=int, default=20261220)
     hk = sub.add_parser("harvest-kw", help="kw-targets の頁を keywords 検索で取り直す(続きから)")
     hk.add_argument("--max-pages", type=int, default=0)
+    gt = sub.add_parser("gap-targets", help="巻番号つきで取り直す巻を選ぶ(API不要)")
+    gt.add_argument("--seed", type=int, default=20261222)
+    hg = sub.add_parser("harvest-gap", help="gap-targets を巻番号つき検索で回す(続きから)")
+    hg.add_argument("--max-calls", type=int, default=0)
     a = ap.parse_args()
+    if a.cmd == "gap-targets":
+        return gap_targets(a.seed)
+    if a.cmd == "harvest-gap":
+        return harvest_gap(a.max_calls)
     if a.cmd == "harvest":
         return harvest(a.seed, a.max_pages, a.kindle_only)
     if a.cmd == "rejudge":

@@ -1,6 +1,6 @@
 ---
 name: kindle-harvest
-description: Kindle収穫して/Kindle収穫続けて/Kindle収穫止めて/Kindle収穫どう?=Amazon Creators APIで全頁の巻のKindle版ASINを集める(電子優先=紙の照会はしない)。12秒/回・24時間の回数上限なし・200以外1回で即停止・二重起動禁止・再開可。集めるだけ(seedに書かない)。Sonnet運転前提
+description: Kindle穴埋めして(巻番号つきの取り直し・2026-12-22新設)/Kindle収穫して/Kindle収穫続けて/Kindle収穫止めて/Kindle収穫どう?=Amazon Creators APIで全頁の巻のKindle版ASINを集める(電子優先=紙の照会はしない)。12秒/回・24時間の回数上限なし・200以外1回で即停止・二重起動禁止・再開可。集めるだけ(seedに書かない)。Sonnet運転前提
 ---
 
 # Kindle収穫 (= 2026-11-23 新設。電子優先)
@@ -10,7 +10,8 @@ description: Kindle収穫して/Kindle収穫続けて/Kindle収穫止めて/Kind
 |---|---|
 | 「Kindle収穫して」「Kindle収穫続けて」 | 手順1→2(続きから回す。どちらも同じ) |
 | 「Kindle収穫止めて」 | 手順3 |
-| 「Kindle収穫どう?」 | 手順1だけ打って数字を報告 |
+| **「Kindle穴埋めして」「Kindle穴埋め続けて」** | 下の「★穴埋め」(続きから回す。どちらも同じ) |
+| 「Kindle収穫どう?」「Kindle穴埋めどう?」 | 手順1だけ打って数字を報告 |
 
 目的: 頁の各巻に Kindle 版の ASIN を付け、Kindle リンクを `/dp/<ASIN>`(ブラウザで開く)にする
 ([[kindle_link_browser_not_app]])。★**集めるだけ**。`data/seeds/kindle-asin.jsonl` への適用・反映は**ユーザGO後に Opus が行う**。
@@ -61,6 +62,25 @@ python scripts/_kindle-asin-harvest.py status
 - 1頁1検索(題+作者の keywords)。結果が10件で題の合う物が続く時だけ次の頁をめくる。目安 約1.2万回 = 約40時間。
 - 結果は `candidates.jsonl` に追記(`"via": "kw"`・同じ巻は後の行が勝つ)。済みは `kw-done.txt`。生応答は kind=`kindle-search-kw`。
 - 12/20 7:40〜の初回分(338頁)は旧い照合で書いた。★12/20 以降の再開は rejudge と同じ照合(起動時に一覧索引から題索引を作る)で書く。それでも**正の判定は下の rejudge の出力**(頁をまたぐ同ASINは rejudge だけが見る・kw 分も生応答から入る)。
+
+## ★穴埋め (= 2026-12-22 追加。巻番号を付けて引く)
+
+1巡目の検索は1頁100件で打ち切るので、長い作品(こち亀・はじめの一歩・クッキングパパ)は100巻あたりで止まっていた。
+「はじめの一歩 101 森川ジョージ」のように巻番号つきで1巻ずつ引く。途中だけ欠けた巻・照会後に発売された巻・未照会の頁も一緒に回す。
+トリガー = 「Kindle穴埋めして」「Kindle穴埋め続けて」。★ユーザがこう言った時だけ始める(言ったらそれが GO)。
+
+```
+# 1. 現在地(最後の行「穴埋め(巻番号つき): 対象/済/残」)
+python scripts/_kindle-asin-harvest.py status
+# 2. 回す(background・続きから。12秒間隔・二重起動ガード・200以外1回で即停止・STOP札は harvest と同じ)
+python scripts/_kindle-asin-harvest.py harvest-gap >> .cache/kindle-asin/harvest/run-gap-$(date +%Y%m%d%H%M).log 2>&1
+# 3. 残0になったら判定し直す(API不要・約4分)。 ここで終わり=seed への適用はしない(Opus + ユーザGO)
+python scripts/_kindle-asin-harvest.py rejudge
+```
+- 対象は作成済み(12/22 = 2,400件/502頁・最大 約8.3時間)。対象を作り直すのは `gap-targets`(API不要・約40秒)。済みは `gap-done.txt` に残るので二度引かない。
+- 発売前の巻は入っていない。後日 rejudge → gap-targets を打ち直すと、その間に発売された巻が入る。
+- 結果の語: hit=見つかった / hit_neighbor=隣の巻の応答に入っていた(検索なし) / none=出なかった / gave_up=3回引いて題と作者の合う物が0件の頁なので残りを引かない。
+- 記録 = `gap-results.jsonl`。正の判定は rejudge の出力。
 
 ## ★判定し直し rejudge (= 2026-12-20 追加・API不要・約3分)
 
