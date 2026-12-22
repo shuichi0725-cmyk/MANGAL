@@ -206,7 +206,7 @@ function ShelvePanel({ slug, editions, maxTotal }: Props) {
   const rest = editions.filter((e) => !mine.some((x) => x.edition === e.label));
 
   return (
-    <div className="mt-3">
+    <div className="share-shelve-part">
       <button
         type="button"
         aria-expanded={open}
@@ -235,7 +235,7 @@ function ShelvePanel({ slug, editions, maxTotal }: Props) {
       {open && (
         <div
           id={panelId}
-          className="shelve-panel mt-2 max-w-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-3 text-[13px]"
+          className="shelve-panel max-w-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-3 text-[13px]"
         >
           {!multi ? (
             // ── 版が1つの作品 = 従来どおり ──

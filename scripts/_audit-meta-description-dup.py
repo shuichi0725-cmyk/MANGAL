@@ -49,12 +49,8 @@ def seo_vol_phrase(m):
         parts.append(f"全{n_vols}巻で完結。" if m.get("status") == "completed" else f"既刊{n_vols}巻・連載中。")
     if latest and latest[0] and len(latest[1]) >= 10:
         y, mo, dy = [int(x) for x in latest[1][:10].split("-")]
-        # 未来日は「発売予定」。監査では今日固定でよい(重複の形は変わらない)
-        import datetime
-        today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
-        verb = "発売予定" if latest[1] > today else "発売"
         label = "最終巻" if m.get("status") == "completed" else "最新刊"
-        parts.append(f"{label}{latest[0]}巻は{y}年{mo}月{dy}日{verb}。")
+        parts.append(f"{label}{latest[0]}巻は{y}年{mo}月{dy}日発売。")
     return "".join(parts), n_vols
 
 
@@ -77,7 +73,24 @@ def master(fname):
     return _MASTERS[fname]
 
 
+# lib/mangaSeo.ts と同じ(2026-12-22: 説明文に原作者を出す)
+_NOT_A_NAME = {"企画", "原作", "原案", "監修", "協力", "脚本", "作画", "漫画"}
+
+
+def originals_of(m):
+    art = {a.get("name") for a in (m.get("authors") or [])}
+    out = []
+    for a in m.get("original_authors") or []:
+        n = a.get("name")
+        if n and n not in art and n not in _NOT_A_NAME and n not in out:
+            out.append(n)
+    return out[:2]
+
+
 def fact_sentence(m, authors):
+    orig = originals_of(m)
+    if orig:
+        authors = "・".join(orig) + "原作" + ("、" + authors if authors else "")
     """page.tsx の seoFactSentence と同じ式。"""
     gn = [master("genres.yml").get(k, k) for k in (m.get("genres") or [])]
     g = "・".join(gn[:2])
@@ -104,7 +117,8 @@ def desc_of(m):
     if n_vols:
         # ★2026-09-11: catch/synopsis が無ければ事実文で埋める(page.tsx の④と同じ)
         body = m.get("catch") or m.get("synopsis") or fact_sentence(m, authors)
-        d = f"{phrase}{body}"[:120]
+        orig = originals_of(m) if (m.get("catch") or m.get("synopsis")) else []
+        d = f"{phrase}{'原作は' + '・'.join(orig) + '。' if orig else ''}{body}"[:120]
         return (d or fallback), bool(m.get("catch") or m.get("synopsis"))
     return fallback, bool(m.get("catch") or m.get("synopsis"))
 

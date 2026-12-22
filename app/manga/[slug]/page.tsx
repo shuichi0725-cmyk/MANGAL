@@ -19,6 +19,7 @@ import { bigCover } from "@/lib/volCovers";
 import { EDITION_LABELS } from "@/lib/edition";
 import { otherNamesView } from "@/lib/otherNames";
 import { workSameAs } from "@/lib/sameAs";
+import { releaseSentence, seoAllAuthors, seoOriginals, seoTitleAuthors } from "@/lib/mangaSeo";
 // ★著者QID(wikidata_qid)が頁の著者/原作者と一致しない頁の一覧(scripts/_audit-author-qid.py が生成・週次step1で焼き直す)。
 //   ここに在る頁は「著者: Wikidata」リンクを出さない(別人・キャラ原案の人を著者と見せない。2026-10-22)。
 import authorQidHide from "@/data/author-qid-hide.json";
@@ -78,14 +79,10 @@ function seoVolPhrase(m: import("@/lib/schema").Manga): { phrase: string; nVols:
   }
   const parts: string[] = [];
   if (nVols) parts.push(m.status === "completed" ? `全${nVols}巻で完結。` : `既刊${nVols}巻・連載中。`);
-  if (latest && latest.n && latest.date.length >= 10) {
-    const [y, mo, dy] = latest.date.split("-").map(Number);
-    // ★2026-09-01 SEO(発売日の意図): 未来日は「発売予定」、完結作は「最終巻」の発売日を出す
-    //   (「作品名 最新刊 発売日」「作品名 最終巻 いつ」のロングテール)。
-    const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    const verb = latest.date > todayJst ? "発売予定" : "発売";
-    const label = m.status === "completed" ? "最終巻" : "最新刊";
-    parts.push(`${label}${latest.n}巻は${y}年${mo}月${dy}日${verb}。`);
+  // ★2026-09-01 SEO(発売日の意図): 完結作は「最終巻」の発売日を出す(「作品名 最終巻 いつ」のロングテール)。
+  if (latest && latest.n) {
+    const s = releaseSentence(m.status === "completed", latest.n, latest.date);
+    if (s) parts.push(s);
   }
   return { phrase: parts.join(""), nVols, latest };
 }
@@ -102,13 +99,15 @@ function seoVolPhrase(m: import("@/lib/schema").Manga): { phrase: string; nVols:
 function seoFactSentence(
   m: import("@/lib/schema").Manga,
   authors: string,
+  originals: string[],
   genreNames: string[],
   publisherName: string | null,
   magazineName: string | null,
 ): string {
   const g = genreNames.slice(0, 2).join("・");
   // ★題名を必ず含める: 同じ著者×ジャンル×出版社×年の作品が固まるため(実測=赤塚不二夫で24頁)。
-  const head = `『${m.title}』は${authors ? `${authors}による` : ""}${g ? `${g}漫画` : "漫画"}。`;
+  const by = `${originals.length ? `${originals.join("・")}原作` : ""}${originals.length && authors ? "、" : ""}${authors}`;
+  const head = `『${m.title}』は${by ? `${by}による` : ""}${g ? `${g}漫画` : "漫画"}。`;
   const tail: string[] = [];
   // ★publisher/magazine は**キー**(shogakukan / big-comic)。必ず masters の表示名に直す
   //   (2026-09-11: 直前の実装がキーを素で出していた)。
@@ -175,7 +174,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // ★title の著者は2名まで(2026-09-14)。アンソロジーで20名以上並び、実測で最長272文字の
   //   title が出ていた。日本語SERPの表示は概ね30〜35文字なので、長い著者列は「表示されない
   //   のに、稼ぎ頭の語(全N巻/発売日)を表示外へ押し出す」だけの純損失。
-  const authorsShort = authorList.length > 2 ? `${authorList.slice(0, 2).join("・")}ほか` : authors;
+  //   ★原作者も出す(2026-12-22。 旧 = 作画だけで、原作者のいる12,015頁で原作者名が無かった)。
+  const authorsShort = seoTitleAuthors(m);
+  const originals = seoOriginals(m).slice(0, 2);
   let title = `${m.title} 全巻一覧・発売日${authorsShort ? ` | ${authorsShort}` : ""}`;
   let desc = (m.catch || m.synopsis ||
     `${m.title}(${authors})の漫画全巻一覧・発売日・ISBN・出版社情報。楽天ブックス等の購入リンクつき。`)
@@ -192,8 +193,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const pubName = data.publishers.find((p) => p.key === m.publisher)?.name ?? null;
     const magName = data.magazines.find((x) => x.key === m.magazine)?.name ?? null;
     const hasText = Boolean(m.catch || m.synopsis);
-    const body = m.catch || m.synopsis || seoFactSentence(m, authors, genreNames, pubName, magName);
-    let d = `${sv.phrase}${body}`;
+    const body = m.catch || m.synopsis || seoFactSentence(m, authors, originals, genreNames, pubName, magName);
+    // ★原作者(2026-12-22): キャッチ・あらすじで始まる頁にも名前を出す(事実文の頁は文の中に入っている)
+    const origPhrase = hasText && originals.length ? `原作は${originals.join("・")}。` : "";
+    let d = `${sv.phrase}${origPhrase}${body}`;
     // ★④: catch を持つ頁で余白が大きい時だけ書誌を足す(catch 無しは事実文に既に入っている)
     if (hasText && d.length < 84) d = `${d}${seoBiblioTail(pubName, magName, m.year_started, m.year_ended)}`;
     if (d.length < SEO_DESC_MIN) d = `${d}${seoExtraFacts(m, sv.nVols)}`;
@@ -335,7 +338,7 @@ export default async function MangaDetailPage({
     name: manga.title,
     url: `https://mangal-db.com/manga/${manga.slug}`,
     ...(cover ? { image: bigCover(cover) ?? cover } : {}),
-    author: (manga.authors ?? []).map((a) => ({ "@type": "Person", name: a.name })),
+    author: seoAllAuthors(manga).map((name) => ({ "@type": "Person", name })),
     ...(workSameAs(manga).length ? { sameAs: workSameAs(manga) } : {}),
     ...(publisher ? { publisher: { "@type": "Organization", name: publisher.name } } : {}),
     ...(manga.year_started ? { startDate: String(manga.year_started) } : {}),
@@ -345,7 +348,7 @@ export default async function MangaDetailPage({
       ? {
           ...(svMain.nVols ? { numberOfItems: svMain.nVols } : {}),
           ...(manga.status === "completed" && manga.year_ended ? { endDate: String(manga.year_ended) } : {}),
-          ...(manga.genres?.length ? { genre: manga.genres } : {}),
+          ...(manga.genres?.length ? { genre: manga.genres.map((k) => data.genres.find((g) => g.key === k)?.name ?? k) } : {}),
           ...((otherNames ? altNames.length : manga.alternative_titles?.en) ? { alternateName: altNames } : {}),
           workExample: (() => {
             const std = manga.editions.find((e) => e.type === "standard") ?? manga.editions[0];
@@ -378,7 +381,7 @@ export default async function MangaDetailPage({
       }
     : null;
 
-  const shareButtons = <ShareButtons title={manga.title} url={`${SITE}/manga/${manga.slug}`} />;
+  const shareButtons = <ShareButtons title={manga.title} url={`${SITE}/manga/${manga.slug}`} className="share-shelve-part" />;
   // ★題名の行。 帯(選んでいる巻の書影の網点)で包む。 帯は副題・読みの行の後ろまで絶対配置で伸ばす。
   //   書影の無い作品は帯を出さず、この行だけ(components/ToneBand.tsx)。
   const titleRow = (
@@ -408,10 +411,8 @@ export default async function MangaDetailPage({
             書影の有無で段組がズレる。書影は巻コーフロー+ライトボックス拡大が担う) */}
         <div className="min-w-0">
           <ToneBand cover={cover}>{titleRow}</ToneBand>
-          {/* 副題 (= MADB の ` : ` 右側、 ない時は β 案で空白行を保持) */}
-          <p className="text-base text-ink/75 mt-1 min-h-[1.5rem]">
-            {manga.subtitle ?? " "}
-          </p>
+          {/* 副題 (= MADB の ` : ` 右側)。 ★無い頁(66,936頁=96%)は行ごと出さない(2026-12-22。 旧=空白行を保持) */}
+          {manga.subtitle && <p className="text-base text-ink/75 mt-1">{manga.subtitle}</p>}
           {/* ★ヨミが題名をカナにしただけの時は出さない(2026-11-04: 「ベルセルク」の下に「ベルセルク」)。
               副題のヨミが別に在る時は従来どおり行ごと出す。 */}
           {!(kanaSameAsTitle(manga.title, manga.title_kana) &&
@@ -578,12 +579,15 @@ export default async function MangaDetailPage({
           {/* 共有(X/LINE/OS共有) = 説明の直後(2026-07-12 ユーザ指定位置)。
               ★2026-09-15 関連作品を巻セクションの下へ移した後も**共有はここに据え置き**(ユーザ裁定):
               共有は本題(巻)に触れる前でも押される導線で、深い位置に下げると押されなくなるため。 */}
-          {shareButtons}
-          <ShelveButton
-            slug={manga.slug}
-            editions={displayBlocks(manga.editions).map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
-            maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
-          />
+          {/* ★「しまう」も同じ行に並べる(2026-12-22。 旧=次の行に1つだけ落ちていた)。 並べ方は shelve-button.css */}
+          <div className="share-shelve">
+            {shareButtons}
+            <ShelveButton
+              slug={manga.slug}
+              editions={displayBlocks(manga.editions).map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
+              maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
+            />
+          </div>
 
           {/* 電子カラー版帯=表示停止のまま(2026-08-02 ユーザ裁定「勝手につけられた」)。
               2026-08-12 ホームのカラー版コーナー新設で color-editions.json を再充填したため、
@@ -600,8 +604,9 @@ export default async function MangaDetailPage({
               ★SEOへの影響は無い: Googlebotは全HTMLを読むので内部リンクの価値は頁内位置に依らない。 */}
           <RelatedWorks items={related} />
 
-          {/* ★③別題露出(テストゲート内 2026-08-06): 英題・略称・他言語題を検索エンジン可視に */}
-          {seoTest && altNames.length > 0 && (
+          {/* ★③別題露出(テストゲート内 2026-08-06): 英題・略称・他言語題を検索エンジン可視に。
+              ★上に言語名つきの表が在る頁では同じ名前が2回出るので出さない(2026-12-22。 畳んだ分もHTMLには入っている) */}
+          {seoTest && !otherNames && altNames.length > 0 && (
             <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink/45">
               <span className="font-semibold text-ink/40">別題</span>
               {altNames.map((t) => (
