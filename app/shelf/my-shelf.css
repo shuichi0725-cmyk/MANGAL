@@ -54,6 +54,7 @@
 .shelf-c3-tabs { display: flex; gap: 3px; }
 .shelf-c3-tab {
   flex: 1;
+  min-height: 44px;
   padding: 9px 4px 8px;
   border-radius: 3px 3px 0 0;
   background: #151d33;
@@ -66,7 +67,6 @@
 
 /* ─── 黒い棚の枠と段 ─── */
 .shelf-c3-case { padding: 6px; background: #0a0f1b; }
-.shelf-c3-casenote { padding: 1px 4px 6px; color: var(--shelf-dim); font-size: 10.5px; }
 .shelf-c3-rows { display: grid; gap: 5px; }
 .shelf-c3-row {
   position: relative;
@@ -118,7 +118,7 @@
 .shelf-c3-title {
   display: -webkit-box;
   overflow: hidden;
-  padding-right: 28px; /* 右上の「⋯」と重ならない */
+  padding-right: 36px; /* 右上の「⋯」と重ならない */
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   color: var(--shelf-title);
@@ -152,10 +152,10 @@
 }
 .shelf-c3-menu {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 28px;
-  height: 28px;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.45);
   color: #dde4f2;
@@ -174,9 +174,14 @@
 .shelf-c3-tiles {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 4px 3px;
+  gap: 5px 4px;
   margin-top: 4px;
 }
+.shelf-c3-tilebar { padding: 0 9px 9px; }
+.shelf-c3-tilebar:empty { display: none; }
+.shelf-c3-tilebar .shelf-c3-tiles { margin-top: 0; }
+.shelf-c3-tilebar .shelf-c3-tile, .shelf-c3-tilebar .shelf-c3-band { height: 34px; font-size: 12px; }
+@media (min-width: 640px) { .shelf-c3-tilebar .shelf-c3-tiles { max-width: 460px; } }
 .shelf-c3-tile,
 .shelf-c3-band {
   display: flex;
@@ -277,7 +282,7 @@
   font-size: 12px;
 }
 /* 段の下 = 書影の右の列にそろえる(書影44 + 隙間10 + 余白10) */
-.shelf-c3-buybar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 9px 9px 71px; margin-top: -1px; }
+.shelf-c3-buybar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 9px 10px; }
 .shelf-vp-info .shelf-buy { margin-top: 8px; justify-content: center; }
 .shelf-vp-buy { margin-top: 8px; display: flex; justify-content: center; }
 .shelf-c3-pr { padding: 6px 4px 0; color: var(--shelf-dim); font-size: 10.5px; }
@@ -293,8 +298,8 @@
 .shelf-help-q[aria-expanded="true"] { border-color: var(--color-accent); color: var(--color-accent); }
 /* U2: ほしい・気になるの「1巻を買った」 */
 .shelf-c3-bought {
-  padding: 4px 10px; border: 2px solid var(--color-accent); border-radius: 99px;
-  color: var(--color-accent); font-size: 11.5px; font-weight: 700;
+  min-height: 34px; padding: 4px 11px; border: 2px solid var(--color-accent); border-radius: 99px;
+  color: var(--color-accent); font-size: 12px; font-weight: 700; white-space: nowrap;
 }
 /* U1: 書影欄の「ここ(N巻)まで持ってる」 */
 .shelf-vp-own {
@@ -335,9 +340,21 @@
 .shelf-newbar button { flex-shrink: 0; padding: 5px 11px; border: 1px solid var(--color-line); border-radius: 99px; background: #18213a; color: var(--shelf-title); font-size: 12px; }
 
 /* 仕切りの切り替え(丸ボタン)と仕切りの見出し */
-.shelf-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 2px 2px 8px; }
+.shelf-bar { display: flex; align-items: center; gap: 10px; padding: 2px 0 9px; }
+.shelf-seg2 { display: flex; flex-shrink: 0; border: 1px solid var(--color-line); border-radius: 6px; overflow: hidden; }
+.shelf-seg2 button { min-width: 42px; height: 34px; padding: 0 8px; color: var(--shelf-dim); font-size: 12px; }
+.shelf-seg2 button[aria-pressed="true"] { background: #26314f; color: var(--shelf-title); font-weight: 700; }
+/* 仕切り = 横に送る1行。 右端を薄くして「まだ続く」ことを見せる */
+.shelf-chips {
+  display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; padding-right: 22px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+}
+.shelf-chips::-webkit-scrollbar { display: none; }
+.shelf-chips > * { flex-shrink: 0; }
 .shelf-chips > span { margin-right: 2px; color: var(--shelf-dim); font-size: 11px; }
-.shelf-chips button { padding: 4px 9px; border: 1px solid var(--color-line); border-radius: 99px; color: var(--shelf-dim); font-size: 11.5px; }
+.shelf-chips button { min-height: 34px; padding: 4px 11px; border: 1px solid var(--color-line); border-radius: 99px; color: var(--shelf-dim); font-size: 11.5px; }
 .shelf-chips button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: #101627; font-weight: 700; }
 .shelf-sec {
   display: flex; align-items: center; gap: 8px; margin: 10px 2px 5px;
@@ -413,21 +430,43 @@
 
 /* ─── 見せ方 F「やることを先頭に」(2026-12-11 ユーザ裁定「Fにしてみて」・見本 shelf-layout 案F) ───
  * 上 = いまやること(続きが出た作品・バックアップの取り直し)/ 下 = 小さな書影の格子(押すと行の下に詳しい段)。 */
-.shelf-todo { margin: 0 0 10px; padding: 9px 10px 8px; border: 1px solid var(--shelf-coral); border-radius: 3px; background: #231a12; }
-.shelf-todo h2 { margin: 0 0 4px; color: var(--shelf-coral); font-size: 13.5px; font-weight: 800; }
+.shelf-todo { margin: 0 0 10px; padding: 8px 10px 6px; border: 1px solid var(--shelf-coral); border-radius: 3px; background: #231a12; }
+.shelf-todo h2 { display: flex; align-items: baseline; margin: 0 0 2px; color: var(--shelf-coral); font-size: 13.5px; font-weight: 800; }
 .shelf-todo h2 small { margin-left: 4px; font-size: 11px; font-weight: 700; opacity: 0.85; }
 .shelf-todo ul { display: grid; }
 .shelf-todo-it { padding: 7px 0; border-top: 1px solid #ffb05c33; }
 .shelf-todo-it:first-child { border-top: 0; }
-.shelf-todo-link { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 9px; color: inherit; text-decoration: none; }
-.shelf-todo .shelf-c3-cover { width: 40px; height: 58px; }
-.shelf-todo .shelf-c3-title { padding-right: 0; font-size: 13px; }
-.shelf-todo-buy { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px 0 0 49px; }
-.shelf-todo-more { display: block; padding: 4px 0 2px; color: #ffc98a; font-size: 11.5px; font-weight: 700; }
-.shelf-todo-bk { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 7px; border-top: 1px solid #ffb05c33; font-size: 11.5px; }
+.shelf-todo h2 .shelf-todo-pr { margin-left: auto; color: var(--shelf-dim); font-size: 10px; font-weight: 400; }
+.shelf-todo-it { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
+.shelf-todo-body { min-width: 0; }
+.shelf-todo-link { display: block; color: inherit; text-decoration: none; }
+.shelf-todo .shelf-c3-cover { width: 48px; height: 71px; }
+/* 題名・続きは1行ずつ = 1件の高さをそろえる */
+.shelf-todo .shelf-c3-title, .shelf-todo-link .shelf-c3-note { display: block; overflow: hidden; padding-right: 0; text-overflow: ellipsis; white-space: nowrap; }
+.shelf-todo .shelf-c3-title { font-size: 13px; }
+.shelf-todo .shelf-c3-title small { color: var(--color-accent); font-size: 10.5px; }
+.shelf-todo-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 4px; }
+.shelf-todo .shelf-buy-btn { min-width: 60px; padding: 5px 7px; }
+.shelf-todo .shelf-c3-bought { min-height: 31px; padding: 2px 9px; font-size: 11.5px; }
+@media (min-width: 640px) {
+  .shelf-todo ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .shelf-todo-it:nth-child(2) { border-top: 0; }
+}
+@media (min-width: 900px) {
+  .shelf-todo ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shelf-todo-it:nth-child(3) { border-top: 0; }
+  /* 3列でもボタン3つを1行に収める */
+  .shelf-todo ul { column-gap: 12px; }
+  .shelf-todo-it { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+  .shelf-todo .shelf-c3-cover { width: 44px; height: 65px; }
+  .shelf-todo-buy, .shelf-todo .buy-pair { gap: 4px; }
+  .shelf-todo .shelf-buy-btn { min-width: 0; padding: 5px 5px; font-size: 11px; }
+  .shelf-todo .shelf-c3-bought { padding: 2px 6px; font-size: 11px; }
+}
+.shelf-todo-more { display: block; width: 100%; padding: 6px 0; border-top: 1px solid #ffb05c33; color: #ffc98a; font-size: 11.5px; font-weight: 700; }
+.shelf-todo-bk { display: flex; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid #ffb05c33; font-size: 11.5px; }
 .shelf-todo-bk span { flex: 1; min-width: 0; }
 .shelf-todo-bk button { flex-shrink: 0; padding: 5px 11px; border-radius: 3px; background: var(--color-accent); color: #101627; font-size: 11.5px; font-weight: 800; }
-.shelf-todo .shelf-c3-pr { padding: 4px 0 0; }
 
 .shelf-f-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; padding: 4px 2px 6px; }
 @media (min-width: 640px) { .shelf-f-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -437,8 +476,35 @@
 .shelf-f-btn .shelf-c3-cover { width: 100%; height: auto; aspect-ratio: 2 / 3; }
 .shelf-f-item.is-open .shelf-c3-cover { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 .shelf-f-item.is-new .shelf-c3-cover { box-shadow: 0 0 0 2px var(--shelf-coral), 0 0 12px 2px #ffb05c88; }
-.shelf-f-badge { position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 9px; background: var(--shelf-coral); color: #1a1205; font-size: 10px; font-weight: 800; line-height: 1.5; }
+.shelf-f-cv { position: relative; display: block; }
+.shelf-f-badge { position: absolute; right: 4px; bottom: 4px; padding: 1px 6px; border-radius: 9px; background: var(--shelf-coral); color: #1a1205; font-size: 10px; font-weight: 800; line-height: 1.5; }
+/* 完結して全巻そろった本 = 銀の「完」(続き = 橙) */
+.shelf-f-badge.is-done { background: linear-gradient(#f2f5fb, #a8b5cf); color: #101627; box-shadow: 0 1px 3px #000a; }
+.shelf-f-cnt.is-done { color: var(--color-accent); }
 .shelf-f-cnt { display: block; margin-top: 3px; color: var(--shelf-dim); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .shelf-f-cnt.is-alert { color: var(--shelf-coral); }
 /* 開いた詳しい段 = 全幅 */
 .shelf-f-grid > .shelf-c3-row { grid-column: 1 / -1; }
+
+/* ─── 2026-12-22 操作の手直し: メニューの巻数入力・空の棚の行き先 ─── */
+.shelf-sheet-btn { min-height: 40px; }
+.shelf-sheet-x { width: 44px; height: 44px; margin: -8px -8px 0 0; }
+.shelf-sheet-vol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.shelf-sheet-vol button {
+  min-width: 44px; height: 44px; border: 1px solid var(--color-line); border-radius: 8px;
+  background: #26314f; color: var(--shelf-title); font-size: 18px; font-weight: 700;
+}
+.shelf-sheet-vol button:disabled { opacity: 0.35; }
+.shelf-sheet-vol button.is-all { padding: 0 12px; border: 2px solid var(--color-accent); background: none; color: var(--color-accent); font-size: 12.5px; }
+.shelf-sheet-vol input {
+  width: 64px; height: 44px; border: 1px solid var(--color-accent); border-radius: 8px; background: #0a0f1b;
+  color: var(--shelf-title); font-size: 18px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;
+}
+.shelf-c3-empty p { line-height: 1.7; }
+.shelf-c3-empty b { display: block; color: var(--shelf-title); font-size: 14px; }
+.shelf-c3-emptygo { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.shelf-c3-emptygo a, .shelf-c3-emptygo button {
+  display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border: 1px solid var(--color-accent);
+  border-radius: 99px; color: var(--color-accent); font-size: 13px; font-weight: 700; text-decoration: none;
+}
+.shelf-c3-emptygo a:first-child { background: var(--color-accent); color: #101627; }

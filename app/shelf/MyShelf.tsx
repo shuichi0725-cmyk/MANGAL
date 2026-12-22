@@ -17,6 +17,7 @@ import {
   itemKey,
   moveItem,
   ownedNote,
+  parseOwnedInput,
   plaqueStats,
   removeItem,
   renameSlug,
@@ -217,7 +218,7 @@ function Row({
   onMenu: () => void;
   /** U1: 書影欄の「ここ(N巻)まで持ってる」 */
   onOwned: (n: number) => void;
-  /** U2: ほしい・気になるの「1巻を買った」= もってる・1巻まで へ */
+  /** 「N巻を買った」。 もってる = 続きの最初の巻まで進める / ほしい・おすすめ = もってる・1巻まで へ(U2) */
   onBought: () => void;
   readOnly: boolean;
 }) {
@@ -241,12 +242,7 @@ function Row({
         ) : note ? (
           <>
             <span className={`shelf-c3-note${alert ? " is-alert" : ""}`}>{note.text}</span>
-            <Tiles
-              owned={item.owned ?? 0}
-              total={note.total}
-              on={vol}
-              onPick={select ? undefined : (n) => setVol((v) => (v === n ? null : n))}
-            />
+            {select && <Tiles owned={item.owned ?? 0} total={note.total} />}
           </>
         ) : (
           m && (
@@ -291,11 +287,24 @@ function Row({
           ⋯
         </button>
       )}
+      {/* 番号タイルは段の幅いっぱいに(2026-12-22: 書影の右の列では1枚24×22pxで隣を押しやすかった)。 リンクの外 */}
+      {!lost && note && (
+        <div className="shelf-c3-tilebar">
+          <Tiles owned={item.owned ?? 0} total={note.total} on={vol} onPick={(n) => setVol((v) => (v === n ? null : n))} />
+        </div>
+      )}
       {/* ★その場で Kindle・Amazon(2026-10-31 ユーザ要望): もってる=続きの最初の巻 / ほしい・気になる=作品名。 段(Link)の外に置く */}
       {!lost && (item.shelf === "own" ? !!note?.next.length : true) && (
         <div className="shelf-c3-buybar">
           {item.shelf === "own" ? (
-            <BuyLinks title={title} author={author} n={note!.next[0]} label={`次は${note!.next[0]}巻`} />
+            <>
+              <BuyLinks title={title} author={author} n={note!.next[0]} />
+              {!readOnly && (
+                <button type="button" className="shelf-c3-bought" onClick={onBought}>
+                  {note!.next[0]}巻を買った
+                </button>
+              )}
+            </>
           ) : (
             <>
               <BuyLinks title={title} author={author} />
@@ -345,6 +354,7 @@ function Mini({
   const cover = live?.cover ?? m?.cover ?? item.cover;
   const press = useLongPress(onMenu);
   const alert = !!note && (note.kind === "behind" || note.kind === "complete-behind");
+  const complete = note?.kind === "complete"; // 完結して全巻そろった(連載中で追いついた作品とは別)
   const total = live?.total ?? (item.edition ? item.editionTotal : null) ?? m?.max_edition_volumes ?? null;
   const label =
     item.shelf === "own"
@@ -362,36 +372,47 @@ function Mini({
         type="button"
         className="shelf-f-btn shelf-press"
         aria-expanded={open}
-        aria-label={`${title}(${label}${alert ? `・続き${note!.next.length}冊` : ""})`}
+        aria-label={`${title}(${label}${alert ? `・続き${note!.next.length}冊` : complete ? "・完結・全巻そろった" : ""})`}
         onClick={onToggle}
         {...(readOnly ? {} : press)}
       >
-        <Cover src={cover} title={title} />
-        {alert && <span className="shelf-f-badge">続き{note!.next.length}</span>}
-        <span className={`shelf-f-cnt${alert ? " is-alert" : ""}`}>{label}</span>
+        {/* 札は書影の右下(2026-12-22: 右上は題字に重なる。 ホームの新刊の札と同じ位置) */}
+        <span className="shelf-f-cv">
+          <Cover src={cover} title={title} />
+          {alert && <span className="shelf-f-badge">続き{note!.next.length}</span>}
+          {complete && <span className="shelf-f-badge is-done">完</span>}
+        </span>
+        <span className={`shelf-f-cnt${alert ? " is-alert" : complete ? " is-done" : ""}`}>{label}</span>
       </button>
     </li>
   );
 }
 
-/** 「いまやること」の1行 = 続きが出た作品。 題名は作品頁へ、その場で Kindle・Amazon(次の巻) */
-function TodoRow({ d }: { d: CardData }) {
+/** 「いまやること」の1件 = 続きが出た作品。 題名は作品頁へ、その場で Kindle・Amazon(次の巻)と「N巻を買った」 */
+function TodoRow({ d, onBought }: { d: CardData; onBought: () => void }) {
   const { item, m, note, live } = d;
   const title = m?.title ?? (item.title || item.slug);
   const cover = live?.cover ?? m?.cover ?? item.cover;
   const n = note!.next[0];
   return (
     <li className="shelf-todo-it">
-      <Link href={`/manga/${item.slug}`} prefetch={false} className="shelf-todo-link">
+      <Link href={`/manga/${item.slug}`} prefetch={false} tabIndex={-1} aria-hidden="true">
         <Cover src={cover} title={title} />
-        <span className="shelf-c3-body">
-          <span className="shelf-c3-title">{title}</span>
-          {item.edition && <span className="shelf-c3-ed">{item.edition}</span>}
-          <span className="shelf-c3-note is-alert">{note!.text}</span>
-        </span>
       </Link>
-      <div className="shelf-todo-buy">
-        <BuyLinks title={title} author={m?.authors[0]?.name} n={n} label={`次は${n}巻`} />
+      <div className="shelf-todo-body">
+        <Link href={`/manga/${item.slug}`} prefetch={false} className="shelf-todo-link">
+          <span className="shelf-c3-title">
+            {title}
+            {item.edition && <small> {item.edition}</small>}
+          </span>
+          <span className="shelf-c3-note is-alert">{note!.text}</span>
+        </Link>
+        <div className="shelf-todo-buy">
+          <BuyLinks title={title} author={m?.authors[0]?.name} n={n} />
+          <button type="button" className="shelf-c3-bought" aria-label={`${title} ${n}巻を買った`} onClick={onBought}>
+            {n}巻を買った
+          </button>
+        </div>
       </div>
     </li>
   );
@@ -457,10 +478,12 @@ function Sheet({
   const { item, m, lost, note } = d;
   const title = m?.title ?? (item.title || item.slug);
   const [confirm, setConfirm] = useState(false);
-  const max = note?.total ?? 9999;
+  const owned = item.owned ?? 0;
+  const max = Math.max(note?.total ?? 9999, owned); // 出ている巻数より多く持っている記録(版違い等)は勝手に減らさない
+  const [draft, setDraft] = useState<string | null>(null); // 巻数の入力欄の書きかけ(空にした時も棚は変えない)
   const nextVol = note?.next[0];
   const pick = (on: boolean) =>
-    `rounded-full border px-3 py-1.5 text-xs font-semibold ${
+    `shelf-sheet-btn rounded-full border px-3 py-1.5 text-xs font-semibold ${
       on ? "border-[var(--color-accent)] text-[var(--color-accent)]" : "border-[var(--color-line)] text-ink/70"
     }`;
   useEffect(() => {
@@ -491,7 +514,7 @@ function Sheet({
             )}
             {lost && <p className="mt-0.5 text-[11px] text-ink/55">この作品は見つからなくなりました(改名・統合の転送先もありません)</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="閉じる" className="shrink-0 px-2 text-lg text-ink/60">
+          <button type="button" onClick={onClose} aria-label="閉じる" className="shelf-sheet-x shrink-0 px-2 text-lg text-ink/60">
             ×
           </button>
         </div>
@@ -500,20 +523,35 @@ function Sheet({
         {item.shelf === "own" && (
           <div className="mt-4">
             <p className="text-xs text-ink/70">何巻まで持ってる?(1巻から続けて持っている最後の巻)</p>
-            <div className="mt-1.5 flex items-center gap-2">
-              <button type="button" aria-label="1巻減らす" onClick={() => onOwned(Math.max(0, (item.owned ?? 0) - 1))} className={pick(false)}>
+            <div className="shelf-sheet-vol">
+              <button type="button" aria-label="1巻減らす" disabled={owned <= 0} onClick={() => onOwned(Math.max(0, owned - 1))}>
                 −
               </button>
-              <span className="w-12 text-center text-[16px] font-bold tabular-nums">{item.owned ?? 0}</span>
-              <button
-                type="button"
-                aria-label="1巻増やす"
-                onClick={() => onOwned(Math.min(max, (item.owned ?? 0) + 1))}
-                className={pick(false)}
-              >
+              {/* 数字を直接入れられる(112巻を＋で1つずつ送らない) */}
+              <input
+                type="text"
+                inputMode="numeric"
+                enterKeyHint="done"
+                aria-label="持っている最後の巻"
+                value={draft ?? String(owned)}
+                onFocus={(e) => e.target.select()}
+                onChange={(e) => {
+                  const n = parseOwnedInput(e.target.value, max);
+                  setDraft(n === null ? e.target.value : String(n));
+                  if (n !== null) onOwned(n);
+                }}
+                onBlur={() => setDraft(null)}
+                onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+              />
+              <button type="button" aria-label="1巻増やす" disabled={owned >= max} onClick={() => onOwned(Math.min(max, owned + 1))}>
                 +
               </button>
               {note?.total != null && <span className="text-xs text-ink/55">/ 既刊 {note.total}巻</span>}
+              {note?.total != null && owned < note.total && (
+                <button type="button" className="is-all" onClick={() => onOwned(note.total!)}>
+                  全部持ってる
+                </button>
+              )}
             </div>
             {note && <p className="mt-1.5 text-[12px] font-semibold text-[var(--color-accent)]">{note.text}</p>}
             {note?.fixedEdition && (
@@ -535,9 +573,10 @@ function Sheet({
 
         <p className="mt-4 text-xs text-ink/70">棚を移す</p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
-          {SHELVES.map((s) => (
-            <button key={s.id} type="button" aria-pressed={item.shelf === s.id} onClick={() => onMove(s.id)} className={pick(item.shelf === s.id)}>
-              {s.label}
+          {/* 並びは上のタブと同じ */}
+          {TAB_ORDER.map((id) => (
+            <button key={id} type="button" aria-pressed={item.shelf === id} onClick={() => onMove(id)} className={pick(item.shelf === id)}>
+              {SHELVES.find((s) => s.id === id)!.label}
             </button>
           ))}
         </div>
@@ -551,7 +590,7 @@ function Sheet({
           <button
             type="button"
             onClick={() => (confirm ? onRemove() : setConfirm(true))}
-            className="ml-auto rounded-full border border-[var(--color-line)] px-3 py-1.5 text-xs text-ink/70"
+            className="shelf-sheet-btn ml-auto rounded-full border border-[var(--color-line)] px-3 py-1.5 text-xs text-ink/70"
           >
             {confirm ? "もう一度押すと取り出します" : "本棚から取り出す"}
           </button>
@@ -580,8 +619,11 @@ function Case({
   select,
   view,
   onView,
+  onRestore,
 }: {
   id: ShelfId;
+  /** 棚がまるごと空の時だけ: 「バックアップから戻す」 */
+  onRestore: (() => void) | null;
   cards: CardData[];
   readOnly: boolean;
   /** 見せ方 = 書影の格子(F・既定)/ 段(今までの並び) */
@@ -589,7 +631,7 @@ function Case({
   onView: (v: ViewMode) => void;
   onMenu: (key: string) => void;
   onOwned: (key: string, n: number) => void;
-  onBought: (key: string) => void;
+  onBought: (c: CardData) => void;
   /** 自動の仕切り(見本①)。 共有された棚を見ている時も使える */
   mode: DivideMode;
   onMode: (m: DivideMode) => void;
@@ -611,7 +653,7 @@ function Case({
         readOnly={readOnly}
         onMenu={() => onMenu(k)}
         onOwned={(n) => onOwned(k, n)}
-        onBought={() => onBought(k)}
+        onBought={() => onBought(c)}
         select={select ? { on: select.has(k), toggle: () => select.toggle(k) } : null}
       />
     );
@@ -651,7 +693,6 @@ function Case({
     );
   return (
     <div className="shelf-c3-case" role="tabpanel" aria-label={def.label}>
-      <p className="shelf-c3-casenote">{def.note}</p>
       {importBar && (
         <div className="shelf-newbar" role="status">
           <b>{importBar.text}</b>
@@ -660,33 +701,56 @@ function Case({
           </button>
         </div>
       )}
+      {/* 見せ方と仕切りを1行に(2026-12-22: 旧=3行)。 仕切りは横に送れる */}
       {cards.length > 0 && (
-        <div className="shelf-chips" role="group" aria-label="見せ方">
-          <span>見せ方</span>
-          {(
-            [
-              ["grid", "書影"],
-              ["rows", "段"],
-            ] as const
-          ).map(([v, label]) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => onView(v)}>
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-      {cards.length > 1 && (
-        <div className="shelf-chips" role="group" aria-label="仕切り">
-          <span>仕切り</span>
-          {DIVIDE_MODES.map((d) => (
-            <button key={d.id} type="button" aria-pressed={mode === d.id} onClick={() => onMode(d.id)}>
-              {d.label}
-            </button>
-          ))}
+        <div className="shelf-bar">
+          <div className="shelf-seg2" role="group" aria-label="見せ方">
+            {(
+              [
+                ["grid", "書影"],
+                ["rows", "段"],
+              ] as const
+            ).map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => onView(v)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          {cards.length > 1 && (
+            <div className="shelf-chips" role="group" aria-label="仕切り">
+              <span>仕切り</span>
+              {DIVIDE_MODES.map((d) => (
+                <button key={d.id} type="button" aria-pressed={mode === d.id} onClick={() => onMode(d.id)}>
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
       {cards.length === 0 ? (
-        <p className="shelf-c3-empty">{readOnly ? "この棚は空です" : "作品頁の「しまう」から入れられます"}</p>
+        <div className="shelf-c3-empty">
+          {readOnly ? (
+            <p>この棚は空です</p>
+          ) : (
+            <>
+              <p>
+                <b>「{def.label}」はまだ空です</b>
+                {def.note}
+              </p>
+              <p>漫画の頁を開いて「しまう」を押すと、ここに並びます。</p>
+              <div className="shelf-c3-emptygo">
+                <Link href="/browse" prefetch={false}>漫画を探す</Link>
+                <Link href="/shinkan" prefetch={false}>新刊を見る</Link>
+                {onRestore && (
+                  <button type="button" onClick={onRestore}>
+                    バックアップから戻す
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+        </div>
       ) : (
         <>
           {sections.map((sec) =>
@@ -762,6 +826,8 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
   // 見せ方 F(2026-12-11): 既定 = 書影の格子。 「段」に変えたら端末に覚える
   const [view, setView] = useState<ViewMode>("grid");
   const [todoAll, setTodoAll] = useState(false);
+  const todoSeen = useRef(new Map<string, number>());
+  const cols = useCols();
   const [importMark, setImportMark] = useState<ImportMark | null>(null);
   const [backupMark, setBackupMark] = useState<BackupMark | null>(null);
   const [panel, setPanel] = useState<"backup" | "select" | null>(null);
@@ -948,6 +1014,17 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
     update((x) => setOwned(x, key, n));
     setToast({ text: `${titleOf(slugOfKey(key))} を ${n}巻まで持ってる にしました`, undo: before });
   };
+  // 「N巻を買った」(2026-12-22)= もってる: 続きの最初の巻まで進める。 ほしい・おすすめ: U2「もってる・1巻まで」へ。
+  // ★押すと行が入れ替わる(そろった作品は消える)= 続けて押すと別の作品に当たるので、直後の1押しは受けない
+  const lastBought = useRef(0);
+  const bought = (c: CardData) => {
+    const now = Date.now();
+    if (now - lastBought.current < 600) return;
+    lastBought.current = now;
+    const key = itemKey(c.item);
+    if (c.item.shelf !== "own") boughtFirst(key);
+    else if (c.note?.next.length) ownTo(key, c.note.next[0]);
+  };
   // U2: ほしい・気になる →「もってる・1巻まで」
   const boughtFirst = (key: string) => {
     const before = items;
@@ -1126,6 +1203,10 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
     : cardsOf("own").filter(
         (c) => !c.lost && !!c.note && (c.note.kind === "behind" || c.note.kind === "complete-behind") && c.note.next.length > 0,
       );
+  // ★並びは最初に出た順のまま動かさない(棚は「更新が新しい順」= 買ったを押した行が先頭へ跳ぶため)
+  for (const c of todoCards) if (!todoSeen.current.has(itemKey(c.item))) todoSeen.current.set(itemKey(c.item), todoSeen.current.size);
+  todoCards.sort((a, b) => todoSeen.current.get(itemKey(a.item))! - todoSeen.current.get(itemKey(b.item))!);
+  const todoShow = cols >= 8 ? 3 : 2; // スマホは2作まで = 開いてすぐ棚の本が見える。 PCは横に3作
   const todoBackup = !viewing && backupStale && !backupOpen;
 
   if (!ready) return <p className="mt-8 text-center text-sm text-ink/55">本棚を開いています…</p>;
@@ -1278,17 +1359,18 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
         <section className="shelf-todo" aria-label="いまやること">
           <h2>
             いまやること <small>{todoCards.length + (todoBackup ? 1 : 0)}件</small>
+            {todoCards.length > 0 && <small className="shelf-todo-pr">[PR] アフィリエイト広告を含みます</small>}
           </h2>
           {todoCards.length > 0 && (
             <ul>
-              {(todoAll ? todoCards : todoCards.slice(0, 3)).map((c) => (
-                <TodoRow key={itemKey(c.item)} d={c} />
+              {(todoAll ? todoCards : todoCards.slice(0, todoShow)).map((c) => (
+                <TodoRow key={itemKey(c.item)} d={c} onBought={() => bought(c)} />
               ))}
             </ul>
           )}
-          {todoCards.length > 3 && (
+          {todoCards.length > todoShow && (
             <button type="button" className="shelf-todo-more" aria-expanded={todoAll} onClick={() => setTodoAll((v) => !v)}>
-              {todoAll ? "たたむ ▴" : `ほか ${todoCards.length - 3}作 ▾`}
+              {todoAll ? "たたむ ▴" : `ほか ${todoCards.length - todoShow}作 ▾`}
             </button>
           )}
           {todoBackup && (
@@ -1301,7 +1383,6 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
               </button>
             </div>
           )}
-          {todoCards.length > 0 && <p className="shelf-c3-pr">[PR] 店舗リンクにはアフィリエイト広告を含みます</p>}
         </section>
       )}
 
@@ -1319,7 +1400,8 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
         readOnly={viewing}
         onMenu={setMenu}
         onOwned={ownTo}
-        onBought={boughtFirst}
+        onBought={bought}
+        onRestore={!viewing && !items.length && !backupOpen ? () => togglePanel("backup") : null}
         mode={mode}
         onMode={chooseMode}
         view={view}
@@ -1381,6 +1463,7 @@ export default function MyShelf({ genres }: { genres: GenreDef[] }) {
           onMove={(s) => update((x) => moveItem(x, itemKey(menuCard.item), s))}
           onOwned={(n) => update((x) => setOwned(x, itemKey(menuCard.item), n))}
           onRemove={() => {
+            setToast({ text: `${titleOf(menuCard.item.slug)} を本棚から取り出しました`, undo: items });
             update((x) => removeItem(x, itemKey(menuCard.item)));
             setMenu(null);
           }}

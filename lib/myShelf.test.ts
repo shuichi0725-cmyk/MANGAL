@@ -14,6 +14,7 @@ import {
   normalizeItems,
   ownedNote,
   parseMangaSlug,
+  parseOwnedInput,
   plaqueStats,
   putItem,
   removeItem,
@@ -378,5 +379,18 @@ describe("銘板の数字", () => {
     const facts = () => ({ max_edition_volumes: 30, status: "ongoing" as const });
     expect(plaqueStats(items, facts)).toMatchObject({ nextVolumes: 0, caughtUpWorks: 1 });
     expect(plaqueStats(items, facts, () => 10)).toMatchObject({ nextVolumes: 2, caughtUpWorks: 0 });
+  });
+});
+
+describe("巻数の入力欄", () => {
+  it("全角も読み、出ている巻数で頭打ち", () => {
+    expect(parseOwnedInput("112", 113)).toBe(112);
+    expect(parseOwnedInput(" １２ ", 113)).toBe(12);
+    expect(parseOwnedInput("999", 113)).toBe(113);
+    expect(parseOwnedInput("0", 113)).toBe(0);
+    expect(parseOwnedInput("99999", null)).toBe(9999);
+  });
+  it("空・数字以外は null(= 棚を変えない)", () => {
+    for (const t of ["", " ", "-1", "1.5", "十", "1巻"]) expect(parseOwnedInput(t, 10)).toBeNull();
   });
 });

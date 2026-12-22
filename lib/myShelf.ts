@@ -206,6 +206,16 @@ export function setOwned(items: ShelfItem[], key: string, owned: number, now = D
   return putItem(items, { ...prev, owned, edition: editionOf(prev) }, now);
 }
 
+/**
+ * 巻数の入力欄の文字 → 巻数。 全角数字も読む。 空・数字以外は null(= まだ書きかけ・棚は変えない)。
+ * max(出ている巻数)より大きい数は max に丸める(不明なら上限だけ)。
+ */
+export function parseOwnedInput(text: string, max: number | null): number | null {
+  const t = text.normalize("NFKC").trim();
+  if (!/^\d+$/.test(t)) return null;
+  return Math.min(max ?? MAX_VOL, MAX_VOL, Number(t));
+}
+
 /** 取り出す(= 消すのは本人だけ。自動では消さない)。 key = itemKey。 */
 export function removeItem(items: ShelfItem[], key: string): ShelfItem[] {
   return items.filter((x) => itemKey(x) !== key);
