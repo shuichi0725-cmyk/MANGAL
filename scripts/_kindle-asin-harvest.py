@@ -308,7 +308,7 @@ def norm(s):
 
 
 _LABEL = re.compile(r"\s*[\(（][^()（）]*(コミックス|comics|文庫|digital|ＤＩＧＩＴＡＬ|ブックス|books|レーベル|シリーズ)[^()（）]*[\)）]\s*$", re.I)
-_BAD = re.compile(r"分冊|単話|話売り|連載版|第\d+話|特装|限定版|試し読み|無料|お試し|合本|セット|画集|ファンブック|公式ガイド|小説|ノベル|ベストセレクション|傑作選|傑作集|総集編|名作選|アンソロジー|話販売|act\.\s*\d|\bstory\s*\d{1,3}\b|[\s　]#\d", re.I)  # ★12/20 話売り(act.N/storyNN/#N)
+_BAD = re.compile(r"分冊|【マイクロ|[\s　]\d+話(?:[\s　(（]|$)|単話|話売り|連載版|第\d+話|特装|限定版|試し読み|無料|お試し|合本|セット|画集|ファンブック|公式ガイド|小説|ノベル|ベストセレクション|傑作選|傑作集|総集編|名作選|アンソロジー|話販売|act\.\s*\d|\bstory\s*\d{1,3}\b|[\s　]#\d", re.I)  # ★12/20 話売り(act.N/storyNN/#N)
 
 
 _UEGE = {"上": "U", "前編": "U", "前": "U", "中": "M", "下": "S", "後編": "S", "後": "S"}
@@ -395,9 +395,18 @@ def match_author(pages, items):
         nt = norm(pg["title"])
         pa = norm(pg.get("author") or "")
         single = len(pg["vols"]) == 1
+        # ★12/22 題が数字で終わる作品(モブサイコ100): 「モブサイコ100(7) モブサイコ100」を 100巻 と読む → 頁の題を外した残りから番号を読む
+        kin_pg, pt = kin, re.sub(r"\s+", "", unicodedata.normalize("NFKC", pg["title"])).lower()
+        if pt and pt[-1].isdigit():
+            kin_pg = []
+            for k in kin:
+                kt = re.sub(r"\s+", " ", re.sub(r"[【\[][^】\]]*[】\]]", "", unicodedata.normalize("NFKC", k["title"]))).strip().lower()
+                m = re.match(r"\s*".join(re.escape(c) for c in pt) + r"\s*(?:\((\d{1,3})\)|\s第?(\d{1,3})巻?(?=\s|\(|:|$)|第?(\d{1,3})巻)", kt)
+                n2 = int(next(x for x in m.groups() if x)) if m else None
+                kin_pg.append({**k, "base": nt, "n": n2, "loose": True} if n2 is not None and n2 != k["n"] else k)
         for num, isbn, dt in pg["vols"]:
             cands = []
-            for k in kin:
+            for k in kin_pg:
                 # ★Kindle題 ⊇ 自サイト題 のみ(「まんが版 〜」の前置きは許す)。 逆向き(自サイト題がKindle題を含む)は
                 #   「〜対マイコン電児ラン」に「マイコン電児ラン(1)」が当たる誤りになる(2026-11-21 試行で実踏)。
                 if not nt or nt not in k["base"]:
