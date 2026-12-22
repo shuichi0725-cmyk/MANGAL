@@ -227,7 +227,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? [{ url: bigCover(cover) ?? cover }] // ★共有カード用に 600px 版(元の 200px 版は実寸128×200で粗い・2026-12-22)
         : [{ url: `${SITE}/og-default.png`, width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
     },
-    twitter: { card: "summary_large_image" },
+    // ★共有カード = 書影が在る頁は小さい正方形(横長だと縦長の書影の上下が大きく切れる・2026-12-22 ユーザ裁定B)。
+    //   書影が無い頁は既定画像が横長(1200×630)なので大きいカードのまま。
+    twitter: { card: cover ? "summary" : "summary_large_image" },
   };
 }
 
