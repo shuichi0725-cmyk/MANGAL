@@ -2,13 +2,22 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/barubora /manga/barbara 301
+/manga/daiya-no-a-act-2 /manga/diamond-no-a-act-2 301
+/manga/daiya-no-eesu-akuto-tsu /manga/diamond-no-a-act-2 301
+/manga/diamond-no-ace-act-tsuu /manga/diamond-no-a-act-2 301
 /manga/gorugo-13 /manga/golgo-13 301
 /manga/gotobun-no-hanayome /manga/gotoubun-no-hanayome 301
 /manga/hayate-no-gotoku-kanzenban /manga/hayate-no-gotoku 301
+/manga/hotel-2 /manga/hotel 301
+/manga/kaiju-no-kodomo /manga/kaijuu-no-kodomo 301
 /manga/kochira-katsushikaku-kameari-koen-mae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/kochira-katsushikaku-kameari-koenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/kochira-katsushikaku-kameari-kouenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/reberu-1-de-idomu-shibari-purei /manga/level-1-de-idomu-shibari-play 301
+/manga/showa-tenno-monogatari /manga/shouwa-tennou-monogatari 301
+/manga/tantei-opera-milky-holmes-hajimemashite /manga/tantei-opera-milky-holmes 301
+/manga/tantei-opera-mirukii-homuzu /manga/tantei-opera-milky-holmes 301
 /manga/yu-no-hana-tsubame /manga/yu-no-hana-tubame 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
@@ -2136,7 +2145,6 @@
 /manga/barito-monogatari /manga/baritou-monogatari 301
 /manga/baroque-2017 /manga/baroque-2001 301
 /manga/baroque-ketsuraku-no-paradigm /manga/baroque-2001 301
-/manga/barubora /manga/barbara 301
 /manga/basara-sai-2001 /manga/basara-sai 301
 /manga/bashing-renai /manga/bashing-love 301
 /manga/basho /manga/bashou 301
@@ -4064,11 +4072,9 @@
 /manga/daitoshokan-no-hitsujikai-za-ritoru-rutora-rutora /manga/daitoshokan-no-hitsujikai-za-little-rutora-rutora 301
 /manga/daiuchu-hitoribotchi /manga/daiuchuu-hitoribocchi 301
 /manga/daiukaiju-monogatari /manga/daiukaijuu-monogatari 301
-/manga/daiya-no-a-act-2 /manga/diamond-no-a-act-2 301
 /manga/daiya-no-a-act-2-gaiden-teito-vs-ugumori /manga/diamond-no-a-act-2-gaiden-teitou-vs-ugumori 301
 /manga/daiya-no-burasu-act-2 /manga/diamond-no-burasu-act-2 301
 /manga/daiya-no-burasu-seido-koko-suisogakubu /manga/diamond-no-burasu-seidou-koukou-suisougakubu 301
-/manga/daiya-no-eesu-akuto-tsu /manga/diamond-no-a-act-2 301
 /manga/daiyamondo-ga-mabushikute /manga/diamond-ga-mabushikute 301
 /manga/daiyamondo-meikyu /manga/diamond-meikyuu 301
 /manga/daiyamondogeimu /manga/diamond-game 301
@@ -4498,7 +4504,6 @@
 /manga/diaborikku-rabaazu-moa-buraddo-sakamaki-hen /manga/diaborikku-lovers-moa-blood-sakamaki-hen 301
 /manga/diaboro-no-supu /manga/diaboro-no-suupu 301
 /manga/diaborosu /manga/diabolus 301
-/manga/diamond-no-ace-act-tsuu /manga/diamond-no-a-act-2 301
 /manga/diamond-no-joken /manga/diamond-no-jouken 301
 /manga/diamond-no-kozai /manga/diamond-no-kouzai 301
 /manga/dias-police-ihou-keisatsu /manga/diasu-police 301
@@ -9337,7 +9342,6 @@
 /manga/hotaruna-yo /manga/hotaruna-you 301
 /manga/hotei-no-fantazuma /manga/houtei-no-fantasma 301
 /manga/hotei-yugi /manga/houtei-yuugi 301
-/manga/hotel-2 /manga/hotel 301
 /manga/hotel-s-l /manga/hotel-scarlet-lady 301
 /manga/hoteru-e-yuko /manga/hotel-e-yukou 301
 /manga/hoteru-mettsuapeura-e-yokoso /manga/hotel-mettsuapeura-e-youkoso 301
@@ -11385,7 +11389,6 @@
 /manga/kaiju-ni-natta-gay /manga/kaijuu-ni-natta-gay 301
 /manga/kaiju-no-hanataba /manga/kaijuu-no-hanataba 301
 /manga/kaiju-no-ie /manga/kaijuu-no-ie 301
-/manga/kaiju-no-kodomo /manga/kaijuu-no-kodomo 301
 /manga/kaiju-no-shiiku-iin /manga/kaijuu-no-shiiku-iin 301
 /manga/kaiju-no-tail /manga/kaijuu-no-tail 301
 /manga/kaiju-no-tokage /manga/kaijuu-no-tokage 301
@@ -22407,7 +22410,6 @@
 /manga/royal-cinderella-mama-tengai-kodoku-no-botsuraku-reijou-wa-reitetsu-koutei-ni-dekiaisareru /manga/royal-cinderella-mama 301
 /manga/royal-tailor-oukyuu-no-saihoushi /manga/royal-teeraa 301
 /manga/rozario-to-banpaia /manga/rosario-to-vampire 301
-/manga/rozen-maiden-antorakuto /manga/rozen-maiden-entr-acte 301
 /manga/rozen-meiden-0 /manga/roozen-maiden-0 301
 /manga/rozen-meiden-aizoban /manga/roozen-maiden-aizouban 301
 /manga/rozeria-okoku-monogatari-ibarahime-to-o-sama-no-koi /manga/roselia-oukoku-monogatari-ibarahime-to-ou-sama-no-koi 301
@@ -25516,7 +25518,6 @@
 /manga/showa-no-kodomo /manga/shouwa-no-kodomo 301
 /manga/showa-no-otoko /manga/shouwa-no-otoko 301
 /manga/showa-otome-otogibanashi /manga/shouwa-otome-otogibanashi 301
-/manga/showa-tenno-monogatari /manga/shouwa-tennou-monogatari 301
 /manga/showa-tenno-ron /manga/shouwa-tennou-ron 301
 /manga/showaru-okami-ga-koi-o-shita-rashii /manga/shouwaru-ookami-ga-koi-o-shita-rashii 301
 /manga/showaru-tensai-osananajimi-tono-shobu-ni-makete-hatsutaiken-wo-zenbu-ubawareru-hanashi /manga/shouwaru-tensai-osananajimi-tono-shoubu-ni-makete-hatsutaiken-o-zenbu-ubawareru-hanashi 301
@@ -27036,9 +27037,7 @@
 /manga/tantei-do-ichizoku /manga/tantei-dou-ichizoku 301
 /manga/tantei-kei-no-kimyona-nichijo /manga/tantei-kei-no-kimyouna-nichijou 301
 /manga/tantei-miimi-no-oshare-jikenbo /manga/tantei-miimi-no-oshare-file 301
-/manga/tantei-opera-milky-holmes-hajimemashite /manga/tantei-opera-milky-holmes 301
 /manga/tantei-opera-milky-holmes-on-suteeji /manga/tantei-opera-milky-holmes-on-stage 301
-/manga/tantei-opera-mirukii-homuzu /manga/tantei-opera-milky-holmes 301
 /manga/tantei-opera-mirukii-homuzu-2 /manga/tantei-opera-milky-holmes-2 301
 /manga/tantei-reboryushon /manga/tantei-revolution 301
 /manga/tantei-rikigo /manga/tantei-rikigou 301
@@ -30460,7 +30459,6 @@
 /manga/yosoji-no-ossan-kamisama-kara-chiito-noryoku-wo-9-ko-morau /manga/yosoji-no-ossan-kamisama-kara-cheat-nouryoku-o-9-ko-morau 301
 /manga/yosoji-to-futago-no-meshi-jijo /manga/yosoji-to-futago-no-meshi-jijou 301
 /manga/yosoro /manga/yoosoroo 301
-/manga/yosshii-sutorii-4-koma-gyagu-batoru-nikoniko-hen /manga/yosshii-story-4-koma-gyagu-battle-nikoniko-hen 301
 /manga/yosshii-sutorii-hen /manga/yosshii-story-hen 301
 /manga/yotamono-sadame-yaoya-chou-no-kantei-kitan /manga/yotamono-sadame 301
 /manga/yotaro-kun /manga/yotarou-kun 301
