@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// ★題と説明文を付ける(2026-12-22。 旧=ホームと同じ題だった)。 noindex は Next が自動で付ける
+export const metadata: Metadata = {
+  title: "ページが見つかりません",
+  description: "お探しのページは見つかりませんでした。題名・著者名の検索や、ホームからお探しください。",
+};
 
 export default function NotFound() {
   return (
