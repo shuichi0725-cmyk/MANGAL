@@ -67,6 +67,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 2 | ★**増加分に絞る**(必須) | `python scripts/_preorder-increment.py`  ← prev差分+過去draft除外。飛ばすと水増し |
 | 3 | 分類 | `python scripts/_preorder-classify.py` |
 | 4 | ①続巻→種4+反映 | `python scripts/_preorder-apply-zokkan.py` → `python scripts/_reflect-targeted.py --only <touched> --commit-only` ★**--push禁止**=commit止め(最後にまとめて1回push) |
+| 4b | ★**兄弟巻の掃引**(2026-12-24新設) | `python scripts/_exists.py --build` → `python scripts/_preorder-sibling-sweep.py`(約5秒・読むだけ) ← 分類器で拾えず埋もれた続巻の候補表。**必ず手順4の反映の後**(前だと当日分も並ぶ)。下「2026-12-24 の恒久修正」1 |
 | 4.5 | ★**preview入れ替え**(2026-08-11 ユーザ裁定=「追加でなく黙って入れ替え」/ 2026-08-15 範囲是正) | `python scripts/_preorder-preview-swap.py` ← **preview の現掲示物を由来を問わず全部退場**(日次ドラフト・手作業の確認用コピーとも)。データは消えない= ドラフトは `.cache/preorders/drafts/`、手作業コピーは `data/manga.v2` が実体。残したいセットは `data/seeds/preview-keep.txt` に1行1slugで明示。**確認を取らず毎回実行** |
 | 5 | ②③新作ドラフト | `python scripts/_preorder-gen-preview.py new1a` ; `new1b` |
 | 6 | ④途中巻ドラフト | `python scripts/_preorder-gen-midfill.py` |
@@ -469,6 +470,22 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 - ★**手順8(ヨミ照合)の実行中に生成・rename をしない**の再確認: 照合器が最後に全行を書き戻すので、走行中に `--isbn` 再生成した
   新作の kana-pending 行が**消えた**(rename の slug 更新も戻った)。照合後に1行ずつ数えて足し直した。
 - ex_mid 保留から既存頁の続巻3冊(カイジ文庫版8-9・病弱な悪役令嬢7)を `_exists.py --title` で拾い転送(2026-10-13 の9の手順どおり)。
+
+### ★2026-12-24 の恒久修正(実踏4型)
+1. ★**続巻を1回逃すと永久に埋もれる**(U149 5〜19・After20 5〜18・テムパル 3〜6・ドローイング 21〜22 が 8〜12月の間出ていなかった):
+   続巻判定は「頁の最大巻+1〜+3」だけを認めるので、逃すと差が開いて「裸数字末尾」skip か再投入(requeue_hold)に落ちたままになる。
+   `_preorder-sibling-sweep.py` が楽天予約の累積(harvest-history)で「同じ題+同じ出版社の本が既に1頁に載っている」時に、
+   最大巻+1から途切れず続く範囲を候補に出す。初回=当日分を除き75冊(うち予約頁の2巻が多数)。適用= classified.json の zokkan だけを
+   候補に差し替えて `_preorder-apply-zokkan.py`(★終わったら classified.json と zokkan-touched.json を元に戻して合わせる)。
+   deny と特装版は候補に出ない。canonical 頁は `_canonical-append-volume.py`、overrides の新装版タブは手で追記。
+2. **再刊レーベルの続きが通常版に混ざる**(スリースター 2〜・Forward! 4〜・今どきの若いモンは 7〜 = Cygames の再刊が、小学館/一迅社の通常版の続きに付いた):
+   続巻の出版社が通常版と違い、同じ出版社の1巻が別に出ていれば再刊。種4の edition_type を shinsoban・edition_label「Cygames版」・imprint にして版を分ける。
+3. **「全巻回収不成立」は楽天の題検索1回で揃うことが多い**(Cygames の7作・純潔の男装令嬢騎士・ギルドの雑用係・恋愛は来世・溺れる熱): 回収は手元の
+   `isbn-title-map.json` しか見ない=1巻が予約収集を始める前の発売だと揃わない。当日の ex_mid 保留は `rakuten_live_retry(env,title=…)` で全巻を確かめ、
+   題を map に足して `_preorder-gen-midfill.py --isbn`。★同題の小説(ノベルス)が混ざる=レーベルで漫画だけ選ぶ。
+4. 楽天ヨミの「1」が **イッカン**(魔王様、結婚です！): `strip_kana_known_vol` に追加。
+- `_preorder-transfer-continuation.py` は `--date --publisher --title --cover` を渡さないと発売日が空で入る(付け忘れ4冊を補完した)。
+- 著者欄が会社名(約束をしたのは私じゃない=RIDI)は保留。
 
 ### ★今日の学び(runbookに焼いた恒久修正・再発防止)
 - 増加分ゲート(過去draft再カウント防止) / kana捏造hold / slug辞書装置 / 発売日=種2引き当て / 書影=実URL(構築禁止) / 1API全フィールド捕捉(caption→genre) / preview今回のみ。

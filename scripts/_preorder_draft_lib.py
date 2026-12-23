@@ -338,6 +338,7 @@ def strip_kana_known_vol(kana, vol=None, part=None, base=None):
     if isinstance(vol, int):
         if vol == 1:
             tails += ["ジョウカン", "ジョウ"]          # 上下巻の第1巻はヨミが「ジョウ」のことがある
+            tails += ["ダイイッカン", "イッカン"]     # ★「1」の楽天ヨミが促音の「イッカン」(2026-12-24 魔王様、結婚です！→…デスイッカン)
         if vol == 2:
             tails += ["ゲカン", "ゲ"]
         if _VOL_READ.get(vol):
