@@ -2,7 +2,10 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/act-age /manga/akutaaju 301
+/manga/aisare-chuiho /manga/aisare-chuuihou 301
 /manga/barubora /manga/barbara 301
+/manga/bushido-sixteen /manga/bushidou-sixteen 301
 /manga/daiya-no-a-act-2 /manga/diamond-no-a-act-2 301
 /manga/daiya-no-eesu-akuto-tsu /manga/diamond-no-a-act-2 301
 /manga/diamond-no-ace-act-tsuu /manga/diamond-no-a-act-2 301
@@ -10,6 +13,7 @@
 /manga/fantajii-bishojo-juniku-oji-san-to /manga/fantasy-bishoujo-juniku-oji-san-to 301
 /manga/gorugo-13 /manga/golgo-13 301
 /manga/gotobun-no-hanayome /manga/gotoubun-no-hanayome 301
+/manga/hataraku-saibo-black /manga/hataraku-saibou-black 301
 /manga/hayate-no-gotoku-kanzenban /manga/hayate-no-gotoku 301
 /manga/hibi-chocho /manga/hibi-chouchou 301
 /manga/hotel-2 /manga/hotel 301
@@ -17,8 +21,13 @@
 /manga/kochira-katsushikaku-kameari-koen-mae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/kochira-katsushikaku-kameari-koenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
 /manga/kochira-katsushikaku-kameari-kouenmae-hashutsujo /manga/kochira-katsushikaku-kameari-kouen-mae-hashutsujo 301
+/manga/kokoro-natsume-2023 /manga/kokoro-natsume 301
 /manga/kurobara-arisu /manga/kurobara-alice 301
 /manga/kurobara-arisu-da-kaapo-aru-fiine /manga/kurobara-alice-da-kaapo-aru-fiine 301
+/manga/kuzuryu /manga/kuzuryuu 301
+/manga/mannen-dranku-no-chunen-bokensha-yotta-ikioi-de-densetsu-no-ken-o-hikkonuku /manga/mannen-dranku-no-chuunen-boukensha-yotta-ikioi-de-densetsu-no-ken-o-hikkonuku 301
+/manga/ningen-shikkaku-2011 /manga/ningen-shikkaku-ito 301
+/manga/ningen-shikkaku-ito-2010 /manga/ningen-shikkaku-ito 301
 /manga/oke-no-monsho /manga/ouke-no-monshou 301
 /manga/reberu-1-de-idomu-shibari-purei /manga/level-1-de-idomu-shibari-play 301
 /manga/showa-tenno-monogatari /manga/shouwa-tennou-monogatari 301
@@ -498,7 +507,6 @@
 /manga/ace-umino-1990 /manga/ace-umino 301
 /manga/achilles /manga/akiresu 301
 /manga/achilleus-argos-no-gunshin /manga/akireusu 301
-/manga/act-age /manga/akutaaju 301
 /manga/act-raiser /manga/akutoreizaa 301
 /manga/ad-police-shuen-toshi /manga/ad-police-shuuen-toshi 301
 /manga/adachi-naito-kurabu /manga/adachi-naito-club 301
@@ -703,7 +711,6 @@
 /manga/airabuketsuekigata /manga/i-love-ketsuekigata 301
 /manga/airanto-emaki /manga/airantou-emaki 301
 /manga/airisu-misuteiria-shojo-no-tsumugu-yume-no-hiseki /manga/iris-misuteiria-shoujo-no-tsumugu-yume-no-hiseki 301
-/manga/aisare-chuiho /manga/aisare-chuuihou 301
 /manga/aisare-kohi-no-yuutsu /manga/aisare-kouhi-no-yuuutsu 301
 /manga/aisare-oji-no-isekai-honobono-seikatsu /manga/aisare-ouji-no-isekai-honobono-seikatsu 301
 /manga/aisarenakatta-shachiku-reijo-wa-daini-oji-mofumofu-ni-iyasare-chu /manga/aisarenakatta-shachiku-reijou-wa-daini-ouji-mofumofu-ni-iyasare-chuu 301
@@ -3002,7 +3009,6 @@
 /manga/busamen-danshi /manga/busamen-otoko 301
 /manga/bushi-ni-kyukon-sareta-koshaku-reijo-desuga /manga/bushi-ni-kyuukon-sareta-koushaku-reijou-desu 301
 /manga/bushido-manpuku-monogatari /manga/bushidou-manpuku-monogatari 301
-/manga/bushido-sixteen /manga/bushidou-sixteen 301
 /manga/bushido-to-iu-wa-shinu-koto-to-mitsuketari /manga/bushidou-to-iu-wa-shinu-koto-to-mitsuketari 301
 /manga/bushido-zanpan-monogatari /manga/bushidou-zanpan-monogatari 301
 /manga/bushizawa-reshiibu /manga/bushizawa-receive 301
@@ -8165,7 +8171,6 @@
 /manga/hataraku-mao-sama-no-meshi /manga/hataraku-maou-sama-no-meshi 301
 /manga/hataraku-saibo /manga/hataraku-saibou 301
 /manga/hataraku-saibo-baby /manga/hataraku-saibou-baby 301
-/manga/hataraku-saibo-black /manga/hataraku-saibou-black 301
 /manga/hataraku-saibo-friend /manga/hataraku-saibou-friend 301
 /manga/hataraku-saibo-howaito /manga/hataraku-saibou-white 301
 /manga/hataraku-saibo-illegal /manga/hataraku-saibou-illegal 301
@@ -13767,7 +13772,6 @@
 /manga/kokoro-jidosha /manga/kokoro-jidousha 301
 /manga/kokoro-mo-karada-mo-daikaiho-harenchi-musume-no-dai-tan-yagai-honban /manga/kokoro-mo-karada-mo-daikaihou-harenchi-musume-no-dai-tan-yagai-honban 301
 /manga/kokoro-momochi-2006 /manga/kokoro-momochi 301
-/manga/kokoro-natsume-2023 /manga/kokoro-natsume 301
 /manga/kokoro-ni-hana-wo /manga/kokoro-ni-hana-o 301
 /manga/kokoro-ni-yasashii-tankobon /manga/kokoro-ni-yasashii-tankoubon 301
 /manga/kokoro-no-koe-ga-kikoeru-akuyaku-reijo-wa-kyo-mo-koinu-denka-ni-honro-sareru-comic /manga/kokoro-no-koe-ga-kikoeru-akuyaku-reijou-wa-kyou-mo-koinu-denka-ni-honrou-dekiaisareru-comic 301
@@ -14887,7 +14891,6 @@
 /manga/kuzumotosanchi-no-yonkyodai /manga/kuzumotosanchi-no-yonkyoudai 301
 /manga/kuzuouji-yarinaosu-zamaasareteshindakedo-kondowasujigakibuchikowashitei /manga/kuzu-ouji-yarinaosu-zamaa-sarete-shinda-kedo-kondo-wa-sujigaki-buchikowashite-iki-nobiru 301
 /manga/kuzuri-no-jamu /manga/kuzuri-no-jam 301
-/manga/kuzuryu /manga/kuzuryuu 301
 /manga/kyabajo-to-himoneko /manga/kyabajou-to-himoneko 301
 /manga/kyabaree-moso-sutaa /manga/kyabaree-mousou-star 301
 /manga/kyabetsubatake-no-i-san-sozokunin /manga/kyabetsubatake-no-i-san-souzokunin 301
@@ -16462,7 +16465,6 @@
 /manga/manmosuraikuna-ojo-sama /manga/manmosuraikuna-ojou-sama 301
 /manga/mannaka-no-oji /manga/mannaka-no-ouji 301
 /manga/mannen-2i-dakara-to-kando-sareta-shonen-mujikaku-2-muso-suru /manga/mannen-2i-dakara-to-kandou-sareta-shounen-mujikaku-2-musou-suru 301
-/manga/mannen-dranku-no-chunen-bokensha-yotta-ikioi-de-densetsu-no-ken-o-hikkonuku /manga/mannen-dranku-no-chuunen-boukensha-yotta-ikioi-de-densetsu-no-ken-o-hikkonuku 301
 /manga/manpuku-shokudo /manga/manpuku-shokudou 301
 /manga/manpuku-tabehodai-in-tokyo /manga/manpuku-tabehoudai-in-tokyo 301
 /manga/manpuku-yuyuki /manga/manpuku-yuuyuuki 301
@@ -18054,7 +18056,6 @@
 /manga/musume-no-shinyu-chan /manga/musume-no-shinyuu-chan 301
 /manga/musumegahahanichikazukutoki /manga/musume-ga-haha-ni-chikazuku-toki 301
 /manga/mutachi /manga/muutachi 301
-/manga/mutant-turtles-ore-tacha-kame-na-4-ninkumi /manga/mutant-taatoruzu 301
 /manga/muteki-boken-shakuma /manga/muteki-bouken-shakuma 301
 /manga/muteki-joshi-kosei /manga/muteki-joshi-joshikousei 301
 /manga/muteki-no-banno-yosai-de-kaiteki-suroraifu-wo-okurimasu /manga/muteki-no-bannou-yousai-de-kaiteki-slow-life-o-okurimasu 301
@@ -18921,8 +18922,6 @@
 /manga/ningen-kyoki-katsuo /manga/ningen-kyouki-katsuo 301
 /manga/ningen-no-joken /manga/ningen-no-jouken 301
 /manga/ningen-no-shomei /manga/ningen-no-shoumei 301
-/manga/ningen-shikkaku-2011 /manga/ningen-shikkaku-ito 301
-/manga/ningen-shikkaku-ito-2010 /manga/ningen-shikkaku-ito 301
 /manga/ningen-shoshitsu /manga/ningen-shoushitsu 301
 /manga/ningenku-jintaicho /manga/ningenku-jintaichou 301
 /manga/ningenkyoki /manga/ningenkyouki 301
