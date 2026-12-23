@@ -39,4 +39,4 @@ metadata:
 - [⏳著者QIDが別人(3/40)](author_qid_wrong_person.md)
 - [著者QID是正は確認不要](feedback_author_qid_fix_no_confirm.md)
 - [AniList補完が同名別人を入れる(sora/三月ソラ)](anilist_author_fill_same_name_conflation.md)
-- [⏳著者欄の全頁照合12/23(案の表まで)](author_credit_audit_2026_12_23.md)
+- [⏳著者欄の全頁照合12/23=382頁+予約の読み168頁を反映済(本番は次の週次)・残り=別人の疑い75/人間失格/混在615](author_credit_audit_2026_12_23.md)
