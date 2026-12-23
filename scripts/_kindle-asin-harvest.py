@@ -1133,12 +1133,21 @@ def gap_targets(order_seed):
     age = (time.time() - os.path.getmtime(CAND2)) / 86400
     if age > 3:
         print(f"★candidates-v2.jsonl が {age:.0f}日前の物。 先に rejudge を打つと正確になる", flush=True)
-    capped, last = set(), {}
+    capped, last, over = set(), {}, {}
     rx = re.compile(r'"at": "([^"]+)", "kind": "(kindle-search[^"]*)", "slug": "([^"]+)"')
     for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jsonl.gz"))):
         for ln in gzip.open(f, "rt", encoding="utf-8"):
             m = rx.search(ln[:400])
-            if not m or m.group(2).startswith(_VOL_KIND) or '"status": 200' not in ln[:3000]:
+            if m and m.group(2) == _VOL_KIND and '"itemPage": 1,' in ln[:3000]:
+                tot = re.search(r'"totalResultCount": (\d+)', ln)
+                q = re.search(r'"keywords": "([^"]*)"', ln[:3000])
+                if tot and int(tot.group(1)) > 10 and q:
+                    k2 = re.search(r"（(\d+)）$", q.group(1))
+                    k1 = None if k2 else re.search(r" (\d+)(?: \D+)?$", q.group(1))
+                    if k2 or k1:
+                        over[(m.group(3), int((k2 or k1).group(1)))] = 2 if k2 else 1
+                continue
+            if not m or m.group(2).startswith((_VOL_KIND, _AU_KIND)) or '"status": 200' not in ln[:3000]:
                 continue
             at, _, src = m.groups()
             last[src] = max(last.get(src, ""), at[:10])
@@ -1212,8 +1221,29 @@ def gap_targets(order_seed):
         s = src_of.get(sl)
         if s and s in live and s not in any_ok and last.get(s) and last[s] <= at:
             out.append({"key": f"{s}|page|author-{at}", "src": s, "mode": "page", "number": None, "type": "author"})
+    # deep = 巻番号つき検索が10件を超え、1頁目だけ見て「なし」にした巻(続きの頁を読む・2026-12-23)
+    have = {json.loads(ln)["isbn13"] for ln in open(os.path.join(ROOT, "data", "seeds", "kindle-asin.jsonl"), encoding="utf-8") if ln.strip()}
+    none = {(s, int(v["number"])): v for (s, _), vs in by.items() for v in vs if v["verdict"] == "none" and v["isbn13"] not in have}
+    for (s, n) in sorted(over):
+        if (s, n) in none:
+            f2 = over[(s, n)]
+            out = [u for u in out if not (u["src"] == s and u["number"] == n)]
+            out.append({"key": f"{s}|{n}|deep", "src": s, "mode": "vol", "number": n, "type": "deep", "form": f2})
+    # author_all = 発売済みの「なし」が残る頁の作者を、名前だけで全部取る(1人1回・題の言い方に左右されない・2026-12-23 ユーザ案)
+    auth, rows_ = defaultdict(set), {r[0]: r for r in json.load(open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))["d"]}
+    for (s, _), v in none.items():
+        od = v["our_date"] or ""
+        r = rows_.get(v["slug"])
+        if not od or od > today[:len(od)] or not r or not (r[8] or r[9]):
+            continue
+        a = (r[8] or r[9])[0].split("\t")[0].strip()
+        if len(norm(a)) >= 2 and a not in ("(unknown)", "unknown", "不明", "編著", "アンソロジー", "オムニバス"):
+            auth[a].add(s)
+    out += [{"key": f"@au|{a}", "src": f"@au:{a}", "mode": "author", "number": None, "type": "author_all", "author": a, "pages": len(ss)}
+            for a, ss in sorted(auth.items())]
     pages = sorted({u["src"] for u in out})
     random.Random(order_seed).shuffle(pages)  # ★人気順にしない
+    pages.sort(key=lambda s: s.startswith("@au:"))  # 名指しの巻を先に、作者まるごとを後に
     g = defaultdict(list)
     for u in out:
         g[u["src"]].append(u)
@@ -1223,6 +1253,8 @@ def gap_targets(order_seed):
                 fo.write(json.dumps(u, ensure_ascii=False) + "\n")
     c = Counter(u["type"] for u in out)
     print(f"穴埋めの対象 {len(out)}件 / {len(pages)}頁 {dict(c)} → {GAP_TARGETS}")
+    if c["author_all"]:
+        print(f"作者まるごと {c['author_all']}人 = 1人平均3.3回として 約{c['author_all'] * 3.3 * 12.4 / 3600:.0f}時間(下の時間には1人1回分しか入っていない)")
     print(f"最大 約{len(out) * 12.4 / 3600:.1f}時間(隣の巻が一緒に見つかった分・3回続けて何も出ない頁は飛ばすので、実際はこれより短い)")
 
 
@@ -1238,10 +1270,48 @@ def search_vol(pi, number, form=1):
     """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし)。"""
     t = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
     q = f"{t}（{number}）" if form == 2 else " ".join(x for x in (t, str(number), pi["author"]) if x)
-    req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": 1, "resources": FULL}
-    st, resp = call("searchItems", req)
-    save_raw(_VOL_KIND, req, st, resp, pi["src"])
-    return [_item_brief(x) for x in ((resp.get("searchResult") or {}).get("items") or [])] if st == 200 else []
+    # ★2026-12-23 Re:ゼロ第四章4巻(ユーザ共有の画面): 「第四章 … 4」が166件に当たり、1頁目は14〜1巻で4巻が無い = 1頁目だけ見て「なし」にしていた。
+    #   目当ての巻が出るまで続きの頁をめくる(最大10頁)。 題の合う物が1件も無い頁が出たら、その先は無関係なのでやめる。
+    out, nt = [], norm(t)
+    for page in range(1, 11):
+        req = {"keywords": q, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
+        st, resp = call("searchItems", req)
+        save_raw(_VOL_KIND, req, st, resp, pi["src"])
+        if st != 200:
+            break
+        br = [_item_brief(x) for x in ((resp.get("searchResult") or {}).get("items") or [])]
+        out += br
+        if len(br) < 10 or not any(nt in norm(b["title"]) for b in br):
+            break
+        if any(int(r["number"]) == number and r["kindle_asin"] for r in judge_page(pi, out)):
+            break
+    return out
+
+
+_AU_KIND = "kindle-search-author-all"
+
+
+def search_author_all(name):
+    """★2026-12-23 作者名だけで Kindle の本を全部取る(題も巻も付けない・最大100件)。 判定は rejudge(手元)。 → 件数。
+    author 指定で0件なら keywords でもう1回(title/author 指定は時々0件を返す癖がある)。"""
+    n = 0
+    for field in ("author", "keywords"):
+        for page in range(1, 11):
+            req = {field: name, "searchIndex": "KindleStore", "itemCount": 10, "itemPage": page, "resources": FULL}
+            st, resp = call("searchItems", req)
+            save_raw(_AU_KIND, req, st, resp, "@au:" + name)
+            if st != 200:
+                return n
+            its = (resp.get("searchResult") or {}).get("items") or []
+            n += len(its)
+            if len(its) < 10:
+                break
+            # keywords は作者と無関係な物も出るので、作者の合う物が無い頁でやめる
+            if field == "keywords" and not any(norm(name) in norm(a) for x in its for a in _item_brief(x)["authors"] if a):
+                break
+        if n:
+            break
+    return n
 
 
 def harvest_gap(max_calls):
@@ -1281,6 +1351,14 @@ def harvest_gap(max_calls):
         for src, us in g.items():
             if halted or stop_now():
                 break
+            if us[0]["mode"] == "author":
+                n = search_author_all(us[0]["author"])
+                finish(us[0], "author_ok" if n else "author_none")
+                npage += 1
+                if npage % 25 == 0:
+                    print(f"[{time.strftime('%H:%M')}] {npage}/{len(g)} / {dict(stat)} / 呼出{CALLS['searchItems']}"
+                          f" / {(time.time() - t0) / 60:.0f}分 / 24h {_used_24h()}単位", flush=True)
+                continue
             p = os.path.join(ROOT, "data", "manga.v2", src + ".yml")
             if not os.path.exists(p):
                 continue  # 作り直し中などで一時的に無い = 済みにせず次回へ
@@ -1337,6 +1415,39 @@ def harvest_gap(max_calls):
     print(f"\n今回 {npage}頁 / {dict(stat)} / 呼出{dict(CALLS)} / 残{len(_gap_left()[1])}件 / 24h {_used_24h()}単位", flush=True)
 
 
+def _catalog_fill(pages, items):
+    """★2026-12-23 ユーザ「検索文言を緩くして全部取得して(手元で)判断」: 自分の頁の検索に出なかった本が、別の頁・作者まるごと(author_all)の
+    応答に入っていることがある(チ。/DEAR BOYS ACT II/バキ外伝 など 12/23 実測 約490巻が検索ゼロ回で採れた)。
+    全検索の商品を1つの一覧にして、「なし」の巻だけを同じ照合でもう一度見る。 既に採る/見直しの巻は変えない。
+    ほかで採っている ASIN・漫画でない物は使わない。 著者違いの見直し(author/author_alt_b)は一覧が広い分ほぼ同題の別作品なので「なし」のまま。"""
+    cat = {a: b for d in items.values() for a, b in d.items()}
+    used = {o["kindle_asin"] for _, rows in pages for o in rows if o["verdict"] == "take"}
+    head = defaultdict(list)
+    for a, b in cat.items():
+        if a in used or _not_manga(b["nodes"]):
+            continue
+        t = norm(b["title"])
+        if len(t) >= 2:
+            head[t[:3]].append((t, a))
+    n = Counter()
+    for pi, rows in pages:
+        left = {(o["edition"], o["number"], o["isbn13"]): i for i, o in enumerate(rows) if o["verdict"] == "none"}
+        nt = norm(pi["title"])
+        if not left or not nt:
+            continue
+        pre = nt[:max(3, min(len(nt), 6))]
+        its = [cat[a] for t, a in head.get(nt[:3], []) if t.startswith(pre)]
+        if not its:
+            continue
+        for o in judge_page(pi, its):
+            i = left.get((o["edition"], o["number"], o["isbn13"]))
+            if i is None or o["verdict"] == "none" or o.get("why") in ("author", "author_alt_b"):
+                continue
+            rows[i] = {**o, "via": "catalog"}
+            n[o["verdict"]] += 1
+    return n
+
+
 def rejudge():
     """★2026-12-20 API を呼ばずに、 保存した生応答(raw/*.jsonl.gz の全検索)で全頁を判定し直す → candidates-v2.jsonl。
     今の照合(副題の長さ上限なし・別頁題の除外・版の一致・同ASINの版重複・話売り・異体字)で作る。 収穫中でも走らせてよい
@@ -1372,8 +1483,11 @@ def rejudge():
         TITLE_INDEX.setdefault(norm(pi["title"]), set()).update({pi["slug"], pi["src"]})
     print(f"頁 {len(pis)} を読み込み ({time.time() - t0:.0f}秒)", flush=True)
     out = []
-    for pi in pis:
-        out += judge_page(pi, list(items.get(pi["src"], {}).values()))
+    pages = [(pi, judge_page(pi, list(items.get(pi["src"], {}).values()))) for pi in pis]
+    n_cat = _catalog_fill(pages, items)
+    print(f"全検索の商品一覧から補った巻: {dict(n_cat)} ({time.time() - t0:.0f}秒)", flush=True)
+    for _, rows in pages:
+        out += rows
     # 頁をまたぐ同ASIN
     title_of = {pi["src"]: norm(pi["title"]) for pi in pis}
     by = defaultdict(list)
