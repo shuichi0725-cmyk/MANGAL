@@ -668,7 +668,31 @@ def page_info(path):
             "authors": [str(a.get("name") or "") for k in ("authors", "original_authors") for a in (d.get(k) or []) if a.get("name")]}
 
 
+def _alt_author_review(pi, items, out):
+    """2人目以降の著者で題+巻が合う「なし」を見直しへ。 必ず一番最後に通す(ふりがな抜きの見直しより先に置くと、そちらで採れる14巻を潰した)。"""
+    # ★2026-12-23 Hey!リキ型(ユーザ共有の画面): Kindle の著者が永田晃一だけ・頁の先頭は髙橋ヒロシ・Kindle の日付は配信日
+    #   = 上の「日付±62日」に掛からず 4〜24巻が「なし」=「見つからない」と誤って報告していた。
+    #   2人目以降の著者で題+巻が合う物は「なし」でなく見直し(why=author_alt_b)へ。 自動では採らない
+    #   (実測122巻中16巻が、原作者だけ同じ別の漫画家の版・小説・同じ頁に混ざった別シリーズ=電車男/犬神家の一族/ストライクウィッチーズ)。
+    for au in pi.get("authors") or []:
+        left = {(o["edition"], o["number"], o["isbn13"]): i for i, o in enumerate(out) if o["verdict"] == "none"}
+        if not left:
+            break
+        if not au or au == pi["author"]:
+            continue
+        used = {o["kindle_asin"] for o in out if o["verdict"] != "none"}
+        for o in _judge_page_one({**pi, "author": au}, items):
+            i = left.get((o["edition"], o["number"], o["isbn13"]))
+            if i is not None and o["verdict"] != "none" and o["kindle_asin"] not in used:
+                out[i] = {**o, "verdict": "review", "why": "author_alt_b"}
+    return out
+
+
 def judge_page(pi, items):
+    return _alt_author_review(pi, items, _judge_page_ruby(pi, items))
+
+
+def _judge_page_ruby(pi, items):
     """_judge_page_au の後、題にふりがなが在る頁(「2.5次元の誘惑(リリサ)」)だけ、「なし」の巻をふりがな抜きで見直す。"""
     out = _judge_page_au(pi, items)
     if not _RUBY.search(unicodedata.normalize("NFKC", pi["title"])) or all(o["verdict"] != "none" for o in out):
@@ -706,21 +730,6 @@ def _judge_page_au(pi, items):
             continue
         hit = any(x in y or y in x for x in pa for y in au_of.get(a["kindle_asin"], []) if y)
         out[i] = {**a, "verdict": "take" if hit else "review", "why": "author_alt" if hit else "author"}
-    # ★2026-12-23 Hey!リキ型(ユーザ共有の画面): Kindle の著者が永田晃一だけ・頁の先頭は髙橋ヒロシ・Kindle の日付は配信日
-    #   = 上の「日付±62日」に掛からず 4〜24巻が「なし」=「見つからない」と誤って報告していた。
-    #   2人目以降の著者で題+巻が合う物は「なし」でなく見直し(why=author_alt_b)へ。 自動では採らない
-    #   (実測122巻中16巻が、原作者だけ同じ別の漫画家の版・小説・同じ頁に混ざった別シリーズ=電車男/犬神家の一族/ストライクウィッチーズ)。
-    for au in pi.get("authors") or []:
-        left = {(o["edition"], o["number"], o["isbn13"]): i for i, o in enumerate(out) if o["verdict"] == "none"}
-        if not left:
-            break
-        if not au or au == pi["author"]:
-            continue
-        used = {o["kindle_asin"] for o in out if o["verdict"] != "none"}
-        for o in _judge_page_one({**pi, "author": au}, items):
-            i = left.get((o["edition"], o["number"], o["isbn13"]))
-            if i is not None and o["verdict"] != "none" and o["kindle_asin"] not in used:
-                out[i] = {**o, "verdict": "review", "why": "author_alt_b"}
     return out
 
 
