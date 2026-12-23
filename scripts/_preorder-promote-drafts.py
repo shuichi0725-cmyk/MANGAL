@@ -43,6 +43,17 @@ if os.path.exists(pend):
         r = json.loads(l)
         kstat[r.get("slug")] = r.get("status")
 
+# ★外すと決めた本は本番化しない(2026-12-24): 麻雀コンボ理論は 7/18 に外したのに、preview に残ったドラフトを
+#   一括で本番化した時に戻った。恒久除外簿 preorder-deny.jsonl を ISBN で見て止める(日次の増加分ゲートは題だけを見る)。
+deny = {}
+_dp = os.path.join(ROOT, "data", "seeds", "preorder-deny.jsonl")
+if os.path.exists(_dp):
+    for l in open(_dp, encoding="utf-8"):
+        if l.strip():
+            r = json.loads(l)
+            if r.get("isbn13"):
+                deny[str(r["isbn13"])] = str(r.get("reason", ""))[:60]
+
 done = skip = 0
 promoted = []
 for slug in sorted(targets):
@@ -53,6 +64,9 @@ for slug in sorted(targets):
     if os.path.exists(dst_v2):
         print(f"  skip(本番に既存slug): {slug}"); skip += 1; continue
     d = yaml.safe_load(open(src, encoding="utf-8"))
+    _ng = [str(v.get("isbn13")) for e in d.get("editions") or [] for v in e.get("volumes") or [] if str(v.get("isbn13")) in deny]
+    if _ng:
+        print(f"  skip(恒久除外簿): {slug} {_ng[0]} {deny[_ng[0]]}"); skip += 1; continue
     meta = d.pop("_preorder_draft", {}) or {}
     # ★由来は実際の出所で書く(2026-07-27): 予約ドラフト以外(日次蒸留BのNDL新着頁など)も
     #   このscriptで本番化するため、meta無しを一律"rakuten-preorder"と書くと来歴が嘘になる。
