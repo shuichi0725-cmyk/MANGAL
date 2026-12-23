@@ -32,3 +32,4 @@ metadata:
 - [Edge headless/CDPで撮って確かめる](headless_edge_capture_cdp.md)
 - [全体grepは裏で居座る](grep_whole_repo_lingers.md)
 - [Wikipedia API 429=全題名ダンプで回避](wikipedia_api_rate_limit.md)
+- [★使い方確認の--helpで本番KVに書いた(12/23)=知らない道具は先に中身を読む](kv_redirects_help_wrote_prod.md)

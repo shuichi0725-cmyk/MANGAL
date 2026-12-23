@@ -22,6 +22,11 @@ JSON_PATH = ROOT / ".cache" / "redirects.json"
 
 
 def main() -> None:
+    # ★引数は無い道具。--help 等を付けて打つと、以前はそのまま本番KVへ書いていた(2026-12-23 実害)。
+    if sys.argv[1:]:
+        print(__doc__)
+        sys.exit("引数は受け付けない = 何も書かずに終了")
+
     # ① 再生成(slug-aliases.yml が正本。stale JSON を投入しないため毎回焼き直す)
     r = subprocess.run([sys.executable, "scripts/_gen-redirects.py"], cwd=ROOT)
     if r.returncode != 0:
