@@ -13,7 +13,9 @@ year_ended: null
 year_started: 2025
 status: ongoing
 demographic: null
-genres: []
+genres:
+- action
+- supernatural
 editions:
 - type: standard
   label: 通常版
@@ -76,3 +78,4 @@ _preorder_draft:
 
     「ありえない」が加速する、トンデモ異能力バトル第8巻！'
   note: 取りこぼし作品(予約巻v8発見→キャッシュ全巻回収8冊)。過去巻の日付/確証は本番化前にNDL等で要補完
+genres_provisional: true

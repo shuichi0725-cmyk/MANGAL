@@ -16,7 +16,9 @@ year_ended: null
 year_started: 2024
 status: ongoing
 demographic: null
-genres: []
+genres:
+- romance
+- fantasy
 editions:
 - type: standard
   label: 通常版
@@ -42,5 +44,10 @@ _preorder_draft:
   class: ex_mid
   added_at: '2026-12-24'
   source: rakuten-preorder
-  rakuten_caption: null
+  rakuten_caption: '男装騎士が護衛として出会ったのは、美しく知略に富んだ王子でーー
+
+
+    故郷のため、女であることを隠して従軍していたノアは、精鋭ぞろいの護衛班に抜擢される。王子ヨハン警護の命を受けるが、当の彼は軽薄で人たらしな主君だった…!?　しかし仕えるにつれ、ヨハンの聡明さや国への想いを知り心惹かれていくノア。彼を襲う謀略に立ち向かいながらも、自分への好意を正面からぶつけてくる彼と、騎士である己の間で揺れー。'
   note: 取りこぼし作品(予約巻v3発見→キャッシュ全巻回収3冊)。過去巻の日付/確証は本番化前にNDL等で要補完
+  rakuten_genre_id: '001001012'
+genres_provisional: true
