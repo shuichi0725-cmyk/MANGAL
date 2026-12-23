@@ -1322,6 +1322,12 @@ extra:
     - isbn13: '9784301010333'
       number: 2
       release_date: '2027-01-25'
+    - isbn13: '9784301010906'
+      number: 3
+      release_date: '2027-02-25'
+    - isbn13: '9784301010913'
+      number: 4
+      release_date: '2027-02-25'
   kami-no-toride:
   - imprint: 手塚治虫漫画全集
     label: 手塚治虫漫画全集(1983)
@@ -3954,3 +3960,41 @@ extra:
       release_date: '2018-01-21'
       title_display: episode2
     note: '2026-12-11 NDL手元全件で確認: ODESSEY 1966～2005(復刊ドットコム2017-2018)=増補新装版・NDL注記「初版のタイトル等: オデッセイ1966～2003(飛鳥新社 2003/2004年刊)」。ユーザ「ダウンロードしたndlで調べられない？」'
+  toratsugumi:
+  - label: 新装版
+    publisher: 講談社
+    type: shinsoban
+    volumes:
+    - isbn13: '9784065470381'
+      number: 1
+      release_date: '2027-01-06'
+    - isbn13: '9784065470312'
+      number: 2
+      release_date: '2027-01-06'
+    - isbn13: '9784065470329'
+      number: 3
+      release_date: '2027-01-06'
+    note: '2026-12-24 日次蒸留: 楽天予約の新装版(題・著者一致)を版タブへ(2026-10-08 裁定=別頁を作らない)'
+  kuuchuu-yamucha-hanten:
+  - label: 新装版
+    publisher: KADOKAWA
+    type: shinsoban
+    volumes:
+    - isbn13: '9784041181201'
+      number: 1
+      release_date: '2026-12-24'
+      volume_label: 上
+    - isbn13: '9784041181218'
+      number: 2
+      release_date: '2026-12-24'
+      volume_label: 下
+    note: '2026-12-24 日次蒸留: 楽天予約の新装版(題・著者一致)を版タブへ(2026-10-08 裁定=別頁を作らない)'
+  phantom-dog:
+  - label: 新装版
+    publisher: KADOKAWA
+    type: shinsoban
+    volumes:
+    - isbn13: '9784041179673'
+      number: 1
+      release_date: '2027-02-01'
+    note: '2026-12-24 日次蒸留: 楽天予約の新装版(題・著者一致)を版タブへ(2026-10-08 裁定=別頁を作らない)'
