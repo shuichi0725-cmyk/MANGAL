@@ -1099,6 +1099,8 @@ def gap_targets(order_seed):
     capped = 検索が100件(10頁)で打ち切られた頁の巻 / mid = 前後の巻は採れているのに抜けた巻 / released = 照会した後に発売された巻
     edge = 同じ版の別の巻は採れているのに、端(1巻側/最新側)だけ抜けた巻(2026-12-22 追加。 巻番号つきでは未照会だった)
     retry = 巻番号つきで一度引いて出なかった巻(前後の巻は採れている)を、作者名を外した別の言い方で1回だけ引き直す(form=2)
+    skipped = 同じ版の別の巻は採れているのに、3回空振りの打ち切り(gave_up)で一度も引いていない巻(2026-12-23 追加。 題のふりがな・別名義の作者を
+              「無関係」と数え、怪物事変/Hey!リキ/パタリロ! など 308巻/45頁が済みになっていた) → 作者なし(form=2)で1回だけ引く
     author = 照会の後に著者欄を直した頁で、Kindle が1巻も出ていない物を頁ごと引き直す(2026-12-23 追加)
     + new_page = まだ一度も照会していない頁。 発売前の巻は入れない(発売後に打ち直せば released で入る)。"""
     import gzip, glob
@@ -1128,12 +1130,15 @@ def gap_targets(order_seed):
             by[(r["src"], r["edition"])].append(r)
     units = {}
     # 巻番号つきで実際に引いて出なかった巻(gave_up=引いていない は含めない)
-    asked = set()
+    asked, gave = set(), set()
     if os.path.exists(GAP_LOG):
         for ln in open(GAP_LOG, encoding="utf-8"):
             g = json.loads(ln)
             if g["mode"] == "vol" and g["result"] == "none":
                 asked.add(f"{g['src']}|{g['number']}")
+            elif g["mode"] == "vol" and g["result"] == "gave_up" and g.get("type") != "skipped":
+                gave.add(f"{g['src']}|{g['number']}")
+    gave -= asked
     for (src, _), vs in by.items():
         tk = [v["number"] for v in vs if v["verdict"] == "take"]
         for v in vs:
@@ -1156,6 +1161,8 @@ def gap_targets(order_seed):
                 u.update(key=f"{src}|{int(v['number'])}|f2", form=2)
             if tk and f"{src}|{int(v['number'])}" in asked:  # 一度引いた巻 = 言い方を変えて1回だけ(済みなら _gap_left が外す)
                 u.update(key=f"{src}|{int(v['number'])}|f2", type="retry", form=2)
+            elif tk and f"{src}|{int(v['number'])}" in gave:
+                u.update(key=f"{src}|{int(v['number'])}|s2", type="skipped", form=2)
             units.setdefault((src, int(v["number"])), u)
     done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
     out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
@@ -1274,7 +1281,9 @@ def harvest_gap(max_calls):
                     fo.write(src + "\n")
             vs = [u for u in us if u["mode"] == "vol"]
             order = [vs[0], vs[-1], vs[len(vs) // 2]] + vs if vs else []
-            nt, pa = norm(pi["title"]), norm(pi["author"])
+            # ★2026-12-23 ふりがな抜きの題・頁の著者の誰か でも「関係あり」と数える(先頭の著者と題の全文だけだと、在る頁まで3回で打ち切っていた)
+            nts = {x for x in (norm(pi["title"]), norm(_no_ruby(unicodedata.normalize("NFKC", pi["title"])))) if x}
+            pas = [x for x in (norm(a) for a in [pi["author"], *(pi.get("authors") or [])]) if x]
             seen, got, tried, related = set(), set(), 0, False
             for u in order:
                 if u["key"] in seen:
@@ -1290,9 +1299,10 @@ def harvest_gap(max_calls):
                     break
                 items = search_vol(pi, u["number"], u.get("form", 1))
                 tried += 1
-                related = related or any(nt and nt in norm(vol_of(b["title"])[0]) and
-                                         (not pa or any(pa in norm(a) or norm(a) in pa for a in b["authors"] if a)) for b in items)
+                related = related or any(any(t in norm(vol_of(b["title"])[0]) for t in nts) and
+                                         (not pas or any(p in norm(a) or norm(a) in p for p in pas for a in b["authors"] if norm(a))) for b in items)
                 got |= {int(r["number"]) for r in judge_page(pi, items) if r["kindle_asin"]}
+                related = related or bool(got)
                 finish(u, "hit" if u["number"] in got else "none"); seen.add(u["key"])
             npage += 1
             if npage % 25 == 0:
