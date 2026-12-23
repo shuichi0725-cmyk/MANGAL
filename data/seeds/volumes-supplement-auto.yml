@@ -48813,11 +48813,13 @@ volumes:
   release_date: '2027-01-15'
   pages: null
   publisher: Cygames
-  edition_type: standard
+  edition_type: shinsoban
   title_display: Forward!-フォワード!- 4
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=forward
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)
 - series_keys: *id055
   qid: null
   number: 5
@@ -48825,11 +48827,13 @@ volumes:
   release_date: '2027-01-15'
   pages: null
   publisher: Cygames
-  edition_type: standard
+  edition_type: shinsoban
   title_display: Forward!-フォワード!- 5
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=forward
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)
 - series_keys: *id055
   qid: null
   number: 6
@@ -48837,11 +48841,13 @@ volumes:
   release_date: '2027-01-15'
   pages: null
   publisher: Cygames
-  edition_type: standard
+  edition_type: shinsoban
   title_display: Forward!-フォワード!- 6
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=forward
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)
 - series_keys:
   - name:天宮久|name:ふるさと頂きます
   qid: null
@@ -67514,6 +67520,9 @@ volumes:
   - name:珠梨やすゆき|name:おかしな転生
   number: 15
   isbn13: '9784868543282'
+  release_date: '2027-03-10'
+  publisher: TOブックス
+  title_display: "おかしな転生XV 最強パティシエ異世界降臨（15）"
   edition_type: standard
   source: rakuten-preorder
   added_at: '2026-12-24'
@@ -67522,6 +67531,9 @@ volumes:
   - name:五木たすく|name:クラス全員で魔王転生!
   number: 3
   isbn13: '9784799222607'
+  release_date: '2027-02-08'
+  publisher: キルタイムコミュニケーション
+  title_display: "クラス全員で魔王転生！ 僕は「自販機作製ギフト」を選び砂漠にダンジョンをつくります！3"
   edition_type: standard
   source: rakuten-preorder
   added_at: '2026-12-24'
@@ -67530,6 +67542,9 @@ volumes:
   - name:ソラジマ|name:千鶴の夜明け
   number: 5
   isbn13: '9784911760208'
+  release_date: '2026-12-21'
+  publisher: ソラジマ
+  title_display: "千鶴の夜明け〜わたしに一途な旦那さま〜（第5巻）"
   edition_type: standard
   source: rakuten-preorder
   added_at: '2026-12-24'
@@ -67539,7 +67554,55 @@ volumes:
   - name:Laruha|name:あやかしお宿に嫁入りします。|sub:かくりよの宿飯
   number: 13
   isbn13: '9784045003554'
+  release_date: '2026-12-01'
+  publisher: KADOKAWA
+  title_display: "かくりよの宿飯　あやかしお宿に嫁入りします。13"
   edition_type: standard
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 日次1224 保留から転送
+- series_keys:
+  - name:吉田雄太|name:Forward!-フォワード!-
+  qid: null
+  number: 1
+  isbn13: '9784868660316'
+  release_date: '2026-10-15'
+  pages: null
+  publisher: Cygames
+  edition_type: shinsoban
+  title_display: Forward!-フォワード!- 1
+  source: rakuten-preorder
+  added_at: '2026-12-24'
+  note: 日次1224 Cygames再刊を版タブへ(スリースターと同型)
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)
+- series_keys:
+  - name:吉田雄太|name:Forward!-フォワード!-
+  qid: null
+  number: 2
+  isbn13: '9784868660323'
+  release_date: '2026-10-15'
+  pages: null
+  publisher: Cygames
+  edition_type: shinsoban
+  title_display: Forward!-フォワード!- 2
+  source: rakuten-preorder
+  added_at: '2026-12-24'
+  note: 日次1224 Cygames再刊を版タブへ(スリースターと同型)
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)
+- series_keys:
+  - name:吉田雄太|name:Forward!-フォワード!-
+  qid: null
+  number: 3
+  isbn13: '9784868660972'
+  release_date: '2027-01-15'
+  pages: null
+  publisher: Cygames
+  edition_type: shinsoban
+  title_display: Forward!-フォワード!- 3
+  source: rakuten-preorder
+  added_at: '2026-12-24'
+  note: 日次1224 Cygames再刊を版タブへ(スリースターと同型)
+  edition_label: Cygames版
+  imprint: サイコミ(Cygames)

@@ -577,3 +577,5 @@
 {"op": "reissue_edition_add", "slug": "imadoki-no-wakai-mon-wa", "at": "2026-12-24", "before": "新装版/再刊の巻が無い or 通常版に混在", "after": "版タブへ", "backup": ".cache/d1224-bak"}
 {"op": "reissue_edition_add", "slug": "three-star", "at": "2026-12-24", "before": "新装版/再刊の巻が無い or 通常版に混在", "after": "版タブへ", "backup": ".cache/d1224-bak"}
 {"op": "canonical_append_volume", "slug": "onihei-hankachou", "at": "2026-12-24", "number": 129, "isbn13": "9784160092297", "release_date": "2026-12-16", "before": "本体max128", "after": "巻129を末尾に追加", "evidence": "楽天予約 コミック 鬼平犯科帳129 文藝春秋", "backup": ".cache\\canonical-append-bak-2026-12-24\\onihei-hankachou.yml", "reversible": true}
+{"op": "reissue_edition_add", "slug": "tarachine-paradox", "at": "2026-12-24", "before": "一迅社版2巻のみ", "after": "KADOKAWA 9784045003967 を版タブへ", "backup": ".cache/d1224-bak"}
+{"op": "reissue_edition_add", "slug": "forward", "at": "2026-12-24", "before": "通常版に小学館1-3+Cygames4-6が混在", "after": "Cygames版1-6を版タブへ", "backup": ".cache/d1224-bak/vsa-2.yml"}
