@@ -4249,7 +4249,13 @@ def build_yml(
             or _load_edition_overrides().get(o["slug"]))
     if _eov:
         if _eov.get("editions"):
+            _eov_pubs = [ed.get("publisher") for ed in _eov["editions"]]
             o["editions"] = [clean_edition(ed) for ed in _eov["editions"]]
+            # ★ISBN から社名を引けない版は、seed に書いた社名を使う(2026-12-24: 秋田書店 1982 等で空欄になった)。
+            #   和文の社名だけ=内部キー(kadokawa 等)は出さない。
+            for _oe, _op in zip(o["editions"], _eov_pubs):
+                if not _oe.get("publisher") and _op and re.search(r"[ぁ-んァ-ヶ一-龥]", _op):
+                    _oe["publisher"] = _op
         # ★年の明示指定(override直書き)最優先=再版edition混在で連載期間が化ける時の確定手段。
         #   ★editions有無を問わず適用(2026-07-09: あしたのジョー=1968連載だがMANGALは1972再版のみ保有→year単独overrideで是正)。
         #   (ヤマトひおあきら版: 原作連載1974-83だがMF文庫再版2005が混じり年が化けた 2026-07-08)

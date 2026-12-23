@@ -4448,3 +4448,8 @@ dedup:
   title: 新女苦道伝れい
   isbns: 3
   note: '2026-12-21 Comic魂別冊(コンビニ版)だけの頁=非掲載。series_keyの1つが本編と共有のため page-dedup でも止める。ユーザ裁定「コンビニ限定は絶対ドロップ」'
+- drop: kaijin-nijuumensou
+  canonical: kaijin-nijiyuu-mensou
+  title: 怪人二十面相
+  isbns: 3
+  note: '2026-12-24 藤子不二雄A版が中公1989とブッキング2002で2頁に割れていた→kaijin-nijiyuu-mensou に版タブで統合。混ざっていた たくま朋正版 下巻は kaijin-nijuumensou-takuma2018 へ。ユーザGO'
