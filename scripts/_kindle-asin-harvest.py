@@ -1099,6 +1099,7 @@ def gap_targets(order_seed):
     capped = 検索が100件(10頁)で打ち切られた頁の巻 / mid = 前後の巻は採れているのに抜けた巻 / released = 照会した後に発売された巻
     edge = 同じ版の別の巻は採れているのに、端(1巻側/最新側)だけ抜けた巻(2026-12-22 追加。 巻番号つきでは未照会だった)
     retry = 巻番号つきで一度引いて出なかった巻(前後の巻は採れている)を、作者名を外した別の言い方で1回だけ引き直す(form=2)
+    author = 照会の後に著者欄を直した頁で、Kindle が1巻も出ていない物を頁ごと引き直す(2026-12-23 追加)
     + new_page = まだ一度も照会していない頁。 発売前の巻は入れない(発売後に打ち直せば released で入る)。"""
     import gzip, glob
     if not os.path.exists(CAND2):
@@ -1166,6 +1167,20 @@ def gap_targets(order_seed):
     out += [{"key": f"{s}|page|ruby", "src": s, "mode": "page", "number": None, "type": "ruby"}
             for s in sorted({s for s, _ in by} - any_ok)
             if s in done and _RUBY.search(unicodedata.normalize("NFKC", ttl.get(slug_of[s], "")))]
+    # author = 前回の照会の後(同じ日を含む)に著者欄へ名前を足した頁で、Kindle が1巻も出ていない物。 検索語に作者名を使うので、
+    #   間違った/欠けた作者名で引いていた → 頁ごと1回だけ引き直す(key に是正日 = 同じ是正では二度引かない・2026-12-23)
+    src_of, fixed = {v: k for k, v in slug_of.items()}, {}
+    _nm = lambda x: {re.sub(r"\s", "", (a.get("name") if isinstance(a, dict) else a) or "") for k in ("authors", "original_authors") for a in x.get(k) or []}
+    for fn in ("author-overrides-changelog", "preorder-page-fix-changelog", "edition-fix-changelog"):
+        for ln in open(os.path.join(ROOT, "data", "seeds", fn + ".jsonl"), encoding="utf-8"):
+            r = json.loads(ln) if ln.strip() else {}
+            bf, af = r.get("before"), r.get("after")
+            if isinstance(bf, dict) and isinstance(af, dict) and "authors" in af and _nm(af) - _nm(bf):
+                fixed[r.get("slug")] = str(r.get("at") or "")[:10]
+    for sl, at in sorted((k, v) for k, v in fixed.items() if k and v):
+        s = src_of.get(sl)
+        if s and s in live and s not in any_ok and last.get(s) and last[s] <= at:
+            out.append({"key": f"{s}|page|author-{at}", "src": s, "mode": "page", "number": None, "type": "author"})
     pages = sorted({u["src"] for u in out})
     random.Random(order_seed).shuffle(pages)  # ★人気順にしない
     g = defaultdict(list)
