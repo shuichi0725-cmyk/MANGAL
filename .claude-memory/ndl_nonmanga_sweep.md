@@ -24,6 +24,6 @@ metadata:
 
 ## 2026-12-24 追記: 国会図書館の分類で全頁を掃引 → 142頁を外した
 - 候補表 = `docs/hi-manga-kouho-20261224.tsv`(194頁)。A118(小説・絵本・評論・図鑑・アニメ資料)+C12(成人/合作本)= 非掲載、B12 = 画集(art-books)へ、**D52(文章と漫画が半々など)= 残すとユーザ裁定**。再提案しない。
-- 『トキワ荘青春物語』(tokiwasou-seishun-monogatari)は著者・ISBNが『アイヌ語イラスト辞典』の物 = 未修正。
+- 『トキワ荘青春物語』(tokiwasou-seishun-monogatari)は著者・ISBNが『アイヌ語イラスト辞典』の物だった → 12/24 是正(手塚治虫ほか13人・蝸牛社の3版)。NDLは1987年版に辞典と同じISBNを記録=NDLのISBNも同一出版社内で重なることがある。
 - 予約頁由来の頁を外す時は preorder-pages の seed 撤去 + `preorder-deny.jsonl` へ **isbn13 つき**で記帳。`_preorder-promote-drafts.py` が ISBN で止める(麻雀コンボ理論が 7/18 に外した後に戻った型の再発防止)。
 - `_promote-bulk-v2.py --dry-run --only-file` は予約頁 約3,200個を git追跡の `data/manga.dryrun` に書く → 直前が clean なのを確かめてから `git clean -fdq data/manga.dryrun`。
