@@ -250,3 +250,15 @@
 - 別頁のままでよい組(続編・外伝・別作)は `data/seeds/reissue-split-ack.tsv` に理由つきで書く(検出器が黙る)。
 - 初回(2026-12-11・是正後): EXACT 1(三国志決定版=NDL429で未確認)/ PREFIX 1(ODESSEY=岡田史子作品集の増補新装版=判断保留)/ 確認済み除外31組。
 - 月次で見るもの = EXACT/PREFIX の新規。★予約中の版(天は赤い河のほとり愛蔵版・恐怖新聞オリジナル版)は extra-editions が手書き=続刊は手で足す(#35 は overrides/canonical しか見ない)。
+
+## 40. 作画者の抜け層(はたらく細胞BLACK型)
+
+- 検出器 = `scripts/_audit-author-missing-artist.py` / 出力 = `docs/production-diagnostics/author-missing-artist.tsv`(NDL手元全件と楽天控えを1パス・約30秒)
+- 型: 頁の著者欄に原作者しか居らず、漫画を描いた人が抜けている(原作者が writer_artist になっている)。
+- 原因: 種2の取込(`_populate-v2.py`)が作者表(mangaka)に未登録の作者を黙って飛ばす。作者が後から登録されても過去の作品には結び直されない。
+- 発端(2026-12-23): 全頁照合で約300頁。297頁中283頁が種2の作者行の時点で欠けていた → 294頁を `author-overrides.json` で是正。
+- 自動の手当て: promote の `_role_credit_fix` ③ = 著者欄が全員[原作]の人で、過半数の巻に[作画]で載る人が頁に居ない時だけ足す(初回5頁)。
+  役割タグの無い書誌(約3分の1)は自動では分からない = この検出器で拾う。
+- class: ★ORIG_ONLY(芯)/ MISMATCH(本の記載に無い人が著者欄に居る=別人の疑い)/ PARTIAL(一部の人の抜け)。後の2つは同一人物の別表記・合作・アドバイザーが混ざる。
+- 是正(自動適用禁止): 本の記載(NDLの役割)と楽天の著者で確かめ、`author-overrides.json`(キー=公開slug)へ。
+- 月次で見るもの = ORIG_ONLY の新規。

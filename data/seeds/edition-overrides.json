@@ -35716,12 +35716,8 @@
  "yamato-yo-eien-ni": {
   "authors": [
    {
-    "name": "松本零士",
-    "role": "writer_artist"
-   },
-   {
-    "name": "西崎義展",
-    "role": "writer_artist"
+    "name": "ひおあきら",
+    "role": "artist"
    }
   ],
   "editions": [
@@ -35767,7 +35763,13 @@
    }
   ],
   "year_ended": 1980,
-  "year_started": 1980
+  "year_started": 1980,
+  "original_authors": [
+   {
+    "name": "松本零士",
+    "role": "writer"
+   }
+  ]
  },
  "yami-kagishi": {
   "authors": [
@@ -44255,5 +44257,198 @@
    }
   ],
   "note": "同じISBNが通常版(キャラクターブックス)とデラックス版の2タブ=1冊。NDL叢書=KCデラックス スーパーリミックスベスト 2026-12-22"
+ },
+ "ningen-shikkaku": {
+  "anilist": false,
+  "year_started": 2017,
+  "year_ended": 2018,
+  "editions": [
+   {
+    "imprint": "ビッグコミックス",
+    "label": "通常版",
+    "publisher": "小学館",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091897183",
+      "number": 1,
+      "release_date": "2017-10-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091898265",
+      "number": 2,
+      "release_date": "2018-03-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784098600564",
+      "number": 3,
+      "release_date": "2018-07-30"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 伊藤潤二版の頁。AniList 43290 は古屋兎丸版=外す"
+ },
+ "tsumi-to-batsu": {
+  "anilist": false,
+  "year_started": 2011,
+  "year_ended": 2013,
+  "editions": [
+   {
+    "imprint": "マンガ世界の文学",
+    "label": "通常版",
+    "publisher": "新潮社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716347",
+      "number": 1,
+      "release_date": "2011-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716590",
+      "number": 2,
+      "release_date": "2012-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716828",
+      "number": 3,
+      "release_date": "2012-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107717047",
+      "number": 4,
+      "release_date": "2013-04-09"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 漫F画太郎版だけに。汐見朝子版は別頁へ。AniList 64309 はゲーム「罪と罰」の漫画=別作",
+  "genres": [
+   "comedy",
+   "drama"
+  ]
+ },
+ "kokoro-natsume": {
+  "anilist": false,
+  "year_started": 2010,
+  "year_ended": 2010,
+  "editions": [
+   {
+    "imprint": "学研コミック文庫",
+    "label": "通常版",
+    "publisher": "学研マーケティング",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784054044876",
+      "number": 1,
+      "release_date": "2010-03"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 高橋ユキ版だけに。まんがで読破は別頁へ",
+  "magazine": null
+ },
+ "baiyaku-kakeba-chou-kuzuryuu": {
+  "anilist": false,
+  "note": "2026-12-23 宮川輝版の頁。AniList 66357 は石ノ森版"
+ },
+ "kuzuryuu": {
+  "year_started": 1983,
+  "year_ended": 2004,
+  "editions": [
+   {
+    "imprint": "小学館文庫",
+    "label": "小学館文庫(1983)",
+    "publisher": "小学館",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1983-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091902979",
+      "number": 2,
+      "release_date": "1983-03"
+     }
+    ]
+   },
+   {
+    "imprint": "Shotaro world",
+    "label": "通常版",
+    "publisher": "メディアファクトリー",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916126",
+      "number": 1,
+      "release_date": "1998-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916300",
+      "number": 2,
+      "release_date": "1998-11"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916317",
+      "number": 3,
+      "release_date": "1998-11"
+     }
+    ]
+   },
+   {
+    "imprint": "講談社漫画文庫",
+    "label": "講談社漫画文庫(2004)",
+    "publisher": "講談社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063607512",
+      "number": 1,
+      "release_date": "2004-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063607529",
+      "number": 2,
+      "release_date": "2004-07"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 石ノ森版の小学館文庫1983を買厄懸場帖の頁から移設"
  }
 }

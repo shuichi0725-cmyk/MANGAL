@@ -773,6 +773,8 @@ DETECTORS = [
     ("subset-pages", ["_audit-subset-pages.py"], "subset-pages.tsv", False),
     # ★新装版/完全版/愛蔵版が元作品と巻の重ならない別頁に割れている(7人のシェイクスピア型 2026-12-11)。#38 では見えない。
     ("reissue-split-pages", ["_audit-reissue-split-pages.py"], "reissue-split-pages.tsv", False),
+    # 頁に原作者しか居ない(2026-12-23 はたらく細胞BLACK型)。NDL手元全件を1パス
+    ("author-missing-artist", ["_audit-author-missing-artist.py"], "author-missing-artist.tsv", False),
 ]
 
 

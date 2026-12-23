@@ -1,3 +1,5 @@
+"""#40 作画者の抜け層(はたらく細胞BLACK型): 頁の著者欄に、本の記載(NDL手元全件)で描いた人とされる名前が居ない頁を出す(読むだけ)。
+出力 = docs/production-diagnostics/author-missing-artist.tsv(ORIG_ONLY=著者欄が原作者だけ ★芯 / MISMATCH=居ない人が著者欄に居る / PARTIAL=一部の人の抜け)"""
 import json,re,gzip,os,sys,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from _author_match_lib import nn,rd,D
 from concurrent.futures import ProcessPoolExecutor
@@ -46,8 +48,17 @@ if __name__=='__main__':
         extra=[(a,r,w) for a,r,w in A if nn(a) and nn(a) not in ev and nn(a) not in AU[n]]
         alias=sum(1 for p in pg if p in AU[n] and p not in ev)
         if len(miss)<=alias or len(miss)>4: continue
-        out.append({'src':s,'title':t,'n':len(I),'A':A,'miss':miss,'extra':extra,'type':'取り違え' if extra else '作画者の抜け','dc':collections.Counter(L).most_common(4),'rk':RK[n].most_common(3)})
+        sub={nn(x[0]) for d in L for x in parse(d) if x[1]=='sub'}; mainn={nn(x[0]) for d in L for x in parse(d) if x[1]=='main'}
+        oo=bool(pg) and all(p in sub and p not in mainn for p in pg)
+        out.append({'cls':'ORIG_ONLY' if oo else 'MISMATCH' if extra else 'PARTIAL','src':s,'title':t,'n':len(I),'A':A,'miss':miss,'extra':extra,'type':'取り違え' if extra else '作画者の抜け','dc':collections.Counter(L).most_common(4),'rk':RK[n].most_common(3)})
     json.dump(out,open('.cache/auswap.json','w',encoding='utf-8'),ensure_ascii=False)
+    T='docs/production-diagnostics/author-missing-artist.tsv'; rk={'ORIG_ONLY':0,'MISMATCH':1,'PARTIAL':2}
+    with open(T,'w',encoding='utf-8',newline='\n') as f:
+        f.write('class\tsrc\ttitle\tpage_authors\tmissing\tndl\trakuten\tvols\n')
+        for o in sorted(out,key=lambda o:(rk[o['cls']],o['src'])):
+            f.write('\t'.join(re.sub(r'[\t\n]',' ',str(x)) for x in (o['cls'],o['src'],o['title'],','.join(a[0] for a in o['A']),','.join(f'{k}({v})' for k,v in o['miss']),o['dc'][0][0],o['rk'][0][0] if o['rk'] else '',o['n']))+'\n')
+    c=collections.Counter(o['cls'] for o in out); print('作画者の抜け:',' / '.join(f'{k} {c[k]}' for k in rk),'→',T)
+    if '-v' not in sys.argv: sys.exit(0)
     print(len(out),collections.Counter(o['type'] for o in out))
     for ty in('取り違え','作画者の抜け'):
         print('==',ty)

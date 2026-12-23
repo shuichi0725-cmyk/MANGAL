@@ -735,6 +735,27 @@ def _role_credit_fix(o: dict, isbns: list) -> tuple[int, int]:
                 ac[n] += 1
     need = (nv + 1) // 2
     added = 0
+    # ③ 作画者の抜け(2026-12-23 ユーザ裁定・はたらく細胞BLACK型): 種2の取込は作者表に未登録の作者を黙って飛ばすため、
+    #   原作者だけが著者欄(writer_artist)に残る。 著者欄が**全員[原作]の人**(作画系タグには一度も無い)で、
+    #   過半数の巻に[作画]で載る人が頁に居ない → その人を作画者に、いまの著者を原作者欄へ移す。
+    _au = o.get("authors") or []
+    _of = {_fold_name(n) for n in oc}
+    _af = {_fold_name(n) for n in ac}
+    if _au and all(_fold_name(a.get("name")) in _of and _fold_name(a.get("name")) not in _af for a in _au):
+        _names = [a.get("name") for a in _au + (o.get("original_authors") or [])]
+        _art = []
+        for n, c in sorted(ac.items(), key=lambda x: (-x[1], x[0])):
+            if c < need or re.search(r"[\[／/【]|監修|ほか|協力|不詳|不明", n) or _same_person(n, _names + [x["name"] for x in _art]):
+                continue
+            _art.append({"name": n, "role": "artist"})
+        if _art:
+            _o0 = o.get("original_authors") or []
+            _seen = {_fold_name(x.get("name")) for x in _o0}
+            o["original_authors"] = _o0 + [{**a, "role": "writer"} for a in _au if _fold_name(a.get("name")) not in _seen]
+            o["authors"] = [enrich_author(x) for x in _art]
+            _ROLE_FIX_STATS["artist_missing"] = _ROLE_FIX_STATS.get("artist_missing", 0) + 1
+            print(f"  作画者の抜けを補完: {o.get('slug')} ← {', '.join(x['name'] for x in _art)}", file=sys.stderr)
+            added += len(_art)
     if not o.get("original_authors"):
         existing = [a.get("name") for a in (o.get("authors") or [])]
         # ★翻訳物(ハーレクイン等)は原作の小説家が著者欄に「姓名連結ローマ字」(GrahamLynne/DickensCharles)で居る
@@ -752,7 +773,7 @@ def _role_credit_fix(o: dict, isbns: list) -> tuple[int, int]:
             new.append({"name": n, "role": "writer"})
         if new:
             o["original_authors"] = [enrich_author(x) for x in new]
-            added = len(new)
+            added += len(new)
     fixed = 0
     if o.get("original_authors"):
         orig_f = {_fold_name(x) for e in ents if e for x in (e.get("o") or [])}
@@ -5144,6 +5165,12 @@ def main():
             status_reopen_pages += 1
         if _demote:
             status_demote_pages[_demote] += 1
+        # ★ジャンル・連載誌の明示指定(2026-12-23 頁分け: 種3が同題の別作の値を持つ頁)。edition-overrides の
+        #   "genres"(空でない一覧=置換)/ "magazine"(null=空欄に戻す)。キーが無い頁の挙動は不変。
+        if _eov_au.get("genres"):
+            new_yml["genres"] = [g for g in _eov_au["genres"] if not valid_gens or g in valid_gens]
+        if "magazine" in _eov_au:
+            new_yml["magazine"] = _eov_au["magazine"]
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
         new_yml.pop("_years_default", None)
         # ★2026-12-13: 年・状態は「最終的に表示する巻」で最後に必ず1回計算し直す。
