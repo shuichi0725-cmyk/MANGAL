@@ -148,7 +148,7 @@
 - [⏳三世代/今週ストック](sansedai_featured_stock_state.md)
 - [⏳オーフェン見直し](oofen_franchise_state.md)
 - [⏳著者欄に「企画」「K」=57頁の是正案・版の重複8頁・鵺の後編(12/22 seed適用済・12/23 反映済)](author_role_splits_pending.md)
-- [⏳著者欄の全頁照合12/23=計470頁是正+頁分け4作まで反映済(本番は次の週次)・★海外コミックの日本語訳は載せない(131頁非掲載)・残り=裁定待ち2頁・#40の細かい分](author_credit_audit_2026_12_23.md)
+- [⏳著者欄の全頁照合12/23=計470頁是正+頁分け4作まで反映済(本番は次の週次)・★海外コミックの日本語訳は載せない(131頁非掲載)・残り=#40の細かい分](author_credit_audit_2026_12_23.md)
 ## 厳守(★・他分野から)
 - [★月次=_monthly-distill](monthly_distill_orchestrator.md)
 - [★クラスタ単位=シリーズ](clustering_unit_is_series.md)
