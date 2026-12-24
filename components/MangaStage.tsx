@@ -14,6 +14,8 @@ import "./manga-stage.css";
  * 作品頁の上の舞台 = 見本「1+17」(2026-12-24 ユーザ選択)。
  * 題名 → 三つの入口(はじめて読む/続きを読む/集める)→ 表紙+帯 → 中身。
  * 入口を替えると表紙と帯の巻が変わる(1巻 / 次に読む巻 / 抜けている巻)。 帯そのものが店のボタン。
+ * ★1巻だけの作品には入口を出さない(2026-12-24 ユーザ裁定: 押しても表紙も帯も変わらず違いが分からない)。
+ *   中身は あらすじ → 作者のほかの本 → 関連作品 と縦に並べる。
  *
  * ★Amazonアソシエイト規約の線引き(2026-12-24 に確認): 押した見返り・ポップアップや重ねた広告の中・
  *   Amazon行きと分からないリンク・レビューや星は不可。 だから帯には必ず店名を書き、表紙そのものは拡大だけ。
@@ -99,7 +101,7 @@ export default function MangaStage({
   countText: string;
   /** 題名・著者・しまう(サーバで組む) */
   head: ReactNode;
-  /** 関連作品(1つだけ描く: ふだんは下・読み終わった人には入口の中) */
+  /** 関連作品(1つだけ描く: ふだんは下・読み終わった人と1巻だけの作品では中身の中) */
   related: ReactNode;
   children: ReactNode;
 }) {
@@ -157,7 +159,7 @@ export default function MangaStage({
   const next = ri >= 0 ? vols[ri + 1] : undefined;
   const out = vols.filter((v) => !isUpcoming(v.release_date, today));
   const miss = own.size ? out.filter((v) => !own.has(v.number)) : [];
-  const done = one || (ri >= 0 && !next);
+  const done = ri >= 0 && !next;
   const cur = one || tab === 0 ? first : tab === 1 ? (next ?? last) : own.size ? (miss[0] ?? last) : first;
   const pre =
     one || tab === 0 ? "" : tab === 1 ? (next ? "次に読む巻の" : ri < 0 ? (status === "completed" ? "最終巻の" : "いちばん新しい巻の") : "") : miss.length ? "抜けている巻の" : "";
@@ -240,8 +242,8 @@ export default function MangaStage({
   const all = !one && wide([title, author].filter(Boolean).join(" "), `${status === "completed" ? "全" : "既刊"}${volCount(vols)}巻を一覧で見る`);
   const byAuthor = author && wide(author, `${author}のほかの本を見る`);
 
-  const tabs = one ? ["はじめて", "読んだあと", "くわしく"] : ["はじめて読む", "続きを読む", "集める"];
-  const showRelated = tab === 1 && done;
+  const tabs = [["はじめて読む", `${vname(first)}から`], ["続きを読む", "次の巻へ"], ["集める", "抜けた巻を探す"]];
+  const showRelated = one || (tab === 1 && done);
   const topOwn = own.size ? Math.max(...own) : 0;
   const gap = out.filter((v) => v.number <= topOwn && !own.has(v.number));
 
@@ -261,13 +263,16 @@ export default function MangaStage({
         <div className="ms-bg" aria-hidden="true" style={cur.cover_url ? { backgroundImage: `url("${cur.cover_url}")` } : { background: "#5a3f2e" }} />
         <div className="ms-lay">
           <div className="ms-top">{head}</div>
-          <div className="ms-tabs" role="tablist" aria-label="この漫画の読み方">
-            {tabs.map((t, i) => (
-              <button key={t} type="button" role="tab" id={`ms-t${i}`} aria-selected={tab === i} aria-controls="ms-panel" onClick={() => setTab(i)} className={`ms-c${i}`}>
-                {t}
-              </button>
-            ))}
-          </div>
+          {!one && (
+            <div className="ms-tabs" role="tablist" aria-label="この漫画の読み方">
+              {tabs.map(([t, sub], i) => (
+                <button key={t} type="button" role="tab" id={`ms-t${i}`} aria-selected={tab === i} aria-controls="ms-panel" onClick={() => setTab(i)} className={`ms-c${i}`}>
+                  {t}
+                  <small>{sub}</small>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="ms-stg">
             <div className="ms-bk">
               <CoverLightbox src={cur.cover_url} label={vname(cur)} alt={alt(cur)} className="ms-zoom">
@@ -277,7 +282,7 @@ export default function MangaStage({
             </div>
             {rest(cur)}
           </div>
-          <div className={`ms-inf ms-c${tab}`} role="tabpanel" id="ms-panel" aria-labelledby={`ms-t${tab}`}>
+          <div className={`ms-inf ${one ? "ms-one" : `ms-c${tab}`}`} {...(one ? {} : { role: "tabpanel", id: "ms-panel", "aria-labelledby": `ms-t${tab}` })}>
             {tab === 0 && (
               <>
                 {catchCopy && <p className="ms-catch">{catchCopy}</p>}
@@ -292,17 +297,17 @@ export default function MangaStage({
                   </section>
                 )}
                 {all}
-                {!synopsis && !catchCopy && byAuthor}
+                {(one || (!synopsis && !catchCopy)) && byAuthor}
               </>
             )}
             {tab === 1 && (
               <>
                 {done ? (
-                  <p className="ms-h">{one ? "読み終わったら、次はこの漫画" : status === "completed" ? "これで完結です" : "最新巻まで読んでいます"}</p>
+                  <p className="ms-h">{status === "completed" ? "これで完結です" : "最新巻まで読んでいます"}</p>
                 ) : (
                   <p className="ms-h">最後に読んだ巻を押す</p>
                 )}
-                {!one && readGrid}
+                {readGrid}
                 {next && (
                   <>
                     <p>
@@ -320,18 +325,9 @@ export default function MangaStage({
                   </>
                 )}
                 {done && byAuthor}
-                {showRelated && related}
               </>
             )}
-            {tab === 2 && one && (
-              <dl className="ms-dl">
-                {date(first) && <><dt>発売日</dt><dd>{date(first)}</dd></>}
-                {first.isbn13 && <><dt>ISBN</dt><dd>{String(first.isbn13)}</dd></>}
-                <dt>版</dt><dd>{edition}</dd>
-                <dt>巻数</dt><dd>{countText}</dd>
-              </dl>
-            )}
-            {tab === 2 && !one && (
+            {tab === 2 && (
               <>
                 <p className="ms-h">
                   {!own.size ? "持っている巻を押すと、抜けている巻が分かります" : miss.length ? <>{out.length}巻のうち {out.length - miss.length}巻。あと <strong>{miss.length}</strong> 冊</> : "全巻そろいました"}
@@ -362,6 +358,7 @@ export default function MangaStage({
                 表紙は「{edition}」。ほかの版：<a href="#ms-editions">{otherEditions.join("・")}</a>
               </p>
             )}
+            {showRelated && related}
           </div>
         </div>
       </div>

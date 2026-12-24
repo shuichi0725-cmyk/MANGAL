@@ -24,8 +24,9 @@
 
 /* 三つの入口 */
 .ms-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ms-tabs button { min-height: 50px; padding: 4px; font-size: 15px; font-weight: 900; line-height: 1.25; text-align: center; background: color-mix(in oklab, var(--c) 45%, #141518); }
+.ms-tabs button { min-height: 56px; padding: 4px; font-size: 15px; font-weight: 900; line-height: 1.25; text-align: center; background: color-mix(in oklab, var(--c) 45%, #141518); }
 .ms-tabs button[aria-selected="true"] { background: var(--c); }
+.ms-tabs small { display: block; margin-top: 1px; font-size: 12px; font-weight: 500; }
 
 /* 表紙と帯 */
 .ms-stg { display: grid; justify-items: center; padding: 18px 16px 12px; }
@@ -55,6 +56,7 @@
 
 /* 入口の中身 */
 .ms-inf { padding: 16px 16px 26px; background: var(--c); }
+.ms-inf.ms-one { background: #0000006b; }
 .ms-inf > * + * { margin-top: 14px; }
 .ms-inf h2 { font-size: 16px; font-weight: 900; line-height: 1.5; color: #fff; }
 .ms-catch { font-size: 19px; font-weight: 700; line-height: 1.7; }
@@ -83,8 +85,6 @@
 .ms-fill { display: block; min-height: 40px; font-size: 14px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
 .ms-inf summary { min-height: 40px; cursor: pointer; font-weight: 700; }
 .ms-inf details p { font-size: 14.5px; }
-.ms-dl { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 5px 12px; }
-.ms-dl dt { color: #ffffffc0; }
 .ms-ed { font-size: 13.5px; }
 .ms-ed a { text-decoration: underline; text-underline-offset: 3px; }
 
