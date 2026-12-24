@@ -29,3 +29,4 @@ metadata:
 - [⏳羅針盤の隠し要素v1(近さにだけ使う・番号だけのファイル)](compass_hidden_elements.md)
 - [使い方ページ/guide=写真はUI変更で古くなる](usage_guide_page.md)
 - [ホームの「今日の一冊」3枠はまとめない(意図した配置)](feedback_home_daily_picks_stay_separate.md)
+- [⏳羅針盤の見直し案12/25(方位盤と針・束・8冊題名つき・入口3か所・相談6〜10の返事待ち)](compass_redesign_proposal_2026_12_25.md)

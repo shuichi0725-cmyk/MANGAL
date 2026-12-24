@@ -64,7 +64,7 @@
 - [⏳本番待ち台帳(inflight)](inflight_state_2026_09_01.md)
 - [本棚の改善4点(11/20本番公開済・配色C・⏳レイアウトF=実験環境で確認待ち・⏳持ってる作品から候補=見本A〜E裁定待ち)](shelf_upgrade_2026_11_17.md)
 - [⏳先読み・キャッシュの調査11/16(先読みは想定どおり・実機では三カ所とも1〜3秒=急ぎなし・羅針盤の控え不具合2・見えない周りの本・索引の事前圧縮=11/20本番公開済(事前圧縮は以後の週次/差分/機能蒸留で自動)・残りは任意の掃除)](prefetch_cache_audit_2026_11_16.md)
-- [⏳ホームと漫画ページの新デザイン(漫画ページ=「1+17」を実験環境へ→12/25見直し案の見本を提示・5点の返事待ち→次はホーム・Amazon規約の線引き)](design_home_manga_page_candidates.md)
+- [⏳ホームと漫画ページの新デザイン(漫画ページ=「1+17」を実験環境へ→12/25見直し案の見本を提示・1〜5の返事待ち・羅針盤も同日に案=6〜10→次はホーム・Amazon規約の線引き)](design_home_manga_page_candidates.md)
 - [⏳電子書籍ストア一覧](ebook_store_sheet_homework.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式・12/12 DATA週で名前の安定を確認・⏳CODE週で効き目確認)](r2_full_put_cause_webpack_runtime.md)
