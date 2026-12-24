@@ -50,10 +50,10 @@ function write(key: string, value: string) {
 /** 最後に押した店を次に開いた時から大きく出す(押した瞬間には入れ替えない = 指の下でボタンが変わらない)。 */
 const remember = (s: Store) => write(STORE_KEY, s);
 
-/** 下にたたんである巻の一覧(版・発売日・ほかの店)を開く */
-function openEditions() {
-  const d = document.getElementById("ms-editions");
-  if (d instanceof HTMLDetailsElement) d.open = true;
+/** 第n巻を持つ版(下の一覧にたたんである)を開く */
+function openEditionWith(n: string) {
+  const d = document.querySelector(`#ms-editions [aria-label="第${n}巻"]`)?.closest("details");
+  if (d) d.open = true;
 }
 
 const TINT = ["#7b4a35", "#35586b", "#5c5030"];
@@ -136,7 +136,7 @@ export default function MangaStage({
     if (i > 0) {
       setReadNo(nums[i - 1]);
       setTab(1);
-    } else if (hit && i < 0) openEditions(); // この版に無い巻(全集・別の版へのリンク)= 下の一覧で見せる
+    } else if (hit && i < 0) openEditionWith(hit[1]); // この版に無い巻(全集・別の版へのリンク)= 下の一覧で見せる
     else if (i < 0 && note?.r !== undefined && s.r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
@@ -365,7 +365,7 @@ export default function MangaStage({
             )}
             {otherEditions.length > 0 && tab !== 1 && (
               <p className="ms-ed">
-                表紙は「{edition}」。ほかの版：<a href="#ms-editions" onClick={openEditions}>{otherEditions.join("・")}</a>
+                表紙は「{edition}」。ほかの版：<a href="#ms-editions">{otherEditions.join("・")}</a>
               </p>
             )}
             {showRelated && related}

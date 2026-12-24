@@ -610,22 +610,9 @@ export default async function MangaDetailPage({
               データ側で止まっていた本帯が復活しないようマウント自体を外す(再開はユーザGOで)。
           <ColorEditionNote slug={manga.slug} /> */}
 
-          {/* ★巻の一覧(版・発売日・ISBN・特装版・ほかの店)は最初たたむ(2026-12-24 ユーザ裁定)= 表紙が上の舞台と二重に並ばない。
-              中身はサーバ描画のまま HTML に全部入っている(SEO)。 開いた時に巻の帯が動き出す(VolumeCoverflow)。 */}
-          {blocks.length > 0 && (
-            <details id="ms-editions" className="ms-fold">
-              <summary>
-                <span>
-                  <b>{blocks.length > 1 ? "版・発売日・ほかの店を見る" : "発売日・ISBN・ほかの店を見る"}</b>
-                  <small>
-                    {blocks[0].label}
-                    {blocks.length > 1 && ` ほか${blocks.length - 1}つの版`}
-                  </small>
-                </span>
-              </summary>
-              <VolumeRow manga={manga} />
-            </details>
-          )}
+          <div id="ms-editions">
+            <VolumeRow manga={manga} />
+          </div>
 
         </div>
       </MangaStage>

@@ -92,14 +92,17 @@
 /* 舞台の下(情報欄・巻の一覧) */
 .ms-low { padding-bottom: 24px; background: #0d0d0db0; color: var(--color-ink); font-size: 16px; line-height: 1.5; }
 .ms-body { padding: 10px 16px 0; }
-.ms-fold { margin-top: 20px; }
-.ms-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 2px; border: solid #ffffff3d; border-width: 1px 0; line-height: 1.45; cursor: pointer; list-style: none; }
+.ms-eds { margin-top: 24px; }
+.ms-eds-h { padding-bottom: 8px; font-size: 16px; font-weight: 900; border-bottom: 1px solid #ffffff3d; }
+.ms-fold { border-bottom: 1px solid #ffffff3d; }
+.ms-fold > summary { display: flex; align-items: center; gap: 12px; padding: 9px 2px; line-height: 1.45; cursor: pointer; list-style: none; }
 .ms-fold > summary::-webkit-details-marker { display: none; }
 .ms-fold > summary::after { content: ""; flex: none; margin: -5px 5px 0 auto; width: 10px; height: 10px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .ms-fold[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
-.ms-fold b { display: block; font-size: 15.5px; font-weight: 900; }
-.ms-fold small { display: block; font-size: 12.5px; color: #ffffffb8; }
-.ms-fold > div { margin-top: 18px; }
+.ms-fold-cv { position: relative; flex: none; width: 40px; aspect-ratio: 2 / 3; overflow: hidden; background: #ffffff1f; }
+.ms-fold h2 { font-size: 15.5px; font-weight: 900; overflow-wrap: anywhere; }
+.ms-fold small { display: block; font-size: 13px; color: #ffffffb8; }
+.ms-fold[open] { padding-bottom: 22px; }
 
 /* ── 広い画面: 左に表紙と帯(付いてくる)、右に題名・入口・中身 ── */
 @media (min-width: 760px) {
