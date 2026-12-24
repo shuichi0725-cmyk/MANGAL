@@ -171,7 +171,7 @@ export default function MangaStage({
   const links = (v: Volume) => {
     const q = one ? title : `${title} ${v.number}`;
     const byName = amazonByName([q, author].filter(Boolean).join(" "));
-    const amz = amazonFor(v.isbn13 ? String(v.isbn13) : "", v.cover_url, [q, author].filter(Boolean).join(" "));
+    const amz = amazonFor(v.isbn13 ? String(v.isbn13) : "", v.cover_url, [q, author].filter(Boolean).join(" "), v.paper_listed);
     return {
       k: v.kindle_asin ? kindleDpLink(v.kindle_asin) : byName.kindle,
       a: amz.paper,

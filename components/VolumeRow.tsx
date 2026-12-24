@@ -1,5 +1,6 @@
 import type { Edition, Manga } from "@/lib/schema";
 import EditionVolumes from "./EditionVolumes";
+import { shareKindle } from "@/lib/storeLinks";
 import { getTameshiyomi } from "@/lib/tameshiyomi";
 
 type Props = { manga: Manga };
@@ -21,12 +22,13 @@ export function displayBlocks(editions: Edition[]): Edition[] {
         sets.every((t, j) => i === j || ![...s].some((x) => t.has(x))),
       );
       if (disjoint) {
-        for (const v of vers) {
+        const prints = shareKindle(vers.map((v) => v.volumes));
+        for (const [i, v] of vers.entries()) {
           blocks.push({
             ...ed,
             label: `${ed.label} ${v.label}`,
             year_started: v.year_started ?? ed.year_started,
-            volumes: v.volumes,
+            volumes: prints[i],
             versions: undefined,
           });
         }

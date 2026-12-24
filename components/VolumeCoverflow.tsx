@@ -218,7 +218,7 @@ export default function VolumeCoverflow({
   //   ★それ以外の巻は名前で検索(2026-10-15 ユーザ裁定「ブラウザで開くよりエラーを出さない方を優先」= 上の amazonFor)。
   //   Kobo=楽天は検索でもブラウザで開くので検索のまま。
   const ebookQ = n > 1 ? `${title} ${cur.number}` : title;
-  const amz = amazonFor(cur.isbn13 ? String(cur.isbn13) : "", cur.cover_url, [ebookQ, author].filter(Boolean).join(" "));
+  const amz = amazonFor(cur.isbn13 ? String(cur.isbn13) : "", cur.cover_url, [ebookQ, author].filter(Boolean).join(" "), cur.paper_listed);
   const links = { ...paperSearchLinks(title, cur), amazon: amz.paper };
   // ★電子書籍のみの巻(2026-10-04 ユーザ裁定「案2」): 紙の店のボタンは出さず、Kindle/Kobo はその巻の商品ページへ直接。
   const ebookOnly = !!cur.ebook_only;

@@ -61,6 +61,9 @@ export const VolumeSchema = z.object({
   kobo_url: z.string().url().optional(),
   isbn13: z.union([z.string(), z.number()]).nullable().optional(),
   cover_url: z.string().url().nullable().optional(),
+  /** 紙の本が楽天に在るのに、書影だけきれいな電子版(Kobo)の画像へ替えた巻(cover-override の "paper": true)。
+   *  Amazon の紙の商品頁(/dp/)へ直行してよい印(lib/storeLinks.ts amazonFor)。 */
+  paper_listed: z.boolean().optional(),
   release_date: z
     .string()
     .regex(/^\d{4}(-\d{2}(-\d{2})?)?$/)

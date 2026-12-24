@@ -19,8 +19,8 @@ export function rakutenAff(url: string): string {
 //   無い巻(電子版書影を借りている・書影なし・ISBN無し)は「題名 巻 著者」で検索 = 犬の404を出さない(旧 = こんにちはマイコン等で404)。
 //   検索は Android ではアプリで開く(Kindle本はアプリで買えない)= 割り切り。 Creators API 解錠後に Kindle版ASINで /dp 直行へ戻す。
 const AMZ_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "";
-export function amazonFor(isbn: string, coverUrl: string | null | undefined, nameQ: string): { paper: string; kindle: string; dp: boolean } {
-  const dp = isbn && hasRakutenPaper(coverUrl) ? amazonDpUrlFromIsbn13(isbn, AMZ_TAG) : null;
+export function amazonFor(isbn: string, coverUrl: string | null | undefined, nameQ: string, paperListed?: boolean): { paper: string; kindle: string; dp: boolean } {
+  const dp = isbn && (paperListed || hasRakutenPaper(coverUrl)) ? amazonDpUrlFromIsbn13(isbn, AMZ_TAG) : null;
   if (dp) return { paper: dp, kindle: dp, dp: true };
   return { ...amazonQuerySearchUrls(nameQ, AMZ_TAG), dp: false };
 }
@@ -42,6 +42,26 @@ export function openStoreApp(e: React.MouseEvent<HTMLAnchorElement>, href: strin
     : `intent://${href.replace(/^https:\/\//, "")}#Intent;scheme=https;package=jp.co.rakuten.android;S.browser_fallback_url=${fb};end`;
   e.preventDefault();
   window.location.href = intent;
+}
+
+/**
+ * 同じ作品の刷(初版と新装版など)で、巻番号の並びがまったく同じ物は Kindle の番号を分け合う(2026-12-24)。
+ * = Kindle版が新装版の名前でしか出ていない作品(うる星やつら・ZOMBIE-LOAN)で、旧い刷を見ている人も検索でなく商品ページへ直行する。
+ * ★巻割りの違う版(文庫・ワイド)には使わない = 違う中身の巻を開かせない。
+ */
+export function shareKindle<V extends { number: number; kindle_asin?: string | null }>(prints: V[][]): V[][] {
+  const key = (vs: V[]) => vs.map((v) => v.number).sort((a, b) => a - b).join(",");
+  return prints.map((vs, i) =>
+    vs.map((v) => {
+      if (v.kindle_asin) return v;
+      for (let j = 0; j < prints.length; j++) {
+        if (j === i || key(prints[j]) !== key(vs)) continue;
+        const asin = prints[j].find((w) => w.number === v.number)?.kindle_asin;
+        if (asin) return { ...v, kindle_asin: asin };
+      }
+      return v;
+    }),
+  );
 }
 
 /** Kindle 版の商品ページ(/dp/ASIN)。 /dp/ はアプリに奪われずブラウザで開く(VolumeCoverflow の「電子書籍で買う」の注記参照)。 */
