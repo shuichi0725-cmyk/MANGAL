@@ -8303,3 +8303,10 @@ corrections:
   source: rakuten
   old_seed2: "タツガマウ"
   note: "2026-12-24 ユーザGO = 漢字の機械読みを楽天の題ヨミへ(slugは元から正しい)"
+- key: "qid:Q27151082|name:女戦士の伝説"
+  title: "女戦士の伝説"
+  title_kana: ワルキューレノデンセツ
+  title_kana_segmented: ワルキューレ ノ デンセツ
+  source: ndl
+  old_seed2: "オンナセンシノデンセツ"
+  note: "2026-12-24 ユーザ裁定(valkyrie-no-densetsu) = NDLの題ヨミ(女戦士=ワルキューレ)を採る"
