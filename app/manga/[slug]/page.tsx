@@ -5,19 +5,20 @@ import { notFound } from "next/navigation";
 import RelatedWorks, { computeRelated } from "@/components/RelatedWorks";
 import CompassLink from "@/components/CompassLink";
 import ShopGuideLinks from "@/components/ShopGuideLinks";
-import ToneBand from "@/components/ToneBand";
+import MangaStage from "@/components/MangaStage";
 import ShareButtons from "@/components/ShareButtons";
-import VolumeRow, { displayBlocks } from "@/components/VolumeRow";
+import VolumeRow, { displayBlocks, tameshiyomiBlocks } from "@/components/VolumeRow";
 // import ColorEditionNote from "@/components/ColorEditionNote"; // 帯=表示停止中(2026-08-02裁定。下のマウント跡を参照)
 import ArtBookCard from "@/components/ArtBookCard";
 import Badge from "@/components/ui/Badge";
-import MangaFacts, { MangaSynopsis } from "@/components/MangaFacts";
+import MangaFacts from "@/components/MangaFacts";
 import { kanaSameAsTitle, yearStatusLabel } from "@/lib/format";
 import { buildOnlyMangaSlugs, loadAllManga, loadTagI18n, loadWameiTags } from "@/lib/loadData";
 import { coverUrl } from "@/lib/schema";
 import { bigCover } from "@/lib/volCovers";
 import { EDITION_LABELS } from "@/lib/edition";
 import { otherNamesView } from "@/lib/otherNames";
+import { stageVolumes, volCountText } from "@/lib/volNotes";
 import { workSameAs } from "@/lib/sameAs";
 import { releaseSentence, seoAllAuthors, seoOriginals, seoTitleAuthors } from "@/lib/mangaSeo";
 // ★著者QID(wikidata_qid)が頁の著者/原作者と一致しない頁の一覧(scripts/_audit-author-qid.py が生成・週次step1で焼き直す)。
@@ -29,8 +30,6 @@ import { jaGenre, jaTag } from "@/lib/anilist-i18n";
 // ★「しまう」ボタン(マイ本棚 docs/cloud-briefs/my-shelf.md)。 2026-10-31 本番にも出す
 //   (旧 = プレビュー専用で、本番は require ごと刈り取っていた)。
 import ShelveButton from "@/components/ShelveButton";
-// ★「題名の背景の帯」(選んでいる巻の書影の網点・2026-09-30 ユーザ裁定 案1)。 2026-10-04 ユーザ指示で本番にも出す
-//   (旧 = 上の「しまう」と同じくプレビュー専用で刈り取っていた)。
 
 /** 版の巻数 = 小数の番外編(15.5 等)を数えない(一覧索引 _build-list-index.py の _card_vol_count と同じ)。 */
 function shelfVolCount(vs: import("@/lib/schema").Manga["editions"][number]["volumes"]): number {
@@ -382,113 +381,75 @@ export default async function MangaDetailPage({
     : null;
 
   const shareButtons = <ShareButtons title={manga.title} url={`${SITE}/manga/${manga.slug}`} className="share-shelve-part" />;
-  // ★題名の行。 帯(選んでいる巻の書影の網点)で包む。 帯は副題・読みの行の後ろまで絶対配置で伸ばす。
-  //   書影の無い作品は帯を出さず、この行だけ(components/ToneBand.tsx)。
-  const titleRow = (
-    <div className="flex items-start gap-3 flex-wrap">
-      <h1 className="text-2xl md:text-3xl font-bold">{manga.title}</h1>
-      {manga.anime_adapted && (
-        <span className="mt-2">
-          <Badge tone="warm">
-            アニメ化
-            {manga.anime_first_year ? ` ${manga.anime_first_year}` : ""}
-          </Badge>
-        </span>
-      )}
+  // ★頁の上 = 舞台「1+17」(2026-12-24 ユーザ選択。 部品 = components/MangaStage.tsx)。
+  //   旧 = 題名の背景の網点(ToneBand)+ あらすじのコマ(MangaSynopsis)。 あらすじは舞台の「はじめて読む」の中
+  //   (サーバ描画で最初から開いている = HTML に全文が入る)。
+  const blocks = displayBlocks(manga.editions);
+  const stageBlock = blocks[0];
+  const stageVols = stageBlock ? stageVolumes(stageBlock) : [];
+  const trials = tameshiyomiBlocks(manga.slug, blocks);
+  const stagePeople = [
+    ...manga.original_authors.filter((a) => !authorNames.has(a.name)).map((a) => personLink(a.name, "originalAuthor")),
+    ...manga.authors.map((a) => personLink(a.name, "author")),
+  ];
+  const countText = stageVols.length ? volCountText(stageVols, manga.status) : "";
+  const showKana =
+    !kanaSameAsTitle(manga.title, manga.title_kana) ||
+    (!!manga.subtitle_kana && !kanaSameAsTitle(manga.subtitle, manga.subtitle_kana));
+  const stageHead = (
+    <div className="ms-hd">
+      <div className="ms-ti">
+        <h1 className={[...manga.title].length > 22 ? "is-long" : undefined}>{manga.title}</h1>
+        {/* 副題 (= MADB の ` : ` 右側)。 無い頁は行ごと出さない */}
+        {manga.subtitle && <p className="ms-st">{manga.subtitle}</p>}
+        {/* ★ヨミが題名をカナにしただけの時は出さない(2026-11-04) */}
+        {showKana && (
+          <p className="ms-yomi">
+            {manga.title_kana}
+            {manga.subtitle_kana ? ` : ${manga.subtitle_kana}` : ""}
+          </p>
+        )}
+        <p className="ms-meta">
+          {stagePeople.slice(0, 3).map((p) => (
+            <Link key={p.href} href={p.href}>{p.name}</Link>
+          ))}
+          {stagePeople.length > 3 && <span>ほか{stagePeople.length - 3}名</span>}
+          {magazine && <span>{magazine.name}</span>}
+          {countText && <span>{countText}</span>}
+          {manga.anime_adapted && <span>アニメ化{manga.anime_first_year ? ` ${manga.anime_first_year}` : ""}</span>}
+        </p>
+      </div>
+      <ShelveButton
+        slug={manga.slug}
+        editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
+        maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
+      />
     </div>
   );
 
   return (
-    <div>
-      {/* ★共通ナビヘッダー(2026-07-06 ユーザ要望: 「←ホームへ戻る」でなく他頁と同じヘッダーを出す) */}
-      <div className="mx-auto max-w-4xl px-4 py-8 lg:mx-0">
+    <div className="mx-auto max-w-4xl lg:mx-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {breadcrumbLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       )}
-      <div className="mt-6 grid gap-8">
-        {/* ヒーロー表紙は撤去(2026-08-03 ユーザ指定: PCでタイトル左に大きく出て、
-            書影の有無で段組がズレる。書影は巻コーフロー+ライトボックス拡大が担う) */}
-        <div className="min-w-0">
-          <ToneBand cover={cover}>{titleRow}</ToneBand>
-          {/* 副題 (= MADB の ` : ` 右側)。 ★無い頁(66,936頁=96%)は行ごと出さない(2026-12-22。 旧=空白行を保持) */}
-          {manga.subtitle && <p className="text-base text-ink/75 mt-1">{manga.subtitle}</p>}
-          {/* ★ヨミが題名をカナにしただけの時は出さない(2026-11-04: 「ベルセルク」の下に「ベルセルク」)。
-              副題のヨミが別に在る時は従来どおり行ごと出す。 */}
-          {!(kanaSameAsTitle(manga.title, manga.title_kana) &&
-            (!manga.subtitle_kana || kanaSameAsTitle(manga.subtitle, manga.subtitle_kana))) && (
-            <p className="text-sm text-ink/60 mt-1">
-              {manga.title_kana}
-              {manga.subtitle_kana ? ` : ${manga.subtitle_kana}` : ""}
-            </p>
-          )}
-
-          {otherNames ? (
-            <>
-              {/* ★他言語名(2026-10-19 ユーザ裁定A1): 言語名つき。 英語・中国語・韓国語は常に、残りは畳む。
-                  出所 = AniList公式英題・Wikidata言語別ラベル・AniList別名(文字種判定)。 AIが埋めた英題は出さない。 */}
-              {otherNames.primary.length > 0 && (
-                <OtherNameGrid rows={otherNames.primary} className="mt-2" />
-              )}
-              {otherNames.rest.length > 0 && (
-                <details className="mt-0.5 text-[11px] text-ink/45">
-                  <summary className="cursor-pointer select-none py-0.5">{otherNames.restSummary}</summary>
-                  <OtherNameGrid rows={otherNames.rest} className="mt-0.5" />
-                </details>
-              )}
-              {otherNames.jaAliases.length > 0 && (
-                <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
-                  別名: {otherNames.jaAliases.join(" / ")}
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              {manga.alternative_titles && (
-                <p className="text-xs text-ink/55 mt-1.5">
-                  {[
-                    manga.alternative_titles.en,
-                    manga.alternative_titles.fr,
-                    manga.alternative_titles.de,
-                    manga.alternative_titles.it,
-                    manga.alternative_titles.pt,
-                  ]
-                    .filter(Boolean)
-                    .join(" / ")}
-                </p>
-              )}
-              {manga.synonyms &&
-                manga.synonyms.length > 0 &&
-                (() => {
-                  // ★日本語別名と他言語を分離(2026-06-13)。 題名と同一の synonym は除外。
-                  const isJa = (s: string) => /[぀-ヿ㐀-鿿]/.test(s);
-                  const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
-                  const titles = new Set(
-                    [manga.title, manga.title_kana, manga.alternative_titles?.en]
-                      .filter(Boolean)
-                      .map((s) => norm(s as string)),
-                  );
-                  const uniq = manga.synonyms.filter((s) => !titles.has(norm(s)));
-                  const ja = uniq.filter(isJa);
-                  const other = uniq.filter((s) => !isJa(s));
-                  return (
-                    <>
-                      {ja.length > 0 && (
-                        <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
-                          別名: {ja.join(" / ")}
-                        </p>
-                      )}
-                      {other.length > 0 && (
-                        <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
-                          他言語: {other.join(" / ")}
-                        </p>
-                      )}
-                    </>
-                  );
-                })()}
-            </>
-          )}
-
+      <MangaStage
+        slug={manga.slug}
+        title={manga.title}
+        author={manga.authors[0]?.name ?? null}
+        status={manga.status}
+        edition={stageBlock?.label ?? ""}
+        otherEditions={blocks.slice(1).map((e) => e.label)}
+        volumes={stageVols}
+        trial={stageBlock && trials.blBlocks.has(stageBlock) ? trials.bl : null}
+        catchCopy={manga.catch}
+        synopsis={manga.synopsis}
+        tags={[...genreItems.map((g) => g.name), ...elemItems].slice(0, 8)}
+        countText={countText}
+        head={stageHead}
+        related={related.length > 0 ? <div className="ms-rel"><RelatedWorks items={related} /></div> : null}
+      >
+        <div className="ms-body min-w-0">
           {/* ★基本情報欄 = 見本その2「D3 コマ割り」(2026-10-07 ユーザ裁定。 部品 = components/MangaFacts.tsx)。
               旧 = 見出し列+灰色の枠の <dl>(9段)。 文字・リンク先は同じで、見た目だけ羅針盤の糸の色に揃えた。 */}
           <MangaFacts
@@ -555,10 +516,74 @@ export default async function MangaDetailPage({
             }
           />
 
-          {/* ★説明文 = 見本「B あらすじのコマ」(2026-10-08 ユーザ裁定。 部品 = components/MangaFacts.tsx の MangaSynopsis)。
-              基本情報欄の続きのコマ。 説明文が主役で、説明文が無い頁(キャッチだけ=1巻もの等 8,613頁・12%)は
-              キャッチを「作品紹介」として出す(旧 = 素の段落で説明文だけ・キャッチだけの頁は何も出なかった)。 */}
-          <MangaSynopsis synopsis={manga.synopsis} catchCopy={manga.catch} />
+          {/* ★他言語名・別名(旧 = 題名のすぐ下。 2026-12-24 舞台の下の情報欄の続きへ) */}
+          <div className="mt-4">
+            {otherNames ? (
+              <>
+                {/* ★他言語名(2026-10-19 ユーザ裁定A1): 言語名つき。 英語・中国語・韓国語は常に、残りは畳む。
+                    出所 = AniList公式英題・Wikidata言語別ラベル・AniList別名(文字種判定)。 AIが埋めた英題は出さない。 */}
+                {otherNames.primary.length > 0 && (
+                  <OtherNameGrid rows={otherNames.primary} className="mt-2" />
+                )}
+                {otherNames.rest.length > 0 && (
+                  <details className="mt-0.5 text-[11px] text-ink/45">
+                    <summary className="cursor-pointer select-none py-0.5">{otherNames.restSummary}</summary>
+                    <OtherNameGrid rows={otherNames.rest} className="mt-0.5" />
+                  </details>
+                )}
+                {otherNames.jaAliases.length > 0 && (
+                  <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
+                    別名: {otherNames.jaAliases.join(" / ")}
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
+                {manga.alternative_titles && (
+                  <p className="text-xs text-ink/55 mt-1.5">
+                    {[
+                      manga.alternative_titles.en,
+                      manga.alternative_titles.fr,
+                      manga.alternative_titles.de,
+                      manga.alternative_titles.it,
+                      manga.alternative_titles.pt,
+                    ]
+                      .filter(Boolean)
+                      .join(" / ")}
+                  </p>
+                )}
+                {manga.synonyms &&
+                  manga.synonyms.length > 0 &&
+                  (() => {
+                    // ★日本語別名と他言語を分離(2026-06-13)。 題名と同一の synonym は除外。
+                    const isJa = (s: string) => /[぀-ヿ㐀-鿿]/.test(s);
+                    const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
+                    const titles = new Set(
+                      [manga.title, manga.title_kana, manga.alternative_titles?.en]
+                        .filter(Boolean)
+                        .map((s) => norm(s as string)),
+                    );
+                    const uniq = manga.synonyms.filter((s) => !titles.has(norm(s)));
+                    const ja = uniq.filter(isJa);
+                    const other = uniq.filter((s) => !isJa(s));
+                    return (
+                      <>
+                        {ja.length > 0 && (
+                          <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
+                            別名: {ja.join(" / ")}
+                          </p>
+                        )}
+                        {other.length > 0 && (
+                          <p className="text-[11px] text-ink/45 mt-1 leading-relaxed">
+                            他言語: {other.join(" / ")}
+                          </p>
+                        )}
+                      </>
+                    );
+                  })()}
+              </>
+            )}
+          </div>
 
           {manga.awards && manga.awards.length > 0 && (
             <div className="mt-6">
@@ -579,31 +604,25 @@ export default async function MangaDetailPage({
           {/* 共有(X/LINE/OS共有) = 説明の直後(2026-07-12 ユーザ指定位置)。
               ★2026-09-15 関連作品を巻セクションの下へ移した後も**共有はここに据え置き**(ユーザ裁定):
               共有は本題(巻)に触れる前でも押される導線で、深い位置に下げると押されなくなるため。 */}
-          {/* ★「しまう」も同じ行に並べる(2026-12-22。 旧=次の行に1つだけ落ちていた)。 並べ方は shelve-button.css */}
-          <div className="share-shelve">
-            {shareButtons}
-            <ShelveButton
-              slug={manga.slug}
-              editions={displayBlocks(manga.editions).map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
-              maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
-            />
-          </div>
+          <div className="share-shelve">{shareButtons}</div>
 
           {/* 電子カラー版帯=表示停止のまま(2026-08-02 ユーザ裁定「勝手につけられた」)。
               2026-08-12 ホームのカラー版コーナー新設で color-editions.json を再充填したため、
               データ側で止まっていた本帯が復活しないようマウント自体を外す(再開はユーザGOで)。
           <ColorEditionNote slug={manga.slug} /> */}
 
-          <VolumeRow manga={manga} />
+          <div id="ms-editions">
+            <VolumeRow manga={manga} />
+          </div>
 
-          {/* ★関連作品 = 巻セクション(各版の最後は「📱電子書籍で買う」)の**下**
-              (2026-09-15 ユーザ裁定で旧位置=「説明と巻の間」から移動)。
-              理由: 頁が約束しているのは「全N巻の発売日・全巻一覧」で、検索から来た読者が
-              最初に見たいのは巻。関連作品は読み終えた後の「次の一手」なので本題の後ろに置く。
-              ★関連作品の閲覧数が落ちるのは承知のうえ(ユーザ確認済)。
-              ★SEOへの影響は無い: Googlebotは全HTMLを読むので内部リンクの価値は頁内位置に依らない。 */}
-          <RelatedWorks items={related} />
+        </div>
+      </MangaStage>
 
+      {/* ★関連作品は舞台の部品が巻セクションの下に描く(2026-09-15 ユーザ裁定の位置)。
+          読み終わった人(続きを読む=最後まで/1巻もの=読んだあと)には入口の中へ移る = 1頁に1つだけ。 */}
+      <div className="px-4 pb-8">
+        <div className="grid gap-8">
+        <div className="min-w-0">
           {/* ★③別題露出(テストゲート内 2026-08-06): 英題・略称・他言語題を検索エンジン可視に。
               ★上に言語名つきの表が在る頁では同じ名前が2回出るので出さない(2026-12-22。 畳んだ分もHTMLには入っている) */}
           {seoTest && !otherNames && altNames.length > 0 && (

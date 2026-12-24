@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 /** 書影ライトボックス(2026-08-03 ユーザ要望): カード上の書影を押すと**最高画質**で大きく表示。
  *  - 最高画質 = 楽天サムネの `?_ex=NxN` を外したマスター原寸(スマホ/PC共通)。
@@ -46,7 +47,8 @@ export default function CoverLightbox({
       >
         {children}
       </button>
-      {open && (
+      {/* ★body 直下に描く(2026-12-24): 重なり順の箱(sticky・isolation)の中から開いても、後ろの要素に隠れない */}
+      {open && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -71,7 +73,8 @@ export default function CoverLightbox({
           />
           {label && <p className="mt-3 text-[13px] font-bold text-white/85">{label}</p>}
           <p className="mt-1 text-[11px] text-white/50">タップまたは ✕ で閉じる</p>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

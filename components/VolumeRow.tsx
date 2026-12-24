@@ -98,16 +98,14 @@ export function displayBlocks(editions: Edition[]): Edition[] {
   return sorted;
 }
 
-export default function VolumeRow({ manga }: Props) {
-  if (manga.editions.length === 0) return null;
-  const blocks = displayBlocks(manga.editions);
-
+/** 試し読みを出す版(上の舞台 MangaStage と共用)。 */
+export function tameshiyomiBlocks(slug: string, blocks: Edition[]) {
   // ★試し読みは巻構成が合う版だけに出す(2026-08-10 ユーザ報告=あしたのジョー型):
   //   BookLiveのcidは「title_id+巻番号」なので、冊数の違う版(完全復刻16巻/文庫12巻等)に
   //   同じ番号で付けると別内容の試し読みになる。最大巻番号が bl.max と一致する版のみ対象。
   //   一致版が無い場合(連載中で電子が先行/遅行して±数巻ズレる型)は最大巻数の版だけに出す
   //   (=電子化の底本は原則その作品の基本巻割り。番号は揃っており cur.number<=bl.max ガードも効く)。
-  const bl = getTameshiyomi(manga.slug);
+  const bl = getTameshiyomi(slug);
   const maxNum = (b: Edition) => Math.max(0, ...b.volumes.map((v) => v.number ?? 0));
   const blBlocks = new Set<Edition>();
   if (bl) {
@@ -118,6 +116,14 @@ export default function VolumeRow({ manga }: Props) {
       blocks.filter((b) => maxNum(b) === top).forEach((b) => blBlocks.add(b));
     }
   }
+  return { bl, blBlocks };
+}
+
+export default function VolumeRow({ manga }: Props) {
+  if (manga.editions.length === 0) return null;
+  const blocks = displayBlocks(manga.editions);
+
+  const { bl, blBlocks } = tameshiyomiBlocks(manga.slug, blocks);
 
   return (
     <div className="mt-8">

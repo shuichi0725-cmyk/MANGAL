@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import CoverImage from "./CoverImage";
 import CoverLightbox from "./CoverLightbox";
-import { amazonDpUrlFromIsbn13, amazonQuerySearchUrls, hasRakutenPaper } from "@/lib/amazon";
+import { amazonFor, kindleDpLink, koboLink, openStoreApp, paperSearchLinks, rakutenAff, trialLink } from "@/lib/storeLinks";
 import { isEbookCover } from "@/lib/coverSlim";
 import type { Volume } from "@/lib/schema";
 
@@ -53,57 +53,6 @@ function VolDesc({ text }: { text?: string }) {
     </div>
   );
 }
-// 楽天アフィリエイトリンク化 (= 収益の根幹。 build時に NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID が inline される。
-//   未設定なら素リンクに fallback = 開発/preview でも壊れない)
-const RAKUTEN_AFF = process.env.NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID || "";
-function rakutenAff(url: string): string {
-  if (!RAKUTEN_AFF) return url;
-  const e = encodeURIComponent(url);
-  return `https://hb.afl.rakuten.co.jp/hgc/${RAKUTEN_AFF}/?pc=${e}&m=${e}`;
-}
-// ★Amazonアソシエイト(2026-07-29 開設 mangal08-22)。未設定buildでは素リンクにfallback(楽天と同じ設計)。
-// ★2026-10-15 ユーザ裁定「ブラウザで開くよりエラーを出さない方を優先」:
-//   楽天に紙の本が在る巻(= Amazon に紙の商品頁が在る目安・全巻の約8割)だけ ISBN-10 の /dp/ 直リンク(その巻にまっすぐ着く)。
-//   無い巻(電子版書影を借りている・書影なし・ISBN無し)は「題名 巻 著者」で検索 = 犬の404を出さない(旧 = こんにちはマイコン等で404)。
-//   検索は Android ではアプリで開く(Kindle本はアプリで買えない)= 割り切り。 Creators API 解錠後に Kindle版ASINで /dp 直行へ戻す。
-const AMZ_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "";
-function amazonFor(isbn: string, coverUrl: string | null | undefined, nameQ: string): { paper: string; kindle: string; dp: boolean } {
-  const dp = isbn && hasRakutenPaper(coverUrl) ? amazonDpUrlFromIsbn13(isbn, AMZ_TAG) : null;
-  if (dp) return { paper: dp, kindle: dp, dp: true };
-  return { ...amazonQuerySearchUrls(nameQ, AMZ_TAG), dp: false };
-}
-// ★紙の楽天/Amazonボタンは「アプリで開く」(2026-07-29 ユーザ要望。紙はアプリ内購入OK=規約NGは電子のみ)。
-//   httpsのままだとアプリが拾うかはアプリ側のApp Links設定次第(実機実測: amazon /dp・楽天hb.aflともブラウザ)
-//   → Androidのみクリック時に intent:// へ差し替えアプリを明示起動。未インストール/非対応は
-//   S.browser_fallback_url で従来URL(アフィ中継込み)へ自動フォールバック=現状と同じ挙動。
-//   iOS/PCは従来のまま。hrefはhttpsを維持(SEO/非JS/hydration不一致回避)、クリック時にだけ切替。
-//   Amazonはアプリ専用scheme(com.amazon.mobile.shopping.web)=App Links未claimの/dpでも確実にアプリへ。
-function openStoreApp(e: React.MouseEvent<HTMLAnchorElement>, href: string, store: "amazon" | "rakuten") {
-  if (typeof navigator === "undefined" || !/Android/i.test(navigator.userAgent)) return;
-  const fb = encodeURIComponent(href);
-  const intent = store === "amazon"
-    ? `intent://${href.replace(/^https:\/\/(www\.)?/, "")}#Intent;scheme=com.amazon.mobile.shopping.web;package=com.amazon.mShop.android.shopping;S.browser_fallback_url=${fb};end`
-    : `intent://${href.replace(/^https:\/\//, "")}#Intent;scheme=https;package=jp.co.rakuten.android;S.browser_fallback_url=${fb};end`;
-  e.preventDefault();
-  window.location.href = intent;
-}
-
-/** Kindle 版の商品ページ(/dp/ASIN)。 /dp/ はアプリに奪われずブラウザで開く(下の「電子書籍で買う」の注記参照)。 */
-function kindleDpLink(asin: string): string {
-  const u = `https://www.amazon.co.jp/dp/${encodeURIComponent(asin)}`;
-  return AMZ_TAG ? `${u}?tag=${encodeURIComponent(AMZ_TAG)}` : u;
-}
-
-function searchLinks(title: string, v: Volume, amazon: string) {
-  const isbn = v.isbn13 ? String(v.isbn13) : "";
-  const q = encodeURIComponent(isbn || `${title} ${v.number}`);
-  return {
-    rakuten: rakutenAff(`https://books.rakuten.co.jp/search?sitem=${encodeURIComponent(isbn || `${title} ${v.number}`)}`),
-    yahoo: `https://shopping.yahoo.co.jp/search?p=${q}`,
-    amazon,
-  };
-}
-
 /** 選んだ巻の書影を作品頁の「題名の背景の帯」(components/ToneBand.tsx)へ知らせる(2026-10-04 本番にも出す)。
  *  イベント名は ToneBand の VOL_COVER_EVENT と同じ。 */
 function useVolCoverSignal(url: string | null | undefined, sel: number): void {
@@ -270,16 +219,15 @@ export default function VolumeCoverflow({
   //   Kobo=楽天は検索でもブラウザで開くので検索のまま。
   const ebookQ = n > 1 ? `${title} ${cur.number}` : title;
   const amz = amazonFor(cur.isbn13 ? String(cur.isbn13) : "", cur.cover_url, [ebookQ, author].filter(Boolean).join(" "));
-  const links = searchLinks(title, cur, amz.paper);
+  const links = { ...paperSearchLinks(title, cur), amazon: amz.paper };
   // ★電子書籍のみの巻(2026-10-04 ユーザ裁定「案2」): 紙の店のボタンは出さず、Kindle/Kobo はその巻の商品ページへ直接。
   const ebookOnly = !!cur.ebook_only;
   const kindleAsin = cur.kindle_asin ? String(cur.kindle_asin) : "";
   const ebook = {
     kindle: kindleAsin ? kindleDpLink(kindleAsin) : amz.kindle,
-    kobo: cur.kobo_url
-      ? rakutenAff(cur.kobo_url)
-      : rakutenAff(`https://books.rakuten.co.jp/search?sitem=${encodeURIComponent(ebookQ)}&g=101`),
+    kobo: koboLink(cur.kobo_url, ebookQ),
   };
+  const trial = trialLink(bl, cur.number);
   const pub = [publisher, imprint].filter(Boolean).join(" / ");
 
   return (
@@ -394,9 +342,9 @@ export default function VolumeCoverflow({
       </div>
 
       {/* ★試し読みボタン(確定仕様2026-08-06: 2-c形=白地+緑枠 × 1-c文言。選択巻のビューアを直接開く) */}
-      {bl && cur.number != null && cur.number <= bl.max && !(bl.miss || []).includes(cur.number) && (
+      {trial && (
         <a
-          href={`https://booklive.jp/bviewer/s/?cid=${bl.id}_${String(cur.number).padStart(3, "0")}`}
+          href={trial}
           target="_blank"
           rel="nofollow sponsored noopener"
           className="buy3d is-try mt-2.5 flex h-[46px] w-full gap-2 text-[14px]"
