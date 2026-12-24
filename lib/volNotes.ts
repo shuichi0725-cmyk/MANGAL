@@ -2,12 +2,11 @@ import type { ShelfItem } from "./myShelf";
 import type { Edition, Volume } from "./schema";
 
 /**
- * 作品頁の「続きを読む」「集める」が覚えておく物(2026-12-24・見本 1+17)。 端末(localStorage)だけに残す。
- * r = 最後に読んだ巻 / o = 持っている巻(飛び飛びも可) / t = 最後に触った時刻。
- * ★マイ本棚(lib/myShelf)には書かない: 本棚は「1巻から続けて何巻まで」だけを持つ形なので、
- *   ここで1冊外しただけで本棚の記録が縮む。 本棚は**最初の値として読むだけ**。
+ * 作品頁の「続きを読む」が覚えておく物(2026-12-24・見本 1+17)。 端末(localStorage)だけに残す。
+ * r = 最後に読んだ巻 / t = 最後に触った時刻。
+ * ★マイ本棚(lib/myShelf)には書かない: 「読んだ」と「もってる」は別の記録。 本棚は**最初の値として読むだけ**。
  */
-export type VolNote = { r?: number; o?: number[]; t: number };
+export type VolNote = { r: number; t: number };
 type Book = Record<string, VolNote>;
 
 export const NOTES_KEY = "mangal:vol-notes:v1";
@@ -23,12 +22,7 @@ export function parseNotes(raw: string | null): Book {
     if (!j || typeof j !== "object" || Array.isArray(j)) return {};
     const out: Book = {};
     for (const [k, v] of Object.entries(j as Record<string, Partial<VolNote> | null>)) {
-      if (!v || typeof v !== "object") continue;
-      out[k] = {
-        t: num(v.t) ? v.t : 0,
-        ...(num(v.r) ? { r: v.r } : {}),
-        ...(Array.isArray(v.o) ? { o: v.o.filter(num) } : {}),
-      };
+      if (v && num(v.r)) out[k] = { r: v.r, t: num(v.t) ? v.t : 0 };
     }
     return out;
   } catch {
@@ -36,36 +30,27 @@ export function parseNotes(raw: string | null): Book {
   }
 }
 
-/** 1作品分を書き換えた全体を返す(空になった作品は消す・古い作品から捨てる)。 */
-export function putNote(book: Book, slug: string, note: Omit<VolNote, "t">, now = Date.now()): Book {
+/** 1作品分を書き換えた全体を返す(r=null は消す・古い作品から捨てる)。 */
+export function putNote(book: Book, slug: string, r: number | null, now = Date.now()): Book {
   const out = { ...book };
   delete out[slug];
-  if (note.r !== undefined || note.o?.length) out[slug] = { ...note, t: now };
+  if (r !== null) out[slug] = { r, t: now };
   const keys = Object.keys(out);
   if (keys.length <= MAX_WORKS) return out;
   return Object.fromEntries(Object.entries(out).sort((a, b) => b[1].t - a[1].t).slice(0, MAX_WORKS));
 }
 
-/** 開いた時の値 = この頁で付けた印。 無ければ(または本棚の方が新しければ)マイ本棚の「もってる・N巻まで」。 */
+/** 開いた時の「最後に読んだ巻」= この頁で付けた印。 無ければマイ本棚の「もってる・N巻まで」。 */
 export function startNote(
   note: VolNote | undefined,
   shelf: ShelfItem[],
   slug: string,
   edition: string,
   numbers: number[],
-): { r: number | null; o: number[] } {
+): number | null {
+  if (note && numbers.includes(note.r)) return note.r;
   const s = shelf.find((x) => x.slug === slug && x.shelf === "own" && (x.owned ?? 0) > 0 && (!x.edition || x.edition === edition));
-  const upto = s?.owned ?? 0;
-  const fromShelf = numbers.filter((n) => n >= 1 && n <= upto);
-  const has = (n: number) => numbers.includes(n);
-  const last = fromShelf.length ? fromShelf[fromShelf.length - 1] : null;
-  if (!note) return { r: last, o: fromShelf };
-  const o = (note.o ?? []).filter(has);
-  const newer = !!s && s.updatedAt > note.t;
-  return {
-    r: note.r !== undefined && has(note.r) ? note.r : last,
-    o: !note.o || newer ? [...new Set([...o, ...fromShelf])].sort((a, b) => a - b) : o,
-  };
+  return numbers.filter((n) => n >= 1 && n <= (s?.owned ?? 0)).pop() ?? null;
 }
 
 /** 発売前か(日まで分かる時だけ言う)。 today = "YYYY-MM-DD" */

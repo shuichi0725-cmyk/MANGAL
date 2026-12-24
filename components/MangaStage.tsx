@@ -12,8 +12,10 @@ import "./manga-stage.css";
 
 /**
  * 作品頁の上の舞台 = 見本「1+17」(2026-12-24 ユーザ選択)。
- * 題名 → 三つの入口(はじめて読む/続きを読む/集める)→ 表紙+帯 → 中身。
- * 入口を替えると表紙と帯の巻が変わる(1巻 / 次に読む巻 / 抜けている巻)。 帯そのものが店のボタン。
+ * 題名 → 二つの入口(はじめて読む/続きを読む)→ 表紙+帯 → 中身。
+ * 入口を替えると表紙と帯の巻が変わる(1巻 / 次に読む巻)。 帯そのものが店のボタン。
+ * ★三つ目の入口「集める」(持っている巻を押す → 抜けている巻)はやめた(2026-12-25 ユーザ裁定: 順に買う人には「続きを読む」と
+ *   同じ巻が出て違いが分からない)。 抜けた巻探しをまた作るなら本棚の側に置く。
  * ★1巻だけの作品には入口を出さない(2026-12-24 ユーザ裁定: 押しても表紙も帯も変わらず違いが分からない)。
  *   中身は あらすじ → 作者のほかの本 → 関連作品 と縦に並べる。
  *
@@ -58,13 +60,13 @@ function openEditionWith(n: string) {
 
 const TINT = ["#7b4a35", "#35586b", "#5c5030"];
 /** 書影。 無い・読めない時は題名を縦に置いた表紙 */
-function Cover({ v, title, big, alt }: { v: Volume; title: string; big?: boolean; alt: string }) {
+function Cover({ v, title, alt }: { v: Volume; title: string; alt: string }) {
   const [bad, setBad] = useState<string | null>(null);
-  const src = big ? bigCover(v.cover_url ?? null) : v.cover_url;
+  const src = bigCover(v.cover_url ?? null);
   if (src && bad !== src)
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized)
-      <img src={src} alt={alt} className="ms-cv bg-white" draggable={false} decoding="async" onError={() => setBad(src)} {...(big ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
+      <img src={src} alt={alt} className="ms-cv bg-white" draggable={false} decoding="async" onError={() => setBad(src)} fetchPriority="high" />
     );
   const len = Math.max(5, Math.min(11, [...title].length));
   return (
@@ -118,7 +120,6 @@ export default function MangaStage({
 
   const [tab, setTab] = useState(0);
   const [readNo, setReadNo] = useState<number | null>(null);
-  const [own, setOwn] = useState<Set<number>>(() => new Set());
   const [main, setMain] = useState<Store>("k");
   const [today, setToday] = useState<string | null>(null);
 
@@ -127,9 +128,8 @@ export default function MangaStage({
     setToday(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
     if (read(STORE_KEY) === "a") setMain("a");
     const note = parseNotes(read(NOTES_KEY))[slug];
-    const s = startNote(note, loadShelf(store()), slug, edition, nums);
-    setReadNo(s.r);
-    setOwn(new Set(s.o));
+    const r = startNote(note, loadShelf(store()), slug, edition, nums);
+    setReadNo(r);
     // ★/manga/slug#v<N>(新刊コーナー等から) = その巻を舞台に。 記録は書き換えない
     const hit = /^#v(\d+)$/.exec(window.location.hash);
     const i = hit ? nums.indexOf(Number(hit[1])) : -1;
@@ -137,39 +137,25 @@ export default function MangaStage({
       setReadNo(nums[i - 1]);
       setTab(1);
     } else if (hit && i < 0) openEditionWith(hit[1]); // この版に無い巻(全集・別の版へのリンク)= 下の一覧で見せる
-    else if (i < 0 && note?.r !== undefined && s.r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
+    else if (i < 0 && note && r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   if (n === 0) return <>{head}{children}{related}</>;
 
-  const save = (r: number | null, o: Set<number>) =>
-    write(NOTES_KEY, JSON.stringify(putNote(parseNotes(read(NOTES_KEY)), slug, { ...(r !== null ? { r } : {}), ...(o.size ? { o: [...o].sort((a, b) => a - b) } : {}) })));
   const pressRead = (x: number) => {
     const r = readNo === x ? null : x;
     setReadNo(r);
-    save(r, own);
+    write(NOTES_KEY, JSON.stringify(putNote(parseNotes(read(NOTES_KEY)), slug, r)));
   };
-  const setOwned = (o: Set<number>) => {
-    setOwn(o);
-    save(readNo, o);
-  };
-  const pressOwn = (x: number) => {
-    const o = new Set(own);
-    if (!o.delete(x)) o.add(x);
-    setOwned(o);
-  };
-
   const first = vols.find((v) => v.number === 1) ?? vols[0];
   const last = vols[n - 1];
   const ri = readNo === null ? -1 : nums.indexOf(readNo);
   const next = ri >= 0 ? vols[ri + 1] : undefined;
-  const out = vols.filter((v) => !isUpcoming(v.release_date, today));
-  const miss = own.size ? out.filter((v) => !own.has(v.number)) : [];
   const done = ri >= 0 && !next;
-  const cur = one || tab === 0 ? first : tab === 1 ? (next ?? last) : own.size ? (miss[0] ?? last) : first;
+  const cur = one || tab === 0 ? first : (next ?? last);
   const pre =
-    one || tab === 0 ? "" : tab === 1 ? (next ? "次に読む巻の" : ri < 0 ? (status === "completed" ? "最終巻の" : "いちばん新しい巻の") : "") : miss.length ? "抜けている巻の" : "";
+    one || tab === 0 ? "" : next ? "次に読む巻の" : ri < 0 ? (status === "completed" ? "最終巻の" : "いちばん新しい巻の") : "";
 
   const vname = (v: Volume) => v.volume_label ?? `${v.number}巻`;
   const alt = (v: Volume) => `${title} ${v.volume_label ?? `第${v.number}巻`} 表紙`;
@@ -252,11 +238,8 @@ export default function MangaStage({
   const all = !one && wide([title, author].filter(Boolean).join(" "), `${status === "completed" ? "全" : "既刊"}${volCount(vols)}巻を一覧で見る`);
   const byAuthor = author && wide(author, `${author}のほかの本を見る`);
 
-  const tabs = [["はじめて読む", `${vname(first)}から`], ["続きを読む", "次の巻へ"], ["集める", "抜けた巻を探す"]];
+  const tabs = [["はじめて読む", `${vname(first)}から`], ["続きを読む", "次の巻へ"]];
   const showRelated = one || (tab === 1 && done);
-  const topOwn = own.size ? Math.max(...own) : 0;
-  const gap = out.filter((v) => v.number <= topOwn && !own.has(v.number));
-
   const readGrid = (
     <div className={`ms-gr${n > 40 ? " ms-many" : ""}`} role="group" aria-label="最後に読んだ巻">
       {vols.map((v, i) => (
@@ -286,7 +269,7 @@ export default function MangaStage({
           <div className="ms-stg">
             <div className="ms-bk">
               <CoverLightbox src={cur.cover_url} label={vname(cur)} alt={alt(cur)} className="ms-zoom">
-                <Cover v={cur} title={title} alt={alt(cur)} big />
+                <Cover v={cur} title={title} alt={alt(cur)} />
               </CoverLightbox>
               {big(cur, "ms-obi")}
             </div>
@@ -334,36 +317,10 @@ export default function MangaStage({
                     )}
                   </>
                 )}
-                {done && byAuthor}
+                {done ? byAuthor : all}
               </>
             )}
-            {tab === 2 && (
-              <>
-                <p className="ms-h">
-                  {!own.size ? "持っている巻を押すと、抜けている巻が分かります" : miss.length ? <>{out.length}巻のうち {out.length - miss.length}巻。あと <strong>{miss.length}</strong> 冊</> : "全巻そろいました"}
-                </p>
-                {miss.length > 0 && <div className="ms-sp">{big(miss[0], "ms-g1")}</div>}
-                {gap.length > 1 && (
-                  <button type="button" className="ms-fill" onClick={() => setOwned(new Set([...own, ...gap.map((v) => v.number)]))}>
-                    1〜{topOwn}巻をまとめて「もっている」にする
-                  </button>
-                )}
-                <div className={`ms-ow${n > 40 ? " ms-many" : n < 5 ? " ms-few" : ""}`}>
-                  {vols.map((v, i) => {
-                    const has = own.has(v.number);
-                    return (
-                      <button key={i} type="button" onClick={() => pressOwn(v.number)} aria-pressed={has} aria-label={`${vname(v)}をもっている`} className={own.size && !has ? "no" : ""}>
-                        <Cover v={v} title={title} alt="" />
-                        <b>{v.volume_label ?? v.number}</b>
-                      </button>
-                    );
-                  })}
-                </div>
-                {(miss.length > 3 || !own.size) && all}
-                {own.size > 0 && !miss.length && byAuthor}
-              </>
-            )}
-            {otherEditions.length > 0 && tab !== 1 && (
+            {otherEditions.length > 0 && tab === 0 && (
               <p className="ms-ed">
                 表紙は「{edition}」。ほかの版：<a href="#ms-editions">{otherEditions.join("・")}</a>
               </p>
