@@ -576,6 +576,10 @@ def get_vol0_show() -> set:
 
 
 _COVER_OVERRIDE = None
+# ★紙の本が楽天に在るのに、きれいな電子版(Kobo)の書影へ替えた巻(cover-override の行に "paper": true)。
+#   サイトは「書影が楽天の紙の画像か」で Amazon の紙の商品頁(/dp/)へ直行するかを決めるので、印が無いと検索に落ちる
+#   (2026-12-24 うる星やつら新装版34巻)。 頁には paper_listed: true として出す。
+_COVER_PAPER: set = set()
 
 
 def get_cover_override() -> dict:
@@ -597,6 +601,7 @@ def get_cover_override() -> dict:
                 #   緑noimageアイコンで、URLは正常形式=削除でしか直せない型)。行削除で可逆。
                 if d.get("isbn13") and "cover_url" in d:
                     _COVER_OVERRIDE[_norm_isbn(d["isbn13"])] = d.get("cover_url") or ""
+                    (_COVER_PAPER.add if d.get("paper") else _COVER_PAPER.discard)(_norm_isbn(d["isbn13"]))
     return _COVER_OVERRIDE
 
 
@@ -3001,6 +3006,9 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
                     _cu = _cover_for(_v.get("isbn13"))
                     if _cu:
                         _v["cover_url"] = _cu
+                get_cover_override()
+                if _v.get("isbn13") and _norm_isbn(_v["isbn13"]) in _COVER_PAPER:
+                    _v["paper_listed"] = True
                 # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
                 if not _v.get("description"):
                     _dd = _desc_for(_v.get("isbn13"))
