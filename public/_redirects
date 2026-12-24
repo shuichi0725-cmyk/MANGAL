@@ -2,6 +2,13 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/manga/kido-senshi-gundam-f91-eternal-wind /manga/mobile-suit-gundam-f91-eternal-wind 301
+/manga/pocket-monster-special /manga/pocket-monsters-special 301
+/manga/pocket-monster-special-2017 /manga/pocket-monsters-special 301
+/manga/pocket-monsters-special-2014 /manga/pocket-monsters-special 301
+/manga/pocket-monsters-special-ruby-sapphire /manga/pocket-monsters-special 301
+/manga/poketto-monsutaa-supesharu /manga/pocket-monsters-special 301
+/manga/tokage-honto-wa-shinryu-wo-shokan-shita-seiju-tsukai-ryu-no-senaka-de-kaitaku-raifu /manga/tokage-hontou-wa-shinryuu-o-shoukan-shita-seijuu-tsukai-ryuu-no-senaka-de-kaitaku-life 301
 /manga/0-1996 /manga/zero-1996 301
 /manga/0-2009 /manga/zero-2009 301
 /manga/0-hour /manga/zero-hour 301
@@ -12544,7 +12551,6 @@
 /manga/kido-senshi-gundam-enu-extreme /manga/mobile-suit-gundam-enu-extreme 301
 /manga/kido-senshi-gundam-f90 /manga/mobile-suit-gundam-f90 301
 /manga/kido-senshi-gundam-f90-cluster /manga/mobile-suit-gundam-f90-cluster 301
-/manga/kido-senshi-gundam-f91-eternal-wind /manga/mobile-suit-gundam-f91-eternal-wind 301
 /manga/kido-senshi-gundam-far-east-japan /manga/mobile-suit-gundam-far-east-japan 301
 /manga/kido-senshi-gundam-flanagan-bun-senki /manga/mobile-suit-gundam-flanagan-buun-senki 301
 /manga/kido-senshi-gundam-gaiden-missing-link /manga/mobile-suit-gundam-gaiden-missing-link 301
@@ -21170,13 +21176,9 @@
 /manga/pochi-gokudo /manga/pochi-gokudou 301
 /manga/pochi-gunso /manga/pochi-gunsou 301
 /manga/pochi-to-issho /manga/pochi-to-isshokenmei 301
-/manga/pocket-monster-special /manga/pocket-monsters-special 301
-/manga/pocket-monster-special-2017 /manga/pocket-monsters-special 301
 /manga/pocket-monsters-chamo-chamo-pretty /manga/pocket-monster-chamo-chamo-pretty 301
 /manga/pocket-monsters-emerald-chousen-battle-frontier /manga/pocket-monster-emerald 301
 /manga/pocket-monsters-kin-gin-golden-boys /manga/pocket-monster-kin-gin-golden-boys 301
-/manga/pocket-monsters-special-2014 /manga/pocket-monsters-special 301
-/manga/pocket-monsters-special-ruby-sapphire /manga/pocket-monsters-special 301
 /manga/pocket-monsters-xy-waihen /manga/pocket-monster-xy-waihen 301
 /manga/pocket-monsters-zensho /manga/pocket-monster-zensho 301
 /manga/point-d-2 /manga/point-d 301
@@ -21198,7 +21200,6 @@
 /manga/poketto-kara-yume /manga/pocket-kara-yume 301
 /manga/poketto-monsutaa-anikihen /manga/pocket-monster-anikihen 301
 /manga/poketto-monsutaa-ekkusu-wai-pokemon-ryuoden /manga/pocket-monster-ekkusu-wai-pokemon-ryuuouden 301
-/manga/poketto-monsutaa-supesharu /manga/pocket-monsters-special 301
 /manga/poketto-ni-baiburuo /manga/pocket-ni-baiburuo 301
 /manga/poketto-no-naka-no-daarin /manga/pocket-no-naka-no-darling 301
 /manga/poketto-no-naka-no-kimi /manga/pocket-no-naka-no-kimi 301
@@ -27756,7 +27757,6 @@
 /manga/toka-sensu /manga/touka-sense 301
 /manga/toka-zoshi /manga/touka-zoushi 301
 /manga/tokachi-hitoribotchi-noen /manga/tokachi-hitoribocchi-nouen 301
-/manga/tokage-honto-wa-shinryu-wo-shokan-shita-seiju-tsukai-ryu-no-senaka-de-kaitaku-raifu /manga/tokage-hontou-wa-shinryuu-o-shoukan-shita-seijuu-tsukai-ryuu-no-senaka-de-kaitaku-life 301
 /manga/tokage-oji /manga/tokage-ouji 301
 /manga/tokai-dochu-hizakurige /manga/tokai-douchuu-hizakurige 301
 /manga/tokai-retorosupekuteibu /manga/tokai-retoro-supekuteibu 301
