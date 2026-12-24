@@ -46513,3 +46513,15 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約(日次1224)。題・著者・出版社一致、頁max11→12
+- series_keys:
+  - 'qid:Q29426118|name:ほのみぶれいくっ!'
+  qid: null
+  number: 1
+  isbn13: '9784861173318'
+  release_date: '2019-09-30'
+  publisher: 文苑堂
+  edition_type: standard
+  title_display: ほのみぶれいくっ!
+  source: honto
+  added_at: '2026-12-24'
+  note: 'MADB取込もれの1巻。honto(ISBN・発売日・利用対象=一般)と楽天市場の出品(同ISBN「1」)で確認。NDLは429で未照合'
