@@ -3,7 +3,7 @@
 """公開slugの一括改名(2026-12-24 新設)。 入力 = 表(public_slug / new_slug 列のTSV。人が承認した物だけ)。
 
   python scripts/_rename-slugs-bulk.py <plan.tsv>                        # 試し(何も書かない)
-  python scripts/_rename-slugs-bulk.py <plan.tsv> --apply --reason "…"   # 書く(控え .cache/slug-rename-bak-<日時>/ + 台帳)
+  python scripts/_rename-slugs-bulk.py <plan.tsv> --apply --reason "…" --user-go "発話"   # 書く(控え .cache/slug-rename-bak-<日時>/ + 台帳)
 適用後: _reflect-targeted.py --only-file <出力した stems> --commit-only
   python scripts/_rename-slugs-bulk.py <plan.tsv> --purge-index          # 索引に残った旧slugの行を消し、転送を作り直す
 
@@ -42,6 +42,7 @@ def rd(p):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("plan"); ap.add_argument("--apply", action="store_true")
     ap.add_argument("--purge-index", action="store_true"); ap.add_argument("--reason", default="")
+    ap.add_argument("--user-go", default="", help="ユーザが改名を認めた発話の引用")
     a = ap.parse_args()
     D = {r["public_slug"]: r["new_slug"] for r in csv.DictReader(io.open(a.plan, encoding="utf-8"), delimiter="\t")}
     ix = json.load(io.open("data/manga-list-index.json", encoding="utf-8")); si = ix["f"].index("slug")
@@ -152,6 +153,8 @@ def main():
     print("付け替え:", cnt)
     if not a.apply: print("(試し。 適用は --apply --reason)"); return
     if not a.reason: sys.exit("--reason が要る")
+    # ★2026-12-24 ユーザ裁定: 公開済みの slug は変えない(例外 = slug に巻数が入っている物だけ)
+    if not a.user_go: sys.exit("★中止: 公開済みの slug は変更しない決まり(例外=巻数入り)。 ユーザがこの改名を認めた時だけ --user-go \"発話の引用\"")
     bak = f".cache/slug-rename-bak-{datetime.datetime.now():%Y%m%d-%H%M%S}"
     for p in list(W) + [f"{S}preorder-pages/{o}.yml" for o in pre] + [f"data/manga.v2/{o}.yml" for o in pre]:
         os.makedirs(os.path.join(bak, os.path.dirname(p)), exist_ok=True); shutil.copy2(p, os.path.join(bak, p))

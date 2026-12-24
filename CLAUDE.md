@@ -322,6 +322,11 @@ slug = ローマ字 hyphen 区切り。 **公式英題 (= Demon Slayer 等の �
 
 #### ⚠️ フォルダ名 (= slug) は後から rename が困難
 
+- ★★**公開済みの頁の slug は今後変更しない**(2026-12-24 ユーザ裁定・恒久)。 **例外 = slug に巻数が入っている物だけ**
+  (例 `jingai-karute-1` / `shinigami-to-reijou-1-kan`)。 誤読・機械英訳・綴りの揺れを見つけても**直さない・改名を提案しない**。
+  フリガナ (title_kana) やローマ字欄の是正は従来どおり行ってよい (slug は据え置き)。
+  → だから **slug は公開前に一度で正しく決める** (新規登録・日次の出荷前レビューで直すのは可)。
+
 - URL 互換性 / backup / 外部参照 に影響
 - 確定済み slug の rename は 必ず user 確認 + 旧 slug の alias / redirect mapping を残す
 
