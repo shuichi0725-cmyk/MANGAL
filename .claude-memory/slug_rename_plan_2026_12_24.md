@@ -1,6 +1,6 @@
 ---
 name: slug_rename_plan_2026_12_24
-description: "slug一括付け直し=12/24 1,735頁を実施(テスト環境まで・本番は次の週次)+フリガナ17頁是正。道具=_rename-slugs-bulk.py。残り=改名先未定4頁・個別の読み違い疑い389頁"
+description: "slug一括付け直し=12/24 1,735頁を実施(テスト環境まで・本番は次の週次)+フリガナ17頁是正。道具=_rename-slugs-bulk.py。残り=個別の読み違い疑い389頁"
 metadata:
   type: project
 ---
@@ -9,7 +9,8 @@ metadata:
 - 道具 = `scripts/_rename-slugs-bulk.py <表>`(試し → `--apply --reason` → reflect `--only-file .cache/slug-rename-stems.txt --commit-only` → `--purge-index` → `_gen-corner-auto.py` 全件 → `_build-anime-season-view.py` `_gen-corner-stocks.py` `_gen-titles-pages.py` `_build-compass-hidden.py`)。
 - 実踏: 予約頁の AniList 結線は `.cache/anilist-enrich-map.json` の `preorder:<ファイル名>` = 改名で外れジャンルが消えた(道具に付け替えを追加済み)。
 - 据え置きの綴り = ガンダム(mobile-suit)・ルパン三世(lupin-iii)・アラサー=arasa・乙女ゲー=otomege・十兵衛=juubei・ヲタク=wotaku。
-- 残り: 改名先未定4頁(honomi-bureikutsu / wild-raifutsu / kun-nosubetewo-kiroku-shitai / onna-suit-no-densetsu)・個別の読み違い疑い389頁(正しい物も混ざる=1件ずつ)。
+- 改名先未定だった4頁も同日に実施(表=`slug-rename-plan-20261224b.tsv`)。女戦士の伝説はユーザ裁定で NDL の読み=ワルキューレ(valkyrie-no-densetsu・フリガナも)。
+- 残り: 個別の読み違い疑い389頁(正しい物も混ざる=1件ずつ)。
 
 **Why:** 生成器の辞書誤爆(恋愛→love・戦士→suit 等)を一度で直すため。
 **How to apply:** 公開後1〜2か月は検索順位の揺れを見る時にこの改名を思い出す。機械の新slugは採用前に「読みとの差」を必ず検品する(竜伐=リュウバツを tatsu-ki と誤る等 20件余りを検品で直した)。関連 [[seed_rename_dead_keys_2026_12_11]] [[drop_page_redirect_chain]]
