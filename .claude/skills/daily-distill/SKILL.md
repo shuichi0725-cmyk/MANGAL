@@ -399,7 +399,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 2. **固定頁(edition-overrides)への手動転送は種4では出ない**: `_preorder-transfer-continuation.py` は種4にしか書かない。
    転送先が overrides 固定頁なら巻の並びへ直接追記(記帳 edition-fix-changelog op=override_zokkan_append)。★転送後は**頁に巻が出たかを必ず数える**。
 3. **星海社 → kodansha の別名**(星海社COMICSのISBNは講談社の出版者記号06)。publisher=null で索引skip になっていた。
-- ★未対応= 本番の予約頁 `ryuujin-koutei-to-himitsu-no-tsugai-no-chouhi-fukaai-o-sosogare-yotsug` はヨミに「ブンサツバン」= 分冊版(非掲載が基本)。頁dropはユーザ確認待ち。
+- 済= `ryuujin-koutei-…-yotsug`(ヨミ「ブンサツバン」=分冊版)は drop 済み(nonmanga-drop-changelog op=bunsatsu_drop)。
 
 ### ★2026-12-03 の恒久修正(実踏3型)
 1. ★**ヨミ末尾の「…ンカン」が巻読みとして削られる**(14歳の裁判官→「ジュウヨンサイノサイバ」/ドカベン 14巻→「ドカベ」/微熱空間→「ビネツ」):
