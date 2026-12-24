@@ -1,14 +1,15 @@
 ---
 name: slug_rename_plan_2026_12_24
-description: "slug付け直しの全頁調査(12/24)=改名候補1,735頁・うち1,532頁はNDLの読みで裏付け・Go待ち(未実施)"
+description: "slug一括付け直し=12/24 1,735頁を実施(テスト環境まで・本番は次の週次)+フリガナ17頁是正。道具=_rename-slugs-bulk.py。残り=改名先未定4頁・個別の読み違い疑い389頁"
 metadata:
   type: project
 ---
-ユーザ「時間かかっても良いので調べられる限りまず調べて」(2026-12-24)→ 調査のみ・改名は未実施(Go待ち)。
-- 表 = `docs/production-diagnostics/slug-rename-plan-20261224.tsv`(1,735頁: 旧→新・読み・根拠・同名14)/ `slug-survey-others-20261224.tsv`(フリガナ側が誤り17・改名先未定4・フリガナ疑い35・個別の読み違い疑い389・裏なし94・据え置き191)。道具の写し = `docs/tools-slug-survey/`(.cache 前提の使い捨て)。
-- 旧リスト1,043頁に無かった型 = 恋愛→love・戦士→suit・暮らす→class・くらい→cry・社員→shine・翔→show・おっさん→otsu-san・人形→doll・魔人→mazin。
-- 据え置きと決めた綴り = ガンダム(mobile-suit)・ルパン三世(lupin-iii)・アラサー=arasa・乙女ゲー=otomege・十兵衛=juubei・ヲタク=wotaku(オタクは otaku へ)。
-- ★旧リストの「刑事→keiji」等を鵜呑みにしない: ちんぽ刑事/ブルジョワ刑事=デカ、金色のガッシュ=コンジキ、さよならの理由=ワケ(NDL)。これらは slug が正しく頁のフリガナが誤り。
-- 実施時: slug-aliases は 512頁で新slugが「今の頁への転送元」になっている= その行を消してから逆向きを書く(循環防止)。改名後は [[seed_rename_dead_keys_2026_12_11]] の _seed-rekey-renamed.py。関連 [[drop_page_redirect_chain]]
+ユーザ「全部変えてok」(2026-12-24)で 1,735頁の公開slugを改名、フリガナ17頁(金色のガッシュ=コンジキ・〜刑事=デカ・理由=ワケ等)を是正。旧URLは slug-aliases で301。
+- 表 = `docs/production-diagnostics/slug-rename-plan-20261224.tsv`(実施済み)/ `slug-survey-others-20261224.tsv`(残り)。台帳 = `data/seeds/slug-rename-changelog.jsonl`・控え = `.cache/slug-rename-bak-20261224-113000/`。
+- 道具 = `scripts/_rename-slugs-bulk.py <表>`(試し → `--apply --reason` → reflect `--only-file .cache/slug-rename-stems.txt --commit-only` → `--purge-index` → `_gen-corner-auto.py` 全件 → `_build-anime-season-view.py` `_gen-corner-stocks.py` `_gen-titles-pages.py` `_build-compass-hidden.py`)。
+- 実踏: 予約頁の AniList 結線は `.cache/anilist-enrich-map.json` の `preorder:<ファイル名>` = 改名で外れジャンルが消えた(道具に付け替えを追加済み)。
+- 据え置きの綴り = ガンダム(mobile-suit)・ルパン三世(lupin-iii)・アラサー=arasa・乙女ゲー=otomege・十兵衛=juubei・ヲタク=wotaku。
+- 残り: 改名先未定4頁(honomi-bureikutsu / wild-raifutsu / kun-nosubetewo-kiroku-shitai / onna-suit-no-densetsu)・個別の読み違い疑い389頁(正しい物も混ざる=1件ずつ)。
 
-**Why:** 生成器のバグ由来の誤りを一度で直すため。 **How to apply:** ユーザのGo後にこの表から適用。
+**Why:** 生成器の辞書誤爆(恋愛→love・戦士→suit 等)を一度で直すため。
+**How to apply:** 公開後1〜2か月は検索順位の揺れを見る時にこの改名を思い出す。機械の新slugは採用前に「読みとの差」を必ず検品する(竜伐=リュウバツを tatsu-ki と誤る等 20件余りを検品で直した)。関連 [[seed_rename_dead_keys_2026_12_11]] [[drop_page_redirect_chain]]
