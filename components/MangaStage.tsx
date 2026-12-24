@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import CoverLightbox from "./CoverLightbox";
 import type { Volume } from "@/lib/schema";
 import { loadShelf } from "@/lib/myShelf";
@@ -16,6 +17,7 @@ import "./manga-stage.css";
  * 入口を替えると表紙と帯の巻が変わる(1巻 / 次に読む巻)。 帯そのものが店のボタン。
  * ★三つ目の入口「集める」(持っている巻を押す → 抜けている巻)はやめた(2026-12-25 ユーザ裁定: 順に買う人には「続きを読む」と
  *   同じ巻が出て違いが分からない)。 抜けた巻探しをまた作るなら本棚の側に置く。
+ *   「続きを読む」の巻は番号でなく表紙で並べる(同日 ユーザ「見た目は書影がでる方が良かった」)。
  * ★1巻だけの作品には入口を出さない(2026-12-24 ユーザ裁定: 押しても表紙も帯も変わらず違いが分からない)。
  *   中身は あらすじ → 作者のほかの本 → 関連作品 と縦に並べる。
  *
@@ -60,13 +62,13 @@ function openEditionWith(n: string) {
 
 const TINT = ["#7b4a35", "#35586b", "#5c5030"];
 /** 書影。 無い・読めない時は題名を縦に置いた表紙 */
-function Cover({ v, title, alt }: { v: Volume; title: string; alt: string }) {
+function Cover({ v, title, big, alt }: { v: Volume; title: string; big?: boolean; alt: string }) {
   const [bad, setBad] = useState<string | null>(null);
-  const src = bigCover(v.cover_url ?? null);
+  const src = big ? bigCover(v.cover_url ?? null) : v.cover_url;
   if (src && bad !== src)
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized)
-      <img src={src} alt={alt} className="ms-cv bg-white" draggable={false} decoding="async" onError={() => setBad(src)} fetchPriority="high" />
+      <img src={src} alt={alt} className="ms-cv bg-white" draggable={false} decoding="async" onError={() => setBad(src)} {...(big ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
     );
   const len = Math.max(5, Math.min(11, [...title].length));
   return (
@@ -143,9 +145,12 @@ export default function MangaStage({
 
   if (n === 0) return <>{head}{children}{related}</>;
 
-  const pressRead = (x: number) => {
+  const pressRead = (x: number, el: HTMLElement) => {
     const r = readNo === x ? null : x;
-    setReadNo(r);
+    // 前に押した巻の下の欄が閉じると、その分だけ下の表紙が上へずれる → 押した表紙を指の下に留める
+    const y = el.getBoundingClientRect().top;
+    flushSync(() => setReadNo(r));
+    window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" });
     write(NOTES_KEY, JSON.stringify(putNote(parseNotes(read(NOTES_KEY)), slug, r)));
   };
   const first = vols.find((v) => v.number === 1) ?? vols[0];
@@ -240,12 +245,39 @@ export default function MangaStage({
 
   const tabs = [["はじめて読む", `${vname(first)}から`], ["続きを読む", "次の巻へ"]];
   const showRelated = one || (tab === 1 && done);
+  // 押した表紙のある段のすぐ下に出す(grid の dense で、同じ段の残りの表紙が前に詰まる)= 巻が多くても上へ戻らずに買える
+  const after = (
+    <div className="ms-nx" aria-live="polite">
+      {next ? (
+        <>
+          <p>
+            <b className="ms-h">次は{vname(next)}</b>
+            <span className="ms-sub">{date(next)}</span>
+            <span className="ms-sub">残り{n - 1 - ri}巻{status === "completed" ? "で完結" : ""}</span>
+          </p>
+          <div className="ms-sp">{big(next, "ms-g1")}</div>
+          {next.description && (
+            <details key={next.number}>
+              <summary>{vname(next)}のあらすじを開く</summary>
+              <p>{next.description}</p>
+            </details>
+          )}
+        </>
+      ) : (
+        <p className="ms-h">{status === "completed" ? "これで完結です" : "最新巻まで読んでいます"}</p>
+      )}
+    </div>
+  );
   const readGrid = (
-    <div className={`ms-gr${n > 40 ? " ms-many" : ""}`} role="group" aria-label="最後に読んだ巻">
+    <div className={`ms-ow${n > 40 ? " ms-many" : n < 5 ? " ms-few" : ""}`} role="group" aria-label="最後に読んだ巻">
       {vols.map((v, i) => (
-        <button key={i} type="button" onClick={() => pressRead(v.number)} aria-pressed={i === ri} aria-label={`${vname(v)}まで読んだ`} className={i === ri ? "on" : i < ri ? "rd" : ""}>
-          {v.volume_label ?? v.number}
-        </button>
+        <Fragment key={i}>
+          <button type="button" onClick={(e) => pressRead(v.number, e.currentTarget)} aria-pressed={i === ri} aria-label={`${vname(v)}まで読んだ`} className={i === ri ? "on" : i < ri ? "rd" : ""}>
+            <Cover v={v} title={title} alt="" />
+            <b>{v.volume_label ?? v.number}</b>
+          </button>
+          {i === ri && after}
+        </Fragment>
       ))}
     </div>
   );
@@ -269,7 +301,7 @@ export default function MangaStage({
           <div className="ms-stg">
             <div className="ms-bk">
               <CoverLightbox src={cur.cover_url} label={vname(cur)} alt={alt(cur)} className="ms-zoom">
-                <Cover v={cur} title={title} alt={alt(cur)} />
+                <Cover v={cur} title={title} alt={alt(cur)} big />
               </CoverLightbox>
               {big(cur, "ms-obi")}
             </div>
@@ -295,28 +327,8 @@ export default function MangaStage({
             )}
             {tab === 1 && (
               <>
-                {done ? (
-                  <p className="ms-h">{status === "completed" ? "これで完結です" : "最新巻まで読んでいます"}</p>
-                ) : (
-                  <p className="ms-h">最後に読んだ巻を押す</p>
-                )}
+                <p className="ms-h">最後に読んだ巻の表紙を押す</p>
                 {readGrid}
-                {next && (
-                  <>
-                    <p>
-                      <b className="ms-h">次は{vname(next)}</b>
-                      <span className="ms-sub">{date(next)}</span>
-                      <span className="ms-sub">残り{n - 1 - ri}巻{status === "completed" ? "で完結" : ""}</span>
-                    </p>
-                    <div className="ms-sp">{big(next, "ms-g1")}</div>
-                    {next.description && (
-                      <details>
-                        <summary>{vname(next)}のあらすじを開く</summary>
-                        <p>{next.description}</p>
-                      </details>
-                    )}
-                  </>
-                )}
                 {done ? byAuthor : all}
               </>
             )}
