@@ -105,7 +105,21 @@ export default function VolumeCoverflow({
   //   書き出されていた(ONE PIECE マークアップ240KB中205KB・10巻超 5,197頁)。残り2コピーは
   //   ハイドレーション後に足す。1コピー目の先頭=1巻が左端 なので、足した直後に中央コピーへ移しても見た目は同じ。
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // ★たたんだ一覧(作品頁の details)の中では帯の幅が取れず、ループの初期位置が決まらない → 開いた時に始める(2026-12-24)
+  useEffect(() => {
+    const fold = scroller.current?.closest("details");
+    if (!fold || fold.open) {
+      setMounted(true);
+      return;
+    }
+    const onToggle = () => {
+      if (!fold.open) return;
+      fold.removeEventListener("toggle", onToggle);
+      setMounted(true);
+    };
+    fold.addEventListener("toggle", onToggle);
+    return () => fold.removeEventListener("toggle", onToggle);
+  }, []);
   const reps = loop && mounted ? [0, 1, 2] : [0];
 
   // 無限ループ + ★継ぎ目 detent(指定挙動): 最終巻↔1巻の継ぎ目を ★進行方向に応じて一度止める。

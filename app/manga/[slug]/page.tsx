@@ -382,7 +382,7 @@ export default async function MangaDetailPage({
 
   const shareButtons = <ShareButtons title={manga.title} url={`${SITE}/manga/${manga.slug}`} className="share-shelve-part" />;
   // ★頁の上 = 舞台「1+17」(2026-12-24 ユーザ選択。 部品 = components/MangaStage.tsx)。
-  //   旧 = 題名の背景の網点(ToneBand)+ あらすじのコマ(MangaSynopsis)。 あらすじは舞台の「はじめて読む」の中
+  //   旧 = 題名の背景の網点(ToneBand)+ あらすじのコマ。 あらすじは舞台の「はじめて読む」の中
   //   (サーバ描画で最初から開いている = HTML に全文が入る)。
   const blocks = displayBlocks(manga.editions);
   const stageBlock = blocks[0];
@@ -450,8 +450,7 @@ export default async function MangaDetailPage({
         related={related.length > 0 ? <div className="ms-rel"><RelatedWorks items={related} /></div> : null}
       >
         <div className="ms-body min-w-0">
-          {/* ★基本情報欄 = 見本その2「D3 コマ割り」(2026-10-07 ユーザ裁定。 部品 = components/MangaFacts.tsx)。
-              旧 = 見出し列+灰色の枠の <dl>(9段)。 文字・リンク先は同じで、見た目だけ羅針盤の糸の色に揃えた。 */}
+          {/* ★基本情報欄 = 細い線の並び(2026-12-24 ユーザ裁定。 部品 = components/MangaFacts.tsx。 旧 = 2026-10-07 D3 コマ割り)。 */}
           <MangaFacts
             year={{
               name: yearStatusLabel(manga),
@@ -611,9 +610,22 @@ export default async function MangaDetailPage({
               データ側で止まっていた本帯が復活しないようマウント自体を外す(再開はユーザGOで)。
           <ColorEditionNote slug={manga.slug} /> */}
 
-          <div id="ms-editions">
-            <VolumeRow manga={manga} />
-          </div>
+          {/* ★巻の一覧(版・発売日・ISBN・特装版・ほかの店)は最初たたむ(2026-12-24 ユーザ裁定)= 表紙が上の舞台と二重に並ばない。
+              中身はサーバ描画のまま HTML に全部入っている(SEO)。 開いた時に巻の帯が動き出す(VolumeCoverflow)。 */}
+          {blocks.length > 0 && (
+            <details id="ms-editions" className="ms-fold">
+              <summary>
+                <span>
+                  <b>{blocks.length > 1 ? "版・発売日・ほかの店を見る" : "発売日・ISBN・ほかの店を見る"}</b>
+                  <small>
+                    {blocks[0].label}
+                    {blocks.length > 1 && ` ほか${blocks.length - 1}つの版`}
+                  </small>
+                </span>
+              </summary>
+              <VolumeRow manga={manga} />
+            </details>
+          )}
 
         </div>
       </MangaStage>

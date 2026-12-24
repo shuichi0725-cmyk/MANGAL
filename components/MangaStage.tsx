@@ -50,6 +50,12 @@ function write(key: string, value: string) {
 /** 最後に押した店を次に開いた時から大きく出す(押した瞬間には入れ替えない = 指の下でボタンが変わらない)。 */
 const remember = (s: Store) => write(STORE_KEY, s);
 
+/** 下にたたんである巻の一覧(版・発売日・ほかの店)を開く */
+function openEditions() {
+  const d = document.getElementById("ms-editions");
+  if (d instanceof HTMLDetailsElement) d.open = true;
+}
+
 const TINT = ["#7b4a35", "#35586b", "#5c5030"];
 /** 書影。 無い・読めない時は題名を縦に置いた表紙 */
 function Cover({ v, title, big, alt }: { v: Volume; title: string; big?: boolean; alt: string }) {
@@ -130,7 +136,8 @@ export default function MangaStage({
     if (i > 0) {
       setReadNo(nums[i - 1]);
       setTab(1);
-    } else if (i < 0 && note?.r !== undefined && s.r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
+    } else if (hit && i < 0) openEditions(); // この版に無い巻(全集・別の版へのリンク)= 下の一覧で見せる
+    else if (i < 0 && note?.r !== undefined && s.r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
@@ -191,7 +198,10 @@ export default function MangaStage({
     const l = links(v);
     const s = mainOf(v);
     const direct = s === "k" ? !!v.kindle_asin : l.dp;
-    const sub = pre && v === cur
+    // ★発売前の巻に「在庫」「中古」と書かない(2026-12-24 ハラカラ = 2027年5月発売の本に「中古の在庫も探せます」と出ていた)
+    const sub = isUpcoming(v.release_date, today)
+      ? `${pre && v === cur ? pre : ""}予約できるか確かめる`
+      : pre && v === cur
       ? `${pre}${direct ? "値段を見る" : "在庫を探す"}`
       : s === "k" ? "値段と中身を確かめる" : l.dp ? "値段と在庫を確かめる" : "中古の在庫も探せます";
     return (
@@ -355,15 +365,17 @@ export default function MangaStage({
             )}
             {otherEditions.length > 0 && tab !== 1 && (
               <p className="ms-ed">
-                表紙は「{edition}」。ほかの版：<a href="#ms-editions">{otherEditions.join("・")}</a>
+                表紙は「{edition}」。ほかの版：<a href="#ms-editions" onClick={openEditions}>{otherEditions.join("・")}</a>
               </p>
             )}
             {showRelated && related}
           </div>
         </div>
+        <div className="ms-low">
+          {children}
+          {!showRelated && related}
+        </div>
       </div>
-      {children}
-      {!showRelated && related}
     </>
   );
 }
