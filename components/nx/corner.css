@@ -55,7 +55,7 @@
 .nx .c-wall small { display: block; font-size: 12.5px; line-height: 1.55; color: var(--mut); }
 .nx .c-wall .c-lg { grid-column: 1 / -1; }
 .nx .c-wall .c-lg .cv { aspect-ratio: 4 / 5; }
-.nx .c-wall .c-lg > span:last-child { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 14px 12px; background: linear-gradient(#0000, #000000e0); }
+.nx .c-wall .c-lg > span:last-child { position: absolute; left: 0; right: 0; bottom: 0; padding: 64px 14px 12px; background: linear-gradient(#0000, #000000c8 56px, #000000ec); }
 .nx .c-wall .c-lg b { font-size: 20px; font-weight: 900; }
 .nx .c-txs { margin-top: 10px; }
 .nx .c-txs a { display: block; padding: 9px 0 10px; border-bottom: 1px solid var(--ln); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
