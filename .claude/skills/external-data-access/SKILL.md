@@ -43,7 +43,7 @@ python scripts/_lookup.py --creator "ひおあきら" --title "宇宙戦艦ヤ�
 - NDL SRU: `ndlsearch.ndl.go.jp/api/sru` recordSchema=dcndl。**一般語のtitle単独クエリはtimeout**(「臨場」型)→creator束縛を優先・timeoutはスキップ続行可。
 - ★**NDLページングは大物で必須**(2026-07-05実害): 1リクエスト最大200件。数百版ある作(009/おそ松/バカボン)は`startRecord=1,201,401…`で総件数(numberOfRecords)まで**全ページ取得しないと原版を静かに取りこぼす**。1頁だけ取る実装は禁止。ループ=`while start<=total: start+=200`。★ただし**1クエリ実効500件上限**(2026-07-19実測: numberOfRecords=802でもstart=401以降打ち止め)→500超えは**from/until年代スライス分割**が必須(手塚全集721件回収の実証)。
 - ★**dcndl:BibResourceの断片割れ**(2026-07-05): レコードが2要素に割れ原版のISBNとvol/dateが泣き別れる型あり。「isbnのみ断片」を直前の「title/vol/date断片」に縫合するmerge_fragments処理を入れる(band-intruder-swapが手本)。
-- 書影CDN構築URL: `thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/<ISBN下4桁(チェックディジット除く)>/<ISBN13>.jpg?_ex=200x200`(在庫切れでも取れる。使用前にHEADで200確認)
+- 書影CDN構築URL: `thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/<ISBN13の下4桁(チェックディジット込み)>/<ISBN13>.jpg?_ex=300x300`(例 9784758089050 → `cabinet/9050/`。在庫切れでも取れることがある。**使用前にHEADで200確認**・後から消えることもある=特装版13冊が404になっていた 2026-12-25)。★旧記述「チェックディジット除く」は誤り=3桁の置き場(`cabinet/905/`)になり404(予約頁4冊で実害)
 
 ## 大量ハーベスト(数百件超)をする時
 - 逐次追記(1件ずつflush)+再開可能(done-set)+429即中断、の3点セットを必ず入れる(_ndl7_fetch.pyが手本)

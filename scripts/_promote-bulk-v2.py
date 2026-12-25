@@ -850,7 +850,8 @@ def _imprint_from_label(imprint, label, fallback=None):
     """imprint が在ればそれ。 無ければ label で代用するが、 label が版ラベルなら代用しない。"""
     if imprint:
         return imprint
-    if label and label not in _LABEL_NOT_IMPRINT:
+    # ★「別版(1989)」「復刻版(2025)」のように年が付いていても版ラベルは版ラベル(2026-12-25)
+    if label and re.sub(r"[（(]\d{4}(?:[–〜~-]\d{4})?[)）]$", "", str(label)).strip() not in _LABEL_NOT_IMPRINT:
         return label
     return fallback or None
 
@@ -3006,9 +3007,15 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
                     _cu = _cover_for(_v.get("isbn13"))
                     if _cu:
                         _v["cover_url"] = _cu
-                get_cover_override()
+                _cov_ovr = get_cover_override()
                 if _v.get("isbn13") and _norm_isbn(_v["isbn13"]) in _COVER_PAPER:
                     _v["paper_listed"] = True
+                # ★版違い(特装版/限定版)の書影にも cover-override を通す(2026-12-25)。
+                #   特装版の書影は special-edition-fix 系 seed の組み立て URL がそのまま出ており、画像が消えた13冊
+                #   (ぱにぽに11・12巻 等)を直す口が無かった。規則は巻と同じ=キーが在れば勝つ・空文字は「書影なし確定」。
+                for _va in (_v.get("variants") or []):
+                    if isinstance(_va, dict) and _va.get("isbn13") and _norm_isbn(_va["isbn13"]) in _cov_ovr:
+                        _va["cover_url"] = _norm_cover_ex(_cov_ovr[_norm_isbn(_va["isbn13"])]) or None
                 # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
                 if not _v.get("description"):
                     _dd = _desc_for(_v.get("isbn13"))
@@ -5574,6 +5581,15 @@ def main():
                     if _pd["year_ended"] != max(_years_after):
                         _pd["year_ended"] = max(_years_after)
                         _touched = True
+            # ★始まりの年は「載っている最古の巻の年」より後にならない(2026-12-25 ユーザ「不具合直して」・実測207頁)。
+            #   予約の巻(2026年)だけで頁を作り、後から前の巻(1巻=2020年 等)を足すと、上の安全弁は
+            #   「今の年 = 足した後の最古の巻の年」でないと動かないため、作成時の2026年が残り続けていた
+            #   (らーめん再遊記=2020年・信長を殺した男 日輪=2021年)。本流は最古の巻の年から計算するので起きない。
+            #   早い方の年(連載開始年として手で入れた年)と、edition-overrides の年の明示は触らない。
+            if _years_after and (_pd.get("year_started") or 0) > min(_years_after) \
+                    and (_load_edition_overrides().get(_pd.get("slug") or _stem) or {}).get("year_started") is None:
+                _pd["year_started"] = min(_years_after)
+                _touched = True
             if _strip_author_life_dates(_pd):
                 _touched = True
             # ★他言語名も本流と同じ規則で(予約頁は本流を通らない穴の7件目にしない)

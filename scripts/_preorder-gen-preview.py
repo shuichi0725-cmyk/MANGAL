@@ -99,12 +99,13 @@ for _k, _v in _pubs.items():
 def _pubkey(name):
     return _name2key.get(_ud.normalize("NFKC", str(name or "")))
 
+from _preorder_draft_lib import split_credits as _split_credits
 def author_names(s):
     out = []
     # ★著者欄の出版社注記「（GAノベル／SBクリエイティブ刊）」「(ファンタジア文庫/KADOKAWA刊)」を分割前に落とす(2026-11-14:
     #   中の「/」で割れて「東夷(ファンタジア文庫」「KADOKAWA刊)」の2人になっていた)。「伏（龍）」型の筆名は 刊) で終わらないので残る。
     s = re.sub(r"[（(][^（()）]*刊[)）]", "", str(s or ""))
-    for x in re.split(r"[/,、;；]", s):
+    for x in _split_credits(s):
         x = re.sub(r"^キャラクター原案[:：]?", "", x.strip()).strip()
         if not x:
             continue
