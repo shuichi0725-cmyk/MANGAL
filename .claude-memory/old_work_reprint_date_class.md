@@ -26,3 +26,6 @@ _exists を引いて「頁なし」と誤報告した= [[existence_check_by_isbn
 (preorder-pages・711185852)。 未着手: 極道の門の桃園書房版(1991-93・3巻・ISBNは2巻のみ)= 版を足すと isbn-fill の
 standard 指定が別版に入る恐れがあり保留。
 関連 [[frozen_page_new_volumes]] [[wikipedia_release_date_is_authoritative]] [[edition_canonical_mechanism]] [[gyara_type_regression_cleanup_state]]
+
+## ⏳逆向き(2026-12-26 に数えた・直すかはユーザの返事待ち)
+**発売日は初版のまま・本の番号と書影は後の版**(文庫・新装版・再刊)の巻が 726冊・197ページ(例 『3年奇面組』1巻 = 発売日 1981-08・番号は1995年の別の会社の版)。うち 338冊・74ページは元の番号が手元に在り、版を2つに分ければ直せる。一覧 = `docs/production-diagnostics/first-date-later-isbn-20261226.tsv`。直した実例 = ポーの一族・綿の国星・ファラオの墓・エプロンおばさん・悪魔くん(正本に版を分けて書いた)。

@@ -1,6 +1,6 @@
 ---
 name: slug_rename_plan_2026_12_24
-description: "slug一括付け直し=12/24 1,735頁を実施(テスト環境まで・本番は次の週次)+フリガナ17頁是正。道具=_rename-slugs-bulk.py。以後の改名は打ち切り(ユーザ裁定)"
+description: "slug一括付け直し=12/24 1,735頁を実施・2026-12-26 の週次で本番公開済(古い住所は転送)+フリガナ17頁是正。道具=_rename-slugs-bulk.py。以後の改名は打ち切り(ユーザ裁定)"
 metadata:
   type: project
 ---

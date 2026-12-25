@@ -1,6 +1,6 @@
 ---
 name: graph-page-pending
-description: 動く棒グラフ=2026-12-25 相談18Aで決定(ジャンルの入口・黄緑)→同日 exp/site の /genre に実装・確認待ち。見本の元は docs/graph-page-mock/
+description: 動く棒グラフ=2026-12-25 相談18Aで決定(ジャンルの入口・黄緑)→ /genre に実装・2026-12-26 の週次で本番公開済。見本の元は docs/graph-page-mock/
 metadata:
   node_type: memory
   type: project

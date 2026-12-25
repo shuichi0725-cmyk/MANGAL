@@ -68,3 +68,7 @@ metadata:
 - [canonicalのISBN連番採番は後年ムック化で誤る(ボルト&ナット)](canonical_isbn_sequence_renumber_trap.md)
 - [1巻が無い=大半は叢書番号の単独本(12/7 volnum-overrideをpromoteへ結線・モンでき統合・ハイパーレストラン1-2)](volgap_lead_series_number_type.md)
 - [同巻番号の全巻再刊が種4で隠れる→版タブ化(マーニー/若いモンは)](seed4_reissue_same_number_edition_tab.md)
+- [★特装版の種が別の本を指していた型(10組是正・同じ巻に特装版2種=also:true)](special_edition_seed_points_to_other_book.md)
+- [漫画の版の1巻だけが原作小説の本になる型(6作是正)](novel_volume_in_manga_edition.md)
+- [続編・外伝の巻が本編のページに混ざる型(35頁是正・種4の取り合いと正本検査の通し方)](branch_series_volumes_in_main_page.md)
+- [⏳同じ題の別作者の作品が重複扱いで消えていた(87作・載せる候補65作=返事待ち・Homeは是正済)](same_title_dedup_dropped_other_author.md)
