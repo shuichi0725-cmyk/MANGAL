@@ -356,6 +356,51 @@ def main():
     except Exception as _e:
         warn(f"品質ベースライン番人を実行できず: {_e}")
 
+    # 10.5 ★コーナーの行き先(2026-12-25 新設): 全集・愛蔵版・特装版・今日の一冊などの一覧は、作った時の頁の名前を
+    #      そのまま持つ。後から頁を統合・改名・非掲載にすると行き先の無いリンクが残る(全集の「忍者ハットリくん」
+    #      「よりぬきサザエさん」が本番でも404だった)。行き先なし=FAIL / 転送で届く古い名前=WARN。
+    try:
+        import glob as _glob
+        import yaml as _yaml2
+        _L = json.load(open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))
+        _si = _L["f"].index("slug")
+        _pub = {_r[_si] for _r in _L["d"]}
+        with open(os.path.join(ROOT, "data", "slug-aliases.yml"), encoding="utf-8") as _f:
+            _al = {str(_k): str(_v) for _k, _v in (_yaml2.load(_f, _yaml2.CSafeLoader) or {}).items()}
+
+        def _live(_s):
+            _seen = set()
+            while _s not in _pub and _s in _al and _s not in _seen:
+                _seen.add(_s)
+                _s = _al[_s]
+            return _s in _pub
+
+        def _walk(_o):
+            if isinstance(_o, dict):
+                for _k, _v in _o.items():
+                    if _k in ("s", "slug") and isinstance(_v, str):
+                        yield _v
+                    else:
+                        yield from _walk(_v)
+            elif isinstance(_o, list):
+                for _v in _o:
+                    yield from _walk(_v)
+
+        _n, _dead, _old = 0, [], []
+        for _p in sorted(_glob.glob(os.path.join(ROOT, "public", "data", "*.json"))) + [os.path.join(ROOT, "data", "zenshuu-view.json")]:
+            with open(_p, encoding="utf-8") as _f:
+                _names = set(_walk(json.load(_f)))
+            _n += len(_names)
+            for _s in sorted(_names - _pub):
+                (_old if _live(_s) else _dead).append(f"{os.path.basename(_p)}:{_s}")
+        if _dead:
+            fail(f"★コーナーの行き先が公開されていない {len(_dead)} 件: " + " / ".join(_dead[:5]),
+                 "全集=_gen-zenshuu-data.py / 愛蔵版・特装版など=_gen-corner-auto.py / 今日の一冊=_gen-corner-stocks.py で作り直す")
+        else:
+            ok(f"コーナーの行き先 {_n:,} 件 = すべて公開中" + (f"(うち古い名前で転送 {len(_old)} 件)" if _old else ""))
+    except Exception as _e:
+        warn(f"コーナーの行き先を検査できず: {_e}")
+
     # 11. ★R2 Class A 予算予測 (2026-08-26 ユーザ裁定「週次は絶対毎週やる」: 27日〆期に週次が
     #     5回入る月は全頁週×5=95万で枠1Mに肉薄する。ビルド開始前に着地見込みを必ず見せる)
     try:

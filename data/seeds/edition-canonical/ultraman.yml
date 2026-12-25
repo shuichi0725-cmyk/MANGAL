@@ -2,7 +2,7 @@ slug: ultraman
 canonical_label: サンワイドコミックス版
 canonical_publisher: 朝日ソノラマ
 canonical_imprint: Sun wide comics
-source: 'ギャラ型round4 2026-08-17: サンワイドコミックス(1984 全2巻)をmainに、初版(1968 v1-2)と1978年版(v3)の断片を各タブ保存(番号0の1979行=構成不明で不収載)。講談社漫画文庫(2011 上下)タブは既存のまま'
+source: 'ギャラ型round4 2026-08-17: サンワイドコミックス(1984 全2巻)をmainに、初版(1968 v1-2)と1978年版(v3)の断片を各タブ保存(番号0の1979行=構成不明で不収載)。講談社漫画文庫(2011 上下)タブは既存のまま / ★2026-12-23 種4の新装版2冊(9784253064293/4309=一峰大二版・ultraman-kazumine の頁に在る)を出さない'
 volumes:
 - number: 1
   isbn13: '9784257960089'
@@ -25,3 +25,5 @@ extra_editions:
   volumes:
   - number: 3
     release_date: '1978-07-10'
+suppress_types:
+- shinsoban

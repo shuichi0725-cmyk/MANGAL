@@ -827,7 +827,7 @@ def cmd_apply(a):
     # ジャンル: genre-append.yml(足すだけ・出所つき。 同じ slug に同じジャンルを二重に足さない)
     import yaml
     with open(os.path.join(ROOT, "data", "seeds", "genre-append.yml"), encoding="utf-8") as f:
-        done = {g for e in (yaml.safe_load(f) or {}).get("additions") or [] if e.get("slug") == a.stem for g in e.get("add") or []}
+        done = {g for e in (yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}).get("additions") or [] if e.get("slug") == a.stem for g in e.get("add") or []}
     gadd = [g for g in prop.get("genres_add") or [] if g in V["genres"] and g not in (prop.get("genres_now") or []) and g not in done]
     hk = hidden_keys(prop)  # 隠して持つ語(羅針盤の近さにだけ使う)も同じ時に書く
     pub = load_material(a.stem)["card"]["slug"]

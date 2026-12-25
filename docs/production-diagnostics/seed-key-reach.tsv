@@ -34,20 +34,29 @@ AMBIGUOUS	synopsis-slug-ja.json	shin-shiawase-no-jikan	SRC頁 shin-shiawase-no-j
 AMBIGUOUS	tag-rakuten.yml	koigakubo-kun-ni-hajimete-o-ubawaremashita	SRC頁 koigakubo-kun-ni-hajimete-o-ubawaremashita に効く(改名頁 koigakubo-kun-ni-hajimete-o-ubawaremashita-2023 には届かない)
 AMBIGUOUS	tag-rakuten.yml	monkey-peak-the-rock	SRC頁 monkey-peak-the-rock に効く(改名頁 monkey-peak-the-rock-2020 には届かない)
 AMBIGUOUS	tag-rakuten.yml	rin	SRC頁 rin に効く(改名頁 rin-arai-2006 には届かない)
+AMBIGUOUS	tags-enrich-2425.json	rin	SRC頁 rin に効く(改名頁 rin-arai-2006 には届かない)
 AMBIGUOUS	tags-enrich-2425.json	shin-shiawase-no-jikan	SRC頁 shin-shiawase-no-jikan に効く(改名頁 shinshiawasenojikan には届かない)
+SHADOWED	volume-exclude.yml	hana-no-keiji	SRC=hana-no-deka の値が使われる
+UNREACHED	anilist-synopsis-block.json	kamakuramonogatari	
+UNREACHED	author-overrides.json	onna-urahikyaku-azusa	
 UNREACHED	catch-ja.json	aizouban-sora-wa-akai-kawa-no-hotori	
 UNREACHED	catch-ja.json	akatsukinohimaritokuma-furukaraamanga	
 UNREACHED	catch-ja.json	arasaamajutsushinoyuruuihaaremuraifu-burakkushachikugaisekaidejiyuuki	
+UNREACHED	catch-ja.json	ashita-mo-iihidearimasuyou-ni	
 UNREACHED	catch-ja.json	azuraerukenojinanwahanma	
 UNREACHED	catch-ja.json	boukensha-party-o-tsuihousareta-kaifukushi-no-shoujo-o-hirotte-ikusei-shitara-masaka-no	
 UNREACHED	catch-ja.json	chouryuu-senki-zaurosu-naito-katsu2000	
 UNREACHED	catch-ja.json	crimson-enpaira	
+UNREACHED	catch-ja.json	daimonzu	
+UNREACHED	catch-ja.json	dark-souls-redemption	
 UNREACHED	catch-ja.json	dekisokonai-to-yobareta-motoeiyuu-wa-jikka-kara-tsuihousareta-node-sukikatte-ni-ikiru-koto	
 UNREACHED	catch-ja.json	esu-kyuu-kanteishi-nanoni-party-tsuihousareta-node-nekomimi-musume-to-nougyou-surooraifu	
 UNREACHED	catch-ja.json	esu-kyuu-party-kara-tsuihousareta-sareta-kariudo-jitsu-wa-sekai-saikyou	
 UNREACHED	catch-ja.json	esukyuu-guild-o-tsuihousareta-kedo-jitsu-wa-ore-dake-dragon-no-kotoba-ga-wakaru-no-de	
 UNREACHED	catch-ja.json	gachankii	
+UNREACHED	catch-ja.json	ganso-kobo-chan	
 UNREACHED	catch-ja.json	guild-o-tsuihousareta-kedo-mofumofu-shinjuu-ni-sazukatta-kami-skill-randamu-renkin-de-saikyou	
+UNREACHED	catch-ja.json	gyakuten-reijou-sheriaane	
 UNREACHED	catch-ja.json	hazure-skill-level-up-no-sei-de-party-o-tsuihousareta-shounen-wa-level-o-agete-butsuri-de	
 UNREACHED	catch-ja.json	hazure-zokusei-tsuchi-mahou-no-sei-de-henkyou-ni-tsuihousareta-node-gangan-ryouchi-kaitaku	
 UNREACHED	catch-ja.json	hunter-hunter-togashi2018	
@@ -57,6 +66,7 @@ UNREACHED	catch-ja.json	isekaiten-ishitekyoushininattagamajotoosorerareteiruken-
 UNREACHED	catch-ja.json	isshun-de-chiryou-shiteita-noni-yakutatazu-to-tsuihousareta-tensai-chiyushi-yami-healer	
 UNREACHED	catch-ja.json	itsuwarinoakujodesugasuenagakushiawaseninarimashou-onozominokoiookio	
 UNREACHED	catch-ja.json	kabeyaku-nado-fuyou-to-tsuihousareta-s-kyuu-boukensha-dorei-kaihou-skill-o-kushi-shite	
+UNREACHED	catch-ja.json	kamakuramonogatari	
 UNREACHED	catch-ja.json	kanenonarumori	
 UNREACHED	catch-ja.json	katte-ni-yuusha-party-no-anbu-o-ninatte-itakedo-fuyou-da-to-tsuihousareta-node-hontou-ni	
 UNREACHED	catch-ja.json	kimi-o-suki	
@@ -103,6 +113,7 @@ UNREACHED	distill-synopsis-2026.json	gachankii
 UNREACHED	distill-synopsis-2026.json	isekaidesukiruokaitaishitarachiitonayomegazoushokushimashita-gainenkousa	
 UNREACHED	distill-synopsis-2026.json	isekaisoopurandokaguyagaiden-anzukuesuto-otenbaawahimenodaibouken	
 UNREACHED	distill-synopsis-2026.json	isekaiten-ishitekyoushininattagamajotoosorerareteiruken-aoisensei	
+UNREACHED	distill-synopsis-2026.json	kamakuramonogatari	
 UNREACHED	distill-synopsis-2026.json	kanenonarumori	
 UNREACHED	distill-synopsis-2026.json	kirakiranokowashikata	
 UNREACHED	distill-synopsis-2026.json	kokufukyoudan	
@@ -115,10 +126,15 @@ UNREACHED	edition-overrides.json	_dead_oborojuuninchou
 UNREACHED	edition-overrides.json	_dead_oneesamatooyobitsu	
 UNREACHED	edition-overrides.json	_dead_sentomassuru	
 UNREACHED	edition-overrides.json	_dead_yasujinodochuukenhajikou	
+UNREACHED	edition-overrides.json	kamakura-monogatari-makai-hen	
 UNREACHED	genre-append.yml	hayate-no-gotoku-kanzenban	
 UNREACHED	genre-enrich-2425.json	123-npopo	
 UNREACHED	genre-enrich-2425.json	aizouban-sora-wa-akai-kawa-no-hotori	
+UNREACHED	genre-enrich-2425.json	ashita-mo-iihidearimasuyou-ni	
 UNREACHED	genre-enrich-2425.json	chouryuu-senki-zaurosu-naito-katsu2000	
+UNREACHED	genre-enrich-2425.json	dark-souls-redemption	
+UNREACHED	genre-enrich-2425.json	ganso-kobo-chan	
+UNREACHED	genre-enrich-2425.json	gyakuten-reijou-sheriaane	
 UNREACHED	genre-enrich-2425.json	hunter-hunter-togashi2018	
 UNREACHED	genre-enrich-2425.json	king-and-baron-plus-vamupiiru-tokubetsuhen	
 UNREACHED	genre-enrich-2425.json	mobile-suit-zeta-gundam-difain-char-azunaburu-aka-no-bunsuirei	
@@ -131,6 +147,7 @@ UNREACHED	genre-rakuten.yml	esu-rank-party-kara-kaikosareta-sareta-jugushi
 UNREACHED	genre-rakuten.yml	gachankii	
 UNREACHED	genre-rakuten.yml	isekaidesukiruokaitaishitarachiitonayomegazoushokushimashita-gainenkousa	
 UNREACHED	genre-rakuten.yml	isekaiten-ishitekyoushininattagamajotoosorerareteiruken-aoisensei	
+UNREACHED	genre-rakuten.yml	kamakuramonogatari	
 UNREACHED	genre-rakuten.yml	kanenonarumori	
 UNREACHED	genre-rakuten.yml	kirakiranokowashikata	
 UNREACHED	genre-rakuten.yml	kokufukyoudan	
@@ -138,12 +155,16 @@ UNREACHED	genre-rakuten.yml	mobile-suit-zeta-gundam-difain-char-azunaburu-aka-no
 UNREACHED	genre-rakuten.yml	oujinosairen	
 UNREACHED	genre-rakuten.yml	out-mizutamakoto	
 UNREACHED	genre-rakuten.yml	usotsuki-koushaku-reijou-o-oshinokete-ouji-no-konyakusha-ni-natta-onna-ni-tensei	
+UNREACHED	magazine-corrections.yml	daimonzu	
 UNREACHED	status-corrections.yml	hayate-no-gotoku-kanzenban	
 UNREACHED	synopsis-slug-ja.json	aizouban-sora-wa-akai-kawa-no-hotori	
+UNREACHED	synopsis-slug-ja.json	ashita-mo-iihidearimasuyou-ni	
 UNREACHED	synopsis-slug-ja.json	boukensha-party-o-tsuihousareta-kaifukushi-no-shoujo-o-hirotte-ikusei-shitara-masaka-no	
 UNREACHED	synopsis-slug-ja.json	chouryuu-senki-zaurosu-naito-katsu2000	
+UNREACHED	synopsis-slug-ja.json	dark-souls-redemption	
 UNREACHED	synopsis-slug-ja.json	esu-kyuu-kanteishi-nanoni-party-tsuihousareta-node-nekomimi-musume-to-nougyou-surooraifu	
 UNREACHED	synopsis-slug-ja.json	esukyuu-guild-o-tsuihousareta-kedo-jitsu-wa-ore-dake-dragon-no-kotoba-ga-wakaru-no-de	
+UNREACHED	synopsis-slug-ja.json	ganso-kobo-chan	
 UNREACHED	synopsis-slug-ja.json	hunter-hunter-togashi2018	
 UNREACHED	synopsis-slug-ja.json	king-and-baron-plus-vamupiiru-tokubetsuhen	
 UNREACHED	synopsis-slug-ja.json	mobile-suit-zeta-gundam-difain-char-azunaburu-aka-no-bunsuirei	
@@ -151,8 +172,12 @@ UNREACHED	synopsis-slug-ja.json	shiawase-saita-arisaka2003
 UNREACHED	synopsis-slug-ja.json	sono-hen-no-kusa-demo-kuttoke-to-tsuihousareta-munou-skill-shokubutsu-kui-mochi-tenseisha	
 UNREACHED	synopsis-slug-ja.json	tsuihousareta-moto-zatsuyou-gakari-kikakugai-no-gijutsu-de-saikou-no-shuuzenshi-to-yobareru	
 UNREACHED	tags-enrich-2425.json	aizouban-sora-wa-akai-kawa-no-hotori	
+UNREACHED	tags-enrich-2425.json	ashita-mo-iihidearimasuyou-ni	
+UNREACHED	tags-enrich-2425.json	daimonzu	
+UNREACHED	tags-enrich-2425.json	dark-souls-redemption	
 UNREACHED	tags-enrich-2425.json	esu-kyuu-party-kara-tsuihousareta-sareta-kariudo-jitsu-wa-sekai-saikyou	
 UNREACHED	tags-enrich-2425.json	guild-o-tsuihousareta-kedo-mofumofu-shinjuu-ni-sazukatta-kami-skill-randamu-renkin-de-saikyou	
+UNREACHED	tags-enrich-2425.json	gyakuten-reijou-sheriaane	
 UNREACHED	tags-enrich-2425.json	hayate-no-gotoku-kanzenban	
 UNREACHED	tags-enrich-2425.json	kabeyaku-nado-fuyou-to-tsuihousareta-s-kyuu-boukensha-dorei-kaihou-skill-o-kushi-shite	
 UNREACHED	tags-enrich-2425.json	katte-ni-yuusha-party-no-anbu-o-ninatte-itakedo-fuyou-da-to-tsuihousareta-node-hontou-ni	

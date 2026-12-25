@@ -9,6 +9,8 @@
 構造: { collections: [ {key,name,publisher,years,total,linked,complete,axis,covers[3],
         works:[{name, vols:[{n,t,i,d,c,s,nm}]}] | sets:[{name,isbn,date,cover,lineup}] } ] }
 再実行=全再生成(冪等)。マニフェスト更新後にこれを再実行して commit。
+★各巻の行き先(作品頁)は、毎回「今のISBN索引」で引き直す(2026-12-25)。マニフェストの prod_slug は7月に固めた物で、
+  その後の統合・改名・非掲載化が入らず、行き先の無いリンク(ninjahattori-kun / yorinuki-sazae-san)が出ていた。
 """
 import gzip
 import io
@@ -76,6 +78,37 @@ def _link_by_title(works, author):
                 hit += 1
     print(f"  tezuka title-fallback結線: +{hit}巻", file=sys.stderr)
     return works
+
+
+class Live:
+    """今、公開一覧に在る頁だけを行き先にする。ISBN索引 → 無ければ古い名前を転送でたどる → それも無ければ行き先なし。"""
+
+    def __init__(self):
+        import subprocess
+        import yaml
+        lp = os.path.join(ROOT, "data", "manga-list-index.json")
+        ip = os.path.join(ROOT, ".cache", "isbn-page-index.json")
+        if not os.path.exists(ip) or os.path.getmtime(ip) < os.path.getmtime(lp):
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "_exists.py"), "--build"], check=True)
+        d = json.load(io.open(lp, encoding="utf-8"))
+        si = d["f"].index("slug")
+        self.pub = {r[si] for r in d["d"]}
+        self.idx = json.load(io.open(ip, encoding="utf-8"))
+        with io.open(os.path.join(ROOT, "data", "slug-aliases.yml"), encoding="utf-8") as f:
+            self.al = {str(k): str(v) for k, v in (yaml.load(f, yaml.CSafeLoader) or {}).items()}
+
+    def page(self, s):
+        seen = set()
+        while s and s not in self.pub and s in self.al and s not in seen:
+            seen.add(s)
+            s = self.al[s]
+        return s if s in self.pub else None
+
+    def of(self, isbn, old):
+        """その巻が載っている頁。複数の頁に在る時は、前からの行き先を優先する。"""
+        old = self.page(old)
+        now = [x for x in (self.page(s) for s in self.idx.get(isbn or "") or []) if x]
+        return old if (old in now or not now) else now[0]
 
 
 def _cov(u):
@@ -151,6 +184,7 @@ def vol_sort_key(o):
 
 def main():
     covers = load_covers()
+    live = Live()
     cols = []
     for key, (name, pub, total, axis) in META.items():
         if axis == "sets":
@@ -179,6 +213,11 @@ def main():
                          "sets": sets})
             continue
         mf = [json.loads(l) for l in io.open(os.path.join(Z, f"manifest-{key}.jsonl"), encoding="utf-8")]
+        # ★日本の本(978-4)だけ。藤子F大全集に中国・台湾版(『哆啦A夢』『奇天烈大百科』等)が25行混ざっていた(2026-12-25)
+        _n = len(mf)
+        mf = [o for o in mf if not o.get("isbn13") or str(o["isbn13"]).startswith("9784")]
+        if len(mf) < _n:
+            print(f"  {key}: 日本の本でない {_n - len(mf)} 行を除外", file=sys.stderr)
         if key == "tezuka":
             # ★全集400巻純化(2026-07-21 ユーザ指摘「手塚は400冊では?」):
             #   manifestには別版・関連本・NDL別レコードが混ざり478行あった。
@@ -227,7 +266,7 @@ def main():
                 groups[w] = []
                 order.append(w)
             slug = (o.get("prod_slug") or [None])
-            slug = slug[0] if isinstance(slug, list) else slug
+            slug = live.of(o.get("isbn13"), slug[0] if isinstance(slug, list) else slug)
             groups[w].append({
                 "n": o.get("num"), "t": unicodedata.normalize("NFKC", (o.get("title") or "").strip())[:48],
                 "i": o.get("isbn13"), "d": (o.get("date") or "")[:7],
@@ -253,7 +292,7 @@ def main():
             for ws in works:
                 for v in ws["vols"]:
                     if not v.get("s") and v.get("n") in _pin:
-                        v["s"] = _pin[v["n"]]
+                        v["s"] = live.page(_pin[v["n"]])
         linked = sum(1 for ws in works for v in ws["vols"] if v["s"])
         n_isbn = sum(len(ws["vols"]) for ws in works)
         complete = (key in ("mizuki", "kamuiden", "tsuge", "tsuge-taizen", "hasegawa")) or linked >= total
@@ -273,6 +312,10 @@ def main():
     # コーナー表示順 = 完備→大物
     orderkey = ["mizuki", "tezuka", "tezuka-bunko", "kamuiden", "tsuge-taizen", "hasegawa", "tsuge", "fujiko-f", "fujiko-land", "ishinomori"]
     cols.sort(key=lambda c: orderkey.index(c["key"]))
+    # ★番人: 公開一覧に無い行き先が1つでも在れば書かずに止める
+    dead = sorted({v["s"] for c in cols for w in c.get("works") or [] for v in w["vols"] if v.get("s") and v["s"] not in live.pub})
+    if dead:
+        sys.exit(f"★行き先の無いリンク {len(dead)} 件 = 書き出し中止: {dead[:10]}")
     json.dump({"collections": cols}, io.open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
     kb = os.path.getsize(OUT) // 1024
     print(f"→ {OUT} ({kb}KB) / {len(cols)}全集 / works計{sum(len(c.get('works') or []) for c in cols)}")

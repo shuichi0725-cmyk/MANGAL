@@ -163,6 +163,8 @@ for _i, _a in enumerate(sys.argv):
         UPDATE_STEMS = [s.strip() for s in open(sys.argv[_i + 1], encoding="utf-8") if s.strip()]
     if _a == "--remove" and _i + 1 < len(sys.argv):
         REMOVE_SLUGS = {s.strip() for s in sys.argv[_i + 1].split(",") if s.strip()}
+    if _a == "--remove-file" and _i + 1 < len(sys.argv):  # ★1行1slug(一括改名でコマンドライン長を超える 2026-12-24)
+        REMOVE_SLUGS = {s.strip() for s in open(sys.argv[_i + 1], encoding="utf-8") if s.strip()}
 _files = [os.path.join(src, st + ".yml") for st in UPDATE_STEMS] if UPDATE_STEMS is not None else glob.glob(os.path.join(src, "*.yml"))
 t0 = time.time(); idx = []; sidx = []; skipped = 0
 for f in _files:

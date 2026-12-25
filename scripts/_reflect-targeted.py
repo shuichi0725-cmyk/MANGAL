@@ -299,9 +299,15 @@ def main():
             print(f"  slug変更検知: {st} → {isl} (旧slug索引purge)", flush=True)
     upd = ",".join(only)
     rem = ",".join(remove_slugs)
+    _rem_args = ["--remove", rem]
+    if len(rem) > 8000:   # ★Windows のコマンドライン長(一括改名 1,735頁 2026-12-24)
+        _rf = os.path.join(ROOT, ".cache", f"reflect-remove-{datetime.datetime.now():%Y%m%d-%H%M%S}.txt")
+        with open(_rf, "w", encoding="utf-8", newline="\n") as _lf:
+            _lf.write("\n".join(remove_slugs) + "\n")
+        _rem_args = ["--remove-file", _rf]
     idx_data = [PY, "scripts/_build-list-index.py", "data/manga.v2", "data"]
     if only: idx_data += (["--update-file", _only_list_file] if _only_list_file else ["--update", upd])
-    if remove_slugs: idx_data += ["--remove", rem]
+    if remove_slugs: idx_data += _rem_args
     if only or remove_slugs: run(idx_data)
 
     # 2.9 ★drop した頁「宛て」の alias を消す(2026-11-07 新設)。
@@ -391,7 +397,7 @@ def main():
         if pv_changed or remove_slugs:
             idx_pv = [PY, "scripts/_build-list-index.py", ".preview-data/manga", ".preview-data"]
             if pv_changed: idx_pv += ["--update", ",".join(pv_changed)]
-            if remove_slugs: idx_pv += ["--remove", rem]
+            if remove_slugs: idx_pv += _rem_args
             run(idx_pv)
 
     print(f"\n=== targeted反映 完了 === 再生成{len(only)} / drop{len(drop)} / preview同期{len(pv_changed)}", flush=True)

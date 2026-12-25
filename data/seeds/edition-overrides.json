@@ -2388,47 +2388,65 @@
     ]
    },
    {
-    "imprint": "",
-    "label": "通常版",
+    "type": "bunkobon",
+    "label": "MF文庫版",
+    "imprint": "MF文庫",
     "publisher": "メディアファクトリー",
-    "type": "standard",
     "volumes": [
      {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8899/88991765.jpg?_ex=300x300",
-      "isbn13": "9784889917659",
       "number": 1,
-      "release_date": "2000-12-01"
+      "isbn13": "9784889919639",
+      "release_date": "1999-11"
      },
      {
-      "asin": null,
-      "cover_url": null,
-      "isbn13": "9784889917796",
       "number": 2,
-      "release_date": "2001-04-01"
+      "isbn13": "9784889919646",
+      "release_date": "1999-11"
      },
      {
-      "cover_url": null,
-      "isbn13": "9784889919912",
       "number": 3,
+      "isbn13": "9784889919912",
       "release_date": "1999-12"
      },
      {
-      "cover_url": null,
-      "isbn13": "9784889919929",
       "number": 4,
+      "isbn13": "9784889919929",
       "release_date": "1999-12"
      },
      {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011338.jpg?_ex=200x200",
-      "isbn13": "9784840113380",
+      "number": 5,
+      "isbn13": "9784840100151",
+      "release_date": "2000-01"
+     },
+     {
+      "number": 6,
+      "isbn13": "9784840100168",
+      "release_date": "2000-01"
+     },
+     {
+      "number": 7,
+      "isbn13": "9784840100359",
+      "release_date": "2000-02"
+     },
+     {
+      "number": 8,
+      "isbn13": "9784840100366",
+      "release_date": "2000-02"
+     },
+     {
       "number": 9,
-      "release_date": "2005-11"
+      "isbn13": "9784840100458",
+      "release_date": "2000-03"
+     },
+     {
+      "number": 10,
+      "isbn13": "9784840100465",
+      "release_date": "2000-03"
      }
     ]
    }
-  ]
+  ],
+  "note": "2026-12-24 混ざっていた「アタゴオルは猫の森」1・2・9巻を外し、MF文庫版全10巻に"
  },
  "azumi-koyama-2009": {
   "title": "AZUMI-あずみー",
@@ -3668,6 +3686,10 @@
   "authors": [
    {
     "name": "曽田正人",
+    "role": "writer_artist"
+   },
+   {
+    "name": "冨山玖呂",
     "role": "writer_artist"
    }
   ],
@@ -4952,11 +4974,6 @@
   "note": "ユーザ裁定2026-08-05: COBRAは全部大文字(KADOKAWA線の正式表記。旧題Cobraは混在大小文字の誤り)",
   "title": "COBRA",
   "title_kana": "コブラ"
- },
- "cobra-wonder": {
-  "note": "壊れkana是正2026-08-05: 著者読み(テラサワ,ブイチ,1955-2023)が題ヨミに化けていた(title-eq-author親戚型)。楽天titleKana「コブラ ワンダー」で確証",
-  "title_kana": "コブラワンダー",
-  "title_romaji": "cobra wonder"
  },
  "condor-king": {
   "authors": [
@@ -10470,6 +10487,13 @@
       "release_date": "2027-02-22",
       "cover_url": null,
       "asin": null
+     },
+     {
+      "number": 6,
+      "isbn13": "9784785984335",
+      "release_date": "2027-03-23",
+      "cover_url": null,
+      "asin": null
      }
     ]
    }
@@ -11273,8 +11297,8 @@
  "genji-monogatari-yanagawa-1989": {
   "authors": [
    {
-    "name": "柳川創造",
-    "role": "writer_artist"
+    "name": "まるやま佳",
+    "role": "artist"
    }
   ],
   "editions": [
@@ -11320,7 +11344,17 @@
    }
   ],
   "year_ended": 1982,
-  "year_started": 1982
+  "year_started": 1982,
+  "original_authors": [
+   {
+    "name": "柳川創造",
+    "role": "writer"
+   },
+   {
+    "name": "紫式部",
+    "role": "writer"
+   }
+  ]
  },
  "genocide": {
   "authors": [
@@ -13158,8 +13192,11 @@
   "year_started": 1981
  },
  "hayou-no-ken": {
+  "year_started": 1996,
+  "year_ended": 2000,
   "editions": [
    {
+    "imprint": "YOUコミックスデラックス",
     "label": "通常版",
     "publisher": "集英社",
     "type": "standard",
@@ -13169,54 +13206,37 @@
       "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3597/9784088623597.jpg?_ex=200x200",
       "isbn13": "9784088623597",
       "number": 1,
-      "release_date": "1996-11-27"
+      "release_date": "1996-11-27",
+      "volume_label": "魔性降臨"
      },
-     {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6927/9784088466927.jpg?_ex=200x200",
-      "isbn13": "9784088466927",
-      "number": 2,
-      "release_date": "2011-08"
-     },
-     {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7719/9784088467719.jpg?_ex=200x200",
-      "isbn13": "9784088467719",
-      "number": 3,
-      "release_date": "2012-04-30"
-     },
-     {
-      "asin": null,
-      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0155/9784088450155.jpg?_ex=200x200",
-      "isbn13": "9784088450155",
-      "number": 4,
-      "release_date": "2013-03-30"
-     }
-    ]
-   },
-   {
-    "label": "デラックス版",
-    "publisher": "集英社",
-    "type": "deluxe",
-    "volumes": [
      {
       "asin": null,
       "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4013/9784088624013.jpg?_ex=200x200",
       "isbn13": "9784088624013",
-      "number": 1,
-      "release_date": "1998-01-23"
+      "number": 2,
+      "release_date": "1998-01-23",
+      "volume_label": "紅の魔剣・碧の魔胎"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088624570",
+      "number": 3,
+      "release_date": "1999-07-23",
+      "volume_label": "深紫絃韻 1"
      },
      {
       "asin": null,
       "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5041/9784088625041.jpg?_ex=200x200",
       "isbn13": "9784088625041",
-      "number": 2,
-      "release_date": "2000-08-23"
+      "number": 4,
+      "release_date": "2000-08-23",
+      "volume_label": "深紫絃韻 2"
      }
     ]
    }
   ],
-  "note": "JPRO判定初回2026-08-05: 種2在のpromote不達巻をoverridesで挿入(楽天実物裏取り済)"
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。松元陽版2〜4巻は hayou-no-tsurugi に在る"
  },
  "heart-kyatchi-izumi-chan-zenbu": {
   "demographic": "shounen",
@@ -16517,8 +16537,8 @@
  "kamuidendainibu": {
   "authors": [
    {
-    "name": "白土三平",
-    "role": "writer_artist"
+    "name": "岡本鉄二",
+    "role": "artist"
    }
   ],
   "editions": [
@@ -16814,6 +16834,12 @@
   "related_pin": [
    "kamui-den",
    "kamuigaiden"
+  ],
+  "original_authors": [
+   {
+    "name": "白土三平",
+    "role": "writer"
+   }
   ]
  },
  "kanon": {
@@ -26550,9 +26576,6 @@
    }
   ]
  },
- "peace-2004": {
-  "title_kana": "ピース"
- },
  "perman-fujiko-1979": {
   "authors": [
    {
@@ -34265,6 +34288,13 @@
       "isbn13": "9784049523973",
       "number": 11,
       "release_date": "2026-08-27"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049527087",
+      "number": 12,
+      "release_date": "2027-02-27"
      }
     ]
    }
@@ -35716,12 +35746,8 @@
  "yamato-yo-eien-ni": {
   "authors": [
    {
-    "name": "松本零士",
-    "role": "writer_artist"
-   },
-   {
-    "name": "西崎義展",
-    "role": "writer_artist"
+    "name": "ひおあきら",
+    "role": "artist"
    }
   ],
   "editions": [
@@ -35767,7 +35793,13 @@
    }
   ],
   "year_ended": 1980,
-  "year_started": 1980
+  "year_started": 1980,
+  "original_authors": [
+   {
+    "name": "松本零士",
+    "role": "writer"
+   }
+  ]
  },
  "yami-kagishi": {
   "authors": [
@@ -36258,14 +36290,6 @@
   "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明"
  },
  "rash": {
-  "subtitle": "",
-  "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明"
- },
- "watermark": {
-  "subtitle": "",
-  "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明"
- },
- "anime-manga-sensou": {
   "subtitle": "",
   "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明"
  },
@@ -38023,9 +38047,17 @@
    {
     "name": "平健史",
     "role": "artist"
+   },
+   {
+    "name": "池本幹雄",
+    "role": "artist"
    }
   ],
   "original_authors": [
+   {
+    "name": "小太刀右京",
+    "role": "writer"
+   },
    {
     "name": "岸本斉史",
     "role": "writer"
@@ -39075,7 +39107,7 @@
   ],
   "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「芳橋アツシ 漫画 / 延野正行 原作 / 坂野杏梨 キャラクター原案」"
  },
- "kumo-desu-nanika": {
+ "kumo-desuga-nanika": {
   "credits": [
    {
     "name": "輝竜司",
@@ -44160,5 +44192,1858 @@
    }
   ],
   "note": "2026-12-12 per-case: 著者が「東京ムービー」(小学館のまんが文庫2冊=ISBN/日付なし・藤子不二雄/上崎美恵子/東京ムービー名義のアニメ由来本の名義が頁へ)・タブ名「虫コミックス」で中身は中公 藤子不二雄ランド『新編集オバケのQ太郎』全20巻(同type合流)・てんとう虫コミックス2015-16全12巻(藤子・F・不二雄/藤子不二雄Ⓐ名義・sid34080)が7/7 page-dedupでobake-no-qtarou-2009ごと消え非掲載・ヨミ=シンヘンシュウ…。根拠=手元Wikipedia「オバケのQ太郎」単行本節(TC2015全巻ISBN・虫コミックス全12巻1969-70・FFランド全20巻)+NDL手元全件+楽天。著者=現行版名義(海の王子/チンタラ神ちゃんと同形)。てんとう虫1976傑作選は掲載方針(傑作選drop)で出さない。大全集12巻はextra-editions(12/11)。年=Wikipedia連載期間(新オバQは別頁)。ユーザ「go」"
+ },
+ "daitokai-ni-hoero": {
+  "editions": [
+   {
+    "imprint": "ASUKA COMICS",
+    "label": "通常版",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049243376",
+      "number": 1,
+      "release_date": "1993-02"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049243758",
+      "number": 2,
+      "release_date": "1993-09-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049244298",
+      "number": 3,
+      "release_date": "1994-06-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049244717",
+      "number": 4,
+      "release_date": "1994-11-08"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049245219",
+      "number": 5,
+      "release_date": "1995-07-14"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049245752",
+      "number": 6,
+      "release_date": "1996-03-14"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049246452",
+      "number": 7,
+      "release_date": "1997-02-14"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784049247251",
+      "number": 8,
+      "release_date": "1998-04-17"
+     },
+     {
+      "asin": null,
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/8750/2000002678750.jpg?_ex=300x300",
+      "isbn13": "9784049247367",
+      "number": 9,
+      "release_date": "1998-06-17"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-22 9巻のISBNが湯の花つばめ3巻の番号(9784049247268)だったのを楽天の題・作者・発売日で確認し9784049247367へ。ユーザ「進めて」"
+ },
+ "inasaku": {
+  "editions": [
+   {
+    "imprint": "KCデラックス",
+    "label": "デラックス版",
+    "type": "deluxe",
+    "publisher": "講談社",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063344295",
+      "number": 1,
+      "release_date": "2001-07"
+     }
+    ]
+   }
+  ],
+  "note": "同じISBNが通常版(キャラクターブックス)とデラックス版の2タブ=1冊。NDL叢書=KCデラックス スーパーリミックスベスト 2026-12-22"
+ },
+ "ningen-shikkaku": {
+  "anilist": false,
+  "year_started": 2017,
+  "year_ended": 2018,
+  "editions": [
+   {
+    "imprint": "ビッグコミックス",
+    "label": "通常版",
+    "publisher": "小学館",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091897183",
+      "number": 1,
+      "release_date": "2017-10-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091898265",
+      "number": 2,
+      "release_date": "2018-03-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784098600564",
+      "number": 3,
+      "release_date": "2018-07-30"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 伊藤潤二版の頁。AniList 43290 は古屋兎丸版=外す"
+ },
+ "tsumi-to-batsu": {
+  "anilist": false,
+  "year_started": 2011,
+  "year_ended": 2013,
+  "editions": [
+   {
+    "imprint": "マンガ世界の文学",
+    "label": "通常版",
+    "publisher": "新潮社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716347",
+      "number": 1,
+      "release_date": "2011-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716590",
+      "number": 2,
+      "release_date": "2012-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107716828",
+      "number": 3,
+      "release_date": "2012-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784107717047",
+      "number": 4,
+      "release_date": "2013-04-09"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 漫F画太郎版だけに。汐見朝子版は別頁へ。AniList 64309 はゲーム「罪と罰」の漫画=別作",
+  "genres": [
+   "comedy",
+   "drama"
+  ]
+ },
+ "kokoro-natsume": {
+  "anilist": false,
+  "year_started": 2010,
+  "year_ended": 2010,
+  "editions": [
+   {
+    "imprint": "学研コミック文庫",
+    "label": "通常版",
+    "publisher": "学研マーケティング",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784054044876",
+      "number": 1,
+      "release_date": "2010-03"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 高橋ユキ版だけに。まんがで読破は別頁へ",
+  "magazine": null
+ },
+ "baiyaku-kakeba-chou-kuzuryuu": {
+  "anilist": false,
+  "note": "2026-12-23 宮川輝版の頁。AniList 66357 は石ノ森版"
+ },
+ "kuzuryuu": {
+  "year_started": 1983,
+  "year_ended": 2004,
+  "editions": [
+   {
+    "imprint": "小学館文庫",
+    "label": "小学館文庫(1983)",
+    "publisher": "小学館",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1983-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091902979",
+      "number": 2,
+      "release_date": "1983-03"
+     }
+    ]
+   },
+   {
+    "imprint": "Shotaro world",
+    "label": "通常版",
+    "publisher": "メディアファクトリー",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916126",
+      "number": 1,
+      "release_date": "1998-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916300",
+      "number": 2,
+      "release_date": "1998-11"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889916317",
+      "number": 3,
+      "release_date": "1998-11"
+     }
+    ]
+   },
+   {
+    "imprint": "講談社漫画文庫",
+    "label": "講談社漫画文庫(2004)",
+    "publisher": "講談社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063607512",
+      "number": 1,
+      "release_date": "2004-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063607529",
+      "number": 2,
+      "release_date": "2004-07"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 石ノ森版の小学館文庫1983を買厄懸場帖の頁から移設"
+ },
+ "nippon-chinbotsu": {
+  "anilist": false,
+  "year_started": 1973,
+  "year_ended": 1974,
+  "genres": [
+   "drama",
+   "sci-fi"
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。AniList 57015=一色登希彦版なので外す"
+ },
+ "akuma-no-temariuta": {
+  "editions": [
+   {
+    "imprint": "秋田コミックスセレクト",
+    "label": "通常版",
+    "publisher": "秋田書店",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253108126",
+      "number": 1,
+      "release_date": "1984-03"
+     }
+    ]
+   },
+   {
+    "imprint": "講談社漫画文庫",
+    "label": "文庫版",
+    "publisher": "講談社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063600377",
+      "number": 1,
+      "release_date": "2001-08"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。つのだじろう版だけに"
+ },
+ "anmitsuhime": {
+  "year_started": 1949,
+  "year_ended": 1957,
+  "editions": [
+   {
+    "imprint": "こけし文庫",
+    "label": "こけし文庫(1956)",
+    "publisher": null,
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1956-09"
+     }
+    ]
+   },
+   {
+    "imprint": "講談社漫画文庫",
+    "label": "講談社漫画文庫(1976)",
+    "publisher": "講談社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1976",
+      "volume_label": "上"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 2,
+      "release_date": "1976-07",
+      "volume_label": "下"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。倉金章介版だけに。漫画文庫の上巻は NDL の書誌(講談社1976)"
+ },
+ "ningen-no-shoumei": {
+  "editions": [
+   {
+    "imprint": "単行本コミックス",
+    "label": "通常版",
+    "publisher": "角川書店",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784048537711",
+      "number": 1,
+      "release_date": "2004-09"
+     }
+    ]
+   }
+  ],
+  "genres": [
+   "drama",
+   "mystery"
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。岸田敬版だけに"
+ },
+ "kodomo-shikkaku": {
+  "year_started": 2011,
+  "year_ended": 2012,
+  "editions": [
+   {
+    "imprint": "アクションコミックス",
+    "label": "通常版",
+    "publisher": "双葉社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784575943115",
+      "number": 1,
+      "release_date": "2011-03-12"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784575943597",
+      "number": 2,
+      "release_date": "2012-08"
+     }
+    ]
+   }
+  ],
+  "genres": [
+   "4-koma",
+   "comedy"
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。松山花子版だけに"
+ },
+ "nude-mihiro": {
+  "year_started": 2009,
+  "year_ended": 2010,
+  "editions": [
+   {
+    "imprint": "ヤングマガジンKC",
+    "label": "通常版",
+    "publisher": "講談社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063618945",
+      "number": 1,
+      "release_date": "2010-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063619652",
+      "number": 2,
+      "release_date": "2010-11"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。みひろの伝記漫画だけに。連載年=AniList 126060"
+ },
+ "shirobako": {
+  "anilist": false,
+  "year_started": 2020,
+  "year_ended": 2023,
+  "magazine": null,
+  "genres": [
+   "comedy",
+   "drama"
+  ],
+  "editions": [
+   {
+    "imprint": "ブシロードコミックス",
+    "label": "通常版",
+    "publisher": "ブシロードワークス",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784048994668",
+      "number": 1,
+      "release_date": "2020-09-08"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784048994750",
+      "number": 2,
+      "release_date": "2021-03-08"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784048994934",
+      "number": 3,
+      "release_date": "2021-11-08"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784048995566",
+      "number": 4,
+      "release_date": "2023-03-08"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。やとみ版だけに。AniList 93017=上山高校版"
+ },
+ "roodosutou-senki-1998": {
+  "title": "ロードス島戦記 ディードリット物語",
+  "title_kana": "ロードストウセンキディードリットモノガタリ",
+  "title_romaji": "rodosutou senki didoritto monogatari",
+  "year_started": 1998,
+  "year_ended": 1998,
+  "magazine": null,
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)"
+ },
+ "oretachi-ni-tsubasa-ha-nai": {
+  "anilist": false,
+  "subtitle": "",
+  "year_started": 2009,
+  "year_ended": 2010,
+  "genres": [
+   "drama",
+   "romance",
+   "school"
+  ],
+  "editions": [
+   {
+    "imprint": "Kadokawa Comics A",
+    "label": "通常版",
+    "publisher": "角川書店",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784047153288",
+      "number": 1,
+      "release_date": "2009-11"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784047154506",
+      "number": 2,
+      "release_date": "2010-05"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。日下皓の本編(羽田鷹志編)だけに。AniList 51716=Rhapsody"
+ },
+ "torufan-no-nishi": {
+  "year_started": 1991,
+  "year_ended": 1992,
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)"
+ },
+ "fushigi-no-kuni-no-alice": {
+  "anilist": false,
+  "year_started": 2010,
+  "year_ended": 2010,
+  "genres": [
+   "adventure",
+   "fantasy"
+  ],
+  "editions": [
+   {
+    "imprint": "学研コミック文庫",
+    "label": "通常版",
+    "publisher": "学研マーケティング",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784054044890",
+      "number": 1,
+      "release_date": "2010-03"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。たむら純子版だけに。AniList 44807=木下さくら版"
+ },
+ "ultraman-1992": {
+  "editions": [
+   {
+    "imprint": "COMIC MATE",
+    "label": "通常版",
+    "publisher": "リム出版",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784871203234",
+      "number": 1,
+      "release_date": "1992-12"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 一峰大二版2冊(ultraman-kazumine に在る)を外した"
+ },
+ "banana-hakusho": {
+  "editions": [
+   {
+    "imprint": "プレイボーイコミックス",
+    "label": "通常版",
+    "publisher": "集英社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088570914",
+      "number": 1,
+      "release_date": "1984-04"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088570921",
+      "number": 2,
+      "release_date": "1984-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088570938",
+      "number": 3,
+      "release_date": "1990-08-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088570945",
+      "number": 4,
+      "release_date": "1990-08-30"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 4巻を追加(楽天。発売日1990-08-30は重版日の疑い)"
+ },
+ "monroe-no-shinwa": {
+  "editions": [
+   {
+    "imprint": "エメラルドコミックス",
+    "label": "通常版",
+    "publisher": "主婦と生活社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784391904475",
+      "number": 1,
+      "release_date": "1992-01-14"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784391904550",
+      "number": 2,
+      "release_date": "1992-03-27"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。1巻のISBNは楽天 9784391904475。NDLはモンロー1巻にも志賀公江『トルファンの西』2巻と同じ 9784391904468 を付けている"
+ },
+ "ri-zero-kara-hajimeru-isekai-seikatsu": {
+  "title": "Re:ゼロから始める異世界生活 第四章 聖域と強欲の魔女",
+  "title_kana": "リゼロカラハジメルイセカイセイカツダイヨンショウセイイキトゴウヨクノマジョ",
+  "title_romaji": "ri zero kara hajimeru isekai seikatsu daiyonshou seiiki to gouyoku no majo",
+  "year_started": 2020,
+  "year_ended": null,
+  "note": "2026-12-23 第三章と第四章の巻が1頁に混ざっていたのを組み直し。NDL(手元の全件データ)と楽天の題で全巻の章を確認。ユーザ「すすめて」(2026-12-23) ヨミ=NDL"
+ },
+ "shounen-onmyouji": {
+  "year_started": 2023,
+  "year_ended": 2025,
+  "editions": [
+   {
+    "imprint": "角川コミックス・エース",
+    "label": "通常版",
+    "publisher": "KADOKAWA",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041136966",
+      "number": 1,
+      "release_date": "2023-06-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041141304",
+      "number": 2,
+      "release_date": "2023-12-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041150009",
+      "number": 3,
+      "release_date": "2024-06-03"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041155684",
+      "number": 4,
+      "release_date": "2024-12-27"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041161722",
+      "number": 5,
+      "release_date": "2025-06-21"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041167861",
+      "number": 6,
+      "release_date": "2025-12-12"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 巻の混在を分けた(NDL全件データ・楽天・手元のWikipediaで各巻の作画者を確認)。1巻が あさぎ桜画集9784048545136 だったのを空倉シキジ版1巻へ"
+ },
+ "love-plus": {
+  "title": "ラブプラス カノジョの過去",
+  "title_kana": "ラブプラスカノジョノカコ",
+  "title_romaji": "rabu purasu kanojo no kako",
+  "year_started": 2010,
+  "year_ended": 2010,
+  "magazine": "good-afternoon",
+  "demographic": "seinen",
+  "authors": [
+   {
+    "name": "若宮弘明",
+    "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "コナミデジタルエンタテインメント",
+    "role": "writer"
+   }
+  ],
+  "editions": [
+   {
+    "imprint": "アフタヌーンKC",
+    "label": "通常版",
+    "publisher": "講談社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063107081",
+      "number": 1,
+      "release_date": "2010-11-05"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 巻の混在を分けた(NDL全件データ・楽天・手元のWikipediaで各巻の作画者を確認)。2巻だった Rinko Days(2) は love-plus-rinko-days へ"
+ },
+ "hangyaku-no-soul-eater": {
+  "anilist": false,
+  "title": "反逆のソウルイーター -魂の捕食者と少女たち-",
+  "title_kana": "ハンギャクノソウルイータータマシイノホショクシャトショウジョタチ",
+  "title_romaji": "hangyaku no souru iitaa tamashii no hoshokusha to shoujotachi",
+  "year_started": 2024,
+  "year_ended": 2026,
+  "genres": [
+   "action",
+   "drama",
+   "fantasy"
+  ],
+  "editions": [
+   {
+    "imprint": "EARTH STAR COMICS",
+    "label": "通常版",
+    "publisher": "アース・スターエンターテイメント",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784803019568",
+      "number": 1,
+      "release_date": "2024-06-12"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784803020434",
+      "number": 2,
+      "release_date": "2024-12-12"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784803021318",
+      "number": 3,
+      "release_date": "2025-06-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784803022292",
+      "number": 4,
+      "release_date": "2025-12-22"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784803023343",
+      "number": 5,
+      "release_date": "2026-07-20"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-23 巻の混在を分けた(NDL全件データ・楽天・手元のWikipediaで各巻の作画者を確認)。溝口隆一郎版だけに。東條チカ版は hangyaku-no-soul-eater-toujou2020。AniList 119580=東條版なので遮断(この頁は186917)"
+ },
+ "akuyaku-no-joou-ni-tensei-shitakedo-kakushi-chara-ga-kakuretenai": {
+  "year_started": 2022,
+  "year_ended": 2024,
+  "editions": [
+   {
+    "imprint": "コロナ・コミックス",
+    "label": "通常版",
+    "publisher": "TOブックス",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784866998756",
+      "number": 1,
+      "release_date": "2023-06-15"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784867942925",
+      "number": 2,
+      "release_date": "2024-09-02"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "ashinagaoji-san": {
+  "anilist": false,
+  "year_started": 1983,
+  "year_ended": 1983,
+  "publisher": "sanmaakushuppan",
+  "genres": [
+   "drama",
+   "romance"
+  ],
+  "editions": [
+   {
+    "imprint": "コミックス版世界名作全集",
+    "label": "通常版",
+    "publisher": "サンマーク出版",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784763123077",
+      "number": 1,
+      "release_date": "1983-12"
+     }
+    ]
+   },
+   {
+    "imprint": "サンマーク文庫コミック版",
+    "label": "文庫版",
+    "publisher": "サンマーク出版",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784763180018",
+      "number": 1,
+      "release_date": "1995-12-20"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "candy-2012": {
+  "year_started": 2010,
+  "year_ended": 2012,
+  "genres": [
+   "drama",
+   "romance",
+   "school"
+  ],
+  "editions": [
+   {
+    "imprint": "まんがタイムKRコミックス つぼみシリーズ",
+    "label": "通常版",
+    "publisher": "芳文社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784832240377",
+      "number": 1,
+      "release_date": "2011-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784832242043",
+      "number": 2,
+      "release_date": "2012-10-12"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "ginga-tetsudou-no-yoru-2023": {
+  "year_started": 2007,
+  "year_ended": 2007,
+  "publisher": "east-press",
+  "publishers": [
+   "east-press",
+   "gakken-2"
+  ],
+  "editions": [
+   {
+    "imprint": "まんがで読破",
+    "label": "通常版",
+    "publisher": "イースト・プレス",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784872578669",
+      "number": 1,
+      "release_date": "2007-11-20"
+     }
+    ]
+   },
+   {
+    "imprint": "まんがで読破",
+    "label": "Gakken版(2023)",
+    "publisher": "Gakken",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784054069275",
+      "number": 1,
+      "release_date": "2023-07"
+     }
+    ]
+   },
+   {
+    "imprint": "まんがで読破 ジュニアシリーズ",
+    "label": "ジュニアシリーズ(2023)",
+    "publisher": "Gakken",
+    "type": "wideban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784052057779",
+      "number": 1,
+      "release_date": "2023-09"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "hebi": {
+  "year_started": 1998,
+  "year_ended": 1998,
+  "genres": [
+   "mystery"
+  ],
+  "editions": [
+   {
+    "imprint": "MBコミックス ミステリー",
+    "label": "通常版",
+    "publisher": "実業之日本社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784408432632",
+      "number": 1,
+      "release_date": "1998-01-08"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "mobile-shinseiki-gundam-ekkusu": {
+  "year_started": 1996,
+  "year_ended": 1997,
+  "magazine": "comic-bonbon",
+  "publisher": "kodansha",
+  "publishers": [
+   "kodansha",
+   "kadokawa"
+  ],
+  "editions": [
+   {
+    "imprint": "講談社コミックスボンボン",
+    "label": "通常版",
+    "publisher": "講談社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063217841",
+      "number": 1,
+      "release_date": "1996-10-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063217957",
+      "number": 2,
+      "release_date": "1997-01-08"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063218039",
+      "number": 3,
+      "release_date": "1997-04-04"
+     }
+    ]
+   },
+   {
+    "imprint": "講談社コミックスボンボンKCデラックス",
+    "label": "デラックス版",
+    "publisher": "講談社",
+    "type": "deluxe",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063340044",
+      "number": 1,
+      "release_date": "1996-06-21"
+     }
+    ]
+   },
+   {
+    "imprint": "KCデラックス Gレジェンドコミックス",
+    "label": "Gレジェンド版(2005)",
+    "publisher": "講談社",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063720297",
+      "number": 1,
+      "release_date": "2005-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063720433",
+      "number": 2,
+      "release_date": "2005-07"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063720549",
+      "number": 3,
+      "release_date": "2005-08"
+     }
+    ]
+   },
+   {
+    "imprint": "角川コミックス・エース",
+    "label": "Re:Master Edition(2022)",
+    "publisher": "KADOKAWA",
+    "type": "kanzenban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041124185",
+      "number": 1,
+      "release_date": "2022-01-25"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041124192",
+      "number": 2,
+      "release_date": "2022-01-25"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784041124208",
+      "number": 3,
+      "release_date": "2022-01-25"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "kaijin-nijiyuu-mensou": {
+  "title_kana": "カイジンニジュウメンソウ",
+  "title_romaji": "kaijin nijuumensou",
+  "year_started": 1989,
+  "year_ended": 1989,
+  "publisher": "chuokoron",
+  "publishers": [
+   "chuokoron",
+   "bukkingu",
+   "fukkan-com"
+  ],
+  "editions": [
+   {
+    "imprint": "中公コミックス 藤子不二雄ランド",
+    "label": "通常版",
+    "publisher": "中央公論社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784124102536",
+      "number": 1,
+      "release_date": "1989-09-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784124102574",
+      "number": 2,
+      "release_date": "1989-10-06"
+     }
+    ]
+   },
+   {
+    "imprint": "藤子不二雄Aランド",
+    "label": "藤子不二雄Aランド(2002)",
+    "publisher": "ブッキング",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784835430256",
+      "number": 1,
+      "release_date": "2002-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784835430263",
+      "number": 2,
+      "release_date": "2002-11"
+     }
+    ]
+   },
+   {
+    "imprint": "藤子不二雄Aランド",
+    "label": "藤子不二雄Aランド 復刊(2012)",
+    "publisher": "復刊ドットコム",
+    "type": "aizoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784835447216",
+      "number": 1,
+      "release_date": "2012-03"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784835447223",
+      "number": 2,
+      "release_date": "2012-03"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "youkaihunter": {
+  "year_started": 1974,
+  "year_ended": 2005,
+  "publisher": "shueisha",
+  "editions": [
+   {
+    "imprint": "集英社文庫 コミック版",
+    "label": "文庫版",
+    "publisher": "集英社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086183901",
+      "number": 1,
+      "release_date": "2005-11-18",
+      "volume_label": "地の巻"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086183918",
+      "number": 2,
+      "release_date": "2005-11-18",
+      "volume_label": "天の巻"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086183925",
+      "number": 3,
+      "release_date": "2005-12-13",
+      "volume_label": "水の巻"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "jitsuroku-oniyome-nikki": {
+  "year_started": 2005,
+  "year_ended": 2006,
+  "publisher": "shueisha",
+  "genres": [
+   "comedy",
+   "essay",
+   "4-koma"
+  ],
+  "editions": [
+   {
+    "imprint": "ジャンプ・コミックスデラックス",
+    "label": "通常版",
+    "publisher": "集英社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088595634",
+      "number": 1,
+      "release_date": "2006-02"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088596082",
+      "number": 2,
+      "release_date": "2006-11"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "mobile-suit-gundam": {
+  "year_started": 1979,
+  "year_ended": 1982,
+  "magazine": "boukenou",
+  "demographic": "shounen",
+  "publisher": "akita",
+  "publishers": [
+   "akita",
+   "daitosha",
+   "pan-rolling"
+  ],
+  "editions": [
+   {
+    "imprint": "サンデーコミックス",
+    "label": "通常版",
+    "publisher": "秋田書店",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253064088",
+      "number": 1,
+      "release_date": "1982-04"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253064095",
+      "number": 2,
+      "release_date": "1982-05-01"
+     }
+    ]
+   },
+   {
+    "imprint": "St comics",
+    "label": "復刻版(1998)",
+    "publisher": "大都社",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784886531124",
+      "number": 1,
+      "release_date": "1998-10"
+     }
+    ]
+   },
+   {
+    "imprint": "サンライズロボット漫画コレクション",
+    "label": "サンライズロボット漫画コレクション(2011)",
+    "publisher": "マンガショップ",
+    "type": "kanzenban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784775914212",
+      "number": 1,
+      "release_date": "2011-02"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "kouyahijiri": {
+  "year_started": 2010,
+  "year_ended": 2010,
+  "publisher": "home-sha",
+  "editions": [
+   {
+    "imprint": "MANGA BUNGOシリーズ",
+    "label": "通常版",
+    "publisher": "ホーム社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784834263121",
+      "number": 1,
+      "release_date": "2010-08"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "poketsuto-no-naka-no-0080-sou": {
+  "title": "機動戦士ガンダム0080 ポケットの中の戦争",
+  "title_kana": "キドウセンシガンダムダブルオーエイティポケットノナカノセンソウ",
+  "title_romaji": "kidou senshi gandamu 0080 poketto no naka no sensou",
+  "year_started": 1989,
+  "year_ended": 1989,
+  "publisher": "kodansha",
+  "editions": [
+   {
+    "imprint": "コミックボンボンKC",
+    "label": "通常版",
+    "publisher": "講談社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061005617",
+      "number": 1,
+      "release_date": "1989-07-17"
+     }
+    ]
+   },
+   {
+    "imprint": "KCデラックス Gレジェンドコミックス",
+    "label": "Gレジェンド版(2006)",
+    "publisher": "講談社",
+    "type": "deluxe",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063722215",
+      "number": 1,
+      "release_date": "2006-11-06"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "sheerlore": {
+  "year_started": 2012,
+  "year_ended": 2020,
+  "publisher": "line-digital-frontier",
+  "publishers": [
+   "line-digital-frontier",
+   "shueisha"
+  ],
+  "editions": [
+   {
+    "imprint": "LINEコミックス",
+    "label": "通常版",
+    "publisher": "LINE Digital Frontier",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784908588501",
+      "number": 1,
+      "release_date": "2018-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784909767295",
+      "number": 2,
+      "release_date": "2019-06-14"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784866970318",
+      "number": 3,
+      "release_date": "2020-03-14"
+     }
+    ]
+   },
+   {
+    "imprint": "ジャンプ・コミックス",
+    "label": "田口囁一・春川三咲連作集(2012)",
+    "publisher": "集英社",
+    "type": "deluxe",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088705682",
+      "number": 1,
+      "release_date": "2012-08-08"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "madan-no-ou-to-michelia": {
+  "year_started": 2020,
+  "year_ended": 2022,
+  "editions": [
+   {
+    "imprint": "ヤングジャンプコミックス",
+    "label": "通常版",
+    "publisher": "集英社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088920900",
+      "number": 1,
+      "release_date": "2021-08-18"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088923161",
+      "number": 2,
+      "release_date": "2022-04-19"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088924724",
+      "number": 3,
+      "release_date": "2022-09-16"
+     }
+    ]
+   },
+   {
+    "imprint": "ヤングジャンプコミックス",
+    "label": "序章(作画 kakao)",
+    "publisher": "集英社",
+    "type": "deluxe",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784088917108",
+      "number": 1,
+      "release_date": "2020-09-18",
+      "volume_label": "序章"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "atagoul-wa-neko-no-mori": {
+  "editions": [
+   {
+    "imprint": "MFコミックス フラッパーシリーズ",
+    "label": "通常版",
+    "publisher": "メディアファクトリー",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889917659",
+      "number": 1,
+      "release_date": "2000-12-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784889917796",
+      "number": 2,
+      "release_date": "2001-04-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840104197",
+      "number": 3,
+      "release_date": "2001-12-24"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840104562",
+      "number": 4,
+      "release_date": "2002-08-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840104838",
+      "number": 5,
+      "release_date": "2003-03-22"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840109123",
+      "number": 6,
+      "release_date": "2003-11-22"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840109598",
+      "number": 7,
+      "release_date": "2004-07-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840109994",
+      "number": 8,
+      "release_date": "2005-03-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840113380",
+      "number": 9,
+      "release_date": "2005-11-22"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840116268",
+      "number": 10,
+      "release_date": "2006-10-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840116862",
+      "number": 11,
+      "release_date": "2007-03-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840119870",
+      "number": 12,
+      "release_date": "2008-01-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840122634",
+      "number": 13,
+      "release_date": "2008-09-22"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840125789",
+      "number": 14,
+      "release_date": "2009-06-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840129688",
+      "number": 15,
+      "release_date": "2010-01-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840133807",
+      "number": 16,
+      "release_date": "2010-10-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840140126",
+      "number": 17,
+      "release_date": "2011-06-23"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784840144254",
+      "number": 18,
+      "release_date": "2012-02-23"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)",
+  "year_started": 2000,
+  "year_ended": 2011
+ },
+ "taanee-gundam": {
+  "year_started": 1999,
+  "year_ended": 2000,
+  "magazine": "comic-bonbon",
+  "publisher": "kodansha",
+  "editions": [
+   {
+    "imprint": "講談社コミックスボンボン",
+    "label": "通常版",
+    "publisher": "講談社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063238822",
+      "number": 1,
+      "release_date": "1999-10-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063238969",
+      "number": 2,
+      "release_date": "2000-04-06"
+     }
+    ]
+   },
+   {
+    "imprint": "KCデラックス Gレジェンドコミックス",
+    "label": "Gレジェンド版(2005)",
+    "publisher": "講談社",
+    "type": "deluxe",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063721072",
+      "number": 1,
+      "release_date": "2005-11"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784063721140",
+      "number": 2,
+      "release_date": "2005-12"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 ときた洸一版だけに。曽我篤士版は turn-a-gundam-soga2000(docs/betsusaku-konzai-20261224.tsv)"
+ },
+ "tokiwasou-seishun-monogatari": {
+  "title_kana": "トキワソウセイシュンモノガタリ",
+  "title_romaji": "tokiwasou seishun monogatari",
+  "year_started": 1987,
+  "year_ended": 1987,
+  "authors": [
+   {
+    "name": "手塚治虫",
+    "role": "writer_artist"
+   },
+   {
+    "name": "赤塚不二夫",
+    "role": "writer_artist"
+   },
+   {
+    "name": "石ノ森章太郎",
+    "role": "writer_artist"
+   },
+   {
+    "name": "鈴木伸一",
+    "role": "writer_artist"
+   },
+   {
+    "name": "つのだじろう",
+    "role": "writer_artist"
+   },
+   {
+    "name": "寺田ヒロオ",
+    "role": "writer_artist"
+   },
+   {
+    "name": "永田竹丸",
+    "role": "writer_artist"
+   },
+   {
+    "name": "長谷邦夫",
+    "role": "writer_artist"
+   },
+   {
+    "name": "藤子不二雄",
+    "role": "writer_artist"
+   },
+   {
+    "name": "水野英子",
+    "role": "writer_artist"
+   },
+   {
+    "name": "森安なおや",
+    "role": "writer_artist"
+   },
+   {
+    "name": "よこたとくお",
+    "role": "writer_artist"
+   },
+   {
+    "name": "横山孝雄",
+    "role": "writer_artist"
+   }
+  ],
+  "original_authors": [],
+  "credits": [
+   {
+    "name": "丸山昭",
+    "role": "文"
+   }
+  ],
+  "genres": [
+   "essay",
+   "drama"
+  ],
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "蝸牛社",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784905579946",
+      "cover_url": null,
+      "release_date": "1987-06"
+     }
+    ]
+   },
+   {
+    "type": "standard",
+    "label": "第2版",
+    "publisher": "蝸牛社",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784876611362",
+      "cover_url": null,
+      "release_date": "1989-05"
+     }
+    ]
+   },
+   {
+    "type": "bunkobon",
+    "label": "文庫版",
+    "publisher": "蝸牛社",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784876612666",
+      "cover_url": null,
+      "release_date": "1995-12"
+     }
+    ]
+   }
+  ],
+  "note": "2026-12-24 ユーザ依頼: 著者・ISBNが『アイヌ語イラスト辞典』(9784905579908)の物だった。NDLは1987年版に同じ番号を記録しているが、楽天は9784905579946。著者14人=NDL、内容と文庫判の1995年12月=Wikipedia「トキワ荘」+楽天"
  }
 }

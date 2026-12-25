@@ -1,12 +1,14 @@
 ---
 name: graph-page-pending
-description: 【保留・他の出し物が揃ってから一緒に出す】ジャンル/要素/分野の件数を動く棒グラフで見せる頁。形はA+B(切り替え+年代再生)まで決定、色は7案を出して返事待ち。見本の元は docs/graph-page-mock/
+description: 動く棒グラフ=2026-12-25 相談18Aで決定(ジャンルの入口・黄緑)→同日 exp/site の /genre に実装・確認待ち。見本の元は docs/graph-page-mock/
 metadata:
   node_type: memory
   type: project
   originSessionId: a5b4c4ce-ab81-4ec4-a25a-f4f10c3ab9fd
   modified: 2026-11-13T08:24:01.472Z
 ---
+
+★**2026-12-25 決定・実装**: 「全部A」= 18A 場所はジャンルの入口(/genre)・色は黄緑。`components/nx/GenreRace.tsx`(exp/site)。1970年代から再生でき、下に32ジャンル全部の行。以下は決まるまでの記録。[[other-pages-redesign-proposal-2026-12-25]]
 
 2026-11-11〜13 ユーザ発案「棒グラフがアニメーションで上がったり下がったりする頁。ジャンル・要素が何件あるか、多いものが見た目でわかる」。
 2026-11-13 ユーザ「もう少し出す物が出来てから一緒に出すので覚えておいて」= **実装は保留**。こちらから着手しない。
@@ -28,4 +30,4 @@ metadata:
 - 数え方 = `data/manga-list-index.json` の genres / themes / demographic / year_started(年代=1巻が出た年)。要素は637種で見本は上位30。
 - 実データで再生すると順位が本当に動く: ジャンル1位は 70〜00年代ドラマ→10年代コメディ→20年代恋愛(2位ファンタジー)/ 要素は20年代に「転生」1位 / 分野は10年代に青年が少女を抜く。
 
-**How to apply:** ユーザが「グラフの頁」「一緒に出す」と言ったらここから再開。まず色の番号を聞く(または決まっていれば実装)。本番に出すのはトリガー語(機能蒸留して)待ち = [[feedback_production_deploy_gate]]。見た目の詰め方は [[feedback_design_mockups_html_sendfile]]。関連 [[feature_roadmap_post_db]]
+**How to apply:** 直しは exp/site の `/genre` で。本番に出すのはトリガー語(機能蒸留して)待ち = [[feedback_production_deploy_gate]]。見た目の詰め方は [[feedback_design_mockups_html_sendfile]]。関連 [[feature_roadmap_post_db]]

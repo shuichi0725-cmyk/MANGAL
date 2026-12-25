@@ -71,6 +71,32 @@ _SCOPE_OUT = re.compile(r"めくり|カレンダー|ぬりえ|塗り絵|写真�
 #   裸の「ポスター」は使わない(バットマン：インポスター)。楽天ローカル36.7万題で34件=全部ポスター本か特装版、本番題0件。
 
 
+# ★楽天の著者欄を1人ずつに分ける(2026-12-25 新設)。括弧の中の「/」「,」では割らない
+#   =「なしのき/「刀剣乱舞ONLINE」より (DMM GAMES/NITRO PLUS)」が3人に割れ、「NITRO PLUS)」という作者ができていた。
+#   閉じ忘れの括弧が在る時は、括弧を見ずに今までどおり割る(1人に固まるより安全)。
+_CREDIT_SEP = "/,、;；"
+_CREDIT_OPEN, _CREDIT_CLOSE = "（(「『[［【", "）)」』]］】"
+
+
+def split_credits(s):
+    s = str(s or "")
+    out, cur, depth = [], "", 0
+    for ch in s:
+        if ch in _CREDIT_OPEN:
+            depth += 1
+        elif ch in _CREDIT_CLOSE:
+            depth -= 1
+        if ch in _CREDIT_SEP and depth <= 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    if depth != 0:
+        out = re.split("[" + re.escape(_CREDIT_SEP) + "]", s)
+    return [x.strip() for x in out if x.strip()]
+
+
 def scope_out(title):
     """漫画でない(カレンダー/画集/グッズ等)=Trueなら掲載対象外。"""
     return bool(_SCOPE_OUT.search(str(title or "")))
@@ -338,6 +364,7 @@ def strip_kana_known_vol(kana, vol=None, part=None, base=None):
     if isinstance(vol, int):
         if vol == 1:
             tails += ["ジョウカン", "ジョウ"]          # 上下巻の第1巻はヨミが「ジョウ」のことがある
+            tails += ["ダイイッカン", "イッカン"]     # ★「1」の楽天ヨミが促音の「イッカン」(2026-12-24 魔王様、結婚です！→…デスイッカン)
         if vol == 2:
             tails += ["ゲカン", "ゲ"]
         if _VOL_READ.get(vol):

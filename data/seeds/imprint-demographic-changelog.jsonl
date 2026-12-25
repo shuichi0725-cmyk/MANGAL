@@ -9849,3 +9849,4 @@
 {"op": "demographic-realign", "slug": "kono-unmei-wa-houkago-no-himegoto", "stem": "kono-unmei-wa-houkago-no-himegoto", "before": null, "after": "josei", "at": "2026-12-17", "grade": "A", "evidence": "レーベル=女性", "revert": "imprint-demographic.yml の realign から外して反映"}
 {"op": "demographic-realign", "slug": "nazomeita-koukennin", "stem": "nazomeita-koukennin", "before": null, "after": "josei", "at": "2026-12-17", "grade": "A", "evidence": "レーベル=女性", "revert": "imprint-demographic.yml の realign から外して反映"}
 {"op": "demographic-realign", "slug": "reijoutachi-no-karei-naru-danzai", "stem": "reijoutachi-no-karei-naru-danzai", "before": null, "after": "josei", "at": "2026-12-17", "grade": "A", "evidence": "レーベル=女性", "revert": "imprint-demographic.yml の realign から外して反映"}
+{"op": "demographic-realign", "slug": "love-plus", "stem": "love-plus", "before": "shounen", "after": "seinen", "at": "2026-12-23", "evidence": "連載誌=good!アフタヌーン", "backup": ".cache/kindle-bak-20261223h"}

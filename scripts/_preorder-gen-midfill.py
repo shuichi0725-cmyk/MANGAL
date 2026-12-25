@@ -133,12 +133,13 @@ def _jp_registrant(isbn13):
     b = s[4:]
     ln = 2 if int(b[:2]) <= 19 else 3 if int(b[:3]) <= 699 else 4 if int(b[:4]) <= 8499 else 5 if int(b[:5]) <= 89999 else 6 if int(b[:6]) <= 949999 else 7
     return "9784" + b[:ln]
+from _preorder_draft_lib import split_credits as _split_credits
 def author_names(s):
     out = []
     # ★著者欄の出版社注記「（GAノベル／SBクリエイティブ刊）」「(ファンタジア文庫/KADOKAWA刊)」を分割前に落とす(2026-11-14:
     #   中の「/」で割れて「東夷(ファンタジア文庫」「KADOKAWA刊)」の2人になっていた)。「伏（龍）」型の筆名は 刊) で終わらないので残る。
     s = re.sub(r"[（(][^（()）]*刊[)）]", "", str(s or ""))
-    for x in re.split(r"[/,、;；]", s):
+    for x in _split_credits(s):
         x = re.sub(r"^キャラクター原案[:：]?", "", x.strip()).strip()
         if not x:
             continue

@@ -806,3 +806,9 @@ overrides:
     evidence: 'ユーザ裁定(2026-12-12「4drop」)=5/31の force_adult:false(AniList全年齢)を覆す。MADB contentRating=成年コミック(2/2巻)・シュベール出版 零式コミックス。trueが優先(promote成年ネット)'
     title: 'Change!'
     added_at: "2026-12-12"
+  - series_key: 'qid:Q29426118|name:ほのみぶれいくっ!'
+    force_adult: false
+    reason: user_ruling_listing
+    evidence: 'ユーザ裁定(2026-12-24)=掲載。成年誌の連載だが一般向け(honto 利用対象=一般・Amazonレビュー)。AniListはHentai扱い'
+    title: 'ほのみぶれいくっ!'
+    added_at: "2026-12-24"

@@ -43,6 +43,35 @@ def load_works():
     return {s: w for s, w in works.items() if s not in canon}
 
 
+_KINDLE = None
+
+
+def _fill_kindle(fp):
+    """★2026-12-22: この後段は promote の最終pass(kindle_asin 充填)より後に版を置き換えるので、ここでも充填する
+    (ばるぼら/ルードウィヒ・B 等4頁7巻の Kindle が黙って落ちていた)。空の巻だけ埋める。"""
+    global _KINDLE
+    if _KINDLE is None:
+        import json
+        p = os.path.join(ROOT, "data", "seeds", "kindle-asin.jsonl")
+        _KINDLE = {}
+        if os.path.exists(p):
+            for l in open(p, encoding="utf-8"):
+                if l.strip():
+                    o = json.loads(l)
+                    if o.get("isbn13") and o.get("kindle_asin"):
+                        _KINDLE[str(o["isbn13"])] = str(o["kindle_asin"])
+    doc = yaml.load(open(fp, encoding="utf-8"), Loader=L)
+    n = 0
+    for e in doc.get("editions") or []:
+        for vols in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]:
+            for v in vols:
+                a = _KINDLE.get(str(v.get("isbn13")))
+                if a and not v.get("kindle_asin"):
+                    v["kindle_asin"] = a; n += 1
+    if n:
+        open(fp, "w", encoding="utf-8").write(yaml.dump(doc, allow_unicode=True, sort_keys=False, Dumper=Dp))
+
+
 def apply_work(fp, w, bak_dir=None, bak_name=None, cover_for=None):
     """1作分の版seedを yml に適用する(intake 後段 edisup と promote --only の共通実体)。
     replace=True は editions を seed の版へ置換、False は label の無い版だけ追加。
@@ -85,6 +114,7 @@ def apply_work(fp, w, bak_dir=None, bak_name=None, cover_for=None):
                         if c: v["cover_url"] = c; n += 1
         if n:
             open(fp, "w", encoding="utf-8").write(yaml.dump(doc, allow_unicode=True, sort_keys=False, Dumper=Dp))
+    _fill_kindle(fp)
     return True
 
 

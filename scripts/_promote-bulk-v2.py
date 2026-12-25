@@ -576,6 +576,10 @@ def get_vol0_show() -> set:
 
 
 _COVER_OVERRIDE = None
+# ★紙の本が楽天に在るのに、きれいな電子版(Kobo)の書影へ替えた巻(cover-override の行に "paper": true)。
+#   サイトは「書影が楽天の紙の画像か」で Amazon の紙の商品頁(/dp/)へ直行するかを決めるので、印が無いと検索に落ちる
+#   (2026-12-24 うる星やつら新装版34巻)。 頁には paper_listed: true として出す。
+_COVER_PAPER: set = set()
 
 
 def get_cover_override() -> dict:
@@ -597,6 +601,7 @@ def get_cover_override() -> dict:
                 #   緑noimageアイコンで、URLは正常形式=削除でしか直せない型)。行削除で可逆。
                 if d.get("isbn13") and "cover_url" in d:
                     _COVER_OVERRIDE[_norm_isbn(d["isbn13"])] = d.get("cover_url") or ""
+                    (_COVER_PAPER.add if d.get("paper") else _COVER_PAPER.discard)(_norm_isbn(d["isbn13"]))
     return _COVER_OVERRIDE
 
 
@@ -735,6 +740,27 @@ def _role_credit_fix(o: dict, isbns: list) -> tuple[int, int]:
                 ac[n] += 1
     need = (nv + 1) // 2
     added = 0
+    # ③ 作画者の抜け(2026-12-23 ユーザ裁定・はたらく細胞BLACK型): 種2の取込は作者表に未登録の作者を黙って飛ばすため、
+    #   原作者だけが著者欄(writer_artist)に残る。 著者欄が**全員[原作]の人**(作画系タグには一度も無い)で、
+    #   過半数の巻に[作画]で載る人が頁に居ない → その人を作画者に、いまの著者を原作者欄へ移す。
+    _au = o.get("authors") or []
+    _of = {_fold_name(n) for n in oc}
+    _af = {_fold_name(n) for n in ac}
+    if _au and all(_fold_name(a.get("name")) in _of and _fold_name(a.get("name")) not in _af for a in _au):
+        _names = [a.get("name") for a in _au + (o.get("original_authors") or [])]
+        _art = []
+        for n, c in sorted(ac.items(), key=lambda x: (-x[1], x[0])):
+            if c < need or re.search(r"[\[／/【]|監修|ほか|協力|不詳|不明", n) or _same_person(n, _names + [x["name"] for x in _art]):
+                continue
+            _art.append({"name": n, "role": "artist"})
+        if _art:
+            _o0 = o.get("original_authors") or []
+            _seen = {_fold_name(x.get("name")) for x in _o0}
+            o["original_authors"] = _o0 + [{**a, "role": "writer"} for a in _au if _fold_name(a.get("name")) not in _seen]
+            o["authors"] = [enrich_author(x) for x in _art]
+            _ROLE_FIX_STATS["artist_missing"] = _ROLE_FIX_STATS.get("artist_missing", 0) + 1
+            print(f"  作画者の抜けを補完: {o.get('slug')} ← {', '.join(x['name'] for x in _art)}", file=sys.stderr)
+            added += len(_art)
     if not o.get("original_authors"):
         existing = [a.get("name") for a in (o.get("authors") or [])]
         # ★翻訳物(ハーレクイン等)は原作の小説家が著者欄に「姓名連結ローマ字」(GrahamLynne/DickensCharles)で居る
@@ -752,7 +778,7 @@ def _role_credit_fix(o: dict, isbns: list) -> tuple[int, int]:
             new.append({"name": n, "role": "writer"})
         if new:
             o["original_authors"] = [enrich_author(x) for x in new]
-            added = len(new)
+            added += len(new)
     fixed = 0
     if o.get("original_authors"):
         orig_f = {_fold_name(x) for e in ents if e for x in (e.get("o") or [])}
@@ -824,7 +850,8 @@ def _imprint_from_label(imprint, label, fallback=None):
     """imprint が在ればそれ。 無ければ label で代用するが、 label が版ラベルなら代用しない。"""
     if imprint:
         return imprint
-    if label and label not in _LABEL_NOT_IMPRINT:
+    # ★「別版(1989)」「復刻版(2025)」のように年が付いていても版ラベルは版ラベル(2026-12-25)
+    if label and re.sub(r"[（(]\d{4}(?:[–〜~-]\d{4})?[)）]$", "", str(label)).strip() not in _LABEL_NOT_IMPRINT:
         return label
     return fallback or None
 
@@ -2980,6 +3007,15 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
                     _cu = _cover_for(_v.get("isbn13"))
                     if _cu:
                         _v["cover_url"] = _cu
+                _cov_ovr = get_cover_override()
+                if _v.get("isbn13") and _norm_isbn(_v["isbn13"]) in _COVER_PAPER:
+                    _v["paper_listed"] = True
+                # ★版違い(特装版/限定版)の書影にも cover-override を通す(2026-12-25)。
+                #   特装版の書影は special-edition-fix 系 seed の組み立て URL がそのまま出ており、画像が消えた13冊
+                #   (ぱにぽに11・12巻 等)を直す口が無かった。規則は巻と同じ=キーが在れば勝つ・空文字は「書影なし確定」。
+                for _va in (_v.get("variants") or []):
+                    if isinstance(_va, dict) and _va.get("isbn13") and _norm_isbn(_va["isbn13"]) in _cov_ovr:
+                        _va["cover_url"] = _norm_cover_ex(_cov_ovr[_norm_isbn(_va["isbn13"])]) or None
                 # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
                 if not _v.get("description"):
                     _dd = _desc_for(_v.get("isbn13"))
@@ -4228,7 +4264,13 @@ def build_yml(
             or _load_edition_overrides().get(o["slug"]))
     if _eov:
         if _eov.get("editions"):
+            _eov_pubs = [ed.get("publisher") for ed in _eov["editions"]]
             o["editions"] = [clean_edition(ed) for ed in _eov["editions"]]
+            # ★ISBN から社名を引けない版は、seed に書いた社名を使う(2026-12-24: 秋田書店 1982 等で空欄になった)。
+            #   和文の社名だけ=内部キー(kadokawa 等)は出さない。
+            for _oe, _op in zip(o["editions"], _eov_pubs):
+                if not _oe.get("publisher") and _op and re.search(r"[ぁ-んァ-ヶ一-龥]", _op):
+                    _oe["publisher"] = _op
         # ★年の明示指定(override直書き)最優先=再版edition混在で連載期間が化ける時の確定手段。
         #   ★editions有無を問わず適用(2026-07-09: あしたのジョー=1968連載だがMANGALは1972再版のみ保有→year単独overrideで是正)。
         #   (ヤマトひおあきら版: 原作連載1974-83だがMF文庫再版2005が混じり年が化けた 2026-07-08)
@@ -5144,6 +5186,12 @@ def main():
             status_reopen_pages += 1
         if _demote:
             status_demote_pages[_demote] += 1
+        # ★ジャンル・連載誌の明示指定(2026-12-23 頁分け: 種3が同題の別作の値を持つ頁)。edition-overrides の
+        #   "genres"(空でない一覧=置換)/ "magazine"(null=空欄に戻す)。キーが無い頁の挙動は不変。
+        if _eov_au.get("genres"):
+            new_yml["genres"] = [g for g in _eov_au["genres"] if not valid_gens or g in valid_gens]
+        if "magazine" in _eov_au:
+            new_yml["magazine"] = _eov_au["magazine"]
         _final_fill_page(new_yml, stats)  # ★著者ヨミ+書影/巻説明/Kindle/発売日の最終充填(予約頁経路と共通)
         new_yml.pop("_years_default", None)
         # ★2026-12-13: 年・状態は「最終的に表示する巻」で最後に必ず1回計算し直す。
@@ -5533,6 +5581,15 @@ def main():
                     if _pd["year_ended"] != max(_years_after):
                         _pd["year_ended"] = max(_years_after)
                         _touched = True
+            # ★始まりの年は「載っている最古の巻の年」より後にならない(2026-12-25 ユーザ「不具合直して」・実測207頁)。
+            #   予約の巻(2026年)だけで頁を作り、後から前の巻(1巻=2020年 等)を足すと、上の安全弁は
+            #   「今の年 = 足した後の最古の巻の年」でないと動かないため、作成時の2026年が残り続けていた
+            #   (らーめん再遊記=2020年・信長を殺した男 日輪=2021年)。本流は最古の巻の年から計算するので起きない。
+            #   早い方の年(連載開始年として手で入れた年)と、edition-overrides の年の明示は触らない。
+            if _years_after and (_pd.get("year_started") or 0) > min(_years_after) \
+                    and (_load_edition_overrides().get(_pd.get("slug") or _stem) or {}).get("year_started") is None:
+                _pd["year_started"] = min(_years_after)
+                _touched = True
             if _strip_author_life_dates(_pd):
                 _touched = True
             # ★他言語名も本流と同じ規則で(予約頁は本流を通らない穴の7件目にしない)
