@@ -1,0 +1,68 @@
+slug: epuron-oba-san
+canonical_label: 長谷川町子全集
+canonical_publisher: 朝日新聞社
+canonical_imprint: 長谷川町子全集
+suppress_types:
+- bunkobon
+source: '国会図書館の手元データ(姉妹社 全11巻 1957〜66年・長谷川町子全集 第26〜29巻・朝日文庫 全7巻)+楽天の控え。全集1〜4巻・朝日文庫5〜7巻・姉妹社8〜11巻が1つの版に混ざっていたのを、3つの版に分けた(2026-12-26 ユーザGO「1直して」=巻・版の間違い)'
+volumes:
+- number: 1
+  isbn13: '9784022570963'
+  release_date: '1998-05-01'
+- number: 2
+  isbn13: '9784022570970'
+  release_date: '1998-06-01'
+- number: 3
+  isbn13: '9784022570987'
+  release_date: '1998-06-01'
+- number: 4
+  isbn13: '9784022570994'
+  release_date: '1998-07-01'
+extra_editions:
+- type: bunkobon
+  label: 文庫版
+  imprint: 朝日文庫
+  publisher: 朝日新聞社
+  volumes:
+  - number: 1
+    isbn13: '9784022613332'
+    release_date: '2001-03'
+  - number: 2
+    isbn13: '9784022613349'
+    release_date: '2001-03'
+  - number: 3
+    isbn13: '9784022613356'
+    release_date: '2001-04'
+  - number: 4
+    isbn13: '9784022613363'
+    release_date: '2001-04'
+  - number: 5
+    isbn13: '9784022613370'
+    release_date: '2001-05'
+  - number: 6
+    isbn13: '9784022613387'
+    release_date: '2001-05'
+  - number: 7
+    isbn13: '9784022613394'
+    release_date: '2001-06'
+- type: standard
+  label: 姉妹社版
+  imprint: 姉妹社
+  publisher: 姉妹社
+  volumes:
+  - number: 1
+    release_date: '1957'
+  - number: 2
+    release_date: '1958'
+  - number: 3
+  - number: 4
+    release_date: '1960'
+  - number: 5
+    release_date: '1965'
+  - number: 6
+  - number: 7
+  - number: 8
+  - number: 9
+  - number: 10
+  - number: 11
+    release_date: '1966'

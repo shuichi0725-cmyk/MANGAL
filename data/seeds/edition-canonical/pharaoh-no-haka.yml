@@ -1,0 +1,110 @@
+slug: pharaoh-no-haka
+canonical_label: 通常版
+canonical_publisher: 小学館
+canonical_imprint: フラワーコミックス
+source: '元の書誌の版の区切り+楽天の控えの題・叢書・発売日+国会図書館の手元データ。通常版(フラワーコミックス 全8巻)の1・2・4巻に『竹宮恵子作品集』(プチコミックス 1979年)の番号が入り、発売日だけ1975〜76年になっていた。元の番号に戻し、作品集ほかの版は別のタブにした(2026-12-26 ユーザGO「1直して」=巻・版の間違い)'
+volumes:
+- number: 1
+  isbn13: '9784091300713'
+  release_date: '1975-06-23'
+- number: 2
+  isbn13: '9784091300720'
+  release_date: '1975-08-08'
+- number: 3
+  isbn13: '9784091300737'
+  release_date: '1975-10-18'
+- number: 4
+  isbn13: '9784091300744'
+  release_date: '1976-02-17'
+- number: 5
+  isbn13: '9784091300751'
+  release_date: '1976-04-11'
+- number: 6
+  isbn13: '9784091300768'
+  release_date: '1976-06-12'
+- number: 7
+  isbn13: '9784091300775'
+  release_date: '1976-07-13'
+- number: 8
+  isbn13: '9784091300782'
+  release_date: '1976-08-13'
+extra_editions:
+- type: aizoban
+  label: 竹宮恵子作品集
+  imprint: プチコミックス
+  publisher: 小学館
+  volumes:
+  - number: 1
+    isbn13: '9784091782090'
+    release_date: '1979-05-25'
+  - number: 2
+    isbn13: '9784091782106'
+    release_date: '1979-06-20'
+  - number: 3
+    isbn13: '9784091782113'
+    release_date: '1979-07-20'
+  - number: 4
+    isbn13: '9784091782120'
+    release_date: '1979-08-20'
+  - number: 5
+    isbn13: '9784091782137'
+    release_date: '1979-09-25'
+- type: aizoban
+  label: 竹宮恵子全集
+  imprint: 竹宮恵子全集
+  publisher: 角川書店
+  volumes:
+  - number: 1
+    isbn13: '9784048521239'
+    release_date: '1989-06'
+  - number: 2
+    isbn13: '9784048521246'
+    release_date: '1989-06'
+  - number: 3
+    isbn13: '9784048521253'
+    release_date: '1989-07'
+  - number: 4
+    isbn13: '9784048521260'
+    release_date: '1989-07'
+- type: aizoban
+  label: 中公愛蔵版
+  imprint: Chuko★comics
+  publisher: 中央公論社
+  volumes:
+  - number: 1
+    isbn13: '9784120021343'
+    release_date: '1992-08'
+  - number: 2
+    isbn13: '9784120021350'
+    release_date: '1992-09'
+- type: aizoban
+  label: 小学館叢書
+  imprint: 小学館叢書
+  publisher: 小学館
+  volumes:
+  - number: 1
+    isbn13: '9784091971579'
+    release_date: '1997-05-20'
+  - number: 2
+    isbn13: '9784091971586'
+    release_date: '1997-07-20'
+  - number: 3
+    isbn13: '9784091971593'
+    release_date: '1997-09-20'
+- type: shinsoban
+  label: GFC super版
+  imprint: GFC super
+  publisher: スクウェア・エニックス
+  volumes:
+  - number: 1
+    isbn13: '9784757520455'
+    release_date: '2007-08'
+  - number: 2
+    isbn13: '9784757520462'
+    release_date: '2007-08'
+  - number: 3
+    isbn13: '9784757520738'
+    release_date: '2007-09'
+  - number: 4
+    isbn13: '9784757520745'
+    release_date: '2007-09'

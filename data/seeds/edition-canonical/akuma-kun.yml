@@ -1,0 +1,123 @@
+slug: akuma-kun
+canonical_label: 講談社コミックス
+canonical_publisher: 講談社
+canonical_imprint: 少年マガジンKC
+suppress_types:
+- bunkobon
+source: '元の書誌の版の区切り+楽天の控えの題・叢書・発売日+国会図書館の手元データ。サンワイドコミックス(1984年)・講談社コミックス2巻・貸本漫画傑作選の下巻が1つの版の1・2・3巻として混ざっていたのを、版ごとに分けた。文庫版のレーベルも「サラ文庫」(1976年・二見書房)から実物の扶桑社文庫へ(2026-12-26 ユーザGO「1直して」=巻・版の間違い)'
+volumes:
+- number: 1
+  isbn13: '9784061731059'
+  release_date: '1985-12-17'
+- number: 2
+  isbn13: '9784061731066'
+  release_date: '1985-12-17'
+extra_editions:
+- type: aizoban
+  label: サンワイドコミックス
+  imprint: サンワイドコミックス
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    isbn13: '9784257960072'
+    release_date: '1984-06-30'
+    volume_label: 全
+- type: aizoban
+  label: 水木しげる貸本漫画傑作選
+  imprint: 水木しげる貸本漫画傑作選
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    isbn13: '9784257961512'
+    release_date: '1987-02-28'
+    volume_label: 上
+  - number: 2
+    isbn13: '9784257961529'
+    release_date: '1987-03-31'
+    volume_label: 下
+- type: bunkobon
+  label: ちくま文庫
+  imprint: ちくま文庫
+  publisher: 筑摩書房
+  volumes:
+  - number: 1
+    isbn13: '9784480025418'
+    release_date: '1991-07-24'
+    volume_label: 全
+- type: aizoban
+  label: サンスペシャルコミックス
+  imprint: サンスペシャルコミックス
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    isbn13: '9784257901679'
+    release_date: '1992-12-15'
+    volume_label: 全
+- type: bunkobon
+  label: 扶桑社文庫
+  imprint: 扶桑社文庫
+  publisher: 扶桑社
+  volumes:
+  - number: 1
+    isbn13: '9784594018016'
+    release_date: '1995-08-30'
+  - number: 2
+    isbn13: '9784594018146'
+    release_date: '1995-09-30'
+  - number: 3
+    isbn13: '9784594018436'
+    release_date: '1995-10-30'
+- type: bunkobon
+  label: 水木しげる貸本漫画傑作選(2001)
+  imprint: 水木しげる貸本漫画傑作選
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    isbn13: '9784257721178'
+    release_date: '2001-06-30'
+    volume_label: 上
+  - number: 2
+    isbn13: '9784257721215'
+    release_date: '2001-07-30'
+    volume_label: 下
+- type: aizoban
+  label: 貸本版(2007)
+  imprint: 少年エトワール
+  publisher: チクマ秀版社
+  volumes:
+  - number: 1
+    isbn13: '9784805004838'
+    release_date: '2007-06'
+    volume_label: 全
+- type: aizoban
+  label: KCデラックス
+  imprint: KCデラックス
+  publisher: 講談社
+  volumes:
+  - number: 1
+    isbn13: '9784063754964'
+    release_date: '2008-05'
+    volume_label: 全
+- type: shinsoban
+  label: 貸本版 普及版
+  imprint: 貸本版 普及版
+  publisher: 小学館クリエイティブ
+  volumes:
+  - number: 1
+    isbn13: '9784778031664'
+    release_date: '2010-08-20'
+  - number: 2
+    isbn13: '9784778031671'
+    release_date: '2010-08-20'
+  - number: 3
+    isbn13: '9784778031688'
+    release_date: '2010-08-20'
+- type: bunkobon
+  label: 貸本まんが復刻版
+  imprint: 角川文庫
+  publisher: 角川書店
+  volumes:
+  - number: 1
+    isbn13: '9784041929292'
+    release_date: '2010-09-25'
+    volume_label: 全

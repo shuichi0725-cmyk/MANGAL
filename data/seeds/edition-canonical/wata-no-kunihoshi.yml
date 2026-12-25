@@ -1,0 +1,42 @@
+slug: wata-no-kunihoshi
+canonical_label: 通常版
+canonical_publisher: 白泉社
+canonical_imprint: 花とゆめコミックス
+source: '元の書誌の版の区切り+楽天の控えの題・叢書・発売日+国会図書館の手元データ。通常版(花とゆめコミックス 全7巻)の2・3巻に『大島弓子選集』(朝日ソノラマ 1995年)の番号が入り、発売日だけ1979〜80年になっていた。元の番号に戻し、選集の3冊(第9・15・16巻)は別のタブにした(2026-12-26 ユーザGO「1直して」=巻・版の間違い)'
+volumes:
+- number: 1
+  isbn13: '9784592112518'
+  release_date: '1978-05-20'
+- number: 2
+  isbn13: '9784592112525'
+  release_date: '1979-05-19'
+- number: 3
+  isbn13: '9784592112532'
+  release_date: '1980-04-19'
+- number: 4
+  isbn13: '9784592112549'
+  release_date: '1981-03-20'
+- number: 5
+  isbn13: '9784592112556'
+  release_date: '1983-12-16'
+- number: 6
+  isbn13: '9784592112563'
+  release_date: '1985-03-19'
+- number: 7
+  isbn13: '9784592112570'
+  release_date: '1986-09-19'
+extra_editions:
+- type: aizoban
+  label: 大島弓子選集
+  imprint: 大島弓子選集
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    isbn13: '9784257900733'
+    release_date: '1985-12'
+  - number: 2
+    isbn13: '9784257902324'
+    release_date: '1995-04-25'
+  - number: 3
+    isbn13: '9784257902331'
+    release_date: '1995-05-25'
