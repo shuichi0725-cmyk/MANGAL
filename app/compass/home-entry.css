@@ -1,0 +1,26 @@
+/* ホームの羅針盤の入口(HomeEntry.tsx)。 束と方位盤の見た目 = door.css */
+.hm { position: relative; display: grid; margin: 16px 16px 0; overflow: hidden; border: 1px solid #ffffff24; background: #0b0b0b; color: #f2f2ec; line-height: 1.6; }
+.hm > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hx { position: relative; padding: 20px 20px 0; font-size: 14px; }
+.hx .ey { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 13px; font-weight: 800; }
+.hx .ey svg { width: 21px; height: 21px; fill: none; stroke: #ff5a5a; stroke-width: 1.9; }
+.hx h2 { font-size: 25px; font-weight: 900; line-height: 1.35; }
+.hx h2 + p { margin-top: 8px; }
+.hb { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hb a { display: flex; align-items: center; min-height: 46px; padding: 8px 16px 9px; border: 1px solid #ffffff59; border-radius: 5px; background: #161616; font-size: 15px; font-weight: 800; }
+.hb .go { border-color: #ff5a5a; background: #ff5a5a; color: #180404; }
+.hd { --bw: 52px; --lw: 112px; --side: 34%; position: relative; width: 100%; max-width: 390px; height: 404px; margin: 20px auto 12px; }
+.hd > svg { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; overflow: visible; pointer-events: none; }
+.hd .dial { transform: scale(.84); }
+.hd .nd { transition: transform 1.3s cubic-bezier(.35, 1.75, .45, 1); }
+.hd > a { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+/* 束 = 上・右・下・左(針が向く順) */
+.hd .cv + .et { top: 12%; }
+.hd .cv + .et + .et { left: calc(50% + var(--side)); }
+.hd .cv + .et + .et + .et { top: 88%; }
+.hd .cv + .et + .et + .et + .et { left: calc(50% - var(--side)); }
+.hd .cv { width: 78px; aspect-ratio: 1 / 1.42; border-radius: 2px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px #fff, 0 6px 22px #000; }
+.hd .cv img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 800px) { .hm { grid-template-columns: minmax(0, 1fr) 430px; align-items: center; } .hx { padding: 26px 0 26px 34px; font-size: 16px; } .hx h2 { font-size: 32px; } .hd { --lw: 132px; --side: 37%; max-width: 420px; } }
+@media (prefers-reduced-motion: reduce) { .hd .nd, .hd .et .bd img { transition: none; } }

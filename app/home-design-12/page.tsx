@@ -15,6 +15,10 @@ import ZenshuuCorner from "@/components/ZenshuuCorner";
 import ColorCorner from "@/components/ColorCorner";
 import DailyFeatureCorner from "@/components/DailyFeatureCorner";
 import { KotobaDaily, TriviaDaily, GenreRouletteDaily } from "@/components/DailyBits";
+import HomeEntry from "@/app/compass/HomeEntry";
+import { homePicks } from "@/app/compass/homePicks";
+import "@/app/compass/door.css";
+import "@/app/compass/home-entry.css";
 import HeroD3 from "./HeroD3";
 import StatusDate from "./StatusDate";
 import { DOT_HEADING } from "@/lib/fonts";
@@ -68,6 +72,8 @@ export default function Design12() {
   const tksInitial = { picks: seeded(tksStock, (p) => `${p.s}-${p.v}-${p.l}`, 6, 13), total: tksStock.length };
   // 14 = ColorCorner の SHOW と同じ枚数(★"use client" の export は server から値として import できない=定数も不可)
   const colorInitial = seeded(colorAll.filter(([, e]) => e.c), ([slug]) => slug, 14, 17);
+
+  const compass = homePicks(6);
 
   const banner = "日本の漫画 " + manga.length.toLocaleString() + "作品を収録 ✺ 全巻一覧・発売日・出版社がすぐわかる ✺ 今週も新刊入荷中 ✺ ";
 
@@ -147,6 +153,8 @@ export default function Design12() {
 
       <AnimeSeasonCorner />
       <DailyFeatureCorner />
+      {/* ★羅針盤の入口(2026-12-25 見直し案の採用)。 新刊 → アニメ化 → 特集 の順(2026-12-14)は崩さず、その次に置く */}
+      {compass.length > 0 && <HomeEntry books={compass} />}
 
       {/* ★2026-09-14 ユーザ指示: カレンダー(CalendarView)と タイムマシン(TimeMachine)を
           PC/スマホとも完全撤去。ホームは1つのレスポンシブ実装なので両方から消える。

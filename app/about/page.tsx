@@ -37,7 +37,7 @@ export default function AboutPage() {
             🧭 羅針盤
           </Link>
         </div>
-        <p className="mt-1.5 text-[11px] text-ink/60">写真と動く図で、フィルターや糸のたどり方を説明しています</p>
+        <p className="mt-1.5 text-[11px] text-ink/60">写真と動く図で、フィルターや羅針盤の進み方を説明しています</p>
       </div>
 
       <section className="mt-8 space-y-4 text-sm leading-relaxed text-ink/80">

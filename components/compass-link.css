@@ -1,0 +1,6 @@
+/* 羅針盤への入口の赤い枠(CompassLink.tsx) */
+.cl { display: flex; align-items: center; gap: 13px; margin-top: 18px; padding: 11px 14px; border: 1px solid #ff5a5a; line-height: 1.45; }
+.cl svg { flex: none; width: 34px; height: 34px; fill: none; stroke: #ff5a5a; stroke-width: 1.6; }
+.cl b { display: block; font-size: 15.5px; overflow-wrap: anywhere; }
+.cl small { font-size: 12.5px; opacity: .8; }
+.cl:focus-visible { outline: 2px solid #ff5a5a; outline-offset: 2px; }

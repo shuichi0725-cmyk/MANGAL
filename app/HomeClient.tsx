@@ -6,6 +6,7 @@ import CategoryHub from "@/components/CategoryHub";
 import FilterPanel from "@/components/FilterPanel";
 import MangaGrid from "@/components/MangaGrid";
 import ArtBookCard from "@/components/ArtBookCard";
+import CompassLink from "@/components/CompassLink";
 import SearchBox from "@/components/SearchBox";
 import ShareButtons from "@/components/ShareButtons";
 import Pager from "@/components/ui/Pager";
@@ -544,6 +545,14 @@ export default function HomeClient({ data, summary }: Props) {
                 genres={data.genres}
                 demographics={data.demographics}
               />
+              {/* ★羅針盤の入口(2026-12-25)= 題名などで探した時だけ、いちばん上に出た作品から */}
+              {hasQuery && !searchPending && filteredManga[0] && (
+                <CompassLink
+                  slug={filteredManga[0].slug}
+                  title={`「${filteredManga[0].title}」に近い漫画を、羅針盤でたどる`}
+                  note="いちばん上に出た作品から始まります"
+                />
+              )}
             </>
           )}
           <Pager page={curPage} totalPages={totalPages} onChange={goPage} />

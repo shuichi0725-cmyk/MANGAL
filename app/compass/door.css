@@ -1,0 +1,27 @@
+/* 束と方位盤 = 羅針盤の舞台(compass.css)と、ホームの入口(home-entry.css)で使う。 --k = 色 / --bw = 表紙の幅 / --lw = 名札の幅の上限 */
+
+.et { z-index: 2; }
+.et .bd { position: relative; display: block; width: var(--bw); height: calc(var(--bw) * 1.42); margin: auto; }
+.et .bd img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px #0d0d0d, 0 3px 9px #000b; transition: transform .35s cubic-bezier(.2, .8, .2, 1); -webkit-user-drag: none; }
+.et .bd img:nth-child(1) { transform: translate(-9%, 1%) rotate(-9deg); }
+.et .bd img:nth-child(2) { transform: translate(9%, 0) rotate(7deg); }
+.et .bd.solo img { transform: none !important; }
+.et.on .bd img:nth-child(1) { transform: translate(-26%, 0) rotate(-15deg); }
+.et.on .bd img:nth-child(2) { transform: translate(26%, -1%) rotate(13deg); }
+.et.on .bd img:nth-child(3) { transform: translate(0, -5%); }
+.et .lb { position: relative; display: block; width: max-content; max-width: var(--lw); margin: -10px auto 0; padding: 3px 7px 4px 6px; border-left: 3px solid var(--k); background: #0d0d0d; text-align: left; line-height: 1.25; transition: background .2s, color .2s; }
+.et .lb i { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 700; font-style: normal; color: var(--k); white-space: nowrap; }
+.et .lb b { display: block; font-size: 12.5px; font-weight: 800; color: #fff; word-break: auto-phrase; overflow-wrap: anywhere; }
+.et .lb em { font-size: 11px; font-weight: 600; font-style: normal; color: #d6d7d0; }
+.et.on { z-index: 4; }
+.et.on .lb { background: var(--k); }
+.et.on .lb :is(i, b, em) { color: #0d0d0d; }
+.et.off { opacity: .5; }
+/* 「ほか」= 残りの入口の色の札 */
+.et.mo .bd { display: grid; grid-template-columns: repeat(3, 8px); gap: 6px; place-content: center; padding-bottom: 8px; border: 1.5px solid #f2f2ec80; border-radius: 3px; background: #151515; }
+.et.mo .bd s { width: 8px; height: 12px; border-radius: 1px; }
+
+/* 方位盤(Dial.tsx) */
+.dial { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.dial .rim { fill: #0b0b0bd0; stroke: #f2f2ec; stroke-width: 1.1; }
+.dial .tk { fill: none; stroke: #f2f2ec; opacity: .8; }

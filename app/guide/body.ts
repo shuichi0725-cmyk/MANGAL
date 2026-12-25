@@ -78,36 +78,95 @@ export const GUIDE_BODY = `
 <!-- ───────── 羅針盤 ───────── -->
 <section id="compass" class="cpsec">
 <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a5a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>羅針盤</h2>
-<p class="sec-lead">1冊の本から「同じ作者」「同じ雑誌」「同じ年」「似た要素」の糸をたどって、次の本へ旅する道具です。読みたい本が決まっていない時に。</p>
+<p class="sec-lead">真ん中に1冊置くと、つながりのある漫画がまわりに集まります。作者・雑誌・年・ジャンル・要素をたどって、次の本へ進む道具です。読みたい本が決まっていない時に。</p>
 
 <div class="step">
 <h3><span class="num">1</span>ひらく</h3>
 <p>この赤い針のマークが入口です。作品ページから開くと、その本が真ん中に来ます。</p>
 <div class="ways">
-  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>上の「羅針盤」</div>
-  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>作品ページの<br>赤いボタン</div>
-  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>≡メニュー</div>
+  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>上の<br>「羅針盤」</div>
+  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>作品ページの<br>赤い枠</div>
+  <div class="way"><span class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><br>トップページ</div>
 </div>
+<p class="cap">題名で検索した結果の下と、≡メニューからも開けます。</p>
 </div>
 
 <div class="step">
 <h3><span class="num">2</span>画面の見かた</h3>
-<div class="shot"><img src="/guide/main.jpg?v=20261109" width="640" height="1340" loading="lazy" decoding="async" alt="羅針盤の画面"><div class="mark" style="left:39.3%;top:40.7%;width:21.4%;height:14.2%"><b>1</b></div><div class="mark" style="left:43.7%;top:23.0%;width:12.6%;height:8.4%"><b>2</b></div><div class="mark" style="left:0.0%;top:4.9%;width:100.0%;height:6.2%"><b>3</b></div><div class="mark" style="left:0.0%;top:0.0%;width:100.0%;height:4.9%"><b>4</b></div><div class="mark" style="left:0.5%;top:88.1%;width:99.1%;height:11.7%"><b>5</b></div></div>
-<p class="cap">① いまの本 ② 周りの本(=糸の入口) ③ 旅路(たどった本) ④ 糸の色の切り替え ⑤ いま選んでいる本の紹介</p>
+<div class="shot"><img src="/guide/main.jpg?v=20261225" width="640" height="1090" loading="lazy" decoding="async" alt="羅針盤の画面"><div class="mark" style="left:38.4%;top:30.5%;width:23.3%;height:18.9%"><b>1</b></div><div class="mark" style="left:69.2%;top:8.4%;width:28.9%;height:15.5%"><b>2</b></div><div class="mark u" style="left:11.3%;top:0.6%;width:34.1%;height:6.8%"><b>3</b></div><div class="mark e" style="left:1.5%;top:71.8%;width:36.0%;height:7.4%"><b>4</b></div><div class="mark e" style="left:1.0%;top:79.0%;width:97.9%;height:20.4%"><b>5</b></div></div>
+<p class="cap">① 真ん中の本 ② まわりの束(つながりのある本が重なっています。札は、つながりの種類・冊数・名前) ③ 旅路(たどってきた本) ④ 針にまかせる ⑤ 真ん中の本がどんな話か</p>
 <div class="legend">
-  <div><i style="background:var(--c-author)"></i>作者が同じ</div>
+  <div><i style="background:var(--c-author)"></i>同じ作者</div>
   <div><i style="background:var(--c-mag)"></i>同じ雑誌</div>
   <div><i style="background:var(--c-year)"></i>同じ年に開始</div>
-  <div><i style="background:var(--c-theme)"></i>要素(料理・成長…)</div>
   <div><i style="background:var(--c-genre)"></i>ジャンル</div>
-  <div><i style="background:var(--accent)"></i>よく似たジャンル</div>
-  <div><i style="background:var(--c-simel)"></i>似た要素</div>
+  <div><i style="background:var(--c-theme)"></i>要素(料理・成長…)</div>
+  <div><i style="background:var(--accent)"></i>ジャンルが近い</div>
+  <div><i style="background:var(--c-simel)"></i>要素が近い</div>
 </div>
 </div>
 
 <div class="step">
-<h3><span class="num">3</span>真ん中を押すと、その本の紹介</h3>
-<p>真ん中の本を押すと、その本の紹介が<b>漫画の1ページ(コマ割り)</b>になって重なります。題名・作者・キャッチ・巻数・ジャンル・要素がひと目でわかります。</p>
+<h3><span class="num">3</span>束を押すと、本が広がる</h3>
+<p>気になる束を押すと、その仲間の本がまわりに広がります。多い時は何回かに分けて出るので、「次の◯冊」を押すか、真ん中の輪を指で回すと、別の本に替わります。</p>
+<div class="shot"><img src="/guide/c3.jpg?v=20261225" width="640" height="1090" loading="lazy" decoding="async" alt="束を広げたところ"><div class="mark e" style="left:1.5%;top:69.6%;width:22.3%;height:7.4%"><b>1</b></div><div class="mark" style="left:23.4%;top:69.6%;width:15.4%;height:7.4%"><b>2</b></div><div class="mark" style="left:38.2%;top:69.6%;width:19.1%;height:7.4%"><b>3</b></div><div class="mark" style="left:71.9%;top:69.6%;width:26.5%;height:7.4%"><b>4</b></div><div class="mark" style="left:41.9%;top:45.8%;width:16.2%;height:4.8%"><b>5</b></div></div>
+<p class="cap">① 閉じる(束にもどる) ② 絞る ③ 年の順(始まった年の古い順にならべる) ④ 次の本を出す ⑤ いま何回目か</p>
+</div>
+
+<div class="step">
+<h3><span class="num">4</span>1冊選んで、もう1回で進む</h3>
+<p>広がった本を1回押すと、大きくなって、下に話の中身が出ます。気になったら「この本を真ん中に」(その本をもう1回押しても同じ)。その本が真ん中に来て、新しい束が集まります。</p>
+<div class="shot"><img src="/guide/c8.jpg?v=20261225" width="640" height="1090" loading="lazy" decoding="async" alt="本を選んだところ"><div class="mark" style="left:27.2%;top:14.0%;width:26.8%;height:21.7%"><b>1</b></div><div class="mark e" style="left:1.5%;top:68.7%;width:39.7%;height:7.4%"><b>2</b></div><div class="mark e" style="left:2.6%;top:84.4%;width:94.9%;height:3.8%"><b>3</b></div></div>
+<p class="cap">① 選んだ本 ② 押すと、この本が真ん中に来る ③ 真ん中の本と同じところ</p>
+<div class="stage c-anim"><span class="anim-label">ANIMATION</span>
+  <div class="c-path"><i style="background:linear-gradient(135deg,#e85d3b,#f6d34a)"></i><i class="p2" style="background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></i><span class="dots">…</span></div>
+  <div class="ring">
+    <div class="thr" style="width:120px;transform:rotate(-90deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(-30deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(30deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(90deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(150deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(210deg);background:var(--c-author)"></div>
+    <div class="bk" style="top:calc(48% - 120px);background:linear-gradient(135deg,#d64,#fb5)"></div>
+    <div class="bk" style="left:calc(50% + 104px);top:calc(48% - 60px);background:linear-gradient(135deg,#2a8,#9e6)"></div>
+    <div class="bk" style="left:calc(50% + 104px);top:calc(48% + 60px);background:linear-gradient(135deg,#c73,#fc8)"></div>
+    <div class="bk" style="top:calc(48% + 120px);background:linear-gradient(135deg,#63c,#c9f)"></div>
+    <div class="bk" style="left:calc(50% - 104px);top:calc(48% + 60px);background:linear-gradient(135deg,#27c,#8cf)"></div>
+  </div>
+  <!-- 押される本(左上=作者) -->
+  <div class="bk target" style="left:calc(50% - 104px);top:calc(48% - 60px);--tx:104px;--ty:60px;background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></div>
+  <div class="dl"></div>
+  <div class="dl"></div>
+  <div class="dl"></div>
+  <div class="bk center" style="background:linear-gradient(135deg,#e85d3b,#f6d34a)"></div>
+  <div class="c-hand" style="left:calc(50% - 119px);top:calc(48% - 75px)"></div>
+  <div class="ring2">
+    <div class="thr" style="width:120px;transform:rotate(-60deg);background:var(--c-author)"></div>
+    <div class="thr" style="width:120px;transform:rotate(0deg);background:var(--c-mag)"></div>
+    <div class="thr" style="width:120px;transform:rotate(60deg);background:var(--c-year)"></div>
+    <div class="thr" style="width:120px;transform:rotate(120deg);background:var(--c-theme)"></div>
+    <div class="thr" style="width:120px;transform:rotate(180deg);background:var(--c-genre)"></div>
+    <div class="bk" style="left:calc(50% + 60px);top:calc(48% - 104px);background:linear-gradient(135deg,#a33,#f77)"></div>
+    <div class="bk" style="left:calc(50% + 120px);background:linear-gradient(135deg,#2a8,#9e6)"></div>
+    <div class="bk" style="left:calc(50% + 60px);top:calc(48% + 104px);background:linear-gradient(135deg,#63c,#c9f)"></div>
+    <div class="bk" style="left:calc(50% - 60px);top:calc(48% + 104px);background:linear-gradient(135deg,#27c,#8cf)"></div>
+    <div class="bk" style="left:calc(50% - 120px);background:linear-gradient(135deg,#c73,#fc8)"></div>
+  </div>
+  <div class="c-sheet"><b>○○○○</b><br><span style="color:#aaa">どんな話かがここに出ます</span><br><span class="go">この本を真ん中に →</span></div>
+  <div class="c-step"><span class="s1">① 広げた本を1回押す</span><span class="s3">③ 真ん中に来て、新しい束が集まる</span></div>
+</div>
+<p class="cap">進むたびに、上の旅路に本が1冊ずつ増えていきます。</p>
+</div>
+
+<div class="step">
+<h3><span class="num">5</span>迷ったら「針にまかせる」</h3>
+<p>赤い「針にまかせる」を押すと、針がくるくる回って束を1つ選び、その中の1冊まで見せてくれます。自分で選びたい時は、束の上を指でなぞってください。針が指についてきて、下に束の中身が見えます。指を離すと、その束が広がります。</p>
+<div class="tip">パソコンでは、束にマウスを乗せると中身が見えます。矢印キーとEnterでも動かせます。</div>
+</div>
+
+<div class="step">
+<h3><span class="num">6</span>真ん中を押すと、その本の紹介</h3>
+<p>束がならんでいる時に真ん中の本を押すと、その本の紹介が<b>漫画の1ページ(コマ割り)</b>になって重なります。題名・作者・紹介文・巻数・ジャンル・要素がひと目でわかります。</p>
 <div class="stage k-anim"><span class="anim-label">ANIMATION</span>
   <div class="k-path"><i style="background-image:url(https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9681/9784063259681.jpg?_ex=120x120)"></i><span style="color:#888;font-size:11px">旅路</span></div>
   <div class="k-ring">
@@ -123,6 +182,9 @@ export const GUIDE_BODY = `
     <div class="bk" style="top:calc(48% + 120px);background:linear-gradient(135deg,#63c,#c9f)"></div>
     <div class="bk" style="left:calc(50% - 104px);top:calc(48% + 60px);background:linear-gradient(135deg,#27c,#8cf)"></div>
     <div class="bk" style="left:calc(50% - 104px);top:calc(48% - 60px);background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></div>
+    <div class="dl"></div>
+    <div class="dl"></div>
+    <div class="dl"></div>
     <div class="bk k-center" style="background-image:url(https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9681/9784063259681.jpg?_ex=200x200)"></div>
   </div>
   <div class="k-hand"></div>
@@ -137,97 +199,39 @@ export const GUIDE_BODY = `
       <div class="ck-btns"><span class="dt">詳細 ›</span><span class="kd">Kindle</span><span class="az">Amazon</span><span class="cl">閉じる</span></div>
     </div>
   </div></div>
-  <div class="k-step"><span class="s1">① 真ん中の本を押す</span><span class="s2">② その本の紹介がコマ割りで出る</span><span class="s3">③「閉じる」か外を押すと輪にもどる</span></div>
+  <div class="k-step"><span class="s1">① 真ん中の本を押す</span><span class="s2">② その本の紹介がコマ割りで出る</span><span class="s3">③「閉じる」か外を押すと束にもどる</span></div>
 </div>
 <p class="cap">「詳細 ›」で作品ページへ。Kindle・Amazon で本を探せます。</p>
-<div class="tip">周りの本を選んでいる時に真ん中を押すと、紹介は出ずに選択が外れます。</div>
 </div>
 
 <div class="step">
-<h3><span class="num">4</span>糸を広げる</h3>
-<p>周りの本は「糸の入口」です。下の文字が糸の種類と名前、数字はその糸でつながる本の数。<b>作者・雑誌・年・似たジャンル・似た要素</b>の入口は、1回押すとその糸の本がまわりに一気に広がります。</p>
-<div class="shot"><img src="/guide/c3.jpg" width="640" height="982" loading="lazy" decoding="async" alt="糸を広げたところ"><div class="mark" style="left:1.9%;top:16.1%;width:13.2%;height:4.2%"><b>1</b></div><div class="mark" style="left:16.0%;top:16.1%;width:12.8%;height:4.2%"><b>2</b></div><div class="mark" style="left:29.7%;top:16.1%;width:17.0%;height:4.2%"><b>3</b></div><div class="mark" style="left:47.7%;top:16.1%;width:16.6%;height:4.2%"><b>4</b></div><div class="mark" style="left:65.2%;top:16.1%;width:10.6%;height:4.2%"><b>5</b></div></div>
-<p class="cap">広げた後の道具: ① ✕ 閉じる(輪にもどる) ② 年表(古い順にならべ直す) ③ ⚗ さらに絞る ④ 次を見る(続きの本) ⑤ ◎ 回(本が多い時は何回かに分けて見せる。押すと好きな回へ)</p>
+<h3><span class="num">7</span>「絞る」と「ほかの入口」</h3>
+<p>広がった本が多すぎる時は「絞る」。真ん中の本が持っているジャンルと要素の札が出るので、押すたびに本がしぼられます。いくつでも重ねられます。</p>
+<div class="shot"><img src="/guide/c5.jpg?v=20261225" width="640" height="443" loading="lazy" decoding="async" alt="絞るところ"><div class="mark e" style="left:2.6%;top:31.8%;width:20.4%;height:17.8%"><b>1</b></div><div class="mark e" style="left:2.6%;top:77.0%;width:19.1%;height:17.8%"><b>2</b></div><div class="mark u" style="left:78.3%;top:4.7%;width:19.1%;height:17.0%"><b>3</b></div></div>
+<p class="cap">① ジャンルの札 ② 要素の札(数字は、重ねた時に残る冊数) ③ 押すと本にもどる</p>
+<p>真下の「ほかの入口」には、輪に入りきらなかったジャンルや要素などがまとまっています。押すと、その束が広がります。</p>
+<div class="shot"><img src="/guide/c6.jpg?v=20261225" width="640" height="560" loading="lazy" decoding="async" alt="ほかの入口"><div class="mark e" style="left:2.6%;top:25.1%;width:94.9%;height:49.9%"><b>1</b></div><div class="mark e" style="left:2.6%;top:76.7%;width:94.9%;height:19.2%"><b>2</b></div></div>
+<p class="cap">① 残りのジャンルと要素 ② ジャンルを組み替える</p>
 </div>
 
 <div class="step">
-<h3><span class="num">5</span>1冊選んで、もう1回で進む</h3>
-<p>広がった本を1回押すと、下に紹介が出ます。気になったらもう1回押す(または「〈糸〉の糸で進む →」)と、その本が真ん中に来て、新しい糸が広がります。</p>
-<div class="shot"><img src="/guide/c8.jpg" width="640" height="1206" loading="lazy" decoding="async" alt="本を選んだところ"><div class="mark" style="left:32.1%;top:24.9%;width:36.3%;height:27.0%"><b>1</b></div><div class="mark" style="left:15.6%;top:96.0%;width:37.4%;height:3.1%"><b>2</b></div></div>
-<p class="cap">① 選んだ本が大きくなる ② ここを押しても進める</p>
-<div class="stage c-anim"><span class="anim-label">ANIMATION</span>
-  <div class="c-path"><i style="background:linear-gradient(135deg,#e85d3b,#f6d34a)"></i><i class="p2" style="background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></i><span class="dots">…</span></div>
-  <div class="ring">
-    <div class="thr" style="width:120px;transform:rotate(-90deg);background:var(--accent)"></div>
-    <div class="thr" style="width:120px;transform:rotate(-30deg);background:var(--c-mag)"></div>
-    <div class="thr" style="width:120px;transform:rotate(30deg);background:var(--c-genre)"></div>
-    <div class="thr" style="width:120px;transform:rotate(90deg);background:var(--c-year)"></div>
-    <div class="thr" style="width:120px;transform:rotate(150deg);background:var(--c-theme)"></div>
-    <div class="thr" style="width:120px;transform:rotate(210deg);background:var(--c-author)"></div>
-    <div class="bk" style="top:calc(48% - 120px);background:linear-gradient(135deg,#d64,#fb5)"></div>
-    <div class="bk" style="left:calc(50% + 104px);top:calc(48% - 60px);background:linear-gradient(135deg,#2a8,#9e6)"></div>
-    <div class="bk" style="left:calc(50% + 104px);top:calc(48% + 60px);background:linear-gradient(135deg,#c73,#fc8)"></div>
-    <div class="bk" style="top:calc(48% + 120px);background:linear-gradient(135deg,#63c,#c9f)"></div>
-    <div class="bk" style="left:calc(50% - 104px);top:calc(48% + 60px);background:linear-gradient(135deg,#27c,#8cf)"></div>
-  </div>
-  <!-- 押される本(左上=作者) -->
-  <div class="bk target" style="left:calc(50% - 104px);top:calc(48% - 60px);--tx:104px;--ty:60px;background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></div>
-  <div class="bk center" style="background:linear-gradient(135deg,#e85d3b,#f6d34a)"></div>
-  <div class="c-hand" style="left:calc(50% - 119px);top:calc(48% - 75px)"></div>
-  <div class="ring2">
-    <div class="thr" style="width:120px;transform:rotate(-60deg);background:var(--c-author)"></div>
-    <div class="thr" style="width:120px;transform:rotate(0deg);background:var(--c-mag)"></div>
-    <div class="thr" style="width:120px;transform:rotate(60deg);background:var(--c-year)"></div>
-    <div class="thr" style="width:120px;transform:rotate(120deg);background:var(--c-theme)"></div>
-    <div class="thr" style="width:120px;transform:rotate(180deg);background:var(--c-genre)"></div>
-    <div class="bk" style="left:calc(50% + 60px);top:calc(48% - 104px);background:linear-gradient(135deg,#a33,#f77)"></div>
-    <div class="bk" style="left:calc(50% + 120px);background:linear-gradient(135deg,#2a8,#9e6)"></div>
-    <div class="bk" style="left:calc(50% + 60px);top:calc(48% + 104px);background:linear-gradient(135deg,#63c,#c9f)"></div>
-    <div class="bk" style="left:calc(50% - 60px);top:calc(48% + 104px);background:linear-gradient(135deg,#27c,#8cf)"></div>
-    <div class="bk" style="left:calc(50% - 120px);background:linear-gradient(135deg,#c73,#fc8)"></div>
-  </div>
-  <div class="c-sheet"><b>○○○○(同じ作者の別の本)</b><br><span style="color:#aaa">紹介文がここに出ます</span><br><span class="go">〈作者〉の糸で進む →</span></div>
-  <div class="c-step"><span class="s1">① 広げた本を1回押す</span><span class="s3">③ 真ん中に来て、新しい糸が広がる</span></div>
-</div>
-<p class="cap">進むたびに、左上の旅路に本が1冊ずつ増えていきます。</p>
+<h3><span class="num">8</span>ジャンルを組み替える</h3>
+<p>真ん中の本のジャンルを<b>外したり足したり</b>して、似た本を探せます。たとえば「ギャグ」を外せば、笑いより音楽ドラマ寄りの、のだめに似た本が出ます。</p>
+<div class="shot"><img src="/guide/c7.jpg?v=20261225" width="640" height="773" loading="lazy" decoding="async" alt="ジャンルを組み替える"><div class="mark e" style="left:2.6%;top:18.1%;width:94.9%;height:20.2%"><b>1</b></div><div class="mark e" style="left:2.6%;top:44.0%;width:94.9%;height:44.3%"><b>2</b></div><div class="mark e" style="left:1.0%;top:88.5%;width:97.9%;height:10.6%"><b>3</b></div></div>
+<p class="cap">① この本のジャンル(押すと外れる) ② 足すジャンル ③ 押すと広がる(数字は当てはまる冊数)</p>
 </div>
 
 <div class="step">
-<h3><span class="num">6</span>ジャンル・要素は「重ねて」広げる</h3>
-<p><b>ジャンル</b>(橙)と<b>要素</b>(青)の入口だけは、押してもすぐには広がりません。押すと「選んだ」状態で光り、ほかのジャンル・要素を押すと条件が<b>重なり</b>ます。数字は重ねた時に残る本の数(→41)。真ん中の下に出るボタンで広げます。</p>
-<div class="shot"><img src="/guide/c2.jpg?v=20261109" width="640" height="744" loading="lazy" decoding="async" alt="ジャンルと要素を重ねたところ"><div class="mark" style="left:63.1%;top:10.5%;width:12.6%;height:15.2%"><b>1</b></div><div class="mark" style="left:12.3%;top:51.8%;width:12.6%;height:15.2%"><b>2</b></div><div class="mark" style="left:39.3%;top:62.8%;width:21.5%;height:8.6%"><b>3</b></div></div>
-<p class="cap">のだめカンタービレから ① ジャンル「音楽」 ② 要素「成長」を押して重ねたところ。③「成長 × 音楽 41冊を広げる」で、音楽ものの成長の話だけが広がる。選んだ入口をもう一度押しても広がります。</p>
-<div class="tip">重ねるほど「この本のどこが好きか」に近い本になります。0冊になる入口は押せなくなります。</div>
-</div>
-
-<div class="step">
-<h3><span class="num">7</span>広げた後に「さらに絞る」</h3>
-<p>広げた本が多すぎる時は、上の「⚗ さらに絞る」。いま広げている本を、真ん中の本が持っているジャンル・要素でもう一段しぼれます。</p>
-<div class="shot"><img src="/guide/c5.jpg?v=20261109" width="640" height="305" loading="lazy" decoding="async" alt="さらに絞る"><div class="mark" style="left:2.3%;top:28.0%;width:16.0%;height:11.4%"><b>1</b></div><div class="mark" style="left:2.3%;top:50.9%;width:21.1%;height:11.4%"><b>2</b></div></div>
-<p class="cap">41冊から ① ジャンル「恋愛」なら22冊 ② 要素「ミュージカル」なら8冊。札を選んで下のボタンで絞る(何も選ばずに押すと絞りを外す)</p>
-</div>
-
-<div class="step">
-<h3><span class="num">8</span>「ほか ▸」と、ジャンルの組み替え</h3>
-<p>輪に入りきらなかった要素・ジャンルは、下の「要素 ほか・ジャンル ほか ▸」にまとまっています。ここでも押して重ねられます。</p>
-<div class="shot"><img src="/guide/c6.jpg?v=20261109" width="640" height="366" loading="lazy" decoding="async" alt="ほかの糸の一覧"><div class="mark" style="left:2.3%;top:13.8%;width:95.3%;height:82.4%"><b>1</b></div><div class="mark" style="left:71.8%;top:57.0%;width:25.9%;height:6.7%"><b>2</b></div></div>
-<p class="cap">① 輪に出ていない要素とジャンル(押して重ねる) ② ジャンルを組み替える</p>
-<p>「⇄ ジャンルを組み替える」は、真ん中の本のジャンルを<b>外したり足したり</b>して似た本を探す道具です。たとえば「ギャグ」を外せば、笑いより音楽ドラマ寄りののだめに似た本が出ます。</p>
-<div class="shot"><img src="/guide/c7.jpg" width="640" height="432" loading="lazy" decoding="async" alt="ジャンルを組み替える"><div class="mark" style="left:2.3%;top:19.8%;width:95.3%;height:8.0%"><b>1</b></div><div class="mark" style="left:2.3%;top:35.9%;width:95.3%;height:47.1%"><b>2</b></div></div>
-<p class="cap">① この本のジャンル(押すと外す) ② 足してみるジャンル(＋を押すと足す)</p>
-</div>
-
-<div class="step">
-<h3><span class="num">9</span>戻る・送る</h3>
-<p>左上の<b>旅路</b>の小さな本を押すと、その本まで戻れます。何もないところを押すと、ひとつ前の状態に戻ります。気に入った本は下の「詳細」で作品ページへ。</p>
-<div class="tip">右上の「共有」で、<b>たどってきた旅路ごと</b>友だちに送れます。受け取った人の画面にも同じ旅路がならび、最後の本から続きを旅できます。</div>
+<h3><span class="num">9</span>戻る・しまう・送る</h3>
+<p>左上の「‹」か、何もないところを押すと、1つ前に戻ります。上の<b>旅路</b>の本を押すと、その本まで戻れます。気に入った本は「詳細」で作品ページへ。「しまう」を押すと本棚に入ります。</p>
+<div class="tip">右上の<b>送るマーク</b>で、<b>たどってきた旅路ごと</b>友だちに送れます。受け取った人の画面にも同じ旅路がならび、最後の本から続きを旅できます。</div>
 </div>
 
 <dl class="faq">
-<dt>周りの本が毎回ちがうのは?</dt><dd>近い本ほど出やすい「くじ」で選んでいるからです。人気順ではありません。開き直すと別の出会いがあります。</dd>
-<dt>「ジャンル」と「似たジャンル」のちがいは?</dt><dd>ジャンル(橙)は「音楽」など1つのジャンルを持つ本。似たジャンル(黄)は、ジャンルの組み合わせ全体がこの本と近い本です(近さで「よく似た」「似た」「やや似た」と表示が変わります)。</dd>
-<dt>「要素」と「似た要素」のちがいは?</dt><dd>要素(青)は「成長」など1つの特徴を持つ本。似た要素(水色)は、要素をいくつも共有している本です。</dd>
-<dt>糸を1色だけにしたい</dt><dd>いちばん上の色の札(作者・同じ雑誌…)を押すと、その糸を消したり戻したりできます。</dd>
+<dt>まわりの本が毎回ちがうのは?</dt><dd>近い本ほど出やすい「くじ」で選んでいるからです。人気の順ではありません。開き直すと別の出会いがあります。</dd>
+<dt>「近い154冊」の「近い」とは?</dt><dd>同じ雑誌や同じ年の本は何百冊もあるので、その中から真ん中の本とジャンルや要素が近い本だけを出しています。その冊数です。</dd>
+<dt>「ジャンル」と「ジャンルが近い」のちがいは?</dt><dd>ジャンル(橙)は「音楽」など1つのジャンルを持つ本。ジャンルが近い(黄緑)は、ジャンルの組み合わせ全体がこの本と近い本です。「要素」(青)と「要素が近い」(水色)も同じです。</dd>
+<dt>好きな本から始めたい</dt><dd>右上の虫めがねを押すと、題名か作者で選べます。</dd>
 </dl>
 <a class="cta cp" href="/compass">羅針盤をひらく ›</a>
 </section>

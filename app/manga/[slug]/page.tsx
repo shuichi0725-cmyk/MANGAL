@@ -571,7 +571,7 @@ export default async function MangaDetailPage({
         related={
           <div>
             {related.length > 0 && <RelatedWorks items={related} magazine={magazine?.name} />}
-            <CompassLink slug={manga.slug} title={manga.title} />
+            <CompassLink slug={manga.slug} title="羅針盤で、この漫画のまわりを見る" note="作者・雑誌・年・ジャンルのつながりから探す" />
           </div>
         }
         // ★同じジャンル条件で検索(2026-09-23 ユーザ要望): 作品のジャンルを全部押した状態(既定AND)で /browse を開く。

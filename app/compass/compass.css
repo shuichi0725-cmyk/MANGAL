@@ -1,1405 +1,272 @@
-/* ★魔法の書架 = 旅路つき羅針盤(/compass・2026-10-03 本番化。旧 /lab/magic-shelf)。
-   この頁専用のCSS。 Tailwind の新しいクラスは足さない(本番の共通CSSを1バイトも変えない)。
-   サイトの器(ヘッダー・ナビ)の上に全画面で重ねる。 寸法は試作(360px基準)どおり。 */
+/* ★羅針盤(/compass)。 この頁だけのCSS = Tailwind の新しいクラスは足さない(共通CSSを変えない)。
+ * 2026-12-25 見直し案の採用で作り直し。 部品(束と方位盤は door.css): .tr 上の帯(旅路) / .st 舞台(.wd の中に .sv 糸と方位盤・.n 本と束) / .tb 道具の列 / .sh 下の札 / .ls 一覧。
+ * スマホ = 縦に3段(旅路・舞台・札) / 横向きのスマホ(.side) = 左に舞台、右に札 / PC の横長(.wide) = 左に舞台、右に札と一覧。 */
 
-.cp-root {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  /* ★clip = はみ出しは切るが「中身を動かせる箱」にしない(2026-10-06 ユーザ「スマホで拡大した時に動かせない」)。
-     hidden だと箱がスクロール容器になり、overscroll-behavior と合わせて指の動きがここで止まり、拡大画面の移動に渡らない */
-  overflow: hidden;
-  overflow: clip;
-  background: #07090d;
-  color: #e6ecf0;
-  font-size: 12px;
-  line-height: 1.45;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.cp-root button {
-  font: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
+/* ===== 1. 土台 = サイトの見出しの上に全画面で重ねる ===== */
+.cp-root { position: fixed; inset: 0; z-index: 1000; background: #0b0b0b; color: #f2f2ec; font-size: 15px; line-height: 1.6; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  /* ★clip = はみ出しは切るが「中身を動かせる箱」にしない(2026-10-06 ユーザ「スマホで拡大した時に動かせない」) */
+  overflow: hidden; overflow: clip; }
+.cp { --kc: #f2f2ec; --red: #ff5a5a; --mut: #b9bab3; --ln: #ffffff24; --go: cubic-bezier(.2, .8, .2, 1); --min: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  position: relative; display: grid; grid-template-rows: 50px minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 100%; overflow: hidden; overflow: clip; user-select: none; -webkit-user-select: none; }
+.cp button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cp button:disabled { opacity: .45; cursor: default; }
+.cp a { color: inherit; }
+.cp :is(button, a, input):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* 背が低くて幅も無い画面 = 縦に動かせるようにする */
+@media (max-height: 519px) { .cp-root { overflow-y: auto; } .cp { height: auto; min-height: 520px; grid-template-rows: 50px 338px auto; } }
 
-/* ── 背景: 書影の網点 ── */
-.cp-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.cp-bg canvas {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  filter: brightness(0.82) saturate(1.25);
-}
-.cp-vig {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 48%, #0000 0%, #0000 25%, #000b 100%);
-}
-.cp-flash {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.45s;
-}
-.cp-flash.on {
-  opacity: 1;
-  transition: none;
-}
-.cp-toast {
-  position: absolute;
-  left: 50%;
-  top: 108px;
-  z-index: 7;
-  transform: translateX(-50%);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #0b0e14;
-  background: #e6ecf0e6;
-  border-radius: 12px;
-  padding: 2px 10px;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.cp-toast.on {
-  opacity: 1;
-}
+/* ===== 2. 旅路 ===== */
+.cp .tr { position: relative; z-index: 8; display: flex; align-items: center; gap: 2px; padding: 0 4px; background: #0d0d0d; border-bottom: 1px solid var(--ln); }
+.cp .tr > button { flex: none; display: grid; place-items: center; width: 42px; height: 44px; }
+.cp .tr svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cp .hl { display: none; }
+.cp .path { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.cp .path::-webkit-scrollbar { display: none; }
+.cp .path h1 { font-size: 15px; font-weight: 900; white-space: nowrap; }
+.cp .path small { margin-left: 10px; font-size: 12px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp .path span { flex: none; display: flex; align-items: center; }
+.cp .path button { width: 29px; height: 41px; border-radius: 2px; overflow: hidden; background: #222; }
+.cp .path button img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); }
+.cp .path button.on { margin: 0 3px; box-shadow: 0 0 0 2px #fff; cursor: default; animation: cp-pop .5s var(--go) .3s backwards; }
+.cp .path button.on img { filter: none; }
+.cp .path i { width: 13px; height: 2.5px; margin: 0 1.5px; border-radius: 2px; }
+@keyframes cp-pop { from { opacity: 0; transform: translateY(14px) scale(1.4); } }
 
-/* ── 1. 糸の色チップ列 ── */
-.cp-top {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 44px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-  background: #070a0ecc;
-  border-bottom: 1px solid #ffffff14;
-  box-sizing: border-box;
-}
-.cp-exit {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #ffffff30;
-  border-radius: 50%;
-  color: #e6ecf0;
-  font-size: 12px;
-  text-decoration: none;
-  margin-right: 2px;
-}
-.cp-chip {
-  flex: none;
-  font-size: 10.5px;
-  border: 1px solid var(--c);
-  color: var(--c);
-  background: transparent;
-  border-radius: 12px;
-  padding: 1px 8px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.cp-chip.on {
-  background: var(--c);
-  color: #0b0e14;
-  font-weight: 700;
-}
-.cp-chip:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-/* 右上の「?」(使い方)と共有を並べる箱。 ★案D: 旅路の段(top 44・高さ56)の右端に重ねる */
-.cp-tr {
-  position: absolute;
-  top: 58px;
-  right: 10px;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.cp-help {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #ffffff30;
-  border-radius: 50%;
-  color: #e6ecf0;
-  background: #070a0ecc;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.cp-save {
-  flex: none;
-  font-size: 10.5px;
-  border: 1px solid #ffffff30;
-  border-radius: 12px;
-  padding: 5px 10px;
-  color: #e6ecf0;
-  background: #070a0ecc;
-  cursor: pointer;
-  /* 共有(2026-11-03): 共有の印+文字 */
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.cp-save svg {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-.cp-save:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
+/* ===== 3. 舞台 =====
+ * ★pinch-zoom = 1本の指は「なぞる」に使い、2本の指の拡大はブラウザに任せる */
+.cp .st { position: relative; min-height: 0; overflow: hidden; touch-action: pinch-zoom; }
+.cp .st > canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cp .hit { position: absolute; inset: 0; }
+.cp .st::after { content: ""; position: absolute; inset: auto 0 0; height: 76px; background: linear-gradient(#0d0d0d00, #0d0d0dd9); pointer-events: none; }
+.cp .wd { position: absolute; z-index: 1; inset: 0; transform-origin: 0 0; transition: transform .6s var(--go); }
+@media (max-height: 519px) { .cp :is(.st, .n) { touch-action: pan-y pinch-zoom; } }
 
-/* ── 2. 旅路 ── */
-.cp-hist {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 44px;
-  height: 56px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  background: #070a0e99;
-  border-bottom: 1px solid #ffffff14;
-  scroll-behavior: smooth;
-  box-sizing: border-box;
-}
-.cp-hist::-webkit-scrollbar {
-  display: none;
-}
-.cp-hstep {
-  flex: none;
-  display: flex;
-  align-items: center;
-}
-.cp-hist button {
-  flex: none;
-  border: 0;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-}
-.cp-hist img,
-.cp-hist .cp-noimg {
-  width: 28px;
-  height: 39px;
-  border-radius: 2px;
-  object-fit: cover;
-  display: block;
-}
-.cp-hist .now img {
-  outline: 2px solid #fff;
-  outline-offset: 1px;
-}
-.cp-hs {
-  flex: none;
-  width: 26px;
-  height: 3px;
-  border-radius: 2px;
-  margin: 0 3px;
-}
-.cp-hs-q {
-  background: repeating-linear-gradient(90deg, #ffffff55 0 4px, transparent 4px 8px);
-}
-.cp-q {
-  flex: none;
-  width: 28px;
-  height: 39px;
-  box-sizing: border-box;
-  border: 1px dashed #ffffff55;
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff88;
-}
-.cp-noimg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #2a3038;
-  border-radius: 3px;
-}
+/* 糸(暗い縁 .un と、色の線 .th) */
+.cp .sv { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cp .sv :is(.un, .th) { fill: none; stroke-dasharray: 1; animation: cp-grow .7s var(--go) var(--w) backwards; }
+.cp .un { stroke: #0b0b0b; stroke-width: 6; opacity: .75; }
+.cp .th { stroke: var(--k); stroke-width: 2.6; stroke-linecap: round; opacity: .95; transition: opacity .3s, stroke-width .3s; }
+.cp .th.on { stroke-width: 4.4; opacity: 1; }
+.cp .th.off { opacity: .2; }
+.cp .th.bk { stroke-width: 1.8; opacity: .6; }
+@keyframes cp-grow { from { stroke-dashoffset: 1; } }
+/* 本と束。 出てくる = --fr(場所)から --w(ms)おくれて / 消える = .out(Stage.tsx の LEAVE_MS と揃える) */
+.cp .n { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; text-align: center; touch-action: pinch-zoom; transition: transform .62s var(--go), width .62s var(--go), opacity .32s, filter .3s; animation: cp-in .62s var(--go) var(--w) backwards; }
+.cp .n.out { opacity: 0; pointer-events: none; transition-duration: .42s; }
+@keyframes cp-in { from { transform: var(--fr); opacity: 0; } }
+.cp .cv { display: block; width: 100%; aspect-ratio: 1 / 1.42; border-radius: 2px; overflow: hidden; background: #fff; box-shadow: 0 5px 14px #000c; transition: box-shadow .2s; }
+.cp .cv img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+/* 書影の無い本 = 題名を刷った布張り */
+.cp .cv > i { display: grid; place-items: center; height: 100%; padding: 6px; background: repeating-linear-gradient(90deg, #ffffff0a 0 1px, #0000 1px 3px), #3a4450; color: #fff; font-size: 11px; font-weight: 800; font-style: normal; line-height: 1.35; overflow: hidden; overflow-wrap: anywhere; }
+.cp .tt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px -7px 0; font-size: 11px; font-weight: 700; line-height: 1.28; color: #fff; word-break: auto-phrase; text-wrap: balance; text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 7px #000; }
+.cp .yr { display: none; }
+.cp .byyear .bk:not(.ctr) .yr { display: block; margin: 0 -6px 2px; font-size: 12px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 0 4px #000, 0 0 7px #000; }
+.cp .bk.ctr { z-index: 3; }
+.cp .bk.ctr .tt { display: none; }
+.cp .bk.ctr .cv { box-shadow: 0 0 0 2px #fff, 0 6px 26px #000; }
+.cp .bk.dim { opacity: .34; filter: saturate(.5); }
+.cp .bk.ctr.dim { opacity: 1; filter: brightness(.5); }
+.cp .bk.hv { z-index: 5; }
+.cp .bk.hv .cv { box-shadow: 0 0 0 2.5px var(--kc), 0 8px 24px #000; }
+.cp .bk.pk { z-index: 6; }
+.cp .bk.pk .cv { box-shadow: 0 0 0 3px var(--kc), 0 12px 36px #000; }
+.cp .bk.pk .tt { visibility: hidden; }
+/* 何回目か(輪の下の縁) */
+.cp .rd { position: absolute; z-index: 4; transform: translate(-50%, -50%); padding: 1px 9px 2px; border: 1px solid #f2f2ec66; border-radius: 99px; background: #0d0d0d; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.cp .wd.z .rd { display: none; }
 
-/* ── 3. 羅針盤 ── */
-.cp-stage {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100px;
-  bottom: 96px;
-  z-index: 2;
-}
-/* 選んだ本へ寄っている間は、拡大した本・糸が上の段や画面の外へはみ出さない(案D) */
-.cp-stage.zoom {
-  overflow: hidden;
-}
-/* 寄っている間は「浮く」量も揃える(小さい本だけ 1.12 倍だと寄った後の大きさが 6% ずれる) */
-.cp-stage.zoom .cp-nd.pick img {
-  transform: translateY(-2px) scale(1.04);
-}
-.cp-world {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.cp-lines {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.cp-ln {
-  fill: none;
-  stroke-linecap: round;
-  transition:
-    stroke-width 0.25s,
-    opacity 0.3s;
-}
-.cp-ln.sel {
-  stroke-dasharray: 6 6 !important;
-  animation: cp-flow 0.6s linear infinite;
-}
-@keyframes cp-flow {
-  to {
-    stroke-dashoffset: -12;
-  }
-}
-/* 糸が中央から伸びる: 線は g の破線設定を受け継ぐ(選ばれて流れる時は線自身の設定が勝つ) */
-.cp-linein {
-  stroke-dasharray: var(--len) var(--len);
-  animation: cp-linein 0.6s ease-out var(--d, 0ms) backwards;
-}
-@keyframes cp-linein {
-  from {
-    stroke-dashoffset: var(--len);
-  }
-}
-.cp-tick line {
-  stroke: #ffffff66;
-}
-.cp-tick text {
-  fill: #ffffffaa;
-  font-size: 9px;
-  text-anchor: middle;
-}
+/* ===== 4. 道具の列(親指の届く所に1列) ===== */
+.cp .tb { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 10px 7px; pointer-events: none; }
+.cp .tb > * { pointer-events: auto; }
+.cp .tb s { flex: 1; pointer-events: none; }
+.cp .bt { display: inline-flex; align-items: center; justify-content: center; min-height: 41px; padding: 6px 13px 7px; border: 1px solid #ffffff38; border-radius: 5px; background: #1d1d1d; font-size: 13.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.cp .bt[aria-pressed="true"] { background: #f2f2ec; color: #0d0d0d; }
+.cp .bt.cta { gap: 7px; padding-inline: 14px 17px; background: var(--red); border-color: var(--red); color: #180404; font-size: 14.5px; }
+.cp .bt.cta svg { width: 19px; height: 19px; }
+.cp .bt.go { background: var(--kc); border-color: var(--kc); color: #0d0d0d; font-size: 14.5px; }
+.cp .sp { display: flex; align-items: center; gap: 6px; }
+.cp .sp small { margin-right: -2px; font-size: 10.5px; color: var(--mut); }
+.cp .sp .buy3d { --r: 5px; min-height: 38px; padding: 5px 9px 6px; font-size: 13.5px; line-height: 1.2; }
+.cp .buy3d.is-k { --c: #2b6be6; }
+@media (max-width: 380px) { .cp .tb { gap: 4px; padding-inline: 7px; } .cp .sp { gap: 4px; } .cp :is(.bt, .sp .buy3d) { padding-inline: 8px; font-size: 12.5px; } .cp .bt:is(.cta, .go) { gap: 5px; padding-inline: 10px; font-size: 13px; } .cp .sp .buy3d { padding-inline: 6px; } }
 
-.cp-nd {
-  position: absolute;
-  z-index: 1;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition:
-    left 0.65s cubic-bezier(0.3, 0.7, 0.2, 1),
-    top 0.65s cubic-bezier(0.3, 0.7, 0.2, 1),
-    width 0.65s cubic-bezier(0.3, 0.7, 0.2, 1),
-    height 0.65s cubic-bezier(0.3, 0.7, 0.2, 1),
-    opacity 0.4s,
-    filter 0.3s;
-}
-.cp-nd img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 4px 12px #000a;
-  transition:
-    box-shadow 0.25s,
-    transform 0.25s,
-    filter 0.3s;
-}
-.cp-nd .cp-lb {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  transform: translateX(-50%);
-  margin-top: 4px;
-  width: 96px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
-  text-shadow:
-    0 1px 2px #000,
-    0 0 5px #000;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.cp-nd.center {
-  z-index: 3;
-}
-.cp-nd.center img {
-  box-shadow:
-    0 0 0 2px #fff,
-    0 0 34px #ffffff40;
-}
-.cp-nd.center .cp-lb {
-  opacity: 0;
-}
-.cp-nd.dim {
-  opacity: 0.38;
-  filter: saturate(0.4);
-}
-.cp-nd.pick {
-  z-index: 2;
-}
-.cp-nd.pick img {
-  transform: translateY(-5px) scale(1.06);
-  box-shadow:
-    0 0 0 2px var(--kc),
-    0 0 26px var(--kc);
-}
-.cp-nd.back img {
-  filter: grayscale(0.7) brightness(0.7);
-}
-.cp-nd.small img {
-  box-shadow: 0 2px 6px #000c;
-  border-radius: 2px;
-}
-.cp-nd.small.pick img {
-  transform: translateY(-3px) scale(1.12);
-}
-.cp-nd.off {
-  opacity: 0;
-  pointer-events: none;
-}
-.cp-nd:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-/* 新しく現れる本: 中央から飛び出す/その場で浮かぶ(--fx,--fy,--fs,--d は本ごと) */
-.cp-nd.enter {
-  animation:
-    cp-in-move 0.65s cubic-bezier(0.3, 0.7, 0.2, 1) var(--d, 0ms) backwards,
-    cp-in-fade 0.4s ease var(--d, 0ms) backwards;
-}
-@keyframes cp-in-move {
-  from {
-    transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(var(--fs, 1));
-  }
-}
-@keyframes cp-in-fade {
-  from {
-    opacity: 0;
-  }
-}
+/* ===== 5. 下の札(PC = 右の欄) ===== */
+.cp .sh { position: relative; z-index: 8; min-height: 132px; padding: 9px 14px 12px; border-top: 3px solid var(--kc); background: #131313; transition: border-color .3s; user-select: text; -webkit-user-select: text; }
+.cp .pc { display: none; }
+.cp .sh h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 17px; font-weight: 900; line-height: 1.35; color: inherit; overflow-wrap: anywhere; word-break: auto-phrase; }
+.cp .sh em { font-style: normal; color: var(--kc); }
+.cp .mt { font-size: 12px; line-height: 1.5; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp .rl { margin-top: 3px; font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--kc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp .ct { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-top: 3px; font-family: var(--min); font-size: 14.5px; font-weight: 600; line-height: 1.55; word-break: auto-phrase; }
+.cp .ht { margin-top: 5px; font-size: 13.5px; line-height: 1.55; color: #dcdcd5; }
+.cp .ht span { display: block; }
+.cp .nt { margin-top: 4px; font-size: 12px; color: var(--mut); word-break: auto-phrase; }
+.cp .pv { display: flex; gap: 7px; margin-top: 7px; overflow: hidden; }
+.cp .pv span { flex: none; }
+.cp .pv img { width: 46px; height: 65px; object-fit: cover; border-radius: 2px; }
+.cp .pv b { display: none; }
+/* しまう(本棚) */
+.cp .cp-shelve { float: right; display: flex; align-items: center; gap: 5px; margin: -1px -4px 0 10px; padding: 6px 10px 7px; border: 1px solid #ffffff4d; border-radius: 5px; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.cp .cp-shelve.is-in { background: #f2f2ec; color: #0d0d0d; }
+.cp-shelve-panel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+/* スマホ = 棚は紹介文の場所に出す(札の高さを変えない) */
+.cp-root:not(.wide) .cp-shelve-panel ~ p { visibility: hidden; }
+.cp-root:not(.wide) .cp-shelve-panel + p { margin-top: -41px; }
+.cp .cp-shelve-chip { min-height: 38px; padding: 5px 13px 6px; border: 1.5px solid #ffffff66; border-radius: 5px; font-size: 13.5px; font-weight: 800; line-height: 1.2; }
+.cp .cp-shelve-chip.on { background: #f2f2ec; border-color: #f2f2ec; color: #0d0d0d; }
+.cp .cp-shelve-chip.out { border-style: dashed; color: #ff9a85; }
+.cp .cp-shelve-chip.out.confirm { background: #ff9a85; color: #180404; }
+/* 書影を大きく見る */
+.cp .cp-big { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: #000000d9; cursor: zoom-out; }
+.cp-big img { max-width: 100%; max-height: calc(100dvh - 48px); object-fit: contain; box-shadow: 0 10px 30px #000; }
 
-/* 準備中(全件の索引が届くまで): 糸の位置に淡い点滅の枠 */
-.cp-wait {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.cp-ph {
-  position: absolute;
-  width: 48px;
-  height: 67px;
-  box-sizing: border-box;
-  border: 1.5px dashed #ffffffb0;
-  border-radius: 3px;
-  background: #07090d8c;
-  animation: cp-pulse 1.3s ease-in-out infinite alternate;
-}
-@keyframes cp-pulse {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.95;
-  }
-}
-.cp-wait-text {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: #e6ecf0cc;
-  text-shadow: 0 1px 3px #000;
-  pointer-events: none;
-}
+/* ===== 6. 一覧・絞る・組み替える(スマホ = 下から出る / PC = 右の欄の下半分) ===== */
+.cp .ls { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; max-height: min(74%, 470px); overflow: auto; overscroll-behavior: contain; padding: 12px 14px 18px; border-top: 3px solid var(--kc); background: #181818; box-shadow: 0 -14px 40px #000c; }
+.cp .ls:not(.on) { display: none; }
+.cp :is(.ls, .fd ul) { scrollbar-width: thin; scrollbar-color: #555 transparent; }
+.cp .ls h3 { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 900; }
+.cp .ls .x { min-width: 44px; min-height: 38px; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--mut); }
+.cp .ls h4 { margin: 10px 0 6px; font-size: 12px; font-weight: 700; color: var(--k, var(--mut)); }
+.cp .cs { display: flex; flex-wrap: wrap; gap: 7px; }
+.cp .cs button { min-height: 40px; padding: 5px 12px 6px; border: 1.5px solid var(--k); border-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.cp .cs em { margin-left: 6px; font-size: 12px; font-weight: 600; font-style: normal; color: var(--mut); }
+.cp .cs [aria-pressed="true"] { background: var(--k); color: #0d0d0d; }
+.cp .cs [aria-pressed="true"] em { color: #0d0d0d; }
+/* 組み替える: 外した札 = 赤い破線と取り消し線 / 足す札 = 「＋」 */
+.cp .cs .drop { background: var(--k); color: #0d0d0d; }
+.cp .cs .drop[aria-pressed="true"] { background: none; border: 1.5px dashed #ff8a7a; color: #ff8a7a; text-decoration: line-through; }
+.cp .cs .add { border-color: #ffffff52; }
+.cp .cs .add::before { content: "＋"; margin-right: 2px; opacity: .7; }
+.cp .cs .add[aria-pressed="true"] { border-color: var(--k); }
+.cp .mx { display: block; width: 100%; margin-top: 14px; padding: 9px 12px 10px; border: 1px solid #ffffff4d; border-radius: 5px; font-size: 14px; font-weight: 800; line-height: 1.4; text-align: left; }
+.cp .mx small { display: block; font-size: 12px; font-weight: 600; color: var(--mut); }
+.cp .mg { position: sticky; bottom: -18px; display: block; width: calc(100% + 28px); margin: 14px -14px -18px; min-height: 50px; padding: 8px; background: #ff9f5a; color: #180a00 !important; font-size: 15px; font-weight: 800; }
+.cp .mg:disabled { opacity: 1; background: #333; color: #b9bab3 !important; }
 
-/* 準備中の場面1(索引を読み込み中・真ん中の本もまだ無い)のアニメ = app/compass/CompassLoading.tsx。
- * 2026-10-08 ユーザ「全部とても良い・ランダムで全部出せる?」= 5種(針/糸/枠/点/網点)から開くたびに1つ。 */
-.cp-wait-text.cp-ld-pill span {
-  background: #07090de6;
-  padding: 2px 8px;
-  border-radius: 9px;
-}
-/* 1 針がゆれる(羅針盤マークと同じ形の針が北を探す) */
-.cp-ld-needle {
-  position: absolute;
-  stroke: #e6ecf0;
-  fill: none;
-  stroke-width: 1.4;
-}
-.cp-ld-needle path {
-  fill: #d9f84333;
-  stroke: #d9f843;
-}
-.cp-ld-nd {
-  transform-origin: 12px 12px;
-  animation: cp-ld-swing 2.6s ease-in-out infinite;
-}
-@keyframes cp-ld-swing {
-  0% {
-    transform: rotate(-70deg);
-  }
-  25% {
-    transform: rotate(40deg);
-  }
-  45% {
-    transform: rotate(-22deg);
-  }
-  62% {
-    transform: rotate(12deg);
-  }
-  78% {
-    transform: rotate(-5deg);
-  }
-  90%,
-  100% {
-    transform: rotate(0deg);
-  }
-}
-/* 2 糸がのびる(真ん中から本の出る位置へ・糸の色) */
-.cp-ld-thr {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-.cp-ld-thr line {
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 240;
-  stroke-dashoffset: 240;
-  opacity: 0.9;
-  animation: cp-ld-draw 2.4s ease-in-out infinite;
-}
-@keyframes cp-ld-draw {
-  0% {
-    stroke-dashoffset: 240;
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.9;
-  }
-  55% {
-    stroke-dashoffset: 0;
-    opacity: 0.9;
-  }
-  85%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-.cp-ld-hub {
-  fill: #e6ecf0;
-  animation: cp-ld-hub 1.2s ease-in-out infinite alternate;
-}
-@keyframes cp-ld-hub {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
-}
-/* 3 枠が順に点滅(場面2と同じ枠・同じ位置。 点滅が輪を回る) */
-.cp-ph.cp-ld-seq {
-  animation: cp-ld-seq 1.2s ease-in-out infinite;
-}
-.cp-ph.cp-ld-big {
-  width: 92px;
-  height: 128px;
-  animation-delay: -0.6s;
-}
-@keyframes cp-ld-seq {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-/* 4 点がはねる */
-.cp-ld-dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  pointer-events: none;
-}
-.cp-ld-dots i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e6ecf0;
-  animation: cp-ld-bounce 1s ease-in-out infinite;
-}
-.cp-ld-dots i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.cp-ld-dots i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-@keyframes cp-ld-bounce {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  30% {
-    transform: translateY(-9px);
-    opacity: 1;
-  }
-}
-/* 5 網点の波(背景の網点と同じ点が真ん中から広がる) */
-@property --cp-ld-r {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-.cp-ld-ripple {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #e6ecf0 1.3px, transparent 1.8px) 0 0 / 6px 6px;
-  -webkit-mask-image: radial-gradient(
-    circle at var(--cp-ld-cx) var(--cp-ld-cy),
-    transparent 0,
-    transparent var(--cp-ld-r),
-    #000 calc(var(--cp-ld-r) + 26px),
-    transparent calc(var(--cp-ld-r) + 52px)
-  );
-  mask-image: radial-gradient(
-    circle at var(--cp-ld-cx) var(--cp-ld-cy),
-    transparent 0,
-    transparent var(--cp-ld-r),
-    #000 calc(var(--cp-ld-r) + 26px),
-    transparent calc(var(--cp-ld-r) + 52px)
-  );
-  opacity: 0.55;
-  animation: cp-ld-rip 2.2s linear infinite;
-}
-@keyframes cp-ld-rip {
-  from {
-    --cp-ld-r: 0px;
-    opacity: 0.7;
-  }
-  to {
-    --cp-ld-r: 360px;
-    opacity: 0.15;
-  }
-}
-/* 動きを減らす設定 = 止めた絵(糸は伸びきった形・網点は真ん中の輪) */
-.cp-root[data-reduce] :is(.cp-ld-nd, .cp-ld-thr line, .cp-ld-hub, .cp-ph.cp-ld-seq, .cp-ld-dots i, .cp-ld-ripple) {
-  animation: none;
-}
-.cp-root[data-reduce] .cp-ld-thr line {
-  stroke-dashoffset: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(.cp-ld-nd, .cp-ld-thr line, .cp-ld-hub, .cp-ph.cp-ld-seq, .cp-ld-dots i, .cp-ld-ripple) {
-    animation: none;
-  }
-  .cp-ld-thr line {
-    stroke-dashoffset: 0;
-  }
-}
+/* 題名から始める */
+.cp .fd { position: absolute; z-index: 20; inset: 0; display: flex; flex-direction: column; padding: 10px 14px; background: #0d0d0d; }
+.cp .fq { display: flex; align-items: center; gap: 8px; }
+/* 枠と地の色 = サイト共通の検索欄(globals.css) */
+.cp .fq input { flex: 1; min-width: 0; height: 48px; padding: 0 13px; font-size: 16px; font-weight: 600; outline: none; }
+.cp .fq button { width: 48px; height: 48px; font-size: 19px; }
+.cp .fd p { margin: 10px 0 4px; font-size: 13px; color: var(--mut); }
+.cp .fd ul { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.cp .fd li button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 2px; border-bottom: 1px solid var(--ln); text-align: left; }
+.cp .fd li :is(img, i) { flex: none; width: 38px; height: 54px; object-fit: cover; border-radius: 2px; }
+.cp .fd li i { background: #3a4450; }
+.cp .fd li b { display: block; font-size: 15px; line-height: 1.35; }
+.cp .fd li small { font-size: 12px; color: var(--mut); }
 
-/* 広げ方の切替(広げた画面の左上) */
-.cp-spreads {
-  position: absolute;
-  left: 8px;
-  top: 6px;
-  z-index: 4;
-  display: flex;
-  gap: 4px;
-}
-.cp-sp {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  font-size: 9.5px;
-  line-height: 1;
-  border: 1px solid #ffffff40;
-  color: #e6ecf0;
-  background: #0b0e14d9;
-  border-radius: 12px;
-  padding: 4px 7px 4px 5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.cp-sp.on {
-  background: var(--c);
-  border-color: var(--c);
-  color: #0b0e14;
-  font-weight: 700;
-}
-.cp-sp:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
+/* 案内・一言・失敗 */
+.cp .hn { position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); padding: 11px 16px 12px; border-radius: 5px; background: #f2f2ec; color: #111; font-size: 13.5px; font-weight: 800; line-height: 1.55; text-align: center; box-shadow: 0 10px 34px #000d; }
+.cp .hn.first { pointer-events: none; animation: cp-hn 6.5s both; }
+.cp .hn.help { max-width: min(calc(100% - 28px), 420px); padding: 14px 18px; text-align: left; }
+.cp .hn.help p + p { margin-top: 7px; }
+.cp .hn.help p:last-child { display: flex; justify-content: space-between; align-items: center; margin-bottom: -8px; }
+.cp .hn :is(a, button) { min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; font-weight: 800; }
+@keyframes cp-hn { 0% { opacity: 0; margin-top: 14px; } 6% { opacity: 1; margin-top: 0; } 92% { opacity: 1; } 100% { opacity: 0; } }
+.cp .ts { position: absolute; z-index: 40; left: 50%; top: 62px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 15px 9px; border-radius: 5px; background: #f2f2ec; color: #111; font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: auto-phrase; text-wrap: balance; text-align: center; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.cp .ts.on { opacity: 1; }
+.cp .ng { position: absolute; z-index: 5; left: 0; right: 0; top: 40%; padding: 0 16px; text-align: center; font-size: 14px; font-weight: 700; pointer-events: none; }
+.cp .ng .bt { margin-top: 10px; pointer-events: auto; }
 
-/* ── 4. 広げる ▸ ── */
-.cp-units {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 98px;
-  height: 30px;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  background: linear-gradient(transparent, #070a0ecc 40%);
-  box-sizing: border-box;
-}
-.cp-units::-webkit-scrollbar {
-  display: none;
-}
-.cp-ul {
-  flex: none;
-  font-size: 10px;
-  color: #0b0e14;
-  background: #e6ecf0;
-  border-radius: 12px;
-  padding: 1px 8px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.cp-uc {
-  flex: none;
-  font-size: 10px;
-  border: 1px solid var(--c, #ffffff55);
-  color: var(--c, #fff);
-  background: #0b0e14d9;
-  border-radius: 12px;
-  padding: 1px 8px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.cp-uc i {
-  font-style: normal;
-  opacity: 0.7;
-  margin-left: 4px;
-  font-size: 9px;
-}
-.cp-uc.on {
-  background: var(--c);
-  color: #0b0e14;
-  font-weight: 700;
-}
-.cp-uc-x {
-  --c: #e6ecf0;
-}
+/* ===== 横向きのスマホ ===== */
+.side .cp { grid-template: 46px minmax(0, 1fr) / minmax(0, 1fr) 300px; height: 100%; min-height: 0; }
+.side .tr { grid-area: 1 / 1 / 2 / 3; }
+.side .st::after { display: none; }
+.side .cp :is(.st, .n) { touch-action: pinch-zoom; }
+.side .sh { display: flex; flex-direction: column; overflow-y: auto; min-height: 0; border-left: 1px solid var(--ln); }
+.side .sh .in { flex: 1 0 auto; }
+.side .tb { position: sticky; bottom: -12px; flex-wrap: wrap; margin: 0 -14px -12px; padding: 8px 14px 10px; background: #131313; }
+.side .tb s { display: none; }
+.side .bt:is(.cta, .go) { flex: 1 0 100%; }
+.side .sp { flex: 1; }
+.side .sp :is(.bt, .buy3d) { flex: 1; }
 
-/* ── 5. シート ── */
-.cp-sheet {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  min-height: 96px;
-  max-height: 60%;
-  overflow: hidden;
-  z-index: 6;
-  box-sizing: border-box;
-  display: flex;
-  gap: 10px;
-  padding: 8px 12px;
-  background: #eef2f4;
-  color: #0f1419;
-  border-radius: 14px 14px 0 0;
-  transition: transform 0.3s;
-  user-select: text;
-  -webkit-user-select: text;
-}
-.cp-sheet.bump {
-  transform: translateY(6px);
-}
-.cp-sheet > img,
-.cp-sheet-noimg {
-  flex: none;
-  width: 46px;
-  height: 65px;
-  object-fit: cover;
-  border-radius: 2px;
-}
-.cp-sheet-body {
-  min-width: 0;
-  flex: 1;
-}
-.cp-sheet-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.cp-sheet-head .cp-sheet-t {
-  flex: 1;
-  min-width: 0;
-}
-/* しまう(ヘッダーの「本棚」と同じアイコン) */
-.cp-shelve {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: inherit;
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid #b9c3cb;
-  background: #fff;
-  color: #2a3440;
-  cursor: pointer;
-  white-space: nowrap;
-}
-/* ★進むボタンが出ている時は紹介文を1行に縮める(シートの高さ 96px に収める。
- *   題名の行に「しまう」が入って1段高くなり、進むボタンが下に見切れた = 2026-09-30 ユーザ指摘) */
-/* ★2026-09-30 ユーザ指摘「進む先を選んだ時にキャッチが全部読めないのは使いづらい」:
- *   1行に縮めるのをやめ、シートの高さを中身に合わせて上へ伸ばす(下の「広げる」帯の上に重なる=選んでいる間だけ)。 */
-.cp-sheet.has-go .cp-sheet-c {
-  -webkit-line-clamp: 4;
-}
-.cp-shelve.is-in {
-  border-color: #1f7a6e;
-  color: #1f7a6e;
-  background: #e3f3ef;
-}
-.cp-shelve:focus-visible,
-.cp-shelve-chip:focus-visible {
-  outline: 2px solid #0f1419;
-  outline-offset: 2px;
-}
-.cp-shelve-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 4px;
-}
-.cp-shelve-chip {
-  font: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 11px;
-  border-radius: 999px;
-  border: 1px solid #b9c3cb;
-  background: #fff;
-  color: #2a3440;
-  cursor: pointer;
-}
-.cp-shelve-chip.on {
-  border-color: #1f7a6e;
-  background: #1f7a6e;
-  color: #fff;
-}
-.cp-shelve-chip.out {
-  border-style: dashed;
-  color: #8a3a2a;
-}
-.cp-shelve-chip.out.confirm {
-  background: #8a3a2a;
-  color: #fff;
-  border-style: solid;
-}
-.cp-sheet-t {
-  font-weight: 700;
-  font-size: 12.5px;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cp-sheet-w {
-  font-size: 10px;
-  line-height: 1.35;
-  font-weight: 700;
-  margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cp-sheet-c {
-  font-size: 10.5px;
-  line-height: 1.4;
-  margin-top: 1px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.cp-go {
-  margin-top: 3px;
-  line-height: 1.4;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #0f1419;
-  background: var(--kc);
-  border: 0;
-  border-radius: 12px;
-  padding: 1px 10px;
-  cursor: pointer;
-}
+/* ===== PC の横長 ===== */
+.wide .cp { grid-template: 56px auto minmax(0, 1fr) / minmax(0, 1fr) 372px; }
+.wide .tr { grid-area: 1 / 1 / 2 / 3; padding: 0 14px; }
+.wide .hl { display: block; margin-right: 8px; padding: 8px 6px; font-size: 19px; font-weight: 900; letter-spacing: .02em; text-decoration: none; }
+.wide .path h1 { font-size: 17px; }
+.wide .path small { font-size: 13px; }
+.wide .st { grid-area: 2 / 1 / 4 / 2; }
+.wide .st::after { display: none; }
+.wide .tt { font-size: 13px; margin-inline: -6px; }
+.wide .et { display: flex; align-items: center; padding: 0; }
+.wide .et .lb { max-width: 150px; margin: 26px 0 0 -4px; padding: 5px 11px 6px 9px; }
+.wide .et.l { flex-direction: row-reverse; }
+.wide .et.l .lb { margin: 26px -4px 0 0; border-left: 0; border-right: 3px solid var(--k); text-align: right; }
+.wide .et .lb i { gap: 12px; font-size: 12px; }
+.wide .et .lb b { font-size: 15px; }
+.wide .et .lb em { font-size: 12.5px; }
+.wide .rd { font-size: 14px; padding: 2px 12px 3px; }
+.wide .tb { left: 20px; right: 20px; bottom: 14px; flex-wrap: wrap; padding: 0; }
+.wide .tb s { display: none; }
+.wide .bt:is(.cta, .go) { flex: 1 0 100%; min-height: 46px; font-size: 16px; }
+.wide .bt:not(.go):not(.cta) + s + .bt.go { flex: 1; }
+.wide .sp { flex: 1; }
+.wide .sp :is(.bt, .buy3d) { flex: 1; }
+.wide .sh { grid-area: 2 / 2 / 3 / 3; min-height: 382px; padding: 16px 20px 116px; border-top-width: 4px; border-left: 1px solid var(--ln); background: #121212; }
+.wide .sh .in { position: relative; }
+.wide .sh.dr { padding-bottom: 14px; }
+.wide .sh.dr .tb { display: none; }
+.wide .pc { display: block; float: left; width: 104px; height: 148px; margin: 2px 16px 4px 0; border-radius: 3px; overflow: hidden; cursor: zoom-in !important; }
+.wide .pc img { width: 100%; height: 100%; object-fit: cover; }
+.wide .sh h2 { font-size: 20px; -webkit-line-clamp: 3; }
+.wide .mt { font-size: 13px; white-space: normal; }
+.wide .rl { font-size: 13px; white-space: normal; }
+.wide .ct { display: block; clear: both; padding-top: 6px; font-size: 15.5px; line-height: 1.65; }
+.wide .cp .cp-shelve { position: absolute; left: 120px; top: 112px; float: none; margin: 0; padding: 8px 13px 9px; font-size: 13px; }
+.wide .cp-shelve-panel { clear: both; }
+.wide .pv { flex-wrap: wrap; }
+.wide .pv span { width: 77px; }
+.wide .pv img { width: 77px; height: 104px; }
+.wide .pv b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 3px; font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+.wide .tl { columns: 2; column-gap: 16px; margin-top: 12px; }
+.wide .tl button { display: block; width: 100%; padding: 3px 0 4px; border-bottom: 1px solid var(--ln); font-size: 13px; font-weight: 700; line-height: 1.35; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wide .tl button:hover { color: var(--kc); }
+.wide .cp .ls { position: static; display: block; grid-area: 3 / 2 / 4 / 3; max-height: none; padding: 10px 20px 18px; border: solid var(--ln); border-width: 1px 0 0 1px; background: #121212; box-shadow: none; }
+/* 組み替えている間は、右の欄を全部使う */
+.wide .mixing .sh { display: none; }
+.wide .cp.mixing .ls { grid-row: 2 / 4; border-top: 4px solid #ff9f5a; }
+.wide .ls .x { display: none; }
+.wide .mixing .x { display: block; }
+.wide .rw { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 33px; margin-top: 4px; padding: 3px 8px 4px 9px; border-left: 4px solid var(--k); background: #1b1b1b; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: left; }
+.wide .rw i { flex: none; width: 84px; font-size: 11.5px; font-style: normal; color: var(--k); }
+.wide .rw em { margin-left: auto; font-size: 12px; font-weight: 600; font-style: normal; color: var(--mut); white-space: nowrap; }
+.wide .rw:is(:hover, .on) { background: var(--k); color: #0d0d0d; }
+.wide .rw:is(:hover, .on) :is(i, em) { color: #0d0d0d; }
+.wide .fd { inset: 0 0 0 auto; width: 460px; border-left: 1px solid var(--ln); }
+.wide .mg { width: calc(100% + 40px); margin-inline: -20px; }
+.wide .cp-koma-wrap { top: 56px; right: 372px; align-items: center; }
 
-@media (prefers-reduced-motion: reduce) {
-  .cp-root *,
-  .cp-world,
-  .cp-sheet {
-    transition: none !important;
-    animation: none !important;
-  }
-}
+/* ===== 準備中の舞台(CompassLoading.tsx) ===== */
+.cp-ld { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.cp-ld svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.cp-ld .wt { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.cp-ld .wt span { padding: 2px 10px 3px; border-radius: 99px; background: #0b0b0be6; }
+.cp-ld .ph { position: absolute; transform: translate(-50%, -50%); border: 1.5px dashed #ffffffb0; border-radius: 3px; background: #0b0b0b8c; animation: cp-seq 1.3s ease-in-out infinite; }
+@keyframes cp-seq { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
+.cp-ld.swing .nd { animation: cp-swing 2.6s ease-in-out infinite; }
+@keyframes cp-swing { 0% { transform: rotate(-70deg); } 25% { transform: rotate(40deg); } 45% { transform: rotate(-22deg); } 62% { transform: rotate(12deg); } 78% { transform: rotate(-5deg); } 90%, 100% { transform: rotate(0deg); } }
+.cp-ld line { stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; animation: cp-draw 2.4s ease-in-out infinite backwards; }
+@keyframes cp-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: .9; } 55% { stroke-dashoffset: 0; opacity: .9; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.cp-ld .dt { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 9px; }
+.cp-ld .dt i { width: 9px; height: 9px; border-radius: 50%; background: #f2f2ec; animation: cp-bounce 1s ease-in-out infinite; }
+@keyframes cp-bounce { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-9px); opacity: 1; } }
+@property --cp-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.cp-ld .rp { position: absolute; inset: 0; background: radial-gradient(circle, #f2f2ec 1.3px, #0000 1.8px) 0 0 / 7px 7px; --m: radial-gradient(circle at var(--x) var(--y), #0000 var(--cp-r), #000 calc(var(--cp-r) + 26px), #0000 calc(var(--cp-r) + 52px)); -webkit-mask-image: var(--m); mask-image: var(--m); opacity: .55; animation: cp-rip 2.2s linear infinite; }
+@keyframes cp-rip { from { --cp-r: 0px; opacity: .7; } to { --cp-r: 360px; opacity: .15; } }
 
-/* 旅路は右端の「?」+「共有」の分だけ余白を取る(案D) */
-.cp-hist {
-  padding-right: 120px !important;
-}
-/* 上の列 = 糸5つ(ジャンル追加・360px でも1列に収める) */
-.cp-top .cp-chip {
-  padding: 2px 9px;
-}
-/* シート: 書影を押すと大きく */
-.cp-sheet-cov {
-  flex: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-  align-self: flex-start;
-}
-.cp-sheet-cov img {
-  display: block;
-  width: 46px;
-  height: 65px;
-  object-fit: cover;
-  border-radius: 2px;
-}
-.cp-big {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  border: 0;
-  padding: 16px;
-  background: #000000d9;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  cursor: zoom-out;
-}
-.cp-big img {
-  max-width: 100%;
-  max-height: calc(100% - 40px);
-  object-fit: contain;
-  box-shadow: 0 10px 30px #000;
-  background: #fff;
-}
-.cp-big span {
-  color: #e6ecf0;
-  font-size: 12px;
-  border: 1px solid #ffffff40;
-  border-radius: 12px;
-  padding: 2px 12px;
-}
-/* 左の列 = 書影+詳細(★詳細は書影の下 = 文章の欄を使わない) */
-.cp-sheet-left {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-.cp-detail {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #0f1419;
-  border: 1px solid #0f1419;
-  border-radius: 10px;
-  padding: 0 7px;
-  text-decoration: none;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.cp-detail:focus-visible,
-.cp-sheet-cov:focus-visible {
-  outline: 2px solid #0f1419;
-  outline-offset: 2px;
-}
-/* ★キャッチ: 何も選んでいない時は3行(下の「広げる」の帯にかからない)・本を選んでいる時は5行(シートが上へ伸びる) */
-.cp-sheet .cp-sheet-c {
-  -webkit-line-clamp: 3;
-}
-.cp-sheet.has-go .cp-sheet-c {
-  -webkit-line-clamp: 5;
-}
-
-/* ── 6. シートの見た目 = 案B3+D2(2026-10-03 ユーザ裁定) ──
- * 黒い札。 上端の太線・状態の小札・詳細・進む(・しまう)を「いま辿っている糸の色」1色に揃える(--kc。何も選んでいない時は白)。
- * 詳細は書影の真下に書影と同じ幅の縁取り(D2)= 主役は進む(塗り)、詳細は脇役(線)。 角はゼロ(サイトの黒×ライムの系統)。
- * ★上の各規則を上書きするだけ(並び・高さ・行数の規則は変えない)。 */
-.cp-sheet {
-  background: #141414;
-  color: #f2f2ec;
-  border-radius: 0;
-  border-top: 3px solid var(--kc);
-}
-.cp-sheet-w {
-  margin-top: 2px;
-}
-.cp-sheet-wt {
-  display: inline;
-  background: var(--kc);
-  color: #0d0d0d;
-  padding: 0 6px;
-}
-.cp-sheet-wr {
-  color: #a9aeb3;
-  font-weight: 600;
-  margin-left: 6px;
-}
-.cp-sheet-c {
-  color: #e7e8e2;
-}
-.cp-detail {
-  box-sizing: border-box;
-  width: 46px;
-  text-align: center;
-  color: var(--kc);
-  border: 2px solid var(--kc);
-  border-radius: 0;
-  padding: 1px 0;
-  line-height: 1.4;
-}
-.cp-go {
-  margin-top: 5px;
-  padding: 3px 10px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #0d0d0d;
-  background: var(--kc);
-  border-radius: 0;
-}
-.cp-shelve {
-  background: transparent;
-  border: 1.5px solid var(--kc);
-  color: var(--kc);
-  border-radius: 0;
-}
-.cp-shelve.is-in {
-  background: var(--kc);
-  border-color: var(--kc);
-  color: #0d0d0d;
-}
-.cp-shelve-chip {
-  background: transparent;
-  border: 1px solid #ffffff55;
-  color: #f2f2ec;
-  border-radius: 0;
-}
-.cp-shelve-chip.on {
-  background: var(--kc);
-  border-color: var(--kc);
-  color: #0d0d0d;
-}
-.cp-shelve-chip.out {
-  color: #ff9a85;
-}
-.cp-shelve-chip.out.confirm {
-  background: #c0392b;
-  border-color: #c0392b;
-  color: #fff;
-}
-.cp-detail:focus-visible,
-.cp-sheet-cov:focus-visible,
-.cp-go:focus-visible,
-.cp-shelve:focus-visible,
-.cp-shelve-chip:focus-visible {
-  outline: 2px solid #f2f2ec;
-  outline-offset: 2px;
-}
-/* 「広げる」の帯は札の実際の高さのすぐ上に乗る(MagicCompass の sheetH)。 札の伸び縮みに合わせて同じ速さで動かす */
-.cp-units {
-  transition: bottom 0.3s;
-}
-/* ★スマホの札の上の縁の付箋 = Kindle・Amazon(案C・2026-10-16)。 色は PC の案1 と同じ。
- *   z-index は札と同じ 6 = 引き出し(cp-mix 7)・大きな書影(20)が開くとその下に隠れる */
-.cp-buytabs {
-  position: absolute;
-  right: 12px;
-  z-index: 6;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  transition: bottom 0.3s;
-}
-/* ★2026-11-19 B1「色の立体」(globals.css .buy3d)。 付箋は下端が札に付く = 厚みなし・上の光と影だけ */
-.cp-buytab {
-  --t: 0px;
-  --r: 6px 6px 0 0;
-  font-size: 11.5px;
-  line-height: 1.2;
-  padding: 5px 12px 4px;
-  box-shadow: inset 0 1px 0 #ffffff59, 0 -2px 6px #0007;
-}
-.cp-buytab:active {
-  box-shadow: inset 0 1px 0 #ffffff40;
-}
-.cp-buytab:focus-visible {
-  outline: 2px solid #f2f2ec;
-  outline-offset: 2px;
-}
-.cp-buytabs-pr {
-  align-self: center;
-  font-size: 8.5px;
-  color: #8a96a0;
-  background: #141414cc;
-  padding: 1px 4px;
-}
-/* 付箋の左 = 使い方(Kindle・Amazon と左右対称。 色は羅針盤の赤) */
-.cp-helptab {
-  position: absolute;
-  left: 12px;
-  z-index: 6;
-  font-size: 11.5px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #ff5a5a;
-  background: #141414e6;
-  border: 1px solid #ff5a5a;
-  border-bottom: none;
-  padding: 4px 10px 4px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: bottom 0.3s;
-}
-.cp-root.wide .cp-buytabs,
-.cp-root.wide .cp-helptab {
-  display: none;
-}
-
-/* ── 4b. 掛け合わせの引き出し(案C・2026-10-05・テスト環境だけ) ──
-   帯のすぐ上に開く。 札は中心の本の要素(青)・ジャンル(橙)全部。 選ぶたび冊数が減り、選んでいない札は「足したら何冊か」。 */
-.cp-ucw {
-  display: contents;
-}
-.cp-mix {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 7;
-  max-height: 58%;
-  display: flex;
-  flex-direction: column;
-  background: #10141bf2;
-  border-top: 2px solid #6ea8ff;
-  padding: 8px 10px 10px;
-  box-sizing: border-box;
-  box-shadow: 0 -8px 20px #0009;
-  transition: bottom 0.3s;
-}
-.cp-mix-h {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #6ea8ff;
-  margin-bottom: 4px;
-}
-.cp-mix-h > span {
-  flex: 1;
-}
-.cp-mix-clr,
-.cp-mix-x {
-  border: 0;
-  background: none;
-  color: #9aa6b0;
-  font-size: 11px;
-  padding: 2px 4px;
-  cursor: pointer;
-}
-.cp-mix-x {
-  font-size: 13px;
-}
-.cp-mix-body {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  min-height: 0;
-}
-.cp-mix-sec {
-  font-size: 10px;
-  color: #9aa6b0;
-  margin: 6px 0 3px;
-}
-.cp-mix-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.cp-mt {
-  font-size: 11.5px;
-  border: 1px solid var(--c);
-  color: var(--c);
-  background: transparent;
-  border-radius: 14px;
-  padding: 2px 9px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.cp-mt i {
-  font-style: normal;
-  opacity: 0.7;
-  margin-left: 4px;
-  font-size: 10px;
-}
-.cp-mt.on {
-  background: var(--c);
-  color: #0b0e14;
-  font-weight: 700;
-}
-.cp-mt:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-.cp-mix-go {
-  flex: none;
-  margin-top: 8px;
-  border: 0;
-  border-radius: 6px;
-  padding: 7px;
-  background: var(--c);
-  color: #0b0e14;
-  font-weight: 800;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-.cp-mix-go b {
-  font-size: 14px;
-}
-.cp-mix-go:disabled {
-  background: #2a313b;
-  color: #9aa6b0;
-  cursor: default;
-}
-
-/* ── 4d. 案2+3(2026-10-05): 要素=星雲 / ジャンル=組み替える ── */
-.cp-neb {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.cp-neb > * {
-  pointer-events: auto;
-}
-.cp-isl {
-  position: absolute;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  animation: cp-isl-in 0.35s ease-out both;
-}
-@keyframes cp-isl-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-.cp-isl-stk {
-  position: relative;
-  display: block;
-  height: 66px;
-}
-.cp-isl-stk img {
-  position: absolute;
-  width: 40px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 2px;
-  box-shadow: 0 2px 6px #000;
-  transition: box-shadow 0.2s;
-}
-.cp-isl b {
-  display: inline-block;
-  margin-top: 2px;
-  font-size: 11px;
-  color: #6ea8ff;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px #000, 0 0 4px #000;
-}
-.cp-isl b i {
-  font-style: normal;
-  opacity: 0.75;
-  margin-left: 4px;
-  font-size: 9.5px;
-}
-.cp-isl.on b {
-  background: #6ea8ff;
-  color: #0b0e14;
-  padding: 0 6px;
-  border-radius: 10px;
-  text-shadow: none;
-}
-.cp-isl.on .cp-isl-stk img {
-  box-shadow: 0 0 0 2px #6ea8ff, 0 0 14px #6ea8ff;
-}
-.cp-isl:disabled {
-  opacity: 0.28;
-  cursor: default;
-}
-.cp-neb-foot {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 160px;
-  text-align: center;
-}
-.cp-neb-go {
-  border: 0;
-  border-radius: 14px;
-  background: #6ea8ff;
-  color: #0b0e14;
-  font-weight: 800;
-  font-size: 11.5px;
-  padding: 4px 10px;
-  cursor: pointer;
-  box-shadow: 0 0 14px #6ea8ff88;
-}
-.cp-neb-go b {
-  font-size: 13px;
-}
-.cp-neb-go-t {
-  display: block;
-  font-size: 11px;
-}
-.cp-neb-hint {
-  font-size: 11px;
-  color: #cfe0ff;
-  text-shadow: 0 1px 3px #000;
-}
-.cp-neb-page,
-.cp-neb-clr {
-  position: absolute;
-  bottom: 40px;
-  border: 1px solid #6ea8ff;
-  color: #6ea8ff;
-  background: #0b0e14d9;
-  border-radius: 12px;
-  font-size: 10px;
-  padding: 1px 8px;
-  cursor: pointer;
-}
-.cp-neb-page {
-  right: 10px;
-}
-.cp-neb-clr {
-  left: 10px;
-}
-/* 組み替えの引き出し = 橙の縁。 外した札は赤い破線+取り消し線、足す札は「＋」 */
-.cp-mix.cp-re {
-  border-top-color: #ff9f5a;
-}
-.cp-mix.cp-re .cp-mix-h {
-  color: #ff9f5a;
-}
-.cp-mt.ng {
-  border-style: dashed;
-  border-color: #ff6b6b;
-  color: #ff6b6b;
-  text-decoration: line-through;
-}
-.cp-mt.add:not(.on) {
-  opacity: 0.75;
-}
-
-/* ── 4e. 案4(2026-10-05): 広げた後に「⚗ さらに絞る」= 白の破線札・白縁の引き出し。 組み替えの緩め具合(note) ── */
-.cp-uc-nar {
-  --c: #e6ecf0;
-  border-style: dashed;
-}
-.cp-uc-nar.on {
-  border-style: solid;
-}
-.cp-mix.cp-nar {
-  border-top-color: #e6ecf0;
-}
-.cp-mix.cp-nar .cp-mix-h {
-  color: #e6ecf0;
-}
-.cp-nar-go {
-  --c: #e6ecf0;
-}
-.cp-mix-note {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 600;
-  opacity: 0.8;
-}
-
-/* ── 案6(2026-10-06): 真ん中の本を押す = 漫画のコマ割り ──
-   旅路の下〜画面の下までを1ページの紙が覆う。 コマは順に入る(--d)。 外を押すと閉じる。 */
+/* ===== 7. 真ん中の本を押す = 漫画のコマ割り(2026-10-06 ユーザ裁定・KomaPage.tsx) =====
+ * 旅路の下から画面の下までを、1ページの紙が覆う。 コマは順に入る(--d)。 外を押すと閉じる。 */
 .cp-koma-wrap {
   position: absolute;
   left: 0;
   right: 0;
-  top: 96px;
+  top: 50px;
   bottom: 0;
-  z-index: 9;
+  z-index: 15;
   background: #000000b3;
   padding: 8px;
   display: flex;
@@ -1450,11 +317,6 @@
     opacity: 0;
     transform: translateY(14px) rotate(-1.5deg) scale(0.95);
   }
-}
-.cp-root[data-reduce] .cp-koma,
-.cp-root[data-reduce] .ck,
-.cp-root[data-reduce] .cp-koma-wrap {
-  animation: none;
 }
 /* 1. 書影 = 左の列を2段ぶん */
 .ck-cov {
@@ -1607,10 +469,6 @@
   background: #111;
   color: #f4f1e8;
 }
-.ck-tag.more {
-  border-style: dashed;
-  color: #555;
-}
 .ck-btns {
   display: flex;
   flex-wrap: wrap;
@@ -1648,10 +506,6 @@
 .ck-pair {
   gap: 8px;
 }
-.cp-buypair {
-  gap: 4px;
-  align-items: end;
-}
 .ck-buy:active {
   box-shadow: 0 0 0 #111, inset 0 1px 0 #ffffff40;
 }
@@ -1661,573 +515,5 @@
   margin-top: 6px;
 }
 
-/* ── 案B(2026-10-06): 糸の入口の輪 = 書影付きの入口が中心を囲む(下の帯は無い) ── */
-.cp-ents {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-.cp-ents > * {
-  pointer-events: auto;
-}
-.cp-ent-ln {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none !important;
-}
-.cp-ent-ln line {
-  transition: opacity 0.2s, stroke-width 0.2s;
-}
-.cp-ent {
-  position: absolute;
-  width: 54px;
-  height: 76px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  animation: cp-isl-in 0.35s ease-out both;
-}
-.cp-ent > img,
-.cp-ent > .cp-noimg {
-  display: block;
-  width: 54px;
-  height: 76px;
-  object-fit: cover;
-  border-radius: 2px;
-  box-shadow: 0 2px 8px #000;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.cp-ent b {
-  position: absolute;
-  left: 50%;
-  top: 78px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.2;
-  color: var(--c, #e6ecf0);
-  text-shadow: 0 1px 3px #000, 0 0 4px #000;
-}
-.cp-ent b i {
-  display: block;
-  font-style: normal;
-  font-size: 9px;
-  opacity: 0.85;
-}
-.cp-ent.on > img {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 2.5px var(--c), 0 0 18px var(--c);
-}
-.cp-ent.on b {
-  background: var(--c);
-  color: #0b0e14;
-  border-radius: 8px;
-  padding: 0 5px;
-  text-shadow: none;
-}
-.cp-ent.quiet {
-  opacity: 0.45;
-}
-.cp-ent:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-.cp-ent.more {
-  width: 62px;
-}
-.cp-ent-stk {
-  position: relative;
-  display: block;
-  height: 76px;
-}
-.cp-ent-stk img {
-  position: absolute;
-  width: 42px;
-  height: 59px;
-  object-fit: cover;
-  border-radius: 2px;
-  box-shadow: 0 2px 6px #000;
-}
-.cp-ent.more b {
-  --c: #cfd6dc;
-  white-space: normal;
-  width: 86px;
-}
-/* 広げた後の道具: ✕ 閉じる / ⚗ さらに絞る(帯の代わり) */
-.cp-sp-nar {
-  border-style: dashed !important;
-}
-.cp-sp-nar.on {
-  border-style: solid !important;
-  background: #e6ecf0 !important;
-  color: #0b0e14 !important;
-}
-
-/* ── 回(2026-10-31・ROUNDS): 次を見る → / 方位盤 ◎ / 回の入れ替わりの出し方 ── */
-.cp-sp-next {
-  border-color: var(--c);
-  color: var(--c);
-  font-weight: 700;
-}
-.cp-sp-dial {
-  border-color: var(--c);
-  color: var(--c);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.cp-sp-dial.on {
-  background: var(--c);
-  color: #0b0e14;
-}
-/* 方位盤(RoundDial): 舞台を覆う(道具の列 z4 より下・本より上)。 指の動きは頁のスクロールに渡さない */
-.cp-dial {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  touch-action: none;
-  outline: none;
-  cursor: grab;
-}
-.cp-dial-svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.cp-dial-in {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  pointer-events: none;
-  white-space: nowrap;
-  text-shadow:
-    0 1px 4px #000,
-    0 0 10px #000;
-}
-.cp-dial-in b {
-  display: block;
-  font: 800 20px/1.15 ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-.cp-dial-in i {
-  display: block;
-  font-style: normal;
-  font-size: 10px;
-}
-.cp-dial-in span {
-  display: block;
-  color: var(--dc);
-  font-size: 10px;
-  font-weight: 700;
-}
-.cp-dial-lab {
-  position: absolute;
-  transform: translateX(-50%);
-  font-size: 10.5px;
-  font-weight: 700;
-  background: #0b0e14e6;
-  border: 1px solid #ffffff40;
-  border-radius: 12px;
-  padding: 3px 10px;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.cp-dial-lab span {
-  display: inline-block;
-  margin-left: 6px;
-  border: 1px solid var(--dc);
-  color: var(--dc);
-  border-radius: 8px;
-  padding: 0 5px;
-  font-size: 9.5px;
-}
-.cp-dial-lab span.on {
-  background: var(--dc);
-  color: #0b0e14;
-}
-.cp-root.wide .cp-dial-in b {
-  font-size: 26px;
-}
-.cp-root.wide .cp-dial-in i,
-.cp-root.wide .cp-dial-in span {
-  font-size: 12px;
-}
-/* 方位盤を開いている間 = 後ろの本は透ける(回すとこの本が入れ替わる) */
-.cp-stage.dial .cp-nd.small:not(.off) {
-  opacity: 0.42;
-  filter: grayscale(0.35);
-}
-.cp-stage.dial .cp-nd.center:not(.off) {
-  opacity: 0.22;
-}
-/* 回の入れ替わり = どこから順に(--d/--od = 0〜0.16秒のずれ)× どうめくれるか。 出ていく本は0.14秒で消え、入る本は0.15秒後から0.14秒で現れる */
-.cp-nd.off.swo {
-  transition: opacity 0.14s ease-in var(--od, 0ms);
-}
-.cp-nd.off.swo img {
-  transition: transform 0.14s ease-in var(--od, 0ms);
-}
-.cp-nd.off.swo-flip img {
-  transform: rotateY(70deg) scale(0.82);
-}
-.cp-nd.off.swo-pop img {
-  transform: scale(0.55);
-}
-.cp-nd.off.swo-slide img {
-  transform: translateX(calc(-16px * var(--sd, 1)));
-}
-.cp-nd.off.swo-drop img {
-  transform: translateY(14px);
-}
-.cp-nd.enter.sw-flip {
-  animation: cp-sw-flip 0.14s ease-out calc(var(--d, 0ms) + 150ms) backwards;
-}
-.cp-nd.enter.sw-fade {
-  animation: cp-in-fade 0.14s ease-out calc(var(--d, 0ms) + 150ms) backwards;
-}
-.cp-nd.enter.sw-pop {
-  animation: cp-sw-pop 0.14s cubic-bezier(0.3, 1.7, 0.5, 1) calc(var(--d, 0ms) + 150ms) backwards;
-}
-.cp-nd.enter.sw-slide {
-  animation: cp-sw-slide 0.14s ease-out calc(var(--d, 0ms) + 150ms) backwards;
-}
-.cp-nd.enter.sw-drop {
-  animation: cp-sw-drop 0.14s cubic-bezier(0.3, 1.5, 0.6, 1) calc(var(--d, 0ms) + 150ms) backwards;
-}
-@keyframes cp-sw-flip {
-  from {
-    transform: rotateY(-70deg) scale(0.82);
-    opacity: 0;
-  }
-}
-@keyframes cp-sw-pop {
-  from {
-    transform: scale(0.35);
-    opacity: 0;
-  }
-}
-@keyframes cp-sw-slide {
-  from {
-    transform: translateX(calc(18px * var(--sd, 1)));
-    opacity: 0;
-  }
-}
-@keyframes cp-sw-drop {
-  from {
-    transform: translateY(-22px);
-    opacity: 0;
-  }
-}
-/* 「ほか ▸」の2段目: 書影付きのタイル */
-.cp-mix.cp-more {
-  border-top-color: #e6ecf0;
-}
-.cp-mix.cp-more .cp-mix-h {
-  color: #e6ecf0;
-}
-.cp-more-sec {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.cp-more-re {
-  border: 1px solid #ff9f5a;
-  color: #ff9f5a;
-  background: none;
-  border-radius: 10px;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0 7px;
-  cursor: pointer;
-}
-.cp-tiles {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
-}
-.cp-tile {
-  border: 1.5px solid var(--c);
-  border-radius: 4px;
-  padding: 2px;
-  background: #0b0e14;
-  text-align: center;
-  cursor: pointer;
-  min-width: 0;
-}
-.cp-tile img,
-.cp-tile .cp-noimg {
-  display: block;
-  width: 100%;
-  height: 44px;
-  object-fit: cover;
-}
-.cp-tile b {
-  display: block;
-  font-size: 9.5px;
-  color: var(--c);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cp-tile i {
-  display: block;
-  font-style: normal;
-  font-size: 9px;
-  color: #9aa6b0;
-}
-.cp-tile.on {
-  box-shadow: 0 0 0 2px var(--c), 0 0 10px var(--c);
-}
-.cp-tile.on b {
-  background: var(--c);
-  color: #0b0e14;
-}
-.cp-tile:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-/* ── 7. PC の横長画面(案B・2026-10-15 ユーザ裁定「PCの横長の画面を全く生かし切れていない」) ──
- * 幅900px以上かつ横長 = .cp-root.wide(MagicCompass の sizesFor)。 下の札を右の欄(--pw)へ移し、縦を全部 輪に回す。
- * 本・名札の大きさは舞台の高さに合わせた倍率(--k / --ew・--eh / --efs)。 スマホの見た目はこの節では一切変えない。 */
-.cp-root.wide .cp-top,
-.cp-root.wide .cp-hist {
-  right: var(--pw);
-}
-.cp-root.wide .cp-tr {
-  right: calc(var(--pw) + 10px);
-}
-.cp-root.wide .cp-stage {
-  right: var(--pw);
-  bottom: 0;
-}
-.cp-root.wide .cp-koma-wrap,
-.cp-root.wide .cp-mix {
-  right: var(--pw);
-}
-.cp-root.wide .cp-toast {
-  left: calc((100% - var(--pw)) / 2);
-}
-.cp-root.wide .cp-top .cp-chip {
-  font-size: 13px;
-  padding: 3px 13px;
-}
-.cp-root.wide .cp-save {
-  font-size: 12.5px;
-  padding: 6px 13px;
-}
-.cp-root.wide .cp-hist img,
-.cp-root.wide .cp-hist .cp-noimg,
-.cp-root.wide .cp-q {
-  width: 32px;
-  height: 45px;
-}
-/* 糸の入口(書影+名札)。 名札は上半分の本では本の上(.up)= 中心の本とぶつからない向き */
-.cp-root.wide .cp-ent,
-.cp-root.wide .cp-ent > img,
-.cp-root.wide .cp-ent > .cp-noimg {
-  width: var(--ew);
-  height: var(--eh);
-}
-.cp-root.wide .cp-ent b {
-  top: calc(var(--eh) + 3px);
-  font-size: var(--efs);
-}
-.cp-root.wide .cp-ent b i {
-  font-size: calc(var(--efs) * 0.88);
-  /* ★名札は1行 = 題の右に冊数(案Y3・2026-10-16)。 縦を食わない分、輪を上下に広げる */
-  display: inline;
-  margin-left: 0.35em;
-}
-.cp-root.wide .cp-ent.up b {
-  top: auto;
-  bottom: calc(100% + 3px);
-}
-.cp-root.wide .cp-ent.more {
-  width: calc(var(--ew) * 1.15);
-}
-.cp-root.wide .cp-ent-stk {
-  height: var(--eh);
-}
-.cp-root.wide .cp-ent-stk img {
-  width: calc(42px * var(--k));
-  height: calc(59px * var(--k));
-}
-.cp-root.wide .cp-ent.more b {
-  width: calc(86px * var(--fk));
-}
-.cp-root.wide .cp-nd .cp-lb {
-  font-size: var(--efs);
-  width: calc(96px * var(--fk));
-}
-/* 広げた後の道具(✕ 閉じる・年表・引き直す・さらに絞る)と「N冊を広げる」 */
-.cp-root.wide .cp-sp {
-  font-size: 12px;
-  padding: 5px 10px 5px 8px;
-}
-.cp-root.wide .cp-neb-go {
-  font-size: 13px;
-  padding: 6px 14px;
-}
-.cp-root.wide .cp-neb-foot {
-  max-width: 220px;
-}
-/* ★引き出し(ほか・組み替え・さらに絞る)= 舞台の下に浮く箱(幅を絞って真ん中)。
- *  旧 = スマホと同じ「横いっぱい+タイル5列(1fr)」= PC ではタイルが横に伸び、書影の高さは44px固定なので
- *  細い帯に切り抜かれて何の本か分からなかった(2026-10-15 ユーザ「pcの画面が余りにひどい」写真)。 */
-.cp-root.wide .cp-mix {
-  left: 24px;
-  right: calc(var(--pw) + 24px);
-  bottom: 16px;
-  max-width: 920px;
-  margin: 0 auto;
-  max-height: 72%;
-  padding: 12px 14px 14px;
-  border: 1px solid #ffffff26;
-  border-top-width: 2px;
-  border-radius: 8px;
-  box-shadow: 0 12px 40px #000c;
-}
-.cp-root.wide .cp-mix-h {
-  font-size: 13px;
-}
-.cp-root.wide .cp-mix-sec {
-  font-size: 12px;
-}
-.cp-root.wide .cp-mix-body {
-  overflow-y: auto;
-}
-/* タイル = 本の縦横比のまま並べる(列の幅は固定・入るだけ並べる) */
-.cp-root.wide .cp-tiles {
-  grid-template-columns: repeat(auto-fill, 78px);
-  gap: 8px;
-}
-.cp-root.wide .cp-tile img,
-.cp-root.wide .cp-tile .cp-noimg {
-  height: auto;
-  aspect-ratio: 5 / 7;
-}
-.cp-root.wide .cp-tile b {
-  font-size: 11.5px;
-  margin-top: 2px;
-}
-.cp-root.wide .cp-tile i {
-  font-size: 10.5px;
-}
-.cp-root.wide .cp-mt {
-  font-size: 12px;
-}
-
-/* 札 → 右の欄: [表紙 | 題名] の下に 詳細の段・状態・紹介文・進む を横いっぱいに */
-.cp-root.wide .cp-sheet {
-  left: auto;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--pw);
-  min-height: 0;
-  max-height: none;
-  display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  align-content: start;
-  column-gap: 14px;
-  row-gap: 12px;
-  padding: 22px 20px;
-  overflow-y: auto;
-  border-top: 0;
-  border-left: 3px solid var(--kc);
-}
-.cp-root.wide .cp-sheet.bump {
-  transform: translateX(6px);
-}
-.cp-root.wide .cp-sheet-left {
-  grid-column: 1;
-  grid-row: 1;
-}
-.cp-root.wide .cp-sheet-left .cp-detail {
-  display: none;
-}
-.cp-root.wide .cp-sheet-body {
-  display: contents;
-}
-.cp-root.wide .cp-sheet-head {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
-  align-items: flex-start;
-  flex-direction: column;
-}
-.cp-root.wide .cp-sheet-acts,
-.cp-root.wide .cp-acts-pr,
-.cp-root.wide .cp-sheet-w,
-.cp-root.wide .cp-sheet-c,
-.cp-root.wide .cp-shelve-panel,
-.cp-root.wide .cp-go {
-  grid-column: 1 / -1;
-  margin-top: 0;
-}
-.cp-root.wide .cp-sheet-cov img,
-.cp-root.wide .cp-sheet-noimg {
-  width: 118px;
-  height: 165px;
-  border-radius: 3px;
-}
-.cp-root.wide .cp-sheet-t {
-  font-size: 20px;
-  line-height: 1.3;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.cp-root.wide .cp-sheet-w {
-  font-size: 12.5px;
-  line-height: 1.6;
-  white-space: normal;
-}
-.cp-root.wide .cp-sheet .cp-sheet-c,
-.cp-root.wide .cp-sheet.has-go .cp-sheet-c {
-  font-size: 15px;
-  line-height: 1.75;
-  -webkit-line-clamp: 12;
-}
-.cp-root.wide .cp-go {
-  justify-self: start;
-  font-size: 14px;
-  padding: 6px 14px;
-}
-.cp-sheet-acts {
-  display: flex;
-  gap: 8px;
-}
-.cp-acts-detail {
-  flex: 1;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--kc);
-  border: 2px solid var(--kc);
-  padding: 4px 0;
-  text-decoration: none;
-  white-space: nowrap;
-}
-/* ★2026-11-19 B1「色の立体」(globals.css .buy3d)。 大きさだけここで */
-.cp-acts-buy {
-  flex: 1;
-  font-size: 14px;
-  padding: 6px 0;
-}
-.cp-acts-pr {
-  font-size: 10.5px;
-  color: #8a96a0;
-  margin-top: -6px;
-}
-.cp-acts-detail:focus-visible,
-.cp-acts-buy:focus-visible {
-  outline: 2px solid #f2f2ec;
-  outline-offset: 2px;
-}
+/* ===== 「動きを減らす」設定 = 動かさず、止めた絵 ===== */
+.cp-root[data-reduce] :is(.n, .bd img, .wd, .dial, .path button, .sv path, .cp-koma-wrap, .cp-koma, .ck, .cp-ld *) { transition: none !important; animation: none !important; }

@@ -3,7 +3,10 @@
 import { useState } from "react";
 import type { MangaListItem } from "@/lib/schema";
 import { SHELVES, type ShelfId, type ShelfItem, itemKey, putItem, removeItem } from "@/lib/myShelf";
-import { useMyShelf } from "@/lib/useMyShelf";
+import type { useMyShelf } from "@/lib/useMyShelf";
+
+/** 本棚の状態。 ★ボタンと棚の欄で1つを使う(別々に持つと、しまった後のボタンが変わらない = 同じ画面の中では知らせが来ない) */
+type Shelf = ReturnType<typeof useMyShelf>;
 
 /** 本棚のアイコン(ヘッダーの「本棚」と同じ絵柄 = components/GlobalNav.tsx の NAV_SVG.本棚)。 */
 export function ShelfIcon({ size = 14 }: { size?: number }) {
@@ -21,8 +24,8 @@ export function ShelfIcon({ size = 14 }: { size?: number }) {
 }
 
 /**
- * 羅針盤のシートの「しまう」(2026-09-30 ユーザ裁定: 言葉=案A「しまう」・アイコン=ヘッダーの本棚)。
- * 押すとシートの中に 3つの棚(もってる/気になる/ほしい)が並び、選ぶと閉じる。
+ * 羅針盤の札の「しまう」(2026-09-30 ユーザ裁定: 言葉=案A「しまう」・アイコン=ヘッダーの本棚)。
+ * 押すと札の中に棚が並び、選ぶと閉じる。
  * しまった後はボタンが「✓ 気になる」のように棚の名前へ変わり、もう一度押すと棚の変更と取り出し。
  * ★もってるは「既刊まで」で入れる(巻数は本棚で直せる)。 題名・書影の控えは羅針盤が持つ索引の値をそのまま使う。
  * ★羅針盤は版を知らない(索引に版が無い)= 入れるのは版ラベル無しの1冊。 作品頁で版ごとにしまってある時は
@@ -33,8 +36,7 @@ function mineOf(items: ShelfItem[], slug: string): { mine: ShelfItem | undefined
   return { mine: all.find((x) => !x.edition) ?? all[0], count: all.length };
 }
 
-export function CompassShelveButton({ open, onToggle, slug }: { open: boolean; onToggle: () => void; slug: string }) {
-  const { items, ready } = useMyShelf();
+export function CompassShelveButton({ shelf: { items, ready }, open, onToggle, slug }: { shelf: Shelf; open: boolean; onToggle: () => void; slug: string }) {
   const { mine, count } = ready ? mineOf(items, slug) : { mine: undefined, count: 0 };
   const label = mine ? SHELVES.find((s) => s.id === mine.shelf)!.label : null;
   return (
@@ -59,8 +61,7 @@ export function CompassShelveButton({ open, onToggle, slug }: { open: boolean; o
   );
 }
 
-export function CompassShelvePanel({ item, onDone }: { item: MangaListItem; onDone: (msg: string) => void }) {
-  const { items, ready, update } = useMyShelf();
+export function CompassShelvePanel({ shelf: { items, ready, update }, item, onDone }: { shelf: Shelf; item: MangaListItem; onDone: (msg: string) => void }) {
   const { mine } = ready ? mineOf(items, item.slug) : { mine: undefined };
   const [confirm, setConfirm] = useState(false);
   const put = (shelf: ShelfId) => {
