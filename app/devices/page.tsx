@@ -9,7 +9,8 @@ import { loadColorEditions } from "@/lib/cornerData";
  * /devices = 電子書籍(漫画)を読むのにおすすめの端末(2026-11-24 ユーザ指示「電子書籍を読むのにおすすめのデバイスコーナー。
  *   この二つは私が使っているがとてもよい」)。 ★感想はユーザ(運営者)本人の言葉が芯 = 他サイトに無い価値。勝手に盛らない。
  * ★料金は書かない([[feedback_no_static_prices]])。 PR表記必須。 商品写真とリンクは Creators API getItems(2026-11-24)の
- *   images.primary.large / detailPageURL(tag 付き)をそのまま使う。 仕様は各商品ページの表記から。
+ *   images.primary.large / detailPageURL(tag 付き)をそのまま使う。
+ * 仕様と寸法はメーカーの公式ページで確かめた(2026-12-25): apple.com/jp/ipad-mini/specs ・ onyxboox.com/boox_gocolor7g2 ・ shop.boox.com。
  * 端末を足す時は DEVICES に1件足す(運営者が実際に使ったものだけ)。 同じ縮尺の絵にも出すなら SCALE にも足す。
  * 形は 2026-12-25 見直し案 17A = 上に同じ縮尺の絵、下に2台を並べて比べる。
  */
@@ -62,26 +63,26 @@ const DEVICES: Device[] = [
     ],
     good: [
       "電池持ちがとても良い(運営者の実感)",
-      "軽くて持ち歩きやすい",
+      "軽くて持ち歩きやすい(約156×137×6.4mm)",
       "光を反射して見る電子ペーパーなので、明るい所・屋外で見やすい",
-      "カラー表示(白黒300dpi・カラー150dpi)= カラー表紙・カラー版も色つきで",
+      "カラー表示(白黒300ppi・カラー150ppi)= カラー表紙・カラー版も色つきで",
       "中身は Android = Kindle 以外の電子書籍ストアのアプリも入る(Kindle 端末との大きな違い)",
     ],
     weak: [
       "暗い所はライトで読めるが目が疲れる(運営者の実感)",
       "ページをめくる時の表示の切り替えが液晶より遅い",
     ],
-    spec: ["7インチ Kaleido 3(カラー電子ペーパー)", "白黒300dpi / カラー150dpi", "Android", "容量 64GB", "スタイラス対応(筆圧4096段階)"],
+    spec: ["7インチ Kaleido 3(カラー電子ペーパー)", "白黒300ppi / カラー150ppi", "Android", "容量 64GB(microSDで足せる)", "専用ペン対応(別売り・筆圧4096段階)"],
   },
 ];
 
-/** 同じ縮尺の絵。 大きさは mm = [幅, 高さ]。
- *  ★仮の値(2026-12-25): iPad mini の本体は商品ページの表記(約195×133)。 ほかの寸法は、本番に出す前に商品ページで確かめる。
- *  page = 画面に、単行本と同じ縦横の比の頁を収めた時の大きさ */
+/** 同じ縮尺の絵。 大きさは mm = [幅, 高さ]。 端末の本体は公式ページの寸法、画面は公式の画素数÷画素密度×25.4。
+ *    iPad mini = 195.3×132.6mm ・ 2316×1512(326ppi) / BOOX = 156×137mm ・ 1680×1264(300ppi)
+ *  単行本は少年漫画の新書判のおよその大きさ。 page = 画面に、単行本と同じ縦横の比の頁を収めた時の大きさ */
 const SCALE: { name: string; sub: string; id?: string; look?: string; body?: [number, number]; screen?: [number, number]; page: [number, number] }[] = [
   { name: "単行本", sub: "少年漫画など", page: [113, 176] },
-  { name: "iPad mini", sub: "8.5インチ", id: "ipad-mini", look: "c-pd", body: [133, 195], screen: [118, 180], page: [116, 180] },
-  { name: "BOOX Go Color 7", sub: "7インチ", id: "boox-go-color-7", look: "c-bx", body: [137, 156], screen: [107, 142], page: [92, 142] },
+  { name: "iPad mini", sub: "8.5インチ", id: "ipad-mini", look: "c-pd", body: [132.6, 195.3], screen: [117.8, 180.4], page: [115.8, 180.4] },
+  { name: "BOOX Go Color 7", sub: "7インチ", id: "boox-go-color-7", look: "c-bx", body: [137, 156], screen: [107, 142.2], page: [91.3, 142.2] },
 ];
 /** 絵の中の漫画(カラー版の1巻の表紙)。 書影は作品の頁へのリンクと一緒に載せる決まり(/terms の3) */
 const SAMPLE = { slug: "boku-no-hero-academia", title: "僕のヒーローアカデミア" };
@@ -122,7 +123,7 @@ export default function DevicesPage() {
             })}
           </div>
         </div>
-        <p className="note">3つとも同じ縮尺です(およその寸法)。 絵の中の漫画は『<Link href={`/manga/${SAMPLE.slug}`}>{SAMPLE.title}</Link>』のカラー版です。</p>
+        <p className="note">3つとも同じ縮尺です(端末はメーカー公式の寸法、単行本はおよその大きさ)。 絵の中の漫画は『<Link href={`/manga/${SAMPLE.slug}`}>{SAMPLE.title}</Link>』のカラー版です。</p>
       </section>
 
       <section className="se">
