@@ -18,3 +18,5 @@ metadata:
 **できないこと**: 全文検索(前方一致で代用)/ テンプレートが付ける分類・隠し分類 / ダンプ以降の編集。 古い一時物 = `.cache/magazine-wiki`(API で取った151本)・`jawiki-latest-all-titles-in-ns0.gz` は不要。
 
 関連: [[magazine_corrections_mechanism]] [[site_gate_robots_claude_denied]]
+
+★**題に「&」の入る記事は `_wiki_local.py` で引けない**(2026-12-25 実踏。索引の側が `&amp;` のままの形で入っている)。「無い」と決める前に `&` → `&amp;` に変えた題で引き直す。

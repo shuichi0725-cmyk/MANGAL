@@ -1,32 +1,28 @@
 {
  "generated_for": "data/manga.v2",
- "generated_at": "2026-12-13",
- "pages": 70295,
- "pages_no_holes": 6617,
+ "generated_at": "2026-12-25",
+ "pages": 70136,
+ "pages_no_holes": 6638,
  "by_field": {
-  "magazine": 42135,
-  "anilist_unmatched": 32465,
-  "alt_title_en": 31847,
-  "release_date_month_only": 30428,
-  "synopsis": 26830,
-  "catch": 20457,
-  "cover_all_missing": 10855,
-  "synonyms_japanese": 4013,
-  "author_kana_missing": 2235,
-  "demographic": 1590,
-  "genres": 986,
-  "author_unknown": 82
+  "magazine": 42005,
+  "anilist_unmatched": 32102,
+  "alt_title_en": 31998,
+  "release_date_month_only": 30093,
+  "synopsis": 26569,
+  "catch": 20136,
+  "cover_all_missing": 10689,
+  "synonyms_japanese": 4041,
+  "author_kana_missing": 1997,
+  "demographic": 1805,
+  "genres": 1056,
+  "author_unknown": 66
  },
  "by_severity": {
-  "T2": 199030,
-  "T0": 2576,
-  "T1": 2317
+  "T2": 197633,
+  "T0": 2861,
+  "T1": 2063
  },
  "t0_blockers": [
-  {
-   "slug": "1-kiro-saki-no-shingou-wa-aka",
-   "field": "genres"
-  },
   {
    "slug": "1-nen-kagiri-no-keiyaku-kon-koushaku-sama-no-dekiai-tsuki",
    "field": "demographic"
@@ -54,6 +50,22 @@
   {
    "slug": "3-dome-no-jinsei-wa-wasuresararete-ita-oujo-sama-deshita",
    "field": "demographic"
+  },
+  {
+   "slug": "3-dome-no-koujo-wa-kojiin-de-hanahiraku",
+   "field": "demographic"
+  },
+  {
+   "slug": "3-dome-no-koujo-wa-kojiin-de-hanahiraku",
+   "field": "genres"
+  },
+  {
+   "slug": "47-todoufuken-jinrou-battle",
+   "field": "demographic"
+  },
+  {
+   "slug": "5-kaime-no-jinsei-tensei-shitara-shinisou-na-koji-deshita",
+   "field": "genres"
   },
   {
    "slug": "50-nengo-no-roujin-home",
@@ -84,10 +96,6 @@
    "field": "demographic"
   },
   {
-   "slug": "action-poozu-5000",
-   "field": "genres"
-  },
-  {
    "slug": "adoribukararaimei",
    "field": "demographic"
   },
@@ -101,6 +109,10 @@
   },
   {
    "slug": "ai-no-kiwami",
+   "field": "genres"
+  },
+  {
+   "slug": "ai-no-sonnet",
    "field": "genres"
   },
   {
@@ -138,6 +150,14 @@
   {
    "slug": "aisurukonyakushanikorosaretakoushakureijou-shinimodorishitehikarinokou",
    "field": "demographic"
+  },
+  {
+   "slug": "aita-san-oretachi-sefure-de-ii-no",
+   "field": "demographic"
+  },
+  {
+   "slug": "aita-san-oretachi-sefure-de-ii-no",
+   "field": "genres"
   },
   {
    "slug": "aitokairoiroarutokoro",
@@ -180,11 +200,27 @@
    "field": "genres"
   },
   {
+   "slug": "akogare-no-sakka-wa-ningen-ja-arimasen-deshita",
+   "field": "demographic"
+  },
+  {
+   "slug": "aku-no-reijou-to-12-no-hitomi",
+   "field": "demographic"
+  },
+  {
    "slug": "akujo-ga-ikinokoru-houhou-hakushaku-reijou-ni-tensei-shitakedo-shokei",
    "field": "demographic"
   },
   {
    "slug": "akujo-no-omei-henjou-itashimasu",
+   "field": "genres"
+  },
+  {
+   "slug": "akujo-no-recipe",
+   "field": "demographic"
+  },
+  {
+   "slug": "akujo-no-recipe",
    "field": "genres"
   },
   {
@@ -212,6 +248,10 @@
    "field": "demographic"
   },
   {
+   "slug": "akuma-san-no-8-jou-one-room-amayakashi-gohan",
+   "field": "genres"
+  },
+  {
    "slug": "akuma-to-ore-to",
    "field": "demographic"
   },
@@ -236,6 +276,14 @@
    "field": "demographic"
   },
   {
+   "slug": "akuryou-kinako-to-reikan-zero-otoko",
+   "field": "demographic"
+  },
+  {
+   "slug": "akutoku-kizoku-no-seizon-senryaku",
+   "field": "demographic"
+  },
+  {
    "slug": "akutousooegaku-buronsonnomangagensakushiron",
    "field": "demographic"
   },
@@ -252,12 +300,24 @@
    "field": "demographic"
   },
   {
-   "slug": "akuyaku-reijou-o-enjiteimasuga-oshiga-kirattekuremasen",
+   "slug": "akuyaku-reijou-no-yojouhan-off-shot-chronicle",
+   "field": "demographic"
+  },
+  {
+   "slug": "akuyaku-reijou-no-yojouhan-off-shot-chronicle",
    "field": "genres"
   },
   {
    "slug": "akuyaku-reijou-ore",
    "field": "demographic"
+  },
+  {
+   "slug": "akuyaku-reijou-wa-single-mother-ni-narimashita",
+   "field": "demographic"
+  },
+  {
+   "slug": "akuyaku-reijou-wa-single-mother-ni-narimashita",
+   "field": "genres"
   },
   {
    "slug": "akuyakukizokugahirakinaottehametsufuraguo-quot-jitsuryoku-quot-de",
@@ -292,12 +352,24 @@
    "field": "genres"
   },
   {
+   "slug": "amaesasete-yo-maria-sensei",
+   "field": "genres"
+  },
+  {
    "slug": "amai-uso-wa-kimi-ni-dake",
    "field": "demographic"
   },
   {
    "slug": "amai-uso-wa-kimi-ni-dake",
    "field": "genres"
+  },
+  {
+   "slug": "amaku-yawaraka-na-ori",
+   "field": "demographic"
+  },
+  {
+   "slug": "amakute-karakute-suppai",
+   "field": "demographic"
   },
   {
    "slug": "amakuteaoi-unmeino",
@@ -364,6 +436,10 @@
    "field": "demographic"
   },
   {
+   "slug": "ane-no-koto-ga-suki-na-hittou-majutsushi-sama-ni-migawari-de-totsuidara",
+   "field": "demographic"
+  },
+  {
    "slug": "anenoinukaramegahanasenai",
    "field": "demographic"
   },
@@ -374,10 +450,6 @@
   {
    "slug": "angel-soul",
    "field": "genres"
-  },
-  {
-   "slug": "angelica-no-suki-na-mono",
-   "field": "demographic"
   },
   {
    "slug": "anna-karenina-igarashi1997",
@@ -412,16 +484,8 @@
    "field": "demographic"
   },
   {
-   "slug": "aoba-to-kanon",
-   "field": "genres"
-  },
-  {
    "slug": "aoi-haru-no-manimani",
    "field": "demographic"
-  },
-  {
-   "slug": "aoi-haru-no-manimani",
-   "field": "genres"
   },
   {
    "slug": "aoi-me-no-koneko-no-shaa-ko",
@@ -448,12 +512,24 @@
    "field": "demographic"
   },
   {
+   "slug": "aoyagi-kyouju-no-saikou-no-shibou",
+   "field": "genres"
+  },
+  {
+   "slug": "apple-age",
+   "field": "demographic"
+  },
+  {
    "slug": "arafookenjanoisekaiseikatsunikkizero-soodoandosoosarisuwaarudo",
    "field": "demographic"
   },
   {
    "slug": "arasa-kyoushi-seito-no-teni-ni-makikomare-nidome-no-isekai-e",
    "field": "genres"
+  },
+  {
+   "slug": "arashi-ni-mau-psyche",
+   "field": "demographic"
   },
   {
    "slug": "aria-no-shinryouroku",
@@ -478,14 +554,6 @@
   {
    "slug": "arufa-girai-no-omega-reisoku-ga-kamokuna-kishi-ni-dekiai-sarerumade",
    "field": "demographic"
-  },
-  {
-   "slug": "arukekkonmaenofuukei",
-   "field": "demographic"
-  },
-  {
-   "slug": "ashihara-san-kyoudai-no-ani-to-otouto",
-   "field": "genres"
   },
   {
    "slug": "ashitamokiminiainiiku",
@@ -516,16 +584,28 @@
    "field": "demographic"
   },
   {
-   "slug": "atarashii-kokugo-ichinen",
-   "field": "genres"
-  },
-  {
    "slug": "atashi-ni-otero-o-odorasete-goran",
    "field": "demographic"
   },
   {
    "slug": "atashinchi-super",
    "field": "demographic"
+  },
+  {
+   "slug": "atashitachi-tte-tsukiatteruyone",
+   "field": "demographic"
+  },
+  {
+   "slug": "atashitachi-tte-tsukiatteruyone",
+   "field": "genres"
+  },
+  {
+   "slug": "ato-de-oitsuku-kara-saki-ni-ike-to-itte-dungeon-ni-nokori-5-nen",
+   "field": "demographic"
+  },
+  {
+   "slug": "ato-de-oitsuku-kara-saki-ni-ike-to-itte-dungeon-ni-nokori-5-nen",
+   "field": "genres"
   },
   {
    "slug": "awarenareirakukizokunokoiyukuhatewa",
@@ -537,6 +617,10 @@
   },
   {
    "slug": "ayakashikazokunoyoukoreijou-onmyoujitoseiryakukekkonsuru",
+   "field": "demographic"
+  },
+  {
+   "slug": "ayashii-ne-watashi-no-otouto-gyoomei-kun",
    "field": "demographic"
   },
   {
@@ -572,12 +656,16 @@
    "field": "genres"
   },
   {
-   "slug": "baito-saki-no-net-cafe-ga-naze-ka-class-no-bishoujotachi-no-tamariba",
+   "slug": "baito-saki-no-net-cafe-ga-nazeka-class-no-bishoujotachi-no-tamariba",
    "field": "demographic"
   },
   {
-   "slug": "baito-saki-no-net-cafe-ga-naze-ka-class-no-bishoujotachi-no-tamariba",
+   "slug": "baito-saki-no-net-cafe-ga-nazeka-class-no-bishoujotachi-no-tamariba",
    "field": "genres"
+  },
+  {
+   "slug": "baka-ni-kokuhaku",
+   "field": "demographic"
   },
   {
    "slug": "bakumatsu-no-sanshuu-monogatari",
@@ -613,6 +701,10 @@
   },
   {
    "slug": "bara-wa-utawanai",
+   "field": "genres"
+  },
+  {
+   "slug": "bartlet-fairy-basslet",
    "field": "genres"
   },
   {
@@ -734,6 +826,18 @@
   {
    "slug": "blue-print",
    "field": "genres"
+  },
+  {
+   "slug": "bocchan-to-wakagashira-san",
+   "field": "demographic"
+  },
+  {
+   "slug": "bocchan-to-wakagashira-san",
+   "field": "genres"
+  },
+  {
+   "slug": "bocchi-ga-atsumatte-viking-itte-mita",
+   "field": "demographic"
   },
   {
    "slug": "boitaboine",
@@ -872,6 +976,10 @@
    "field": "demographic"
   },
   {
+   "slug": "buaisou-na-henkyouhaku-sama-ga-konna-kikoushi-da-nante-kiitemasendeshita",
+   "field": "demographic"
+  },
+  {
    "slug": "buddy-monetize",
    "field": "demographic"
   },
@@ -892,6 +1000,14 @@
    "field": "demographic"
   },
   {
+   "slug": "butouha-oujo-no-sodatekata",
+   "field": "demographic"
+  },
+  {
+   "slug": "butouha-oujo-no-sodatekata",
+   "field": "genres"
+  },
+  {
    "slug": "butsurigata-shiromadoushi-no-kiseki",
    "field": "genres"
   },
@@ -908,6 +1024,14 @@
    "field": "demographic"
   },
   {
+   "slug": "caste-joui-ni-asobarete",
+   "field": "demographic"
+  },
+  {
+   "slug": "caste-joui-ni-asobarete",
+   "field": "genres"
+  },
+  {
    "slug": "chan-no-result",
    "field": "demographic"
   },
@@ -920,8 +1044,24 @@
    "field": "demographic"
   },
   {
+   "slug": "chenjingu-high",
+   "field": "demographic"
+  },
+  {
+   "slug": "chenjingu-high",
+   "field": "genres"
+  },
+  {
    "slug": "chi-chigiri-no-anasutashia",
    "field": "demographic"
+  },
+  {
+   "slug": "chibikko-tenseisha-wa-te-ni-oenai",
+   "field": "demographic"
+  },
+  {
+   "slug": "chibikko-tenseisha-wa-te-ni-oenai",
+   "field": "genres"
   },
   {
    "slug": "chibikoro-tenseisha-no-mofumofu-morigurashi",
@@ -940,8 +1080,24 @@
    "field": "genres"
   },
   {
+   "slug": "chicken-heart-serenade",
+   "field": "demographic"
+  },
+  {
+   "slug": "chicken-heart-serenade",
+   "field": "genres"
+  },
+  {
    "slug": "chigau-class-no-sukina-hito",
    "field": "demographic"
+  },
+  {
+   "slug": "chiisana-cook-san-no-isekai-recipe",
+   "field": "demographic"
+  },
+  {
+   "slug": "chiisana-cook-san-no-isekai-recipe",
+   "field": "genres"
   },
   {
    "slug": "chikyuu-ga-owarurashii-node-ima-kara-kimi-o-kankin-shimasu",
@@ -958,6 +1114,14 @@
   {
    "slug": "chikyuu-saigo-no-hi-no-gohan",
    "field": "demographic"
+  },
+  {
+   "slug": "chingu",
+   "field": "demographic"
+  },
+  {
+   "slug": "chingu",
+   "field": "genres"
   },
   {
    "slug": "chirizokonai-no-hiraeth",
@@ -1064,6 +1228,14 @@
    "field": "genres"
   },
   {
+   "slug": "cinderella-no-kutsujoku",
+   "field": "demographic"
+  },
+  {
+   "slug": "cinderella-no-kutsujoku",
+   "field": "genres"
+  },
+  {
    "slug": "clamp-premium-collection-angelic-layer",
    "field": "demographic"
   },
@@ -1128,6 +1300,18 @@
    "field": "demographic"
   },
   {
+   "slug": "dai-seidou-no-aru-machi",
+   "field": "genres"
+  },
+  {
+   "slug": "daidara",
+   "field": "demographic"
+  },
+  {
+   "slug": "daidara",
+   "field": "genres"
+  },
+  {
    "slug": "daijishin-no-nazo",
    "field": "genres"
   },
@@ -1148,8 +1332,20 @@
    "field": "demographic"
   },
   {
+   "slug": "daisougen-no-chiisana-ryoushu",
+   "field": "demographic"
+  },
+  {
    "slug": "daisukina-kimi-e-negaukoto",
    "field": "demographic"
+  },
+  {
+   "slug": "dakara-watashi-wa-korosukoto-ni-shita",
+   "field": "demographic"
+  },
+  {
+   "slug": "dakara-watashi-wa-korosukoto-ni-shita",
+   "field": "genres"
   },
   {
    "slug": "dakara-watashi-wa-umi-o-utsu",
@@ -1176,11 +1372,11 @@
    "field": "demographic"
   },
   {
-   "slug": "dare-ga-komadori-nigashita-no",
+   "slug": "danna-sama-businesslike-ni-ikimashou",
    "field": "demographic"
   },
   {
-   "slug": "dark-souls-redemption",
+   "slug": "dare-ga-komadori-nigashita-no",
    "field": "demographic"
   },
   {
@@ -1228,7 +1424,11 @@
    "field": "demographic"
   },
   {
-   "slug": "dekiai-wan-ko-wa-nigashite-kurenai",
+   "slug": "dekiaikon",
+   "field": "demographic"
+  },
+  {
+   "slug": "dekiaikon",
    "field": "genres"
   },
   {
@@ -1242,6 +1442,14 @@
   {
    "slug": "dekoboko-march",
    "field": "demographic"
+  },
+  {
+   "slug": "dekoreito-dekoreishon",
+   "field": "demographic"
+  },
+  {
+   "slug": "dekoreito-dekoreishon",
+   "field": "genres"
   },
   {
    "slug": "demon-academy",
@@ -1268,8 +1476,8 @@
    "field": "demographic"
   },
   {
-   "slug": "derikatesse",
-   "field": "genres"
+   "slug": "dete-ike-to-iwareta-node-dete-ikimasu",
+   "field": "demographic"
   },
   {
    "slug": "devilman-no-sekai",
@@ -1316,6 +1524,14 @@
    "field": "genres"
   },
   {
+   "slug": "dokibagu-yaminabehen",
+   "field": "demographic"
+  },
+  {
+   "slug": "dokibagu-yaminabehen",
+   "field": "genres"
+  },
+  {
    "slug": "dokidoki-sasende-hatano-kun",
    "field": "genres"
   },
@@ -1325,6 +1541,14 @@
   },
   {
    "slug": "doku-bara-no-majo-wa-shizuka-ni-kurashitai-noni",
+   "field": "genres"
+  },
+  {
+   "slug": "doku-hime-wa-norowareta-yubisaki-ni-haru-o-kou",
+   "field": "demographic"
+  },
+  {
+   "slug": "doku-hime-wa-norowareta-yubisaki-ni-haru-o-kou",
    "field": "genres"
   },
   {
@@ -1388,12 +1612,24 @@
    "field": "demographic"
   },
   {
+   "slug": "dou-shiyou-mo-naku-aishite-yo",
+   "field": "demographic"
+  },
+  {
    "slug": "doukyoningakonoyonomonjanai",
    "field": "demographic"
   },
   {
    "slug": "douyara-dare-ka-no-kaiki-ni-makikomareta-you-desu",
    "field": "demographic"
+  },
+  {
+   "slug": "downer-joushi-wa-soto-nomi-shitai",
+   "field": "demographic"
+  },
+  {
+   "slug": "downer-joushi-wa-soto-nomi-shitai",
+   "field": "genres"
   },
   {
    "slug": "dream-meikaazu-retsuten",
@@ -1420,10 +1656,6 @@
    "field": "demographic"
   },
   {
-   "slug": "dungeon-ni-deai-o-motomeru-no-wa-machigatteiru-darou-ka-shinsouhen",
-   "field": "genres"
-  },
-  {
    "slug": "dungeon-no-sokuryoushi",
    "field": "demographic"
   },
@@ -1433,6 +1665,14 @@
   },
   {
    "slug": "dungeon-ryoushu-no-gekokujou-ikinari-do-teihen-dungeon-no-master",
+   "field": "genres"
+  },
+  {
+   "slug": "dust-light-paris",
+   "field": "demographic"
+  },
+  {
+   "slug": "dust-light-paris",
    "field": "genres"
   },
   {
@@ -1512,6 +1752,14 @@
    "field": "demographic"
   },
   {
+   "slug": "eroge-fantasy-mitai-na-isekai-no-mobu-murabito-ni-tensei-shita",
+   "field": "demographic"
+  },
+  {
+   "slug": "eroge-fantasy-mitai-na-isekai-no-mobu-murabito-ni-tensei-shita",
+   "field": "genres"
+  },
+  {
    "slug": "eru-sensei-to-henshuu-kun",
    "field": "genres"
   },
@@ -1548,16 +1796,12 @@
    "field": "genres"
   },
   {
-   "slug": "faceless-dropout",
-   "field": "genres"
+   "slug": "fake-fiction",
+   "field": "demographic"
   },
   {
    "slug": "famitsuu-no-are",
    "field": "demographic"
-  },
-  {
-   "slug": "fanfaration",
-   "field": "genres"
   },
   {
    "slug": "fantajiiginga-nandeuchuunigoburinyaookugairunda",
@@ -1620,12 +1864,16 @@
    "field": "demographic"
   },
   {
-   "slug": "fukushuuki-ni-wa-naritakunai-node-subete-akuyaku-ni-oshitsukemasu",
+   "slug": "fukurou-to-tsugai-sama",
    "field": "demographic"
   },
   {
-   "slug": "funare-na-koi-ni-ii-ne-shite",
+   "slug": "fukurou-to-tsugai-sama",
    "field": "genres"
+  },
+  {
+   "slug": "fukushuuki-ni-wa-naritakunai-node-subete-akuyaku-ni-oshitsukemasu",
+   "field": "demographic"
   },
   {
    "slug": "furinsaretsumafukushuushimasuwatashitoimoutodotchigayokatta",
@@ -1650,6 +1898,14 @@
   {
    "slug": "fushi-no-dungeon-master",
    "field": "demographic"
+  },
+  {
+   "slug": "fushigi-de-kimyou-na-doubutsu-o-mederu",
+   "field": "demographic"
+  },
+  {
+   "slug": "fushigi-de-kimyou-na-doubutsu-o-mederu",
+   "field": "genres"
   },
   {
    "slug": "fushiou-no-musuko",
@@ -1700,6 +1956,14 @@
    "field": "demographic"
   },
   {
+   "slug": "fuwari-haru",
+   "field": "demographic"
+  },
+  {
+   "slug": "fuwari-haru",
+   "field": "genres"
+  },
+  {
    "slug": "gaaaaap",
    "field": "genres"
   },
@@ -1710,10 +1974,6 @@
   {
    "slug": "gakeppuchireijouwakishisamanokyuuainikizukanai",
    "field": "demographic"
-  },
-  {
-   "slug": "gaki-tte-iu-na-ore-o-miro",
-   "field": "genres"
   },
   {
    "slug": "gakuen-ouji-wa-ore-no-tonari-de-seishun-shitai",
@@ -1828,10 +2088,6 @@
    "field": "demographic"
   },
   {
-   "slug": "gendai-shakai-de-otome-game-no-akuyaku-reijou-o-suru-no-wa-chotto-taihen",
-   "field": "genres"
-  },
-  {
    "slug": "genga-otomo-katsuhiro-original-pictures",
    "field": "genres"
   },
@@ -1846,10 +2102,6 @@
   {
    "slug": "genteigikon-ichinenkannofuufu",
    "field": "demographic"
-  },
-  {
-   "slug": "getter-robo-zensho",
-   "field": "genres"
   },
   {
    "slug": "gevaudan-toiu-kemono",
@@ -1873,6 +2125,10 @@
   },
   {
    "slug": "ginba",
+   "field": "genres"
+  },
+  {
+   "slug": "ginmaku-to-senkin",
    "field": "genres"
   },
   {
@@ -1910,6 +2166,10 @@
   {
    "slug": "gofun-no-ace",
    "field": "demographic"
+  },
+  {
+   "slug": "gohan-wa-7-ji-no-houkou-desu",
+   "field": "genres"
   },
   {
    "slug": "gohan-zame",
@@ -1956,6 +2216,10 @@
    "field": "demographic"
   },
   {
+   "slug": "gokuraku-ni-wa-mada-hayai",
+   "field": "demographic"
+  },
+  {
    "slug": "gokuto-jihen-shuui-hanashi-akujiki",
    "field": "demographic"
   },
@@ -1988,7 +2252,11 @@
    "field": "demographic"
   },
   {
-   "slug": "gozen-0-ji-furyou-o-hiroimashita",
+   "slug": "gozen-0-ji-tokenai-mahou-o-watashi-ni-kakete",
+   "field": "demographic"
+  },
+  {
+   "slug": "gozen-0-ji-tokenai-mahou-o-watashi-ni-kakete",
    "field": "genres"
   },
   {
@@ -2002,6 +2270,10 @@
   {
    "slug": "gozenreiji-no-kitchen-kaa",
    "field": "genres"
+  },
+  {
+   "slug": "grand-new-days",
+   "field": "demographic"
   },
   {
    "slug": "green-boy-tashiroyumiya2026",
@@ -2020,6 +2292,22 @@
    "field": "demographic"
   },
   {
+   "slug": "guild-no-zatsuyougakari-ga-shin-no-kuromaku-deshita",
+   "field": "demographic"
+  },
+  {
+   "slug": "guilty-hall",
+   "field": "demographic"
+  },
+  {
+   "slug": "gunjin-koutei-wa-niizuma-o-neko-kawaigari-chuu",
+   "field": "demographic"
+  },
+  {
+   "slug": "gunjin-koutei-wa-niizuma-o-neko-kawaigari-chuu",
+   "field": "genres"
+  },
+  {
    "slug": "gunyochanwashippaisakujanai",
    "field": "demographic"
   },
@@ -2028,11 +2316,19 @@
    "field": "demographic"
   },
   {
+   "slug": "gureikiisu-no-makai-goyakuroku",
+   "field": "genres"
+  },
+  {
    "slug": "guru",
    "field": "demographic"
   },
   {
    "slug": "guuzen-tasuketa-bishoujo-ga-naze-ka-ore-ni-natsuiteshimatta-ken-nitsuite",
+   "field": "demographic"
+  },
+  {
+   "slug": "gyakkou-shita-akuyaku-reijou-wa-naze-ka-maryoku-o-ushinatta-node",
    "field": "demographic"
   },
   {
@@ -2049,10 +2345,6 @@
   },
   {
    "slug": "gyakkyounimakenaichaariiburaun",
-   "field": "demographic"
-  },
-  {
-   "slug": "gyakuten-reijou-sheriaane",
    "field": "demographic"
   },
   {
@@ -2124,6 +2416,10 @@
    "field": "demographic"
   },
   {
+   "slug": "haisuikou-ni-tsumatta-slime-o-hibi-katazukeru-dake-no-teihenshoku",
+   "field": "demographic"
+  },
+  {
    "slug": "haitatsuya-sederu-no-oshigoto-kiroku",
    "field": "genres"
   },
@@ -2161,6 +2457,14 @@
   },
   {
    "slug": "hana-to-kurage-to-refrain",
+   "field": "demographic"
+  },
+  {
+   "slug": "hana-to-yumehiko",
+   "field": "genres"
+  },
+  {
+   "slug": "hana-yukaba",
    "field": "demographic"
   },
   {
@@ -2208,8 +2512,28 @@
    "field": "genres"
   },
   {
+   "slug": "harakara",
+   "field": "demographic"
+  },
+  {
+   "slug": "harakara",
+   "field": "genres"
+  },
+  {
+   "slug": "harapeko-succubus-chan-wa-mitasaretai",
+   "field": "genres"
+  },
+  {
    "slug": "harinezumi-to-contrast",
    "field": "demographic"
+  },
+  {
+   "slug": "haru-no-rai-gokudou-ojou-no-sewagakari",
+   "field": "demographic"
+  },
+  {
+   "slug": "haru-no-rai-gokudou-ojou-no-sewagakari",
+   "field": "genres"
   },
   {
    "slug": "haru-o-daite-ita-daily",
@@ -2233,6 +2557,14 @@
   },
   {
    "slug": "haruno-san-no-koto-nante-zenzen-suki",
+   "field": "genres"
+  },
+  {
+   "slug": "haruyoi-shitoron",
+   "field": "demographic"
+  },
+  {
+   "slug": "haruyoi-shitoron",
    "field": "genres"
   },
   {
@@ -2261,6 +2593,10 @@
   },
   {
    "slug": "hatsukoi-no-kimi-wa-gyan-chuu-chan",
+   "field": "demographic"
+  },
+  {
+   "slug": "hatsukoi-no-shounen-wa-reitetsu-kishi-ni-hyouhen-shite-imashita",
    "field": "demographic"
   },
   {
@@ -2300,6 +2636,14 @@
    "field": "demographic"
   },
   {
+   "slug": "heihei-bonbon-neko-to-fuji",
+   "field": "demographic"
+  },
+  {
+   "slug": "heihei-bonbon-neko-to-fuji",
+   "field": "genres"
+  },
+  {
    "slug": "heion-ni-ikitai-wa-kyou-mo-kyou-to-te-sekai-o-sukuu",
    "field": "demographic"
   },
@@ -2320,7 +2664,11 @@
    "field": "demographic"
   },
   {
-   "slug": "hero-complex-taizan-5-tanpenshuu",
+   "slug": "hentai-koushaku-no-risou-no-oku-sama-kamen-no-yoru",
+   "field": "demographic"
+  },
+  {
+   "slug": "hentai-koushaku-no-risou-no-oku-sama-kamen-no-yoru",
    "field": "genres"
   },
   {
@@ -2344,12 +2692,20 @@
    "field": "demographic"
   },
   {
-   "slug": "hikari-meguri-matataite",
-   "field": "demographic"
+   "slug": "higan-de-randevuu",
+   "field": "genres"
   },
   {
    "slug": "hikari-no-niwa-yomitaro2026",
    "field": "demographic"
+  },
+  {
+   "slug": "hikikomori-joshi-wa-isekai-shoukan-sarete-megami-to-naru",
+   "field": "demographic"
+  },
+  {
+   "slug": "hikikomori-no-ore-ga-kawaii-guild-master-ni-sewa-o-yakare-makuttatte",
+   "field": "genres"
   },
   {
    "slug": "hime-sama-goranshin",
@@ -2358,6 +2714,14 @@
   {
    "slug": "himebushoumasamunemairu",
    "field": "demographic"
+  },
+  {
+   "slug": "himeshi-koi-moyu",
+   "field": "demographic"
+  },
+  {
+   "slug": "himeshi-koi-moyu",
+   "field": "genres"
   },
   {
    "slug": "himeyuritachi-no-okinawasen",
@@ -2372,16 +2736,16 @@
    "field": "genres"
   },
   {
+   "slug": "himote-salaryman-40-sai-no-tanjoubi-ni-totsuzen-daimadoushi-ni",
+   "field": "demographic"
+  },
+  {
    "slug": "hinekure-koushaku-wa-noroware-otome-ni-kudokareru",
    "field": "demographic"
   },
   {
    "slug": "hinikuya-majin-to-shinita-gari-no-shoujo",
    "field": "demographic"
-  },
-  {
-   "slug": "hinkon-ryokou-ki",
-   "field": "genres"
   },
   {
    "slug": "hino-matsuri-irasutoreeshonzu",
@@ -2416,16 +2780,8 @@
    "field": "demographic"
   },
   {
-   "slug": "hitamuki-shojo-wa-shiritagari-torihikisaki-to-e-chi-na-kyoudou-kaihatsu",
-   "field": "genres"
-  },
-  {
    "slug": "hito-ookami-to-elf",
    "field": "demographic"
-  },
-  {
-   "slug": "hitomi-gokuu-ron",
-   "field": "genres"
   },
   {
    "slug": "hitori-ja-dekinai-omajinai",
@@ -2468,6 +2824,10 @@
    "field": "demographic"
   },
   {
+   "slug": "home-choro-musou",
+   "field": "demographic"
+  },
+  {
    "slug": "home-te-nade-te-ii-ko-tte",
    "field": "demographic"
   },
@@ -2481,6 +2841,10 @@
   },
   {
    "slug": "hongiki-no-spica",
+   "field": "demographic"
+  },
+  {
+   "slug": "honkon-necropolis",
    "field": "demographic"
   },
   {
@@ -2552,6 +2916,10 @@
    "field": "genres"
   },
   {
+   "slug": "houseki-no-ko",
+   "field": "demographic"
+  },
+  {
    "slug": "hundred-note-coffin-robin",
    "field": "demographic"
   },
@@ -2566,6 +2934,14 @@
   {
    "slug": "hyaku-eiyuuden",
    "field": "demographic"
+  },
+  {
+   "slug": "hyakudai-heikifu",
+   "field": "demographic"
+  },
+  {
+   "slug": "hyakudai-heikifu",
+   "field": "genres"
   },
   {
    "slug": "hyakumanbun-no-ichi-rukusu",
@@ -2596,10 +2972,6 @@
    "field": "genres"
   },
   {
-   "slug": "i-sekai-guide-map",
-   "field": "genres"
-  },
-  {
    "slug": "i-sekai-kaa-chan",
    "field": "demographic"
   },
@@ -2624,8 +2996,20 @@
    "field": "genres"
   },
   {
+   "slug": "ice-lady",
+   "field": "genres"
+  },
+  {
    "slug": "ichi-kakeru",
    "field": "demographic"
+  },
+  {
+   "slug": "ichibangai-de-tsukamaete",
+   "field": "demographic"
+  },
+  {
+   "slug": "ichibangai-de-tsukamaete",
+   "field": "genres"
   },
   {
    "slug": "ichigun-danshi-wa-koishiteru",
@@ -2654,6 +3038,10 @@
   {
    "slug": "ichizu-dekiai-sengen",
    "field": "genres"
+  },
+  {
+   "slug": "ie-o-tsuihou-sareta-mahou-kusushi-wa",
+   "field": "demographic"
   },
   {
    "slug": "ie-shoku-aikyou-nashi-desu-ga",
@@ -2720,10 +3108,6 @@
    "field": "genres"
   },
   {
-   "slug": "ikiru-no-heta-na-takou-no-joshi",
-   "field": "genres"
-  },
-  {
    "slug": "ikki-tousen-master-works",
    "field": "genres"
   },
@@ -2742,6 +3126,14 @@
   {
    "slug": "im-watching-yuu",
    "field": "demographic"
+  },
+  {
+   "slug": "ima-wa-reimei-na-dake",
+   "field": "demographic"
+  },
+  {
+   "slug": "ima-wa-reimei-na-dake",
+   "field": "genres"
   },
   {
    "slug": "imagine-2020",
@@ -2800,14 +3192,6 @@
    "field": "demographic"
   },
   {
-   "slug": "inosensu-mesozzu-oshii-mamoru-enshutsu-note",
-   "field": "genres"
-  },
-  {
-   "slug": "inosensu-sousaku-note",
-   "field": "genres"
-  },
-  {
    "slug": "inoue-santa",
    "field": "genres"
   },
@@ -2818,6 +3202,14 @@
   {
    "slug": "intai-shita-ossan-kenja-daga-manadeshi-ga-tsuihousarete-kita-node-shoushin-ryokou-ni-tsurete-iku",
    "field": "demographic"
+  },
+  {
+   "slug": "inu-nomi-zo-shiru",
+   "field": "demographic"
+  },
+  {
+   "slug": "inu-nomi-zo-shiru",
+   "field": "genres"
   },
   {
    "slug": "inugamike-no-ichizoku-ikeuchi1984",
@@ -2858,6 +3250,22 @@
   {
    "slug": "isekai-de-wa-saioshi-ni-naritai",
    "field": "demographic"
+  },
+  {
+   "slug": "isekai-de-yakuza-hajimemashita",
+   "field": "demographic"
+  },
+  {
+   "slug": "isekai-dewa-kodomo-ga-dekiru-to-wakari",
+   "field": "demographic"
+  },
+  {
+   "slug": "isekai-dewa-kodomo-ga-dekiru-to-wakari",
+   "field": "genres"
+  },
+  {
+   "slug": "isekai-e-goshoukan-sare-chaimashita",
+   "field": "genres"
   },
   {
    "slug": "isekai-esute",
@@ -3032,6 +3440,14 @@
    "field": "demographic"
   },
   {
+   "slug": "itsuka-otogibanashi-ni-nattemo",
+   "field": "demographic"
+  },
+  {
+   "slug": "itsuka-otogibanashi-ni-nattemo",
+   "field": "genres"
+  },
+  {
    "slug": "itsukaojousamaninaritaikeidanjonhaishinshagahonmononoojousamani",
    "field": "demographic"
   },
@@ -3054,10 +3470,6 @@
   {
    "slug": "janomesan-wa-hohoemitai",
    "field": "demographic"
-  },
-  {
-   "slug": "japanimeeshon-wa-naze-yabureru-ka",
-   "field": "genres"
   },
   {
    "slug": "japon",
@@ -3118,6 +3530,10 @@
   {
    "slug": "jikochuu-datta-noni",
    "field": "genres"
+  },
+  {
+   "slug": "jimi-isekai",
+   "field": "demographic"
   },
   {
    "slug": "jimiooezukeshitarajitsuwaikemen-onzoushideshita",
@@ -3196,6 +3612,10 @@
    "field": "genres"
   },
   {
+   "slug": "joban-de-shinu-saikyou-no-sub-chara-ni-tensei-shita-node",
+   "field": "demographic"
+  },
+  {
    "slug": "joshikousei-ga-koroshiya-to",
    "field": "demographic"
   },
@@ -3252,6 +3672,10 @@
    "field": "demographic"
   },
   {
+   "slug": "junketsu-no-dansou-reijou-kishi-wa-isai-no-shukun-ni-ubawareru",
+   "field": "demographic"
+  },
+  {
    "slug": "junsuisugite-yabai-narumi-kun",
    "field": "demographic"
   },
@@ -3266,6 +3690,10 @@
   {
    "slug": "jusatsu-seijo-wa-ai-o-shiranai",
    "field": "genres"
+  },
+  {
+   "slug": "justice-saga",
+   "field": "demographic"
   },
   {
    "slug": "juujin-ounootetsukigamigomorimashite",
@@ -3296,6 +3724,10 @@
    "field": "genres"
   },
   {
+   "slug": "kabukichou-no-jouou-aina",
+   "field": "demographic"
+  },
+  {
    "slug": "kaette-kita-merchant-man",
    "field": "demographic"
   },
@@ -3321,6 +3753,10 @@
   },
   {
    "slug": "kaguya-omikawanamari2026",
+   "field": "demographic"
+  },
+  {
+   "slug": "kaibou-tantei",
    "field": "demographic"
   },
   {
@@ -3354,6 +3790,14 @@
   {
    "slug": "kaijuu-romantics",
    "field": "demographic"
+  },
+  {
+   "slug": "kaikan-wa-borderless",
+   "field": "demographic"
+  },
+  {
+   "slug": "kaikan-wa-borderless",
+   "field": "genres"
   },
   {
    "slug": "kaiki-tantei-ryuu-to-tora",
@@ -3416,11 +3860,11 @@
    "field": "demographic"
   },
   {
-   "slug": "kakuugun-no-joukan-to-buka",
+   "slug": "kakute-muhon-no-fuyu-wa-sari",
    "field": "demographic"
   },
   {
-   "slug": "kamakuramonogatari",
+   "slug": "kakuugun-no-joukan-to-buka",
    "field": "demographic"
   },
   {
@@ -3456,7 +3900,7 @@
    "field": "genres"
   },
   {
-   "slug": "kami-tono-keiyaku",
+   "slug": "kamikai-ikemen-haishinsha-ni-riatotsu-shite-mita",
    "field": "demographic"
   },
   {
@@ -3472,7 +3916,11 @@
    "field": "genres"
   },
   {
-   "slug": "kamoku-dakedo-mechakucha-nori-no-ii-kuroneko-chan",
+   "slug": "kamudo-kaze-no-kamudo",
+   "field": "demographic"
+  },
+  {
+   "slug": "kamudo-kaze-no-kamudo",
    "field": "genres"
   },
   {
@@ -3492,6 +3940,10 @@
    "field": "genres"
   },
   {
+   "slug": "kanchigai-kekkon",
+   "field": "demographic"
+  },
+  {
    "slug": "kanchigaida-yo-ne-senookun",
    "field": "demographic"
   },
@@ -3509,6 +3961,14 @@
   },
   {
    "slug": "kanojo-wa-ore-ga-kirai-rashii",
+   "field": "genres"
+  },
+  {
+   "slug": "kanpeki-na-motooutaishihi-wa-mamahaha-datte-otenomono",
+   "field": "demographic"
+  },
+  {
+   "slug": "kanpeki-na-motooutaishihi-wa-mamahaha-datte-otenomono",
    "field": "genres"
   },
   {
@@ -3532,16 +3992,8 @@
    "field": "demographic"
   },
   {
-   "slug": "kao-tsuki",
-   "field": "genres"
-  },
-  {
    "slug": "kaodakehaiyuu-ikuseichuunitsuki",
    "field": "demographic"
-  },
-  {
-   "slug": "kaori-yasan-no-matou-san",
-   "field": "genres"
   },
   {
    "slug": "karada-kara-hajimeru-dekiai-kekkon",
@@ -3558,6 +4010,10 @@
   {
    "slug": "karamitsuku-ai-de-tojikomete",
    "field": "genres"
+  },
+  {
+   "slug": "karasu-tengu-sama-to-saiai-no-chigiri",
+   "field": "demographic"
   },
   {
    "slug": "kare-no-na-wa-max",
@@ -3588,10 +4044,6 @@
    "field": "demographic"
   },
   {
-   "slug": "kaseifu-yondara-neko-ga-kita",
-   "field": "genres"
-  },
-  {
    "slug": "kaseifumiyukinotokimekireshipi",
    "field": "demographic"
   },
@@ -3612,11 +4064,31 @@
    "field": "demographic"
   },
   {
+   "slug": "kasou-suramu-de-garakuta-o-shuuri-shiteita-tenseisha",
+   "field": "demographic"
+  },
+  {
+   "slug": "kasou-suramu-de-garakuta-o-shuuri-shiteita-tenseisha",
+   "field": "genres"
+  },
+  {
    "slug": "kassai",
    "field": "demographic"
   },
   {
    "slug": "katabutsu-gunjin-no-ryouen",
+   "field": "demographic"
+  },
+  {
+   "slug": "katabutsu-ryman-no-tanoshii-oshikatsu",
+   "field": "demographic"
+  },
+  {
+   "slug": "katabutsu-ryman-no-tanoshii-oshikatsu",
+   "field": "genres"
+  },
+  {
+   "slug": "katarogu-tsuuhan-kara-hajimaru-tsuihou-reijou-no-slow-life",
    "field": "demographic"
   },
   {
@@ -3712,16 +4184,20 @@
    "field": "genres"
   },
   {
+   "slug": "keiyaku-kekkon-wa-saki-ni-rikon-o-iidashita-hou-no-kachi",
+   "field": "demographic"
+  },
+  {
+   "slug": "keiyaku-kekkon-wa-saki-ni-rikon-o-iidashita-hou-no-kachi",
+   "field": "genres"
+  },
+  {
    "slug": "keiyaku-kikan-wa-haramumade-binbou-stealth-reijou-ga-mashou",
    "field": "demographic"
   },
   {
    "slug": "keiyakukarahajimerubooi-miitsu-gaaru-oyakata-sorakaradaakuerufunoon",
    "field": "demographic"
-  },
-  {
-   "slug": "kekekeke",
-   "field": "genres"
   },
   {
    "slug": "kekkon-o-akirameta-cheat-majutsushi-dekiai-suru-manamusume-ga-dekita-node",
@@ -3772,6 +4248,10 @@
    "field": "genres"
   },
   {
+   "slug": "keyaki-shoutengai-sakura-no-yu",
+   "field": "demographic"
+  },
+  {
    "slug": "kibando",
    "field": "demographic"
   },
@@ -3785,6 +4265,10 @@
   },
   {
    "slug": "kigatsukebanekogairu",
+   "field": "demographic"
+  },
+  {
+   "slug": "kijouin-ke-no-hanayome",
    "field": "demographic"
   },
   {
@@ -3809,6 +4293,10 @@
   },
   {
    "slug": "kikitantan",
+   "field": "genres"
+  },
+  {
+   "slug": "kill-gyaru",
    "field": "genres"
   },
   {
@@ -3852,6 +4340,10 @@
    "field": "demographic"
   },
   {
+   "slug": "kimi-no-tonari-de-koi-o-shiru",
+   "field": "genres"
+  },
+  {
    "slug": "kimi-o-aisuru-koto-wa-dekinai-to-iwareta-node-neko-o-mederu-kotoni-shimashita",
    "field": "demographic"
   },
@@ -3869,14 +4361,6 @@
   },
   {
    "slug": "kimi-to-mata-meguri-aetara",
-   "field": "genres"
-  },
-  {
-   "slug": "kimi-to-sumitai-undiine",
-   "field": "genres"
-  },
-  {
-   "slug": "kimi-to-uso-no-kiss",
    "field": "genres"
   },
   {
@@ -3936,10 +4420,6 @@
    "field": "demographic"
   },
   {
-   "slug": "kirameki-no-dolphin-line",
-   "field": "genres"
-  },
-  {
    "slug": "kirawaremononoorewayarinaoshinosekaidegiteitachinigomaosuru",
    "field": "demographic"
   },
@@ -3980,6 +4460,14 @@
    "field": "demographic"
   },
   {
+   "slug": "kiss-wa-shita-kedo-tomodachi-da-yo-na",
+   "field": "demographic"
+  },
+  {
+   "slug": "kiss-wa-shita-kedo-tomodachi-da-yo-na",
+   "field": "genres"
+  },
+  {
    "slug": "kissa-kankodori",
    "field": "demographic"
   },
@@ -3997,6 +4485,10 @@
   },
   {
    "slug": "kisuwasousanoatodeagein",
+   "field": "demographic"
+  },
+  {
+   "slug": "kitakou-machiokoshibu-wa-machi-okosanai",
    "field": "demographic"
   },
   {
@@ -4096,6 +4588,10 @@
    "field": "demographic"
   },
   {
+   "slug": "koi-no-jumon-o-sasayaite",
+   "field": "genres"
+  },
+  {
    "slug": "koi-no-kasu-to-ai-no-kuzu",
    "field": "demographic"
   },
@@ -4106,6 +4602,14 @@
   {
    "slug": "koibitokeiyakuchuunitsuki-koushin",
    "field": "demographic"
+  },
+  {
+   "slug": "koigakure",
+   "field": "demographic"
+  },
+  {
+   "slug": "koigakure",
+   "field": "genres"
   },
   {
    "slug": "koigokorokaihatsujikkyou",
@@ -4164,7 +4668,11 @@
    "field": "demographic"
   },
   {
-   "slug": "kokoro-ni-wa-kekkon-shinai-riyuu-ga-aru",
+   "slug": "kokoro-ni-wa-kekkon-shinai-wake-ga-aru",
+   "field": "demographic"
+  },
+  {
+   "slug": "kokoro-variety-artworks2007",
    "field": "demographic"
   },
   {
@@ -4192,11 +4700,19 @@
    "field": "demographic"
   },
   {
+   "slug": "kokufu-kyoudan",
+   "field": "demographic"
+  },
+  {
    "slug": "kokuou-heika-anata-o-kyouikuitashimasu",
    "field": "demographic"
   },
   {
    "slug": "kokuoutachi-no-kekkon",
+   "field": "demographic"
+  },
+  {
+   "slug": "kokusaisen-gaishikei-ca-cafe-tenchou-ni-naru",
    "field": "demographic"
   },
   {
@@ -4212,14 +4728,6 @@
    "field": "genres"
   },
   {
-   "slug": "komori-no-kono-wa",
-   "field": "genres"
-  },
-  {
-   "slug": "kon-s-tone",
-   "field": "genres"
-  },
-  {
    "slug": "konbini-de-hajimaru-koi-no-hanashi",
    "field": "demographic"
   },
@@ -4230,6 +4738,10 @@
   {
    "slug": "konna-hazu-ja-nakatta",
    "field": "genres"
+  },
+  {
+   "slug": "konna-joushi-to-hatarakitai-wake-deshite",
+   "field": "demographic"
   },
   {
    "slug": "konnanosukininaranaiwakeganai",
@@ -4261,6 +4773,10 @@
   },
   {
    "slug": "kono-otoko-yuuryou-bukken-nitsuki",
+   "field": "demographic"
+  },
+  {
+   "slug": "kono-sekai-no-kouryaku-hon-o-hirotte-shimaimashita",
    "field": "demographic"
   },
   {
@@ -4372,10 +4888,6 @@
    "field": "demographic"
   },
   {
-   "slug": "kore-ga-boku-no-kaitou-de-aru",
-   "field": "genres"
-  },
-  {
    "slug": "kore-ijou-wa-mata-ashita",
    "field": "demographic"
   },
@@ -4402,10 +4914,6 @@
   {
    "slug": "kotoriraidaawatokaidekurashitai-mofumofunaaibouto-nonbiriisekaibouke",
    "field": "demographic"
-  },
-  {
-   "slug": "kotowazaehon",
-   "field": "genres"
   },
   {
    "slug": "kou-mietorun-yo-hiroshima-ken",
@@ -4440,11 +4948,19 @@
    "field": "demographic"
   },
   {
+   "slug": "kounai-san-dai-bijo-no-himo-shite-masu",
+   "field": "genres"
+  },
+  {
    "slug": "kounin-madara-kaizokubon",
    "field": "genres"
   },
   {
    "slug": "kouryaku-fukanou-na-kusogee-no-hiroin-ni-tensei-shiteita",
+   "field": "genres"
+  },
+  {
+   "slug": "kouryaku-hon-o-kushi-suru-saikyou-no-mahoutsukai",
    "field": "genres"
   },
   {
@@ -4540,11 +5056,15 @@
    "field": "genres"
   },
   {
-   "slug": "kumogakure-romantic",
-   "field": "genres"
+   "slug": "kudagitsune-no-monaka",
+   "field": "demographic"
   },
   {
    "slug": "kumonouewaitsumohare-anoyotokonoyonoaidaniarufushiginasekai",
+   "field": "demographic"
+  },
+  {
+   "slug": "kuni-ni-suterareta-rakuin-yuusha",
    "field": "demographic"
   },
   {
@@ -4584,11 +5104,11 @@
    "field": "demographic"
   },
   {
-   "slug": "kurohyou-denka-pheromone-ga-dadamore-desu",
+   "slug": "kurohyou-denka-pheromone-ga-dadamore-desuga",
    "field": "demographic"
   },
   {
-   "slug": "kurohyou-denka-pheromone-ga-dadamore-desu",
+   "slug": "kurohyou-denka-pheromone-ga-dadamore-desuga",
    "field": "genres"
   },
   {
@@ -4628,12 +5148,24 @@
    "field": "genres"
   },
   {
+   "slug": "kusuriya-no-hitorigoto-gaiden-shaoran-kaisouroku",
+   "field": "demographic"
+  },
+  {
    "slug": "kutakuma",
    "field": "demographic"
   },
   {
    "slug": "kutsunooto",
    "field": "demographic"
+  },
+  {
+   "slug": "kuuki-mitai-da-to-anata-ga-osshatta-node",
+   "field": "demographic"
+  },
+  {
+   "slug": "kuuki-mitai-da-to-anata-ga-osshatta-node",
+   "field": "genres"
   },
   {
    "slug": "kuusou-kissa-no-megurikata",
@@ -4653,6 +5185,10 @@
   },
   {
    "slug": "kuzu-na-kare-to-no-oshi-keiyaku",
+   "field": "demographic"
+  },
+  {
+   "slug": "kuzu-na-tokiwa-kun-no-etchi-wa-mero-sugiru",
    "field": "demographic"
   },
   {
@@ -4740,6 +5276,10 @@
    "field": "genres"
   },
   {
+   "slug": "kyoufu-souzai-kaii-otoko",
+   "field": "genres"
+  },
+  {
    "slug": "kyoukarabokuwakanojonobatsubatsuokaishousuru",
    "field": "demographic"
   },
@@ -4768,12 +5308,24 @@
    "field": "demographic"
   },
   {
+   "slug": "kyuuchuu-wa-uwasa-no-taenai-shokuba-nite",
+   "field": "demographic"
+  },
+  {
    "slug": "kyuukei-hairimasu",
    "field": "genres"
   },
   {
    "slug": "kyuuketsuki-to-chocolatier",
    "field": "demographic"
+  },
+  {
+   "slug": "kyuutei-no-chou-koushi",
+   "field": "demographic"
+  },
+  {
+   "slug": "kyuutei-no-chou-koushi",
+   "field": "genres"
   },
   {
    "slug": "kyuuyaku-seisho-manga-genesis",
@@ -4828,10 +5380,6 @@
    "field": "demographic"
   },
   {
-   "slug": "maajan-combo-riron-hou-juuritsu-no-mitsumori-to-oshibiki-senjutsu",
-   "field": "genres"
-  },
-  {
    "slug": "machi-bura-joker",
    "field": "genres"
   },
@@ -4852,11 +5400,23 @@
    "field": "demographic"
   },
   {
+   "slug": "madou-saikushi-noomii-no-isekai-craft-seikatsu",
+   "field": "demographic"
+  },
+  {
    "slug": "madousho-reijou",
    "field": "demographic"
   },
   {
    "slug": "madousho-reijou",
+   "field": "genres"
+  },
+  {
+   "slug": "magai-no-tate",
+   "field": "demographic"
+  },
+  {
+   "slug": "magai-no-tate",
    "field": "genres"
   },
   {
@@ -4916,10 +5476,6 @@
    "field": "genres"
   },
   {
-   "slug": "mai-friend-doubutsu-byouin-nisshi-dekamori",
-   "field": "genres"
-  },
-  {
    "slug": "maid-ga-yumemita-9-kagetsu",
    "field": "genres"
   },
@@ -4945,6 +5501,10 @@
   },
   {
    "slug": "maison-do-yumenonaka-no-mahou-no-o-heya",
+   "field": "demographic"
+  },
+  {
+   "slug": "maizen-sisters-4-koma-manga",
    "field": "demographic"
   },
   {
@@ -4976,6 +5536,10 @@
    "field": "genres"
   },
   {
+   "slug": "majomojo",
+   "field": "genres"
+  },
+  {
    "slug": "make-ota-funk-love",
    "field": "demographic"
   },
@@ -4996,6 +5560,10 @@
    "field": "demographic"
   },
   {
+   "slug": "mamee-to-chikkoino",
+   "field": "demographic"
+  },
+  {
    "slug": "mametabi-style",
    "field": "demographic"
   },
@@ -5010,10 +5578,26 @@
   {
    "slug": "mamono-no-hanayome",
    "field": "genres"
+  },
+  {
+   "slug": "mamono-tsukai-no-musume",
+   "field": "demographic"
+  },
+  {
+   "slug": "mamono-tsukai-no-musume",
+   "field": "genres"
+  },
+  {
+   "slug": "manazashi-wa-senkou",
+   "field": "demographic"
   },
   {
    "slug": "manben",
    "field": "genres"
+  },
+  {
+   "slug": "mandoragora-tte-baretara-toubatsu-desu-ka",
+   "field": "demographic"
   },
   {
    "slug": "manga-atom-hakase-no-soutaisei-riron",
@@ -5074,6 +5658,10 @@
   {
    "slug": "manga-koushi-no-shisou",
    "field": "demographic"
+  },
+  {
+   "slug": "manga-kyouryuu-no-nazo-kanzen-kaimei",
+   "field": "genres"
   },
   {
    "slug": "manga-nippon-no-rekishi-quiz",
@@ -5204,6 +5792,18 @@
    "field": "genres"
   },
   {
+   "slug": "maou-sama-kekkon-desu",
+   "field": "demographic"
+  },
+  {
+   "slug": "maou-sama-kekkon-desu",
+   "field": "genres"
+  },
+  {
+   "slug": "maou-sama-no-kinyoubi",
+   "field": "genres"
+  },
+  {
    "slug": "maou-sama-ri-ri-revenge",
    "field": "demographic"
   },
@@ -5218,6 +5818,10 @@
   {
    "slug": "mariana-densetsu-deep",
    "field": "genres"
+  },
+  {
+   "slug": "marriage-flight",
+   "field": "demographic"
   },
   {
    "slug": "marubuuru-no-akame-garasu-to-horobi-no-houshokushi",
@@ -5256,10 +5860,6 @@
    "field": "demographic"
   },
   {
-   "slug": "masutaazuobuyunibaasu-houkainoken",
-   "field": "demographic"
-  },
-  {
    "slug": "mata-ne-kamisama-restart",
    "field": "demographic"
   },
@@ -5280,7 +5880,23 @@
    "field": "genres"
   },
   {
+   "slug": "mayonaka-ni-aishite-yo",
+   "field": "demographic"
+  },
+  {
+   "slug": "mayonaka-ni-aishite-yo",
+   "field": "genres"
+  },
+  {
+   "slug": "mayonaka-no-geesen-de-boku-wa-kimi-ni-suki-da-to-iitakatta",
+   "field": "genres"
+  },
+  {
    "slug": "mayonnaise-ou-wa-binbou-ni-naritai-danjohi-1-tai-100-sekai-de-iku-kanchigai",
+   "field": "demographic"
+  },
+  {
+   "slug": "mayuri-no-shock-report-inori-no-michisuji",
    "field": "demographic"
   },
   {
@@ -5290,6 +5906,14 @@
   {
    "slug": "mazoku-o-shikonde-harem-tsukuru",
    "field": "demographic"
+  },
+  {
+   "slug": "me-men-tomo-ri-to-kimyou-na-game",
+   "field": "demographic"
+  },
+  {
+   "slug": "me-men-tomo-ri-to-kimyou-na-game",
+   "field": "genres"
   },
   {
    "slug": "mechakucha-tsuihou-sareru-hanashi",
@@ -5353,6 +5977,10 @@
   },
   {
    "slug": "meshi-bafu-shokudou-seikyounari",
+   "field": "demographic"
+  },
+  {
+   "slug": "meshitsukai-reijou-wa-kokkyou-o-koe",
    "field": "demographic"
   },
   {
@@ -5424,8 +6052,8 @@
    "field": "genres"
   },
   {
-   "slug": "minikui-ai-de-gomen",
-   "field": "genres"
+   "slug": "minikui-kotori-no-konyaku",
+   "field": "demographic"
   },
   {
    "slug": "minioboenonaidekiaidesugasokomadeaisaretarashikatanai-boukyakunootome",
@@ -5445,6 +6073,10 @@
   },
   {
    "slug": "miripuro",
+   "field": "demographic"
+  },
+  {
+   "slug": "miryou-mochi-no-ane-ni-ubawareru-jinsei-wa-mou-owari-ni-shimasu",
    "field": "demographic"
   },
   {
@@ -5504,10 +6136,6 @@
    "field": "genres"
   },
   {
-   "slug": "mizuki-shigeru-no-chuugoku-youkai-jiten",
-   "field": "genres"
-  },
-  {
    "slug": "mizuki-shigeru-no-karan-koron",
    "field": "genres"
   },
@@ -5521,10 +6149,6 @@
   },
   {
    "slug": "mizuki-shigeru-no-youkai-jiten",
-   "field": "genres"
-  },
-  {
-   "slug": "mizuki-shigeru-no-zoku-sekai-youkai-jiten",
    "field": "genres"
   },
   {
@@ -5545,6 +6169,10 @@
   },
   {
    "slug": "mobu-shisai-dakedo-kono-sekai-ga-otome-game-da-to-kizuitanode",
+   "field": "demographic"
+  },
+  {
+   "slug": "mochida-kun-wa-koi-o-shiteiru",
    "field": "demographic"
   },
   {
@@ -5572,19 +6200,11 @@
    "field": "genres"
   },
   {
-   "slug": "momoiro-campanella",
-   "field": "genres"
-  },
-  {
    "slug": "mondai-na-ouji-sama",
    "field": "demographic"
   },
   {
    "slug": "mondai-na-ouji-sama",
-   "field": "genres"
-  },
-  {
-   "slug": "monogatari-shoumetsu-ron",
    "field": "genres"
   },
   {
@@ -5602,6 +6222,10 @@
   {
    "slug": "moriagaranai-date",
    "field": "demographic"
+  },
+  {
+   "slug": "morino-san-darugara-mu",
+   "field": "genres"
   },
   {
    "slug": "morizono-miruku-no-kikikaikai",
@@ -5682,6 +6306,10 @@
   {
    "slug": "mujihi-na-koutei-no-aigan-chouhi",
    "field": "genres"
+  },
+  {
+   "slug": "mujikaku-tensai-renkinjutsushi-no-henkyou-machizukuri",
+   "field": "demographic"
   },
   {
    "slug": "mujouna-koutei-no-hisoyakana-to-ai",
@@ -5824,16 +6452,12 @@
    "field": "demographic"
   },
   {
-   "slug": "namaiki-na-m-ga-saikyou-no-joousama-de-aru-watashi-o-chouhatsu-shitekuru-bondage",
-   "field": "demographic"
-  },
-  {
-   "slug": "namaiki-na-m-ga-saikyou-no-joousama-de-aru-watashi-o-chouhatsu-shitekuru-bondage",
-   "field": "genres"
-  },
-  {
    "slug": "nan-no-torie-mo-nai-heibon-na-ore-ga-bijin-futago-shimai-o-inochigake",
    "field": "genres"
+  },
+  {
+   "slug": "nanami-kun-no-fukenzen-na-mousouheki",
+   "field": "demographic"
   },
   {
    "slug": "nananichikan-no-yotogi-inshuumura-de-kiraina-aitsu-to",
@@ -5876,6 +6500,10 @@
    "field": "demographic"
   },
   {
+   "slug": "narnia-koku-monogatari-majutsushi-no-oi",
+   "field": "demographic"
+  },
+  {
    "slug": "naruhodo-karada-tankentai",
    "field": "genres"
   },
@@ -5892,6 +6520,10 @@
    "field": "demographic"
   },
   {
+   "slug": "natsuita-ningyo-to-dekiai-koubi-o-suru-hanashi",
+   "field": "demographic"
+  },
+  {
    "slug": "natsume-to-natsume-more-perfume",
    "field": "demographic"
   },
@@ -5904,8 +6536,20 @@
    "field": "genres"
   },
   {
+   "slug": "nazomeita-koukennin",
+   "field": "genres"
+  },
+  {
    "slug": "nazotoki-iseki-hakkutsubu",
    "field": "demographic"
+  },
+  {
+   "slug": "nee-ore-dake-ni-shite",
+   "field": "demographic"
+  },
+  {
+   "slug": "nee-ore-dake-ni-shite",
+   "field": "genres"
   },
   {
    "slug": "neko-neko-nihonshi-bakumatsu-ishinden",
@@ -5936,10 +6580,6 @@
    "field": "demographic"
   },
   {
-   "slug": "neko-punch-deka-mori",
-   "field": "genres"
-  },
-  {
    "slug": "neko-to-coffee-tokidoki-koucha",
    "field": "demographic"
   },
@@ -5968,6 +6608,10 @@
    "field": "genres"
   },
   {
+   "slug": "nekomata-san-to-bukiyou-na-koi",
+   "field": "demographic"
+  },
+  {
    "slug": "nekomatakurobee",
    "field": "demographic"
   },
@@ -5981,10 +6625,6 @@
   },
   {
    "slug": "neneko-mama-no-oki-ni-mesu-mama",
-   "field": "genres"
-  },
-  {
-   "slug": "neriyakanaya",
    "field": "genres"
   },
   {
@@ -6028,7 +6668,7 @@
    "field": "genres"
   },
   {
-   "slug": "niihao-oishii-toukyou-hiyori",
+   "slug": "niihao-oishii-toukyou-biyori",
    "field": "demographic"
   },
   {
@@ -6050,6 +6690,18 @@
   {
    "slug": "nikushoku-onzoushi-ni-oboreruhodo-aisarete-imasu",
    "field": "genres"
+  },
+  {
+   "slug": "ningen-shikkaku-hikochi2010",
+   "field": "demographic"
+  },
+  {
+   "slug": "ningen-shikkaku-itou2010",
+   "field": "demographic"
+  },
+  {
+   "slug": "ningen-shikkaku-variety-artworks2007",
+   "field": "demographic"
   },
   {
    "slug": "ningenfushinnosuterareseijowakoisurukokoroominaifuri",
@@ -6076,7 +6728,19 @@
    "field": "demographic"
   },
   {
+   "slug": "nise-reijou-no-wakeari-auction-catalog",
+   "field": "demographic"
+  },
+  {
+   "slug": "nisemono-dato-tekikoku-ni-tsuihou-saremashitaga-douyara-honmono-no-seijo-wa-watashi-no-youdesu",
+   "field": "demographic"
+  },
+  {
    "slug": "nishihara-san-no-wakarinikui-koi",
+   "field": "demographic"
+  },
+  {
+   "slug": "nishiko-kun-to-higashigawa-kun",
    "field": "demographic"
   },
   {
@@ -6116,10 +6780,6 @@
    "field": "genres"
   },
   {
-   "slug": "noizu-ringu",
-   "field": "genres"
-  },
-  {
    "slug": "nomihose-jinyuu",
    "field": "demographic"
   },
@@ -6144,6 +6804,14 @@
    "field": "demographic"
   },
   {
+   "slug": "noroware-yuusha-to-tokitai-seijo",
+   "field": "demographic"
+  },
+  {
+   "slug": "noroware-yuusha-to-tokitai-seijo",
+   "field": "genres"
+  },
+  {
    "slug": "norowareta-akujo-wa-shishi-no-to-ai-ni-torawareru",
    "field": "demographic"
   },
@@ -6164,6 +6832,14 @@
    "field": "genres"
   },
   {
+   "slug": "nuikowa",
+   "field": "demographic"
+  },
+  {
+   "slug": "nuikowa",
+   "field": "genres"
+  },
+  {
    "slug": "nuinonaoshiya",
    "field": "demographic"
   },
@@ -6177,6 +6853,10 @@
   },
   {
    "slug": "o-tasuke-kyara-mo-raku-ja-nai",
+   "field": "demographic"
+  },
+  {
+   "slug": "oazuke-wa-warui-yoru-no-aizu",
    "field": "demographic"
   },
   {
@@ -6212,6 +6892,10 @@
    "field": "genres"
   },
   {
+   "slug": "ochikobore-taimashi-no-shohousen",
+   "field": "demographic"
+  },
+  {
    "slug": "ochikobore-yuusha-party-no-kitsuenjo",
    "field": "demographic"
   },
@@ -6221,6 +6905,14 @@
   },
   {
    "slug": "ochitaringowakoioshiru",
+   "field": "demographic"
+  },
+  {
+   "slug": "odorimachi-comic-house",
+   "field": "demographic"
+  },
+  {
+   "slug": "off-stage-love-side-re",
    "field": "demographic"
   },
   {
@@ -6238,6 +6930,10 @@
   {
    "slug": "oji-sama-yotogi-shite-kudasai",
    "field": "genres"
+  },
+  {
+   "slug": "ojou-sama-no-tsukamaekata",
+   "field": "demographic"
   },
   {
    "slug": "ojousannokeiyakukareshi",
@@ -6262,6 +6958,14 @@
   {
    "slug": "okazarihimenodekiaikeikaku",
    "field": "demographic"
+  },
+  {
+   "slug": "okinawa-no-picasso-kohatsu-yuuki-monogatari",
+   "field": "demographic"
+  },
+  {
+   "slug": "okinawa-no-picasso-kohatsu-yuuki-monogatari",
+   "field": "genres"
   },
   {
    "slug": "okitsunesamanookiniiri",
@@ -6336,14 +7040,6 @@
    "field": "genres"
   },
   {
-   "slug": "onna-urahikyaku-azusa",
-   "field": "demographic"
-  },
-  {
-   "slug": "onna-urahikyaku-azusa",
-   "field": "genres"
-  },
-  {
    "slug": "onnagirai-koushaku-wa-tada-hitori-no-reijou-ni-nomi-koi-o-suru",
    "field": "demographic"
   },
@@ -6386,6 +7082,10 @@
   {
    "slug": "ookami-ga-densha-no-unten-o-manabu-dake-no-manga",
    "field": "genres"
+  },
+  {
+   "slug": "ookami-ouji-no-hatsujou-osewagakari",
+   "field": "demographic"
   },
   {
    "slug": "ookami-papa-to-ouchi-gohan-de-kosodatechuu",
@@ -6452,6 +7152,10 @@
    "field": "demographic"
   },
   {
+   "slug": "ore-ga-fushimi-ni-tokimeiteru-wake-ga-nai",
+   "field": "demographic"
+  },
+  {
    "slug": "ore-ga-inmajutsu-de-dorei-harem-o-tsukuru-hanashi",
    "field": "demographic"
   },
@@ -6477,6 +7181,14 @@
   },
   {
    "slug": "ore-no-ojisan-wa-totemo-kawaii",
+   "field": "genres"
+  },
+  {
+   "slug": "ore-no-tsuihou-saretai-ganbou-zenin-ni-sukarete-kanawanai",
+   "field": "demographic"
+  },
+  {
+   "slug": "ore-no-tsuihou-saretai-ganbou-zenin-ni-sukarete-kanawanai",
    "field": "genres"
   },
   {
@@ -6556,6 +7268,14 @@
    "field": "demographic"
   },
   {
+   "slug": "osananajimi-complex",
+   "field": "demographic"
+  },
+  {
+   "slug": "osananajimi-complex",
+   "field": "genres"
+  },
+  {
    "slug": "osananajimi-ni-kage-de-tsugou-no-yoi-otoko-yobawari-sareta-ore-wa-koui-o-reset-s",
    "field": "genres"
   },
@@ -6588,6 +7308,14 @@
    "field": "demographic"
   },
   {
+   "slug": "oshiatteru-futari",
+   "field": "demographic"
+  },
+  {
+   "slug": "oshiatteru-futari",
+   "field": "genres"
+  },
+  {
    "slug": "oshikatsu-de-subete-o-ushinatta-watashi",
    "field": "demographic"
   },
@@ -6616,10 +7344,6 @@
    "field": "demographic"
   },
   {
-   "slug": "oshokujidokoro-nirubaana",
-   "field": "genres"
-  },
-  {
    "slug": "ossan-wa-nimotsu-demo-motteroyo",
    "field": "demographic"
   },
@@ -6628,8 +7352,24 @@
    "field": "demographic"
   },
   {
+   "slug": "otetsudai-momonga",
+   "field": "demographic"
+  },
+  {
+   "slug": "otetsudai-momonga",
+   "field": "genres"
+  },
+  {
    "slug": "otome-game-heroine-no-hikitateyaku-no-imouto-ni-tensei-shita",
    "field": "demographic"
+  },
+  {
+   "slug": "otona-ekaki-no-hyonna-kikkake-sekai-bakusou-travel",
+   "field": "demographic"
+  },
+  {
+   "slug": "otona-ekaki-no-hyonna-kikkake-sekai-bakusou-travel",
+   "field": "genres"
   },
   {
    "slug": "otona-no-appuappudeeto",
@@ -6642,10 +7382,6 @@
   {
    "slug": "otona-no-natsuyasumi-moto-yan-doukyuusei-to-musekaeru-atsui-sannichikan",
    "field": "demographic"
-  },
-  {
-   "slug": "otonari-no-tenshi-sama-after-the-rain",
-   "field": "genres"
   },
   {
    "slug": "otsubone-sama-misoji-ol-no-tenshoku",
@@ -6666,6 +7402,10 @@
   {
    "slug": "ouji-ga-kuuki-yomanasugiru",
    "field": "demographic"
+  },
+  {
+   "slug": "ouji-no-kyuukon-wa-midara-de-mitsuama",
+   "field": "genres"
   },
   {
    "slug": "ouji-wa-muku-na-shinkan-o-koyonaku-aisu",
@@ -6696,6 +7436,14 @@
    "field": "demographic"
   },
   {
+   "slug": "outaishi-no-saiaihime",
+   "field": "demographic"
+  },
+  {
+   "slug": "outaishi-no-saiaihime",
+   "field": "genres"
+  },
+  {
    "slug": "outer-rekku",
    "field": "demographic"
   },
@@ -6704,8 +7452,20 @@
    "field": "genres"
   },
   {
+   "slug": "ovehanegura-gou-no-akumu",
+   "field": "genres"
+  },
+  {
    "slug": "over-heal-healer-ka-to-omottara-kyousenshi-datta-ken",
    "field": "demographic"
+  },
+  {
+   "slug": "oyasai-rebellion",
+   "field": "demographic"
+  },
+  {
+   "slug": "oyasai-rebellion",
+   "field": "genres"
   },
   {
    "slug": "oyoso100nenyuuheisareteitamajutsushifuufuwasekaiomeguru",
@@ -6714,6 +7474,10 @@
   {
    "slug": "paburo-rora-no-eiyuu-tan",
    "field": "demographic"
+  },
+  {
+   "slug": "pakoheru",
+   "field": "genres"
   },
   {
    "slug": "pan-ga-daisuki",
@@ -6756,20 +7520,20 @@
    "field": "demographic"
   },
   {
-   "slug": "pingu-fun-book",
-   "field": "demographic"
-  },
-  {
-   "slug": "pingu-fun-book",
-   "field": "genres"
-  },
-  {
    "slug": "pinky-comic",
    "field": "genres"
   },
   {
    "slug": "piron-no-himitsu",
    "field": "demographic"
+  },
+  {
+   "slug": "piupa-asano-inio-tanpenshuu",
+   "field": "demographic"
+  },
+  {
+   "slug": "piupa-asano-inio-tanpenshuu",
+   "field": "genres"
   },
   {
    "slug": "pixel-works",
@@ -6824,14 +7588,6 @@
    "field": "demographic"
   },
   {
-   "slug": "pose-catalog",
-   "field": "demographic"
-  },
-  {
-   "slug": "pose-file",
-   "field": "demographic"
-  },
-  {
    "slug": "premier-remarriage",
    "field": "genres"
   },
@@ -6841,6 +7597,10 @@
   },
   {
    "slug": "project-papo-resonance",
+   "field": "genres"
+  },
+  {
+   "slug": "project-sugar-rippu",
    "field": "genres"
   },
   {
@@ -6854,14 +7614,6 @@
   {
    "slug": "psychopath-gari",
    "field": "demographic"
-  },
-  {
-   "slug": "puchi-hontouni-atta-yukaina-hanashi-saikyou-shinrei-hiken-sp",
-   "field": "genres"
-  },
-  {
-   "slug": "puchi-hontouni-atta-yukaina-hanashi-yabasa-bakuhatsu-shokuba-houkai-sp",
-   "field": "genres"
   },
   {
    "slug": "punikoon",
@@ -6940,6 +7692,10 @@
    "field": "demographic"
   },
   {
+   "slug": "rankeichin-luo-xiaohei-senki-gaiden",
+   "field": "demographic"
+  },
+  {
    "slug": "rasubosu-kei-akuyaku-reisoku-ga-nozomu-no-wa",
    "field": "demographic"
   },
@@ -6956,7 +7712,35 @@
    "field": "genres"
   },
   {
+   "slug": "reijou-ranking",
+   "field": "demographic"
+  },
+  {
+   "slug": "reijou-ranking",
+   "field": "genres"
+  },
+  {
    "slug": "reijou-vtuber-wa-maid-no-yashoku-ni-juurin-sareru",
+   "field": "demographic"
+  },
+  {
+   "slug": "reijoutachi-no-karei-naru-danzai",
+   "field": "genres"
+  },
+  {
+   "slug": "reiketsu-kizoku-no-konyaku-kyozetsuroku",
+   "field": "demographic"
+  },
+  {
+   "slug": "reiketsu-kizoku-no-konyaku-kyozetsuroku",
+   "field": "genres"
+  },
+  {
+   "slug": "reikoku-koutei-wa-hitojichi-oujo-o-dekiai-chuu",
+   "field": "demographic"
+  },
+  {
+   "slug": "reikoku-sanbou-no-fuufu-enman-keikaku",
    "field": "demographic"
   },
   {
@@ -6980,6 +7764,14 @@
    "field": "demographic"
   },
   {
+   "slug": "renai-mahou-gakuin",
+   "field": "demographic"
+  },
+  {
+   "slug": "renai-wa-raise-ganbaru-tsumori-ga-tenseisaki-de-konyaku-haki",
+   "field": "demographic"
+  },
+  {
    "slug": "renchi-to-kudamono",
    "field": "demographic"
   },
@@ -6989,6 +7781,22 @@
   },
   {
    "slug": "renkinjutsushi-karen-wa-mou-dakyou-shimasen",
+   "field": "genres"
+  },
+  {
+   "slug": "renkinjutsushi-no-handmade",
+   "field": "demographic"
+  },
+  {
+   "slug": "renkinjutsushi-no-handmade",
+   "field": "genres"
+  },
+  {
+   "slug": "renkinjutsushi-no-henkyou-saisei-slow-life",
+   "field": "demographic"
+  },
+  {
+   "slug": "renkinjutsushi-no-henkyou-saisei-slow-life",
    "field": "genres"
   },
   {
@@ -7097,6 +7905,14 @@
   },
   {
    "slug": "rival-araibaru",
+   "field": "genres"
+  },
+  {
+   "slug": "rival-douki-no-hitamuki-kajou-ai",
+   "field": "demographic"
+  },
+  {
+   "slug": "rival-douki-no-hitamuki-kajou-ai",
    "field": "genres"
   },
   {
@@ -7260,6 +8076,14 @@
    "field": "demographic"
   },
   {
+   "slug": "saigo-no-majo-no-omajinai",
+   "field": "demographic"
+  },
+  {
+   "slug": "saigo-no-majo-no-omajinai",
+   "field": "genres"
+  },
+  {
    "slug": "saigonokougikanzenbanmangakabunpitsukagakayamazakimari-hyougentojiyuu",
    "field": "demographic"
   },
@@ -7273,6 +8097,10 @@
   },
   {
    "slug": "saikyou-bonno-kyoudai-smoking-savage-gaiden",
+   "field": "genres"
+  },
+  {
+   "slug": "saikyou-jubutsu-reijou",
    "field": "genres"
   },
   {
@@ -7372,10 +8200,6 @@
    "field": "demographic"
   },
   {
-   "slug": "sakenohosomichisupesharu-saketosakananosaijiki",
-   "field": "demographic"
-  },
-  {
    "slug": "saki-no-kousetsu-hyakumonogatari",
    "field": "demographic"
   },
@@ -7422,6 +8246,14 @@
   {
    "slug": "sakuranbodaiarii",
    "field": "demographic"
+  },
+  {
+   "slug": "sakusenmei-wa-junjou",
+   "field": "demographic"
+  },
+  {
+   "slug": "sakusenmei-wa-junjou",
+   "field": "genres"
   },
   {
    "slug": "sakusha-no-kimochi-o-kotaenasai",
@@ -7480,6 +8312,10 @@
    "field": "demographic"
   },
   {
+   "slug": "satanica",
+   "field": "genres"
+  },
+  {
    "slug": "satonaka-machiko-sakuhinshuu",
    "field": "genres"
   },
@@ -7510,6 +8346,18 @@
   {
    "slug": "second-treasure",
    "field": "genres"
+  },
+  {
+   "slug": "seichouritsu-100-bai-cheat-no-tensei-youjo",
+   "field": "demographic"
+  },
+  {
+   "slug": "seichouritsu-100-bai-cheat-no-tensei-youjo",
+   "field": "genres"
+  },
+  {
+   "slug": "seijo-no-imouto-no-shirinugui-o-oosetsukatta-tada-no-jijo-de-gozaimasu",
+   "field": "demographic"
   },
   {
    "slug": "seijo-sama-ni-naritai-noni-kougeki-mahou-shika-tsukaenai-n-desu",
@@ -7544,8 +8392,12 @@
    "field": "genres"
   },
   {
-   "slug": "seinarunamakemononoboukensashieshuu",
+   "slug": "seinaru-hime-no-kakushigoto",
    "field": "genres"
+  },
+  {
+   "slug": "seinaru-koutei-ga-tonda-kakure-zetsurin-datta-ken",
+   "field": "demographic"
   },
   {
    "slug": "seinen-h",
@@ -7668,6 +8520,14 @@
    "field": "demographic"
   },
   {
+   "slug": "senpai-no-karada-o-ore-no-mouai-de-uwagaki-shimasu",
+   "field": "demographic"
+  },
+  {
+   "slug": "senpai-no-karada-o-ore-no-mouai-de-uwagaki-shimasu",
+   "field": "genres"
+  },
+  {
    "slug": "senpai-to-kouhai-dai-abare-no-hibi",
    "field": "genres"
   },
@@ -7697,10 +8557,6 @@
   },
   {
    "slug": "serafikku-feather-irasutoreeshonzu",
-   "field": "genres"
-  },
-  {
-   "slug": "seven-rails-bokura-ga-shihatsu-ni-noru-riyuu",
    "field": "genres"
   },
   {
@@ -7746,10 +8602,6 @@
   {
    "slug": "sherlock-plus-akademii",
    "field": "demographic"
-  },
-  {
-   "slug": "shi-ni-modotta-kedo-anata-no-moto-e-wa-modorimasen",
-   "field": "genres"
   },
   {
    "slug": "shi-nikake-shoujo-to-kumo-ouji",
@@ -7820,6 +8672,14 @@
    "field": "genres"
   },
   {
+   "slug": "shiitagerare-no-majutsushi-reijou-wa-hyourou-saishou-sama-ni-dekiai-sareru",
+   "field": "demographic"
+  },
+  {
+   "slug": "shiitagerare-reijou-desu-koori-no-koushaku-ga-hyouhen-shitara-dekiai-ga-atsusugite-torokesoudesu",
+   "field": "genres"
+  },
+  {
    "slug": "shiitagerare-seijo-to-itto-koushaku-kari-hajime-kon-nohazu-ga-dekiai-s",
    "field": "demographic"
   },
@@ -7880,6 +8740,10 @@
    "field": "genres"
   },
   {
+   "slug": "shinigami-ena2025",
+   "field": "demographic"
+  },
+  {
    "slug": "shinigami-shoujo-wa-kage-kara-oshi-o-nagametai",
    "field": "demographic"
   },
@@ -7898,6 +8762,34 @@
   {
    "slug": "shinimodori-no-hanayome",
    "field": "demographic"
+  },
+  {
+   "slug": "shinimodori-oujo-no-yarinaoshi-dekiai-kon",
+   "field": "demographic"
+  },
+  {
+   "slug": "shinimodori-oujo-no-yarinaoshi-dekiai-kon",
+   "field": "genres"
+  },
+  {
+   "slug": "shinimodori-oujo-wa-zense-no-otto-no-hatsukoi-o-jouju-saseru-tame-migawari-no-shi-o-nozomu",
+   "field": "demographic"
+  },
+  {
+   "slug": "shinimodotta-ore-wa-seinaru-yuusha-o-yamete",
+   "field": "demographic"
+  },
+  {
+   "slug": "shinimodotta-ore-wa-seinaru-yuusha-o-yamete",
+   "field": "genres"
+  },
+  {
+   "slug": "shinita-gari-no-oujo",
+   "field": "demographic"
+  },
+  {
+   "slug": "shinita-gari-no-oujo",
+   "field": "genres"
   },
   {
    "slug": "shinitai-anata-ni-danshi-daigakusei-ga-oniku-o-gochisou-shitekureru",
@@ -7922,6 +8814,10 @@
   {
    "slug": "shinobedo-mo",
    "field": "genres"
+  },
+  {
+   "slug": "shinoburedo-shinobi-blade",
+   "field": "demographic"
   },
   {
    "slug": "shinohara-chie",
@@ -7960,16 +8856,20 @@
    "field": "demographic"
   },
   {
-   "slug": "shiosai-no-riri",
-   "field": "genres"
-  },
-  {
    "slug": "shiotaiounaosananajimiganazekaoredakeniamaindesukedo",
    "field": "demographic"
   },
   {
    "slug": "shirakawa-kun-no-gosan",
    "field": "demographic"
+  },
+  {
+   "slug": "shiran-sama-ni-wa-nabikimasen",
+   "field": "demographic"
+  },
+  {
+   "slug": "shiran-sama-ni-wa-nabikimasen",
+   "field": "genres"
   },
   {
    "slug": "shiratori-kazuko-wa-31-kaku",
@@ -7997,6 +8897,14 @@
   },
   {
    "slug": "shiroi-keiyaku-kekkon-no-uso",
+   "field": "genres"
+  },
+  {
+   "slug": "shiroi-kekkon-saikou-desu",
+   "field": "demographic"
+  },
+  {
+   "slug": "shiroi-kekkon-saikou-desu",
    "field": "genres"
   },
   {
@@ -8080,6 +8988,10 @@
    "field": "genres"
   },
   {
+   "slug": "shokujin-keikaku",
+   "field": "demographic"
+  },
+  {
    "slug": "short-cake-to-kase-san",
    "field": "genres"
   },
@@ -8092,11 +9004,11 @@
    "field": "genres"
   },
   {
-   "slug": "shoujo-zasshiron",
-   "field": "genres"
+   "slug": "shoukan-sareta-migawari-no-nie-hime-wa-i-sekai-sabaku-no-zetsurin-kout",
+   "field": "demographic"
   },
   {
-   "slug": "shoukan-sareta-migawari-no-nie-hime-wa-i-sekai-sabaku-no-zetsurin-kout",
+   "slug": "shounin-reijou-wa-okane-no-chikara-de-musou-suru",
    "field": "demographic"
   },
   {
@@ -8124,6 +9036,22 @@
    "field": "genres"
   },
   {
+   "slug": "shunka-shuutou-gojiai-recipe",
+   "field": "demographic"
+  },
+  {
+   "slug": "shunka-shuutou-gojiai-recipe",
+   "field": "genres"
+  },
+  {
+   "slug": "shura-youjo-no-eiyuu-tan",
+   "field": "demographic"
+  },
+  {
+   "slug": "shura-youjo-no-eiyuu-tan",
+   "field": "genres"
+  },
+  {
    "slug": "shuu-kun-wa-umi-chan-ni-ijimeraretai",
    "field": "demographic"
   },
@@ -8138,6 +9066,14 @@
   {
    "slug": "shuugen-no-kago",
    "field": "demographic"
+  },
+  {
+   "slug": "shuuji-san-no-itareri-tsukuseri",
+   "field": "demographic"
+  },
+  {
+   "slug": "shuuji-san-no-itareri-tsukuseri",
+   "field": "genres"
   },
   {
    "slug": "shuukan-shounen-magazine-meisaku-selection-climax-o-mou-ichido",
@@ -8158,6 +9094,14 @@
   {
    "slug": "shuumatsunokikennaasobi",
    "field": "demographic"
+  },
+  {
+   "slug": "silver-screen",
+   "field": "demographic"
+  },
+  {
+   "slug": "silver-screen",
+   "field": "genres"
   },
   {
    "slug": "sister-dont-cry",
@@ -8188,8 +9132,20 @@
    "field": "genres"
   },
   {
+   "slug": "soku-taijou-shitai-wakiyaku-nanoni",
+   "field": "demographic"
+  },
+  {
    "slug": "soloist-tachi-wa-seishun-fukahi",
    "field": "demographic"
+  },
+  {
+   "slug": "sondai-na-koushaku-no-aijou-gouman-na-koushaku-no-kanraku",
+   "field": "demographic"
+  },
+  {
+   "slug": "sondai-na-koushaku-no-aijou-gouman-na-koushaku-no-kanraku",
+   "field": "genres"
   },
   {
    "slug": "sonna-kao-shite-zuruina-kimi-wa",
@@ -8197,6 +9153,10 @@
   },
   {
    "slug": "sonna-no-zurui-yo-souta-kun",
+   "field": "demographic"
+  },
+  {
+   "slug": "sono-seishun",
    "field": "demographic"
   },
   {
@@ -8220,6 +9180,10 @@
    "field": "genres"
   },
   {
+   "slug": "sorairo-dilemma",
+   "field": "demographic"
+  },
+  {
    "slug": "soranoya",
    "field": "demographic"
   },
@@ -8232,6 +9196,10 @@
    "field": "demographic"
   },
   {
+   "slug": "sou-shimashitara-kanbutsu-de",
+   "field": "genres"
+  },
+  {
    "slug": "souiu-hoshi-no-hito",
    "field": "demographic"
   },
@@ -8242,10 +9210,6 @@
   {
    "slug": "soushi",
    "field": "demographic"
-  },
-  {
-   "slug": "sparkle-trigger",
-   "field": "genres"
   },
   {
    "slug": "speace-ship-ee",
@@ -8264,15 +9228,15 @@
    "field": "genres"
   },
   {
-   "slug": "star-collector",
-   "field": "genres"
-  },
-  {
-   "slug": "stray-cat-no-yoake-wa-hare",
+   "slug": "stella-step",
    "field": "demographic"
   },
   {
-   "slug": "studio-jiburi-sakuhin-kanren-shiryoushuu",
+   "slug": "strawberry-kiss-melt",
+   "field": "demographic"
+  },
+  {
+   "slug": "stray-cat-no-yoake-wa-hare",
    "field": "demographic"
   },
   {
@@ -8297,6 +9261,10 @@
   },
   {
    "slug": "sudamadoro",
+   "field": "genres"
+  },
+  {
+   "slug": "sugar-high-ni-houkago",
    "field": "genres"
   },
   {
@@ -8350,6 +9318,14 @@
   {
    "slug": "suki-dake-ga-ienakatta",
    "field": "demographic"
+  },
+  {
+   "slug": "suki-to-iu-ni-wa-mada-osanai",
+   "field": "demographic"
+  },
+  {
+   "slug": "suki-to-iu-ni-wa-mada-osanai",
+   "field": "genres"
   },
   {
    "slug": "sukimajin",
@@ -8408,10 +9384,6 @@
    "field": "demographic"
   },
   {
-   "slug": "super-girl-uuman-obu-tomorrow",
-   "field": "demographic"
-  },
-  {
    "slug": "super-marmot-e-youkoso",
    "field": "demographic"
   },
@@ -8421,10 +9393,6 @@
   },
   {
    "slug": "super-robot-comic-majingaazetto-hen",
-   "field": "genres"
-  },
-  {
-   "slug": "super-sentai-gahou",
    "field": "genres"
   },
   {
@@ -8532,14 +9500,6 @@
    "field": "genres"
   },
   {
-   "slug": "tadashii-onara-no-tsukaikata",
-   "field": "demographic"
-  },
-  {
-   "slug": "tadashii-onara-no-tsukaikata",
-   "field": "genres"
-  },
-  {
    "slug": "tadashiku-tsukaou-kotobazukai",
    "field": "genres"
   },
@@ -8564,6 +9524,10 @@
    "field": "demographic"
   },
   {
+   "slug": "taiwan-gourmet-kaiiroku",
+   "field": "demographic"
+  },
+  {
    "slug": "takada-kouin-magokoro-seppou",
    "field": "genres"
   },
@@ -8584,6 +9548,10 @@
    "field": "genres"
   },
   {
+   "slug": "takane-no-hana-atsukai-sareru-akuyaku-reijou-desu-ga",
+   "field": "demographic"
+  },
+  {
    "slug": "takane-no-joushi-o-daite-shimatta-buka-no-hanashi",
    "field": "demographic"
   },
@@ -8593,10 +9561,6 @@
   },
   {
    "slug": "takibi-bokushi-to-mori-no-nakamatachi",
-   "field": "genres"
-  },
-  {
-   "slug": "takou-no-ichigun-gal-to-eki-no-home-de-hajimaru-aoharu",
    "field": "genres"
   },
   {
@@ -8772,11 +9736,23 @@
    "field": "demographic"
   },
   {
+   "slug": "tekikoku-de-reiguu-sareta-oujo-sama-wa-otto-no-ai-ni-kizukanai",
+   "field": "demographic"
+  },
+  {
    "slug": "tekuteku-kesen-sanjuu-san-kannon-mairi",
    "field": "genres"
   },
   {
    "slug": "telekinesis",
+   "field": "genres"
+  },
+  {
+   "slug": "tengai-kodoku-no-moto-koushaku-reijou-youjo-o-hirou",
+   "field": "demographic"
+  },
+  {
+   "slug": "tengai-kodoku-no-moto-koushaku-reijou-youjo-o-hirou",
    "field": "genres"
   },
   {
@@ -8786,6 +9762,14 @@
   {
    "slug": "tengoku-2-0",
    "field": "demographic"
+  },
+  {
+   "slug": "tenka-no-daiakunin-ni-tensei-shita-shounen-hitotarashi-no-daieiyuu-ni-naru",
+   "field": "demographic"
+  },
+  {
+   "slug": "tenka-no-daiakunin-ni-tensei-shita-shounen-hitotarashi-no-daieiyuu-ni-naru",
+   "field": "genres"
   },
   {
    "slug": "tenkabitoninattasaru-isetsutaikoukisengokunosaru-yori",
@@ -8804,8 +9788,24 @@
    "field": "genres"
   },
   {
+   "slug": "tenohira-de-sawatte-abaite-aegasete",
+   "field": "demographic"
+  },
+  {
+   "slug": "tenohira-de-sawatte-abaite-aegasete",
+   "field": "genres"
+  },
+  {
    "slug": "tensai-akujo-wa-uso-o-miyaburu",
    "field": "genres"
+  },
+  {
+   "slug": "tensai-shimai",
+   "field": "genres"
+  },
+  {
+   "slug": "tensei-dai-hachi-ouji-no-shiawase-kazoku-keikaku",
+   "field": "demographic"
   },
   {
    "slug": "tensei-inmaou-no-harem-ikusei",
@@ -8824,11 +9824,23 @@
    "field": "demographic"
   },
   {
+   "slug": "tensei-sarezuma-akuyaku-reijou-to-nari-zense-no-otto-o-danzaishimasu",
+   "field": "demographic"
+  },
+  {
+   "slug": "tensei-sarezuma-akuyaku-reijou-to-nari-zense-no-otto-o-danzaishimasu",
+   "field": "genres"
+  },
+  {
    "slug": "tensei-seijo-wa-hikikomori-slow-life-o-mezashitai",
    "field": "demographic"
   },
   {
    "slug": "tensei-shimashita-sarana-kinje-desu-gokigenyou",
+   "field": "demographic"
+  },
+  {
+   "slug": "tensei-shitara-botsuraku-kizoku-datta-node-jugon-o-kiwamete",
    "field": "demographic"
   },
   {
@@ -8848,6 +9860,14 @@
    "field": "demographic"
   },
   {
+   "slug": "tensei-teido-de-mune-no-ana-wa-umaranai",
+   "field": "demographic"
+  },
+  {
+   "slug": "tensei-teido-de-mune-no-ana-wa-umaranai",
+   "field": "genres"
+  },
+  {
    "slug": "tensei-yakushi-wa-meikyuu-toshi-sodachi",
    "field": "demographic"
   },
@@ -8858,6 +9878,14 @@
   {
    "slug": "tenshi-keibi-hoshou-ame-nochi-hare",
    "field": "demographic"
+  },
+  {
+   "slug": "tenshi-no-ashi-ato",
+   "field": "demographic"
+  },
+  {
+   "slug": "tenshi-no-ashi-ato",
+   "field": "genres"
   },
   {
    "slug": "tentekomaimai-yuru-kojiki",
@@ -8976,10 +10004,6 @@
    "field": "genres"
   },
   {
-   "slug": "tezuka-osamu-no-konchuu-hakurankai",
-   "field": "genres"
-  },
-  {
    "slug": "tezuka-osamu-no-manga-no-egakikata",
    "field": "demographic"
   },
@@ -9072,10 +10096,6 @@
    "field": "demographic"
   },
   {
-   "slug": "the-kanou-seisaku",
-   "field": "genres"
-  },
-  {
    "slug": "the-mark-of-mine",
    "field": "genres"
   },
@@ -9086,10 +10106,6 @@
   {
    "slug": "tobikiri-no-amasa-de-shihai-shite",
    "field": "demographic"
-  },
-  {
-   "slug": "tobikiri-no-amasa-de-shihai-shite",
-   "field": "genres"
   },
   {
    "slug": "toki-chan-no-pachisuro-manmai-club",
@@ -9112,23 +10128,11 @@
    "field": "genres"
   },
   {
-   "slug": "toku-hontou-ni-atta-nama-koko-dake-no-hanashi",
-   "field": "genres"
-  },
-  {
    "slug": "tokubetsu-janaihi-toki-o-musubu-hon",
    "field": "demographic"
   },
   {
    "slug": "tokubetsu-janaihi-toki-o-musubu-hon",
-   "field": "genres"
-  },
-  {
-   "slug": "tokumori-hontou-ni-atta-nama-ninshin-shutsu-san-sukuupu-esupii",
-   "field": "genres"
-  },
-  {
-   "slug": "tokumori-hontou-ni-atta-nama-ninshin-shutsu-san-taiken-esupii",
    "field": "genres"
   },
   {
@@ -9180,8 +10184,20 @@
    "field": "demographic"
   },
   {
+   "slug": "tonari-no-inkya-san-wa-jitsu-wa-meroi",
+   "field": "demographic"
+  },
+  {
+   "slug": "tonari-no-inkya-san-wa-jitsu-wa-meroi",
+   "field": "genres"
+  },
+  {
    "slug": "tonari-no-yukimusume-wa-yoku-tokeru",
    "field": "genres"
+  },
+  {
+   "slug": "tondeke-seiken",
+   "field": "demographic"
   },
   {
    "slug": "tondemonai-ore-no-alpha-plus",
@@ -9244,11 +10260,27 @@
    "field": "genres"
   },
   {
+   "slug": "toshi-densetsu-ga-yatte-kuru",
+   "field": "demographic"
+  },
+  {
    "slug": "toshi-densetsu-seisouin",
    "field": "demographic"
   },
   {
+   "slug": "toshi-no-sa-danna-sama-to-gokuhi-sazukarikon",
+   "field": "demographic"
+  },
+  {
+   "slug": "toshi-no-sa-danna-sama-to-gokuhi-sazukarikon",
+   "field": "genres"
+  },
+  {
    "slug": "toshidensetsunohanakosan",
+   "field": "demographic"
+  },
+  {
+   "slug": "toshishita-kare-o-souzoku-shimashita",
    "field": "demographic"
   },
   {
@@ -9284,16 +10316,20 @@
    "field": "demographic"
   },
   {
-   "slug": "touikaikai",
+   "slug": "touhou-project-niji-sousaku-series-konya-wa-yosuzume-no-yatai-de",
    "field": "genres"
   },
   {
-   "slug": "toushoukasha",
+   "slug": "touikaikai",
    "field": "genres"
   },
   {
    "slug": "touzai-youkai-zue",
    "field": "genres"
+  },
+  {
+   "slug": "toxic-a-holic-alternate-episode",
+   "field": "demographic"
   },
   {
    "slug": "treasure",
@@ -9316,6 +10352,18 @@
    "field": "genres"
   },
   {
+   "slug": "tsugai-no-yomeiri",
+   "field": "demographic"
+  },
+  {
+   "slug": "tsugai-no-yomeiri",
+   "field": "genres"
+  },
+  {
+   "slug": "tsugai-to-shirazuni-watashi-o-katta-junai-kojirase-kishidanchou-ni-unmei-no-ai-o-sasageraremashita",
+   "field": "demographic"
+  },
+  {
    "slug": "tsugaishikkaku",
    "field": "genres"
   },
@@ -9328,11 +10376,11 @@
    "field": "genres"
   },
   {
-   "slug": "tsuge-yoshiharu-no-onsen",
+   "slug": "tsuge-yoshiharu-tabi-nikki",
    "field": "genres"
   },
   {
-   "slug": "tsuge-yoshiharu-tabi-nikki",
+   "slug": "tsugihagi-no-kuni-seniken-kenbunroku",
    "field": "genres"
   },
   {
@@ -9341,6 +10389,10 @@
   },
   {
    "slug": "tsuihou-sareta-kitaihazure-seijo-desuga-seikon-ni-yori-maryou-hakushaku-sama-ni-totsugu-koto-ni-narimashita",
+   "field": "demographic"
+  },
+  {
+   "slug": "tsuihou-sareta-shounin-wa-kane-no-chikara-de-sekai-o-sukuu",
    "field": "demographic"
   },
   {
@@ -9412,6 +10464,10 @@
    "field": "genres"
   },
   {
+   "slug": "tsumi-to-batsu-shiomi2002",
+   "field": "demographic"
+  },
+  {
    "slug": "tsumugi-taku-pikuchaa-book",
    "field": "genres"
   },
@@ -9440,11 +10496,23 @@
    "field": "genres"
   },
   {
+   "slug": "tsuru-no-hanamuko",
+   "field": "demographic"
+  },
+  {
+   "slug": "tsuru-no-hanamuko",
+   "field": "genres"
+  },
+  {
    "slug": "tsurugi-yasuyuki-irasuto-sakuhinshuu",
    "field": "genres"
   },
   {
    "slug": "tsuruko-wa-mada-45-dakara",
+   "field": "demographic"
+  },
+  {
+   "slug": "tsuufuu-da-vinci",
    "field": "demographic"
   },
   {
@@ -9474,6 +10542,10 @@
   {
    "slug": "uaruna-collection",
    "field": "genres"
+  },
+  {
+   "slug": "ubatta-no-de-wa-arimasen-oneesama-ga-suteta-no-desu",
+   "field": "demographic"
   },
   {
    "slug": "ubunabotsurakureijouwakuurunaonzoushinoamasugiruren-aishinandeubaware",
@@ -9516,6 +10588,10 @@
    "field": "demographic"
   },
   {
+   "slug": "uchuu-no-nazo-o-shiritai",
+   "field": "genres"
+  },
+  {
    "slug": "uchuujin-purumaa",
    "field": "genres"
   },
@@ -9546,6 +10622,10 @@
   {
    "slug": "ultrajump-megamix",
    "field": "genres"
+  },
+  {
+   "slug": "uma-no-kotoba-wa-wakarimasen-dakara-shizuka-ni-shite-kudasai",
+   "field": "demographic"
   },
   {
    "slug": "umai-tte-ie",
@@ -9596,12 +10676,24 @@
    "field": "genres"
   },
   {
+   "slug": "uragirareta-touzoku-kaitou-maou-ni-natte-sekai-o-shouaku-suru",
+   "field": "demographic"
+  },
+  {
    "slug": "uramichifudousan",
    "field": "demographic"
   },
   {
    "slug": "urareta-seijo-wa-ikyou-no-ou-no-ai-o-eru",
    "field": "demographic"
+  },
+  {
+   "slug": "urekko-mangaka-wa-roommate-oshi",
+   "field": "demographic"
+  },
+  {
+   "slug": "urekko-mangaka-wa-roommate-oshi",
+   "field": "genres"
   },
   {
    "slug": "uruwashi-babaa-wa-mago-ga-hoshii",
@@ -9618,6 +10710,22 @@
   {
    "slug": "usotsuki-dom-wa-go-houbi-fusoku",
    "field": "demographic"
+  },
+  {
+   "slug": "usotsuki-hime-no-yomeiri",
+   "field": "demographic"
+  },
+  {
+   "slug": "usotsuki-hime-no-yomeiri",
+   "field": "genres"
+  },
+  {
+   "slug": "usotsuki-ookami-wa-ai-o-kataru",
+   "field": "demographic"
+  },
+  {
+   "slug": "usotsuki-ookami-wa-ai-o-kataru",
+   "field": "genres"
   },
   {
    "slug": "usotsuki-sweet-marriage",
@@ -9656,6 +10764,10 @@
    "field": "genres"
   },
   {
+   "slug": "utsurou-kanojo-tachi",
+   "field": "genres"
+  },
+  {
    "slug": "utsutenkai-daisuki-shujinkou-vs-yasashii-sekai",
    "field": "demographic"
   },
@@ -9678,6 +10790,10 @@
   {
    "slug": "vampire-sama-no-mazui-gochisou",
    "field": "demographic"
+  },
+  {
+   "slug": "vanpa-iya",
+   "field": "genres"
   },
   {
    "slug": "vanpaia-dekiaiparadaisu",
@@ -9728,8 +10844,16 @@
    "field": "genres"
   },
   {
+   "slug": "waga-na-wa-mieenu",
+   "field": "demographic"
+  },
+  {
    "slug": "wagamama-na-futago-no-imouto-ni-subete-o-ubawareta-ane",
    "field": "genres"
+  },
+  {
+   "slug": "wakareru-tame-ni-irojikake-shite-mita",
+   "field": "demographic"
   },
   {
    "slug": "wake-ari-koushaku-reijou-no-toubou-keikaku",
@@ -9768,10 +10892,6 @@
    "field": "genres"
   },
   {
-   "slug": "watanabe-futoshi-ga-michibiku-shin-jidai-no-mahjong-logic-saitekikai",
-   "field": "genres"
-  },
-  {
    "slug": "watanabe-taeko",
    "field": "demographic"
   },
@@ -9792,10 +10912,6 @@
    "field": "demographic"
   },
   {
-   "slug": "watashi-no-otto-to-kekkon-shite",
-   "field": "genres"
-  },
-  {
    "slug": "watashi-no-seito",
    "field": "genres"
   },
@@ -9810,10 +10926,6 @@
   {
    "slug": "watashi-wa-akuyaku-reijou-rashii-node-rasubosu-o-mederu-kakari-ni-naru-koto-ni-shimashita",
    "field": "demographic"
-  },
-  {
-   "slug": "watashitachi-ga-mita-mono-wa",
-   "field": "genres"
   },
   {
    "slug": "watashitachi-wa-dekitemasen",
@@ -9852,10 +10964,6 @@
    "field": "genres"
   },
   {
-   "slug": "wotaku-no-seishinshi",
-   "field": "genres"
-  },
-  {
    "slug": "y-no-kaidanchou",
    "field": "demographic"
   },
@@ -9878,10 +10986,6 @@
   {
    "slug": "yakuza-to-renge",
    "field": "demographic"
-  },
-  {
-   "slug": "yakuzashiki-koushoujutsu",
-   "field": "genres"
   },
   {
    "slug": "yama-nami",
@@ -9920,24 +11024,16 @@
    "field": "demographic"
   },
   {
-   "slug": "yami-no-ouji-dizunii",
-   "field": "demographic"
-  },
-  {
    "slug": "yami-ochi-shujinkou-no-mama-ni-narimashita",
    "field": "demographic"
   },
   {
+   "slug": "yami-sute-ana",
+   "field": "genres"
+  },
+  {
    "slug": "yandere-kaineko-chan-tachi-ga-hanashite-kurenai",
    "field": "demographic"
-  },
-  {
-   "slug": "yandere-kishidan-no-hikari-no-seijodesu-ga-karera-no-kokoro-no-yami",
-   "field": "demographic"
-  },
-  {
-   "slug": "yandere-kishidan-no-hikari-no-seijodesu-ga-karera-no-kokoro-no-yami",
-   "field": "genres"
   },
   {
    "slug": "yankee-kun-ga-nakasareru-wake",
@@ -9946,6 +11042,10 @@
   {
    "slug": "yankee-omega-wa-yakuza-ni-ochiru",
    "field": "demographic"
+  },
+  {
+   "slug": "yankee-sukipi-ni-abakareru",
+   "field": "genres"
   },
   {
    "slug": "yarashikute-kawaii-ore-no-rin-chan",
@@ -9989,6 +11089,10 @@
   },
   {
    "slug": "yoake-no-kitchen",
+   "field": "demographic"
+  },
+  {
+   "slug": "yodaka-to-sasori-wa-yume-o-miru",
    "field": "demographic"
   },
   {
@@ -10080,6 +11184,10 @@
    "field": "genres"
   },
   {
+   "slug": "you-cant-buy-love",
+   "field": "demographic"
+  },
+  {
    "slug": "you-tsuma-wa-otona-na-heika-ni-torotoro-ni-amayakasaremakuri-ore",
    "field": "demographic"
   },
@@ -10094,6 +11202,14 @@
   {
    "slug": "youkoso-ryuuguu-jimusho-e",
    "field": "demographic"
+  },
+  {
+   "slug": "youkoso-wasou-ojou-sama-koukou-e",
+   "field": "demographic"
+  },
+  {
+   "slug": "youkoso-wasou-ojou-sama-koukou-e",
+   "field": "genres"
   },
   {
    "slug": "youkya-ga-inkya-ni-koi-o-shita-hanashi",
@@ -10128,16 +11244,16 @@
    "field": "genres"
   },
   {
+   "slug": "yume-no-template-youjo-tensei-hajimemashita",
+   "field": "demographic"
+  },
+  {
    "slug": "yumemi-no-koushaku-reijou-wa-konyaku-haki-o-goshomou-desu",
    "field": "demographic"
   },
   {
    "slug": "yumemiru-machi-de-aimashou",
    "field": "demographic"
-  },
-  {
-   "slug": "yuru-swing",
-   "field": "genres"
   },
   {
    "slug": "yuu-gatta-shungiku",
@@ -10157,6 +11273,14 @@
   },
   {
    "slug": "yuurei-sansou-ni-tojikomerarete-h-shitara-koibito-ga-dekimashita",
+   "field": "genres"
+  },
+  {
+   "slug": "yuurichan-no-chuukenkun",
+   "field": "demographic"
+  },
+  {
+   "slug": "yuurichan-no-chuukenkun",
    "field": "genres"
   },
   {
@@ -10180,6 +11304,10 @@
    "field": "demographic"
   },
   {
+   "slug": "yuusha-party-kara-oidasareta-fuguushoku-wanashi-unique-skill-yajirushi-de-saikyou-ni-naru",
+   "field": "demographic"
+  },
+  {
    "slug": "yuusha-party-o-kubi-ni-natta-node-kokyou-ni-kaettara",
    "field": "demographic"
   },
@@ -10189,6 +11317,10 @@
   },
   {
    "slug": "yuusha-wa-maou-ga-suki-rashii",
+   "field": "demographic"
+  },
+  {
+   "slug": "yuutousei-ga-adult-goods-o-kai-ni-kita",
    "field": "demographic"
   },
   {
@@ -10208,10 +11340,6 @@
    "field": "genres"
   },
   {
-   "slug": "z-wide-sp",
-   "field": "genres"
-  },
-  {
    "slug": "za-wei-you-aa",
    "field": "demographic"
   },
@@ -10222,6 +11350,10 @@
   {
    "slug": "zako-no-mina-san-odaijini",
    "field": "genres"
+  },
+  {
+   "slug": "zamaa-kakutei-no-akuyaku-reijou-na-noni",
+   "field": "demographic"
   },
   {
    "slug": "zankou-saisatsu",
@@ -10253,6 +11385,10 @@
   },
   {
    "slug": "zense-eiyuu",
+   "field": "demographic"
+  },
+  {
+   "slug": "zense-reitetsu-ouji-no-uma-deshita",
    "field": "demographic"
   },
   {
@@ -10318,6 +11454,10 @@
   {
    "slug": "zure-koi-biyori",
    "field": "demographic"
+  },
+  {
+   "slug": "zuru-shite-kanojo-to-tsukiau-hanashi-majimenarin-gamestart",
+   "field": "genres"
   },
   {
    "slug": "zurukute-amakute-itooshii",

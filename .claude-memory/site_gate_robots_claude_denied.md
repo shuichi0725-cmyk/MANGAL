@@ -46,3 +46,7 @@ skill manba-distill には robots への言及が無い。**2026-10-08 にユー
 ## 2026-11-04 追記: MyAnimeList は不可
 - myanimelist.net = robots.txt が Claude を名指しで拒否(門の判定)。 MAL の連載誌欄(Serialization)は使わない。
 - api.jikan.moe(MAL の非公式API)= robots.txt に届かず「確かめられない」= 取らない。 ★MAL が拒んでいる情報を中継APIで取るのも筋が悪い。
+
+## 2026-12-25 追記: 道具の名乗り
+- `_site_gate.py` が robots.txt を取りに行く時の名乗りを、プロジェクト名から**一般的な名前**に変えた(ユーザー「よい」)。新しい道具も、個人名・プロジェクト名・メールを名乗りに入れない。
+- ⏳まだ名前やプロジェクト名を名乗る道具 = `_booklive.py`・`_fetch-p8731-full.py`・`_fetch-work-labels.py`・`_fetch-work-qid.py`・`_mu_poc.py`・`_wiki_local.py`。変えてよいかを聞いてから。
