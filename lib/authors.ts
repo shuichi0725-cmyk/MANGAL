@@ -4,7 +4,7 @@ import { liteOf, type Lite } from "./lite";
 import { loadAllManga, loadMangaListIndex, loadMasters } from "./loadData";
 import { kanaToRomaji } from "./romaji";
 import type { Manga, MangaListItem } from "./schema";
-import { splitAuthors, type AuthorsPages } from "./authorsIndex";
+import { gyoOf, kanaIndex, type KanaIndex } from "./kanaIndex";
 
 /** 著者静的ページ用マップ(2026-08-10 preview試作)。
  *  loadAllManga から著者→作品を組み立てる(ビルド時のみ・moduleキャッシュ)。
@@ -223,14 +223,26 @@ export function authorKeyExceptions(): Record<string, string> {
   return x;
 }
 
-let _pages: AuthorsPages | null = null;
+/** 著者一覧の1人ぶん。 y・a・f は作品の多い人(表紙つきの行で出す人)だけ */
+export type AuthorRow = { k: string; n: string; /** 作品の数 */ c: number; /** よみ */ y?: string; /** 最初の作品の年 */ a?: number; /** 表紙(可変部) */ f?: string[] };
+/** この数から、表紙つきの行で出す */
+export const AUTHOR_RICH = 4;
+/** 1頁あたりの人数(ハブ面の頁割り300件と揃える)。 旧 /authors は2万人を1枚に並べて 8.6MB になり、Google の登録に失敗した(2026-09-23) */
+const AUTHORS_PER_PAGE = 300;
+let _pages: KanaIndex<AuthorRow> | null = null;
 
-/** 著者50音索引の頁割り(/authors と /authors/[part] が共有。割り方は lib/authorsIndex.ts)。 */
-export function authorsPages(): AuthorsPages {
-  if (!_pages) {
-    _pages = splitAuthors(
-      [...authorMap().values()].map((a) => ({ key: a.key, name: a.name, kana: a.kana, n: allWorks(a).length })),
-    );
-  }
-  return _pages;
+/** 著者一覧の頁割り(/authors と /authors/[part] が共有。割り方は lib/kanaIndex.ts)。 */
+export function authorsPages(): KanaIndex<AuthorRow> {
+  if (_pages) return _pages;
+  const row = (a: AuthorPage): AuthorRow => {
+    const ws = allWorks(a);
+    const r: AuthorRow = { k: a.key, n: a.name, c: ws.length };
+    if (ws.length < AUTHOR_RICH) return r;
+    if (a.kana) r.y = a.kana.replace(/[\s　]/g, "");
+    if (ws[0].y) r.a = ws[0].y;
+    const f = ws.filter((w) => w.c).sort((p, q) => (q.v ?? 0) - (p.v ?? 0)).slice(0, 4).map((w) => w.c!);
+    if (f.length) r.f = f;
+    return r;
+  };
+  return (_pages = kanaIndex([...authorMap().values()].map((a) => ({ g: gyoOf(a.kana || a.name), y: a.kana || a.name, r: row(a) })), AUTHORS_PER_PAGE, { whole: true, deep: 60 }));
 }

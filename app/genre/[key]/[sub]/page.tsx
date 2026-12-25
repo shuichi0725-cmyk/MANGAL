@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GenreGrid from "@/components/GenreGrid";
+import GenreView from "@/components/nx/GenreView";
+import { lengthShelves, themeShelves } from "@/lib/genrePage";
 import { loadListBundle } from "@/lib/loadData";
 import { genreSubItems, genreSubStaticParams, genreSubs, hasGenreSub, pop, repTitle, subLabel } from "@/lib/hubs";
 
@@ -58,7 +59,6 @@ export default async function GenreSubPage({ params }: P) {
   const r = resolve(key, sub);
   if (!r) notFound();
   const { data, genre, label, items } = r!;
-  const siblings = genreSubs(key).filter((s) => s.sub !== sub);
   // 同じ条件(完結済み/同年代)を持つ他ジャンル = 下位面同士の横リンク網
   const others = data.genres.filter((g) => g.key !== key && hasGenreSub(g.key, sub));
   const breadcrumbLd = {
@@ -70,58 +70,26 @@ export default async function GenreSubPage({ params }: P) {
       { "@type": "ListItem", position: 3, name: label, item: `${SITE}/genre/${key}/${sub}` },
     ],
   };
+  const done = sub === "completed";
+  const base = `genre=${encodeURIComponent(key)}`;
+  const query = done ? `${base}&status=completed` : `${base}&launch=${sub}`;
   return (
     <>
-      <div className="min-h-screen bg-[var(--color-bg)] px-4 py-6 pb-16">
-        <div className="mx-auto max-w-3xl lg:max-w-none">
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-          <nav className="text-[12px] text-ink/55">
-            <Link href="/" className="hover:text-ink">ホーム</Link> ›{" "}
-            <Link href={`/genre/${key}`} className="hover:text-ink">「{genre.name}」の漫画</Link> › {label}
-          </nav>
-          <h1 className="mt-2 text-[22px] font-black">{headingOf(label, genre.name)}</h1>
-          <p className="mt-1 text-[11px] text-ink/45">
-            全 <b className="tabular-nums">{items.length.toLocaleString()}</b> 作品・人気順
-          </p>
-          {siblings.length > 0 && (
-            <p className="mt-3 flex flex-wrap gap-1.5 text-[11.5px]">
-              <Link href={`/genre/${key}`} className="rounded-full border border-[var(--color-line)] px-2.5 py-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]">
-                すべて
-              </Link>
-              {siblings.map((s) => (
-                <Link
-                  key={s.sub}
-                  href={`/genre/${key}/${s.sub}`}
-                  className="rounded-full border border-[var(--color-line)] px-2.5 py-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                >
-                  {s.label}
-                  <span className="ml-1 tabular-nums text-ink/45">{s.count.toLocaleString()}</span>
-                </Link>
-              ))}
-            </p>
-          )}
-          <GenreGrid items={items} />
-          {items.length > 120 && (
-            <p className="mt-6 text-center text-[12px] text-ink/50">上位120作を表示中（全{items.length.toLocaleString()}作）。</p>
-          )}
-          {others.length > 0 && (
-            <section className="mt-8">
-              <h2 className="text-[13px] font-bold text-ink/75">{label}の他のジャンル</h2>
-              <p className="mt-2 flex flex-wrap gap-1.5 text-[11.5px]">
-                {others.map((g) => (
-                  <Link
-                    key={g.key}
-                    href={`/genre/${g.key}/${sub}`}
-                    className="rounded-full border border-[var(--color-line)] px-2.5 py-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                  >
-                    {g.name}
-                  </Link>
-                ))}
-              </p>
-            </section>
-          )}
-        </div>
-      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <GenreView
+        gkey={key}
+        name={genre.name}
+        h1={headingOf(label, genre.name)}
+        lead={done ? `終わりまで読める${items.length.toLocaleString()}作を、長さごとの棚に分けました。` : `${label}に始まった${items.length.toLocaleString()}作。多い要素ごとの棚に分けました。`}
+        subs={genreSubs(key)}
+        sub={sub}
+        shelves={done ? lengthShelves(key, items, query) : themeShelves(key, items, query)}
+        items={items}
+        query={query}
+        mags={[]}
+        others={others}
+        crumbs={<nav className="bc" aria-label="パンくず"><Link href="/">ホーム</Link> › <Link href="/genre">ジャンル別</Link> › <Link href={`/genre/${key}`}>{genre.name}</Link> › {label}</nav>}
+      />
     </>
   );
 }

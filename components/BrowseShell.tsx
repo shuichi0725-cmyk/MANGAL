@@ -10,7 +10,7 @@ import SearchZero, { Lens } from "@/components/nx/SearchZero";
 export default function BrowseShell({ zero }: { zero: Zero }) {
   return (
     <div className="nx sx">
-      <div className="sb">
+      <div className="qb">
         <form role="search" action="/browse" method="get">
           <Lens />
           <input type="search" name="q" className="d3-plain" enterKeyHint="search" autoComplete="off" placeholder="題名・作者・話の中身" aria-label="漫画を探す" />

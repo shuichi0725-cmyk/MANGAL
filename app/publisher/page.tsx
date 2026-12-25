@@ -1,7 +1,9 @@
-import Link from "next/link";
-import { hubDefs, hubHref } from "@/lib/hubs";
+import { HubTable, type Hub } from "@/components/nx/HubRows";
+import Others from "@/components/nx/Others";
+import { hubDefs, hubItems } from "@/lib/hubs";
+import { fanOf, miniBars } from "@/lib/shelf";
 
-/** 出版社別 索引(2026-09-04 SEO ハブ面の入口)。 作品数順に出版社を並べ、各社の作品一覧へ。 */
+/** 出版社の一覧(2026-09-04 → 2026-12-25 見直し案 13A で作り直し)。 雑誌の一覧と同じ形。 */
 
 const SITE = "https://mangal-db.com";
 
@@ -13,51 +15,25 @@ export const metadata = {
 };
 
 export default function PublisherIndexPage() {
-  const defs = hubDefs("publisher");
+  const now = new Date().getFullYear();
   const mags = hubDefs("magazine");
-  const total = defs.reduce((s, d) => s + d.count, 0);
+  const rows = hubDefs("publisher").map((d): Hub => {
+    const items = hubItems("publisher", d.key);
+    const n = mags.filter((m) => m.publisher === d.key).length;
+    return { k: d.key, n: d.name, p: n ? `${n}誌` : undefined, c: d.count, f: fanOf(items, 6), h: miniBars(items, now) };
+  });
+  const total = rows.reduce((s, r) => s + r.c, 0);
   return (
-    <div>
-      <div className="mx-auto max-w-4xl px-4 py-8 lg:max-w-none">
-        <nav className="text-[12px] text-ink/55">
-          <Link href="/" className="hover:text-ink">ホーム</Link> › 出版社別
-        </nav>
-        <h1 className="mt-2 text-2xl font-extrabold">出版社別 漫画一覧</h1>
-        <p className="mt-1 text-[13px] text-ink/70">
-          {defs.length}社・{total.toLocaleString()}作品。 各社の作品を人気順に掲載しています（掲載は50作品以上の出版社）。
-        </p>
-        <ul className="mt-4">
-          {defs.map((d) => {
-            const m = mags.filter((x) => x.publisher === d.key);
-            return (
-              <li key={d.key} className="border-b border-[var(--color-line)] py-2">
-                <div className="flex items-baseline justify-between">
-                  <Link href={hubHref("publisher", d.key)} className="text-[14px] font-bold hover:text-[var(--color-accent)]">
-                    {d.name}
-                  </Link>
-                  <span className="text-[11px] tabular-nums text-ink/45">{d.count.toLocaleString()}作</span>
-                </div>
-                {m.length > 0 && (
-                  <p className="mt-0.5 text-[11.5px] text-ink/55">
-                    {m.map((x, i) => (
-                      <span key={x.key}>
-                        {i > 0 && " / "}
-                        <Link href={hubHref("magazine", x.key)} className="hover:text-ink">{x.name}</Link>
-                      </span>
-                    ))}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-8 text-[12px] text-ink/55">
-          <Link href="/magazine" className="text-[var(--color-accent)] hover:underline">雑誌別</Link> ・{" "}
-          <Link href="/year" className="text-[var(--color-accent)] hover:underline">連載開始年別</Link> ・{" "}
-          <Link href="/titles" className="text-[var(--color-accent)] hover:underline">題名索引</Link> ・{" "}
-          <Link href="/authors" className="text-[var(--color-accent)] hover:underline">著者一覧</Link>
-        </p>
-      </div>
+    <div className="nx">
+      <header className="ph">
+        <h1>出版社別 漫画一覧</h1>
+        <p className="le">出版社を選ぶと、年ごとの本棚と、出している雑誌が見られます。</p>
+        <p className="note">50作以上ある{rows.length}社・{total.toLocaleString()}作。小さい棒は、1960年から今までの作品の数です。</p>
+      </header>
+      <section className="se t">
+        <HubTable kind="publisher" rows={rows} />
+      </section>
+      <Others at="publisher" />
     </div>
   );
 }

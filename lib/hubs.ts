@@ -59,9 +59,9 @@ export function byPopularity(a: MangaListItem, b: MangaListItem): number {
   );
 }
 
-/** 連載開始年順(雑誌面 = 連載史として読める並び) */
+/** 連載開始年順(雑誌面 = 連載史として読める並び)。 同じ年は巻数の多い順(2026-12-25 = 棚 lib/shelf.ts と同じ並び) */
 export function byYearStarted(a: MangaListItem, b: MangaListItem): number {
-  return (a.year_started || 9999) - (b.year_started || 9999) || byPopularity(a, b);
+  return (a.year_started || 9999) - (b.year_started || 9999) || (b.max_edition_volumes || 0) - (a.max_edition_volumes || 0) || coll.compare(a.title_kana || a.title, b.title_kana || b.title);
 }
 
 function keyOf(kind: HubKind, m: MangaListItem): string | null {

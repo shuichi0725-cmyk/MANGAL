@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import ListClient from "@/components/ListClient";
-import { hubDefs, hubHref } from "@/lib/hubs";
-import { loadMasters, loadArtBooks, loadIndexSummary } from "@/lib/loadData";
+import ListTable from "@/components/nx/ListTable";
+import Others from "@/components/nx/Others";
+import { byPopularity, hubDefs, hubHref, magazineName } from "@/lib/hubs";
+import { listRow } from "@/lib/listRow";
+import { loadListBundle, loadMasters, loadArtBooks, loadIndexSummary } from "@/lib/loadData";
 import type { ListBundle } from "@/lib/schema";
 import { preloadListIndex } from "@/lib/preloadIndex";
 
@@ -30,63 +33,50 @@ export function generateMetadata() {
  *    ④検索=共用の軽量検索索引(gzip+IndexedDBキャッシュ)。 全て静的ファイルで成立。
  *    プレビュー(100件)は全量=初期量なので現実装のままでよい。 チャンク生成は
  *    本番ビルド(R2移行)時に実装。 */
+/** 索引が届く前から見える行の数 */
+const FIRST = 40;
+
 export default function ListPage() {
   preloadListIndex(); // ★一覧索引の通信を HTML の段階で始める(2026-09-23)
   const masters = loadMasters();
   const data: ListBundle = { manga: [], artBooks: loadArtBooks(), ...masters };
   const total = loadIndexSummary().total;
-  const magazines = hubDefs("magazine").slice(0, 8);
-  const chip =
-    "rounded-full border border-[var(--color-line)] px-2.5 py-0.5 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]";
+  const first = [...loadListBundle().manga].sort(byPopularity).slice(0, FIRST).map((m) => listRow(m, magazineName(m.magazine)));
   return (
-    <div className="min-h-screen bg-[var(--color-surface)] pb-10">
-      <header className="flex items-baseline justify-between border-b-2 border-ink px-3 py-3">
-        <h1 className="text-base font-extrabold">📋 一覧表</h1>
-        <span className="text-[11px] text-ink/55">フィルター×並び順は自由に掛け算</span>
+    <div className="nx">
+      <header className="ph">
+        <h1>一覧表 <small>{total.toLocaleString()}作</small></h1>
+        <p className="le">見出しを押すと、並び替わります。題名・よみ・著者と、ジャンルなどの条件で絞れます。</p>
       </header>
-      {/* ★サーバ描画の説明(JS前でも件数と使い方が出る = 白紙対策・SEO) */}
-      <p className="px-3 pt-3 text-[12.5px] leading-relaxed text-ink/70">
-        掲載中の漫画 全 <b className="tabular-nums">{total.toLocaleString()}</b> 作品を一覧表で表示します。
-        列見出しで並べ替え、検索窓で題名・著者を絞り込めます。
-      </p>
-      {/* ★ListClient は useSearchParams を使うため Suspense 境界が要る(静的書き出しではここまでCSR)。
-          fallback は null にしない(2026-08-01 /browse の教訓: 本文が丸ごと消える) */}
-      <Suspense fallback={<div className="px-3 py-8 text-sm text-ink/55">一覧表を読み込み中…</div>}>
-        <ListClient data={data} />
-      </Suspense>
-      {/* ★索引から探す(常設・サーバ描画): 題名/著者/雑誌/出版社/年/ジャンル = 静的な内部リンク網 */}
-      <section className="mt-8 border-t border-[var(--color-line)] px-3 pt-5 text-[12px] text-ink/70">
-        <h2 className="text-[13px] font-bold text-ink/80">索引から探す</h2>
-        <p className="mt-2 flex flex-wrap gap-1.5 text-[11.5px]">
-          <Link href="/titles" className={chip}>題名索引（50音順）</Link>
-          <Link href="/authors" className={chip}>著者一覧</Link>
-          <Link href="/magazine" className={chip}>雑誌別</Link>
-          <Link href="/publisher" className={chip}>出版社別</Link>
-          <Link href="/year" className={chip}>連載開始年別</Link>
-          <Link href="/shinkan" className={chip}>今月の新刊</Link>
-          <Link href="/anime" className={chip}>アニメ化作品</Link>
-        </p>
-        <h3 className="mt-4 text-[12px] font-bold text-ink/75">ジャンル</h3>
-        <p className="mt-1.5 flex flex-wrap gap-1.5 text-[11.5px]">
-          {masters.genres.map((g) => (
-            <Link key={g.key} href={`/genre/${g.key}`} className={chip}>
-              {g.name}
-            </Link>
-          ))}
-        </p>
-        {magazines.length > 0 && (
-          <>
-            <h3 className="mt-4 text-[12px] font-bold text-ink/75">主な連載誌</h3>
-            <p className="mt-1.5 flex flex-wrap gap-1.5 text-[11.5px]">
-              {magazines.map((d) => (
-                <Link key={d.key} href={hubHref("magazine", d.key)} className={chip}>
-                  {d.name}
-                </Link>
-              ))}
-            </p>
-          </>
-        )}
+      <section className="se t lt">
+        {/* ★ListClient は useSearchParams を使うため Suspense 境界が要る(静的書き出しではここまでCSR)。
+            fallback は null にしない(2026-08-01 /browse の教訓: 本文が丸ごと消える)= 初めの40作の表を出しておく */}
+        <Suspense
+          fallback={
+            <>
+              <div className="tq" aria-hidden="true"><span /></div>
+              <div className="rs"><p><b>{total.toLocaleString()}</b>作</p></div>
+              <ListTable rows={first} sort="popularity" />
+            </>
+          }
+        >
+          <ListClient data={data} first={first} total={total} />
+        </Suspense>
       </section>
+      {/* ★索引から探す(常設・サーバ描画) = 静的な内部リンク網 */}
+      <section className="se">
+        <h2>ジャンルから</h2>
+        <div className="ch w">{masters.genres.map((g) => <Link key={g.key} href={`/genre/${g.key}`}>{g.name}</Link>)}</div>
+      </section>
+      <section className="se">
+        <h2>作品の多い雑誌から</h2>
+        <div className="ch w">{hubDefs("magazine").slice(0, 8).map((d) => <Link key={d.key} href={hubHref("magazine", d.key)}>{d.name}<small>{d.count.toLocaleString()}</small></Link>)}</div>
+      </section>
+      <section className="se">
+        <h2>新しい本・アニメ化から</h2>
+        <div className="ch w"><Link href="/shinkan">今月の新刊</Link><Link href="/anime">アニメ化作品</Link></div>
+      </section>
+      <Others at="list" />
     </div>
   );
 }

@@ -51,6 +51,7 @@ main:has(.nx) { overflow-x: clip; }
 .nx .yo i { margin-left: 1em; }
 .nx .yo a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff66; }
 .nx .le { margin-top: 6px; font-size: 14.5px; line-height: 1.75; }
+.nx .le small { display: block; margin-top: 2px; font-size: 13px; color: var(--mut); }
 .nx .sp { display: flex; border: solid var(--ln); border-width: 1px 0; margin-top: 12px; }
 .nx .sp > * { flex: 1 1 auto; padding: 7px 6px 6px; text-align: center; line-height: 1.35; min-width: 0; }
 .nx .sp > * + * { border-left: 1px solid var(--ln); }
@@ -172,3 +173,14 @@ main:has(.nx) { overflow-x: clip; }
   .nx .amb i.on { opacity: .82; }
 }
 @media (prefers-reduced-motion: reduce) { .nx, .nx * { transition: none !important; animation: none !important; } }
+/* 片方の幅だけに出す物(np = 広い画面だけ・nd = スマホだけ) */
+@media (max-width: 759.98px) { .nx .np { display: none; } }
+@media (min-width: 760px) { .nx .nd { display: none; } }
+
+/* 共有の札(parts.tsx の Share) */
+.nx .shr { position: relative; }
+.nx .shr > button { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 11px; border: 1px solid #ffffff66; border-radius: 5px; font-size: 13px; font-weight: 700; }
+.nx .shr > button::after { content: ""; position: absolute; inset: -5px 0; }
+.nx .shr > button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.nx .shr > div { position: absolute; z-index: 8; left: 0; top: calc(100% + 7px); padding: 10px; background: #1f1e1a; border: 1px solid #ffffff59; border-radius: 6px; box-shadow: 0 10px 24px #000c; }
+.nx .shr > div > div { display: flex; gap: 7px; margin: 0; white-space: nowrap; }

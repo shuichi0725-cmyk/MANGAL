@@ -1,0 +1,184 @@
+/* 雑誌・出版社・年・ジャンル・索引・一覧表の頁 */
+
+/* 大きい年と ▶ */
+.nx .now { display: flex; align-items: flex-end; gap: 12px; margin-top: 4px; }
+.nx .now b { flex: none; white-space: nowrap; font-size: 52px; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; font-feature-settings: "tnum"; }
+.nx .now b i { font-size: 24px; margin-left: 2px; }
+.nx .now span { min-width: 0; padding-bottom: 5px; font-size: 14px; line-height: 1.45; }
+.nx .now em { color: var(--lime); font-weight: 700; }
+.nx .pl { flex: none; margin-left: auto; width: 48px; height: 48px; border: 1.5px solid #ffffff99; border-radius: 50%; background: #0d0d0d99; display: grid; place-items: center; }
+.nx .pl svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* 棒の列 = 年を動かすつまみ */
+.nx .hs { position: relative; height: 74px; margin-top: 10px; touch-action: pan-y; }
+.nx .hs ol { display: flex; align-items: flex-end; gap: 1px; height: 58px; border-bottom: 1px solid #ffffff80; }
+.nx .hs li { flex: 1; background: #ffffff73; min-height: 2px; transition: background .15s; }
+.nx .hs li.on { background: var(--lime); }
+.nx .hs em { position: absolute; bottom: -4px; font-size: 12px; color: var(--mut); line-height: 1.2; transform: translateX(-1px); }
+.nx .hs input { position: absolute; inset: -6px 0 0; width: 100%; height: 88px; margin: 0; opacity: 0; cursor: ew-resize; }
+.nx .hs:focus-within { outline: 3px solid var(--lime); outline-offset: 4px; }
+.nx .hs::after { content: ""; position: absolute; left: var(--p); bottom: 9px; width: 18px; height: 18px; margin-left: -9px; border: 3px solid #0d0d0d; border-radius: 50%; background: var(--lime); pointer-events: none; }
+.nx .dec .set { border-color: var(--lime); color: var(--lime); }
+.nx .ch .set[aria-pressed="true"] { background: var(--lime); color: #141600; }
+.nx .agep { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; padding: 10px 12px 12px; background: #1f1e1a; border-top: 3px solid var(--lime); }
+.nx .agep label { font-size: 15px; font-weight: 700; }
+.nx .agep select { height: 40px; margin-left: 8px; padding: 0 8px; border: 1px solid #ffffff80; border-radius: 4px; background: #0d0d0d; color: var(--ink); font-size: 16px; font-weight: 700; }
+.nx .agep small { font-size: 12.5px; color: var(--mut); }
+
+/* その年の棚 */
+.nx .sh { --c: 4; }
+.nx .sh2 { margin-top: 28px; }
+.nx .sh .v.in { animation: nx-in .45s both; }
+@keyframes nx-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* 全作品の一覧 = 小さい表紙つきの行 */
+.nx .tr2 { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--ln); line-height: 1.45; }
+.nx .tr2 .cv { grid-row: 1 / 3; }
+.nx .tr2 b { align-self: end; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.nx .tr2 small { align-self: start; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx .dds { margin-top: 12px; border-top: 1px solid var(--ln); }
+.nx .dd { border-bottom: 1px solid var(--ln); }
+.nx .dd summary { display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; }
+.nx .dd summary::-webkit-details-marker { display: none; }
+.nx .dd summary b { font-size: 16.5px; font-weight: 900; }
+.nx .dd summary small { font-size: 13px; color: var(--mut); }
+.nx .dd summary i { width: 9px; height: 9px; margin: -4px 6px 0 auto; border: solid var(--lime); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; }
+.nx .dd[open] summary i { margin-top: 4px; transform: rotate(225deg); }
+.nx .dd .ls { margin: 0 0 10px; }
+.nx .dd .tr2:last-child { border-bottom: 0; }
+
+.nx .pg { margin-top: 14px; }
+.nx .pg span { margin-right: 4px; font-size: 13px; color: var(--mut); }
+.nx .pg a { min-width: 38px; justify-content: center; padding: 4px 9px 5px; }
+
+/* 雑誌・出版社の一覧の行 */
+.nx .mr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; align-content: center; min-height: 82px; padding: 13px 0; border-bottom: 1px solid var(--ln); }
+.nx .mr b { align-self: end; font-size: 16.5px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.nx .mr small { display: block; align-self: start; font-size: 12.5px; color: var(--mut); }
+.nx .mr .fan { display: flex; grid-row: 1 / 3; grid-column: 2; }
+.nx .mr .fan .cv { width: 38px; margin-left: -6px; box-shadow: -2px 0 4px #0009; }
+.nx .mr .fan .cv:first-child { margin-left: 0; }
+.nx .mini { display: flex; align-items: flex-end; gap: 1px; height: 16px; width: 112px; margin-top: 3px; }
+.nx .mini i { flex: 1; background: #ffffff80; min-height: 1px; }
+
+/* ジャンルの頁 */
+.nx .dw { display: grid; grid-template-columns: repeat(var(--k), 1fr); gap: 6px; margin-top: 14px; align-items: end; }
+.nx .dw a { text-align: center; font-size: 12px; line-height: 1.4; }
+.nx .dw i { display: block; background: #ffffff73; margin-bottom: 4px; }
+.nx .dw :is(.mx, [aria-current]) i { background: var(--lime); }
+.nx .dw [aria-current] { color: var(--lime); }
+.nx .dw b { display: block; font-size: 13px; }
+.nx .dw u { text-decoration: none; }
+.nx .gs { margin-top: 12px; }
+.nx .rl .wb:has(.b2) { width: 142px; }
+.nx .fold { --c: 4; }
+
+/* 動く棒グラフ(ジャンルの一覧の頁) */
+.nx .rk { position: relative; margin-top: 12px; }
+.nx .rk a { position: absolute; left: 0; right: 0; height: 36px; display: grid; grid-template-columns: 104px minmax(0, 1fr) 54px; align-items: center; gap: 8px; transition: transform .55s cubic-bezier(.3, .8, .3, 1), opacity .3s; font-size: 14px; font-weight: 700; }
+.nx .rk .out { pointer-events: none; }
+.nx .rk span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.nx .rk i { display: block; height: 22px; background: var(--lime); transition: width .55s cubic-bezier(.3, .8, .3, 1); animation: nx-grow .7s cubic-bezier(.3, .8, .3, 1); }
+@keyframes nx-grow { from { width: 0; } }
+.nx .rk b { font-size: 13.5px; text-align: right; font-feature-settings: "tnum"; }
+.nx .sl { width: 100%; height: 36px; margin-top: 6px; accent-color: var(--lime); }
+
+/* 題名索引・著者一覧 */
+.nx .kn { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 12px; }
+.nx .kn.k5 { grid-template-columns: repeat(5, 1fr); margin-top: 8px; }
+.nx .kn a { display: grid; place-items: center; height: 38px; border: 1px solid #ffffff4d; border-radius: 4px; font-weight: 700; font-size: 14.5px; }
+.nx .kn .az { font-size: 12px; }
+.nx .kn [aria-current] { background: var(--ink); color: #141414; }
+.nx .kt { display: grid; grid-template-rows: repeat(4, 38px); grid-auto-flow: column; justify-content: start; gap: 0 4px; margin: 8px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.nx .kt::-webkit-scrollbar { display: none; }
+.nx .kt a { min-width: 68px; padding: 6px 6px 2px; white-space: nowrap; border-bottom: 2px solid #0000; font-size: 15px; font-weight: 700; }
+.nx .kt small { margin-left: 3px; font-size: 12px; font-weight: 400; color: var(--mut); }
+.nx .kt [aria-current] { color: var(--lime); border-color: var(--lime); }
+.nx .k3 { margin-top: 8px; }
+.nx .kl .dc { margin-top: 22px; }
+.nx .nms { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 8px; }
+.nx .nms a { display: flex; align-items: baseline; gap: 6px; min-width: 0; padding: 8px 0 9px; border-bottom: 1px solid var(--ln); font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.nx .nms small { margin-left: auto; font-size: 12px; color: var(--mut); font-feature-settings: "tnum"; }
+.nx .k50 { display: grid; gap: 5px; margin-top: 4px; }
+.nx .k50 > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.nx .k50 a { position: relative; padding: 6px 0 7px; border-radius: 4px; text-align: center; line-height: 1.25; background: rgb(255 255 255 / calc(.05 + var(--p) * .17)); }
+.nx .k50 b { display: block; font-size: 21px; font-weight: 900; }
+.nx .k50 small { font-size: 12px; color: #e2e0da; font-feature-settings: "tnum"; }
+.nx .pgs { margin-top: 14px; border-top: 1px solid var(--ln); }
+.nx .pgs .pg span { flex-basis: 100%; }
+
+/* 一覧表 */
+.nx .se.lt { padding-top: 10px; }
+.nx .tq { display: flex; gap: 7px; min-height: 46px; }
+.nx .tq > span { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; border: 2px solid var(--lime); border-radius: 6px; background: #050505; padding-left: 10px; overflow: hidden; }
+.nx .tq svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--lime); stroke-width: 2.2; }
+.nx .tq input { flex: 1; min-width: 0; height: 42px; padding: 0 4px; background: none; color: var(--ink); font-size: 16px; font-weight: 700; outline: 0; }
+.nx .tq input::placeholder { color: #ffffffa6; font-weight: 400; }
+.nx .tq span button { flex: none; height: 42px; padding: 0 12px 1px; background: var(--lime); color: #141600; font-size: 14px; font-weight: 900; }
+.nx .tq > button { flex: none; padding: 0 14px 1px; border: 1px solid #ffffff66; border-radius: 6px; font-size: 14px; font-weight: 700; }
+.nx .tq > .set { border-color: var(--lime); color: var(--lime); }
+.nx .lt .rs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; }
+.nx .lt .rs b { font-size: 17px; }
+.nx .lt .rs p { font-size: 13.5px; line-height: 1.6; }
+.nx .lt .rs label { margin-left: auto; }
+.nx .lt select { height: 38px; padding: 0 8px; border: 1px solid #ffffff66; border-radius: 5px; background: #0d0d0d; color: var(--ink); font-size: 14px; font-weight: 700; }
+.nx .tb { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.nx .tb th { position: sticky; top: var(--chrome-h); z-index: 3; background: #1f1e1a; text-align: left; font-size: 13px; white-space: nowrap; }
+.nx .tb th button { width: 100%; padding: 9px 5px 10px; text-align: inherit; font-weight: 700; }
+.nx .tb [aria-sort] button { color: var(--lime); }
+.nx .tb [aria-sort] button::after { content: " ▲"; font-size: 10px; }
+.nx .tb [aria-sort="descending"] button::after { content: " ▼"; }
+.nx .tb td { padding: 0 5px; border-bottom: 1px solid var(--ln); white-space: nowrap; }
+.nx .tb .c-t { width: 100%; max-width: 0; white-space: normal; }
+.nx .tb .c-t a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 11px; align-items: center; min-height: 58px; padding: 6px 0; }
+.nx .tb .c-t b { display: block; font-size: 14.5px; overflow-wrap: anywhere; }
+.nx .tb small { display: block; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx .tb small.nd { display: block; }
+.nx .tb :is(.c-y, .c-v, .c-s, .c-d) { text-align: right; font-feature-settings: "tnum"; }
+.nx .tb .c-s { color: var(--mut); }
+.nx .tb td.on { color: var(--lime); font-weight: 700; }
+.nx .tb :is(td.c-a, td.c-m) { max-width: 150px; overflow: hidden; text-overflow: ellipsis; color: var(--mut); }
+
+/* 年の一覧の頁 = 年代ごとの箱 */
+.nx .yd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 16px 0 14px; border-bottom: 1px solid var(--ln); align-content: start; }
+.nx .yd h2 { font-size: 18.5px; font-weight: 900; line-height: 1.4; }
+.nx .yd h2 small { display: block; font-size: 12.5px; font-weight: 400; color: var(--mut); }
+.nx .yd .fan { display: flex; }
+.nx .yd .fan .cv { width: 38px; margin-left: -6px; box-shadow: -2px 0 4px #0009; }
+.nx .yy { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.nx .yy a { padding: 5px 0 6px; border: 1px solid #ffffff4d; border-radius: 4px; text-align: center; font-size: 14.5px; font-weight: 700; line-height: 1.35; font-feature-settings: "tnum"; }
+.nx .yy small { display: block; font-size: 12px; font-weight: 400; color: var(--mut); }
+
+/* 年の頁 */
+.nx .yt { padding-top: 2px; }
+.nx .mo { --c: 4; }
+.nx .dc .all { margin-left: auto; padding: 6px 0; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff80; }
+.nx .yh h1 { letter-spacing: 0; }
+.nx .yh h1 b { font-size: 62px; line-height: 1; margin-right: 3px; font-feature-settings: "tnum"; }
+.nx .yh .le { margin-top: 4px; }
+
+@media (hover: hover) { .nx :is(.tr2, .mr):hover b { color: var(--lime); } }
+@media (hover: hover) { .nx .tb a:hover b { color: var(--lime); } .nx .yy a:hover { background: #1f1e1a; } .nx :is(.kt, .nms) a:hover { color: var(--lime); } .nx .k50 a:hover, .nx .kn a:hover { outline: 2px solid var(--lime); } }
+@media (hover: hover) { .nx .rk a:hover span { color: var(--lime); } .nx .dw a:hover i { background: var(--lime); } }
+@media (max-width: 759.98px) { .nx :is(.sh:not(.all) > :nth-child(n + 13), .mo > :nth-child(n + 5), .fold:not(.all) > :nth-child(n + 17)) { display: none; } }
+@media (min-width: 760px) {
+  .nx .fold:not(.all) > :nth-child(n + 29) { display: none; }
+  .nx .rk a { grid-template-columns: 150px minmax(0, 1fr) 70px; font-size: 15px; }
+  .nx .rl .wb:has(.b2) { width: 158px; }
+  .nx :is(.sh, .mo, .fold) { --c: 7; }
+  .nx .tb small.nd { display: none; }
+  .nx .kn { grid-template-columns: repeat(11, 56px); }
+  .nx .kn.k5 { grid-template-columns: repeat(5, 56px); }
+  .nx .kt { margin: 10px 0 0; padding: 0; grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: 38px; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); justify-content: stretch; overflow: visible; }
+  .nx .nms { grid-template-columns: repeat(4, 1fr); }
+  .nx .k50 { grid: repeat(5, auto) / auto-flow 1fr; gap: 6px 34px; }
+  .nx .now b { font-size: 72px; }
+  .nx .now b i { font-size: 30px; }
+  .nx .now span { font-size: 15.5px; padding-bottom: 9px; }
+  .nx .hs { height: 96px; }
+  .nx .hs ol { height: 80px; }
+  .nx .hs input { height: 110px; }
+  .nx .yh h1 b { font-size: 84px; }
+  .nx .dd .ls { grid-template-columns: 1fr 1fr 1fr; gap: 0 24px; }
+}
+@media (min-width: 1024px) { .nx .tq { display: none; } }

@@ -1,8 +1,9 @@
-import Link from "next/link";
-import { loadTitlesPages } from "@/lib/loadData";
+import KanaTable from "@/components/nx/KanaTable";
+import Others from "@/components/nx/Others";
+import { titlesIndex } from "@/lib/titlesIndex";
 
-/** 題名50音索引トップ(2026-08-31 SEO)。全作品への静的クロール導線ハブ。
- *  /authors(著者50音索引)と対の存在。頁割りは data/titles-pages.json(Python生成)が単一ソース。 */
+/** 題名索引の入口(2026-08-31 SEO → 2026-12-25 見直し案で五十音の表に)。 全作品への静的クロール導線ハブ。
+ *  /authors(著者一覧)と対の存在。 頁割り = lib/titlesIndex.ts(行と頁の数は data/titles-pages.json)。 */
 
 export const metadata = {
   title: "題名索引(50音順)",
@@ -12,43 +13,16 @@ export const metadata = {
 };
 
 export default function TitlesIndexPage() {
-  const tp = loadTitlesPages();
-  const total = tp.gyo.reduce((s, g) => s + g.count, 0);
+  const x = titlesIndex();
+  const n = x.gyo.reduce((s, g) => s + g.count, 0);
   return (
-    <div>
-      <div className="mx-auto max-w-4xl px-4 py-8 lg:max-w-none">
-        <nav className="text-[12px] text-ink/55">
-          <Link href="/" className="hover:text-ink">ホーム</Link> › 題名索引
-        </nav>
-        <h1 className="mt-2 text-2xl font-extrabold">題名索引</h1>
-        <p className="mt-1 text-[12.5px] text-ink/60">
-          {total.toLocaleString()}作品を題名の50音順で掲載。各ページから作品詳細へ。
-        </p>
-        {tp.gyo.filter((g) => g.count > 0).map((g) => (
-          <section key={g.key} className="mt-6">
-            <h2 className="text-base font-extrabold">
-              {g.label}
-              <span className="ml-2 text-[11px] font-semibold text-ink/45">
-                {g.count.toLocaleString()}作品
-              </span>
-            </h2>
-            <nav className="mt-2 flex flex-wrap gap-1.5">
-              {Array.from({ length: g.pages }, (_, i) => (
-                <Link
-                  key={i}
-                  href={`/titles/${g.key}-${i + 1}`}
-                  className="rounded border border-[var(--color-line)] bg-[var(--color-surface)] px-2.5 py-1 text-[13px] font-bold hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-                >
-                  {i + 1}
-                </Link>
-              ))}
-            </nav>
-          </section>
-        ))}
-        {total === 0 && (
-          <p className="mt-8 text-sm text-ink/50">データ準備中です。</p>
-        )}
-      </div>
+    <div className="nx">
+      <header className="ph">
+        <h1>題名索引</h1>
+        <p className="le">{n ? `${n.toLocaleString()}作。題名の頭の音から探せます。` : "データ準備中です。"}</p>
+      </header>
+      {n > 0 && <section className="se t"><KanaTable kind="titles" x={x} unit="作" /></section>}
+      <Others at="titles" />
     </div>
   );
 }

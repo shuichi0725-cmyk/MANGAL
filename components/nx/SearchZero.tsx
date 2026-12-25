@@ -19,7 +19,7 @@ export default function SearchZero({ zero }: { zero: Zero }) {
           <h2>題名を忘れても、話の中身で探せます</h2>
           <div className="ex">
             {zero.ex.map(({ q, t, w }) => (
-              <Link key={q} href={`/browse?q=${encodeURIComponent(q)}`} prefetch={false}>
+              <Link key={q} href={`/browse?q=${encodeURIComponent(q)}`}>
                 <Cv c={w.c} t={w.t} s={w.s} />
                 <b>{t}</b>
                 <small>「{q}」で探す</small>
@@ -32,7 +32,7 @@ export default function SearchZero({ zero }: { zero: Zero }) {
         <h2>長さで選ぶ</h2>
         <div className="tt">
           {zero.len.map((x) => (
-            <Link key={x.k} href={`/browse?volume=${encodeURIComponent(x.k)}`} prefetch={false}>
+            <Link key={x.k} href={`/browse?volume=${encodeURIComponent(x.k)}`}>
               <span className="fan">{x.c.map((c) => <Cv key={c} c={c} t={x.t} />)}</span>
               <b>{x.t}<small>{x.n.toLocaleString()}作</small></b>
             </Link>
@@ -44,7 +44,7 @@ export default function SearchZero({ zero }: { zero: Zero }) {
         <div className="ch w">
           {LISTS.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}
         </div>
-        <Link href="/browse?sort=popularity" className="more" prefetch={false}>全部の漫画を、人気の順に見る</Link>
+        <Link href="/browse?sort=popularity" className="more">全部の漫画を、人気の順に見る</Link>
       </section>
     </>
   );

@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import FilterPanel from "@/components/FilterPanel";
-import ShareButtons from "@/components/ShareButtons";
+import ListTable from "@/components/nx/ListTable";
+import { Lens } from "@/components/nx/SearchZero";
+import { Share } from "@/components/nx/parts";
 import {
   applyFilters,
   emptyFilterState,
@@ -27,25 +29,22 @@ function activeCount(s: FilterState): number {
   return n;
 }
 import type { ListBundle } from "@/lib/schema";
-import { SORTS, sortRows, volCount, latestDate, type SortId } from "@/lib/listSort";
-import { creditNames } from "@/lib/format";
+import { listRow, type ListRow } from "@/lib/listRow";
+import { HEAD_SORTS, isSortId, SORTS, sortRows, type SortId } from "@/lib/listSort";
 import { isFullIndexLoaded } from "@/lib/useMangaIndex";
 import { useFilterPanelData } from "@/lib/useFilterPanelData";
 
-/** 一覧表クライアント: 絞り込み=既存の多窓フィルター(トップと同じ)、並び順=独立チップ。
- *  「完結×ジャンル×作者×開始が古い順」のような自由なAND合成が成立する。 */
+/** 一覧表クライアント: 絞り込み=既存の多窓フィルター(トップと同じ)、並び順=表の見出しか、選ぶ欄。
+ *  「完結×ジャンル×作者×開始が古い順」のような自由なAND合成が成立する。
+ *  ★見た目は 2026-12-25 見直し案 14A(小さい表紙つき・横に動かさなくても読める表)。 */
 
 // ★並べ替えは lib/listSort.ts に切り出し済み(2026-08-01)。
 //   理由: 実索引に対するスナップショット試験(lib/searchSnapshot.test.ts)が
 //   「本番と同じ並べ替え」を通せるようにするため。ここにコピーを持たない。
 
-export default function ListClient({ data }: { data: ListBundle }) {
-  // ★テストモード判定(HomeClientと同じ): preview/localhost or #debug。テスト時は題名列を最長題に合わせる(チェック用・ユーザ要望 2026-07-06)
-  const [isPreview, setIsPreview] = useState(false);
-  useEffect(() => {
-    const h = window.location.hostname;
-    setIsPreview(h.includes("preview") || h === "localhost" || h === "127.0.0.1" || localStorage.getItem("mangal-diag") === "1");
-  }, []);
+/** @param first 人気の順の、初めの40作(サーバ描画と同じ物)= 索引が届くまで、これを出しておく
+ *  @param total 全作品の数 */
+export default function ListClient({ data, first, total }: { data: ListBundle; first: ListRow[]; total: number }) {
   // ★初期stateはURLから同期で組む(2026-09-01: HomeClient d8eff7ce6 の移植)。
   //   旧= emptyFilterState()で初期化→mount effectでURL反映。ホームのサイドバー検索が
   //   SPA遷移(/list?q=)で着地すると索引が手元に在るため「q未適用の全件を絞込+ソートして
@@ -108,18 +107,14 @@ export default function ListClient({ data }: { data: ListBundle }) {
   // ★既定=人気順(2026-07-11 ユーザ仕様: 検索前のデフォルトは人気順)
   // ★表示件数(n)/並び順(s)もURLから復元(2026-07-14 ユーザ報告「さらに表示→詳細→戻るで先頭に戻る」。qと同じ手法)
   const [sort, setSort] = useState<SortId>(() => {
-    if (typeof window === "undefined") return "popularity";
-    const s = new URLSearchParams(window.location.search).get("s");
-    return SORTS.some((x) => x.id === s) ? (s as SortId) : "popularity";
+    const v = searchParams.get("s");
+    return isSortId(v) ? v : "popularity";
   });
-  const [sortTouched, setSortTouched] = useState<boolean>(
-    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("s"),
-  );
+  const [sortTouched, setSortTouched] = useState<boolean>(() => searchParams.has("s"));
   // ★初期表示=100件(2026-06-13 ユーザ裁定「初期100件くらいが丁度よい」。実装が200のままだった
   //   のを2026-07-29 ユーザ指摘で是正)
   const [limit, setLimit] = useState<number>(() => {
-    if (typeof window === "undefined") return 100;
-    const n = parseInt(new URLSearchParams(window.location.search).get("n") || "", 10);
+    const n = parseInt(searchParams.get("n") || "", 10);
     return Number.isFinite(n) && n > 100 ? n : 100;
   });
   useEffect(() => {
@@ -186,173 +181,77 @@ export default function ListClient({ data }: { data: ListBundle }) {
     });
   }, [indexLoading, manga]);
 
+  const mags = useMemo(() => new Map(data.magazines.map((x) => [x.key, x.name])), [data.magazines]);
   // (検索の配線=prewarm/フル索引要求/alt再計算/一致集合 は useFilterPanelData に集約。
   //  トップと同じ本体(clientSearch)を使う統一は 2026-07-21、matchedSlugs の外出しは 2026-09-05)
+  // ★検索時の既定=人気順(2026-07-05 ユーザ要望: 検索したら人気順で出る)。手動選択があればそれを尊重
+  const effSort: SortId = needle && !sortTouched ? "popularity" : sort;
   const rows = useMemo(() => {
     let r = applyFilters(manga, state);
     if (searchTiers) {
       const hit = searchTiers;
       r = r.filter((m) => hit.has(m.slug));
     }
-    // ★検索時の既定=人気順(2026-07-05 ユーザ要望: 検索したら人気順で出る)。手動選択があればそれを尊重
-    const effSort: SortId = needle && !sortTouched ? "popularity" : sort;
-    return sortRows(r, effSort, searchTiers, sortTouched);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [manga, state, needle, searchTiers, sort, sortTouched]);
+    return sortRows(r, effSort, searchTiers, sortTouched, (k) => mags.get(k) ?? k);
+  }, [manga, state, searchTiers, effSort, sortTouched, mags]);
+  const shown = useMemo(() => rows.slice(0, limit).map((m) => listRow(m, m.magazine ? mags.get(m.magazine) : null)), [rows, limit, mags]);
+  const pick = (s: SortId) => { setSort(s); setSortTouched(true); };
+  /** 索引が届く前で、まだ何も絞っていない */
+  const early = indexLoading && !q && nActive === 0 && effSort === "popularity";
+  const unsure = !!q.trim() && !isFullIndexLoaded(); // フル索引が届くまでの検索結果は暫定(head100件相当)
 
   return (
-    <div>
-      {/* ── コントロール: 検索 / フィルターボタン / 並び順チップ ── */}
-      <div className="px-3 pt-2.5">
-        {/* ★lg以上では左レール(FilterRail)が検索と絞り込みを持つので、この行は隠す
-            (2026-09-07 ユーザ「検索は左に1つ」)。モバイルは従来どおり。 */}
-        <form
-          className="flex items-center gap-2 lg:hidden"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setQ(qInput.trim());
-          }}
-        >
+    <>
+      {/* ★PC(1024px から)では左の柱(FilterRail)が検索と絞り込みを持つので、窓と条件は隠す(2026-09-07 ユーザ「検索は左に1つ」) */}
+      <form
+        className="tq"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setQ(qInput.trim());
+        }}
+      >
+        <span>
+          <Lens />
           <input
+            type="search"
+            className="d3-plain"
+            enterKeyHint="search"
+            autoComplete="off"
+            aria-label="題名・よみ・著者で絞る"
+            placeholder="題名・著者で絞る"
             value={qInput}
             onChange={(e) => {
               setQInput(e.target.value);
               if (e.target.value === "" && q) setQ(""); // 全消しは即解除(押し直し不要)
             }}
-            placeholder="題名・よみ・著者で検索…"
-            className="min-w-0 flex-1 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-1.5 text-[13px] outline-none focus:border-[var(--color-accent)]"
           />
-          <button
-            type="submit"
-            className="spring-press shrink-0 rounded-full bg-[var(--color-accent)] px-3.5 py-1.5 text-[12px] font-bold text-[var(--color-on-accent)]"
-          >
-            検索
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className={`spring-press shrink-0 rounded-full px-3 py-1.5 text-[12px] font-bold ${
-              nActive > 0 ? "bg-[var(--color-accent)] text-[var(--color-on-accent)]" : "border border-[var(--color-line)] bg-[var(--color-surface)] text-ink/75"
-            }`}
-          >
-            ⚙ フィルター{nActive > 0 ? ` (${nActive})` : ""}
-          </button>
-          {/* ★フィルタ有効時のみ: パネルを開かずその場でリセット(2026-07-22 ユーザ要望) */}
-          {nActive > 0 && (
-            <button
-              type="button"
-              onClick={() => applyState(emptyFilterState())}
-              className="spring-press shrink-0 rounded-full px-3 py-1.5 text-[12px] border border-[var(--color-line)] bg-[var(--color-surface)] text-ink/60"
-            >
-              ✕ リセット
-            </button>
-          )}
-        </form>
-        <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <span className="shrink-0 text-[10px] font-bold text-ink/45">並び順</span>
-          {SORTS.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => { setSort(s.id); setSortTouched(true); }}
-              className={`spring-press shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                sort === s.id ? "bg-ink text-white" : "border border-[var(--color-line)] bg-[var(--color-surface)] text-ink/65"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
+          <button type="submit">検索</button>
+        </span>
+        <button type="button" className={nActive ? "set" : undefined} onClick={() => setOpen(true)}>条件{nActive > 0 && ` ${nActive}`}</button>
+      </form>
+      <div className="rs">
+        <p>{unsure ? "探しています…" : <><b>{(early || (rows.length === manga.length && !isFullIndexLoaded()) ? total : rows.length).toLocaleString()}</b>作</>}</p>
+        <Share title={`漫画一覧${q.trim() ? `「${q.trim()}」` : ""} ${rows.length.toLocaleString()}件 - MANGAL`} />
+        {nActive > 0 && <button type="button" className="tx1" onClick={() => applyState(emptyFilterState())}>条件をはずす</button>}
+        <label>
+          <span className="vh">並び順</span>
+          <select className="d3-plain" value={effSort} onChange={(e) => pick(e.target.value as SortId)}>
+            {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+            {HEAD_SORTS[effSort] && <option value={effSort}>{HEAD_SORTS[effSort]}</option>}
+          </select>
+        </label>
       </div>
-      <p className="px-3 pb-1 text-[11px] text-ink/50">
-        {q.trim() && !isFullIndexLoaded() ? (
-          // ★フル索引が届くまでの検索結果は暫定(head100件相当)。到着時にlistener経由で再レンダーされ確定する
-          <span className="text-[var(--color-accent)]">検索中…(全作品データ読み込み中)</span>
-        ) : (
-          <>
-            {rows.length.toLocaleString()} 件{nActive > 0 || q ? <span className="text-ink/40">(絞り込み中)</span> : null}
-          </>
-        )}
-      </p>
-
-      {/* 共有(X/LINE/共有=詳細頁と同型。2026-08-03 ユーザ要望「件数の下・題名の上」)。
-          URLは押した瞬間の現在URL(検索語・絞り込み・並び順つき)=受け取った人に同じ一覧が出る */}
-      <div className="px-3 pb-2">
-        <ShareButtons
-          title={`漫画一覧${q.trim() ? `「${q.trim()}」` : ""} ${rows.length.toLocaleString()}件 - MANGAL`}
-          titleSuffix={false}
-          url="https://mangal-db.com/list"
-          getUrl={() => window.location.href}
-          className="flex flex-wrap items-center gap-2"
-        />
-      </div>
-
-      {/* ── 表 ── */}
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] border-collapse text-[12px]">
-          <thead className="sticky top-0 bg-[var(--color-surface-2)] text-left text-[11px] text-ink/65">
-            <tr className="[&>th]:border-b [&>th]:border-[var(--color-line)] [&>th]:px-2 [&>th]:py-2">
-              <th>題名</th>
-              <th>著者</th>
-              <th className="w-12 text-right">巻</th>
-              <th className="w-14 text-right">開始</th>
-              <th className="w-12">状態</th>
-              <th className="w-20 text-right">最新刊</th>
-            </tr>
-          </thead>
-          <tbody>
-            {indexLoading && (
-              <tr>
-                <td colSpan={6} className="py-10 text-center text-sm text-ink/55">
-                  📚 作品データを読み込み中…
-                </td>
-              </tr>
-            )}
-            {rows.slice(0, limit).map((m, i) => (
-              <tr key={m.slug} className={i % 2 ? "bg-[var(--color-surface)]/60" : ""}>
-                <td className={`${isPreview ? "" : "max-w-[200px] "}border-b border-[var(--color-line)]/60 px-2 py-1.5`}>
-                  {/* ★題名は切らない(2026-07-06 ユーザ要望): truncate廃止→セル内横スクロール(whitespace-nowrap+overflow-x-auto) */}
-                  <div className="max-w-full overflow-x-auto" style={{ scrollbarWidth: "none" }}>
-                    {/* DEBUG: フォルダ名(slug)表示。 本番前に削除する */}
-                    <span className="block whitespace-nowrap font-mono text-[10px] text-rose-600/80">{m.slug}</span>
-                    {m._slugfix && m._slugfix_new && m._slugfix_new !== m.slug && (
-                      <span className="block whitespace-nowrap font-mono text-[10px] font-bold text-emerald-600">→ {m._slugfix_new}</span>
-                    )}
-                    <Link
-                      href={`/manga/${m.slug}`}
-                      onClick={() => sessionStorage.setItem("mangal-list-scroll", String(window.scrollY))}
-                      className="spring-press block whitespace-nowrap font-medium text-[var(--list-link,#1f4e79)] active:underline"
-                    >
-                      {m.title}
-                    </Link>
-                  </div>
-                </td>
-                <td className={`${isPreview ? "" : "max-w-[120px] "}border-b border-[var(--color-line)]/60 px-2 py-1.5 text-ink/75`}>
-                  <div className="max-w-full overflow-x-auto whitespace-nowrap" style={{ scrollbarWidth: "none" }}>
-                    {/* ★原作者も出す(2026-11-04)= 原作者 → 作画 の順 */}
-                    {creditNames(m).join("・")}
-                  </div>
-                </td>
-                <td className="border-b border-[var(--color-line)]/60 px-2 py-1.5 text-right tabular-nums">{volCount(m)}</td>
-                <td className="border-b border-[var(--color-line)]/60 px-2 py-1.5 text-right tabular-nums text-ink/70">{m.year_started ?? "—"}</td>
-                <td className="border-b border-[var(--color-line)]/60 px-2 py-1.5">
-                  {m.status === "completed" ? <span className="text-ink/60">完結</span> : <span className="font-semibold text-emerald-700">連載</span>}
-                </td>
-                <td className="border-b border-[var(--color-line)]/60 px-2 py-1.5 text-right tabular-nums text-ink/60">{latestDate(m) || "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {rows.length > limit && (
-        <div className="py-3 text-center">
-          <button onClick={() => setLimit((l) => l + 300)} className="spring-press rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-1.5 text-[12px] font-semibold text-ink/70">
-            さらに表示({(rows.length - limit).toLocaleString()}件)
-          </button>
-        </div>
+      {(indexLoading && !early) || (unsure && !rows.length) ? (
+        <p className="wait">{q.trim() ? "全部の作品から探しています…" : "作品データを読み込み中…"}</p>
+      ) : (
+        <ListTable rows={early ? first : shown} sort={effSort} onSort={pick} onOpen={() => sessionStorage.setItem("mangal-list-scroll", String(window.scrollY))} />
       )}
+      {!indexLoading && !unsure && rows.length === 0 && <p className="le">見つかりませんでした。言葉を短くするか、条件を1つはずしてみてください。</p>}
+      {rows.length > limit && <button type="button" className="more" onClick={() => setLimit((l) => l + 300)}>つづきを見る（あと{(rows.length - limit).toLocaleString()}作）</button>}
 
-      {/* ── フィルターオーバーレイ(トップと同じFilterPanelを再利用) ── */}
-      {open && (
+      {/* ── 条件の引き出し(検索の頁と同じ FilterPanel)。 ★画面の一番外(body)に出す = 頁の器の中だと、上の帯の下に隠れる ── */}
+      {open && createPortal(
         <div className="fixed inset-0 z-50">
           {/* ★透過オーバーレイ(ユーザ裁定): 背景の一覧がうっすら見える=どこに居るか分かる */}
           <div className="absolute inset-0 bg-black/15" onClick={() => setOpen(false)} />
@@ -366,12 +265,11 @@ export default function ListClient({ data }: { data: ListBundle }) {
               <p className="text-sm font-bold">フィルター</p>
               <div className="flex gap-2">
                 {/* ★applyState を通す(2026-09-05): 旧 setState は state だけ消して URL を残したため、
-                    解除したはずの ?genre=... が残り、リロード・共有・戻るで条件が復活していた
-                    (上部の「✕ リセット」は元から applyState = 2つのリセットで挙動が違った)。 */}
-                <button onClick={() => applyState(emptyFilterState())} className="spring-press rounded-full border border-[var(--color-line)] px-3 py-1 text-[11px] text-ink/65">
+                    解除したはずの ?genre=... が残り、リロード・共有・戻るで条件が復活していた */}
+                <button type="button" onClick={() => applyState(emptyFilterState())} className="spring-press rounded-full border border-[var(--color-line)] px-3 py-1 text-[11px] text-ink/65">
                   リセット
                 </button>
-                <button onClick={() => setOpen(false)} className="spring-press rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white">
+                <button type="button" onClick={() => setOpen(false)} className="spring-press rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white">
                   閉じる
                 </button>
               </div>
@@ -387,8 +285,9 @@ export default function ListClient({ data }: { data: ListBundle }) {
               showArtBooks={false}
             />
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
-    </div>
+    </>
   );
 }

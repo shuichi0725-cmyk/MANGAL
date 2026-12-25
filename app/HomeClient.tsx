@@ -216,7 +216,7 @@ export default function HomeClient({ data, summary, zero }: Props) {
   return (
     <div className="nx sx">
       <div ref={top} style={{ scrollMarginTop: "var(--chrome-h)" }} />
-      <div className="sb">
+      <div className="qb">
         <Window value={state.query} onSubmit={(v) => apply({ ...state, query: v })} />
         {!showArt && <Conds data={data} manga={manga} state={state} slugs={matchedSlugs} set={apply} more={() => setOpen(true)} loading={panelLoading} />}
       </div>

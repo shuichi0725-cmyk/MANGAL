@@ -107,9 +107,9 @@ export function Row({ w, sub, why, buy, author, title, text, hidden }: { w: Lite
 }
 
 /** 棚板の上の1冊(表紙だけの並び)。 no = 角の札 */
-export function Book({ w, sub, buy, author, no }: { w: Lite; sub?: string; buy?: string; author?: string | null; no?: string }) {
+export function Book({ w, sub, buy, author, no, cls }: { w: Lite; sub?: string; buy?: string; author?: string | null; no?: string; cls?: string }) {
   const v = (
-    <Link href={`/manga/${w.s}`} className={no ? "v nw" : "v"} data-n={no}>
+    <Link href={`/manga/${w.s}`} className={["v", no && "nw", cls].filter(Boolean).join(" ")} data-n={no}>
       <span className="im"><Cv c={w.c} t={w.t} s={w.s} /></span>
       <span className="lb"><b>{w.t}</b><small>{sub ?? [years(w), vols(w)].filter(Boolean).join("・")}</small></span>
     </Link>
