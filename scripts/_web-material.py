@@ -658,7 +658,8 @@ def cmd_status(a):
     print(f"対象(巻数{MIN_VOLS}以上・見える要素{MAX_ELEMS}以下) {n_all:,}頁 / うちファイル名=公開slug {len(tg):,}頁")
     print(f"器に在る {len(done):,}作(材料0字 {zero})・材料 計{chars:,}字 / 器の全作品 {len(have):,}")
     nj = sum(1 for x in done if judged(x[0]))
-    na = sum(1 for x in done if x[0] in _applied_stems())
+    applied = _applied_stems()  # ★1回だけ読む(作品ごとに changelog を読み直すと数十分かかった 2026-12-20)
+    na = sum(1 for x in done if x[0] in applied)
     print(f"付与案あり {nj:,}作 / うち seed へ付与済み {na:,}作(頁への反映は別)")
     nxt = [x for x in tg if x[0] not in have][:5]
     print("次: " + " / ".join(f"{t}({v}巻)" for _, t, v in nxt))
