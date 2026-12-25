@@ -16,7 +16,6 @@ export type TokushuDay = {
   c: { a: string; d: string };
   items: TokushuItem[];
 };
-export type TokushuIndex = { days: Record<string, { t: string; n: number; sty: { l: string; p: number }; c: { a: string; d: string } }> };
 
 const _dayCache = new Map<string, TokushuDay | null>();
 export async function fetchTokushuDay(date: string): Promise<TokushuDay | null> {
@@ -26,15 +25,6 @@ export async function fetchTokushuDay(date: string): Promise<TokushuDay | null> 
     .catch(() => null);
   _dayCache.set(date, d);
   return d;
-}
-
-let _idx: TokushuIndex | null = null;
-export async function fetchTokushuIndex(): Promise<TokushuIndex | null> {
-  if (_idx) return _idx;
-  _idx = await fetch("/data/tokushu/index.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null);
-  return _idx;
 }
 
 /** JSTの今日(発売日と同じ基準=端末TZ非依存)。 */

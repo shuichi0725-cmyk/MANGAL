@@ -1,5 +1,5 @@
 /** カラー版→Kindle直行リンクの共有ヘルパー(2026-08-12)。
- *  使用箇所=ColorCorner(ホームのカラー版コーナー)+ColorListClient(/color-manga一覧)。
+ *  使用箇所=ColorCorner(ホームのカラー版コーナー)+components/nx/ColorWall(/color-manga一覧)。
  *  カラー版はASINを持たないため題名でKindleストア検索(i=digital-text)に飛ばす。
  *  ★ブラウザ強制は不可能(2026-07-29 実機検証[[kindle-link-browser-not-app]]):
  *    Amazon検索URLは302/JS遷移に関係なく全形式アプリに奪われ、ブラウザで開くのは/dp/のみ。
