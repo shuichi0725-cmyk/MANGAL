@@ -1,8 +1,8 @@
 // ★R2配信 Worker(本番 mangal-db.com)用 wrangler 設定。
-// デプロイ: wrangler deploy -c wrangler-r2.jsonc  (認証=OAuth `wrangler login`。.envトークンは解析専用)
+// デプロイ: python scripts/_deploy-worker.py  (認証=OAuth `wrangler login`。.envトークンは解析専用)
 // ★name=mangal-r2 が本番(ドメイン紐付き)。旧name=mangalは別Worker(Workers Builds残骸)なので戻すな。
 //   バインディングはデプロイでこのファイルの内容に「置換」される=本番の実バインディング
-//   (BUCKET/CONTACT/REDIRECTS/MAILER/MAIL_TO+secret PURGE_TOKEN)を全部書いておくこと(2026-07-29実測)。
+//   (BUCKET/CONTACT/REDIRECTS+secret PURGE_TOKEN)を全部書いておくこと(2026-07-29実測)。MAILER/MAIL_TO はデプロイ道具が足す。
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mangal-r2",
@@ -20,10 +20,9 @@
     //   投入= python scripts/_kv-redirects-sync.py(週次のR2同期後)
     { "binding": "REDIRECTS", "id": "eef1c88ee77340afa67bf78f7e4b9782" }
   ],
-  "send_email": [
-    { "name": "MAILER", "destination_address": "shuichi0725@gmail.com" }
-  ],
-  "vars": { "MAIL_TO": "shuichi0725@gmail.com" },
+  // ★お問い合わせの転送先(MAILER の宛先と MAIL_TO)はここに書かない = このリポジトリは公開なので(2026-12-26)。
+  //   デプロイの時に scripts/_deploy-worker.py が .env.local の CONTACT_FORWARD_TO から差し込む。
+  //   → 素の `wrangler deploy` は使わない(差し込まれず、お問い合わせのメール転送が止まる)。
   // ★任意: adult_us geo 用 KV(使うなら kv_namespaces に追加)
   //   { "binding": "ADULT_US_SLUGS", "id": "<kv-id>" }
   "workers_dev": true,
