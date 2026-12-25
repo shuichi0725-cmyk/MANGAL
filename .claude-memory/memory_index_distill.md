@@ -34,3 +34,4 @@ metadata:
 - [少年画報社YK2026の版(BADBOYS別頁/ギャングキング=overrides/おちこぼれ=新装版)](shonen_gahosha_yk_2026_editions.md)
 - [2026-11 月次1.2.22 完了記録](distill_2026_11_1222.md)
 - [⏳月次1.2.23の残り(特装版が通常版を押し出す型・slug生成器バグ・頁化保留8)](distill_2026_12_1223.md)
+- [⏳予約頁から育った207作の始まりの年が2026のまま(promoteの合流が追随しない)](preorder_page_start_year_2026.md)
