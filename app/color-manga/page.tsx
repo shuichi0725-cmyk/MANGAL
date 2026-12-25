@@ -10,7 +10,7 @@ import { loadListBundle } from "@/lib/loadData";
 export const metadata = {
   alternates: { canonical: "/color-manga" },
   title: "カラー版で読める漫画",
-  description: "電子書籍(楽天Kobo)でフルカラー版が配信されている漫画の一覧。巻数・ストアリンクつき。",
+  description: "白黒の連載を、全ページ色つきにした電子書籍の「カラー版」で読める漫画の一覧です。少年・少女・青年などの分野と完結作品でしぼり込め、巻数と、Kindleストアへのリンクがあります。",
 };
 
 export default function ColorMangaPage() {

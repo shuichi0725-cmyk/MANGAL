@@ -44,7 +44,8 @@ const shelfBoard = (top: string, bottom: string, glow = "rgba(255,255,255,.25)")
 
 function buildThemes(day: TokushuDay, dateLabel: string, isPast: boolean): Record<ThemeKey, Th> {
   const kicker = `日替わり特集 ─ ${dateLabel}${isPast ? "号" : ""}`;
-  const plainSign = (bgTop: string, bgBottom: string, border: string, extra?: ReactNode) =>
+  // ★subColor = 看板の下の一言の色。 サイト共通の字の色(白っぽい)を継ぐと、明るい背景の木・カフェで読めなかった(2026-12-25)
+  const plainSign = (bgTop: string, bgBottom: string, border: string, subColor: string, extra?: ReactNode) =>
     function Sign(title: string, sub: string) {
       return (
         <div className="relative mx-auto w-[310px] pt-5 text-center">
@@ -53,7 +54,7 @@ function buildThemes(day: TokushuDay, dateLabel: string, isPast: boolean): Recor
             <p className="text-[10px] font-bold tracking-[.3em] opacity-85">{kicker}</p>
             <h1 className="mt-0.5 text-[20px] font-black tracking-wide">{title}</h1>
           </div>
-          <p className="mb-3 mt-1.5 text-[11px] font-bold opacity-80">{sub}</p>
+          <p className="mb-3 mt-1.5 text-[11px] font-bold" style={{ color: subColor }}>{sub}</p>
         </div>
       );
     };
@@ -65,7 +66,7 @@ function buildThemes(day: TokushuDay, dateLabel: string, isPast: boolean): Recor
       board: shelfBoard("#a97f4d", "#8a6338"),
       cap: "#ffefd9", capSub: "rgba(255,239,217,.7)", badge4: "#4a4f57", note: "rgba(15,17,21,.55)",
       decor: <span className="pointer-events-none absolute left-3 top-2 text-lg opacity-60">📚</span>,
-      sign: plainSign(day.c.a, day.c.d, day.c.d),
+      sign: plainSign(day.c.a, day.c.d, day.c.d, "#665337"),
     },
     // ── SF: 宇宙ステーションの鋼鉄ラック ──
     sf: {
@@ -216,7 +217,7 @@ function buildThemes(day: TokushuDay, dateLabel: string, isPast: boolean): Recor
           <span className="pointer-events-none absolute right-3 top-6 text-base">☕</span>
         </>
       ),
-      sign: plainSign(day.c.a, day.c.d, "#fff",
+      sign: plainSign(day.c.a, day.c.d, "#fff", "#6d5836",
         <span className="absolute right-8 top-3 text-base">🪴</span>),
     },
   };
