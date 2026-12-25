@@ -1,7 +1,7 @@
 import { amazonDpUrlFromIsbn13, amazonQuerySearchUrls, hasRakutenPaper } from "./amazon";
 
 /**
- * 作品頁の店リンクの組み立て(2026-12-24 components/VolumeCoverflow.tsx から切り出し = 上の舞台 MangaStage と共用)。
+ * 作品頁の店リンクの組み立て(使う所 = components/stageParts.tsx)。
  * ★値段は持たない・出さない(価格の静的表示は禁止)。
  */
 
@@ -19,14 +19,27 @@ export function rakutenAff(url: string): string {
 //   無い巻(電子版書影を借りている・書影なし・ISBN無し)は「題名 巻 著者」で検索 = 犬の404を出さない(旧 = こんにちはマイコン等で404)。
 //   検索は Android ではアプリで開く(Kindle本はアプリで買えない)= 割り切り。 Creators API 解錠後に Kindle版ASINで /dp 直行へ戻す。
 const AMZ_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || "";
-export function amazonFor(isbn: string, coverUrl: string | null | undefined, nameQ: string, paperListed?: boolean): { paper: string; kindle: string; dp: boolean } {
-  const dp = isbn && (paperListed || hasRakutenPaper(coverUrl)) ? amazonDpUrlFromIsbn13(isbn, AMZ_TAG) : null;
+/**
+ * ★押された場所を数える(2026-12-25 見直し案 5A)= 場所ごとに Amazon のトラッキングIDを変える。
+ *   ID はアソシエイトの管理画面でユーザーが発行した物だけを書く(登録の無い文字列を書くと、その売上が数えられない)。
+ *   空の間は今までどおり1つのID = 何も変わらない。
+ */
+export type Place = "obi" | "sub" | "panel" | "wide";
+const PLACE_TAG: Record<Place, string> = {
+  obi: "", // 本に巻いた帯
+  sub: "", // 帯の下の2つ目のボタン
+  panel: "", // 棚で開いた巻の欄
+  wide: "", // 全巻を一覧で見る・作者のほかの本
+};
+const tagOf = (at?: Place) => (AMZ_TAG && at && PLACE_TAG[at]) || AMZ_TAG;
+export function amazonFor(isbn: string, coverUrl: string | null | undefined, nameQ: string, paperListed?: boolean, at?: Place): { paper: string; kindle: string; dp: boolean } {
+  const dp = isbn && (paperListed || hasRakutenPaper(coverUrl)) ? amazonDpUrlFromIsbn13(isbn, tagOf(at)) : null;
   if (dp) return { paper: dp, kindle: dp, dp: true };
-  return { ...amazonQuerySearchUrls(nameQ, AMZ_TAG), dp: false };
+  return { ...amazonQuerySearchUrls(nameQ, tagOf(at)), dp: false };
 }
 /** 名前で探す(作品の全巻・作者のほかの本)。 */
-export function amazonByName(q: string): { paper: string; kindle: string } {
-  return amazonQuerySearchUrls(q, AMZ_TAG);
+export function amazonByName(q: string, at?: Place): { paper: string; kindle: string } {
+  return amazonQuerySearchUrls(q, tagOf(at));
 }
 // ★紙の楽天/Amazonボタンは「アプリで開く」(2026-07-29 ユーザ要望。紙はアプリ内購入OK=規約NGは電子のみ)。
 //   httpsのままだとアプリが拾うかはアプリ側のApp Links設定次第(実機実測: amazon /dp・楽天hb.aflともブラウザ)
@@ -64,10 +77,10 @@ export function shareKindle<V extends { number: number; kindle_asin?: string | n
   );
 }
 
-/** Kindle 版の商品ページ(/dp/ASIN)。 /dp/ はアプリに奪われずブラウザで開く(VolumeCoverflow の「電子書籍で買う」の注記参照)。 */
-export function kindleDpLink(asin: string): string {
+/** Kindle 版の商品ページ(/dp/ASIN)。 /dp/ はアプリに奪われずブラウザで開く(★Kindle の本はアプリで買えない = openStoreApp を付けない)。 */
+export function kindleDpLink(asin: string, at?: Place): string {
   const u = `https://www.amazon.co.jp/dp/${encodeURIComponent(asin)}`;
-  return AMZ_TAG ? `${u}?tag=${encodeURIComponent(AMZ_TAG)}` : u;
+  return AMZ_TAG ? `${u}?tag=${encodeURIComponent(tagOf(at))}` : u;
 }
 
 /** 楽天ブックス・Yahoo!(ISBN が在れば ISBN、無ければ「題名 巻」で店内検索) */

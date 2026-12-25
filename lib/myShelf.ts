@@ -26,7 +26,7 @@ export type ShelfItem = {
   shelf: ShelfId;
   /** もってるの時だけ: 1巻から連続で持っている最後の巻(0 = まだ1巻が無い) */
   owned?: number;
-  /** 版を選んで登録した時だけ: 版ラベル(作品頁の表示ブロックの名前 = components/VolumeRow.tsx displayBlocks)。識別の一部 */
+  /** 版を選んで登録した時だけ: 版ラベル(作品頁の表示ブロックの名前 = lib/editionBlocks.ts displayBlocks)。識別の一部 */
   edition?: string;
   /** 版を選んで登録した時だけ: 登録時点のその版の既刊。 本棚は巻の書影データ(lib/volCovers)からその版の今の巻数を引けたらそちらで比べる */
   editionTotal?: number;

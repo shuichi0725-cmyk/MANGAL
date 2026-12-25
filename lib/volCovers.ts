@@ -5,7 +5,7 @@ import { fullCover } from "./coverSlim";
  * 生成 = scripts/_build-vol-covers.py → /vc/NN.json(公開slugのハッシュで64本に分割)。
  * ★vcShard は生成側の fnv1a(slug) % 64 と必ず同じにする。 1本は開いた時に1回だけ読む(端末のメモリに保持)。
  * ★版ごと(2026-10-31 本棚 A+1): 版が2つ以上ある作品は同じ1本の "~e" に {slug: {版ラベル: 巻}} を持つ
- *   (版ラベル = 作品頁の表示ブロックの名前 = components/VolumeRow.tsx displayBlocks)。
+ *   (版ラベル = 作品頁の表示ブロックの名前 = lib/editionBlocks.ts displayBlocks)。
  *   ★別名ファイルにせず同じ1本の別キーにした = 旧JS(sh[slug] だけ読む)はそのまま動く・配る所(r2-sync 等)も増やさない。
  */
 export type VolCover = { n: number; cover: string | null; date: string | null };

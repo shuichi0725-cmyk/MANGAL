@@ -17,7 +17,7 @@ export function computeRelated(manga: Manga, all: Manga[], limit = 10) {
   const t = manga.title;
   // ★pin: related_pin の slug は順序保持で最優先(例: ドラえもん→大長編ドラえもん)
   const pinRank = new Map((manga.related_pin ?? []).map((s, i) => [s, i]));
-  const scored: Array<{ m: Manga; score: number; why: string }> = [];
+  const scored: Array<{ m: Manga; score: number; why: string; who?: string }> = [];
   for (const m of all) {
     if (m.slug === manga.slug) continue;
     if (pinRank.has(m.slug)) {
@@ -37,13 +37,14 @@ export function computeRelated(manga: Manga, all: Manga[], limit = 10) {
     //   その作家の作品として数えない。高橋留美子の頁に『水木しげる漫画大全集』(42名義)『しゃばけ漫画』(8名義)が
     //   「同作者」で並び、うる星やつら・らんま・犬夜叉を押し出していた。
     const candNames = [...m.authors, ...m.original_authors];
-    const shared = !manyAuthors && candNames.length < MANY_AUTHORS &&
-      candNames.some((a) => names.has(nk(a.name)));
+    const shared = !manyAuthors && candNames.length < MANY_AUTHORS
+      ? candNames.find((a) => names.has(nk(a.name)))?.name
+      : undefined;
     if (shared) {
       score += 5;
       if (!why) why = "同作者";
     }
-    if (score > 0) scored.push({ m, score, why });
+    if (score > 0) scored.push({ m, score, why, ...(shared ? { who: shared } : {}) });
   }
   // ★並び(2026-09-23 見直し): 旧=発表年の新しい順 → 同作者が多い作家では最近の単発読切ばかりが上位10件を
   //   占め、代表的な連載が出なかった(めぞん一刻の同作者10件 = 金の力/MAO/魔女とディナー/鏡が来た …)。

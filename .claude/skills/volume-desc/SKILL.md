@@ -9,8 +9,8 @@ description: 巻説明つくって=単行本(巻)単位の説明文を楽天item
 ★**Opus 4.8 運転前提**(opus.bat セッションで回す。fable側はレビュー/反映担当)。
 
 ## ★表示 = 実装済み(2026-07-20 確定。B2方式・ISBN基準)
-- **出し方 = B2(冒頭2行チラ見せ+2行目フェード+「続きを読む」)**。`components/VolumeCoverflow.tsx` の `VolDesc`
-  (専用パネルで囲い・赤アクセント「あらすじ」ラベル。選択中の1巻ぶんだけDOM出力)。
+- **出し方(2026-12-25 作品頁の見直しで変更)** = 棚の表紙を押すと、その段の下の欄に冒頭3行+「全文を読む」(`components/VolumeShelf.tsx`)。
+  頁の下の「全巻の発売日とISBNと紹介」の表には全巻分の全文が入る(たたんであるがHTMLに在る)。
 - **結線 = ISBN基準**。`_promote-bulk-v2.py` の `_desc_for(isbn13)` が最終pass(書影・発売日と同じ場所=
   canonical再構築の後)で `volume.description` に充填。schemaの既存 `description` フィールドを使用。
 - ★**巻番号基準に広げない(ファイナルアンサー・ユーザ裁定)**: 説明は**そのISBN(版バージョン単位)にだけ**出す。

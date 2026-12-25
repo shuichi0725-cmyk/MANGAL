@@ -8,7 +8,7 @@ data/seeds/tameshiyomi-booklive-volumes.jsonl(HEAD検証済み巻) から、
   data/tameshiyomi-map.json = { slug: [title_id, max_verified_vol, [missing...]] }
 
 - max = 検証済み巻の最大値。missing = 1..max のうち未検証(404等)の巻(大半は空)。
-- 表示側(components/VolumeCoverflow)は 選択巻<=max かつ not in missing でボタンを出す。
+- 表示側(lib/storeLinks.ts trialLink)は 選択巻<=max かつ not in missing でボタンを出す。
 - URLは保存しない(title_id+巻番号からクライアントで組む=容量最小)。
 """
 import gzip
@@ -35,7 +35,7 @@ for ln in gzip.open(VOLSEED, "rt", encoding="utf-8"):
 
 # ★2026-09-06 ユーザ裁定「BookLive!は憶測でかけるはず。試す必要なし」:
 #   試し読みURLは保存しておらず **title_id + 巻番号(3桁0詰め)** から client が組み立てる
-#   (components/VolumeCoverflow の `bviewer/s/?cid=<tid>_<vol>`)。つまりリンクを**作るのに検証は要らない**。
+#   (lib/storeLinks.ts trialLink の `bviewer/s/?cid=<tid>_<vol>`)。つまりリンクを**作るのに検証は要らない**。
 #   HEAD検証は「ボタンをどこまで出すか」を決めるためだけのもので、その検証が2026-08-29の
 #   278万リクエスト規制事故を生んだ([[booklive_access_incident]])。しかも規制中は
 #   **正解の巻すら403**を返すので検証自体が成立しない(2026-09-06に3件で実測)。

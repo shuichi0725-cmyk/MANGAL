@@ -1,6 +1,5 @@
 /* 作品頁の「しまう」ボタン(マイ本棚・2026-10-31 本番にも出す)。 components/ShelveButton.tsx 参照。
  * ★Tailwind の新しいクラスを書かずにここへ置く = 本番の共通CSSを1バイトも変えないため。 */
-.shelve-panel { border-radius: var(--radius-card); }
 .shelve-select { max-width: 16rem; font-size: 16px; } /* 16px = iOS が選択時に拡大しない */
 @media (min-width: 640px) {
   .shelve-select { font-size: 13px; }
@@ -28,12 +27,3 @@
 .shelve-item .shelve-form { margin: 8px 0 2px 39px; }
 .shelve-add { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--color-accent); }
 .shelve-add + .shelve-form { margin-top: 8px; }
-
-/* ── 共有(ポスト/LINE/共有)と「しまう」を1行に(2026-12-22)。 開いた書式だけ次の行に幅いっぱい ── */
-.share-shelve { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 1.5rem; }
-.share-shelve-part { display: contents; }
-.share-shelve .shelve-panel { flex: 1 0 100%; }
-@media (max-width: 389px) {
-  .share-shelve { gap: 6px; }
-  .share-shelve-part > a, .share-shelve-part > button { padding-left: 0.7rem; padding-right: 0.7rem; }
-}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fullCover, isEbookCover } from "./coverSlim";
+import { fullCover, isEbookCover, isOpaque, slimCover } from "./coverSlim";
 
 describe("fullCover", () => {
   it("restores the rakuten prefix/suffix from the slim form", () => {
@@ -38,5 +38,23 @@ describe("isEbookCover", () => {
     expect(isEbookCover(null)).toBe(false);
     expect(isEbookCover(undefined)).toBe(false);
     expect(isEbookCover("")).toBe(false);
+  });
+});
+
+describe("isOpaque", () => {
+  it("JPEG だけ。 分からない物は透けるとみなす(= 白地に置く)", () => {
+    expect(isOpaque("https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1/9784088634418.jpg?_ex=300x300")).toBe(true);
+    expect(isOpaque("https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1/57572345.gif?_ex=300x300")).toBe(false);
+    for (const x of ["https://x/y.png", "https://x/y", "", null, undefined]) expect(isOpaque(x)).toBe(false);
+  });
+});
+
+describe("slimCover", () => {
+  it("fullCover で元に戻る・形が違う物はそのまま", () => {
+    const u = "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1234/9784088634418.jpg?_ex=300x300";
+    expect(slimCover(u)).toBe("book/cabinet/1234/9784088634418.jpg");
+    expect(fullCover(slimCover(u))).toBe(u);
+    for (const x of ["https://cover.openbd.jp/9784088634418.jpg", u.replace("300x300", "200x200")]) expect(fullCover(slimCover(x))).toBe(x);
+    expect(slimCover(null)).toBeNull();
   });
 });

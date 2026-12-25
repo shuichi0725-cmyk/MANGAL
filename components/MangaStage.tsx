@@ -1,350 +1,312 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import CoverLightbox from "./CoverLightbox";
-import type { Volume } from "@/lib/schema";
+import type { TrialInfo } from "@/lib/storeLinks";
 import { loadShelf } from "@/lib/myShelf";
-import { amazonByName, amazonFor, kindleDpLink, koboLink, openStoreApp, paperSearchLinks, trialLink, type TrialInfo } from "@/lib/storeLinks";
-import { bigCover } from "@/lib/volCovers";
-import { isUpcoming, NOTES_KEY, parseNotes, putNote, startNote, STORE_KEY, volCount } from "@/lib/volNotes";
+import { breakParts, coverOf, firstIndex, outCount, specs, volName, type StageEdition, type Status } from "@/lib/stageView";
+import { NOTES_KEY, parseNotes, putNote, startMark, STORE_KEY, volCount, type Mark } from "@/lib/volNotes";
+import CoverLightbox from "./CoverLightbox";
+import { Buy, Cover, local, Obi, read, tint, Variants, WideLink, write, type Shop, type Store } from "./stageParts";
+import VolumeShelf, { ShopGuides, VolumeTable, when } from "./VolumeShelf";
 // ★見た目は専用CSSへ(Tailwind の新しいクラスを書くと全頁の共通CSSが変わる)。
 import "./manga-stage.css";
 
+const breaks = (t: string) => breakParts(t).map((x, i) => <Fragment key={i}>{i > 0 && <wbr />}{x}</Fragment>);
+
 /**
- * 作品頁の上の舞台 = 見本「1+17」(2026-12-24 ユーザ選択)。
- * 題名 → 二つの入口(はじめて読む/続きを読む)→ 表紙+帯 → 中身。
- * 入口を替えると表紙と帯の巻が変わる(1巻 / 次に読む巻)。 帯そのものが店のボタン。
- * ★三つ目の入口「集める」(持っている巻を押す → 抜けている巻)はやめた(2026-12-25 ユーザ裁定: 順に買う人には「続きを読む」と
- *   同じ巻が出て違いが分からない)。 抜けた巻探しをまた作るなら本棚の側に置く。
- *   「続きを読む」の巻は番号でなく表紙で並べる(同日 ユーザ「見た目は書影がでる方が良かった」)。
- * ★1巻だけの作品には入口を出さない(2026-12-24 ユーザ裁定: 押しても表紙も帯も変わらず違いが分からない)。
- *   中身は あらすじ → 作者のほかの本 → 関連作品 と縦に並べる。
+ * 作品頁(2026-12-25 見直し案の採用。 見本 = 「作品頁の見直し案」1A〜5A)。
+ * 題名 → 本(横へ滑らせて巻を替える)と帯 → どんな話か → 店 → あらすじ → 全巻の棚 → 次に読むなら → 作品の情報。
+ * PCは左が「選んだ1冊」(本と店・画面についてくる)、右が「作品のこと」。
  *
- * ★Amazonアソシエイト規約の線引き(2026-12-24 に確認): 押した見返り・ポップアップや重ねた広告の中・
- *   Amazon行きと分からないリンク・レビューや星は不可。 だから帯には必ず店名を書き、表紙そのものは拡大だけ。
- * ★値段は出さない(静的表示の禁止)。 「値段を確かめる」は店で見てもらう言い方。
- * ★サーバ描画は必ず「はじめて読む・Kindle」= 端末の記録は水和後に読む。
+ * - 頁の色は舞台の巻の表紙からもらう。 明るさは下の灰色で決めて**色だけ**もらう(mix-blend-mode: color)
+ *   = どんな表紙でも文字の読みやすさが揃う(表紙35枚で確認)。 網点で黒い頁へ溶かす。
+ * - 「続きを読む」= 下の棚へ進む(旧 = 札で画面を切り替える)。 読んだ印・本棚の「もってる」がある人には、次の巻を舞台に出す。
+ * - 1巻だけの作品には、巻を選ぶ物(札・棚)を出さない(2026-12-24 ユーザ裁定)。
+ * ★サーバ描画は必ず「先頭の版・1巻・帯は Kindle」= 端末の記録は水和後に読む。
  */
-type Store = "k" | "a";
-const NAME: Record<Store, string> = { k: "Kindle", a: "Amazon" };
-const REL = "nofollow sponsored noopener";
-
-function store(): Storage | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
-function read(key: string): string | null {
-  try {
-    return store()?.getItem(key) ?? null;
-  } catch {
-    return null;
-  }
-}
-function write(key: string, value: string) {
-  try {
-    store()?.setItem(key, value);
-  } catch {
-    /* 保存できない端末でも、その場の操作は動く */
-  }
-}
-/** 最後に押した店を次に開いた時から大きく出す(押した瞬間には入れ替えない = 指の下でボタンが変わらない)。 */
-const remember = (s: Store) => write(STORE_KEY, s);
-
-/** 第n巻を持つ版(下の一覧にたたんである)を開く */
-function openEditionWith(n: string) {
-  const d = document.querySelector(`#ms-editions [aria-label="第${n}巻"]`)?.closest("details");
-  if (d) d.open = true;
-}
-
-const TINT = ["#7b4a35", "#35586b", "#5c5030"];
-/** 書影。 無い・読めない時は題名を縦に置いた表紙 */
-function Cover({ v, title, big, alt }: { v: Volume; title: string; big?: boolean; alt: string }) {
-  const [bad, setBad] = useState<string | null>(null);
-  const src = big ? bigCover(v.cover_url ?? null) : v.cover_url;
-  if (src && bad !== src)
-    return (
-      // eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized)
-      <img src={src} alt={alt} className="ms-cv bg-white" draggable={false} decoding="async" onError={() => setBad(src)} {...(big ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} />
-    );
-  const len = Math.max(5, Math.min(11, [...title].length));
-  return (
-    <span className="ms-tc" role="img" aria-label={alt} style={{ "--k": TINT[Math.floor(v.number) % 3], "--l": len } as React.CSSProperties}>
-      <span>{title}</span>
-      <i>{v.volume_label ?? v.number}</i>
-    </span>
-  );
-}
-
 export default function MangaStage({
   slug,
   title,
   author,
   status,
-  edition,
-  otherEditions,
-  volumes,
+  yearStarted,
+  yearEnded,
+  anime,
+  animeYear,
+  editions,
   trial,
-  catchCopy,
+  head,
+  lead,
   synopsis,
   tags,
-  countText,
-  head,
   related,
+  search,
+  info,
   children,
 }: {
   slug: string;
   title: string;
   author: string | null;
-  status: "ongoing" | "completed" | "hiatus";
-  /** 舞台に出している版の名前(= 本棚の版ラベル) */
-  edition: string;
-  otherEditions: string[];
-  volumes: Volume[];
+  status: Status;
+  yearStarted?: number | null;
+  yearEnded?: number | null;
+  anime: boolean;
+  animeYear?: number | null;
+  editions: StageEdition[];
   trial: TrialInfo | null;
-  catchCopy?: string | null;
-  synopsis?: string | null;
-  tags: string[];
-  countText: string;
-  /** 題名・著者・しまう(サーバで組む) */
+  /** 題名・著者・しまう・共有(サーバで組む) */
   head: ReactNode;
-  /** 関連作品(1つだけ描く: ふだんは下・読み終わった人と1巻だけの作品では中身の中) */
+  /** 話の紹介(無い作品は、事実だけの一文) */
+  lead: string;
+  synopsis?: string | null;
+  /** ジャンルと要素。 href 無し = 押せない */
+  tags: { name: string; href: string | null }[];
+  /** 関連作品と羅針盤への入口 */
   related: ReactNode;
-  children: ReactNode;
+  /** 同じジャンルの漫画を検索 */
+  search: string | null;
+  info: ReactNode;
+  children?: ReactNode;
 }) {
-  const vols = useMemo(() => volumes.filter((v) => v.number != null).sort((a, b) => a.number - b.number), [volumes]);
-  const nums = useMemo(() => vols.map((v) => v.number), [vols]);
-  const n = vols.length;
-  const one = n === 1;
-
-  const [tab, setTab] = useState(0);
-  const [readNo, setReadNo] = useState<number | null>(null);
+  const [b, setB] = useState(0);
+  const [i, setI] = useState(() => (editions[0] ? firstIndex(editions[0].vols) : 0));
+  /** 表紙を描く中心(滑らせている間に先に動く)。 前後2冊だけ描く */
+  const [near, setNear] = useState(i);
+  const [open, setOpen] = useState<number | null>(null);
+  const [mark, setMark] = useState<Mark | null>(null);
   const [main, setMain] = useState<Store>("k");
   const [today, setToday] = useState<string | null>(null);
+  const car = useRef<HTMLDivElement>(null);
+  /** 指で滑らせて替わった時は、こちらから動かさない(勢いを止めない) */
+  const swiped = useRef(false);
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     const d = new Date();
     setToday(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
     if (read(STORE_KEY) === "a") setMain("a");
-    const note = parseNotes(read(NOTES_KEY))[slug];
-    const r = startNote(note, loadShelf(store()), slug, edition, nums);
-    setReadNo(r);
-    // ★/manga/slug#v<N>(新刊コーナー等から) = その巻を舞台に。 記録は書き換えない
+    const nums = editions.map((e) => ({ label: e.label, numbers: e.vols.map((v) => v.number) }));
+    const m = startMark(parseNotes(read(NOTES_KEY))[slug], loadShelf(local()), slug, nums);
+    setMark(m);
+    // ★/manga/slug#v<N>(新刊コーナー等から) = その巻を舞台に(先頭の版に無ければ、在る版で)
     const hit = /^#v(\d+)$/.exec(window.location.hash);
-    const i = hit ? nums.indexOf(Number(hit[1])) : -1;
-    if (i > 0) {
-      setReadNo(nums[i - 1]);
-      setTab(1);
-    } else if (hit && i < 0) openEditionWith(hit[1]); // この版に無い巻(全集・別の版へのリンク)= 下の一覧で見せる
-    else if (i < 0 && note && r !== null && !one) setTab(1); // 前に「読んだ巻」を押した人
+    const hb = hit ? nums.findIndex((e) => e.numbers.includes(Number(hit[1]))) : -1;
+    const next = m ? nums[m.b].numbers.indexOf(m.r) + 1 : 0;
+    if (hb >= 0) go(hb, nums[hb].numbers.indexOf(Number(hit![1])));
+    else if (m && next > 0 && next < nums[m.b].numbers.length) go(m.b, next);
+    return () => clearTimeout(settle.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
-  if (n === 0) return <>{head}{children}{related}</>;
+  const ed = editions[b];
+  const vols = useMemo(() => ed?.vols ?? [], [ed]);
+  const n = vols.length;
+  const cur = vols[Math.min(i, n - 1)];
+  const cover = cur ? coverOf(cur) : null;
 
-  const pressRead = (x: number, el: HTMLElement) => {
-    const r = readNo === x ? null : x;
-    // 前に押した巻の下の欄が閉じると、その分だけ下の表紙が上へずれる → 押した表紙を指の下に留める
-    const y = el.getBoundingClientRect().top;
-    flushSync(() => setReadNo(r));
-    window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" });
-    write(NOTES_KEY, JSON.stringify(putNote(parseNotes(read(NOTES_KEY)), slug, r)));
-  };
-  const first = vols.find((v) => v.number === 1) ?? vols[0];
-  const last = vols[n - 1];
-  const ri = readNo === null ? -1 : nums.indexOf(readNo);
-  const next = ri >= 0 ? vols[ri + 1] : undefined;
-  const done = ri >= 0 && !next;
-  const cur = one || tab === 0 ? first : (next ?? last);
-  const pre =
-    one || tab === 0 ? "" : next ? "次に読む巻の" : ri < 0 ? (status === "completed" ? "最終巻の" : "いちばん新しい巻の") : "";
+  /** 頁の色 = 2枚を重ねて入れ替える */
+  const [amb, setAmb] = useState<{ u: [string | null, string | null]; on: 0 | 1 }>({ u: [cover, null], on: 0 });
+  useEffect(() => {
+    setAmb((a) => (a.u[a.on] === cover ? a : a.on ? { u: [cover, a.u[1]], on: 0 } : { u: [a.u[0], cover], on: 1 }));
+  }, [cover]);
 
-  const vname = (v: Volume) => v.volume_label ?? `${v.number}巻`;
-  const alt = (v: Volume) => `${title} ${v.volume_label ?? `第${v.number}巻`} 表紙`;
-  const date = (v: Volume) => (v.release_date ? `${v.release_date.replaceAll("-", ".")} ${isUpcoming(v.release_date, today) ? "発売予定" : "発売"}` : "");
+  // 舞台の巻が替わったら、その本を真ん中へ
+  useEffect(() => {
+    if (swiped.current) {
+      swiped.current = false;
+      return;
+    }
+    const el = car.current;
+    const bk = el?.children[i] as HTMLElement | undefined;
+    if (el && bk) el.scrollLeft = bk.offsetLeft - el.offsetLeft - (el.clientWidth - bk.offsetWidth) / 2;
+  }, [b, i, today]);
 
-  const links = (v: Volume) => {
-    const q = one ? title : `${title} ${v.number}`;
-    const byName = amazonByName([q, author].filter(Boolean).join(" "));
-    const amz = amazonFor(v.isbn13 ? String(v.isbn13) : "", v.cover_url, [q, author].filter(Boolean).join(" "), v.paper_listed);
-    return {
-      k: v.kindle_asin ? kindleDpLink(v.kindle_asin) : byName.kindle,
-      a: amz.paper,
-      dp: amz.dp,
-      kobo: koboLink(v.kobo_url, q),
-      ...paperSearchLinks(title, v),
-      trial: trialLink(trial, v.number),
-    };
-  };
-  /** その巻で大きく出す店。 Kindle版が見つかっていない巻は Amazon(電子だけの巻は Kindle) */
-  const mainOf = (v: Volume): Store => (v.ebook_only ? "k" : v.kindle_asin ? main : "a");
-  const tap = (s: Store, href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
-    remember(s);
-    if (s === "a") openStoreApp(e, href, "amazon");
-  };
-  const big = (v: Volume, cls: string) => {
-    const l = links(v);
-    const s = mainOf(v);
-    const direct = s === "k" ? !!v.kindle_asin : l.dp;
-    // ★発売前の巻に「在庫」「中古」と書かない(2026-12-24 ハラカラ = 2027年5月発売の本に「中古の在庫も探せます」と出ていた)
-    const sub = isUpcoming(v.release_date, today)
-      ? `${pre && v === cur ? pre : ""}予約できるか確かめる`
-      : pre && v === cur
-      ? `${pre}${direct ? "値段を見る" : "在庫を探す"}`
-      : s === "k" ? "値段と中身を確かめる" : l.dp ? "値段と在庫を確かめる" : "中古の在庫も探せます";
+  function go(nb: number, ni: number) {
+    setB(nb);
+    setI(ni);
+    setNear(ni);
+  }
+
+  if (!ed || !cur) {
+    // 巻の無い作品(今は0件)= 題名と紹介だけ
     return (
-      <a href={l[s]} onClick={tap(s, l[s])} target="_blank" rel={REL} className={`${cls} ms-is-${s}`}>
-        <b>
-          {one ? "" : `${vname(v)}を`}
-          {NAME[s]}で{direct ? "見る" : "探す"}
-        </b>
-        <small>{sub}</small>
-      </a>
-    );
-  };
-  const rest = (v: Volume) => {
-    const l = links(v);
-    const s: Store = mainOf(v) === "k" ? "a" : "k";
-    return (
-      <div className="ms-buy2">
-        {!v.ebook_only && (
-          <a href={l[s]} onClick={tap(s, l[s])} target="_blank" rel={REL} className={`ms-g2 ms-is-${s}`}>
-            {s === "a" ? `紙の本をAmazonで${l.dp ? "見る" : "探す"}` : v.kindle_asin ? "電子版をKindleで見る" : "Kindle版があるか探す"}
-          </a>
-        )}
-        <div className="ms-ot">
-          {!v.ebook_only && (
-            <>
-              <a href={l.rakuten} onClick={(e) => openStoreApp(e, l.rakuten, "rakuten")} target="_blank" rel={REL}>楽天ブックス</a>
-              <a href={l.yahoo} target="_blank" rel={REL}>Yahoo!</a>
-            </>
-          )}
-          <a href={l.kobo} target="_blank" rel={REL}>楽天Kobo</a>
-          {l.trial && <a href={l.trial} target="_blank" rel={REL}>試し読み（BookLive）</a>}
-        </div>
-        <p className="ms-pr">[PR] 店舗リンクには広告を含みます</p>
+      <div className="ms">
+        {head}
+        <div className="ms-k1"><p className="ms-ca">{breaks(lead)}</p></div>
+        <section className="ms-se">{related}</section>
+        <section className="ms-se ms-in">{info}</section>
+        {children}
       </div>
     );
-  };
-  // 買う巻が決まっていない人の入口(作品の全巻・作者のほかの本)
-  const s0: Store = vols.some((v) => v.kindle_asin) ? main : "a";
-  const wide = (q: string, text: string) => {
-    const href = amazonByName(q)[s0 === "k" ? "kindle" : "paper"];
-    return (
-      <a href={href} onClick={tap(s0, href)} target="_blank" rel={REL} className="ms-lk">
-        <em className={`ms-is-${s0}`}>{NAME[s0]}</em>
-        <span>{text}</span>
-      </a>
-    );
-  };
-  const all = !one && wide([title, author].filter(Boolean).join(" "), `${status === "completed" ? "全" : "既刊"}${volCount(vols)}巻を一覧で見る`);
-  const byAuthor = author && wide(author, `${author}のほかの本を見る`);
+  }
 
-  const tabs = [["はじめて読む", `${vname(first)}から`], ["続きを読む", "次の巻へ"]];
-  const showRelated = one || (tab === 1 && done);
-  // 押した表紙のある段のすぐ下に出す(grid の dense で、同じ段の残りの表紙が前に詰まる)= 巻が多くても上へ戻らずに買える
-  const after = (
-    <div className="ms-nx" aria-live="polite">
-      {next ? (
-        <>
-          <p>
-            <b className="ms-h">次は{vname(next)}</b>
-            <span className="ms-sub">{date(next)}</span>
-            <span className="ms-sub">残り{n - 1 - ri}巻{status === "completed" ? "で完結" : ""}</span>
-          </p>
-          <div className="ms-sp">{big(next, "ms-g1")}</div>
-          {next.description && (
-            <details key={next.number}>
-              <summary>{vname(next)}のあらすじを開く</summary>
-              <p>{next.description}</p>
-            </details>
-          )}
-        </>
-      ) : (
-        <p className="ms-h">{status === "completed" ? "これで完結です" : "最新巻まで読んでいます"}</p>
-      )}
-    </div>
-  );
-  const readGrid = (
-    <div className={`ms-ow${n > 40 ? " ms-many" : n < 5 ? " ms-few" : ""}`} role="group" aria-label="最後に読んだ巻">
-      {vols.map((v, i) => (
-        <Fragment key={i}>
-          <button type="button" onClick={(e) => pressRead(v.number, e.currentTarget)} aria-pressed={i === ri} aria-label={`${vname(v)}まで読んだ`} className={i === ri ? "on" : i < ri ? "rd" : ""}>
-            <Cover v={v} title={title} alt="" />
-            <b>{v.volume_label ?? v.number}</b>
-          </button>
-          {i === ri && after}
-        </Fragment>
-      ))}
-    </div>
-  );
+  const solo = editions.length === 1 && n === 1;
+  const shop: Shop = { title, author, one: n === 1, trial: ed.trial ? trial : null, main, today };
+  const r = mark?.b === b ? mark.r : null;
+  const done = r !== null && r >= vols[n - 1].number;
+  const isNext = r !== null && i > 0 && vols[i - 1]?.number === r;
+  /** 買う巻が決まっていない人に出す店 */
+  const wide: Store = vols.some((v) => v.kindle_asin) ? main : "a";
+  const story = synopsis || (solo ? cur.description : null);
 
+  const onScroll = () => {
+    const el = car.current;
+    if (!el) return;
+    const mid = el.offsetLeft + el.scrollLeft + el.clientWidth / 2;
+    let k = 0;
+    let best = Infinity;
+    for (let j = 0; j < el.children.length; j++) {
+      const c = el.children[j] as HTMLElement;
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < best) [best, k] = [d, j];
+    }
+    if (k !== near) setNear(k);
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => {
+      if (k === i) return;
+      swiped.current = true;
+      setI(k);
+    }, 90);
+  };
+  const toShelf = () => document.getElementById("shelf")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  /** 棚の表紙を押す。 前に開いていた巻の欄が閉じるぶん下がずれるので、押した表紙を指の下に留める */
+  const pick = (k: number, el: HTMLElement) => {
+    const y = el.getBoundingClientRect().top;
+    flushSync(() => {
+      setOpen(open === k ? null : k);
+      setI(k);
+      setNear(k);
+    });
+    window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" });
+  };
+  /** 「N巻まで読んだ」= 印を付けて、次の巻を開く。 もう一度押すと消す */
+  const markRead = (k: number) => {
+    const x = vols[k].number;
+    const off = r === x && !mark?.own;
+    setMark(off ? null : { b, r: x });
+    write(NOTES_KEY, JSON.stringify(putNote(parseNotes(read(NOTES_KEY)), slug, off ? null : x, b ? ed.label : undefined)));
+    if (off || !vols[k + 1]) return;
+    setOpen(k + 1);
+    setI(k + 1);
+    setNear(k + 1);
+  };
+  const toEdition = (nb: number) => {
+    const e = editions[nb].vols;
+    const at = mark?.b === nb ? e.findIndex((v) => v.number > mark.r) : -1;
+    setOpen(null);
+    go(nb, at >= 0 ? at : firstIndex(e));
+  };
+
+  const layer = (k: 0 | 1) => (
+    <i className={amb.on === k && amb.u[k] ? "on" : undefined} style={amb.u[k] ? { backgroundImage: `url("${amb.u[k]}")` } : undefined} />
+  );
   return (
-    <>
-      <div className="ms">
-        <div className="ms-bg" aria-hidden="true" style={cur.cover_url ? { backgroundImage: `url("${cur.cover_url}")` } : { background: "#5a3f2e" }} />
-        <div className="ms-lay">
-          <div className="ms-top">{head}</div>
-          {!one && (
-            <div className="ms-tabs" role="tablist" aria-label="この漫画の読み方">
-              {tabs.map(([t, sub], i) => (
-                <button key={t} type="button" role="tab" id={`ms-t${i}`} aria-selected={tab === i} aria-controls="ms-panel" onClick={() => setTab(i)} className={`ms-c${i}`}>
-                  {t}
-                  <small>{sub}</small>
-                </button>
+    <div className="ms" style={{ "--k": tint(slug) } as React.CSSProperties}>
+      <div className={`ms-he${solo ? " ms-solo" : ""}`}>
+        <div className="ms-amb" aria-hidden="true">
+          {!cover && <b />}
+          {layer(0)}
+          {layer(1)}
+          <u />
+        </div>
+        {head}
+        <div className="ms-lf">
+          <div className="ms-st">
+            <div ref={car} className="ms-car" onScroll={onScroll}>
+              {/* 近くの本だけ描く。 離れた巻は場所だけ(サーバ描画では場所も書かない) */}
+              {(today ? vols : vols.slice(0, 3)).map((v, k) => (
+                <div key={k} className={`ms-bk${k === i ? " on" : ""}`}>
+                  {Math.abs(k - near) < 3 && (
+                    <>
+                      <CoverLightbox src={coverOf(v)} label={volName(v)} alt={`${title} ${volName(v)} 表紙`} className="ms-cv">
+                        <Cover v={v} title={title} big alt={`${title} ${volName(v)} 表紙`} no={n > 1 ? String(v.volume_label ?? v.number) : undefined} />
+                      </CoverLightbox>
+                      <Obi v={v} shop={shop} />
+                    </>
+                  )}
+                </div>
               ))}
             </div>
-          )}
-          <div className="ms-stg">
-            <div className="ms-bk">
-              <CoverLightbox src={cur.cover_url} label={vname(cur)} alt={alt(cur)} className="ms-zoom">
-                <Cover v={cur} title={title} alt={alt(cur)} big />
-              </CoverLightbox>
-              {big(cur, "ms-obi")}
-            </div>
-            {rest(cur)}
+            {!solo && (
+              <div className="ms-cap">
+                <span>
+                  <b>{volName(cur)}</b>
+                  {when(cur, today)}
+                  {isNext && <em>次の巻</em>}
+                </span>
+                <button type="button" onClick={toShelf} className="ms-go">続きを読む</button>
+              </div>
+            )}
           </div>
-          <div className={`ms-inf ${one ? "ms-one" : `ms-c${tab}`}`} {...(one ? {} : { role: "tabpanel", id: "ms-panel", "aria-labelledby": `ms-t${tab}` })}>
-            {tab === 0 && (
-              <>
-                {catchCopy && <p className="ms-catch">{catchCopy}</p>}
-                <p className="ms-fact">
-                  {one && status === "completed" ? "1冊で読み終わる" : countText}
-                  {tags.length > 0 && <><br />{tags.join("・")}</>}
-                </p>
-                {synopsis && (
-                  <section>
-                    <h2>あらすじ</h2>
-                    <p>{synopsis}</p>
-                  </section>
-                )}
-                {all}
-                {(one || (!synopsis && !catchCopy)) && byAuthor}
-              </>
-            )}
-            {tab === 1 && (
-              <>
-                <p className="ms-h">最後に読んだ巻の表紙を押す</p>
-                {readGrid}
-                {done ? byAuthor : all}
-              </>
-            )}
-            {otherEditions.length > 0 && tab === 0 && (
-              <p className="ms-ed">
-                表紙は「{edition}」。ほかの版：<a href="#ms-editions">{otherEditions.join("・")}</a>
-              </p>
-            )}
-            {showRelated && related}
+          <div className="ms-bu">
+            <Buy v={cur} shop={shop} />
+            {solo && <SoloExtra v={cur} title={title} />}
           </div>
         </div>
-        <div className="ms-low">
-          {children}
-          {!showRelated && related}
+        <div className="ms-k1">
+          <p className="ms-ca">{breaks(lead)}</p>
+          <div className="ms-sp">
+            {specs({ vols, status, yearStarted, yearEnded, editions: editions.length, anime, animeYear, today }).map(([x, y]) => (
+              <div key={x + y}>
+                <b>{x}</b>
+                <small>{y}</small>
+              </div>
+            ))}
+            {!solo && <div className="ms-spg"><button type="button" onClick={toShelf} className="ms-go">続きを読む</button></div>}
+          </div>
         </div>
+        {story && (
+          <div className="ms-k2">
+            <h2>あらすじ</h2>
+            <p>{story}</p>
+          </div>
+        )}
+        {tags.length > 0 && (
+          <ul className="ms-tg" aria-label="ジャンルと要素">
+            {tags.map((t) => (
+              <li key={t.name}>{t.href ? <Link href={t.href}>{t.name}</Link> : <span>{t.name}</span>}</li>
+            ))}
+          </ul>
+        )}
+        {!solo && (
+          <VolumeShelf title={title} status={status} editions={editions} b={b} open={open} mark={mark} shop={shop} onEdition={toEdition} onPick={pick} onRead={markRead}>
+            <WideLink q={[title, author].filter(Boolean).join(" ")} store={wide}>
+              {status === "completed" || b ? `全${volCount(vols)}` : `既刊${outCount(vols, today)}`}巻を一覧で見る
+            </WideLink>
+          </VolumeShelf>
+        )}
       </div>
+
+      <section className="ms-se">
+        <h2>次に読むなら</h2>
+        {related}
+        {(solo || done) && author && <WideLink q={author} store={wide}>{author}のほかの本を見る</WideLink>}
+        {solo ? (
+          <ShopGuides>{search && <Link href={search} rel="nofollow">同じジャンルの漫画を検索</Link>}</ShopGuides>
+        ) : (
+          search && <div className="ms-af"><Link href={search} rel="nofollow">同じジャンルの漫画を検索</Link></div>
+        )}
+      </section>
+
+      <section className="ms-se ms-in">
+        <h2>作品の情報</h2>
+        {info}
+        <VolumeTable editions={editions} />
+      </section>
+      {children}
+    </div>
+  );
+}
+
+/** 1巻だけの作品 = 棚が無いので、棚の巻の欄に出す物(個別の題・電子のみの注意・特装版)を店の下に置く。 */
+function SoloExtra({ v, title }: { v: StageEdition["vols"][number]; title: string }) {
+  return (
+    <>
+      {v.title_display && <p className="ms-vt">{v.title_display}</p>}
+      {v.ebook_only && <p className="ms-no">この本は電子書籍だけで発売されました(紙の本は出ていません)。</p>}
+      <Variants v={v} title={title} />
     </>
   );
 }

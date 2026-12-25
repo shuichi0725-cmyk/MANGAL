@@ -1,34 +1,21 @@
-/* 作品頁の基本情報欄 = 見出しと文字を細い線で区切った並び(2026-12-24 ユーザ裁定。 部品 = components/MangaFacts.tsx)。
- * 旧 = 「D3 コマ割り」(枠・網点・斜めの2コマ)。
- * リンクの下線 = 羅針盤の糸の色(作者=金・同じ雑誌=緑・同じ年=紫・要素=青・ジャンル=橙)。
+/* 作品頁の「作品の情報」の升(2026-12-25 見直し案の採用。 部品 = components/MangaFacts.tsx)。
+ * リンクの下線 = 羅針盤の糸の色(作者=金・同じ雑誌=緑・同じ年=紫)。
  * ★糸の色は app/compass/compass.ts の KIND_COLOR と同じ値にする(lib/mangaFacts.test.ts が突合する)。
  * ★Tailwind の新しいクラスを書かずにここへ置く(全頁の共通CSSを変えない)。 */
-.mf {
-  --mf-au: #f2c14e;
-  --mf-mg: #4fc28e;
-  --mf-yr: #c792ff;
-  --mf-el: #6ea8ff;
-  --mf-gn: #ff9f5a;
-  --c: color-mix(in srgb, currentColor 45%, transparent);
-}
-.mf-c-au { --c: var(--mf-au); }
-.mf-c-mg { --c: var(--mf-mg); }
-.mf-c-yr { --c: var(--mf-yr); }
-.mf-c-el { --c: var(--mf-el); }
-.mf-c-gn { --c: var(--mf-gn); }
-.mf dl { margin: 0; display: grid; column-gap: 32px; }
-.mf-r { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 3px 2px; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 15px; }
-.mf-r dt { font-size: 13px; color: color-mix(in srgb, currentColor 68%, transparent); overflow-wrap: anywhere; }
-.mf-r dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 16px; min-width: 0; font-weight: 700; }
-/* 行の高さ = 指で押せる大きさ */
-.mf-r :is(a, span) { padding: 7px 0; line-height: 1.6; overflow-wrap: anywhere; min-width: 0; }
-.mf-r a { color: inherit; text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 5px; -webkit-tap-highlight-color: transparent; }
-.mf-r a:active { background: color-mix(in srgb, var(--c) 30%, transparent); }
-@media (hover: hover) { .mf-r a:hover { color: var(--c); } }
-.mf a:focus-visible { outline: 2px solid var(--color-accent, currentColor); outline-offset: 2px; }
-/* 同ジャンル検索・羅針盤マーク(中身は従来どおり) */
-.mf-btns { margin-top: 14px; }
+.mf { --mf-au: #f2c14e; --mf-mg: #4fc28e; --mf-yr: #c792ff; margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ln); }
+.mf-c-au { --t: var(--mf-au); }
+.mf-c-mg { --t: var(--mf-mg); }
+.mf-c-yr { --t: var(--mf-yr); }
+.mf > div { min-width: 0; padding: 8px 2px 9px; border-bottom: 1px solid var(--ln); line-height: 1.5; }
+.mf > :is(.mf-w, .mf-w1) { grid-column: 1 / -1; }
+.mf dt { font-size: 12px; color: var(--dim); }
+.mf dd { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.mf :is(a, span) { display: inline-block; padding: 3px 0 2px; margin-right: 14px; }
+.mf a { position: relative; border-bottom: 2px solid var(--t, #ffffff80); }
+/* 指で押せる大きさ(見た目はそのまま、押せる範囲だけ広げる) */
+.mf a::after { content: ""; position: absolute; inset: -7px -6px; }
+@media (hover: hover) { .mf a:hover { color: var(--t, #fff); } }
 @media (min-width: 760px) {
-  .mf dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mf-w { grid-column: 1 / -1; }
+  .mf { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+  .mf > .mf-w1 { grid-column: auto; }
 }

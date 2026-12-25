@@ -1,56 +1,61 @@
 import Link from "next/link";
-import CoverImage from "@/components/CoverImage";
-import MarqueeTitle from "@/components/MarqueeTitle";
+import { isOpaque } from "@/lib/coverSlim";
 import { coverUrl, type Manga } from "@/lib/schema";
+import { volCount } from "@/lib/volNotes";
 
-/** 関連作品 = ①シリーズ/フランチャイズ(題名の前方一致) ②同作者(作画/原作の名前共有)
- *  ③穴埋め(同誌/同ジャンル×近い年 2026-08-31 SEO)。
- *  説明と版リストの間に置く想定(= 横スクロール1行・高さ最小で購買導線を圧迫しない)。
+/** 作品頁の「次に読むなら」= ①シリーズ/フランチャイズ(題名の前方一致) ②同作者(作画/原作の名前共有)
+ *  ③穴埋め(同誌/同ジャンル×近い年 2026-08-31 SEO)。 まとまりの最初の1冊の上に、何のつながりかを書く。
+ *  ★短い紹介つき(2026-12-25 見直し案 4A)= 次の頁へ進むきっかけ。 見えるのは3行(30字ほど)なので、先を切って埋め込む
+ *   (全頁 × 最大10作 × HTMLと.txtの両方に書かれる)。
  *  ★選定ロジックは lib/related.ts(vitest が JSX 変換なし構成のため .tsx から分離)。 */
 export { computeRelated } from "@/lib/related";
 
+const LEAD = 44;
+const cut = (s: string) => ([...s].length > LEAD ? `${[...s].slice(0, LEAD).join("")}…` : s);
+
 export default function RelatedWorks({
   items,
+  magazine,
 }: {
-  items: Array<{ m: Manga; why: string }>;
+  items: Array<{ m: Manga; why: string; who?: string }>;
+  /** この作品の連載誌の名前 */
+  magazine?: string | null;
 }) {
-  if (items.length === 0) return null;
+  const people = new Set(items.filter((x) => x.why === "同作者").map((x) => x.who));
+  const label: Record<string, string> = {
+    シリーズ: "同じシリーズ",
+    同作者: people.size === 1 ? `${[...people][0]}のほかの漫画` : "同じ作者の漫画",
+    同誌: magazine ? `${magazine}の漫画` : "同じ雑誌の漫画",
+    同ジャンル: "似たジャンル",
+  };
   return (
-    <section className="mt-6">
-      <h2 className="text-sm font-semibold text-ink/70 mb-2">関連作品</h2>
-      <ul className="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1 snap-x scroll-pl-1">
-        {items.map(({ m, why }) => {
-          // 検索索引・詳細ページ本体と同じフォールバック(1巻に書影が無ければ表紙のある巻へ)。
-          // 主版1巻だけ書影未取得の作品(うる星やつら型)が関連欄で欠落するのを防ぐ。
-          const cover = coverUrl(m);
-          return (
-            <li key={m.slug} className="shrink-0 w-[104px] snap-start">
-              <Link href={`/manga/${m.slug}`} className="block group">
-                <div className="relative aspect-[2/3] rounded overflow-hidden bg-[var(--color-surface-2)] border border-[var(--color-line)]">
-                  {cover ? (
-                    <CoverImage src={cover} alt={m.title} sizes="104px" />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center p-1.5 text-center text-[10px] leading-tight text-ink/45">
-                      {m.title.slice(0, 24)}
-                    </div>
-                  )}
-                  <span className="absolute top-1 left-1 rounded bg-black/55 px-1 py-px text-[9px] font-medium text-white">
-                    {why}
-                  </span>
-                </div>
-                <MarqueeTitle
-                  text={m.title}
-                  className="mt-1 text-[11px] leading-snug text-ink/80 group-hover:text-[var(--color-accent)]"
-                />
-                <p className="truncate text-[10px] text-ink/45">
-                  {m.authors.map((a) => a.name).join("・")}
-                  {m.year_started ? ` ・ ${m.year_started}` : ""}
-                </p>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <ul className="ms-rl">
+      {items.map(({ m, why }, i) => {
+        // 検索索引・詳細ページ本体と同じフォールバック(1巻に書影が無ければ表紙のある巻へ)。
+        // 主版1巻だけ書影未取得の作品(うる星やつら型)が関連欄で欠落するのを防ぐ。
+        const cover = coverUrl(m);
+        const first = i === 0 || items[i - 1].why !== why;
+        const n = Math.max(1, ...m.editions.map((e) => volCount(e.volumes)));
+        const lead = m.catch || m.synopsis;
+        return (
+          <li key={m.slug} className={first && i > 0 ? "g" : undefined}>
+            <p>{first ? label[why] : ""}</p>
+            <Link href={`/manga/${m.slug}`}>
+              {cover ? (
+                // eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized)
+                <img src={cover} alt="" className={isOpaque(cover) ? undefined : "bg-white"} loading="lazy" decoding="async" />
+              ) : (
+                <span className="ms-tc" aria-hidden="true" style={{ "--l": Math.max(5, Math.min(13, [...m.title].length)) } as React.CSSProperties}>
+                  <span>{[...m.title].slice(0, 24).join("")}</span>
+                </span>
+              )}
+              <b>{m.title}</b>
+              <small>{m.status === "completed" ? `全${n}巻・完結` : `既刊${n}巻`}</small>
+              {lead && <span className="ms-rt">{cut(lead)}</span>}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

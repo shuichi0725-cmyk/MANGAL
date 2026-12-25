@@ -27,3 +27,13 @@ export function fullCover(c: string | null | undefined): string | null {
   if (c.startsWith("http")) return c; // 例外は full のまま
   return RK_PRE + c + RK_SUF;
 }
+
+/** 表示用の full URL → 可変部だけ(作品頁の巻データを軽くする・fullCover で元に戻る)。 形が違う物はそのまま。 */
+export function slimCover(c: string | null | undefined): string | null {
+  if (!c) return null;
+  return c.startsWith(RK_PRE) && c.endsWith(RK_SUF) ? c.slice(RK_PRE.length, -RK_SUF.length) : c;
+}
+
+/** 透けない画像(JPEG)か。 ★透ける物(楽天の .gif 書影など)は必ず白地の上に置く = lib/coverBackdrop.test.ts。
+ *  JPEG だけは、読み込み中に白い箱が並んで眩しくならないよう、下地を暗いままにできる。 */
+export const isOpaque = (c: string | null | undefined): boolean => !!c && /\.jpe?g(\?|$)/i.test(c);

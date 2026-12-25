@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { SHELVES, type ShelfId, type ShelfItem, itemKey, putItem, removeItem } from "@/lib/myShelf";
 import { useMyShelf } from "@/lib/useMyShelf";
+import { useDismiss } from "@/lib/useDismiss";
 import { loadEditionCovers } from "@/lib/volCovers";
 // ★見た目の追加は専用CSSへ(Tailwind の新しいクラスを書くと、頁にならないファイルからも拾われて
 //   本番の共通CSSが変わる=全頁のHTMLが変わる)
@@ -20,7 +21,6 @@ type Props = {
 };
 
 const shelfName = (id: ShelfId) => SHELVES.find((s) => s.id === id)!.label;
-const stateText = (x: ShelfItem) => `${shelfName(x.shelf)}${x.shelf === "own" ? `・${x.owned ?? 0}巻まで` : ""}`;
 
 const pick = (on: boolean) =>
   `rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
@@ -161,6 +161,8 @@ function ShelvePanel({ slug, editions, maxTotal }: Props) {
   const multi = editions.length > 1;
   const panelId = useId();
   const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useDismiss(box, open, () => setOpen(false));
   // 変えている1冊の key / "add" = 版を足す書式を開いている
   const [edit, setEdit] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -199,43 +201,25 @@ function ShelvePanel({ slug, editions, maxTotal }: Props) {
   };
 
   const head = mine[0];
-  const btn =
-    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium " +
-    "shadow-[var(--shadow-soft)] active:scale-95 transition";
   // まだしまっていない版(版を足す書式の選択肢)
   const rest = editions.filter((e) => !mine.some((x) => x.edition === e.label));
 
   return (
-    <div className="share-shelve-part">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
-        className={`${btn} ${
-          head
-            ? "border-[var(--color-accent)] bg-[var(--color-surface)] text-[var(--color-accent)]"
-            : "border-[var(--color-line)] bg-[var(--color-surface)] text-ink/75 hover:text-[var(--color-accent)]"
-        }`}
-      >
+    <div ref={box}>
+      {/* ★形 = 題名の右の小さなマーク(2026-12-25 見直し案の採用)。 しまった後は棚の名前を黄緑で(巻数は開くと見える) */}
+      <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)} className={`ms-tb${head || open ? " on" : ""}`}>
         {/* ヘッダーの「本棚」と同じアイコン(2026-09-30 ユーザ裁定) */}
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          width={14}
-          height={14}
-          style={{ stroke: "currentColor", fill: "none", strokeWidth: 1.9, flex: "none" }}
-        >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 4h4v16H4zM9 7h4v13H9zM14.2 6.3l3.8-1 3.3 12.6-3.8 1zM3 20h18" />
         </svg>
         {/* ★サーバ描画・水和直後は必ず「しまう」(端末の中身は水和後に読む) */}
-        {head ? `${stateText(head)}${mine.length > 1 ? ` ＋${mine.length - 1}版` : ""}` : "しまう"}
+        {head ? shelfName(head.shelf) : "しまう"}
       </button>
 
       {open && (
         <div
           id={panelId}
-          className="shelve-panel max-w-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-3 text-[13px]"
+          className="ms-pop shelve-panel"
         >
           {!multi ? (
             // ── 版が1つの作品 = 従来どおり ──

@@ -10,7 +10,7 @@ const AMZ_TAG = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG ?? "";
 
 export function ShinkanRow({ it, known }: { it: ShinkanItem; known: boolean }) {
   const [slug, vol, title, cover, isbn, authors, publisher, imprint] = it;
-  // ★Amazon・Kindle は作品頁(VolumeCoverflow)と同じ規則(2026-10-15 ユーザ裁定「エラーを出さない方を優先」):
+  // ★Amazon・Kindle は作品頁(lib/storeLinks.ts)と同じ規則(2026-10-15 ユーザ裁定「エラーを出さない方を優先」):
   //   書影が楽天ブックスの紙の画像なら ISBN-10 の /dp/(紙も Kindle も)、それ以外は「題名 巻 著者」で検索
   const nameQ = [title, vol ? `${vol}巻` : "", (authors ?? "").split("・")[0]].filter(Boolean).join(" ");
   const dp = isbn && hasRakutenPaper(cover) ? amazonDpUrlFromIsbn13(isbn, AMZ_TAG) : null;

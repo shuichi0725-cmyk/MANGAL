@@ -11,7 +11,7 @@ export const anilistGenreJa: Record<string, string> = {
   Adventure: "冒険",
   Comedy: "コメディ",
   Drama: "ドラマ",
-  Ecchi: "エッチ",
+  Ecchi: "お色気", // 分類の名前(data/genres.yml)に合わせる = 同じ意味の札が2つ並ばない
   Fantasy: "ファンタジー",
   Hentai: "18禁",
   Horror: "ホラー",

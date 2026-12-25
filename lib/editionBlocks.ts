@@ -1,10 +1,12 @@
-import type { Edition, Manga } from "@/lib/schema";
-import CoverImage from "./CoverImage";
-import EditionVolumes from "./EditionVolumes";
-import { shareKindle } from "@/lib/storeLinks";
-import { getTameshiyomi } from "@/lib/tameshiyomi";
+import type { Edition } from "./schema";
+import { shareKindle } from "./storeLinks";
+import { getTameshiyomi } from "./tameshiyomi";
 
-type Props = { manga: Manga };
+/**
+ * 作品頁で見せる版の並べ方(2026-12-25 components/VolumeRow.tsx から移した。 中身は同じ)。
+ * ★ビルド時(サーバ側)専用 = 試し読みの表をファイルから読む。
+ * ★版の割り方と名前(label)は、本棚の版ラベル・scripts/_build-vol-covers.py と同じ規則。 変える時は両方。
+ */
 
 /** 表示ブロック構成(2026-07-12 ユーザ裁定・うる星パイロット):
  *  ① 刷(versions)のISBN集合が互いに素 = 別ISBNの新装版等 → 別ブロックに分離(タブをやめる)。
@@ -120,42 +122,4 @@ export function tameshiyomiBlocks(slug: string, blocks: Edition[]) {
     }
   }
   return { bl, blBlocks };
-}
-
-export default function VolumeRow({ manga }: Props) {
-  if (manga.editions.length === 0) return null;
-  const blocks = displayBlocks(manga.editions);
-
-  const { bl, blBlocks } = tameshiyomiBlocks(manga.slug, blocks);
-
-  // ★版ごとに1行(表紙・名前・巻数)を最初から並べ、押した版だけ開く(2026-12-24)。
-  //   全部の版を開いて並べると表紙が上の舞台と二重になり、全体を1行にたたむと「別の版が消えた」ように見えた(ユーザ報告=うる星やつら)。
-  //   中身はサーバ描画のまま HTML に全部入っている(SEO)。 開いた時に巻の帯が動き出す(VolumeCoverflow)。
-  return (
-    <div className="ms-eds">
-      <p className="ms-eds-h">{blocks.length > 1 ? `${blocks.length}つの版があります` : "発売日・ISBN・ほかの店"}</p>
-      {blocks.map((ed) => {
-        const cover = ed.volumes.find((v) => v.cover_url)?.cover_url;
-        const years = ed.volumes.map((v) => String(v.release_date ?? "").slice(0, 4)).filter(Boolean).sort();
-        const span = years.length ? (years[0] === years[years.length - 1] ? `${years[0]}年` : `${years[0]}〜${years[years.length - 1]}年`) : "";
-        return (
-          <details key={`${ed.type}-${ed.label}`} className="ms-fold">
-            <summary>
-              <span className="ms-fold-cv" aria-hidden="true">{cover && <CoverImage src={cover} alt="" sizes="40px" />}</span>
-              <span>
-                <h2>{ed.label}</h2>
-                <small>{[`全${ed.volumes.length}巻`, span, ed.publisher].filter(Boolean).join("・")}</small>
-              </span>
-            </summary>
-            <EditionVolumes
-              title={manga.title}
-              author={manga.authors?.[0]?.name ?? null}
-              edition={ed}
-              bl={blBlocks.has(ed) ? bl : null}
-            />
-          </details>
-        );
-      })}
-    </div>
-  );
 }

@@ -9,7 +9,5 @@ describe("作品頁の基本情報欄", () => {
     expect(pick("au")).toBe(KIND_COLOR.author.toLowerCase());
     expect(pick("mg")).toBe(KIND_COLOR.mag.toLowerCase());
     expect(pick("yr")).toBe(KIND_COLOR.year.toLowerCase());
-    expect(pick("el")).toBe(KIND_COLOR.elem.toLowerCase());
-    expect(pick("gn")).toBe(KIND_COLOR.genre.toLowerCase());
   });
 });

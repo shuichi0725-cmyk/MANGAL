@@ -84,7 +84,7 @@ def rows_of(vols, alt):
 
 
 def display_blocks(editions):
-    """作品頁の表示ブロック(components/VolumeRow.tsx displayBlocks)と同じ割り方と名前 → [(版ラベル, 巻, 補う書影)]。"""
+    """作品頁の表示ブロック(lib/editionBlocks.ts displayBlocks)と同じ割り方と名前 → [(版ラベル, 巻, 補う書影)]。"""
     out = []
     for e in editions or []:
         vers = [x for x in (e.get("versions") or []) if isinstance(x, dict)]
