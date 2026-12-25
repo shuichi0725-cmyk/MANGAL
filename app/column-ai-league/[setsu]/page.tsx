@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadAiReviews } from "@/lib/loadData";
-import AiReviewSectionView from "@/components/AiReviewSection";
+import { Crumb } from "@/components/nx/CornerParts";
+import League from "@/components/nx/League";
+import { leagueSections } from "@/lib/leaguePage";
+import { PR_NOTE } from "@/lib/lite";
 
 export async function generateMetadata({ params }: { params: Promise<{ setsu: string }> }) {
   const { setsu } = await params;
@@ -35,16 +38,13 @@ export default async function AiLeagueArchivePage({
   const section = loadAiReviews().find((s) => String(s.setsu) === setsu);
   if (!section) notFound();
 
+  const now = Date.now();
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] pb-16">
-      <div className="mx-auto max-w-xl px-5 pt-8 lg:max-w-[860px] lg:mx-0">
-        <Link href="/column-ai-league" className="spring-press text-[12px] text-[var(--color-accent)]">
-          ← AI書評家リーグ（最新・過去ログ一覧）
-        </Link>
-        <div className="mt-3">
-          <AiReviewSectionView section={section} />
-        </div>
-      </div>
+    <div className="nx">
+      <League key={section.setsu} at={section.setsu} sections={leagueSections(now, section.setsu)} initialNow={now} />
+      <p className="tx c-back"><Link href="/column-ai-league">← AI書評家リーグ（最新・過去ログ一覧）</Link></p>
+      <p className="prn">{PR_NOTE}</p>
+      <Crumb><Link href="/column-ai-league">AI書評家リーグ</Link> › 第{section.setsu}節</Crumb>
     </div>
   );
 }

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import AnimeList, { ANIME_NOTE } from "@/components/nx/AnimeList";
+import AnimeStage from "@/components/nx/AnimeStage";
+import { Crumb } from "@/components/nx/CornerParts";
 import view from "@/data/anime-seasons-view.json";
-import { currentSeasonKey, seasonLabel, type AnimeSeasonsView } from "@/lib/animeSeason";
+import { animeYears, SEASONS, yearSum } from "@/lib/animePage";
+import { currentSeasonKey, seasonLabel, todaySeasonKey, type AnimeSeasonsView } from "@/lib/animeSeason";
+import { PR_NOTE } from "@/lib/lite";
 
 const V = view as unknown as AnimeSeasonsView;
 
@@ -10,66 +15,46 @@ export const metadata: Metadata = {
   // ★サフィックスは layout template が付ける(2026-09-04 二重是正)
   // ★2026-09-18: 「原作コミック」「コミカライズ」を title/description に追加(実測で
   //   アニメ化/原作系クエリの表示が Google/Bing とも 0 だったため、語を明示的に持たせる)
-  //   ★「一覧」は h1 が持つ。title に足すと接尾辞込みで30全角を超えて末尾が切れるため入れない
+  //   ★title に「一覧」を足すと接尾辞込みで30全角を超えて末尾が切れるため入れない
   title: "アニメ化された漫画・原作コミック",
   description:
     "1960年代から現在までのTV・配信アニメについて、アニメ化された漫画・原作コミック・コミカライズを放送季ごとに一覧。全巻の発売日つき。",
 };
 
+/** アニメの原作漫画の入口(2026-12-25 見直し案 17A で作り直し) = 今季の本 + 全部の季節への入口 */
 export default function AnimeSeasonsIndexPage() {
   const current = currentSeasonKey(V.order);
-  // 年→季の逆時系列で並べる
-  const byYear = new Map<string, string[]>();
-  for (const k of V.order) {
-    const y = k.split("-")[0];
-    byYear.set(y, [...(byYear.get(y) ?? []), k]);
-  }
-  const years = [...byYear.keys()].sort((a, b) => Number(b) - Number(a));
-
+  const years = animeYears(V);
+  const decades = [...new Set(years.map((r) => Math.floor(r[0] / 10) * 10))].reverse();
   return (
-    <>
-    <div className="mx-auto max-w-4xl px-4 py-8 lg:max-w-none">
-      <Link href="/" className="text-sm text-ink/60 hover:text-ink">
-        ← トップへ戻る
-      </Link>
-
-      <h1 className="mt-4 text-2xl font-bold">📺 アニメ化された漫画・原作コミック一覧(季節別)</h1>
-      <p className="mt-1 text-xs text-ink/55">
-        放送季を選ぶと、その季に始まったアニメの原作漫画一覧へ。{seasonLabel(V.order[0])}〜
-        {seasonLabel(V.order[V.order.length - 1])}。
-      </p>
-
-      <Link
-        href={`/anime/${current}`}
-        className="mt-4 block rounded-xl bg-[var(--color-accent-warm)] px-4 py-3.5 text-[var(--color-on-accent)] shadow-md spring-press"
-      >
-        <p className="text-[14px] font-bold">今季: {seasonLabel(current)}アニメの原作を見る →</p>
-      </Link>
-
-      <div className="mt-6 space-y-3">
-        {years.map((y) => (
-          <div key={y} className="flex items-baseline gap-3">
-            <span className="w-12 shrink-0 text-sm font-bold text-ink/70">{y}</span>
-            <div className="flex flex-wrap gap-1.5">
-              {(byYear.get(y) ?? []).map((k) => (
-                <Link
-                  key={k}
-                  href={`/anime/${k}`}
-                  className={`rounded-[var(--radius-tag)] border px-2.5 py-1 text-xs font-medium ${
-                    k === current
-                      ? "border-[var(--color-accent-warm)] bg-[var(--color-accent-warm)] text-[var(--color-on-accent)]"
-                      : "border-[var(--color-line)] bg-[var(--color-surface-2)] text-ink/70"
-                  }`}
-                >
-                  {seasonLabel(k).slice(-1)}
-                  <span className="ml-1 text-[9px] opacity-60">{V.seasons[k].length}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="nx">
+      <AnimeStage index at={current} years={years} now={Number(todaySeasonKey().split("-")[0])} />
+      <section className="se t">
+        <h2>{seasonLabel(current).replace("年", "年 ")}のアニメ<small>{V.seasons[current].length}作・今季</small></h2>
+        <AnimeList list={V.seasons[current]} />
+        <p className="note c-end">アニメ化された漫画・原作コミック・コミカライズを、放送の季節ごとにまとめています。並びは人気の順です。</p>
+      </section>
+      <section className="se" id="all">
+        <h2>すべての季節<small>{seasonLabel(V.order[0])}〜{seasonLabel(V.order[V.order.length - 1])}</small></h2>
+        <div className="dds">
+          {decades.map((d) => {
+            const list = years.filter((r) => r[0] >= d && r[0] < d + 10 && yearSum(r) > 0).reverse();
+            return (
+              <details key={d} className="dd">
+                <summary><b>{d}年代</b><small>{list.reduce((a, r) => a + yearSum(r), 0).toLocaleString()}作</small><i /></summary>
+                {list.map((r) => (
+                  <div key={r[0]} className="ch w c-ys">
+                    <b>{r[0]}年</b>
+                    {SEASONS.map(([k, t], i) => r[i + 1] > 0 && <Link key={k} href={`/anime/${r[0]}-${k}`} aria-current={`${r[0]}-${k}` === current ? "true" : undefined}>{t}<small>{r[i + 1]}</small></Link>)}
+                  </div>
+                ))}
+              </details>
+            );
+          })}
+        </div>
+      </section>
+      <p className="prn c-pr">{PR_NOTE}<br />{ANIME_NOTE}</p>
+      <Crumb>アニメの原作漫画</Crumb>
     </div>
-    </>
   );
 }

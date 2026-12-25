@@ -1,0 +1,298 @@
+/* コーナーの頁(カラー版・愛蔵版・特装版・画集・ランキング・アニメ・全集・特集・今日の一冊・AI書評・読書端末・サービス)。
+ * 2026-12-25「ホーム以外の全ページの見直し案」相談17A。 土台 = nx.css。
+ * ★名前は必ず c- で始める = 頁を移っても残るCSSなので、ほかの頁の名前とぶつけない。 */
+
+.nx .ch .c-set[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #141600; }
+
+.nx .c-h { margin-top: 18px; }
+.nx .c-end { margin-top: 20px; }
+.nx .c-nm { margin-top: 12px; font-size: 13px; line-height: 1.6; font-weight: 400; color: var(--mut); }
+
+/* ===== カラー版 = 白黒の網点の上を、色が左から塗っていく ===== */
+.nx .c-cg { --c: 3; }
+.nx .c-cl .im { overflow: hidden; }
+.nx .c-cl .c-g { filter: grayscale(1) contrast(1.25) brightness(1.06); transition: visibility 0s .9s; }
+.nx .c-cl .c-g::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #000 26%, #0000 60%) 0 0 / 2.5px 2.5px; opacity: .3; }
+.nx .c-cl .c-c { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.4, .1, .2, 1); }
+.nx .c-cl.c-on .c-c { clip-path: inset(0); }
+.nx .c-cl.c-on .c-g { visibility: hidden; }
+
+/* ===== 名前の順の札 = 五十音の表(列 = 行・段 = 音) ===== */
+.nx .c-kn { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+.nx .c-kn button { min-height: 40px; padding: 2px 0 3px; border: 1px solid #ffffff4d; border-radius: 4px; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.2; }
+.nx .c-kn small { display: block; font-size: 11px; font-weight: 400; color: var(--mut); }
+.nx .c-kn [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #141414; }
+.nx .c-kn [aria-pressed="true"] small { color: #333; }
+
+/* ===== 愛蔵版・合本 = 背表紙の帯。 --m 通常版の冊数 / --n この帯の冊数 / --g 区切り1つぶんの冊数 ===== */
+.nx .c-az { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--ln); }
+.nx .c-az .cv { box-shadow: 0 5px 10px -3px #000c; }
+.nx .c-az > div { display: flex; flex-direction: column; }
+.nx .c-az b { display: block; font-size: 18px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.nx .c-az small { display: block; font-size: 12.5px; line-height: 1.5; color: var(--mut); }
+.nx .c-az .b2 { margin-top: 12px; max-width: 240px; }
+.nx .c-cp { display: block; margin-top: 7px; }
+.nx .c-cp em { display: block; font-size: 13px; line-height: 1.5; }
+.nx .c-cp strong { font-size: 17px; }
+.nx .c-cp i { --k: #b9b3a4; --u: calc(100% / var(--n) * var(--g)); display: block; height: 24px; width: calc(min(100%, var(--m) * 13px) * var(--n) / var(--m)); background: repeating-linear-gradient(90deg, var(--k) 0 calc(var(--u) - 1px), #0000 calc(var(--u) - 1px) var(--u)); }
+.nx .c-cp.on i { --k: var(--lime); }
+
+/* ===== 特装版 = 通常版と2枚並べ ===== */
+.nx .c-prs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 14px; }
+.nx .c-prs b { display: block; margin-top: 9px; font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.nx .c-prs small { display: block; font-size: 12.5px; line-height: 1.55; color: var(--mut); overflow-wrap: anywhere; }
+.nx .c-prs .b2 { margin-top: 9px; }
+.nx .c-two { display: grid; grid-template-columns: 2fr 3fr; align-items: end; gap: 5px; }
+.nx .c-two .cv { box-shadow: 0 5px 9px -3px #000c; }
+.nx .c-two .cv:first-child { opacity: .72; }
+.nx .c-two .c-no { display: grid; place-items: center; aspect-ratio: 160 / 229; border: 1px dashed #ffffff4d; text-align: center; font-size: 11px; line-height: 1.5; color: var(--mut); }
+
+/* ===== 画集 = 大きい絵の混ざる壁 ===== */
+.nx .c-wall { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-top: 12px; grid-auto-flow: dense; }
+.nx .c-wall > a { position: relative; display: block; min-width: 0; }
+.nx .c-wall .cv { box-shadow: 0 6px 12px -4px #000c; transition: filter .16s; }
+.nx .c-wall b { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.nx .c-wall small { display: block; font-size: 12.5px; line-height: 1.55; color: var(--mut); }
+.nx .c-wall .c-lg { grid-column: 1 / -1; }
+.nx .c-wall .c-lg .cv { aspect-ratio: 4 / 5; }
+.nx .c-wall .c-lg > span:last-child { position: absolute; left: 0; right: 0; bottom: 0; padding: 46px 14px 12px; background: linear-gradient(#0000, #000000e0); }
+.nx .c-wall .c-lg b { font-size: 20px; font-weight: 900; }
+.nx .c-txs { margin-top: 10px; }
+.nx .c-txs a { display: block; padding: 9px 0 10px; border-bottom: 1px solid var(--ln); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.nx .c-txs small { display: block; font-size: 12.5px; color: var(--mut); }
+
+/* ===== ランキング = 1位を大きく・数字を主役に ===== */
+.nx .c-rk { margin-top: 2px; }
+.nx .c-rk > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--ln); }
+.nx .c-rc { position: relative; display: block; align-self: start; }
+.nx .c-rc .cv { box-shadow: 0 4px 8px -3px #000c; }
+.nx .c-rc > i { position: absolute; left: 0; top: 0; min-width: 22px; padding: 1px 5px 2px; background: #0d0d0d; color: #fff; text-align: center; font-size: 13px; font-weight: 900; line-height: 1.4; }
+.nx .c-rk strong { display: block; font-size: 24px; font-weight: 900; line-height: 1.15; font-feature-settings: "tnum"; }
+.nx .c-rk strong i { font-size: .62em; }
+.nx .c-rk b { display: block; margin-top: 2px; font-size: 15.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.nx .c-rk small { display: block; font-size: 12.5px; line-height: 1.55; color: var(--mut); }
+.nx .c-rk .c-cp i { height: 20px; }
+.nx .c-rk .b2 { margin-top: 9px; max-width: 176px; }
+.nx .c-rk > .c-top { grid-template-columns: 118px minmax(0, 1fr); }
+.nx .c-top .c-rc > i { background: var(--lime); color: #141600; font-size: 17px; }
+.nx .c-top strong { font-size: 52px; line-height: 1; color: var(--lime); }
+.nx .c-top strong i { font-size: .42em; }
+.nx .c-top b { margin-top: 6px; font-size: 17px; font-weight: 900; }
+.nx .c-top .c-cp i { --k: var(--lime); height: 34px; }
+
+/* ===== アニメ = 年の棒と季節の札 ===== */
+.nx .c-an { padding-top: 6px; }
+.nx .c-an strong { font-size: 17px; }
+.nx .c-ys { margin: 0; padding: 5px 0; }
+.nx .c-ys:last-child { padding-bottom: 14px; }
+.nx .c-ys > b { width: 4.2em; font-size: 14.5px; }
+.nx .c-pr { line-height: 1.8; }
+
+/* ===== 全集 = 背表紙の棚。 背の色は作品ごと(--k)、選んだ巻と同じ作品は棚板が黄緑 ===== */
+.nx .c-zen { padding-top: 4px; }
+.nx .c-find { margin-top: 12px; border-top: 1px solid var(--ln); }
+.nx .c-find .ch { max-height: 44vh; margin: 0 -16px 14px; padding: 4px 16px; overflow-y: auto; overscroll-behavior: contain; }
+.nx .c-sps { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 15px 0; margin: 18px -4px 0; }
+.nx .c-sp { position: relative; display: flex; flex-direction: column; align-items: center; height: 128px; padding: 0; background: linear-gradient(90deg, #0007, #0000 18% 82%, #0006), var(--k); box-shadow: inset -1px 0 #0009, 0 5px #55504a; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000c; scroll-margin: 130px 0 200px; }
+.nx .c-sp b { margin: 7px 0 6px; font-size: 12.5px; line-height: 1; min-height: 1em; font-feature-settings: "tnum"; }
+.nx .c-sp span { flex: 1 1 0; min-height: 0; overflow: hidden; writing-mode: vertical-rl; text-orientation: upright; font: 700 12px/1.1 var(--min); white-space: nowrap; }
+.nx .c-sp i { margin: 3px 0 6px; font-size: 11px; line-height: 1; font-weight: 700; opacity: .85; }
+.nx .c-same { box-shadow: inset -1px 0 #0009, 0 5px var(--lime); }
+.nx .c-sp.c-on { outline: 3px solid var(--lime); z-index: 1; transform: translateY(-7px); }
+.nx .c-k0 { --k: #b03a34; }
+.nx .c-k1 { --k: #1f6f96; }
+.nx .c-k2 { --k: #7d6a1a; }
+.nx .c-k3 { --k: #6250b4; }
+.nx .c-k4 { --k: #2c7a4b; }
+.nx .c-k5 { --k: #a5561a; }
+.nx .c-k6 { --k: #4d6577; }
+.nx .c-k7 { --k: #a03c7c; }
+.nx .c-dk { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 0 14px; margin: 22px -16px 0; padding: 12px 16px 14px; background: #171614; border-top: 3px solid var(--lime); box-shadow: 0 -12px 26px -4px #000c; }
+.nx .c-dk > .cv { align-self: start; }
+.nx .c-dk em { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--lime); }
+.nx .c-dk h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 17px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.nx .c-dk small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mut); line-height: 1.5; }
+.nx .c-dk .ac { grid-column: 1 / -1; margin-top: 10px; gap: 8px; }
+.nx .c-dk .b { min-height: 42px; font-size: 14px; }
+.nx .c-gu { margin-top: 14px; padding: 12px 0 13px; border: solid var(--ln); border-width: 1px 0; font-size: 14.5px; line-height: 1.7; }
+.nx .c-gu b { display: block; font-size: 17px; font-weight: 900; color: var(--lime); }
+.nx .c-lu { margin-top: 10px; font-size: 14.5px; line-height: 1.95; color: var(--dim); }
+.nx .c-lu b { margin-right: .8em; color: var(--ink); }
+.nx .c-lu span + span::before { content: " / "; color: var(--mut); }
+.nx .c-set2 { margin-top: 8px; }
+.nx .c-set2 p { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--ln); font-size: 15px; }
+.nx .c-set2 small { font-size: 13px; color: var(--mut); }
+
+/* ===== これまでの特集 = その日の色(--k)の札 ===== */
+.nx.c-past { padding-bottom: 40px; }
+.nx .c-pt { display: grid; gap: 9px; margin-top: 12px; }
+.nx .c-pt a { position: relative; display: block; height: 112px; padding: 14px 12px 0 14px; overflow: hidden; border-radius: 5px; background: linear-gradient(100deg, #0d0d0d 20%, #0d0d0d80), var(--k); }
+.nx .c-pt b { display: block; max-width: 52%; font-size: 17px; font-weight: 900; line-height: 1.4; word-break: auto-phrase; }
+.nx .c-pt small { font-size: 13px; color: var(--mut); }
+.nx .c-fan { position: absolute; right: -8px; top: 10px; display: flex; }
+.nx .c-fan .cv { width: 72px; margin-left: -18px; transform: rotate(5deg); box-shadow: -3px 3px 8px #000b; }
+
+/* ===== 今日の一冊 = 日めくり ===== */
+.nx .c-wh { padding-bottom: 6px; }
+.nx .c-who { display: flex; gap: 16px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.nx .c-who li { flex: none; width: 182px; padding-left: 11px; border-left: 2px solid var(--lime); font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+.nx .c-who b { display: block; font-size: 13.5px; color: var(--ink); }
+.nx .c-hm { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--ln); }
+.nx .c-dt { align-self: start; padding: 4px 0 7px; border-top: 9px solid var(--lime); background: var(--ink); color: #141414; text-align: center; line-height: 1.2; }
+.nx .c-dt b { display: block; font-size: 34px; font-weight: 900; line-height: 1.1; font-feature-settings: "tnum"; }
+.nx .c-dt small { display: block; font-size: 12px; font-weight: 700; color: #333; }
+.nx .c-hr { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; }
+.nx .c-hr + .c-hr { margin-top: 18px; }
+.nx .c-hr .cv { box-shadow: 0 4px 8px -3px #000c; }
+.nx .c-hr div > a { display: block; }
+.nx .c-hr b { display: block; font-size: 15.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.nx .c-hr q { display: block; margin-top: 2px; quotes: none; font-size: 13.5px; line-height: 1.7; }
+.nx .c-hr small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mut); }
+.nx .c-hr .b2 { margin-top: 7px; max-width: 170px; }
+
+/* ===== AI書評 = 5つの書き出しから選んで読む ===== */
+.nx .c-lh { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: end; }
+.nx .c-lh .cv { box-shadow: 0 6px 12px -4px #000c; }
+.nx .c-lh h2 { font-size: 25px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; word-break: auto-phrase; }
+.nx .c-lh small { display: block; font-size: 13px; line-height: 1.6; color: var(--mut); }
+.nx .c-lh .b2 { margin-top: 9px; max-width: 240px; }
+.nx .c-ask { margin-top: 18px; border: solid var(--ln); border-width: 1px 0; }
+.nx .c-ask summary { display: flex; align-items: center; min-height: 46px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.nx .c-ask summary::before { content: "+"; width: 1.3em; color: var(--lime); font-size: 18px; line-height: 1; }
+.nx .c-ask[open] summary::before { content: "−"; }
+.nx .c-ask summary::-webkit-details-marker { display: none; }
+.nx .c-ask p { padding: 0 0 14px; font-size: 14px; line-height: 1.8; color: var(--dim); }
+.nx .c-av { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid; border-radius: 7px; font-size: 15px; line-height: 1; }
+.nx .c-op { display: grid; gap: 9px; margin-top: 14px; }
+.nx .c-op button { display: block; padding: 11px 14px 13px; border: 1px solid #ffffff4d; border-radius: 5px; text-align: left; }
+.nx .c-op b { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--mut); }
+.nx .c-op button > span { margin-top: 7px; font: 600 16.5px/1.7 var(--min); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.nx .c-op [aria-pressed="true"] { border-color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); }
+.nx .c-op [aria-pressed="true"] b { color: var(--ink); }
+.nx .c-rv { margin-top: 14px; padding-top: 14px; }
+.nx .c-rv h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; }
+.nx .c-rv h3 small { margin-left: -6px; font-size: 13px; font-weight: 400; color: var(--mut); }
+.nx .c-rv article > p { margin-top: .9em; max-width: 40em; font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+.nx .c-rv .more { margin-top: 24px; max-width: 40em; }
+.nx .c-back { padding: 20px 16px 0; margin: 0; }
+
+/* ===== 読書端末 = 同じ縮尺の絵(--w・--h は mm、--m = 1mm の長さ) ===== */
+.nx .c-pra { margin-right: 7px; padding: 1px 6px 2px; background: #ff8a3d; color: #000; font-size: 12px; }
+.nx .c-dv { container-type: inline-size; margin-top: 16px; }
+.nx .c-dv > div { --m: min(1.55px, (100cqw - 20px) / 383); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.nx .c-dv > div > * { flex: none; }
+.nx .c-mm { display: grid; place-items: center; width: calc(var(--w) * var(--m)); height: calc(var(--h) * var(--m)); }
+.nx .c-mm > .cv { width: 100%; height: 100%; aspect-ratio: auto; }
+.nx .c-pd { border-radius: 9px; background: #26282b; box-shadow: inset 0 0 0 1px #6c7075; }
+.nx .c-bx { border-radius: 6px; background: #1c1c1c; box-shadow: inset 0 0 0 1px #6c6c6c; place-items: center start; padding-left: 5px; }
+.nx .c-pd .c-sc { background: #000; }
+.nx .c-bx .c-sc { background: #aaa79d; }
+.nx .c-bx .cv { filter: saturate(.45) contrast(.92) brightness(1.04); }
+.nx .c-dc { display: block; width: 0; min-width: 100%; margin-top: 9px; text-align: center; line-height: 1.4; }
+.nx .c-dc b { display: block; font-size: 13.5px; }
+.nx .c-dv a .c-dc b { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff80; }
+.nx .c-dc small { display: block; font-size: 12px; color: var(--mut); }
+.nx .note a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffffff80; }
+/* 読書端末・サービスの札 */
+.nx .c-cds { display: grid; gap: 18px; margin-bottom: 14px; }
+.nx .c-cd { padding: 16px 15px 22px; background: #171614; border-top: 3px solid var(--lime); }
+.nx .c-cd small { display: block; font-size: 12.5px; line-height: 1.6; color: var(--mut); }
+.nx .c-cd h2 { font-size: 20px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.nx .c-cd h3 { margin-top: 20px; font-size: 15px; font-weight: 900; }
+.nx .c-cd h3 + p { margin-top: 4px; font-size: 14px; line-height: 1.75; color: var(--mut); }
+.nx .c-cd > .b, .nx .c-cd > div > .b { margin-top: 18px; }
+.nx .c-hd { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; }
+.nx .c-hd img { width: 96px; height: 96px; padding: 4px; object-fit: contain; }
+.nx .c-q { margin-top: 14px; }
+.nx .c-q p { margin-top: 5px; font: 600 16.5px/1.75 var(--min); }
+.nx .c-ul li { position: relative; margin-top: 6px; padding-left: 1.55em; font-size: 15px; line-height: 1.7; }
+.nx .c-ul li::before { content: "○"; position: absolute; left: 0; font-weight: 700; color: var(--lime); }
+.nx .c-weak li::before { content: "△"; color: #ff8a3d; }
+.nx .c-bd > div { padding-top: 20px; }
+.nx .c-bd h3 { margin: 0; font-size: 14px; color: var(--lime); }
+.nx .c-bd .c-ask { margin-top: 0; border-top: 0; }
+.nx .c-cd .note { margin-top: 9px; }
+.nx .c-li li { padding: 10px 0 11px; border-bottom: 1px solid var(--ln); }
+.nx .c-li b { display: block; font-size: 15px; line-height: 1.55; }
+.nx .c-li span { display: block; margin-top: 1px; font-size: 13.5px; line-height: 1.7; color: var(--mut); }
+.nx .ch + .c-cds { margin-top: 16px; }
+.nx .c-sale { margin-bottom: 18px; }
+
+/* ===== 問い合わせ・規約・プライバシー = 字の大きさと行の長さだけ(使い方と同じ 16px・40字) ===== */
+.nx .c-rd { padding: 4px 16px 0; }
+.nx .c-rd h2 { margin-top: 34px; font-size: 19px; font-weight: 900; line-height: 1.5; }
+.nx .c-rd p { max-width: 40em; margin-top: 10px; font-size: 16px; line-height: 1.85; overflow-wrap: anywhere; }
+.nx .c-rd .note { max-width: 49em; font-size: 13px; line-height: 1.75; }
+.nx .c-rd p a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #ffffff80; }
+.nx .c-form { display: grid; gap: 18px; max-width: 640px; margin-top: 24px; }
+.nx .c-form label { display: block; font-size: 14px; font-weight: 700; }
+.nx .c-form :is(input, textarea) { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #ffffff73; border-radius: 5px; background: #171614; color: var(--ink); font-size: 16px; line-height: 1.7; }
+.nx .c-form :is(input, textarea):focus { border-color: var(--lime); outline: 1px solid var(--lime); }
+.nx .c-form ::placeholder { color: #ffffff8c; }
+.nx .c-form input.hidden { display: none; }
+.nx .c-form button { min-height: 52px; border-radius: 5px; background: var(--lime); color: #141600; font-size: 16px; font-weight: 900; text-align: center; box-shadow: 0 3px 0 #8c9f1c; }
+.nx .c-form button:active { transform: translateY(3px); box-shadow: none; }
+.nx .c-form button:disabled { opacity: .5; }
+.nx .c-rd .c-ng { margin: 0; font-size: 14px; color: #ff9b9b; }
+.nx .c-rd .c-sent { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--lime); border-radius: 5px; }
+
+/* ===== 広い画面 ===== */
+@media (min-width: 760px) {
+  /* 横に流す手段の無いマウスでも、全部に手が届くように折り返す */
+  .nx .c-wr { flex-wrap: wrap; overflow: visible; gap: 22px 17px; }
+  .nx .c-cg { --c: 6; }
+  .nx .c-kn { grid-template-columns: repeat(10, 56px); }
+  .nx .c-azs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
+  .nx .c-az { gap: 20px; }
+  .nx .c-az b { font-size: 18.5px; }
+  .nx .c-prs { grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+  .nx .c-rk > li { grid-template-columns: 82px minmax(0, 1fr); gap: 20px; }
+  .nx .c-rk > .c-top { grid-template-columns: 164px minmax(0, 1fr); }
+  .nx .c-top strong { font-size: 78px; }
+  .nx .c-top b { font-size: 21px; }
+  .nx .c-wall { grid-template-columns: repeat(6, 1fr); gap: 26px 18px; }
+  .nx .c-wall .c-lg { grid-column: span 2; grid-row: span 2; }
+  .nx .c-wall .c-lg .cv { height: 100%; aspect-ratio: auto; min-height: 300px; }
+  .nx .c-txs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; }
+  .nx .c-sps { grid-template-columns: repeat(auto-fill, minmax(33px, 1fr)); margin: 20px 0 0; }
+  .nx .c-sp { height: 150px; }
+  .nx .c-find .ch { margin: 0 0 16px; padding: 2px 0; }
+  .nx .c-dk { grid-template-columns: 78px minmax(0, 1fr) 340px; gap: 0 22px; margin: 24px 0 0; padding: 11px 16px 12px; }
+  .nx .c-dk h3 { font-size: 20px; }
+  .nx .c-dk .ac { grid-column: 3; grid-row: 1 / 2; align-self: center; margin: 0; }
+  .nx .c-dv > div { --m: min(1.55px, (100cqw - 64px) / 383); justify-content: flex-start; gap: 32px; }
+  .nx .c-dc b { font-size: 15px; }
+  .nx .c-pair { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .nx .c-pair > .c-cd { display: grid; grid-template-rows: subgrid; grid-row: span 6; align-content: start; }
+  .nx .c-pair > .c-cd > .b { align-self: start; }
+  .nx .c-sv { display: grid; grid-template-columns: 5fr 6fr; gap: 0 30px; padding: 20px 22px 26px; }
+  .nx .c-sv.c-wd { grid-template-columns: minmax(0, 1fr); }
+  .nx .c-sv > .c-bd { margin-top: -6px; }
+  .nx .c-sv.c-wd > .c-bd { margin-top: 6px; columns: 2; column-gap: 30px; }
+  .nx .c-wd > .c-bd > * { break-inside: avoid; }
+  .nx .c-wd > div > .b { max-width: 380px; }
+  .nx .c-rd { padding: 6px 0 0; }
+  .nx .c-rd h2 { font-size: 21px; }
+  .nx .c-lh { grid-template-columns: 132px minmax(0, 1fr); gap: 22px; }
+  .nx .c-lh h2 { font-size: 32px; }
+  .nx .c-op { grid-template-columns: 1fr 1fr; }
+  .nx .c-back { padding: 24px 0 0; }
+  .nx .c-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 26px; margin: 0; padding: 0; }
+  .nx .c-who li { width: auto; font-size: 13px; }
+  .nx .c-hm { grid-template-columns: 92px minmax(0, 1fr); gap: 24px; }
+  .nx .c-hm > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .nx .c-dt b { font-size: 46px; }
+  .nx .c-hr { grid-template-columns: 78px minmax(0, 1fr); align-content: start; }
+  .nx .c-hr + .c-hr { margin: 0; }
+  .nx .c-pt { grid-template-columns: 1fr 1fr; }
+  .nx .c-set2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; }
+}
+@media (hover: hover) {
+  .nx .c-wall a:hover .cv { filter: brightness(1.12); }
+  .nx .c-txs a:hover { color: var(--lime); }
+  .nx .c-op button:hover { border-color: #ffffffa0; }
+  .nx .c-op [aria-pressed="true"]:hover { border-color: var(--lime); }
+  .nx .c-hr div > a:hover b { color: var(--lime); }
+  .nx .c-pt a:hover { filter: brightness(1.15); }
+  .nx .c-sp:not(.c-on):hover { transform: translateY(-5px); filter: brightness(1.15); }
+}

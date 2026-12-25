@@ -5,10 +5,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   fetchTokushuDay,
-  fetchTokushuIndex,
   jstToday,
   type TokushuDay,
-  type TokushuIndex,
   type TokushuItem,
 } from "@/components/DailyFeatureCorner";
 import TokushuShelf, { themeOf } from "@/components/TokushuShelf";
@@ -23,7 +21,6 @@ export default function TokushuClient() {
   const reqD = sp.get("d");
   const dkey = reqD && /^\d{4}-\d{2}-\d{2}$/.test(reqD) && reqD <= today ? reqD : today;
   const [day, setDay] = useState<TokushuDay | null | undefined>(undefined);
-  const [idx, setIdx] = useState<TokushuIndex | null>(null);
   const [limit, setLimit] = useState(10);
   // ★PC判定(2026-08-03 ユーザ要望): PCは書影を最高画質で読む(楽天サムネの ?_ex=300x300 を
   //   外すとマスター原寸が返る=coverSlim.ts の逆操作)。スマホは今の300x300のまま(回線配慮)。
@@ -34,7 +31,6 @@ export default function TokushuClient() {
   useEffect(() => {
     setLimit(10);
     fetchTokushuDay(dkey).then((d) => setDay(d));
-    fetchTokushuIndex().then(setIdx);
   }, [dkey]);
 
   if (day === undefined) return <p className="py-14 text-center text-sm text-ink/50">読み込み中…</p>;
@@ -48,27 +44,12 @@ export default function TokushuClient() {
   const dt = new Date(dkey + "T00:00:00");
   const dateLabel = `${dt.getMonth() + 1}/${dt.getDate()}`;
   const isPast = dkey !== today;
-  const past = Object.keys(idx?.days ?? {}).filter((k) => k < today).sort().reverse().slice(0, 30);
 
-  const pastLog = (
-    <section className="mx-3.5 mb-10 mt-8">
-      <h2 className="mb-2 text-[13px] font-extrabold text-ink/60">🗒️ 過去の特集</h2>
-      <div className="overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)]">
-        {past.length === 0 && <p className="p-3 text-[12px] text-ink/45">まだ過去の号はありません(毎日たまっていきます)。</p>}
-        {past.map((k) => (
-          <Link key={k} href={`/tokushu?d=${k}`} className="flex items-baseline gap-3 border-b border-[var(--color-line)] px-3 py-2 last:border-b-0 hover:bg-[var(--color-surface-2)]/60">
-            <span className="w-[52px] shrink-0 text-[11px] tabular-nums text-ink/45">{k.slice(5).replace("-", "/")}</span>
-            <span className="min-w-0 truncate text-[13px] font-bold">{idx!.days[k].t}</span>
-            <span className="ml-auto shrink-0 text-[10px]" style={{ color: idx!.days[k].c.a }}>●</span>
-          </Link>
-        ))}
-      </div>
-      {isPast && (
-        <Link href="/tokushu" className="mt-2 block text-center text-[12px] font-bold underline underline-offset-4" style={{ color: day.c.a }}>
-          今日の特集にもどる
-        </Link>
-      )}
-    </section>
+  // 過去の号の一覧は頁の側に在る(components/nx/PastFeatures = 2026-12-25 見直し案 17A)
+  const pastLog = isPast && (
+    <Link href="/tokushu" className="mt-2 block text-center text-[12px] font-bold underline underline-offset-4" style={{ color: day.c.a }}>
+      今日の特集にもどる
+    </Link>
   );
 
   const moreBtn = limit < day.items.length && (

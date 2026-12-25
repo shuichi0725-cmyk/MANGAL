@@ -1,7 +1,12 @@
 import Link from "next/link";
-import ArtBookCard from "@/components/ArtBookCard";
+import { Crumb } from "@/components/nx/CornerParts";
+import { Cv } from "@/components/nx/parts";
+import { slim, withLeads } from "@/lib/corner";
 import { loadArtBooks } from "@/lib/loadData";
+import type { ArtBook } from "@/lib/schema";
 
+/** 画集の一覧(2026-12-25 見直し案 17A で作り直し) = 7冊に1冊を大きく見せる壁。 絵を押すと画集の頁へ。
+ *  絞り込み(作画家・出版年)は検索の画集モード(/browse?artBooks=true)。 */
 export const metadata = {
   title: "画集",
   description:
@@ -9,56 +14,58 @@ export const metadata = {
   alternates: { canonical: "/art-books" },
 };
 
-/**
- * 画集一覧 (= /art-books のランディング)。
- * ★これまで画集一覧は「ホームの ?artBooks=true モード」だけにあり、 メニュー/フッタが
- *   指す /art-books 直下に index ページが無く 404 になっていた (個別 /art-books/[slug] は存在)。
- * ★静的な全件グリッド (203件程度と少量なので全描画で十分)。 検索・出版年フィルタは
- *   既存の絞り込みビュー (/browse?artBooks=true) へ誘導する。
- */
+/** 大きく見せてよい画集 = 表紙を1冊ずつ目で見て選んだ物だけ(肌の多い絵・小さくて粗い絵は大きくしない) */
+const LEADS = new Set([
+  "artbook-37321", // DUEL ART(遊☆戯☆王)
+  "artbook-38798", // 彩(大和和紀)
+  "artbook-75108", // カードキャプターさくら
+  "artbook-53479", // 百鬼夜行抄
+  "artbook-35396", // 黒執事
+  "artbook-105584", // TIGER&BUNNY(榊原瑞紀)
+  "artbook-23968", // シドニアの騎士
+  "artbook-131676", // 高橋ツトム画集 K
+  "artbook-79855", // ツバサ
+  "artbook-131029", // DRAGON BALL超画集
+  "artbook-37736", // ぬらりひょんの孫
+  "artbook-37784", // ベルサイユのばら
+  "artbook-38730", // 蟲師
+  "artbook-44259", // 山岸凉子画集 光
+]);
+
+const coverOf = (a: ArtBook) => a.volumes.find((v) => v.cover_url)?.cover_url;
+const line = (a: ArtBook) => [a.artist, a.year && `${a.year}年`].filter(Boolean).join("・");
+
 export default function ArtBooksIndexPage() {
-  const artBooks = loadArtBooks();
-  // 50音順 (= 名前昇順。 サイト共通の名前ソート軸)。
-  const sorted = [...artBooks].sort((a, b) =>
-    a.title_kana.localeCompare(b.title_kana, "ja"),
-  );
-
+  // 50音順(= 名前昇順。 サイト共通の名前ソート軸)
+  const all = [...loadArtBooks()].sort((a, b) => a.title_kana.localeCompare(b.title_kana, "ja"));
+  const seen = all.filter(coverOf);
+  const rest = all.filter((a) => !coverOf(a));
   return (
-    <>
-    <div className="mx-auto max-w-6xl px-4 py-8 lg:max-w-none">
-      <header className="border-b border-[var(--color-line)] pb-5">
-        <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
-          <span aria-hidden="true">🎨</span> 画集
-        </h1>
-        <p className="mt-2 text-sm text-ink/60 max-w-2xl">
-          漫画家の画集・原画集・イラスト集。 作画家・出版社・出版年と購入リンクつき。
-        </p>
-        <div className="mt-3 flex items-center gap-3 flex-wrap text-sm">
-          <span className="text-ink/55">全 {artBooks.length} 冊</span>
-          <Link
-            href="/browse?artBooks=true"
-            className="inline-flex items-center rounded-[var(--radius-tag)] border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 font-medium text-ink/85 transition duration-100 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] active:scale-[0.96]"
-          >
-            🔍 作画家・出版年で絞り込む
-          </Link>
-        </div>
+    <div className="nx">
+      <header className="ph">
+        <h1>漫画家の画集</h1>
+        <p className="le">{all.length ? `${all.length}冊あります。絵を押すと、画集のページへ進みます。` : "画集データを準備中です。"}</p>
+        <p className="tx"><Link href="/browse?artBooks=true">作画家・出版年で絞り込む</Link></p>
       </header>
-
-      {sorted.length === 0 ? (
-        <div className="mt-16 text-center text-ink/45">
-          <p className="text-3xl" aria-hidden="true">🎨</p>
-          <p className="mt-3 text-sm">画集データを準備中です。</p>
-        </div>
-      ) : (
-        <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          {sorted.map((a) => (
-            <li key={a.slug}>
-              <ArtBookCard artBook={a} />
-            </li>
+      <section className="se t">
+        <div className="c-wall">
+          {withLeads(seen, 7, (a) => LEADS.has(a.slug)).map(([a, big]) => (
+            <Link key={a.slug} href={`/art-books/${a.slug}`} className={big ? "c-lg" : undefined}>
+              <Cv c={slim(coverOf(a))} t={a.title} s={a.slug} big={big} />
+              <span><b>{a.title}</b><small>{line(a)}</small></span>
+            </Link>
           ))}
-        </ul>
+        </div>
+      </section>
+      {rest.length > 0 && (
+        <section className="se">
+          <h2>表紙の画像がまだ無い画集<small>{rest.length}冊</small></h2>
+          <div className="c-txs">
+            {rest.map((a) => <Link key={a.slug} href={`/art-books/${a.slug}`}>{a.title}<small>{line(a)}</small></Link>)}
+          </div>
+        </section>
       )}
+      <Crumb>画集</Crumb>
     </div>
-    </>
   );
 }

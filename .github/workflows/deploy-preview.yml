@@ -138,6 +138,10 @@ jobs:
             # 1ファイル 25MiB まで。 行の並びの索引(manga-list-index.json)は古い端末の控えなので、超えたら外す
             if [ "$size" -gt 26214400 ]; then echo "::warning title=over 25MiB::$f $size bytes"; rm -f public/$f; fi
           done
+          # 特装版のコーナーで並べる「通常版の表紙」(lib/cornerData.ts の volCoverReader が読む)
+          mkdir -p .preview-data/vc
+          curl -fsS --retry 3 -Z -A "Mozilla/5.0" -o ".preview-data/vc/#1.json" "https://mangal-db.com/vc/[00-63].json" || echo "::warning title=vc::巻ごとの表紙が全部は取れませんでした"
+          echo "vc: $(ls .preview-data/vc | wc -l) files"
           echo "MANGAL_AUTHORS_FROM_INDEX=1" >> "$GITHUB_ENV"
           echo "MANGAL_AUTHOR_PAGES=2500" >> "$GITHUB_ENV"
 

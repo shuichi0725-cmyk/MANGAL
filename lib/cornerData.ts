@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { AizItem, TksItem } from "@/components/EditionCorners";
+import { vcShard } from "./volCovers";
 
 /** 版ものコーナー(/color-manga・/aizouban・/tokusouban)のデータ層。server専用(fs)。
  *
@@ -45,6 +46,25 @@ export function loadAizoubanStock(): AizItem[] {
 /** 特装版・限定版(/tokusouban)。 */
 export function loadTokusoubanStock(): TksItem[] {
   return readJson<TksItem[]>("tokusouban-stock.json", []);
+}
+
+/** 作品の N 巻の表紙(特装版と並べる通常版)。 本棚と同じ表紙の索引 vc/NN.json から引く。
+ *  ★本番 = 週次 step1 の vol-covers が、頁を作る前に data/vc へ作る / テスト環境 = 組み立ての中で public/vc へ作る。
+ *  無い時は undefined(頁は特装版だけを出す)。 */
+export function volCoverReader(): (slug: string, vol: number) => string | undefined {
+  type Shard = Record<string, [n: number, cover: string | null, date: string | null][]>;
+  const dirs = [process.env.MANGAL_DATA_DIR ? path.resolve(process.env.MANGAL_DATA_DIR) : path.join(process.cwd(), "data"), path.join(process.cwd(), "public")];
+  const got = new Map<number, Shard>();
+  return (slug, vol) => {
+    const i = vcShard(slug);
+    let sh = got.get(i);
+    if (!sh) {
+      const file = dirs.map((d) => path.join(d, "vc", `${String(i).padStart(2, "0")}.json`)).find((f) => fs.existsSync(f));
+      sh = file ? (JSON.parse(fs.readFileSync(file, "utf8")) as Shard) : {};
+      got.set(i, sh);
+    }
+    return sh[slug]?.find((r) => r[0] === vol)?.[1] ?? undefined;
+  };
 }
 
 /** 「三世代、今日の一冊」の在庫と凍結ログ(/sansedai-archive)。 [[sansedai_archive_frozen_log]] */

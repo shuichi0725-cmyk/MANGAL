@@ -1,10 +1,11 @@
-import AizoubanListClient from "./AizoubanListClient";
+import BoundList, { type BoundRow } from "@/components/nx/BoundList";
+import { Crumb } from "@/components/nx/CornerParts";
+import { byName, kanaGroups, slim } from "@/lib/corner";
 import { loadAizoubanStock } from "@/lib/cornerData";
+import { PR_NOTE } from "@/lib/lite";
 
-/** 愛蔵版・合本の一覧(2026-09-06 新設。ホームの📚コーナーの「全部見る」先)。
- *  データ=public/data/aizouban-stock.json(_gen-corner-auto.py が週次再生成)。
- *  ★2026-09-18: クライアントfetchをやめ、build時に fs で読んで props で渡す
- *  (旧は配信HTMLが「読み込み中…」だけだった)。JSON差し替えは週次ビルドで追随する。 */
+/** 愛蔵版・合本の一覧(2026-09-06 新設 → 2026-12-25 見直し案 17A で作り直し)。
+ *  データ=public/data/aizouban-stock.json(_gen-corner-auto.py が週次再生成)を build 時に読んで渡す。 */
 export const metadata = {
   alternates: { canonical: "/aizouban" },
   title: "愛蔵版・完全版・合本で読める漫画",
@@ -13,17 +14,24 @@ export const metadata = {
 };
 
 export default function AizoubanPage() {
-  const rows = loadAizoubanStock();
+  const stock = loadAizoubanStock().sort((a, b) => (b.sv - b.v) - (a.sv - a.v) || byName(a, b) || a.v - b.v);
+  const rows = stock.map((x): BoundRow => ({
+    s: x.s, t: x.t, e: x.e, v: x.v, sv: x.sv, c: slim(x.c),
+    ...(x.a && { a: x.a }), ...(x.l && { l: x.l }), ...(x.i && { i: x.i }), ...(x.d && { d: x.d.slice(0, 4) }),
+  }));
+  const heads = kanaGroups(stock.map((x, i) => ({ t: x.t, k: x.k, i }))).map(([h, l]): [string, number[]] => [h, l.map((x) => x.i)]);
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
-      <div className="px-4 pb-2 pt-6">
-        <h1 className="text-[19px] font-extrabold">📚 愛蔵版・合本で読める漫画</h1>
-        <p className="mt-1 text-[12px] leading-relaxed text-ink/60">
-          愛蔵版・完全版・ワイド版・新装版など、<b>通常版より冊数が減っている版</b>だけを集めました。
-          長い作品ほどまとめ買いしやすく、棚にも置きやすい版です。
-        </p>
-      </div>
-      <AizoubanListClient rows={rows} />
+    <div className="nx">
+      <header className="ph">
+        <h1>愛蔵版・合本</h1>
+        <p className="le">同じ話を、少ない冊数で。帯の長さが冊数です。</p>
+      </header>
+      <section className="se t">
+        <BoundList rows={rows} heads={heads} />
+        <p className="note c-end">愛蔵版・完全版・ワイド版・新装版など、通常版より冊数が減っている版だけを集めました。長い作品ほどまとめ買いしやすく、棚にも置きやすい版です。帯の区切りは、45冊までは1冊ずつ、それより多い時は10冊ずつです。</p>
+      </section>
+      <p className="prn">{PR_NOTE}</p>
+      <Crumb>愛蔵版・合本</Crumb>
     </div>
   );
 }

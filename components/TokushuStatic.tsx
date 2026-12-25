@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { jstTodayStr, loadTokushuDay, loadTokushuIndexDays, type TokushuItem } from "@/lib/cornerData";
+import { jstTodayStr, loadTokushuDay, type TokushuItem } from "@/lib/cornerData";
 
 /** 日替わり特集のサーバー描画版(2026-09-18 新設)。
  *
@@ -16,16 +16,13 @@ import { jstTodayStr, loadTokushuDay, loadTokushuIndexDays, type TokushuItem } f
 export default function TokushuStatic() {
   const today = jstTodayStr();
   const day = loadTokushuDay(today);
-  const days = loadTokushuIndexDays();
-  const past = Object.keys(days).filter((k) => k < today).sort().reverse().slice(0, 30);
 
   if (!day) {
-    // stock切れ。せめて過去号の索引だけは静的に出す(リンク0本の空頁にしない)
+    // stock切れ。 過去号の一覧は頁の側が出す(リンク0本の空頁にしない)
     return (
       <div className="px-4 py-10">
         <h1 className="text-xl font-black">📅 日替わり特集</h1>
         <p className="mt-2 text-sm text-ink/55">毎日ひとつのお題で、漫画を最大100作えらんで並べます。</p>
-        <PastList past={past} days={days} />
       </div>
     );
   }
@@ -55,24 +52,6 @@ export default function TokushuStatic() {
       <p className="mx-auto mt-3 w-fit pb-1 text-[12px] font-bold text-ink/50">
         <Link href={`/browse?${day.q}`} className="underline underline-offset-4">この条件で検索面でも見る →</Link>
       </p>
-      <PastList past={past} days={days} />
     </div>
-  );
-}
-
-function PastList({ past, days }: { past: string[]; days: ReturnType<typeof loadTokushuIndexDays> }) {
-  if (past.length === 0) return null;
-  return (
-    <section className="mx-3.5 mb-10 mt-8">
-      <h2 className="mb-2 text-[13px] font-extrabold text-ink/60">🗒️ 過去の特集</h2>
-      <div className="overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)]">
-        {past.map((k) => (
-          <Link key={k} href={`/tokushu?d=${k}`} className="flex items-baseline gap-3 border-b border-[var(--color-line)] px-3 py-2 last:border-b-0">
-            <span className="w-[52px] shrink-0 text-[11px] tabular-nums text-ink/45">{k.slice(5).replace("-", "/")}</span>
-            <span className="min-w-0 truncate text-[13px] font-bold">{days[k]?.t ?? k}</span>
-          </Link>
-        ))}
-      </div>
-    </section>
   );
 }

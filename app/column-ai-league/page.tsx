@@ -1,5 +1,7 @@
-import { loadAiReviews } from "@/lib/loadData";
-import AiLeagueClient from "./AiLeagueClient";
+import { Crumb } from "@/components/nx/CornerParts";
+import League from "@/components/nx/League";
+import { leagueSections } from "@/lib/leaguePage";
+import { PR_NOTE } from "@/lib/lite";
 
 export const metadata = {
   // ★title/description を明示(2026-09-15): 旧実装は canonical しか無く、既定title
@@ -20,12 +22,12 @@ export const metadata = {
  *  クライアントはマウント後に実時刻で描き直すので、再ビルド不要の性質は変わらない。
  *  データ= data/seeds/ai-reviews.yml。 [[ai_review_league_operation]] */
 export default function AiLeaguePage() {
-  const sections = loadAiReviews();
+  const now = Date.now();
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] pb-16">
-      <div className="mx-auto max-w-xl px-5 pt-8 lg:max-w-[860px] lg:mx-0">
-        <AiLeagueClient sections={sections} initialNow={Date.now()} />
-      </div>
+    <div className="nx">
+      <League sections={leagueSections(now)} initialNow={now} />
+      <p className="prn">{PR_NOTE}</p>
+      <Crumb>AI書評家リーグ</Crumb>
     </div>
   );
 }

@@ -1,8 +1,16 @@
-import ArchiveClient from "./ArchiveClient";
+import DayPicks, { type PickDay } from "@/components/nx/DayPicks";
+import { Crumb } from "@/components/nx/CornerParts";
+import { slim } from "@/lib/corner";
+import { loadSansedaiLog, loadSansedaiStock } from "@/lib/cornerData";
+import { PR_NOTE } from "@/lib/lite";
+import { jstDayIndex, PERSONA_BIOS, personaName, picksForDay, type SansedaiEntry } from "@/lib/sansedai";
 
-/** 「三世代、今日の一冊」過去ログ(本実装 2026-07-03)。
- *  sansedai-stock.json(741件)からクライアントがJST日付で決定的に選ぶ=ホームと同じ式。
- *  静的サイトのまま毎日自動でログが伸びる。 いいねボタンは 2026-11-28 廃止(7月〜の累計8回・頁を開くたび数百回の件数取得が無駄だった)。 */
+/** 「三世代、今日の一冊」過去ログ(本実装 2026-07-03 → 2026-12-25 見直し案 17A で日めくりに作り直し)。
+ *  いいねボタンは 2026-11-28 廃止(7月〜の累計8回・頁を開くたび数百回の件数取得が無駄だった)。
+ *  ★2026-07-30 凍結ログ方式(ユーザ裁定「一度表示した日は永久に固定。変わったら過去ログではない」):
+ *  過去日は public/data/sansedai-log.json(_gen-sansedai-log.py が stock改版前に純粋追記)を正とし、
+ *  未凍結の日(直近のビルド後に増えた日)だけホームと同じ式(picksForDay)で出す。
+ *  ★「今日」は build時のJST = 次の週次までの数日分は出ない(過去ログなので実害なし。 2026-09-18 server化) */
 export const metadata = {
   alternates: { canonical: "/sansedai-archive" },
   title: "今日の一冊 − 過去ログ",
@@ -13,20 +21,39 @@ export const metadata = {
     "各作品の全巻一覧・発売日へ進めます。",  // ★2026-10-26 Bing 短すぎる(68字)
 };
 
+const EPOCH_DAY = Date.UTC(2026, 5, 1) / 86400000; // 2026-06-01(JST) のdayIndex
+
 export default function SansedaiArchive() {
+  const stock: SansedaiEntry[] = loadSansedaiStock();
+  const log: Record<string, SansedaiEntry[]> = loadSansedaiLog();
+  const names = [...new Set(stock.map((e) => personaName(e.persona)))];
+  const days: PickDay[] = [];
+  for (let day = jstDayIndex(); stock.length && day >= EPOCH_DAY; day--) {
+    const date = new Date(day * 86400000).toISOString().slice(0, 10);
+    // ★凍結ログ優先。未凍結日のみ現stock+式
+    days.push([date, (log[date] ?? picksForDay(stock, day)).map((p) => {
+      const who = personaName(p.persona);
+      if (!names.includes(who)) names.push(who);
+      return [names.indexOf(who), p.slug, p.title, p.comment, slim(p.cover)];
+    })]);
+  }
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
-      {/* ★2026-09-07 ユーザ指摘「過去ログは横幅長すぎ」: この頁だけ器(max-width)が無く
-          全幅に伸びていた(/list も同様=別途)。他頁と同じ max-w-6xl 中央寄せに揃える。 */}
-      <div className="mx-auto max-w-6xl lg:max-w-none">
-        <div className="px-4 pb-2 pt-6">
-          <h1 className="text-[19px] font-extrabold">📖 今日の一冊 − 過去ログ</h1>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink/60">
-            案内人3人が毎日1冊ずつ。過去の推薦をさかのぼれます。
-          </p>
-        </div>
-        <ArchiveClient />
-      </div>
+    <div className="nx">
+      <header className="ph">
+        <h1>今日の一冊 過去ログ</h1>
+        <p className="le">案内人3人が毎日1冊ずつ。過去の推薦をさかのぼれます。</p>
+      </header>
+      {/* 案内人プロフィール(2026-07-06 ユーザ要望: 冒頭に全員分)。 スマホは横に流れる1列 = 日めくりを1画面目に出す */}
+      <section className="se t c-wh">
+        <h2 className="vh">案内人</h2>
+        <ul className="c-who">{names.map((n) => <li key={n}><b>{n}</b>{PERSONA_BIOS[n] ?? ""}</li>)}</ul>
+      </section>
+      <section className="se t">
+        <h2 className="vh">日ごとの一冊</h2>
+        {days.length ? <DayPicks days={days} names={names} /> : <p className="note">データがありません。</p>}
+      </section>
+      <p className="prn">{PR_NOTE}</p>
+      <Crumb>今日の一冊 過去ログ</Crumb>
     </div>
   );
 }
