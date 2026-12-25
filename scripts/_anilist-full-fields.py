@@ -7,7 +7,7 @@ try:
 except Exception:
     pass
 
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 ENDPOINT = 'https://graphql.anilist.co'
 OUT = Path('.cache/anilist-full-fields-kimetsu.json')
 OUT_MD = Path('.cache/anilist-full-fields-kimetsu.md')

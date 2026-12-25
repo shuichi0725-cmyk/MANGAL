@@ -10,7 +10,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 SUSPECT = Path(".cache/kana-deep-suspect.tsv")
 API = "https://ja.wikipedia.org/w/api.php"
-UA = {"User-Agent": "MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)"}
+UA = {"User-Agent": "catalog-tools/1.0"}
 KANJI = re.compile(r"[一-鿿]")
 LATIN = re.compile(r"[A-Za-z]")
 KANA = re.compile(r"[ぁ-ゟ゠-ヿ]")

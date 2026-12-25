@@ -162,7 +162,7 @@ async function callOnce(
       // RAKUTEN_REFERER=https://github.com/ のように上書きする。
       Referer: referer,
       Origin: origin,
-      "User-Agent": "MANGAL-DataFetch/0.1",
+      "User-Agent": "catalog-tools/1.0",
       Accept: "application/json",
     },
   });

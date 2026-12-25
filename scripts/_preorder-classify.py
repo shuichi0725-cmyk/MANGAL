@@ -426,7 +426,8 @@ for r in rows:
 # ★続巻経路の非漫画ゲート(2026-10-08 ドラミちゃん かわいいポスターコレクション2 型): scope外の語(ポスター本/画集/ガイド等)は
 #   新作経路(生成器)でしか見ておらず、③先頭セグメント一致で頁『ドラミちゃん』(1巻)の2巻として種4へ入るところだった。
 #   ★語が**頁題にも在る**時は題の一部なので止めない(ハンドレッドノート型=「ノート」が作品名)。harvest題だけに在る時だけ skip。
-from _preorder_draft_lib import scope_out as _scope_out
+from _preorder_draft_lib import scope_out as _scope_out0, scope_review as _scope_review
+_scope_out = lambda t: _scope_out0(t) or bool(_scope_review(t))   # 大百科/大事典も「頁題に無い語」なら続巻として足さない(従来どおり)
 _title_by_slug = {r[si]: r[ti] for r in idx["d"]}
 _keep_z = []
 for r in out["zokkan"]:

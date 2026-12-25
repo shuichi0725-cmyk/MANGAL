@@ -20,7 +20,7 @@ def sru(cql, max_rec=30):
                                 "maximumRecords": str(max_rec), "query": cql})
     time.sleep(1.3)
     req = urllib.request.Request("https://ndlsearch.ndl.go.jp/api/sru?" + q,
-                                 headers={"User-Agent": "mangal/1.0"})
+                                 headers={"User-Agent": "catalog-tools/1.0"})
     return urllib.request.urlopen(req, timeout=40).read().decode("utf-8")
 
 

@@ -30,7 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import _rate_gate  # noqa: E402
 
-UA = "MangalBot/1.0 (+https://mangal.shuichi0725.workers.dev)"
+# ★名乗りは一般的な名前にする(2026-12-25 ユーザ裁定「よい」)= 個人名・サイト名・メールを外部サイトへ送らない
+UA = "robots-check/1.0"
 RDIR = os.path.join(ROOT, ".cache", "site-gate", "robots")
 TTL_OK = 7 * 86400
 TTL_UNKNOWN = 86400

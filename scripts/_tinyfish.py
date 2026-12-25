@@ -65,7 +65,7 @@ def fish_fetch(urls, fmt="markdown", live=False):
 #   404/410 は直接取得の時点で確定扱い(魚の枠を使わない)。
 # ---------------------------------------------------------------------------
 MIN_TEXT = 200          # これ未満の本文 = JS組み立て頁/壁の疑い → 次の手段へ
-UA = "Mozilla/5.0 (compatible; MANGAL-fetch/1.0)"
+UA = "Mozilla/5.0 (compatible; catalog-tools/1.0)"
 _SKIP = {"script", "style", "noscript", "svg", "template", "iframe", "head", "nav", "footer", "form", "button", "select"}
 _BLOCK = {"p", "div", "section", "article", "main", "aside", "ul", "ol", "dl", "dt", "dd", "table", "tbody", "thead",
           "blockquote", "pre", "figure", "figcaption", "header", "hr", "address"}

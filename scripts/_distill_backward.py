@@ -54,7 +54,7 @@ def load_discovery():
 def stage_plan():
     rows = load_discovery()
     # --- 0. 漫画性フィルタ(= promoteのdropパターンを輸入 + NDL既知FP型) ---
-    from _promote_drop_patterns import is_droppable  # 下で共有モジュール化
+    from _promote_drop_patterns import is_droppable, review_word  # 下で共有モジュール化
     before = len(rows)
     rows = [r for r in rows if not is_droppable(r.get("title", ""), r.get("series", ""), r.get("creators_roled", ""))]
     print(f"漫画性フィルタ: {before}→{len(rows)} ({before-len(rows)}除外=研究書/図録/画集/ガイド/評論等)")
@@ -179,6 +179,11 @@ def stage_plan():
             _, rres = parse_vol(clean_title(rk_title))
             if nk(rres) != key and nk(rres) not in key and key not in nk(rres):
                 miss_fields.append(f"題不一致(NDL/楽天):{rres[:14]}")
+        # ★ふつうの言葉(大百科/の研究/で読む 等)は捨てない(2026-12-25 ユーザ「表の通り」)。 楽天の分類が漫画(001001)なら
+        #   そのまま流し、 違う/分からない時だけ欠落表へ出して人が見る(黙って落とすと本当の漫画が消える)。
+        _rw = review_word(w["residual"])
+        if _rw and not any(g.startswith("001001") for g in str((rk.get(v1["isbn"], {}) if v1 else {}).get("genreid") or "").split("/")):
+            miss_fields.append(f"題の言葉『{_rw}』=研究本・図鑑の疑い(漫画なら載せる・人が見る)")
         rec = {"key": key, "title": w["residual"], "kana": w["kana"], "creators": w["creators"],
                "creators_roled": w["creators_roled"], "publisher": w["publisher"],
                "series_label": w["series_label"],

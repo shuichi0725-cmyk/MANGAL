@@ -36,7 +36,7 @@ print(f"NDL照会対象: {len(need)} slug (キャッシュ済 {len(cache)})", fl
 def ndl_yomi(isbn):
     url = f"https://ndlsearch.ndl.go.jp/api/opensearch?isbn={isbn}"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mangal-furigana"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
             d = r.read().decode("utf-8", "replace")
         ms = re.findall(r"<dcndl:titleTranscription>(.*?)</dcndl:titleTranscription>", d)

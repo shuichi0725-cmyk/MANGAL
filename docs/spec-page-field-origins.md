@@ -58,8 +58,8 @@
 
 | 欄 | 優先順(強い順) |
 |---|---|
-| publisher / publishers | canonical 頁: 最終の版から再計算(**edition-overrides の指定より後**)> edition-overrides > 版の ISBN から社キーを集計(代表=最多巻)> 種3 > 源頁 |
-| magazine | magazine-corrections > 種3 > 源頁 > レーベルから推定 |
+| publisher / publishers | canonical 頁: 最終の版から再計算(**edition-overrides の指定より後**)> edition-overrides > 版の ISBN から社キーを集計(代表=最多巻。社名は**出した会社**=6.9)> 種3 > 源頁 |
+| magazine | magazine-corrections > 種3(強い根拠に同じ誌が在る時だけ)> 源頁 > レーベルから推定(★強い根拠に同じ誌が在るか、当たりを確かめた誌×時期だけ。6.9) |
 | demographic | imprint-demographic `realign` > edition-overrides > 種3 > 源頁 > レーベル表で空欄だけ充填。`other` は出さない |
 | genres | 4つの経路から**1つだけ**選んで代入: trusted(AniList genres+themes ∪ genre-additions ∪ genre-wiki、series_key単位)> genre-rakuten > genre-enrich > 種3(AI)。そのあと genre-append と派生ジャンル規則を**足すだけ**(フラグは変えない)。baseball/soccer があれば sports を足す |
 | genres_provisional / genres_rakuten | trusted → 両方なし / 楽天 → rakuten / enrich・AI → provisional |
@@ -364,6 +364,7 @@ slug-overrides の行き先にある名前は purge しないように修正・�
   ヤングジャンプ96% / 少年チャンピオン97% / モーニング96% / りぼん・ちゃお・ヤンマガ92%。
   食い違いの一覧 = `docs/production-diagnostics/magazine-brand-inference-mismatch-2026-12-13.tsv`(1,594頁)。
   ★この推定は②A(種3の誌名=根拠なしは空欄)とは別経路。②Aの規則をこの経路へ広げるのは、ユーザから新たに指示があった時だけ。
+  → **2026-12-25 に新しい指示が出た**(「根拠の無い物は空欄にしてよいですか」→「全部良い」)= 6.9。
 - **巻の日付がどこにも無い156頁の開始年**(promote の既定値 `src_yml.get("year_started", 2000)` の「2000」): 今のまま表示する。
 - **掲載境界と同じ型の残り**(特選コボちゃん型の再録選集・ジャンプ放送局・りぼん新人まんが家デビュー作集): 掲載を続ける。
 
@@ -408,3 +409,18 @@ slug-overrides の行き先にある名前は purge しないように修正・�
   ②今日取り消した127頁: 69頁は規則で戻り、15頁を作者記事を読んで人の裁定(manual)で是正、43頁は根拠なしのまま
   ③**年・状態は最終的に表示する巻で最後に必ず1回計算し直す**(promote・b275b5a4ad)= 通常版の最終巻とずれる89頁を是正。
   人の指定した年(edition-overrides 180・status-corrections 72)は対象外。
+
+### 6.9 出版社=出した会社 / 連載誌の推定は根拠の在る物だけ(2026-12-25 ユーザ「全部良い」)
+
+- **出版社**: 元の書誌(加工前の metadata101.json)は `["[発売]星雲社", "アルファポリス"]` と印で書き分けている。加工後の書誌は印を落とし、
+  promote が配列の先頭を採っていたため、売る会社の名前が出ていた。部品 `scripts/_pub_role.py` が「ISBN → 出した会社・売る会社」の表を作り、
+  promote の `_ISBN2PUB`(巻)と `_seller_to_publisher`(種に手で書かれた版・予約頁)で置き換える。
+  置き換えない組 = 同じグループの会社どうし(幻冬舎と幻冬舎コミックス・講談社と星海社 等)と、会社でない名前(編集部・レーベル)。
+  例外 = 一迅社・フレックスコミックス(今のままだと同じ漫画の途中で名前が割れる)。表 = `data/seeds/publisher-seller-rulings.yml`。
+  結果 = 約6,400冊・約2,040頁で会社が変わり、出版社が「(unknown)」の頁は 309 → 38。
+- **連載誌**: レーベル名からの推定(BRAND_TO_MAGAZINE)を、強い根拠の在る頁 約9,400 で測り直した(根拠が 12/13 より増えている)。
+  ビッグコミックス17% / 角川コミックス・エース21% / マーガレットコミックス39% / アクションコミックス36% / 花とゆめコミックス50% / ジャンプコミックス56% /
+  モーニングKC66% / アフタヌーンKC70% / 少年サンデーコミックス82% / ヤングジャンプコミックス85% / りぼんマスコットコミックス87% / ヤングサンデーコミックス99%。
+  → 根拠なしで誌名を出していた 4,089頁のうち、**3,822頁を空欄**に。残したのは、時期で分けると9割以上(10件以上)当たっていた所 = 253頁
+  (`_BRAND_MAG_RELIABLE`: モーニング・アフタヌーンの2009年まで、ヤングサンデー、ガンガンの2000年代以外 等)と、出版社の紹介文に誌名が在った14頁(うち7頁は別の誌に直った)。
+  根拠が後で見つかれば、台帳(magazine-evidence)か magazine-corrections に足すだけで次の反映から出る。

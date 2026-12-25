@@ -21,7 +21,7 @@ except Exception:
     pass
 
 OUT = Path('.cache/wikidata-tezuka-v2.json')
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 
 def get_entity(qid: str) -> dict:
     """wbgetentities で entity 取得"""

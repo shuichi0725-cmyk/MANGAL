@@ -28,7 +28,7 @@ const PARSE_API = "https://ja.wikipedia.org/w/api.php";
 const REQUEST_INTERVAL_MS = 1100;
 const MAX_RETRIES = 4;
 const USER_AGENT =
-  "MANGAL-DataFetch/0.1 (+https://github.com/shuichi0725-cmyk/MANGAL)";
+  "catalog-tools/1.0";
 
 const RAW_DIR = path.join(process.cwd(), ".cache", "wikipedia");
 

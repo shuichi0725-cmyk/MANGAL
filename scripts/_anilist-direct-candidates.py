@@ -16,7 +16,7 @@ except Exception:
     pass
 
 OUT = Path('.cache/anilist-shortened-samples-9.json')
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 ENDPOINT = 'https://graphql.anilist.co'
 
 # 「English: Romaji」 or 「Romaji: English」 pattern が想定される 候補 (= 50 件)

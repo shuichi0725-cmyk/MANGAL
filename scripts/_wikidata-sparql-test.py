@@ -16,7 +16,7 @@ except Exception:
 OUT = Path('.cache/wikidata-tezuka-sample.json')
 
 SPARQL_URL = 'https://query.wikidata.org/sparql'
-UA = 'MANGAL-research-bot/0.1 (https://github.com/shuichi0725-cmyk/MANGAL)'
+UA = 'catalog-tools/1.0'
 
 QUERY = """
 SELECT DISTINCT ?work ?workLabel ?ja_label ?en_label ?enwiki ?p31Label WHERE {

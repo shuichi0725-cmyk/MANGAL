@@ -33,10 +33,10 @@ metadata:
 - `ultra-seven-1978` ⇔ `ultra-seven`(13冊)
 - `esu-rank-party-kara-kaikosareta-jugushi` ⇔ `esurankupaateikarakaikosaretajugushi-...`(14冊)
 - `esu-kyuu-party-kara-tsuihousareta-kariudo-...` ⇔ `esukyuupaateiikara...-shateiki`(5冊)
-- `jigoku-shoujo-enma-ai-selection-geki-kowa-story` ⇔ `...-gekikowa-story`(1冊)
+- ~~`jigoku-shoujo-enma-ai-selection-geki-kowa-story` ⇔ `...-gekikowa-story`(1冊)~~ → **2026-12-25 解決**: geki-kowa-story に一本化(page-dedup+alias)。選集は全12冊中2冊だけ=複数作家の短編集なので「外すか」を返事待ち
 - ~~`tezuka-osamu-scenario-shuu` ⇔ `tezuka-osamu-shinarioshuu`(1冊)~~ → **2026-10-20 解決**: 正= scenario-shuu(予約頁 seed・7/21 全集400冊の別巻386として作った頁)、shinarioshuu を page-dedup に登録+alias
 - ★予約頁が片割れの重複(seed=preorder-pages)は page-dedup が効かない(予約合流ブロックは page-dedup を見ない)= **seed ファイルを消す**+alias(2026-10-20 無自覚聖女 tare-nagasu / カジムヌガタイ文庫 / 妖ー深淵の事件簿ー の3頁)。消し忘れると targeted promote の「無ければ補充コピー」で復活する
-- ★`god-mazinger`『ゴッドマジンガー』⇔ `majindensetsu`『魔神伝説』(4冊)= **題が違うので単純重複ではない**。
+- ★`god-mazinger`『ゴッドマジンガー』⇔ `majindensetsu`『魔神伝説』(4冊)= **題が違うので単純重複ではない**。 → **2026-12-25 解決**: 混ざっていたのは『ゴッドマジンガー』の4冊(別頁に在る)= 外して角川書店の3冊だけに。『魔神伝説』は1986年の加筆修正版(ja.wikipedia)=「1頁にまとめるか」を返事待ち
   ISBNの付け違いの疑いがあり要判断([[merge_needs_external_proof]])。
 
 **別件(同題・別作品なので重複ではない)**: 『異世界に来たみたいだけど如何すれば良いのだろう』が2頁

@@ -32,6 +32,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genre_rules import derive as _derive_genres  # 派生ジャンル規則(正本=scripts/_genre_rules.py)
 import _other_names  # 他言語名(other_names)の組み立て(正本=scripts/_other_names.py)
+import _pub_role  # 出版社 = 売る会社(発売元)でなく出した会社(発行元)(正本=scripts/_pub_role.py)
 
 # 高速 YAML loader (= libyaml の CSafeLoader、 なければ pure-python に fallback)。
 # series-supplement-v2.yml (= 92万行) を pure-python で読むと数分かかるため。
@@ -1388,7 +1389,25 @@ BRAND_TO_MAGAZINE = {
     "ヤングアニマルコミックス": "young-animal",
     "YOUNGANIMALCOMICS": "young-animal",
     "BELOVE": "be-love",
-    "てんとう虫コミックス": "ciao",
+    # ★「てんとう虫コミックス」→ちゃお は 2026-12-25 に消した: コロコロコミックや学年誌の単行本のレーベルで、98頁が誤って「ちゃお」と出ていた
+}
+
+
+# ★レーベル名だけで連載誌を言ってよい時期(2026-12-25 ユーザ「根拠の無い物は空欄に」)。
+#   レーベルは何誌もの単行本を受け持つ: 強い根拠の在る頁で上の表を測ると、当たりは ビッグコミックス17%・
+#   角川コミックス・エース21%・マーガレットコミックス39%・ジャンプコミックス56% = 4,089頁が根拠なしで誌名を出していた。
+#   → 9割以上当たっていた(10件以上)誌×時期だけ推定を残し、ほかは強い根拠に同じ誌が在る時だけ使う。数字 = 合った頁/根拠の在る頁。
+_BRAND_MAG_RELIABLE = {
+    "weekly-young-sunday": [(0, 9999)],                               # 122/123
+    "morning": [(0, 2009)],                                           # 213/223(2010年代 57%・2020年代 42%)
+    "afternoon": [(0, 2009)],                                         # 134/139(2010年代 58%)
+    "weekly-young-magazine": [(0, 1999)],                             # 25/25
+    "weekly-young-jump": [(1990, 1999)],                              # 37/39
+    "weekly-shonen-sunday": [(0, 1979), (2000, 2009), (2020, 9999)],  # 12/12・116/122・51/52(80〜90年代 75%・2010年代 73%)
+    "champion": [(0, 1979)],                                          # 25/27
+    "ribon": [(0, 1989), (2020, 9999)],                               # 72/75・32/34
+    "ciao": [(2010, 2019)],                                           # 95/103
+    "gangan": [(0, 1999), (2010, 9999)],                              # 48/49・86/86
 }
 
 
@@ -1399,14 +1418,21 @@ def _normalize_brand_for_mag(brand: str) -> str:
     return brand.replace("・", "").replace("　", "").replace(" ", "").strip()
 
 
-def infer_magazine_from_brand(editions: list[dict], valid_mags: set) -> str | None:
-    """editions の 主 brand から magazine 推定。"""
+def infer_magazine_from_brand(editions: list[dict], valid_mags: set, ev=()) -> str | None:
+    """editions の 主 brand から magazine 推定。 ev = その頁の強い根拠に在る誌。
+    推定した誌が ev に在るか、頁の始まりの年が _BRAND_MAG_RELIABLE に入る時だけ返す(ほかは空欄)。"""
     for ed in editions:
         norm = _normalize_brand_for_mag(ed.get("imprint") or "")
         if norm in BRAND_TO_MAGAZINE:
             mag = BRAND_TO_MAGAZINE[norm]
             if not valid_mags or mag in valid_mags:
-                return mag
+                if mag in ev:
+                    return mag
+                ys = [int(str(v["release_date"])[:4]) for e in editions for v in (e.get("volumes") or [])
+                      if str(v.get("release_date") or "")[:4].isdigit()]
+                if ys and any(a <= min(ys) <= b for a, b in _BRAND_MAG_RELIABLE.get(mag, ())):
+                    return mag
+                return None
     return None
 DROP_IMPRINT_PATTERNS = ["My first big", "コンビニ", "増刊", "同人", "ジャンプremix", "フィルムコミック",
                          "カッパ・ノベル", "カッパノベル", "カッパ・ホーム", "カッパホーム",
@@ -1481,12 +1507,19 @@ def _drop_by_no_eq(imp: str) -> bool:
     return any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ)
 # 漫画以外 series は MANGAL 掲載対象外 (= title prefix で detect)。
 # CLAUDE.md / MEMORY.md 大原則: 「通常版/ワイド版/文庫版/愛蔵版 等 漫画 only」
+# ★題の言葉で外す決まり(2026-12-25 ユーザ「表の通り」で作り直し)。 言葉を2つに分ける:
+#   DROP_TITLE_*   = 名前のとおりの本にしか付かない言葉 → 今までどおり自動で外す
+#   REVIEW_TITLE_* = 本当の漫画の題にも使う言葉(『キテレツ大百科』『映画大好きポンポさん』『宝石商リチャード氏の謎鑑定』)
+#                    → **言葉だけでは外さない**。 判定表 data/seeds/title-word-rulings.tsv で「外したまま」とした本だけ外す
+#   判定表で「載せる」とした本は、 強い言葉・副題の言葉が入っていても通す(名前を確かめた物が先)。
+#   表に無い新しい題は scripts/_audit-title-word-drops.py(月次サニティ #42)が「未判定」で出す = 人が見て1行足す。
+#   使う所は title_word_drop() の1か所だけ。
 DROP_TITLE_PREFIX_PATTERNS = [
-    "テレビアニメ版", "TVアニメ版", "TVアニメ", "アニメコミック",
-    "劇場版", "映画", "OVA",
-    "ノベライズ", "ノベル",
+    "テレビアニメ版", "TVアニメ版", "アニメコミック", "OVA",
+    "ノベライズ",
     "英訳・", "英訳",
 ]
+REVIEW_TITLE_PREFIX_PATTERNS = ["TVアニメ", "劇場版", "映画", "ノベル"]
 # 関連書 (= ガイドブック / 設定資料集 / 攻略本 等、 漫画作品ではない 副次出版物)。
 # title 内 包含で detect。 「大全集」 は 主作品 compilation 多いので 除外しない。
 DROP_TITLE_CONTAINS_PATTERNS = [
@@ -1494,19 +1527,23 @@ DROP_TITLE_CONTAINS_PATTERNS = [
     "公式図録", "公式読本", "公式ファン", "公式コミックガイド",
     "アンソロジー",
     "キャラクター名鑑", "人物名鑑", "キャラクターブック",
-    "心理分析", "心理解析", "完全解析", "完全攻略", "攻略本",
-    "解析書", "解体新書", "解体全書",
-    "大研究", "最終研究", "超研究", "大事典", "大百科", "大解剖",
-    "パーフェクトガイド", "完全読本", "完全ガイド", "必勝法",
-    "の秘密", "の謎", "コミック大全", "コミックスペシャル",
-    "ナビゲーション", "考察",
+    "心理分析", "心理解析", "完全解析",
+    "解析書", "解体全書",
+    "最終研究", "超研究", "大解剖",
+    "パーフェクトガイド", "完全読本", "完全ガイド",
+    "コミック大全", "コミックスペシャル",
     # 抜粋本 / 編集本 (= 本編ではない、 既刊の再編。 2026-05-26 追加、 2026-05-29 拡充):
     # 注意: 「短編集 / 作品集」 は 描き下ろし漫画 が多く keep (= drop しない)。
     #       既刊抜粋系のみ drop。
     "傑作選", "傑作集", "ベストセレクション", "特集号", "特別総集編",
     "名作集", "名作選", "自選", "総集編",
-    # 画集 / 関連書 (= 漫画でない):
-    "原画集", "画集", "ポケット画廊", "うちあけ話",
+    # 画集 / 関連書 (= 漫画でない)。 「漫画集」「怪画集」「劇画集」は画集ではない(title_word_drop で除いて見る):
+    "原画集", "画集", "ポケット画廊",
+]
+# ふつうの漫画の題にも使う言葉(= 言葉だけでは外さない・判定表で決める)
+REVIEW_TITLE_CONTAINS_PATTERNS = [
+    "の秘密", "の謎", "考察", "大百科", "大事典", "大研究", "必勝法",
+    "ナビゲーション", "うちあけ話", "解体新書", "攻略本", "完全攻略",
 ]
 
 # subtitle に隠れた 抜粋本 (= title 判定を 素通りする 「○○傑作集」 等)。
@@ -1515,6 +1552,47 @@ DROP_TITLE_CONTAINS_PATTERNS = [
 DROP_SUBTITLE_PATTERNS = [
     "傑作集", "傑作選", "ベストセレクション", "名作集", "名作選", "自選", "総集編",
 ]
+_NOT_ARTBOOK_RE = re.compile(r"[漫怪劇]画集")   # 「画集」に部分一致するが画集でない語
+_TITLE_RULINGS: dict | None = None
+
+
+def title_ruling(stem) -> str:
+    """判定表(title-word-rulings.tsv)の裁定 = 「載せる」/「外したまま」/「予約側」(preorder-pages の同名の頁が本体)/ ""(表に無い)。
+    キー = 元ページのファイル名。"""
+    global _TITLE_RULINGS
+    if _TITLE_RULINGS is None:
+        _TITLE_RULINGS = {}
+        p = ROOT / "data" / "seeds" / "title-word-rulings.tsv"
+        if p.exists():
+            rows = p.read_text(encoding="utf-8").splitlines()
+            head = rows[0].split("\t")
+            a, b = head.index("src"), head.index("ruling")
+            for ln in rows[1:]:
+                c = ln.split("\t")
+                if len(c) > b and c[a] and not c[a].startswith("-"):
+                    _TITLE_RULINGS[c[a]] = c[b]
+    return _TITLE_RULINGS.get(str(stem or ""), "")
+
+
+def title_word_drop(stem, title, sub="") -> str:
+    """題(と種2の副題)の言葉で外す理由を返す("" = 外さない)。 判定表 → 強い言葉 → 副題の言葉 の順。"""
+    r = title_ruling(stem)
+    if r == "載せる":
+        return ""
+    if r in ("外したまま", "予約側"):
+        return "判定表 " + r
+    title = str(title or "")
+    for pat in DROP_TITLE_PREFIX_PATTERNS:
+        if title.startswith(pat):
+            return "頭の言葉 " + pat
+    t2 = _NOT_ARTBOOK_RE.sub("", title)
+    for pat in DROP_TITLE_CONTAINS_PATTERNS:
+        if pat in t2:
+            return "関連書 " + pat
+    for pat in DROP_SUBTITLE_PATTERNS:
+        if pat in str(sub or ""):
+            return "抜粋本 sub " + pat
+    return ""
 
 # ★本番前sanitize(2026-06-04): 不可視PUA文字(❤/é等が私用領域に化けた物)を title/kana/subtitle から除去。
 _PUA_RE = re.compile(r"[-�]")
@@ -2195,8 +2273,21 @@ def _load_pub_resolver() -> None:
         if _want and _want in _cands and _ISBN2PUB.get(k) != _want:
             _ISBN2PUB[k] = _want
             _fixed += 1
+    # ★売る会社(発売元)の名前 → 出した会社(発行元)(2026-12-25 ユーザ裁定・テレクラの秘密型):
+    #   加工前の書誌は ["[発売]星雲社", "アルファポリス"] と印で書き分けている。記号では決められない組
+    #   (アルファポリスは自分の番号を持たず星雲社の番号で出す 等)が先頭採用で「星雲社」になっていた
+    #   = 載っている巻の 11,526冊。同じグループ(幻冬舎/幻冬舎コミックス 等)は今の名前のまま。
+    #   決まり = data/seeds/publisher-seller-rulings.yml。(発売)・●・読みがなの社名もここで整える。
+    _role_n = 0
+    for k, p in _ISBN2PUB.items():
+        q = _pub_role.resolve(k, p)
+        if q != p:
+            _ISBN2PUB[k] = q
+            _role_n += 1
+    for _pf, p in _table.items():
+        _table[_pf] = _pub_role.spell(_pub_role.display(p))
     _PREFIX_PUB, _PREFIX_RATIO = _table, _ratio
-    print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,})", file=sys.stderr)
+    print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,}) / 発売元→発行元・書き方 {_role_n:,} 件", file=sys.stderr)
 
 
 _PUB_DISPLAY: dict | None = None
@@ -2232,6 +2323,51 @@ def edition_pub_name(ed: dict) -> str | None:
         if nm:
             c[nm] += 1
     return c.most_common(1)[0][0] if c else None
+
+
+def _seller_to_publisher(o: dict) -> bool:
+    """種に書かれた社名(edition-canonical / edition-overrides / 付加版)にも同じ決まりを当てる最終pass。
+    これらの版は clean_edition を通らない・ISBNから引き直さないので、昔の「発売元」の名前が残る(2026-12-25)。
+    版の社名は巻ごとに引いた名前の多数決、巻に付いた社名は1冊ずつ。戻り値 = 変えたか。"""
+    from collections import Counter
+    _load_pub_resolver()
+    changed = False
+    for e in o.get("editions") or []:
+        for x in [e] + (e.get("versions") or []):
+            base = x.get("publisher")
+            vols = x.get("volumes") or []
+            if not base and x is e:                          # 社名の無い版 = 元の書誌に在る本だけ入れる(番号からの推測はしない)
+                if any(_ISBN2PUB.get(_to_isbn13(str(v.get("isbn13") or ""))) for v in vols):
+                    x["publisher"] = base = edition_pub_name(x)
+                    changed = True
+            if base and re.fullmatch(r"[a-z0-9-]+", base):   # 種に内部の印(kadokawa 等)で書かれた版 = そのままページに出る
+                q = edition_pub_name(x) or _pub_display_name(base) or base
+                if q != base:
+                    x["publisher"] = base = q
+                    changed = True
+            if base:
+                c = Counter(_pub_role.resolve(v.get("isbn13"), base) for v in vols if v.get("isbn13"))
+                q = c.most_common(1)[0][0] if c else _pub_role.spell(_pub_role.display(base))
+                if q and q != base:
+                    x["publisher"] = q
+                    changed = True
+            for v in vols:
+                if v.get("publisher"):
+                    q = _pub_role.resolve(v.get("isbn13"), v["publisher"])
+                    if q == x.get("publisher"):
+                        del v["publisher"]          # 版と同じになった巻は印を外す(版と違う巻だけに付ける決まり)
+                        changed = True
+                    elif q != v["publisher"]:
+                        v["publisher"] = q
+                        changed = True
+                elif base and (_pub_role.roles().get(str(v.get("isbn13") or ""))
+                               or str(v.get("isbn13") or "") in _pub_role.rules()["isbn"]):
+                    # 種で並べた版は _mark_volume_publishers を通らない = 版の多数決と違う社の巻に、ここで印を付ける
+                    q = _pub_role.resolve(v["isbn13"], base)
+                    if q != x.get("publisher"):
+                        v["publisher"] = q
+                        changed = True
+    return changed
 
 
 def pub_key_of(name: str | None) -> str | None:
@@ -2552,6 +2688,10 @@ def _strip_author_life_dates(doc: dict) -> bool:
 def enrich_author(a: dict) -> dict:
     """著者dictに kana(504由来カタカナ)+ romaji(kana→ヘボン)を付与。 無ければ素のまま。"""
     _load_author_yomi()
+    # ★AniList の控えから足した名前は末尾に空白が付いていることがある(「藤原嗚呼子 」)。 空白のままではよみの種を引けず、
+    #   空白は後の段(_strip_author_life_dates)で落ちるので、「種によみが在るのに頁に無い」状態になっていた(2026-12-25 実測 44人・120か所)
+    if isinstance(a.get("name"), str):
+        a["name"] = a["name"].strip()
     kana = _AUTHOR_YOMI.get(a.get("name"))
     if kana:
         a["kana"] = kana
@@ -3132,6 +3272,7 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
                     reopen = False
     if o.get("status") == "ongoing":
         o["year_ended"] = None
+    _seller_to_publisher(o)         # ★種に書かれた「売る会社」の名前 → 出した会社(2026-12-25)
     # ★代表 = 頁に出ている全部の版で最多巻の社(付加版・全集タブも数える= 文書どおりの規則)。
     #   ★同数の時は今の代表を残す(版の並び順で入れ替わらない)。同数で今の代表が外れた時は頁で先に並ぶ版の社。
     from collections import Counter as _C3
@@ -4157,18 +4298,18 @@ def build_yml(
     #   元から表示に使われず下の旧yml→レーベル推定へ落ちていた = 裁定の対象外(推定も止めない)。
     #   これを外していなかったため BLUE DRAGON ラルΩグラド(強い根拠=ジャンプ)等が空欄に化けた。
     _s3_mag_dropped = False
+    _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
     if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine") \
             and (not valid_mags or mag_cand in valid_mags):
-        _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
         if mag_cand not in _ev:
             mag_cand = src_yml.get("magazine")
             _s3_mag_dropped = True
     if mag_cand and valid_mags and mag_cand not in valid_mags:
         old_mag = src_yml.get("magazine")
         mag_cand = old_mag if old_mag and old_mag in valid_mags else None
-    # brand → magazine 推定 (= 種3 fill 漏れ 補完)
+    # brand → magazine 推定 (= 種3 fill 漏れ 補完)。★当たりを確かめた誌×時期か、強い根拠に同じ誌が在る時だけ(2026-12-25)
     if not mag_cand and not _s3_mag_dropped:
-        mag_cand = infer_magazine_from_brand(editions, valid_mags)
+        mag_cand = infer_magazine_from_brand(editions, valid_mags, _ev)
     # ★magazine-corrections(2026-08-07): 外部権威で確認した誤記を最優先で上書き(種3不変)
     _mc = _MAG_CORR.get(o["slug"])
     if _mc and _mc.get("magazine"):
@@ -4727,15 +4868,11 @@ def main():
             continue                       # 会社/編集部著者の編集部編纂物(アンソロ/ガイド) = 非漫画
         title = src["title"]
         qid = src.get("wikidata_qid")
-        # 漫画以外 (= テレビアニメ版 / 映画 / 劇場版 等) は MANGAL 対象外
-        if any(title.startswith(pat) for pat in DROP_TITLE_PREFIX_PATTERNS):
+        # 漫画以外(アニメの絵を並べた本・ガイドブック・アンソロジー・画集 等)は対象外。 判定表が先(title_word_drop)
+        _twd = title_word_drop(ypath.stem, title)
+        if _twd:
             stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}")
-            continue
-        # 関連書 (= ガイドブック / 設定資料集 / アンソロジー / 攻略本 等) は対象外
-        if any(pat in title for pat in DROP_TITLE_CONTAINS_PATTERNS):
-            stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}  (= 関連書)")
+            dropped_non_manga.append(f"{ypath.name}  title={title}  (= {_twd})")
             continue
         series = find_series(con, slug, title, qid, _skey_override(slug, src.get("_skey")))
         if not series:
@@ -4763,11 +4900,12 @@ def main():
             stats["dropped_art_book"] += 1
             dropped_non_manga.append(f"{ypath.name}  title={title}  (= 画集→art-books.v2)")
             continue
-        # 種2 subtitle に隠れた 抜粋本 (= title が本編名 + sub=「○○傑作集」 等) を drop
+        # 種2 subtitle に隠れた 抜粋本 (= title が本編名 + sub=「○○傑作集」 等) を drop(判定表が先)
         sub = series.get("subtitle") or ""
-        if any(pat in sub for pat in DROP_SUBTITLE_PATTERNS):
+        _twd = title_word_drop(ypath.stem, title, sub)
+        if _twd:
             stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}  sub={sub}  (= 抜粋本 sub)")
+            dropped_non_manga.append(f"{ypath.name}  title={title}  sub={sub}  (= {_twd})")
             continue
         # step A: spinoff 判定 (= 親があれば 子 = spinoff)
         is_spinoff = series["id"] in parent_map
@@ -5562,6 +5700,13 @@ def main():
                             if _dd:
                                 _v["description"] = _dd
                                 _touched = True
+            if _seller_to_publisher(_pd):   # ★本流と同じ(予約頁の種に書いた「売る会社」の名前 → 出した会社)
+                _touched = True
+                # 頁の社(種のキー)も版の社に合わせる = 版が出した会社に変わったのに頁だけ売る会社のまま、にしない
+                _pks = [k for k in (pub_key_of(_e.get("publisher")) for _e in _pd.get("editions") or []) if k]
+                if _pks and _pd.get("publisher") not in _pks:
+                    _pd["publisher"] = _pks[0]
+                    _pd["publishers"] = sorted(set(_pks))
             # ★発売日が動いたら頁の出版年レンジも追随させる(2026-09-04)。
             #   予約頁は種2を通らない=年を再計算する経路が無く、日付だけ override で直すと
             #   「出版年 2026〜2026」なのに巻は 2027 発売、という食い違いが残る。

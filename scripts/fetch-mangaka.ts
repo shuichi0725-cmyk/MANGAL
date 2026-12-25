@@ -17,7 +17,7 @@ import path from "node:path";
 
 const ENDPOINT = "https://query.wikidata.org/sparql";
 const USER_AGENT =
-  "MANGAL-DataFetch/0.1 (https://github.com/shuichi0725-cmyk/mangal; contact: TODO)";
+  "catalog-tools/1.0";
 
 const PAGE_SIZE = 1000;
 const ALT_BATCH_SIZE = 200;

@@ -34,7 +34,7 @@ CAND = ROOT / ".cache" / "seed4-candidates.csv"
 OUT_CLS = ROOT / ".cache" / "seed4-classified.csv"
 OUT_DRAFT = ROOT / ".cache" / "seed4-drafts.yml"
 PROGRESS = ROOT / ".cache" / "seed4-progress.jsonl"  # resumable 照会ログ (= 1行1候補)
-UA = "MANGAL-research/0.1 (mailto:shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 
 DO_NDL = "--ndl" in sys.argv
 REBUILD = "--rebuild-drafts" in sys.argv  # 照会せず progress から drafts.yml を再生成

@@ -36,7 +36,7 @@ def i10to13(s):
 
 def sru(cql, n=50):
     q = urllib.parse.urlencode({'operation': 'searchRetrieve', 'recordSchema': 'dcndl', 'maximumRecords': str(n), 'query': cql})
-    req = urllib.request.Request('https://ndlsearch.ndl.go.jp/api/sru?'+q, headers={'User-Agent': 'mangal-research/1.0'})
+    req = urllib.request.Request('https://ndlsearch.ndl.go.jp/api/sru?'+q, headers={'User-Agent': 'catalog-tools/1.0'})
     return urllib.request.urlopen(req, timeout=60).read().decode('utf-8')
 def val(e):
     if e is None: return ''

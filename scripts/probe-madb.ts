@@ -264,7 +264,7 @@ async function sparqlFetch(query: string): Promise<{
         Accept: "application/sparql-results+json",
         "Content-Type": "application/x-www-form-urlencoded",
         "User-Agent":
-          "MANGAL-MADBProbe/0.1 (+https://github.com/shuichi0725-cmyk/MANGAL)",
+          "catalog-tools/1.0",
       },
       body: `query=${encodeURIComponent(query)}`,
     });

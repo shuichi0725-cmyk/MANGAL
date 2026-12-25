@@ -46525,3 +46525,53 @@ volumes:
   source: honto
   added_at: '2026-12-24'
   note: 'MADB取込もれの1巻。honto(ISBN・発売日・利用対象=一般)と楽天市場の出品(同ISBN「1」)で確認。NDLは429で未照合'
+- series_keys:
+  - 'qid:Q912386|name:魔女メイドは女王の秘密を知っている。'
+  - 'qid:Q912386|name:魔女メイドは女王の秘密を知っている。.'
+  qid: null
+  number: 4
+  isbn13: '9784065372401'
+  release_date: '2024-10-30'
+  publisher: 講談社
+  edition_type: standard
+  title_display: '魔女メイドは女王の秘密を知っている。(4)'
+  source: rakuten
+  added_at: '2026-12-25'
+  note: '楽天で確認。頁は3巻までだった(5巻で完結)'
+- series_keys:
+  - 'qid:Q912386|name:魔女メイドは女王の秘密を知っている。'
+  - 'qid:Q912386|name:魔女メイドは女王の秘密を知っている。.'
+  qid: null
+  number: 5
+  isbn13: '9784065392027'
+  release_date: '2025-04-30'
+  publisher: 講談社
+  edition_type: standard
+  title_display: '魔女メイドは女王の秘密を知っている。(5)'
+  source: rakuten
+  added_at: '2026-12-25'
+  note: '楽天で確認。完結巻'
+- series_keys:
+  - 'qid:Q112324225|name:その悪役令嬢は攻略本を携えている'
+  qid: null
+  number: 2
+  isbn13: '9784758085731'
+  release_date: '2024-08-30'
+  publisher: 一迅社
+  edition_type: standard
+  title_display: 'その悪役令嬢は攻略本を携えている(2)'
+  source: rakuten
+  added_at: '2026-12-25'
+  note: '楽天で確認。紹介文に「完結巻」'
+- series_keys:
+  - 'name:丸伝次郎|name:名探偵コナン推理ファイル日本史の謎'
+  qid: null
+  number: 5
+  isbn13: '9784092961258'
+  release_date: '2011-02-10'
+  publisher: 小学館
+  edition_type: standard
+  title_display: '名探偵コナン推理ファイル 日本史の謎(5)'
+  source: rakuten
+  added_at: '2026-12-25'
+  note: '楽天で確認(大正〜昭和)。元データは4巻まで'

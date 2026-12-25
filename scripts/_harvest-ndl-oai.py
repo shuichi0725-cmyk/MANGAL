@@ -41,7 +41,7 @@ PROG = ROOT / ".cache" / "ndl-harvest-progress.json"
 DELAY = 1.0          # リクエスト間秒(礼儀)
 CHUNK_DAYS = 7
 EARLIEST = "2022-10-01"
-UA = {"User-Agent": "mangal-bib-harvest/1.0 (open-data, polite)"}
+UA = {"User-Agent": "catalog-tools/1.0 (open-data, polite)"}
 
 
 def fetch(params: dict, retries=4):

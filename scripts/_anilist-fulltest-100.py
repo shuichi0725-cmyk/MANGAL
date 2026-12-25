@@ -16,7 +16,7 @@ try:
 except Exception:
     pass
 
-UA = "MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 ENDPOINT = "https://graphql.anilist.co"
 IDS = Path(".cache/test100.ids")
 OUT = Path(".cache/anilist-fulltest-100.jsonl")

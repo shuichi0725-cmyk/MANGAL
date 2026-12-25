@@ -135,7 +135,7 @@ async function callOnce(query: string, startRecord: number): Promise<string> {
   const res = await fetch(url, {
     headers: {
       "User-Agent":
-        "MANGAL-DataFetch/0.1 (+https://github.com/shuichi0725-cmyk/MANGAL)",
+        "catalog-tools/1.0",
       Accept: "application/xml",
     },
   });

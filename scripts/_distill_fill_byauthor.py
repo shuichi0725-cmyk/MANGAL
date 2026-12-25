@@ -16,7 +16,7 @@ def ndl_creator(au):
     q = f'creator="{au}" AND ndc=726.1'
     url = "https://ndlsearch.ndl.go.jp/api/sru?" + urllib.parse.urlencode({"operation": "searchRetrieve", "query": q, "recordSchema": "dcndl", "maximumRecords": "200"})
     try:
-        x = html.unescape(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MANGAL/1.0"}), timeout=40).read().decode("utf-8", "replace"))
+        x = html.unescape(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"}), timeout=40).read().decode("utf-8", "replace"))
         time.sleep(RATE)
     except Exception: return []
     out = []

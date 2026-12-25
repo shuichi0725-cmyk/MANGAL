@@ -21,7 +21,7 @@ def ndl_isbn(isbn):
     u='https://ndlsearch.ndl.go.jp/api/sru?'+urllib.parse.urlencode(
         {'operation':'searchRetrieve','recordSchema':'dcndl','recordPacking':'xml','maximumRecords':'2','query':f'isbn="{isbn}"'})
     for at in range(3):
-        try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'MANGAL/0.1'}),timeout=25).read(); break
+        try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'catalog-tools/1.0'}),timeout=25).read(); break
         except Exception:
             if at<2: time.sleep(2+at*2); continue
             return None

@@ -54,7 +54,7 @@ def api(isbn):
     q = {"applicationId": env["RAKUTEN_APP_ID"], "accessKey": env["RAKUTEN_ACCESS_KEY"],
          "isbn": isbn, "outOfStockFlag": "1", "format": "json", "formatVersion": "2"}
     req = urllib.request.Request(EP + "?" + urllib.parse.urlencode(q),
-                                 headers={"Referer": ref, "Origin": origin, "User-Agent": "MANGAL/0.1", "Accept": "application/json"})
+                                 headers={"Referer": ref, "Origin": origin, "User-Agent": "catalog-tools/1.0", "Accept": "application/json"})
     for a in range(4):
         try:
             d = json.loads(urllib.request.urlopen(req, timeout=20).read())

@@ -39,7 +39,7 @@ def fetch(isbn):
     u='https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?'+urllib.parse.urlencode(p)
     for at in range(4):
         try:
-            d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'Referer':RREF,'Origin':RORG,'User-Agent':'MANGAL/0.1','Accept':'application/json'}),timeout=25).read())
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'Referer':RREF,'Origin':RORG,'User-Agent':'catalog-tools/1.0','Accept':'application/json'}),timeout=25).read())
             its=d.get('Items') or []
             return its[0] if its else None
         except urllib.error.HTTPError as e:

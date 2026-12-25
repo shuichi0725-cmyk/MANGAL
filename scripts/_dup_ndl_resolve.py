@@ -55,7 +55,7 @@ if cf.exists():
 def ndl_title(isbn):
     if isbn in NCACHE: return NCACHE[isbn]
     u='https://ndlsearch.ndl.go.jp/api/sru?'+urllib.parse.urlencode({'operation':'searchRetrieve','recordSchema':'dcndl','recordPacking':'xml','maximumRecords':'1','query':f'isbn="{isbn}"'})
-    try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'MANGAL/0.1'}),timeout=20).read()
+    try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'catalog-tools/1.0'}),timeout=20).read()
     except Exception: NCACHE[isbn]=''; return ''
     t=''
     try:

@@ -29,7 +29,7 @@ def clean_yomi(raw: str) -> str:
 
 def fetch_ndl(eid: str) -> str:
     url = "https://id.ndl.go.jp/auth/ndlna/%s.rdf" % eid
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (MANGAL author-yomi)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     x = html.unescape(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
     m = re.search(r'<ndl:transcription xml:lang="ja-Kana">(.*?)</ndl:transcription>', x, re.S)
     return clean_yomi(m.group(1)) if m else ""

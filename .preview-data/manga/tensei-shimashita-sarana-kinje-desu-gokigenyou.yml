@@ -21,7 +21,7 @@ genres:
 editions:
 - type: standard
   label: 通常版
-  publisher: null
+  publisher: アース・スターエンターテイメント
   imprint: アース・スター　コミックス
   volumes:
   - number: 1
@@ -53,7 +53,7 @@ editions:
     isbn13: '9784803024586'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4586/9784803024586_1_2.jpg?_ex=300x300
     release_date: '2027-01-08'
-publisher: (unknown)
+publisher: earth-star
 year_ended: null
 subtitle: 優雅なスローライフで大忙し
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=?
@@ -79,6 +79,8 @@ tags:
 - name: 令嬢
   category: AI
   rank: 55
+publishers:
+- earth-star
 other_names:
 - lang: alt
   name: 'Reincarnated as Sarana Kinje. Good Day to You: A Gracefully Hectic Slow Life'

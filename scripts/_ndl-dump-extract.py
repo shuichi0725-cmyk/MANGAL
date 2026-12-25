@@ -34,7 +34,7 @@ LIST_URL = "https://ndlsearch.ndl.go.jp/files/oaipmhAllData/xmlList.txt"
 LIST = os.path.join(CACHE, "xmlList.txt")
 STOP = os.path.join(CACHE, "STOP")
 STORE = os.environ.get("NDL_DUMP_STORE", "D:/NDL")  # 元ファイルの保管先(2026-11-23 ユーザ指示)。空=保管しない
-UA = "MANGAL-ndl-dump/1.0"
+UA = "catalog-tools/1.0"
 
 NS = {
     "oai": "http://www.openarchives.org/OAI/2.0/",

@@ -50,7 +50,7 @@ def api(params):
     url = API + "?" + urllib.parse.urlencode(params)
     for _ in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "MANGAL-genre-harvest/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception:
@@ -97,7 +97,7 @@ def api_strict(params):
     for wait in (0, 10, 30, 60, 120):
         time.sleep(1.0 + wait)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "MANGAL-genre-harvest/1.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:

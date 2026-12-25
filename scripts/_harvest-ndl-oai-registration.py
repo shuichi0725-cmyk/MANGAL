@@ -21,7 +21,7 @@ def fetch(params):
     url = OAI + "?" + urllib.parse.urlencode(params)
     for attempt in range(4):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MANGAL/1.0"}), timeout=60).read().decode("utf-8", "replace")
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"}), timeout=60).read().decode("utf-8", "replace")
         except Exception as e:
             time.sleep(RATE * (attempt + 2))  # backoff
     return ""

@@ -45,7 +45,7 @@ def norm_date(raw: str) -> str | None:
 def fetch_ndl_date(isbn: str) -> str | None:
     url = (SRU + "?operation=searchRetrieve&recordSchema=dcndl&maximumRecords=1&query="
            + urllib.parse.quote(f"isbn={isbn}"))
-    req = urllib.request.Request(url, headers={"User-Agent": "MANGAL-date-backfill/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"})
     xml = html.unescape(urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
     m = re.search(r"<dcterms:date[^>]*>(.*?)</dcterms:date>", xml, re.S)
     if m:

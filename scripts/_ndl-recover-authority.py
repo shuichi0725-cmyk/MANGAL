@@ -57,7 +57,7 @@ def ndl(isbn):
     for attempt in range(4):
         try:
             x = html.unescape(urllib.request.urlopen(
-                urllib.request.Request(url, headers={"User-Agent": "MANGAL/1.0"}), timeout=30).read().decode("utf-8", "replace"))
+                urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"}), timeout=30).read().decode("utf-8", "replace"))
             time.sleep(RATE)
             return x
         except Exception as e:

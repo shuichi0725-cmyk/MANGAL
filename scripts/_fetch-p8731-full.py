@@ -20,7 +20,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / ".cache/p8731-full-map.json"
 ENDPOINT = "https://qlever.dev/api/wikidata"
-UA = "MANGAL-research/1.0 (https://mangal.shuichi0725.workers.dev; shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 PREFIX = ("PREFIX wdt: <http://www.wikidata.org/prop/direct/> "
           "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> "
           "PREFIX skos: <http://www.w3.org/2004/02/skos/core#> ")

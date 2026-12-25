@@ -27,7 +27,7 @@ try:
 except Exception:
     pass
 
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 ENDPOINT = 'https://graphql.anilist.co'
 OUT_JSONL = Path('.cache/anilist-manga-dump-v3.jsonl.gz')
 PROGRESS = Path('.cache/anilist-dump-v3-progress.json')

@@ -98,7 +98,7 @@ def ndl_yomi(isbn: str, cache: dict):
     if isbn in cache:
         return cache[isbn]
     url = f"https://ndlsearch.ndl.go.jp/api/opensearch?isbn={isbn}"
-    req = urllib.request.Request(url, headers={"User-Agent": "mangal-audit/1.0 (furigana-validation)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0 (furigana-validation)"})
     try:
         d = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
         ms = re.findall(r"<dcndl:titleTranscription>(.*?)</dcndl:titleTranscription>", d)

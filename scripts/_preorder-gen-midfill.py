@@ -167,7 +167,7 @@ def _old_strip_vol_disp(t):
 # ★2026-07-09 整形は _preorder_draft_lib に一本化(gen-previewと同じ規律=捏造回避)
 from _preorder_draft_lib import strip_kana_known_vol as _strip_kana_known_vol
 from _preorder_draft_lib import kana_is_title_copy as _kana_copy
-from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec
+from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec, scope_review as _scope_review
 # ★既に他のドラフトの巻として入ったISBNは作らない(2026-10-03: gen-preview が同時発売の2巻以降を
 #   1巻の新作頁へ取り込むようにした= 同じ巻から2つ目の頁を作らないためのガード)。
 _DRAFTED_ISBN = set()
@@ -183,6 +183,8 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
         holds.append((r.get("isbn"), r.get("title"), "既に他のドラフトの巻として生成済(同時発売の兄弟)")); continue
     if _scope_out(r.get("title")):
         holds.append((r.get("isbn"), r.get("title"), "scope外(非漫画)")); continue
+    if _scope_review(r.get("title")):                             # ★大百科/大事典 等 = 言葉だけでは決めない(2026-12-25)
+        holds.append((r.get("isbn"), r.get("title"), _scope_review(r.get("title")))); continue
     if _anthology(r):                                             # ★アンソロジー誌(2026-09-20 ねこぱんち型・偽陽性0)
         holds.append((r.get("isbn"), r.get("title"), "アンソロジー誌(楽天の著者欄が文字どおり『アンソロジー』)=掲載対象外")); continue
     if _criticism(r):                                             # ★評論/研究書疑い(2026-09-04 手塚SFの世界型)

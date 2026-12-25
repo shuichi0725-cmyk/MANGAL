@@ -18,6 +18,9 @@ from pathlib import Path
 ALIAS = Path("data/slug-aliases.yml")
 OUT = Path("public/_redirects")
 OUT_JSON = Path(".cache/redirects.json")
+# ★画集の棚から漫画へ移した頁(2026-12-25)。 slug-aliases.yml は漫画の頁どうしの表なので、ここに別に持つ。
+#   題に「画集」と付くだけの漫画(晴智『魔女の怪画集』全8巻・横田幸子『夢色画集』)が画集の棚に入っていた。
+ART_BOOK_MOVES = {"artbook-119338": "majo-no-kaigashuu", "artbook-94686": "yumeiro-gashuu"}
 
 
 def main() -> None:
@@ -101,12 +104,17 @@ def main() -> None:
         new = aliases[old]
         lines.append(f"/manga/{old} /manga/{new} 301")
 
+    # 画集 → 漫画(宛先が公開済みの物だけ)。 2,000行の枠の中に入るよう先頭へ
+    moves = {f"/art-books/{a}": f"/manga/{b}" for a, b in ART_BOOK_MOVES.items() if not _live or b in _live}
+    lines[4:4] = [f"{a} {b} 301" for a, b in moves.items()]
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote: {OUT} ({len(aliases)} redirects)")
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     kv_map = {f"/manga/{old}": f"/manga/{new}" for old, new in aliases.items()}
+    kv_map.update(moves)
     OUT_JSON.write_text(json.dumps(kv_map, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"wrote: {OUT_JSON} ({len(kv_map)} entries, KV投入= python scripts/_kv-redirects-sync.py)")
 

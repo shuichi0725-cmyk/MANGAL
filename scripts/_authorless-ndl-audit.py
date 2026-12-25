@@ -28,7 +28,7 @@ def ndl(isbn):
     for _ in range(2):
         try:
             xml = urllib.request.urlopen(
-                urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 MANGAL-audit"}),
+                urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}),
                 timeout=25).read().decode("utf-8", "replace")
             break
         except Exception:

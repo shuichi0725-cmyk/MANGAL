@@ -20,7 +20,7 @@ def ndl_search(title):
         {"operation": "searchRetrieve", "query": q, "recordSchema": "dcndl", "maximumRecords": "40"})
     for attempt in range(3):
         try:
-            x = html.unescape(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MANGAL/1.0"}), timeout=30).read().decode("utf-8", "replace"))
+            x = html.unescape(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"}), timeout=30).read().decode("utf-8", "replace"))
             time.sleep(RATE); break
         except Exception:
             time.sleep(RATE * (attempt + 2)); x = ""

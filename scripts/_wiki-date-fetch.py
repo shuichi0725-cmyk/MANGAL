@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAND = os.path.join(ROOT, ".cache", "jawiki-title-hits.json")
 OUT = os.path.join(ROOT, ".cache", "wiki-sweep")
 REUSE = os.path.join(ROOT, ".cache", "wiki-sample")   # 見積り時に取った分を使い回す
-UA = {"User-Agent": "MANGAL-bot/1.0 (manga database; contact: github.com/mediaarts-db)"}
+UA = {"User-Agent": "catalog-tools/1.0"}
 
 
 def key(name):

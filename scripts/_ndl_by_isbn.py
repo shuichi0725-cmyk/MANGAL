@@ -17,7 +17,7 @@ def val(e):
     return (v.text if v is not None and v.text else (e.text or '')).strip()
 def sru(cql):
     q = urllib.parse.urlencode({'operation': 'searchRetrieve', 'recordSchema': 'dcndl', 'maximumRecords': '5', 'query': cql})
-    return urllib.request.urlopen(urllib.request.Request('https://ndlsearch.ndl.go.jp/api/sru?'+q, headers={'User-Agent': 'mangal/1.0'}), timeout=40).read().decode('utf-8')
+    return urllib.request.urlopen(urllib.request.Request('https://ndlsearch.ndl.go.jp/api/sru?'+q, headers={'User-Agent': 'catalog-tools/1.0'}), timeout=40).read().decode('utf-8')
 def parse(x):
     for rd in ET.fromstring(x).iter('{http://www.loc.gov/zing/srw/}recordData'):
         try: rdf = ET.fromstring(''.join(rd.itertext()))

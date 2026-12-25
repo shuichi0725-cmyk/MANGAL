@@ -30,7 +30,7 @@ def sru(cql, start=1):
     n429 = 0
     for attempt in range(4):
         try:
-            x = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MANGAL/1.0"}), timeout=60).read().decode("utf-8", "replace")
+            x = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0"}), timeout=60).read().decode("utf-8", "replace")
             time.sleep(RATE)  # ★楽天速度
             return html.unescape(x)
         except Exception as e:

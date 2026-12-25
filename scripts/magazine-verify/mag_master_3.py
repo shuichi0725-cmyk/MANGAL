@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PLAN = os.path.join(ROOT, "docs", "production-diagnostics", "magazine-master-plan-2026-11-07.tsv")
 PLAN_JSON = os.path.join(ROOT, ".cache", "magazine-lists", "magazine-master-plan-3.json")
 ALIASES = os.path.join(ROOT, "data", "seeds", "magazine-evidence", "aliases.yml")
-UA = "MANGAL-research/1.0 (manga catalogue; magazine master)"
+UA = "catalog-tools/1.0 (manga catalogue; magazine master)"
 
 spec = importlib.util.spec_from_file_location("ml", os.path.join(ROOT, "scripts", "_magazine-ledger.py"))
 ML = importlib.util.module_from_spec(spec)

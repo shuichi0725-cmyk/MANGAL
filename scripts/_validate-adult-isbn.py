@@ -20,7 +20,7 @@ RAKUTEN_APP = os.environ.get("RAKUTEN_APP_ID")
 RAKUTEN_ACCESS = os.environ.get("RAKUTEN_ACCESS_KEY")
 RAKUTEN_REFERER = os.environ.get("RAKUTEN_REFERER", "http://localhost/")
 GBOOKS_KEY = os.environ.get("GOOGLE_BOOKS_API_KEY")
-UA = {"User-Agent": "MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)"}
+UA = {"User-Agent": "catalog-tools/1.0"}
 # 楽天 BooksBook の成人系 genreId prefix(成年コミック等)。 実データで要確認。
 RAKUTEN_ADULT_GENRE = ("001017002",)  # コミック>成年 想定、 走行時に実値で補正
 

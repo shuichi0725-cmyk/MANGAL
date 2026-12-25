@@ -7,7 +7,7 @@ import sys, json, urllib.parse, urllib.request
 sys.stdout.reconfigure(encoding='utf-8')
 
 SPARQL = 'https://query.wikidata.org/sparql'
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 
 def run(query):
     params = urllib.parse.urlencode({'query': query, 'format': 'json'})
