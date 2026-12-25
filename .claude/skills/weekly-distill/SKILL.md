@@ -217,6 +217,11 @@ python scripts/_deploy-worker.py
 set -o pipefail; python scripts/_weekly-finalize.py 2>&1 | tee .cache/finalize.log
 ```
 - 内蔵順序: ①ビルド完了判定(log『✓ Exporting』+out/manga≥120k枚) → ②sitemap存在 → ③疎通確認(`_prod-smoke.py`=主要頁200/索引ルート直下+5MBガード/¥非含有/**301追跡**/contact POST) → ③.5 **prune実証+台帳自動消し込み**(pending slugが本番200なら**abort**=prune忘れ検出) → ③.7 **edge purge自動実行**(索引4本+data+calendar) → ④marker更新 → ⑤`_init-pages-manifest.py` → ⑥ **isbn-loss --snapshot**。
+- ★**CODE週は面の HTML(一覧・コーナー・新刊の月別など 約2,100ページ)の古い控えも落とす**(2026-12-26)。旧= "/" だけで、画面の作りを変えた週に
+  `/anime` などが最長1日古いまま、しかも `--prune` で消した旧い部品を呼んで崩れうる状態だった。
+- ★**検索エンジンへの知らせが 12,000件を超える週**(全ページの中身が変わった週。2026-12-26 = 97,840件・約1時間)は finalize が前面で送らず、
+  `scripts/weekly/_indexnow-drain.ps1` を WMI で起こすコマンドを出す。起こしたら `.cache/indexnow-drain.exit` で終わりを見る
+  (同日に前面で待って10分の時間切れで途中で止まった。止まっても待ちの一覧は残るので、流し直せばよい)。
 - ★**①〜③のどれかがFAILならmarkerを書かずabort**(=diff-deployは前回基準のまま安全側)。手動one-liner写経は廃止。
 - 疎通だけ単独で回す時: `python scripts/_prod-smoke.py`(検証練習は `--no-post`)。URL正解はscriptに焼き込み済(索引は**ルート直下**=/data/ではない。2026-07-04誤検証の教訓)。
 

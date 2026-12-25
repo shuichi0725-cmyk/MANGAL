@@ -169,8 +169,9 @@ def collect():
     if s:
         m = re.search(r"完了: put (\d+)", s)
         r["r2_put"] = int(m.group(1)) if m else None
-        m = re.search(r"prune判定: .*?削除 (\d+)", s)
-        r["r2_prune"] = int(m.group(1)) if m else None
+        # ★桁区切り「5,752」を先頭の 5 とだけ読んでいた(2026-12-26)。 上限で止まって2回流した週は、ログを続けて置けば後の回の数を読む
+        m = re.search(r"prune判定: .*?\(削除 ([\d,]+)\)", s)
+        r["r2_prune"] = _num(m.group(1)) if m else None
         m = re.search(r"本文ハッシュ判定: 通知 ([\d,]+) / 実質無変更 ([\d,]+) は送らず / 新規 ([\d,]+)", s)
         r["content_changed"], r["content_unchanged"], r["content_new"] = (
             (_num(m.group(1)), _num(m.group(2)), _num(m.group(3))) if m else (None, None, None))

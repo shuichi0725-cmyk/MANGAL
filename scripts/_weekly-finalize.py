@@ -195,6 +195,22 @@ def main():
             _t.sleep(0.3)
         print(f"  OK   edge purge: {len(_paths)}パス / purged {_purged} / 失敗batch {_pfail}"
               + ("(失敗分は≤1日で自然失効)" if _pfail else ""))
+        # ★一覧・コーナー・新刊の月別などの面の HTML も落とす(2026-12-26): HTML はエッジに1日残る。 画面の作りを変えた週は
+        #   旧 HTML が、--prune で消した旧い部品を呼んで崩れうる(この日は /anime が13時間前の版のまま出ていた)。
+        #   漫画と作者のページは約9.5万と多いので対象外 = IndexNow の送信分(1回1万)が送る直前に自分で落とす。
+        if not data_week:
+            import _indexnow
+            _o = os.path.join(ROOT, "out")
+            _pages = []
+            for _d, _ds, _fs in os.walk(_o):
+                _rel = os.path.relpath(_d, _o).replace("\\", "/")
+                if _rel == ".":
+                    _ds[:] = [x for x in _ds if x not in ("manga", "author", "_next", "data", "vc")]
+                    _rel = ""
+                _pages += ["/" + (f"{_rel}/" if _rel else "") + f[:-5] for f in _fs
+                           if f.endswith(".html") and f != "index.html"]
+            _n, _bad = _indexnow.purge_urls(_pages, _token, log_every=0)
+            print(f"  OK   edge purge(面のHTML): {len(_pages):,}ページ / purged {_n:,} / 失敗 {len(_bad):,}")
     else:
         print("  WARN R2_PURGE_TOKEN 未設定 → purge省略(索引/カレンダーの旧キャッシュが最長1日残る)")
 
@@ -227,7 +243,14 @@ def main():
     if "--no-indexnow" not in sys.argv:
         try:
             import _indexnow
-            print("  " + _indexnow.drain(purge=True).replace("\n", "\n  "))
+            _wait = len(_indexnow._load_pending()["urls"])
+            if _wait > 12000:
+                # ★全ページの中身が変わった週(2026-12-26 = 97,840件・約1時間)は前面で待つと時間切れで途中で死ぬ → 切り離して流す
+                print(f"  ★検索エンジンへの知らせ待ち {_wait:,} 件 = 前面では終わらない(約{_wait // 1500}分)。PowerShell で次を起こす:")
+                print(r'    $R="' + ROOT + r'"; Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments '
+                      r'@{CommandLine="powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$R\scripts\weekly\_indexnow-drain.ps1`""; CurrentDirectory=$R}')
+            else:
+                print("  " + _indexnow.drain(purge=True).replace("\n", "\n  "))
         except Exception as _e:
             print(f"  WARN IndexNow 送信 skip({_e}) → 手動: python scripts/_indexnow.py --drain --purge")
     print("\n→ 週次蒸留finalize完了(marker+manifest+snapshot確定。以後の差分反映はこの時点が基準)")
