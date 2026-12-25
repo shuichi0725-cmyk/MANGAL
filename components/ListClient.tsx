@@ -198,7 +198,9 @@ export default function ListClient({ data, first, total }: { data: ListBundle; f
   const pick = (s: SortId) => { setSort(s); setSortTouched(true); };
   /** 索引が届く前で、まだ何も絞っていない */
   const early = indexLoading && !q && nActive === 0 && effSort === "popularity";
-  const unsure = !!q.trim() && !isFullIndexLoaded(); // フル索引が届くまでの検索結果は暫定(head100件相当)
+  // フル索引が届くまでは、検索も条件の絞り込みも暫定(head100件の中だけ)= 件数を出さない(「ミステリー 19作」→数秒後に3,844作)
+  const unsure = (!!q.trim() || nActive > 0) && !isFullIndexLoaded();
+  const count = early || (rows.length === manga.length && !isFullIndexLoaded()) ? total : rows.length;
 
   return (
     <>
@@ -231,8 +233,8 @@ export default function ListClient({ data, first, total }: { data: ListBundle; f
         <button type="button" className={nActive ? "set" : undefined} onClick={() => setOpen(true)}>条件{nActive > 0 && ` ${nActive}`}</button>
       </form>
       <div className="rs">
-        <p>{unsure ? "探しています…" : <><b>{(early || (rows.length === manga.length && !isFullIndexLoaded()) ? total : rows.length).toLocaleString()}</b>作</>}</p>
-        <Share title={`漫画一覧${q.trim() ? `「${q.trim()}」` : ""} ${rows.length.toLocaleString()}件 - MANGAL`} />
+        <p>{unsure ? "探しています…" : <><b>{count.toLocaleString()}</b>作</>}</p>
+        <Share title={`漫画一覧${q.trim() ? `「${q.trim()}」` : ""}${unsure ? "" : ` ${count.toLocaleString()}件`} - MANGAL`} />
         {nActive > 0 && <button type="button" className="tx1" onClick={() => applyState(emptyFilterState())}>条件をはずす</button>}
         <label>
           <span className="vh">並び順</span>
