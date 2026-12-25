@@ -1,0 +1,38 @@
+slug: trigun
+canonical_label: 通常版
+canonical_publisher: 徳間書店
+canonical_imprint: 少年キャプテンコミックススペシャル
+source: '2026-12-25 ユーザ「直して」: 通常版に少年画報社の復刊版1・2巻(2000-08)と徳間書店の初版3巻(1999-01)が混ざり、出版年が「1999 完結」になっていた。種2の版の区切り(series 31486=徳間書店 全3巻 / 31488=少年画報社 2000年と2010年)どおりに分けた。裏取り=国会図書館の全件データ(ISBN・叢書名・版表示「新装版」)、ja.wikipedia「トライガン」の単行本の節(徳間書店で全3巻→少年画報社より2冊に再構成して復刊・表紙と巻末のオマケ漫画を差し替え→2010年に全2巻)。1998年からの続編『トライガン・マキシマム』は別頁(trigun-maximum)。'
+volumes:
+- number: 1
+  isbn13: '9784198301279'
+  release_date: '1996-04-25'
+- number: 2
+  isbn13: '9784198301446'
+  release_date: '1996-10-30'
+- number: 3
+  isbn13: '9784198301859'
+  release_date: 1999-01
+extra_editions:
+- type: shinsoban
+  label: YKコミックス
+  imprint: YKコミックス
+  publisher: 少年画報社
+  volumes:
+  - number: 1
+    isbn13: '9784785920050'
+    release_date: '2000-08-01'
+  - number: 2
+    isbn13: '9784785920067'
+    release_date: '2000-08-01'
+- type: shinsoban
+  label: 新装版(2010)
+  imprint: ヤングキングコミックスNEO
+  publisher: 少年画報社
+  volumes:
+  - number: 1
+    isbn13: '9784785933050'
+    release_date: 2010-02
+  - number: 2
+    isbn13: '9784785933067'
+    release_date: 2010-02
