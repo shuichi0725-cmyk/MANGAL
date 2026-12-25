@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""題の言葉の規則だけで外れている作品の洗い出し(2026-12-25 ユーザ「洗い出して」)。読むだけ・本番には書かない。
+"""題の言葉の番人(月次サニティ #42)。 題に決まった言葉が入っている元ページを全部拾い、判定表と突き合わせる。読むだけ・本番には書かない。
 
-背景: `_promote-bulk-v2.py` は、題に決まった言葉が入っているだけで外す(DROP_TITLE_CONTAINS_PATTERNS「の秘密」「大百科」「画集」ほか・
-  DROP_TITLE_PREFIX_PATTERNS「映画」「劇場版」ほか)。 ふつうの漫画の題にも使う言葉なので、『キテレツ大百科』『宝石商リチャード氏の謎鑑定』
-  『映画大好きポンポさん』のような本当の漫画まで外れていた(「漫画集」「怪画集」は「画集」に部分一致して外れる)。
+背景: 2026-12-25 まで `_promote-bulk-v2.py` は、題に決まった言葉(「の秘密」「大百科」「画集」「映画」ほか)が入っているだけで外していた。
+  ふつうの漫画の題にも使う言葉なので、『キテレツ大百科』『宝石商リチャード氏の謎鑑定』『映画大好きポンポさん』のような本当の漫画まで
+  載っていなかった(ユーザ「洗い出して」→ 表 →「表の通り」)。 決まりを作り直して、
+    DROP_TITLE_* / DROP_SUBTITLE_*(名前のとおりの本にしか付かない言葉) = 自動で外す(判定表で「載せる」とした本は通す)
+    REVIEW_TITLE_*(ふつうの漫画の題にも使う言葉) = 言葉だけでは外さない(判定表で「外したまま」とした本だけ外す)
+  にした。 この道具は「まだ人が見ていない題」と「判定どおりになっていない頁」を出す。
 
-  python scripts/_audit-title-word-drops.py            # 証拠を集めて .cache/title-word-drops.json と TSV を作る(約20秒)
+  python scripts/_exists.py --build && python scripts/_audit-title-word-drops.py   # 約20秒。 ISBN索引を先に作り直す
   python scripts/_gen-title-word-review.py             # その結果から、ユーザに見せる表(HTML)を作る
 
-★副題(種2の subtitle)で外す規則 DROP_SUBTITLE_PATTERNS も同じ型なので一緒に見る(2026-12-25: 田邊剛が小説を漫画にした『インスマスの影』が
-  シリーズ名「ラヴクラフト傑作集」で外れていた)。
-
-★数える相手は「元ページ(data/manga)が在る作品」だけ。 元ページの無い作品は、この規則が無くても出ない
+★月次で見るのは次の3つ(どれも 0 を保つ):
+  未判定 = ふつうの言葉・漫画集・頭の言葉・副題の言葉が入っているのに判定表に無い(新しく入った物。 載っていても載っていなくても出す)
+  載せると決めたのに出ていない / 外すと決めたのに出ている = 判定表と頁の食い違い
+★数える相手は「元ページ(data/manga と data/seeds/source-pages)が在る作品」だけ。 元ページの無い作品は、この規則が無くても出ない
   (1巻だけの本で、まだ頁を作っていない物 = 種2全体で約7万冊ある別の話。 割合を比べて確かめた: 2026-12-25)。
 証拠(どれも手元の控え = 外部へは出ない):
   種2(作者・巻・レーベル・成年の点) / 国会図書館の全件データ(NDLC Y84・NDC 726.1 = 漫画、KC486・726.101 = 漫画の研究本) /
   楽天の控え(ジャンル 001001=漫画・叢書名・紹介文) / 今のISBN索引と一覧(もう載っていないか) / コンビニ版の見分け表
-判定: data/seeds/title-word-rulings.tsv(元ページの名前 → 載せる/外したまま/迷う + 種類・そろえた後の巻数・理由)。 表に無い物 = 「未判定」
-  = 月次で見るのはこの数(★0 を保つ。 新しい漫画が黙って外れていないかの番人)。
+判定: data/seeds/title-word-rulings.tsv(元ページの名前 → 載せる/外したまま/予約側 + 種類・そろえた後の巻数・理由)。
+  予約側 = 同じ作品の頁が preorder-pages に在る = そちらが本体なので種2側からは作らない(頁は出ているのが正しい)。
   同じ表の下の方、src が「-」で始まる行 = 元ページの無い作品(新しくページを作る候補)。 この道具は読み飛ばす(表を作る道具だけが使う)。
 出力: docs/production-diagnostics/title-word-drops.tsv(1行 = 1作品。 前回との差を最後に出す)
 """
@@ -42,8 +45,6 @@ P = lambda *a: os.path.join(ROOT, *a)
 OUT_JSON = P(".cache", "title-word-drops.json")
 OUT_TSV = P("docs", "production-diagnostics", "title-word-drops.tsv")
 RULINGS = P("data", "seeds", "title-word-rulings.tsv")
-# ふつうの漫画の題にも使う言葉(= 洗い出しの芯)。 ほかの言葉(アンソロジー・傑作選・総集編 ほか)は、過去の裁定どおり名前のとおりの本
-ORDINARY = {"の秘密", "の謎", "考察", "大百科", "大事典", "大研究", "必勝法", "ナビゲーション", "うちあけ話", "解体新書", "攻略本", "完全攻略"}
 ISBN = re.compile(r"97[89]\d{10}")
 
 
@@ -70,14 +71,19 @@ def konbini():
 
 
 def src_pages():
-    """元ページ(data/manga)の題と鍵。 1枚の頭だけ読む(約7万枚・8本並べる)"""
-    d = P("data", "manga")
-    names = [e.name for e in os.scandir(d) if e.name.endswith(".yml")]
+    """元ページ(data/manga と data/seeds/source-pages)の題と鍵。 1枚の頭だけ読む(約7万枚・8本並べる)"""
+    names, seen = [], set()
+    for d in (P("data", "manga"), P("data", "seeds", "source-pages")):   # 同じ名前は data/manga が先(promote と同じ)
+        if os.path.isdir(d):
+            for e in os.scandir(d):
+                if e.name.endswith(".yml") and e.name not in seen:
+                    seen.add(e.name)
+                    names.append(e.path)
 
     def one(n):
-        with open(os.path.join(d, n), "rb") as g:
+        with open(n, "rb") as g:
             t = g.read(1500).decode("utf-8", "replace")
-        o = {"src": n[:-4]}
+        o = {"src": os.path.basename(n)[:-4]}
         for k in ("title", "title_kana", "_skey"):
             m = re.search(rf"^{k}: ?(.*)$", t, re.M)
             v = m[1].strip() if m else ""
@@ -92,8 +98,12 @@ def src_pages():
 
 def main():
     t0 = time.time()
-    cont, pre, high = patterns("DROP_TITLE_CONTAINS_PATTERNS"), patterns("DROP_TITLE_PREFIX_PATTERNS"), konbini()
-    subp = patterns("DROP_SUBTITLE_PATTERNS")
+    ordinary, pre2 = patterns("REVIEW_TITLE_CONTAINS_PATTERNS"), patterns("REVIEW_TITLE_PREFIX_PATTERNS")   # 言葉だけでは外さない
+    cont, pre = ordinary + patterns("DROP_TITLE_CONTAINS_PATTERNS"), patterns("DROP_TITLE_PREFIX_PATTERNS") + pre2
+    subp, high, ordinary = patterns("DROP_SUBTITLE_PATTERNS"), konbini(), set(ordinary)
+    ovr = {}
+    for m in re.finditer(r"^  ([^\s:#][^:]*):\s*\n(?:    .*\n)*?    slug: *(\S+)", io.open(P("data", "seeds", "slug-overrides.yml"), encoding="utf-8").read(), re.M):
+        ovr[m[1].strip("'\"")] = m[2].strip("'\"")
     idx = json.load(io.open(P(".cache", "isbn-page-index.json"), encoding="utf-8"))
     L = json.load(io.open(P("data", "manga-list-index.json"), encoding="utf-8"))
     f = {k: i for i, k in enumerate(L["f"])}
@@ -103,11 +113,16 @@ def main():
         site[norm(r[f["title"]])].append(r[f["slug"]])
 
     def words(t):
-        return [p for p in cont if p in (t or "")] + ["^" + p for p in pre if (t or "").startswith(p)][:1]
+        t = t or ""
+        t2 = re.sub(r"[漫怪劇]画集", "", t)     # 「漫画集」は画集ではない(promote と同じ)
+        return ([p for p in cont if p in t2] + (["漫画集"] if t2 != t else [])
+                + ["^" + p for p in sorted(pre, key=len, reverse=True) if t.startswith(p)][:1])
 
+    # ほかの頁にまとめた元ページ(page-dedup.yml)は、この規則とは関係なく出ない = 数えない
+    merged = set(re.findall(r"^- drop: *['\"]?([^\s'\"]+)", io.open(P("data", "seeds", "page-dedup.yml"), encoding="utf-8").read(), re.M))
     db = sqlite3.connect("file:" + P(".cache", "db-v2.sqlite").replace("\\", "/") + "?mode=ro", uri=True)
     bykey = {key: (sid, sub, ad or 0) for sid, sub, key, ad in db.execute("select id,subtitle,series_key,adult_score from series")}
-    pages = [dict(p, words=words(p["title"])) for p in src_pages()]
+    pages = [dict(p, words=words(p["title"])) for p in src_pages() if p["src"] not in merged]
     n_src = len(pages)
     for p in pages:     # 題では当たらないが、副題で外れる物
         s = bykey.get(p["_skey"])
@@ -133,8 +148,14 @@ def main():
         if sid in want_sid:
             want_sid[sid]["adsig"].append(sg)
 
-    # もう載っている物(別の名前の頁に ISBN が在る・同じ名前の頁が在る)は外す
-    off = [p for p in pages if p["src"] not in on and not any(v["i"] and v["i"] in idx for v in p["vols"])]
+    rule = {}
+    if os.path.exists(RULINGS):
+        for r in csv.DictReader(io.open(RULINGS, encoding="utf-8"), delimiter="\t"):
+            rule[r["src"]] = r
+    for p in pages:     # 載っているか = 公開slugの頁が在る / 巻の ISBN がどこかの頁に在る(まとめた相手の頁でもよい)
+        p["on"] = ovr.get(p["src"], p["src"]) in on or any(v["i"] and v["i"] in idx for v in p["vols"])
+    # 証拠を集める相手 = まだ載っていない物 + 載っているが判定表に無い物
+    off = [p for p in pages if not p["on"] or p["src"] not in rule]
     want = {v["i"] for p in off for v in p["vols"] if v["i"]}
     ndl = collections.defaultdict(list)
     with gzip.open(P(".cache", "ndl-dump", "all.jsonl.gz"), "rt", encoding="utf-8") as g:
@@ -156,11 +177,6 @@ def main():
                 if it:
                     rk[i] = {k: it.get(k) for k in ("title", "titleKana", "author", "authorKana", "seriesName", "publisherName", "size", "itemPrice",
                                                    "salesDate", "booksGenreId", "itemCaption", "largeImageUrl", "contents", "subTitle")}
-    rule = {}
-    if os.path.exists(RULINGS):
-        for r in csv.DictReader(io.open(RULINGS, encoding="utf-8"), delimiter="\t"):
-            rule[r["src"]] = r
-
     rows = []
     for p in off:
         V = p["vols"]
@@ -170,10 +186,10 @@ def main():
         cls = collections.Counter(c.split("/", 1)[-1] if c.startswith("ndlc") else c for x in nd for c in x["cls"])
         w = p["words"]
         body = {x for x in w if not x.startswith("^")}
-        grp = ("副題の言葉" if w[0].startswith("副題:") else "頭の言葉" if len(body) < len(w) and body <= ORDINARY else "ふつうの言葉" if set(w) <= ORDINARY
-               else "漫画集" if w == ["画集"] and re.search(r"漫画集|怪画集|劇画集", p["title"]) else "ほか")
+        grp = ("副題の言葉" if w[0].startswith("副題:") else "頭の言葉" if len(body) < len(w) and body <= ordinary else "ふつうの言葉" if set(w) <= ordinary
+               else "漫画集" if set(w) <= ordinary | {"漫画集"} else "ほか")
         rows.append({
-            "src": p["src"], "title": p["title"], "kana": p["title_kana"], "sub": p["sub"], "words": w, "grp": grp, "sid": p["sid"], "key": p["_skey"],
+            "src": p["src"], "on": p["on"], "title": p["title"], "kana": p["title_kana"], "sub": p["sub"], "words": w, "grp": grp, "sid": p["sid"], "key": p["_skey"],
             "authors": p["authors"], "adult": p["adult"], "adsig": p["adsig"], "vols": V, "nvol": len(V),
             "imps": dict(collections.Counter(v["imp"] or "" for v in V)), "types": dict(collections.Counter(v["t"] for v in V)),
             "konbini": sorted({v["imp"] for v in V if v["imp"] and high.match(v["imp"].strip())}),
@@ -189,7 +205,7 @@ def main():
     prev = {}
     if os.path.exists(OUT_TSV):
         prev = {r["src"]: r for r in csv.DictReader(io.open(OUT_TSV, encoding="utf-8"), delimiter="\t")}
-    core = [r for r in rows if r["grp"] != "ほか" or r["ruling"]]
+    core = [r for r in rows if (r["grp"] != "ほか" and not (r["on"] and r["grp"] == "副題の言葉")) or r["ruling"]]
     core.sort(key=lambda r: ({"載せる": 0, "迷う": 1, "": 2, "外したまま": 3}.get(r["ruling"], 4), -r["nvol"], r["title"]))
     os.makedirs(os.path.dirname(OUT_TSV), exist_ok=True)
     with io.open(OUT_TSV, "w", encoding="utf-8", newline="\n") as g:
@@ -199,16 +215,21 @@ def main():
             g.write("\t".join(str(x).replace("\t", " ").replace("\n", " ") for x in (
                 r["ruling"] or "未判定", r["kind"], r["src"], r["title"], "/".join(dict.fromkeys(a[0] for a in r["authors"])), r["nvol"], pub,
                 "/".join(k for k in r["imps"] if k), (r["dates"] or [""])[0][:4], "/".join(r["words"]), ",".join(r["cls"]), r["rk_comic"], r["adult"] or "", r["why"])) + "\n")
-    print(f"元ページ {n_src:,} / 題の規則に当たる {len(pages):,} / 今サイトに無い {len(rows):,}  "
+    print(f"元ページ {n_src:,} / 題の規則に当たる {len(pages):,} / 今サイトに無い {sum(1 for r in rows if not r['on']):,}  "
           f"{dict(collections.Counter(r['grp'] for r in rows))}  ({time.time() - t0:.0f}秒)")
     print(f"★芯(ふつうの言葉・漫画集・頭の言葉・副題の言葉 + 判定済み) {len(core)}  {dict(collections.Counter(r['ruling'] or '未判定' for r in core))}")
     now = {r["src"] for r in core}
     print(f"前回比: 新しく当たった {len(now - set(prev))} / 消えた {len(set(prev) - now)}" + ("" if prev else " (初回)"))
     todo = [r for r in core if not r["ruling"]]
-    if todo:
-        print(f"★未判定 {len(todo)} 件 = 本当の漫画が黙って外れていないか見て、{os.path.relpath(RULINGS, ROOT)} に1行ずつ足す")
-        for r in todo[:12]:
-            print(f"   {r['src']} | {r['title']} | {r['nvol']}巻")
+    print(f"★未判定 {len(todo)} 件" + (f" = 漫画かどうか見て、{os.path.relpath(RULINGS, ROOT)} に1行ずつ足す" if todo else ""))
+    for r in todo[:12]:
+        print(f"   {r['src']} | {r['title']} | {r['nvol']}巻 | {'載っている' if r['on'] else '載っていない'} | {'/'.join(r['words'])}")
+    ng1 = [p for p in pages if not p["on"] and (rule.get(p["src"]) or {}).get("ruling") in ("載せる", "予約側") and rule[p["src"]]["kind"] != "まとめる"]
+    ng2 = [p for p in pages if p["on"] and (rule.get(p["src"]) or {}).get("ruling") == "外したまま"]
+    for name, ng in (("載せると決めたのに出ていない", ng1), ("外すと決めたのに出ている", ng2)):
+        print(f"★{name} {len(ng)} 件")
+        for p in ng[:12]:
+            print(f"   {p['src']} | {p['title']}")
     return 0
 
 

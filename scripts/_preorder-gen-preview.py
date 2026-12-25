@@ -167,7 +167,7 @@ def _old_strip_vol_disp(t):
 # ★2026-07-09 全面作り直し: 整形は _preorder_draft_lib に一本化(副題分離/kana=楽天のみ捏造hold/pykakasi slug/@COMIC/英語保持)
 from _preorder_draft_lib import strip_kana_known_vol as _strip_kana_known_vol
 from _preorder_draft_lib import kana_is_title_copy as _kana_copy
-from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec
+from _preorder_draft_lib import clean_title as _clean_title, clean_kana as _clean_kana, make_slug as _make_slug, scope_out as _scope_out, looks_like_criticism as _criticism, looks_like_many_credits as _manycredits, author_is_anthology as _anthology, scope_out_rec as _scope_rec, scope_review as _scope_review
 from _preorder_draft_lib import new_work_hold_reason as _new_hold
 # ★上下巻ペアの1頁統合(2026-09-04 ひみつー佐世保事件型)。skill A2-2 の規定だが実装が無く、
 #   同日発売の上下巻が new1b(上=1巻の新作) と ex_mid(下=全巻回収不成立) に割れて散っていた。
@@ -281,6 +281,8 @@ for klass, r in targets:
     akanas = author_names(r.get("authorKana"))
     if _scope_out(raw_title):                                     # カレンダー/画集/グッズ=掲載外
         holds.append((klass, isbn, raw_title, "scope外(非漫画)")); continue
+    if _scope_review(raw_title):                                  # ★大百科/大事典 等 = 言葉だけでは決めない(2026-12-25)
+        holds.append((klass, isbn, raw_title, _scope_review(raw_title))); continue
     if _anthology(r):                                             # ★アンソロジー誌(2026-09-20 ねこぱんち型・偽陽性0)
         holds.append((klass, isbn, raw_title, "アンソロジー誌(楽天の著者欄が文字どおり『アンソロジー』)=掲載対象外")); continue
     if _criticism(r):                                             # ★評論/研究書疑い(2026-09-04 手塚SFの世界型)

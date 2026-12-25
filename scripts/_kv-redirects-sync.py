@@ -32,9 +32,9 @@ def main() -> None:
     if r.returncode != 0:
         sys.exit("abort: _gen-redirects.py 失敗")
 
-    # ② 検証: 全キー/宛先が /manga/ 形状・空でない
+    # ② 検証: 全キー/宛先が /manga/ 形状・空でない(画集の棚から漫画へ移した頁だけ /art-books/ → /manga/)
     m = json.loads(JSON_PATH.read_text(encoding="utf-8"))
-    bad = [k for k, v in m.items() if not (k.startswith("/manga/") and v.startswith("/manga/"))]
+    bad = [k for k, v in m.items() if not (k.startswith(("/manga/", "/art-books/")) and v.startswith("/manga/"))]
     if not m or bad:
         sys.exit(f"abort: redirects.json 異常 (件数={len(m)}, 非/manga/形状={len(bad)}: {bad[:5]})")
 

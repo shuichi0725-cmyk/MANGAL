@@ -1388,7 +1388,7 @@ BRAND_TO_MAGAZINE = {
     "ヤングアニマルコミックス": "young-animal",
     "YOUNGANIMALCOMICS": "young-animal",
     "BELOVE": "be-love",
-    "てんとう虫コミックス": "ciao",
+    # ★「てんとう虫コミックス」→ちゃお は 2026-12-25 に消した: コロコロコミックや学年誌の単行本のレーベルで、98頁が誤って「ちゃお」と出ていた
 }
 
 
@@ -1481,12 +1481,19 @@ def _drop_by_no_eq(imp: str) -> bool:
     return any(pat in imp_l for pat in DROP_IMPRINT_LOWER_PATTERNS_NO_EQ)
 # 漫画以外 series は MANGAL 掲載対象外 (= title prefix で detect)。
 # CLAUDE.md / MEMORY.md 大原則: 「通常版/ワイド版/文庫版/愛蔵版 等 漫画 only」
+# ★題の言葉で外す決まり(2026-12-25 ユーザ「表の通り」で作り直し)。 言葉を2つに分ける:
+#   DROP_TITLE_*   = 名前のとおりの本にしか付かない言葉 → 今までどおり自動で外す
+#   REVIEW_TITLE_* = 本当の漫画の題にも使う言葉(『キテレツ大百科』『映画大好きポンポさん』『宝石商リチャード氏の謎鑑定』)
+#                    → **言葉だけでは外さない**。 判定表 data/seeds/title-word-rulings.tsv で「外したまま」とした本だけ外す
+#   判定表で「載せる」とした本は、 強い言葉・副題の言葉が入っていても通す(名前を確かめた物が先)。
+#   表に無い新しい題は scripts/_audit-title-word-drops.py(月次サニティ #42)が「未判定」で出す = 人が見て1行足す。
+#   使う所は title_word_drop() の1か所だけ。
 DROP_TITLE_PREFIX_PATTERNS = [
-    "テレビアニメ版", "TVアニメ版", "TVアニメ", "アニメコミック",
-    "劇場版", "映画", "OVA",
-    "ノベライズ", "ノベル",
+    "テレビアニメ版", "TVアニメ版", "アニメコミック", "OVA",
+    "ノベライズ",
     "英訳・", "英訳",
 ]
+REVIEW_TITLE_PREFIX_PATTERNS = ["TVアニメ", "劇場版", "映画", "ノベル"]
 # 関連書 (= ガイドブック / 設定資料集 / 攻略本 等、 漫画作品ではない 副次出版物)。
 # title 内 包含で detect。 「大全集」 は 主作品 compilation 多いので 除外しない。
 DROP_TITLE_CONTAINS_PATTERNS = [
@@ -1494,19 +1501,23 @@ DROP_TITLE_CONTAINS_PATTERNS = [
     "公式図録", "公式読本", "公式ファン", "公式コミックガイド",
     "アンソロジー",
     "キャラクター名鑑", "人物名鑑", "キャラクターブック",
-    "心理分析", "心理解析", "完全解析", "完全攻略", "攻略本",
-    "解析書", "解体新書", "解体全書",
-    "大研究", "最終研究", "超研究", "大事典", "大百科", "大解剖",
-    "パーフェクトガイド", "完全読本", "完全ガイド", "必勝法",
-    "の秘密", "の謎", "コミック大全", "コミックスペシャル",
-    "ナビゲーション", "考察",
+    "心理分析", "心理解析", "完全解析",
+    "解析書", "解体全書",
+    "最終研究", "超研究", "大解剖",
+    "パーフェクトガイド", "完全読本", "完全ガイド",
+    "コミック大全", "コミックスペシャル",
     # 抜粋本 / 編集本 (= 本編ではない、 既刊の再編。 2026-05-26 追加、 2026-05-29 拡充):
     # 注意: 「短編集 / 作品集」 は 描き下ろし漫画 が多く keep (= drop しない)。
     #       既刊抜粋系のみ drop。
     "傑作選", "傑作集", "ベストセレクション", "特集号", "特別総集編",
     "名作集", "名作選", "自選", "総集編",
-    # 画集 / 関連書 (= 漫画でない):
-    "原画集", "画集", "ポケット画廊", "うちあけ話",
+    # 画集 / 関連書 (= 漫画でない)。 「漫画集」「怪画集」「劇画集」は画集ではない(title_word_drop で除いて見る):
+    "原画集", "画集", "ポケット画廊",
+]
+# ふつうの漫画の題にも使う言葉(= 言葉だけでは外さない・判定表で決める)
+REVIEW_TITLE_CONTAINS_PATTERNS = [
+    "の秘密", "の謎", "考察", "大百科", "大事典", "大研究", "必勝法",
+    "ナビゲーション", "うちあけ話", "解体新書", "攻略本", "完全攻略",
 ]
 
 # subtitle に隠れた 抜粋本 (= title 判定を 素通りする 「○○傑作集」 等)。
@@ -1515,6 +1526,47 @@ DROP_TITLE_CONTAINS_PATTERNS = [
 DROP_SUBTITLE_PATTERNS = [
     "傑作集", "傑作選", "ベストセレクション", "名作集", "名作選", "自選", "総集編",
 ]
+_NOT_ARTBOOK_RE = re.compile(r"[漫怪劇]画集")   # 「画集」に部分一致するが画集でない語
+_TITLE_RULINGS: dict | None = None
+
+
+def title_ruling(stem) -> str:
+    """判定表(title-word-rulings.tsv)の裁定 = 「載せる」/「外したまま」/「予約側」(preorder-pages の同名の頁が本体)/ ""(表に無い)。
+    キー = 元ページのファイル名。"""
+    global _TITLE_RULINGS
+    if _TITLE_RULINGS is None:
+        _TITLE_RULINGS = {}
+        p = ROOT / "data" / "seeds" / "title-word-rulings.tsv"
+        if p.exists():
+            rows = p.read_text(encoding="utf-8").splitlines()
+            head = rows[0].split("\t")
+            a, b = head.index("src"), head.index("ruling")
+            for ln in rows[1:]:
+                c = ln.split("\t")
+                if len(c) > b and c[a] and not c[a].startswith("-"):
+                    _TITLE_RULINGS[c[a]] = c[b]
+    return _TITLE_RULINGS.get(str(stem or ""), "")
+
+
+def title_word_drop(stem, title, sub="") -> str:
+    """題(と種2の副題)の言葉で外す理由を返す("" = 外さない)。 判定表 → 強い言葉 → 副題の言葉 の順。"""
+    r = title_ruling(stem)
+    if r == "載せる":
+        return ""
+    if r in ("外したまま", "予約側"):
+        return "判定表 " + r
+    title = str(title or "")
+    for pat in DROP_TITLE_PREFIX_PATTERNS:
+        if title.startswith(pat):
+            return "頭の言葉 " + pat
+    t2 = _NOT_ARTBOOK_RE.sub("", title)
+    for pat in DROP_TITLE_CONTAINS_PATTERNS:
+        if pat in t2:
+            return "関連書 " + pat
+    for pat in DROP_SUBTITLE_PATTERNS:
+        if pat in str(sub or ""):
+            return "抜粋本 sub " + pat
+    return ""
 
 # ★本番前sanitize(2026-06-04): 不可視PUA文字(❤/é等が私用領域に化けた物)を title/kana/subtitle から除去。
 _PUA_RE = re.compile(r"[-�]")
@@ -4727,15 +4779,11 @@ def main():
             continue                       # 会社/編集部著者の編集部編纂物(アンソロ/ガイド) = 非漫画
         title = src["title"]
         qid = src.get("wikidata_qid")
-        # 漫画以外 (= テレビアニメ版 / 映画 / 劇場版 等) は MANGAL 対象外
-        if any(title.startswith(pat) for pat in DROP_TITLE_PREFIX_PATTERNS):
+        # 漫画以外(アニメの絵を並べた本・ガイドブック・アンソロジー・画集 等)は対象外。 判定表が先(title_word_drop)
+        _twd = title_word_drop(ypath.stem, title)
+        if _twd:
             stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}")
-            continue
-        # 関連書 (= ガイドブック / 設定資料集 / アンソロジー / 攻略本 等) は対象外
-        if any(pat in title for pat in DROP_TITLE_CONTAINS_PATTERNS):
-            stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}  (= 関連書)")
+            dropped_non_manga.append(f"{ypath.name}  title={title}  (= {_twd})")
             continue
         series = find_series(con, slug, title, qid, _skey_override(slug, src.get("_skey")))
         if not series:
@@ -4763,11 +4811,12 @@ def main():
             stats["dropped_art_book"] += 1
             dropped_non_manga.append(f"{ypath.name}  title={title}  (= 画集→art-books.v2)")
             continue
-        # 種2 subtitle に隠れた 抜粋本 (= title が本編名 + sub=「○○傑作集」 等) を drop
+        # 種2 subtitle に隠れた 抜粋本 (= title が本編名 + sub=「○○傑作集」 等) を drop(判定表が先)
         sub = series.get("subtitle") or ""
-        if any(pat in sub for pat in DROP_SUBTITLE_PATTERNS):
+        _twd = title_word_drop(ypath.stem, title, sub)
+        if _twd:
             stats["dropped_non_manga"] += 1
-            dropped_non_manga.append(f"{ypath.name}  title={title}  sub={sub}  (= 抜粋本 sub)")
+            dropped_non_manga.append(f"{ypath.name}  title={title}  sub={sub}  (= {_twd})")
             continue
         # step A: spinoff 判定 (= 親があれば 子 = spinoff)
         is_spinoff = series["id"] in parent_map

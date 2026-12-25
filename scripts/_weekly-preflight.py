@@ -264,7 +264,7 @@ def main():
             if len(_p) >= 3 and _p[2] == "301":
                 _rd[_p[0]] = _p[1]
         _shape = ([k for k in _al if _rd.get(f"/manga/{k}") != f"/manga/{_resolve(k)}"]
-                  + [k for k in _rd if not k.startswith("/manga/")])
+                  + [k for k in _rd if not k.startswith(("/manga/", "/art-books/"))])   # /art-books/ = 画集の棚から漫画へ移した頁
         if _dead or _clash or _self or _shape:
             _how = ""
             if _dead:
