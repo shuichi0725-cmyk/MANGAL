@@ -30,4 +30,4 @@ metadata:
 - [使い方ページ/guide=写真はUI変更で古くなる](usage_guide_page.md)
 - [ホームの「今日の一冊」3枠はまとめない(意図した配置)](feedback_home_daily_picks_stay_separate.md)
 - [⏳羅針盤の見直し12/25(方位盤と針・束・8冊題名つき・入口3か所・exp/siteに実装済み・⏳確認待ち)](compass_redesign_proposal_2026_12_25.md)
-- [⏳ホーム以外の全ページの見直し案12/25(作者の年表・話の中身の検索・あのころの本棚・新刊1日ずつ・メニュー・コーナー/相談11〜20)](other_pages_redesign_proposal_2026_12_25.md)
+- [⏳ホーム以外の全ページの見直し12/25(作者の年表・話の中身の検索・あのころの本棚・新刊1日ずつ・メニュー・使い方・コーナー15種/全部A採用・exp/siteに実装・確認待ち)](other_pages_redesign_proposal_2026_12_25.md)
