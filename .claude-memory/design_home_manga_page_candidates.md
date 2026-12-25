@@ -1,6 +1,6 @@
 ---
 name: design-home-manga-page-candidates
-description: ⏳ホームのデザイン(まだ相談前)と、Amazon/Kindleを押してもらう仕組み・規約の線引き。漫画ページ=「1+17」の見直し案は 2026-12-26 の週次で本番公開済
+description: ホームの見直しは別の記憶 home-redesign-proposal-2026-12-26 へ。ここは漫画ページの経緯と、Amazon/Kindleを押してもらう仕組み・規約の線引き。漫画ページ=「1+17」の見直し案は 2026-12-26 の週次で本番公開済
 metadata:
   type: project
 ---
