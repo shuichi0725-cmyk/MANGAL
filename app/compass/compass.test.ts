@@ -32,6 +32,7 @@ import {
   type Item,
 } from "./compass";
 import { pickTone, toneOrder, toneQ, TONES } from "./tones";
+import { softTitle } from "./words";
 
 function book(slug: string, o: Partial<MangaListItem> = {}): MangaListItem {
   return {
@@ -384,6 +385,18 @@ describe("ジャンルを組み替える", () => {
     expect(regenreDoor(g, c, { drop: [], add: [] })).toBeNull();
     expect(regenreDoor(g, c, { drop: ["action", "adventure", "historical"], add: [] })).toBeNull();
     expect(regenreDoor(g, c, { drop: ["historical"], add: [] }, new Set(["r1"]))).toBeNull();
+  });
+});
+
+describe("表紙の下の題名の折り返し", () => {
+  const cut = (t: string) => softTitle(t).split("\u200b");
+  it("漢字とカタカナの間・英字をつなぐ記号の後で折り返せる。 字は変えない", () => {
+    expect(cut("HUNTER×HUNTER")).toEqual(["HUNTER×", "HUNTER"]);
+    expect(cut("少女ファイト")).toEqual(["少女", "ファイト"]);
+    expect(cut("LOVE★STAGE!!")).toEqual(["LOVE★", "STAGE!!"]);
+    expect(cut("鋼の錬金術師")).toEqual(["鋼の錬金術師"]);
+    expect(cut("妹☆が作る")).toEqual(["妹☆が作る"]);
+    expect(cut("A×B").join("")).toBe("A×B");
   });
 });
 

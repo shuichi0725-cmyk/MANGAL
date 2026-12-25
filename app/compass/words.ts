@@ -90,7 +90,7 @@ export function inCommon(a: MangaListItem, b: MangaListItem, n: Names): string[]
   ].slice(0, 6);
 }
 
-/** 表紙の下の題名: 漢字とカタカナの間で折り返せるようにする(見えない区切り) */
-export const softTitle = (t: string): string => t.replace(/([一-龥々])(?=[ァ-ヴ])/g, "$1\u200b");
+/** 表紙の下の題名: 漢字とカタカナの間・英字をつなぐ記号の後(HUNTER×HUNTER)で折り返せるようにする(見えない区切り) */
+export const softTitle = (t: string): string => t.replace(/[一-龥々](?=[ァ-ヴ])|[×☆★♡♥♪†∞&＆+＋=＝](?=[A-Za-z0-9])/g, "$&\u200b");
 /** 紹介文: 行の頭に「―」「…」が来ないようにする(見えない糊) */
 export const softCatch = (t: string): string => t.replace(/([―—…]+)/g, "\u2060$1");
