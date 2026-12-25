@@ -1250,11 +1250,6 @@ dedup:
   title: 北斗の拳 イチゴ味
   isbns: 0
   note: series-merge由来の重複ページ(別題別slug)を是正。2026-06-30 巻抜けper-case merge後dedup
-- drop: home-sugihara-2010
-  canonical: home-nakamura-2022
-  title: Home
-  isbns: 2
-  note: ISBNダブリ一括dedup(集合完全一致+同題)・著者表記違いは作画交代断片(2026-07-07)
 - drop: honnyara-gokko-kariage-kun
   canonical: honnyaragokko-kariage-kun
   title: ほんにゃらゴッコ かりあげクン
