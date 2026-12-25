@@ -504,9 +504,9 @@ corrections:
     cover_url: null
     price: null
 - special_isbn: '9784048994859'
-  normal_isbn: '9784048995092'
-  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5092/9784048995092_1_3.jpg?_ex=200x200
-  normal_date: 2022-02
+  normal_isbn: '9784048994842'
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4842/9784048994842_1_6.jpg?_ex=300x300
+  normal_date: '2021-06-08'
   variant:
     label: 特装版
     isbn13: '9784048994859'
@@ -519,7 +519,7 @@ corrections:
   variant:
     label: 特装版
     isbn13: '9784048995108'
-    cover_url: null
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5108/9784048995108_1_5.jpg?_ex=200x200
     price: 4000
 - special_isbn: '9784049007572'
   normal_isbn: '9784047135895'
@@ -3870,6 +3870,7 @@ corrections:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0636/06364753.jpg?_ex=200x200
     price: null
 - special_isbn: '9784063647600'
+  also: true
   normal_isbn: '9784063841343'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1343/9784063841343.jpg?_ex=200x200
   normal_date: null
@@ -3897,13 +3898,14 @@ corrections:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8027/9784063648027.jpg?_ex=200x200
     price: null
 - special_isbn: '9784063648232'
+  also: true
   normal_isbn: '9784063642513'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2513/9784063642513.jpg?_ex=200x200
   normal_date: 2010-03
   variant:
     label: 限定版
     isbn13: '9784063648232'
-    cover_url: null
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8232/9784063648232.jpg?_ex=200x200
     price: null
 - special_isbn: '9784063648362'
   normal_isbn: '9784063759440'
@@ -4788,22 +4790,23 @@ corrections:
     cover_url: null
     price: null
 - special_isbn: '9784091590695'
+  also: true
   normal_isbn: '9784091514790'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4790/9784091514790_1_4.jpg?_ex=200x200
   normal_date: 2009-12
   variant:
-    label: 特製ぬいぐるみ付き限定版A
+    label: 限定版A(ぬいぐるみ付き)
     isbn13: '9784091590695'
-    cover_url: null
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0915/09159069.jpg?_ex=200x200
     price: null
 - special_isbn: '9784091590701'
   normal_isbn: '9784091514790'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4790/9784091514790_1_4.jpg?_ex=200x200
   normal_date: 2009-12
   variant:
-    label: 特製ぬいぐるみ付き限定版B
+    label: 限定版B(ボールチェーンマスコット付き)
     isbn13: '9784091590701'
-    cover_url: null
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0915/09159070.jpg?_ex=200x200
     price: null
 - special_isbn: '9784091590718'
   normal_isbn: '9784091221353'
@@ -6489,9 +6492,9 @@ corrections:
     cover_url: null
     price: null
 - special_isbn: '9784344819399'
-  normal_isbn: '9784344832947'
-  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2947/9784344832947.jpg?_ex=200x200
-  normal_date: 2014-12
+  normal_isbn: '9784344819382'
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9382/9784344819382.jpg?_ex=300x300
+  normal_date: '2010-05-19'
   variant:
     label: 特装版
     isbn13: '9784344819399'

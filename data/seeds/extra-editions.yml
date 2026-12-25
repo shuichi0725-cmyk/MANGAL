@@ -4059,3 +4059,84 @@ extra:
       number: 5
       release_date: '2020-04-01'
     note: '2026-12-26: 発売元が徳間書店からコアミックスに変わった時に、1〜5巻を新しい番号で出し直した本(楽天 2020-04-01)。6巻からは初めからコアミックスの番号'
+  moyashimon:
+  - imprint: KCデラックス
+    label: 新装版
+    publisher: 講談社
+    type: shinsoban
+    volumes:
+    - isbn13: '9784065411230'
+      number: 1
+      release_date: '2025-10-23'
+    - isbn13: '9784065411216'
+      number: 2
+      release_date: '2025-10-23'
+    - isbn13: '9784065413210'
+      number: 3
+      release_date: '2025-11-21'
+    - isbn13: '9784065413203'
+      number: 4
+      release_date: '2025-11-21'
+    - isbn13: '9784065416488'
+      number: 5
+      release_date: '2025-12-23'
+    - isbn13: '9784065416501'
+      number: 6
+      release_date: '2025-12-23'
+    - isbn13: '9784065420126'
+      number: 7
+      release_date: '2026-01-22'
+    - isbn13: '9784065420133'
+      number: 8
+      release_date: '2026-01-22'
+    - isbn13: '9784065423547'
+      number: 9
+      release_date: '2026-02-19'
+    - isbn13: '9784065423714'
+      number: 10
+      release_date: '2026-02-19'
+    - isbn13: '9784065427460'
+      number: 11
+      release_date: '2026-03-23'
+    - isbn13: '9784065427477'
+      number: 12
+      release_date: '2026-03-23'
+    - isbn13: '9784065430712'
+      number: 13
+      release_date: '2026-04-23'
+    note: '2026-12-26: 楽天で全13巻を確認(紹介文=全13巻刊行・中身は当時と同じ・表紙は描きおろし)。11巻だけが通常版の所に入っていたのを版として並べた'
+  hetaria:
+  - imprint: バーズコミックス
+    label: 合本版(Axis Powers Speciale)
+    publisher: 幻冬舎コミックス
+    type: other
+    volumes:
+    - isbn13: '9784344832091'
+      number: 1
+      release_date: '2014-08-23'
+    - isbn13: '9784344832381'
+      number: 2
+      release_date: '2014-10-24'
+    - isbn13: '9784344832947'
+      number: 3
+      release_date: '2014-12-24'
+    note: '2026-12-26: 元の2冊を1冊にした本(楽天の紹介文=1巻は1・2巻、2巻は3・4巻、3巻は5・6巻)。3巻だけが通常版の所に入っていたのを版として並べた'
+  roodosutou-senki-farisu-no-seijo:
+  - imprint: ドラゴンコミックス
+    label: ドラゴンコミックス(1994)
+    publisher: 角川書店
+    type: standard
+    volumes:
+    - isbn13: '9784049260380'
+      number: 1
+      release_date: '1994-05'
+    note: '2026-12-26: 最初の1巻(山田章博・水野良)。12/23 に『ディードリット物語』の頁から外した時に行き場がなくなっていた'
+  - imprint: 単行本コミックス
+    label: 完全版(2015)
+    publisher: KADOKAWA
+    type: kanzenban
+    volumes:
+    - isbn13: '9784041028063'
+      number: 1
+      release_date: '2015-06-10'
+    note: '2026-12-26: 上下巻と別冊イラスト集の函入り(楽天の紹介文)。元の書誌に在るのに、1巻と同じ番号のため出ていなかった'
