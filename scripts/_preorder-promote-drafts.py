@@ -54,6 +54,9 @@ if os.path.exists(_dp):
             if r.get("isbn13"):
                 deny[str(r["isbn13"])] = str(r.get("reason", ""))[:60]
 
+pub_names = {k: (v or {}).get("name") or k for k, v in
+             (yaml.safe_load(open(os.path.join(ROOT, "data", "publishers.yml"), encoding="utf-8")) or {}).items()}
+
 done = skip = 0
 promoted = []
 for slug in sorted(targets):
@@ -74,7 +77,11 @@ for slug in sorted(targets):
     d["_note_origin"] = f"{origin} promoted={__import__('datetime').date.today().isoformat()} kana={kstat.get(slug,'?')}"
     body = yaml.dump(d, allow_unicode=True, sort_keys=False, width=200)
     open(os.path.join(PP, f"{slug}.yml"), "w", encoding="utf-8").write(body)
-    open(dst_v2, "w", encoding="utf-8").write(body)
+    # ★版の出版社はページにそのまま出る = 内部の印(kodansha 等)のまま写さず、社の名前にする(2026-12-25・
+    #   反映を通るまで「出版社: hakusensha」と出ていた。実測256頁)。種(preorder-pages)は印のまま=promote が引く。
+    for _e in d.get("editions") or []:
+        _e["publisher"] = pub_names.get(_e.get("publisher"), _e.get("publisher"))
+    open(dst_v2, "w", encoding="utf-8").write(yaml.dump(d, allow_unicode=True, sort_keys=False, width=200))
     promoted.append(slug)
     done += 1
 json.dump(promoted, open(os.path.join(ROOT, ".cache", "preorders", "last-promoted.json"), "w"))

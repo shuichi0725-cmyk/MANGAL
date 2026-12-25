@@ -32,6 +32,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genre_rules import derive as _derive_genres  # 派生ジャンル規則(正本=scripts/_genre_rules.py)
 import _other_names  # 他言語名(other_names)の組み立て(正本=scripts/_other_names.py)
+import _pub_role  # 出版社 = 売る会社(発売元)でなく出した会社(発行元)(正本=scripts/_pub_role.py)
 
 # 高速 YAML loader (= libyaml の CSafeLoader、 なければ pure-python に fallback)。
 # series-supplement-v2.yml (= 92万行) を pure-python で読むと数分かかるため。
@@ -1392,6 +1393,24 @@ BRAND_TO_MAGAZINE = {
 }
 
 
+# ★レーベル名だけで連載誌を言ってよい時期(2026-12-25 ユーザ「根拠の無い物は空欄に」)。
+#   レーベルは何誌もの単行本を受け持つ: 強い根拠の在る頁で上の表を測ると、当たりは ビッグコミックス17%・
+#   角川コミックス・エース21%・マーガレットコミックス39%・ジャンプコミックス56% = 4,089頁が根拠なしで誌名を出していた。
+#   → 9割以上当たっていた(10件以上)誌×時期だけ推定を残し、ほかは強い根拠に同じ誌が在る時だけ使う。数字 = 合った頁/根拠の在る頁。
+_BRAND_MAG_RELIABLE = {
+    "weekly-young-sunday": [(0, 9999)],                               # 122/123
+    "morning": [(0, 2009)],                                           # 213/223(2010年代 57%・2020年代 42%)
+    "afternoon": [(0, 2009)],                                         # 134/139(2010年代 58%)
+    "weekly-young-magazine": [(0, 1999)],                             # 25/25
+    "weekly-young-jump": [(1990, 1999)],                              # 37/39
+    "weekly-shonen-sunday": [(0, 1979), (2000, 2009), (2020, 9999)],  # 12/12・116/122・51/52(80〜90年代 75%・2010年代 73%)
+    "champion": [(0, 1979)],                                          # 25/27
+    "ribon": [(0, 1989), (2020, 9999)],                               # 72/75・32/34
+    "ciao": [(2010, 2019)],                                           # 95/103
+    "gangan": [(0, 1999), (2010, 9999)],                              # 48/49・86/86
+}
+
+
 def _normalize_brand_for_mag(brand: str) -> str:
     """brand を BRAND_TO_MAGAZINE key 形式に正規化 (= 中黒/空白 strip)。"""
     if not brand:
@@ -1399,14 +1418,21 @@ def _normalize_brand_for_mag(brand: str) -> str:
     return brand.replace("・", "").replace("　", "").replace(" ", "").strip()
 
 
-def infer_magazine_from_brand(editions: list[dict], valid_mags: set) -> str | None:
-    """editions の 主 brand から magazine 推定。"""
+def infer_magazine_from_brand(editions: list[dict], valid_mags: set, ev=()) -> str | None:
+    """editions の 主 brand から magazine 推定。 ev = その頁の強い根拠に在る誌。
+    推定した誌が ev に在るか、頁の始まりの年が _BRAND_MAG_RELIABLE に入る時だけ返す(ほかは空欄)。"""
     for ed in editions:
         norm = _normalize_brand_for_mag(ed.get("imprint") or "")
         if norm in BRAND_TO_MAGAZINE:
             mag = BRAND_TO_MAGAZINE[norm]
             if not valid_mags or mag in valid_mags:
-                return mag
+                if mag in ev:
+                    return mag
+                ys = [int(str(v["release_date"])[:4]) for e in editions for v in (e.get("volumes") or [])
+                      if str(v.get("release_date") or "")[:4].isdigit()]
+                if ys and any(a <= min(ys) <= b for a, b in _BRAND_MAG_RELIABLE.get(mag, ())):
+                    return mag
+                return None
     return None
 DROP_IMPRINT_PATTERNS = ["My first big", "コンビニ", "増刊", "同人", "ジャンプremix", "フィルムコミック",
                          "カッパ・ノベル", "カッパノベル", "カッパ・ホーム", "カッパホーム",
@@ -2247,8 +2273,21 @@ def _load_pub_resolver() -> None:
         if _want and _want in _cands and _ISBN2PUB.get(k) != _want:
             _ISBN2PUB[k] = _want
             _fixed += 1
+    # ★売る会社(発売元)の名前 → 出した会社(発行元)(2026-12-25 ユーザ裁定・テレクラの秘密型):
+    #   加工前の書誌は ["[発売]星雲社", "アルファポリス"] と印で書き分けている。記号では決められない組
+    #   (アルファポリスは自分の番号を持たず星雲社の番号で出す 等)が先頭採用で「星雲社」になっていた
+    #   = 載っている巻の 11,526冊。同じグループ(幻冬舎/幻冬舎コミックス 等)は今の名前のまま。
+    #   決まり = data/seeds/publisher-seller-rulings.yml。(発売)・●・読みがなの社名もここで整える。
+    _role_n = 0
+    for k, p in _ISBN2PUB.items():
+        q = _pub_role.resolve(k, p)
+        if q != p:
+            _ISBN2PUB[k] = q
+            _role_n += 1
+    for _pf, p in _table.items():
+        _table[_pf] = _pub_role.spell(_pub_role.display(p))
     _PREFIX_PUB, _PREFIX_RATIO = _table, _ratio
-    print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,})", file=sys.stderr)
+    print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,}) / 発売元→発行元・書き方 {_role_n:,} 件", file=sys.stderr)
 
 
 _PUB_DISPLAY: dict | None = None
@@ -2284,6 +2323,50 @@ def edition_pub_name(ed: dict) -> str | None:
         if nm:
             c[nm] += 1
     return c.most_common(1)[0][0] if c else None
+
+
+def _seller_to_publisher(o: dict) -> bool:
+    """種に書かれた社名(edition-canonical / edition-overrides / 付加版)にも同じ決まりを当てる最終pass。
+    これらの版は clean_edition を通らない・ISBNから引き直さないので、昔の「発売元」の名前が残る(2026-12-25)。
+    版の社名は巻ごとに引いた名前の多数決、巻に付いた社名は1冊ずつ。戻り値 = 変えたか。"""
+    from collections import Counter
+    _load_pub_resolver()
+    changed = False
+    for e in o.get("editions") or []:
+        for x in [e] + (e.get("versions") or []):
+            base = x.get("publisher")
+            vols = x.get("volumes") or []
+            if not base and x is e:                          # 社名の無い版 = 元の書誌に在る本だけ入れる(番号からの推測はしない)
+                if any(_ISBN2PUB.get(_to_isbn13(str(v.get("isbn13") or ""))) for v in vols):
+                    x["publisher"] = base = edition_pub_name(x)
+                    changed = True
+            if base and re.fullmatch(r"[a-z0-9-]+", base):   # 種に内部の印(kadokawa 等)で書かれた版 = そのままページに出る
+                q = edition_pub_name(x) or _pub_display_name(base) or base
+                if q != base:
+                    x["publisher"] = base = q
+                    changed = True
+            if base:
+                c = Counter(_pub_role.resolve(v.get("isbn13"), base) for v in vols if v.get("isbn13"))
+                q = c.most_common(1)[0][0] if c else _pub_role.spell(_pub_role.display(base))
+                if q and q != base:
+                    x["publisher"] = q
+                    changed = True
+            for v in vols:
+                if v.get("publisher"):
+                    q = _pub_role.resolve(v.get("isbn13"), v["publisher"])
+                    if q == x.get("publisher"):
+                        del v["publisher"]          # 版と同じになった巻は印を外す(版と違う巻だけに付ける決まり)
+                        changed = True
+                    elif q != v["publisher"]:
+                        v["publisher"] = q
+                        changed = True
+                elif base and _pub_role.roles().get(str(v.get("isbn13") or "")):
+                    # 種で並べた版は _mark_volume_publishers を通らない = 版の多数決と違う社の巻に、ここで印を付ける
+                    q = _pub_role.resolve(v["isbn13"], base)
+                    if q != x.get("publisher"):
+                        v["publisher"] = q
+                        changed = True
+    return changed
 
 
 def pub_key_of(name: str | None) -> str | None:
@@ -3188,6 +3271,7 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
                     reopen = False
     if o.get("status") == "ongoing":
         o["year_ended"] = None
+    _seller_to_publisher(o)         # ★種に書かれた「売る会社」の名前 → 出した会社(2026-12-25)
     # ★代表 = 頁に出ている全部の版で最多巻の社(付加版・全集タブも数える= 文書どおりの規則)。
     #   ★同数の時は今の代表を残す(版の並び順で入れ替わらない)。同数で今の代表が外れた時は頁で先に並ぶ版の社。
     from collections import Counter as _C3
@@ -4213,18 +4297,18 @@ def build_yml(
     #   元から表示に使われず下の旧yml→レーベル推定へ落ちていた = 裁定の対象外(推定も止めない)。
     #   これを外していなかったため BLUE DRAGON ラルΩグラド(強い根拠=ジャンプ)等が空欄に化けた。
     _s3_mag_dropped = False
+    _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
     if (seed3 or {}).get("magazine") and mag_cand == seed3.get("magazine") \
             and (not valid_mags or mag_cand in valid_mags):
-        _ev = _MAG_STRONG.get(o["slug"]) or _MAG_STRONG.get(_slug_override(o["slug"])) or set()
         if mag_cand not in _ev:
             mag_cand = src_yml.get("magazine")
             _s3_mag_dropped = True
     if mag_cand and valid_mags and mag_cand not in valid_mags:
         old_mag = src_yml.get("magazine")
         mag_cand = old_mag if old_mag and old_mag in valid_mags else None
-    # brand → magazine 推定 (= 種3 fill 漏れ 補完)
+    # brand → magazine 推定 (= 種3 fill 漏れ 補完)。★当たりを確かめた誌×時期か、強い根拠に同じ誌が在る時だけ(2026-12-25)
     if not mag_cand and not _s3_mag_dropped:
-        mag_cand = infer_magazine_from_brand(editions, valid_mags)
+        mag_cand = infer_magazine_from_brand(editions, valid_mags, _ev)
     # ★magazine-corrections(2026-08-07): 外部権威で確認した誤記を最優先で上書き(種3不変)
     _mc = _MAG_CORR.get(o["slug"])
     if _mc and _mc.get("magazine"):
@@ -5615,6 +5699,13 @@ def main():
                             if _dd:
                                 _v["description"] = _dd
                                 _touched = True
+            if _seller_to_publisher(_pd):   # ★本流と同じ(予約頁の種に書いた「売る会社」の名前 → 出した会社)
+                _touched = True
+                # 頁の社(種のキー)も版の社に合わせる = 版が出した会社に変わったのに頁だけ売る会社のまま、にしない
+                _pks = [k for k in (pub_key_of(_e.get("publisher")) for _e in _pd.get("editions") or []) if k]
+                if _pks and _pd.get("publisher") not in _pks:
+                    _pd["publisher"] = _pks[0]
+                    _pd["publishers"] = sorted(set(_pks))
             # ★発売日が動いたら頁の出版年レンジも追随させる(2026-09-04)。
             #   予約頁は種2を通らない=年を再計算する経路が無く、日付だけ override で直すと
             #   「出版年 2026〜2026」なのに巻は 2027 発売、という食い違いが残る。
