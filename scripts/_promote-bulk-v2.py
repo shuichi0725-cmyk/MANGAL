@@ -243,6 +243,19 @@ def _org_authors_to_original(y):
 
 
 _SPECIAL_BY_NORMAL = None
+# ★同じ巻に特装版が2種類在る(2026-12-26 しゅごキャラ!11: 「同番号の取り合い」(12-19)が先に特装版を1つ並べると、
+#   下の _sbn の pass が「もう在る」と見て、種に在る限定版を足さず、頁から消えた)。 種に also: true を書いた行だけ、消さずに足す。
+#   ★全部を自動で足さないのは、種の側に別の巻・別作品を指す行が在り得るため(citrus 6 → citrus + 6 等を同日に是正)。
+_SPECIAL_ALSO = None
+def _special_also():
+    global _SPECIAL_ALSO
+    if _SPECIAL_ALSO is None:
+        _SPECIAL_ALSO = {}
+        for c in _special_fix_map().values():
+            if c.get("also") and c.get("variant"):
+                _SPECIAL_ALSO.setdefault(str(c.get("normal_isbn") or ""), []).append(c)
+    return _SPECIAL_ALSO
+
 def _special_by_normal():
     global _SPECIAL_BY_NORMAL
     if _SPECIAL_BY_NORMAL is None:
@@ -5289,6 +5302,11 @@ def main():
                 if _c and _c.get("variant") and (_ce.get("type") == "standard" or _c.get("any_edition_type")):
                     _var = _c["variant"]
                     _v["variants"] = [{k: _var.get(k) for k in ("label", "isbn13", "cover_url", "price")}]
+        for _v in [x for _ce in (new_yml.get("editions") or []) for x in (_ce.get("volumes") or [])]:
+                for _c in _special_also().get(str(_v.get("isbn13") or ""), []):   # 上の「もう在る」巻にも、種が also の分は足す
+                    _var = _c["variant"]
+                    if all(str(x.get("isbn13")) != str(_var.get("isbn13")) for x in (_v.get("variants") or [])):
+                        _v["variants"] = (_v.get("variants") or []) + [{k: _var.get(k) for k in ("label", "isbn13", "cover_url", "price")}]
         # ★volume-exclude 再適用(2026-07-26): 上の特装版是正は special_isbn を normal_isbn に**置換**するため、
         #   先に除外したISBNが**ここで復活し得る**(僕のヒーローアカデミア14で実害: 除外しても消えなかった)。
         #   除外は「この頁に出すな」の最終意思なので、置換系passの後でもう一度効かせる。
