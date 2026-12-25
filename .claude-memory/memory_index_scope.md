@@ -26,4 +26,4 @@ metadata:
 - [NDL漫画判定=NDC726.1](ndl_manga_filter_ndc726.md)
 - [★仏BD翻訳は載せない](scope_bd_translation_not_listed.md)
 - [★非掲載はnon-manga-drop.ymlへ(tsvは未結線)](amecomi_drop_tsv_not_wired.md)
-- [⏳題の言葉の規則で本当の漫画が外れている(の秘密/の謎/大百科…327件+漫画集40件・キテレツ大百科ほか・Go待ち)](title_word_rule_false_drops_2026_12_25.md)
+- [⏳題の言葉の規則で外れていた漫画(12/25 判定表 title-word-rulings.tsv・表の返事待ち)](title_word_rule_false_drops_2026_12_25.md)
