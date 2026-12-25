@@ -35,6 +35,7 @@
 - [★報告は日本語で](feedback_report_in_japanese.md)
 - [★保留は調べ切ってから聞く](feedback_research_holds_before_asking.md)
 - [★日次=ドラフト廃止・途中報告なし・結果から](feedback_daily_distill_no_drafts_quiet.md)
+- [★途中経過の報告は最終報告以外なくす(12/26)](feedback_no_interim_reports.md)
 - [★全件ものは流し切ってから見直す](feedback_run_to_end_then_review.md)
 - [★NDLは手元の全件データを先に](feedback_ndl_local_dump_first.md)
 - [★頁の統合・分割は1件ずつ確かめ表で案→Go](feedback_confirm_merges_per_group.md)
