@@ -8,7 +8,7 @@
 
 構造: { collections: [ {key,name,publisher,years,total,linked,complete,axis,covers[3],
         works:[{name, vols:[{n,t,i,d,c,s,nm}]}] | sets:[{name,isbn,date,cover,lineup}] } ] }
-再実行=全再生成(冪等)。マニフェスト更新後にこれを再実行して commit。
+再実行=全再生成(冪等)。週次の手順1(step zenshuu-view)が毎回回す(2026-12-25〜)。マニフェスト更新後は手で回して commit。
 ★各巻の行き先(作品頁)は、毎回「今のISBN索引」で引き直す(2026-12-25)。マニフェストの prod_slug は7月に固めた物で、
   その後の統合・改名・非掲載化が入らず、行き先の無いリンク(ninjahattori-kun / yorinuki-sazae-san)が出ていた。
 """
@@ -49,12 +49,35 @@ AUTHOR = {
 }
 
 
-def _link_by_title(works, author):
+# ★題で探す時の作者名(1つの全集に複数の名義が在る物だけ。無い物は AUTHOR)。
+#   藤子不二雄ランドは2人の合同の全集で、頁の作者名は 藤子不二雄/藤子・F・不二雄/藤子不二雄Ⓐ に分かれる。
+TITLE_AUTHORS = {
+    "fujiko-f": {"藤子・F・不二雄", "藤子不二雄", "藤子不二雄F"},
+    "fujiko-land": {"藤子不二雄", "藤子・F・不二雄", "藤子不二雄Ⓐ", "藤子不二雄F"},
+}
+# ★題がサイトの題と違うが同じ作品の巻(1件ずつ確かめた物だけ・2026-12-25)。キー = ISBN か 作品グループ名
+PIN = {
+    "9784091434487": "seijin-dobinson-hyouryuuki",    # ドビンソン漂流記 = サイトの題は『星人ドビンソン漂流記』(藤子不二雄ランド版の題)
+    "9784124101980": "daichouhen-doraemon",            # のび太の魔界大冒険 = 大長編ドラえもんの5冊目
+    "大長編ドラえもん : 映画原作": "daichouhen-doraemon",
+    "9784091879011": "kamui-den",                      # カムイ伝全集 第1部の15巻セット
+    "9784022571007": "sazae-san",                      # 長谷川町子全集30『サザエさん 別冊』
+    "9784022571021": "sazae-san-tabiaruki",            # 同32『サザエさんうちあけ話 ; サザエさん旅あるき』の合本(うちあけ話の頁は無い)
+}
+# ★全集の巻ではない本(題が似ていて紛れた物)
+NOT_IN = {
+    "tsuge": {"9784480818652"},                        # 『つげ義春が語る マンガと貧乏』(2024年の別の本。画面の年が 1993〜2024 になっていた)
+}
+
+
+def _link_by_title(works, names, key):
     """★結線fallback(2026-07-21): manifestの結線はISBN一致のみ(_zenshuu-manifest.py)で、
     本番頁が標準版(秋田書店等)しか持たない作品は全集ISBNで引けず未結線だった
     (ブラック・ジャック/どろろ/アドルフに告ぐ等158巻=実は全部本番に存在=ユーザ指摘で発覚)。
     作品グループ名×著者の正規化完全一致・一意の時だけ本番slugへ結線する。
-    少女クラブ版/小学一年生版など題が完全一致しない別版は結線しない(正確性優先)。"""
+    少女クラブ版/小学一年生版など題が完全一致しない別版は結線しない(正確性優先)。
+    ★2026-12-25: 手塚の2つだけでなく全部の全集に掛ける。サザエさん23冊・藤子不二雄ランドのドラえもん45冊など
+      92冊が「作品のページはありません」と出ていた(頁は在る)。"""
     from _idx_authors import au_names
     d = json.load(io.open(os.path.join(ROOT, "data", "manga-list-index.json"), encoding="utf-8"))
     fi = d["f"]; si = fi.index("slug"); ti = fi.index("title"); ai = fi.index("authors")
@@ -64,20 +87,38 @@ def _link_by_title(works, author):
 
     m = {}
     for r in d["d"]:
-        if author in au_names(r[ai]):
+        if names & set(au_names(r[ai])):
             k = _n(r[ti])
             m[k] = None if k in m else r[si]  # 同題複数頁は結線しない(一意のみ)
     hit = 0
     for ws in works:
-        slug = m.get(_n(ws["name"]))
+        k = _n(ws["name"])
+        slug = m.get(k)
         if not slug:
+            if k in m and any(not v.get("s") for v in ws["vols"]):
+                print(f"  {key}: 同じ題の頁が複数=結べない → {ws['name']}", file=sys.stderr)
             continue
         for v in ws["vols"]:
             if not v.get("s"):
                 v["s"] = slug
                 hit += 1
-    print(f"  tezuka title-fallback結線: +{hit}巻", file=sys.stderr)
+    if hit:
+        print(f"  {key}: 題と作者で結んだ巻 +{hit}", file=sys.stderr)
     return works
+
+
+def _link_rest(works, live):
+    """残りの巻: ①確かめ済みの表(PIN) ②同じ題のまとまりの行き先が1頁だけ ③全集まるごとの行き先が1頁だけ、の順に結ぶ。"""
+    for ws in works:
+        for v in ws["vols"]:
+            v["s"] = v.get("s") or live.page(PIN.get(v.get("i") or "") or PIN.get(ws["name"]))
+    whole = {v["s"] for ws in works for v in ws["vols"] if v["s"]}
+    for ws in works:
+        own = {v["s"] for v in ws["vols"] if v["s"]}
+        to = own if len(own) == 1 and not ws["name"].startswith("その他") else whole
+        if len(to) == 1:
+            for v in ws["vols"]:
+                v["s"] = v["s"] or next(iter(to))
 
 
 class Live:
@@ -183,6 +224,9 @@ def vol_sort_key(o):
 
 
 def main():
+    if not os.path.isdir(Z):  # 材料(マニフェスト)はこの PC の .cache だけに在る = 別PCでは前の一覧のままにして週次を止めない
+        print(f"★材料が無い({Z}) = 作り直さず前の一覧のまま")
+        return
     covers = load_covers()
     live = Live()
     cols = []
@@ -218,6 +262,7 @@ def main():
         mf = [o for o in mf if not o.get("isbn13") or str(o["isbn13"]).startswith("9784")]
         if len(mf) < _n:
             print(f"  {key}: 日本の本でない {_n - len(mf)} 行を除外", file=sys.stderr)
+        mf = [o for o in mf if o.get("isbn13") not in NOT_IN.get(key, ())]
         if key == "tezuka":
             # ★全集400巻純化(2026-07-21 ユーザ指摘「手塚は400冊では?」):
             #   manifestには別版・関連本・NDL別レコードが混ざり478行あった。
@@ -274,8 +319,10 @@ def main():
                 **({"nm": True} if o.get("nonmanga") else {}),
             })
         works = [{"name": w, "vols": groups[w]} for w in order]
+        names = TITLE_AUTHORS.get(key) or ({AUTHOR[key]} if AUTHOR.get(key) else set())
+        if names:
+            works = _link_by_title(works, names, key)
         if key in ("tezuka", "tezuka-bunko"):
-            works = _link_by_title(works, "手塚治虫")
             # ★巻番号ピン結線(2026-07-21): 題が本編と別表記の版は fallback で結線されないため明示。
             #   少女クラブ版(85/86=リボンの騎士・200=火の鳥)/小学一年生版(310=ユニコ)は
             #   同一作品の初出誌版=主頁へ(別頁を立てるほどの巻数でない・ユーザ400冊完備裁定)。
@@ -293,6 +340,11 @@ def main():
                 for v in ws["vols"]:
                     if not v.get("s") and v.get("n") in _pin:
                         v["s"] = live.page(_pin[v["n"]])
+        _link_rest(works, live)
+        # 残り = サイトに頁の無い作品。新しい頁を足したら次の実行で自動でつながる
+        no = [f"{ws['name']}({sum(1 for v in ws['vols'] if not v['s'])})" for ws in works if any(not v["s"] for v in ws["vols"])]
+        if no:
+            print(f"  {key}: 頁の無い作品 {len(no)} → {'・'.join(no)}", file=sys.stderr)
         linked = sum(1 for ws in works for v in ws["vols"] if v["s"])
         n_isbn = sum(len(ws["vols"]) for ws in works)
         complete = (key in ("mizuki", "kamuiden", "tsuge", "tsuge-taizen", "hasegawa")) or linked >= total

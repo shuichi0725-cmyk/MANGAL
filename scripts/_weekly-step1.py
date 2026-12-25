@@ -107,6 +107,10 @@ STEPS = [
     #   + data/seeds/color-editions.yml + unmatched TSV。★頁のカラー版帯(ColorEditionNote)はマウント除去のまま=頁表示は増えない。
     ("color-editions",    ["_color-editions-build.py"],
      "カラー版一覧/ホームのコーナー(アイドル⑪の収集を本番頁と照合 ~数秒・★索引から導出=list-indexの後)"),
+    # ★2026-12-25: 旧 = 手で回した時だけ(7月から未実行)。その間の統合・改名・新しい頁が届かず、行き先の無いリンク4冊と、
+    #   頁が在るのに「作品のページはありません」と出る巻が114冊あった。索引と ISBN索引(古ければ自動で作り直す)から引き直す。
+    ("zenshuu-view",      ["_gen-zenshuu-data.py"],
+     "全集10種の一覧の行き先(~1分・外部へは出ない。★索引から導出=list-indexの後)"),
 ]
 
 # ★BookLive停止札(2026-08-31): 規制中はBookLive宛stepを自動skipして週次を完走させる。
