@@ -49,12 +49,12 @@ export default function YearStage({ y, now, bars, data, count }: { y: number; no
           </p>
         </header>
         <section className="se yt">
-          <Hist bars={bars} y={v} set={setV} end={end} label="見る年(離すと、その年の頁へ移ります)" />
+          <Hist bars={bars} y={v} set={setV} end={end} label="見る年(離すと、その年のページへ移ります)" />
           <div className="ch w">
             {prev && <Link href={`/year/${prev[0]}`}>← {prev[0]}年</Link>}
             {next && <Link href={`/year/${next[0]}`}>{next[0]}年 →</Link>}
           </div>
-          <p className="note">棒を動かして離しても、その年の頁へ移ります。</p>
+          <p className="note">棒を動かして離しても、その年のページへ移ります。</p>
         </section>
       </div>
       {long.length > 2 && (
@@ -110,8 +110,8 @@ export function YearPicker({ bars, now, children }: { bars: Bars; now: number; c
       <header className="ph">{children}</header>
       <section className="se t">
         <div className="now"><b>{y}<i>年</i></b><span>1巻が出た漫画<br /><strong>{(bars.find((b) => b[0] === y)?.[1] ?? 0).toLocaleString()}作</strong></span></div>
-        <Hist bars={bars} y={y} set={setV} end={end} label="見る年(離すと、その年の頁へ移ります)" />
-        <p className="note">棒を動かして離すと、その年の頁へ移ります。</p>
+        <Hist bars={bars} y={y} set={setV} end={end} label="見る年(離すと、その年のページへ移ります)" />
+        <p className="note">棒を動かして離すと、その年のページへ移ります。</p>
       </section>
     </div>
   );

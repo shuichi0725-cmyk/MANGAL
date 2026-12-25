@@ -137,7 +137,7 @@ export default function KanaView({ kind, at, page, pages, live, table, deep, key
         ) : (
           <h2>{KANA_GYO.find((g) => g.key === at)?.label}の{what} <small>{pages > 1 ? `${pages}ページのうち${page}ページめ` : `${keys.length.toLocaleString()}${unit}`}</small></h2>
         )}
-        {before && part(-1, "前の頁に、同じ音の続きがあります")}
+        {before && part(-1, "前のページに、同じ音の続きがあります")}
         {groups.map(({ h, list }) => (
           <div key={h || "-"}>
             {!(p && h === two) && <h3 className="dc">{headText(h)} <small>{((h.length > 1 || at === "other" ? find(h)?.[1] : 0) || list.length).toLocaleString()}{unit}</small></h3>}

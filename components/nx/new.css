@@ -1,0 +1,98 @@
+/* 新刊の頁(components/nx/NewDays.tsx・NewPage.tsx)。 名前の頭は n- */
+.nx .n-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nx .n-h .shr { flex: none; }
+.nx .n-h .shr > div { left: auto; right: 0; }
+.nx .n-no { margin: 12px 16px 0; padding: 9px 13px; border: 1px solid var(--lime); border-radius: 5px; font-size: 14px; line-height: 1.6; }
+.nx .n-no a { font-weight: 700; color: var(--lime); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 日の帯 = 棒が発売の冊数 */
+.nx .se.n-top { padding-top: 10px; }
+.nx .n-st { display: flex; align-items: flex-end; gap: 7px; }
+.nx .n-dy { position: relative; flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 3px 16px; }
+.nx .n-dy::-webkit-scrollbar { display: none; }
+.nx .n-dy span { flex: 1 0 47px; display: flex; }
+.nx .n-dy .mo { flex-basis: 79px; }
+.nx .n-dy .mo::before { content: attr(data-m); flex: none; width: 32px; align-self: flex-end; padding-bottom: 39px; font-size: 13px; font-weight: 900; color: var(--lime); }
+.nx .n-dy button { flex: 1; min-width: 0; min-height: 106px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 0 5px; border-radius: 4px; line-height: 1.25; background: linear-gradient(#0000 34px, #ffffff12 34px); }
+.nx .n-dy i { display: flex; align-items: flex-end; width: 100%; height: 34px; margin-bottom: 5px; }
+.nx .n-dy i::before { content: ""; width: 100%; height: var(--h, 0); background: #ffffff59; }
+.nx .n-dy b { font-size: 19px; font-weight: 900; }
+.nx .n-dy small { font-size: 12px; color: var(--mut); }
+.nx .n-dy em { min-height: 15px; font-size: 12px; font-weight: 700; }
+.nx .n-dy .su b { color: #ff8f8f; }
+.nx .n-dy .sa b { color: #8fbcff; }
+.nx .n-dy button:disabled { opacity: .5; cursor: default; }
+.nx .n-box:not([data-wait]) .n-dy [aria-pressed="true"] { background: linear-gradient(#0000 34px, var(--ink) 34px); }
+.nx .n-box:not([data-wait]) .n-dy [aria-pressed="true"] :is(b, em) { color: #141414; }
+.nx .n-box:not([data-wait]) .n-dy [aria-pressed="true"] small { color: #333; }
+.nx .n-box:not([data-wait]) .n-dy [aria-pressed="true"] i::before { background: var(--lime); }
+.nx .n-st > button { flex: none; width: 34px; height: 67px; margin-bottom: 3px; border: 1px solid #ffffff59; border-radius: 4px; font-size: 20px; text-align: center; }
+/* 見せる日が決まるまで、違う日の本を見せない */
+.nx .n-box[data-wait] :is(.n-day, .n-top .ch) { visibility: hidden; }
+
+/* 日の見出し = 下へ動かしても上に残る(前の日・次の日がいつでも押せる) */
+.nx .n-dh { position: sticky; top: var(--chrome-h); z-index: 5; display: flex; align-items: center; gap: 6px; margin: 0 -16px; padding: 7px 16px; background: var(--bg); border-bottom: 1px solid var(--ln); }
+.nx .n-dh h2 { flex: 1; min-width: 0; font-size: 19px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+.nx .n-dh h2 small { margin-left: 9px; font-size: 13px; font-weight: 400; color: var(--mut); }
+.nx .n-dh button { position: relative; flex: none; min-height: 34px; padding: 0 9px 1px; border: 1px solid #ffffff66; border-radius: 4px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.nx .n-dh button::after { content: ""; position: absolute; inset: -6px 0; }
+.nx .n-dh button:disabled { opacity: .4; cursor: default; }
+.nx .n-day .dc { margin-top: 16px; }
+.nx .n-day .n-r { margin-top: 32px; flex-wrap: wrap; }
+.nx .n-r .seg { margin-left: auto; align-self: center; }
+.nx .n-w { padding: 60px 0 220px; text-align: center; font-size: 14.5px; }
+.nx .n-day > .le { padding: 22px 0; }
+
+/* くわしい行 */
+.nx .n-sr { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 14px; padding: 12px 0 14px; border-bottom: 1px solid var(--ln); }
+.nx .n-sr .cv { width: 105px; height: 150px; aspect-ratio: auto; box-shadow: 0 4px 8px -3px #000c; }
+.nx .n-sr > div { min-width: 0; display: flex; flex-direction: column; }
+.nx .n-sr > div > a { flex: 1; }
+.nx .n-t { font-size: 16.5px; font-weight: 900; line-height: 1.45; }
+.nx .n-sr em { display: inline-block; margin: 3px 0; padding: 1px 7px 2px; background: var(--lime); color: #141600; font-size: 12px; font-weight: 900; line-height: 1.4; }
+.nx .n-sr em.one { background: none; color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); }
+.nx .n-sr small { display: block; font-size: 13px; line-height: 1.55; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx .n-sr .b2 { margin-top: 8px; max-width: 250px; }
+.nx .n-g { --c: 3; }
+.nx .n-g .nw:not([data-n])::before { display: none; }
+
+/* 前の日・次の日 */
+.nx .n-pv { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 26px; }
+.nx .n-pv > :is(a, button) { display: block; min-height: 58px; padding: 9px 13px; border: 1px solid #ffffff66; border-radius: 5px; font-size: 15px; font-weight: 900; line-height: 1.4; }
+.nx .n-pv > :last-child { text-align: right; }
+.nx .n-pv small { display: block; font-size: 12.5px; font-weight: 400; color: var(--mut); }
+
+/* 文字の一覧 */
+.nx .n-tx { margin-top: 10px; border-top: 1px solid var(--ln); }
+.nx .n-tx details { border-bottom: 1px solid var(--ln); }
+.nx .n-tx summary { display: flex; align-items: center; gap: 10px; min-height: 46px; cursor: pointer; list-style: none; font-size: 15px; }
+.nx .n-tx summary::-webkit-details-marker { display: none; }
+.nx .n-tx summary small { font-size: 13px; color: var(--mut); }
+.nx .n-tx summary i { margin: 0 5px 4px auto; width: 9px; height: 9px; border: solid var(--mut); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nx .n-tx [open] summary i { transform: translateY(4px) rotate(225deg); }
+.nx .n-tx ul { padding: 0 0 14px; }
+.nx .n-tx li { padding: 5px 0; font-size: 14px; line-height: 1.5; }
+.nx .n-tx li :is(a, span) { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.nx .n-tx li small { display: block; font-size: 12.5px; color: var(--mut); }
+.nx .n-ab p { margin-top: 8px; font-size: 14px; line-height: 1.8; }
+.nx .n-ab a { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 759.98px) { .nx :is(.n-a > :nth-child(n + 5), .n-b > :nth-child(n + 13)) { display: none; } }
+@media (hover: hover) {
+  .nx .n-dy button:not(:disabled, [aria-pressed="true"]):hover { background: linear-gradient(#0000 34px, #ffffff2e 34px); }
+  .nx .n-sr > a:hover .cv { transform: translateY(-3px); }
+  .nx .n-sr .cv { transition: transform .16s; }
+  .nx :is(.n-tx li a, .n-pv a, .n-pv button):hover { color: var(--lime); }
+}
+@media (min-width: 760px) {
+  .nx .n-dy { margin: 0; padding: 3px 0; }
+  .nx .n-dh { margin: 0; padding: 8px 0; }
+  .nx .n-dh h2 { font-size: 23px; }
+  .nx .n-dh button { min-height: 36px; padding: 0 13px 1px; font-size: 13.5px; }
+  .nx .n-sr { padding: 14px 0 16px; }
+  .nx .n-g { --c: 6; }
+  .nx .n-tx ul { columns: 2; column-gap: 30px; }
+  .nx .n-tx li { break-inside: avoid; }
+  .nx .n-ab { max-width: 760px; }
+  .nx .n-no { margin: 12px 0 0; }
+}

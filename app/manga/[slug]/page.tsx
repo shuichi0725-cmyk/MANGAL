@@ -403,8 +403,9 @@ export default async function MangaDetailPage({
   const showEn = enTitle && enTitle.toLowerCase() !== manga.title.toLowerCase() ? enTitle : "";
   const titleLen = [...manga.title].length;
 
+  // ★MangaStage(client)へ渡す要素には key を付ける(無いと開発時に毎回 key の警告が出る)
   const head = (
-    <div className="ms-ti">
+    <div key="h" className="ms-ti">
       <div className="ms-tl">
         <ShelveButton
           slug={manga.slug}
@@ -433,7 +434,7 @@ export default async function MangaDetailPage({
   );
 
   const info = (
-    <div>
+    <div key="i">
       <MangaFacts
         year={{
           name: yearStatusLabel(manga),
@@ -569,7 +570,7 @@ export default async function MangaDetailPage({
           ...elemItems.map((name) => ({ name, href: `/browse?theme=${encodeURIComponent(name)}` })),
         ]}
         related={
-          <div>
+          <div key="r">
             {related.length > 0 && <RelatedWorks items={related} magazine={magazine?.name} />}
             <CompassLink slug={manga.slug} title="羅針盤で、この漫画のまわりを見る" note="作者・雑誌・年・ジャンルのつながりから探す" />
           </div>
@@ -581,7 +582,7 @@ export default async function MangaDetailPage({
       >
         {/* この作家の画集 (= 作画家一致のみ。 作品単位でなく作家単位で出す) */}
         {artistArtBooks.length > 0 && (
-          <section className="ms-se">
+          <section key="ab" className="ms-se">
             <h2>この作家の画集</h2>
             <ul className="ms-ab">
               {artistArtBooks.map((ab) => (
@@ -592,7 +593,7 @@ export default async function MangaDetailPage({
             </ul>
           </section>
         )}
-        <p className="ms-end">
+        <p key="e" className="ms-end">
           <Link href="/">ホームへ戻る</Link>
         </p>
       </MangaStage>

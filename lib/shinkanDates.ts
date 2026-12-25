@@ -26,10 +26,6 @@ export function weekdayOf(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return WEEK_JA[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
-export function dateLabel(iso: string, withYear = false): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${withYear ? `${y}年` : ""}${m}月${d}日(${weekdayOf(iso)})`;
-}
 
 /** 今週(月曜〜日曜・JST)の範囲。 */
 export function weekRange(base: Date = jstNow()): { start: string; end: string } {

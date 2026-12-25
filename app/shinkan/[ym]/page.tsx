@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ShinkanAbout from "@/components/ShinkanAbout";
-import ShinkanMonthView from "@/components/ShinkanMonthView";
-import { jstYm, knownSlugs, listShinkanMonths, loadShinkanMonth, monthCount, shinkanJsonLd, sortedDays, ymLabel } from "@/lib/shinkanData";
+import NewPage from "@/components/nx/NewPage";
+import { jstYm, listShinkanMonths, loadShinkanMonth, monthCount, ymLabel } from "@/lib/shinkanData";
 
 /** 月別の新刊発売日ページ(2026-09-01 SEO): /shinkan/2026-09。
  *  public/shinkan/{ym}.json が実在する月だけ生成(dynamicParams=false)。
- *  「漫画 発売日」「コミック 新刊 9月」等の着地先。当月以降は ShinkanLive で鮮度を保つ。 */
+ *  「漫画 発売日」「コミック 新刊 9月」等の着地先。当月以降は見た時にデータの新しさを確かめる(components/nx/NewDays.tsx)。 */
 const SITE = "https://mangal-db.com";
 
 export const dynamicParams = false;
@@ -48,27 +47,5 @@ export default async function ShinkanMonthPage({ params }: { params: Promise<{ y
   const { ym } = await params;
   const d = loadShinkanMonth(ym);
   if (!d) notFound();
-  const months = listShinkanMonths();
-  const i = months.indexOf(ym);
-  const rows = sortedDays(d).map((day) => ({ date: `${ym}-${day.padStart(2, "0")}`, items: d.days[day] }));
-  const known = knownSlugs();
-  const jsonLd = shinkanJsonLd(pageTitle(ym, monthCount(d)), canonicalFor(ym), rows, known);
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ShinkanMonthView
-        ym={ym}
-        data={d}
-        months={months}
-        known={known}
-        heading={`${ymLabel(ym)}の漫画・コミック新刊 発売日一覧`}
-        lead="発売日ごとに全冊掲載。書影・題名はAmazon(予約・購入)、「詳細」は作品ページへ。"
-        pageUrl={`${SITE}/shinkan/${ym}`}
-        live={ym >= jstYm(0)}
-        prev={i > 0 ? months[i - 1] : null}
-        next={i >= 0 && i < months.length - 1 ? months[i + 1] : null}
-      />
-      <ShinkanAbout />
-    </>
-  );
+  return <NewPage kind="month" ym={ym} title={`${ymLabel(ym)}の漫画・コミック新刊 発売日一覧`} list={`${ymLabel(ym)}の新刊 題名の一覧`} url={canonicalFor(ym)} name={pageTitle(ym, monthCount(d))} />;
 }
