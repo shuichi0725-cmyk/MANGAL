@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allAuthorKeys, getAuthor, type AuthorWork } from "@/lib/authors";
-import CoverImage from "@/components/CoverImage";
-import BuyButtons, { BuyPrNote } from "@/components/BuyButtons";
+import AuthorStage, { type Pick } from "@/components/nx/AuthorStage";
+import { Amb, Buy3, Cv, Row } from "@/components/nx/parts";
+import CompassLink from "@/components/CompassLink";
+import { allAuthorKeys, allWorks, authorLinks, getAuthor, type AuthorLink, type AuthorWork } from "@/lib/authors";
+import { liteOf, meta, PR_NOTE } from "@/lib/lite";
+import { loadMangaListIndex } from "@/lib/loadData";
+import { nearWorks } from "@/lib/nearWorks";
+import { timeline } from "@/lib/timeline";
 
-/** 著者静的ページ(2026-08-10 preview試作)。
- *  「著者名 作品一覧」検索の受け皿+内部リンクハブ(/browse?author= クエリの静的置換)。 */
+/** 著者静的ページ(2026-08-10 preview試作 → 2026-12-25 見直し案 11A で作り直し)。
+ *  「著者名 作品一覧」検索の受け皿+内部リンクハブ(/browse?author= クエリの静的置換)。
+ *  2作以上 = 作品を年の軸に並べた年表(components/nx/AuthorStage.tsx)/ 1作だけ = その1作を主役にして、近い漫画へつなぐ。
+ *  ★題・説明・canonical・JSON-LD は旧と同じ。 全作品へのリンクは、はじめから HTML に入れておく。 */
 
 const SITE = "https://mangal-db.com";
 
@@ -31,8 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   const { key } = await params;
   const a = getAuthor(key);
   if (!a) return {};
-  const n = a.works.length + a.originals.length;
-  const rep = [...a.works, ...a.originals].slice(0, 3).map((w) => w.title).join("、");
+  const n = allWorks(a).length;
+  const rep = [...a.works, ...a.originals].slice(0, 3).map((w) => w.t).join("、");
   const title = `${a.name}の漫画作品一覧(${n}作品)`;
   return {
     title,
@@ -41,25 +48,34 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   };
 }
 
-function WorkGrid({ works, author }: { works: AuthorWork[]; author: string }) {
+/** 「どれから読むか」の札 */
+function picksOf(ws: AuthorWork[]): { picks: Pick[]; start: number } {
+  const v = (i: number) => ws[i].v ?? 0;
+  const all = ws.map((_, i) => i);
+  const dated = all.filter((i) => ws[i].y);
+  const long = all.reduce((a, b) => (v(b) > v(a) ? b : a));
+  const anime = all.filter((i) => ws[i].n);
+  const one = all.filter((i) => ws[i].v === 1 && ws[i].p);
+  const last = dated.length ? dated.reduce((a, b) => (ws[b].y! >= ws[a].y! ? b : a)) : -1;
+  const picks: Pick[] = [];
+  if (dated.length) picks.push({ k: "first", label: "最初の作品", big: `${ws[dated[0]].y}年`, w: [dated[0]] });
+  if (v(long) > 1) picks.push({ k: "long", label: "最長の作品", big: `${v(long)}巻`, w: [long] });
+  if (last >= 0 && ws[last].y !== ws[dated[0]].y) picks.push({ k: "new", label: "最新の作品", big: `${ws[last].y}年`, w: [last] });
+  if (anime.length) picks.push({ k: "anime", label: "アニメ化", big: `${anime.length}作`, w: anime });
+  if (one.length) picks.push({ k: "one", label: "1冊だけ", big: `${one.length}作`, w: one });
+  return { picks, start: v(long) > 1 ? long : Math.max(0, last) };
+}
+
+/** 作者の札(代表の1作の表紙つき) */
+function People({ list }: { list: AuthorLink[] }) {
   return (
-    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-      {works.map((w) => (
-        <div key={`${w.slug}-${w.role}`} className="flex flex-col">
-        <Link href={`/manga/${w.slug}`} className="group block">
-          <div className="relative overflow-hidden rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-2)]" style={{ aspectRatio: "2 / 3" }}>
-            {w.cover ? (
-              <CoverImage src={w.cover} alt={w.title} sizes="140px" />
-            ) : (
-              <span className="flex h-full w-full items-center justify-center p-1 text-center text-[10px] text-ink/50">{w.title}</span>
-            )}
-          </div>
-          <div className="mt-1 line-clamp-2 text-[11.5px] font-semibold leading-tight group-hover:text-[var(--color-accent)]">{w.title}</div>
-          {w.year && <div className="text-[10px] text-ink/45">{w.year}年</div>}
+    <div className="rl">
+      {list.map((p) => (
+        <Link key={p.key} href={`/author/${p.key}`} className="rc">
+          <Cv c={p.w?.c} t={p.w?.t ?? p.name} s={p.w?.s} />
+          <b>{p.name}</b>
+          <small>{p.n}作{p.w ? `・${p.w.t.slice(0, 14)}` : ""}</small>
         </Link>
-        {/* ★Kindle・Amazon(2026-11-09 見本 v1 案A)。 検索語 = 題名+この頁の著者名 */}
-        <BuyButtons variant="tile" title={w.title} author={author} />
-        </div>
       ))}
     </div>
   );
@@ -69,7 +85,6 @@ export default async function AuthorPage({ params }: { params: Promise<{ key: st
   const { key } = await params;
   const a = getAuthor(key);
   if (!a) notFound();
-  const n = a.works.length + a.originals.length;
   const isOrg = ORG_RE.test(a.name);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -87,32 +102,85 @@ export default async function AuthorPage({ params }: { params: Promise<{ key: st
       { "@type": "ListItem", position: 3, name: a.name, item: `${SITE}/author/${key}` },
     ],
   };
+  const ws = allWorks(a);
+  const n = ws.length;
+  const { co, near } = authorLinks(a);
+  const one = ws.length === 1 ? ws[0] : null;
+  const row = one ? loadMangaListIndex().find((m) => m.slug === one.s) : undefined;
+  const close = row ? nearWorks(row, 5) : [];
+  const { picks, start } = picksOf(ws);
+  const mags = [...ws.reduce((m, w) => (w.m ? m.set(w.m, (m.get(w.m) ?? 0) + 1) : m), new Map<string, number>())].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([m]) => m);
+  const must = picks.filter((p) => p.k === "first" || p.k === "long" || p.k === "new").map((p) => p.w[0]);
+  const kana = a.kana ?? "";
+  const originalOnly = a.works.length === 0;
   return (
-    <div>
-      <div className="mx-auto max-w-4xl px-4 py-8 lg:max-w-none">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-        <nav className="text-[11px] text-ink/45">
-          <Link href="/" className="hover:text-ink">ホーム</Link> › <Link href="/authors" className="hover:text-ink">著者一覧</Link> › {a.name}
-        </nav>
-        <h1 className="mt-2 text-2xl font-extrabold">{a.name}</h1>
-        {a.kana && <p className="text-[12px] text-ink/50">{a.kana}</p>}
-        <p className="mt-1 text-[13px] text-ink/70">漫画作品 {n}作</p>
-
-        {a.works.length > 0 && (
-          <section className="mt-6">
-            <h2 className="mb-3 text-[15px] font-bold">作品({a.works.length})</h2>
-            <WorkGrid works={a.works} author={a.name} />
-          </section>
-        )}
-        {a.originals.length > 0 && (
-          <section className="mt-8">
-            <h2 className="mb-3 text-[15px] font-bold">原作を担当した作品({a.originals.length})</h2>
-            <WorkGrid works={a.originals} author={a.name} />
-          </section>
-        )}
-        <BuyPrNote className="mt-8" />
-      </div>
+    <div className={one ? "nx au1" : "nx au"}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {one ? (
+        <div className="top">
+          <Amb c={one.c} />
+          <header className="ph">
+            <h1 className={a.name.length > 11 ? "m" : undefined}>{a.name}</h1>
+            <p className="yo">{kana}{originalOnly && <i>原作を担当</i>}</p>
+          </header>
+          <div className={one.t.length > 26 ? "on1 lg1" : "on1"}>
+            <Cv c={one.c} t={one.t} s={one.s} big />
+            <div>
+              <h2 className={one.t.length > 14 ? "m" : undefined}><Link href={`/manga/${one.s}`}>{one.t}</Link></h2>
+              <p className="yo">{meta(one)}</p>
+              <Buy3 w={one} author={a.name} />
+            </div>
+            {one.p && <p>{one.p}</p>}
+          </div>
+        </div>
+      ) : (
+        <AuthorStage
+          name={a.name}
+          sub={[kana, originalOnly ? `原作を担当した漫画 ${n}作` : `漫画 ${n}作`].filter(Boolean).join("　")}
+          works={ws}
+          tl={timeline(ws, must, new Date().getFullYear())}
+          mags={mags}
+          picks={picks}
+          start={start}
+          note={!originalOnly && a.originals.length ? `うち原作 ${a.originals.length}作` : undefined}
+        />
+      )}
+      {one && close.length > 0 && (
+        <section className="se">
+          <h2>「{one.t}」に近い漫画</h2>
+          <p className="note">同じジャンルと要素が、多く重なる順です。</p>
+          <div className="ls">
+            {close.map(({ m, why }) => {
+              const w = liteOf(m, { by: true });
+              return <Row key={w.s} w={w} sub={[w.a, meta(w, false)].filter(Boolean).join("・")} why={`${why.join("・")} が同じ`} />;
+            })}
+          </div>
+        </section>
+      )}
+      {one ? (
+        <CompassLink slug={one.s} title={`「${one.t}」から、次の一冊へ`} note="共通点を針が指します。押すと広がります" />
+      ) : (
+        ws[start] && <CompassLink slug={ws[start].s} title={`${a.name}の漫画から、次の一冊へ`} note="同じ要素・同じ頃・同じ雑誌を、たどっていけます" />
+      )}
+      {co.length > 0 && (
+        <section className="se">
+          <h2>いっしょに作った人</h2>
+          <div className="tx" style={{ "--t": "#f2c14e" } as React.CSSProperties}>
+            {co.map((p) => <Link key={p.key} href={`/author/${p.key}`}>{p.name}{p.n > 1 ? ` ${p.n}作` : ""}</Link>)}
+          </div>
+        </section>
+      )}
+      {near.length > 0 && (
+        <section className="se">
+          <h2>{one?.m ? `${one.m}の作者` : "同じ頃、同じ雑誌にいた作者"}</h2>
+          <People list={near} />
+        </section>
+      )}
+      <p className="prn">{PR_NOTE}</p>
+      <nav className="bc" aria-label="パンくず">
+        <Link href="/">ホーム</Link> › <Link href="/authors">著者一覧</Link> › {a.name}
+      </nav>
     </div>
   );
 }

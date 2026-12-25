@@ -1,5 +1,8 @@
-import { loadAllManga } from "./loadData";
-import type { Manga } from "./schema";
+import { hasRakutenPaper } from "./amazon";
+import { liteOf, type Lite } from "./lite";
+import { loadAllManga, loadMangaListIndex, loadMasters } from "./loadData";
+import { kanaToRomaji } from "./romaji";
+import type { Manga, MangaListItem } from "./schema";
 import { splitAuthors, type AuthorsPages } from "./authorsIndex";
 
 /** 著者静的ページ用マップ(2026-08-10 preview試作)。
@@ -7,13 +10,8 @@ import { splitAuthors, type AuthorsPages } from "./authorsIndex";
  *  key = 著者romaji(kana由来ヘボン連結形)をslug化。衝突は五十音順で -2 連番。
  *  romaji無し著者(ヨミ未解決372人層)は試作では対象外(チップ未差替なのでリンク切れは生じない)。 */
 
-export type AuthorWork = {
-  slug: string;
-  title: string;
-  year: number | null;
-  cover: string | null;
-  role: "author" | "original";
-};
+/** o = 原作を担当した作品 */
+export type AuthorWork = Lite & { o?: 1 };
 
 export type AuthorPage = {
   key: string;
@@ -43,18 +41,46 @@ function slugify(romaji: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function coverOf(m: Manga): string | null {
-  for (const e of m.editions) for (const v of e.volumes) if (v.cover_url) return v.cover_url;
-  return null;
+/** 1巻の Kindle の番号と、Amazon に紙の頁が在る ISBN(= 検索でなく商品の頁へ直行できる物だけ)。 */
+function shopOf(m: Manga): Pick<Lite, "k" | "i"> {
+  const vs = m.editions[0]?.volumes ?? [];
+  const v = vs.find((x) => x.number === 1) ?? vs[0];
+  if (!v) return {};
+  return {
+    ...(v.kindle_asin ? { k: String(v.kindle_asin) } : {}),
+    ...(v.isbn13 && (v.paper_listed || hasRakutenPaper(v.cover_url)) ? { i: String(v.isbn13) } : {}),
+  };
+}
+
+type Person = { name: string; kana?: string | null; romaji?: string | null };
+type Source = { w: Lite; authors: Person[]; originals: Person[] };
+
+/** 作品と、その作者。 中身(年・巻数・雑誌・紹介文)は一覧索引の値 = 雑誌や検索の頁と同じ数え方。
+ *  ★MANGAL_AUTHORS_FROM_INDEX=1 は実験環境だけ(作品データが抜粋なので、本番の全件の一覧索引から組み立てる)。
+ *    索引にはローマ字が無いので、よみから作る。 */
+function sources(): Source[] {
+  const mags = new Map(loadMasters().magazines.map((x) => [x.key, x.name]));
+  const magOf = (k?: string | null) => (k ? mags.get(k) : null);
+  const list = loadMangaListIndex();
+  if (process.env.MANGAL_AUTHORS_FROM_INDEX === "1") {
+    const roma = (a: { name: string; kana?: string }): Person => ({ ...a, romaji: a.kana ? kanaToRomaji(a.kana) : null });
+    return list.map((m) => ({ w: liteOf(m, { mag: magOf(m.magazine) }), authors: m.authors.map(roma), originals: m.original_authors.map(roma) }));
+  }
+  const at = new Map(list.map((m) => [m.slug, m]));
+  return loadAllManga().manga.map((m) => {
+    const vs = Math.max(0, ...m.editions.map((e) => e.volumes.length));
+    // 索引に無い頁(作りたてなど)は、作品データから同じ形を作る
+    const row = at.get(m.slug) ?? ({ ...m, cover: m.editions.flatMap((e) => e.volumes).find((v) => v.cover_url)?.cover_url ?? null, max_edition_volumes: vs } as unknown as MangaListItem);
+    return { w: { ...liteOf(row, { mag: magOf(row.magazine) }), ...shopOf(m) }, authors: (m.authors ?? []) as Person[], originals: (m.original_authors ?? []) as Person[] };
+  });
 }
 
 export function authorMap(): Map<string, AuthorPage> {
   if (_map) return _map;
-  const { manga } = loadAllManga();
   // 名前→集計(同名は現状1人扱い=データ構造の忠実な反映。NDL典拠分離は将来課題)
   type Acc = { name: string; kana: string | null; romaji: string | null; works: AuthorWork[]; originals: AuthorWork[] };
   const byName = new Map<string, Acc>();
-  const push = (m: Manga, a: { name: string; kana?: string | null; romaji?: string | null }, role: "author" | "original") => {
+  const push = (w: Lite, a: Person, role: "author" | "original") => {
     if (!a.name) return;
     let acc = byName.get(a.name);
     if (!acc) {
@@ -63,12 +89,12 @@ export function authorMap(): Map<string, AuthorPage> {
     }
     if (!acc.kana && a.kana) acc.kana = a.kana;
     if (!acc.romaji && a.romaji) acc.romaji = a.romaji;
-    const w: AuthorWork = { slug: m.slug, title: m.title, year: m.year_started ?? null, cover: coverOf(m), role };
-    (role === "author" ? acc.works : acc.originals).push(w);
+    if (role === "author") acc.works.push(w);
+    else acc.originals.push({ ...w, o: 1 });
   };
-  for (const m of manga) {
-    for (const a of m.authors ?? []) push(m, a as never, "author");
-    for (const a of m.original_authors ?? []) push(m, a as never, "original");
+  for (const m of sources()) {
+    for (const a of m.authors) push(m.w, a, "author");
+    for (const a of m.originals) push(m.w, a, "original");
   }
   // key割当(romaji slug・衝突は五十音順-2)
   const list = [...byName.values()]
@@ -88,7 +114,7 @@ export function authorMap(): Map<string, AuthorPage> {
       key = n === 1 ? base : `${base}-${n}`;
     }
     const sortWorks = (ws: AuthorWork[]) =>
-      ws.sort((p, q) => (p.year ?? 9999) - (q.year ?? 9999) || p.title.localeCompare(q.title, "ja"));
+      ws.sort((p, q) => (p.y ?? 9999) - (q.y ?? 9999) || (q.v ?? 0) - (p.v ?? 0) || p.t.localeCompare(q.t, "ja"));
     _map.set(key, { key, name: a.name, kana: a.kana, works: sortWorks(a.works), originals: sortWorks(a.originals) });
   }
   return _map;
@@ -99,7 +125,90 @@ export function getAuthor(key: string): AuthorPage | null {
 }
 
 export function allAuthorKeys(): string[] {
-  return [...authorMap().keys()];
+  // ★実験環境だけ: 作る頁の数に上限がある(Cloudflare Pages は1回2万ファイルまで)= 作品の多い人と、
+  //   頁のある作品の作者に絞る。 残りは本番の頁へ送る(.github/workflows/deploy-preview.yml)。
+  const cap = Number(process.env.MANGAL_AUTHOR_PAGES) || 0;
+  if (!cap) return [...authorMap().keys()];
+  const near = new Set(loadAllManga().manga.flatMap((m) => [...m.authors, ...m.original_authors].map((a) => a.name)));
+  const n = (a: AuthorPage) => a.works.length + a.originals.length;
+  const list = [...authorMap().values()].sort((a, b) => Number(near.has(b.name)) - Number(near.has(a.name)) || n(b) - n(a));
+  return list.slice(0, cap).map((a) => a.key);
+}
+
+/** 作画と原作を合わせた全作品(年の順。 両方を担当した作品は1つ)。 */
+export function allWorks(a: AuthorPage): AuthorWork[] {
+  const own = new Set(a.works.map((w) => w.s));
+  return [...a.works, ...a.originals.filter((w) => !own.has(w.s))].sort((p, q) => (p.y ?? 9999) - (q.y ?? 9999) || (q.v ?? 0) - (p.v ?? 0));
+}
+
+/** 名義が多すぎる本(アンソロジー・寄稿集)は「いっしょに作った」と数えない(関連作品と同じ線引き)。 */
+const MANY = 5;
+type Credit = { m: MangaListItem; a: number; z: number; names: string[] };
+let _credits: { bySlug: Map<string, Credit>; byMag: Map<string, Credit[]> } | null = null;
+function credits() {
+  if (_credits) return _credits;
+  const now = new Date().getFullYear();
+  const bySlug = new Map<string, Credit>();
+  const byMag = new Map<string, Credit[]>();
+  for (const m of loadMangaListIndex()) {
+    const a = m.year_started || 0;
+    const c: Credit = { m, a, z: m.status === "ongoing" ? now : Math.max(a, m.year_ended ?? 0), names: [...new Set([...m.authors, ...m.original_authors].map((x) => x.name).filter(Boolean))] };
+    bySlug.set(m.slug, c);
+    if (m.magazine && a) {
+      const l = byMag.get(m.magazine);
+      if (l) l.push(c);
+      else byMag.set(m.magazine, [c]);
+    }
+  }
+  return (_credits = { bySlug, byMag });
+}
+
+/** つながりのある作者。 co = いっしょに作った人(作品数の多い順)/ near = 同じ頃に同じ雑誌にいた作者(重なった年数の多い順)。 */
+export type AuthorLink = { key: string; name: string; n: number; /** 代表の1作(いちばん長い) */ w?: Lite };
+export function authorLinks(a: AuthorPage, limit = 10): { co: AuthorLink[]; near: AuthorLink[] } {
+  const { bySlug, byMag } = credits();
+  const mine = allWorks(a).map((w) => bySlug.get(w.s)).filter((c): c is Credit => !!c);
+  const co = new Map<string, number>();
+  for (const c of mine) if (c.names.length < MANY) for (const n of c.names) if (n !== a.name) co.set(n, (co.get(n) ?? 0) + 1);
+  const near = new Map<string, { yr: number; rep: MangaListItem }>();
+  const stay = mine.filter((c) => c.m.magazine && c.a);
+  for (const mag of new Set(stay.map((c) => c.m.magazine!))) {
+    const at = stay.filter((c) => c.m.magazine === mag);
+    for (const c of byMag.get(mag) ?? []) {
+      if (!c.m.cover || c.z - c.a > 60) continue;
+      const yr = at.reduce((s, x) => s + Math.max(0, Math.min(c.z, x.z) - Math.max(c.a, x.a) + 1), 0);
+      if (!yr) continue;
+      for (const { name } of c.m.authors) {
+        if (name === a.name || co.has(name)) continue;
+        const q = near.get(name);
+        if (!q) near.set(name, { yr, rep: c.m });
+        else {
+          q.yr += yr;
+          if ((c.m.max_edition_volumes || 0) > (q.rep.max_edition_volumes || 0)) q.rep = c.m;
+        }
+      }
+    }
+  }
+  const link = (name: string, n?: number, rep?: MangaListItem): AuthorLink | null => {
+    const p = authorMap().get(authorKeyFor(name) ?? "");
+    return p ? { key: p.key, name, n: n ?? allWorks(p).length, ...(rep ? { w: liteOf(rep, { text: false }) } : {}) } : null;
+  };
+  // 原作と作画の2人が同じ代表作で並ばないように、同じ表紙は1度だけ
+  const top = <T>(list: [string, T][], f: (x: [string, T]) => AuthorLink | null, k: number) => {
+    const out: AuthorLink[] = [];
+    const seen = new Set<string>();
+    for (const x of list) {
+      const l = f(x);
+      if (!l || (l.w && seen.has(l.w.s))) continue;
+      if (l.w) seen.add(l.w.s);
+      if (out.push(l) >= k) break;
+    }
+    return out;
+  };
+  return {
+    co: top([...co].sort((x, y) => y[1] - x[1]), ([name, n]) => link(name, n), 12),
+    near: top([...near].sort((x, y) => y[1].yr - x[1].yr), ([name, q]) => link(name, undefined, q.rep), limit),
+  };
 }
 
 let _byName: Map<string, string> | null = null;
@@ -119,7 +228,7 @@ let _pages: AuthorsPages | null = null;
 export function authorsPages(): AuthorsPages {
   if (!_pages) {
     _pages = splitAuthors(
-      [...authorMap().values()].map((a) => ({ key: a.key, name: a.name, kana: a.kana, n: a.works.length + a.originals.length })),
+      [...authorMap().values()].map((a) => ({ key: a.key, name: a.name, kana: a.kana, n: allWorks(a).length })),
     );
   }
   return _pages;

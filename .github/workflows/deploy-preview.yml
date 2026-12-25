@@ -58,7 +58,7 @@ jobs:
         run: |
           git fetch --depth=1 origin claude/manga-database-affiliate-3x0ms
           rm -rf .preview-data
-          git checkout FETCH_HEAD -- .preview-data data/art-books data/tameshiyomi-map.json
+          git checkout FETCH_HEAD -- .preview-data data/art-books data/tameshiyomi-map.json data/publishers.yml data/magazines.yml
           echo "preview data from working branch: $(ls .preview-data/manga | wc -l) pages"
 
       - uses: actions/setup-node@v4
@@ -118,6 +118,29 @@ jobs:
             fi
           done
 
+      # ★実験環境だけ(2026-12-25): 作者の年表・雑誌と年の本棚・検索は「全作品が揃っている」ことが見た目そのもの。
+      #   抜粋のままだと棚がほとんど空で確かめられないので、索引だけ本番の全件に差し替える(作品頁は抜粋のまま)。
+      #   作者の頁は作品の多い順に 2,500人まで(Cloudflare Pages は1回2万ファイルまで)。
+      #   ここに無い頁は、下の「404 → 本番」で本番の同じ頁へ送る。 索引が取れなかった時は抜粋のまま進む。
+      - name: Use production full index (exp/** only)
+        if: startsWith(github.ref_name, 'exp/')
+        run: |
+          set -eu
+          if [ ! -s /tmp/prod-idx/manga-list-index.json ] || [ ! -s /tmp/prod-idx/manga-catch-index.json ] || [ ! -s /tmp/prod-idx/manga-list-head.json ]; then
+            echo "::warning title=exp full index::本番の索引が取れなかったので、抜粋のまま進みます"; exit 0
+          fi
+          curl -fsS --retry 3 -A "Mozilla/5.0" -o /tmp/prod-idx/manga-alt-index.json https://mangal-db.com/manga-alt-index.json || rm -f /tmp/prod-idx/manga-alt-index.json
+          cp data/publishers.yml data/magazines.yml .preview-data/
+          python3 scripts/_exp-full-index.py /tmp/prod-idx .preview-data
+          for f in manga-list-index.json manga-catch-index.json manga-list-head.json manga-alt-index.json manga-list-cols.v1.json manga-catch.v1.json; do
+            cp .preview-data/$f public/$f
+            size=$(stat -c %s public/$f); echo "$f: $size bytes"
+            # 1ファイル 25MiB まで。 行の並びの索引(manga-list-index.json)は古い端末の控えなので、超えたら外す
+            if [ "$size" -gt 26214400 ]; then echo "::warning title=over 25MiB::$f $size bytes"; rm -f public/$f; fi
+          done
+          echo "MANGAL_AUTHORS_FROM_INDEX=1" >> "$GITHUB_ENV"
+          echo "MANGAL_AUTHOR_PAGES=2500" >> "$GITHUB_ENV"
+
       # ★画集 = data/art-books に全件(161)。 .preview-data/art-books は .gitignore で未追跡
       #   (preview サブセットに含めない設計)。 /art-books 一覧を preview で表示するため、
       #   build 前に data/ から hydrate する (= 常に本番データと同期。 CI のみ・commit不要)。
@@ -138,6 +161,19 @@ jobs:
           COUNT=$(ls out/manga/*.html 2>/dev/null | wc -l)
           echo "preview manga pages built: $COUNT"
           ls out/index.html
+
+      # ★実験環境だけ: 抜粋に無い作品・作者の頁を開いたら、本番の同じ頁へ送る(上の「全件の索引」とひと組)。
+      - name: Send missing pages to production (exp/** only)
+        if: startsWith(github.ref_name, 'exp/')
+        run: |
+          python3 - <<'PY'
+          p = "out/404.html"
+          s = open(p, encoding="utf-8").read()
+          js = '<script>if(/^\/(manga|author|authors|titles|magazine|publisher|year|genre)\/./.test(location.pathname))location.replace("https://mangal-db.com"+location.pathname+location.search+location.hash)</script>'
+          assert "</head>" in s, "404.html に </head> が無い"
+          open(p, "w", encoding="utf-8").write(s.replace("</head>", js + "</head>", 1))
+          PY
+          echo "files: $(find out -type f | wc -l)"
 
       # ★previewはnoindex(2026-07-15): 本番(mangal-db.com)と同内容の重複ページとして
       #   Googleに拾われ「重複/非正規」判定の一因になるのを防ぐ。robots.txtのDisallowでなく
