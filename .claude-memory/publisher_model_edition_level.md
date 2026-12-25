@@ -10,7 +10,7 @@ metadata:
 publisher は **版(edition)ごとの事実**として持つ(設計(b)、2026-06確定)。「1作=1社」を強制した旧schema(work.publisher単一必須)が迷走の根源だった。
 
 ## 層
-- **edition.publisher** = その版の**当時の生社名**(例「角川書店」「エンターブレイン」)。事実・不変・タブ表示。由来=**種2 ISBN → metadata101 schema:publisher**(巻ISBN群の最多社名)。
+- **edition.publisher** = その版の**当時の生社名**(例「角川書店」「エンターブレイン」)。事実・不変・タブ表示。由来=**種2 ISBN → metadata101 schema:publisher**(巻ISBN群の最多社名)。 ★2026-12-25〜 発売元と発行元の両方が書いてある本は**発行元(出した会社)** = [[publisher-seller-shown-as-publisher]]。
 - **work.publishers[]** = 全版の**社キー** distinct(フィルタ用、複数社作品を捕捉。例 angel=[shogakukan, schubert-shuppan])。
 - **work.publisher** = 代表=最多巻の版の社キー(ヘッダ表示)。1社も解決できねば`(unknown)`。
 - **種3 は publisher を持たない**(ISBNから再生成可能 → 焼かない原則。[[synopsis_ja_seed]]と対照)。

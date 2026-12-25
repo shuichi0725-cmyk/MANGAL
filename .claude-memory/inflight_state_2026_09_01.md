@@ -330,3 +330,6 @@ IndexNow は 298 URL 受理(削除分の通知)。鍵ファイルも本番に載
 - 止め方 = Worker の BR_KEYS を空にして出し直す(`--remove-all` で R2 から消してもエッジの分は元が変わるまで残る)。 経緯 = [[prefetch_cache_audit_2026_11_16]]
 
 - 2026-11-20 ★Workerログ間引き(wrangler-r2.jsonc observability.head_sampling_rate=0.1)=commit済・次の週次の _deploy-worker.py で本番化。理由=Observability 12/1〜取り込み量課金(50GB/月込)・今サイクル29.2GB(AIクローラ波)。週次skillの Worker deploy 判定に wrangler-r2.jsonc を追加済。
+
+## ⏳2026-12-25 出版社の欄=出した会社・連載誌の推定を絞る・魔神伝説/地獄少女(ユーザー「全部良い」)= 本番データ済み・テスト環境に出した → 次の「週次蒸留して」
+- commit 7355af4375(道具と種)・db8206df1c(6,392頁)・599b74b71f/5206c5a223(6冊の指定)・c28a7c31e6(記録)。出版社ページは7社分が消え7社分が増える(prune で自動)。詳細 [[publisher-seller-shown-as-publisher]] [[magazine_corrections_mechanism]]

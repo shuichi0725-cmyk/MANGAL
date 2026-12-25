@@ -67,7 +67,7 @@
 - [⏳ホームと漫画ページの新デザイン(漫画ページ=「1+17」を実験環境へ→12/25見直し案=作品頁も羅針盤も採用→同日exp/siteに実装・⏳確認待ち→ホーム・Amazon規約の線引き)](design_home_manga_page_candidates.md)
 - [⏳ホーム以外の全ページの見直し12/25(実験環境に実装済み・「今はないそのままでよい」=置いたまま・「テスト環境に移して」待ち)](other_pages_redesign_proposal_2026_12_25.md)
 - [⏳電子書籍ストア一覧](ebook_store_sheet_homework.md)
-- [題の言葉の規則で外れていた漫画=12/25 載せた(新しい128頁・本番は次の週次)・⏳月次の見張り#42の登録は返事待ち](title_word_rule_false_drops_2026_12_25.md)
+- [題の言葉の規則で外れていた漫画=12/25 載せた(新しい128頁・本番は次の週次・月次の見張り#42)](title_word_rule_false_drops_2026_12_25.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/7 中身指紋で付け直す方式・12/12 DATA週で名前の安定を確認・⏳CODE週で効き目確認)](r2_full_put_cause_webpack_runtime.md)
 - [⏳週次の改善12/7(ラッパgit化・記録・現在地・手順1短縮=次の週次で効き目を測る・全量PUTは様子見)](weekly_distill_improvements_2026_12_07.md)
