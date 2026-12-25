@@ -26,6 +26,8 @@ on:
       # ★試し読みマップはビルド時joinの入力(lib/tameshiyomi.ts が data/ から読む)。
       #   ここに無いと map を更新しても preview が建て直らない(2026-09-06)。
       - "data/tameshiyomi-map.json"
+      # ★全集の一覧もビルド時の入力(app/zenshuu が import する)。同じ理由で足す(2026-12-25)。
+      - "data/zenshuu-view.json"
       - ".github/workflows/deploy-preview.yml"
       - "wrangler.jsonc"
       - "worker.js"
