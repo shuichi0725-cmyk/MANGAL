@@ -455,14 +455,6 @@ excludes:
   isbn13: '9784124102024'
   reason: 新編集パーマン11(中公)の混入。真所属=perman-fujiko-1979
   at: '2026-07-10'
-- slug: kyou-kara-city-hunter
-  isbn13: '9784867201138'
-  reason: コアミックス版6,7の混入(2020レーベル移籍後)。真所属=kyou-kara-city-hunter-2021(コアミックス版頁)
-  at: '2026-07-10'
-- slug: kyou-kara-city-hunter
-  isbn13: '9784867201626'
-  reason: コアミックス版6,7の混入(2020レーベル移籍後)。真所属=kyou-kara-city-hunter-2021(コアミックス版頁)
-  at: '2026-07-10'
 - slug: macross-7-trash-2009
   isbn13: '9784047131057'
   reason: 旧版1,7,8の混入(この頁=新装版2009)。旧7,8は種4でmacross-7-trashへ
@@ -3184,3 +3176,51 @@ excludes:
   isbn13: '9784253249553'
   reason: "新装版(2018)=秋田トップコミックスWIDE 662円(コンビニ判・楽天叢書名で確認)。本編ヤングチャンピオンコミックス全19巻は残す。ユーザ裁定 2026-12-21"
   at: '2026-12-21'
+- slug: hokuto-no-ken
+  isbn13: '9784107700964'
+  reason: '新潮社 Bunch world=314円のコンビニ版が、集英社ジャンプ・コミックス(全27巻で完結)の28〜31巻に入っていた。ユーザGO「1直して」'
+  at: '2026-12-26'
+- slug: hokuto-no-ken
+  isbn13: '9784107701008'
+  reason: '新潮社 Bunch world=314円のコンビニ版が、集英社ジャンプ・コミックス(全27巻で完結)の28〜31巻に入っていた。ユーザGO「1直して」'
+  at: '2026-12-26'
+- slug: hokuto-no-ken
+  isbn13: '9784107701114'
+  reason: '新潮社 Bunch world=314円のコンビニ版が、集英社ジャンプ・コミックス(全27巻で完結)の28〜31巻に入っていた。ユーザGO「1直して」'
+  at: '2026-12-26'
+- slug: hokuto-no-ken
+  isbn13: '9784107701152'
+  reason: '新潮社 Bunch world=314円のコンビニ版が、集英社ジャンプ・コミックス(全27巻で完結)の28〜31巻に入っていた。ユーザGO「1直して」'
+  at: '2026-12-26'
+- slug: arion
+  isbn13: '9784764813304'
+  reason: 'ジ・アニメフィルムコミックス=映画の絵を並べた本(掲載の決まり 2026-12-25 で対象外)'
+  at: '2026-12-26'
+- slug: arion
+  isbn13: '9784764813311'
+  reason: 'ジ・アニメフィルムコミックス=映画の絵を並べた本(掲載の決まり 2026-12-25 で対象外)'
+  at: '2026-12-26'
+- slug: chuutoriaru-ga-hajimaru-mae-ni
+  isbn13: '9784049147544'
+  reason: '原作の小説の番号が漫画の巻に入っていた(電撃の新文芸)。漫画の番号に差し替え済み'
+  at: '2026-12-26'
+- slug: tenkuu-no-isekai-bisutoro-ten
+  isbn13: '9784040747477'
+  reason: '原作の小説の番号が漫画の巻に入っていた(カドカワBOOKS)。漫画の番号に差し替え済み'
+  at: '2026-12-26'
+- slug: zennin-no-otsu-san-boukensha-o-intai-shite-kojiin-no-sensei-ni-naru
+  isbn13: '9784803012507'
+  reason: '原作の小説の番号が漫画の巻に入っていた(EARTH STAR NOVEL)。漫画の番号に差し替え済み'
+  at: '2026-12-26'
+- slug: munou-wa-fuyou-to-iware-tokei-tsukai-no-boku-wa-shokunin-guild-kara-oidasareru-mo-dungeon-no-shinbu
+  isbn13: '9784867166130'
+  reason: '原作の小説の番号が漫画の巻に入っていた(GC NOVELS)。漫画の番号に差し替え済み'
+  at: '2026-12-26'
+- slug: bastard
+  isbn13: '9784087030013'
+  reason: '原作の小説の番号が漫画の巻に入っていた(JUMP J BOOKS)。漫画の番号に差し替え済み'
+  at: '2026-12-26'
+- slug: arekusandaa-eiyuu-senki
+  isbn13: '9784758093170'
+  reason: '原作の小説の番号が漫画の巻に入っていた(一迅社ノベルス)。漫画の番号に差し替え済み'
+  at: '2026-12-26'

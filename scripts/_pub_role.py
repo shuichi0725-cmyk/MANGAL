@@ -27,12 +27,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, ".cache", "madb", "metadata101.json")
 OUT = os.path.join(ROOT, ".cache", "madb", "isbn-pub-role.json")
 RULE = os.path.join(ROOT, "data", "seeds", "publisher-seller-rulings.yml")
-VER = 2                                       # 表の作り方を変えたら上げる(= 作り直す)
+VER = 3                                       # 表の作り方を変えたら上げる(= 作り直す)
 
 _SELL = re.compile(r"^\[(?:発売|頒布|販売)[^\]]*\]")
 _MARK = re.compile(r"^\[[^\]]*\]")
 _ISSUE = re.compile(r"^\[(?:発行|出版)[^\]]*\]")
-_TAIL = re.compile(r"\s*[(（\[［【]\s*(?:発売|頒布|販売)[^)）\]］】]{0,2}[)）\]］】]\s*$")
+_TAIL = re.compile(r"\s*[(（\[［【]\s*(?:発売|頒布|販売|発行元|発行所)[^)）\]］】]{0,2}[)）\]］】]\s*$")
+_ISSUE_TAIL = re.compile(r"[(（]\s*発行(?:元|所)\s*[)）]\s*$")     # 「秋水社 (発行元)」= 後ろに印を付ける書き方(2026-12-26)
 
 
 def to13(s):
@@ -75,6 +76,11 @@ def _build():
         names = [json.loads(b'"' + x + b'"') for x in re.findall(rb'"((?:[^"\\]|\\.)*)"', p.group(1))]
         sell = [display(x) for x in names if _SELL.match(x)]
         pub = [display(x) for x in names if not _MARK.match(x) or _ISSUE.match(x)]
+        if not sell and pub:                  # 売る会社に印が無く、出した会社の側に「(発行元)」と書いてある本
+            it = [bool(_ISSUE_TAIL.search(re.sub(r"\s*∥.*$", "", x))) for x in names]
+            if any(it) and not all(it):
+                sell = [display(x) for x, i in zip(names, it) if not i]
+                pub = [display(x) for x, i in zip(names, it) if i]
         if not sell or not pub:
             continue
         k = to13((m.group(1) or m.group(2)).decode("utf-8", "ignore"))

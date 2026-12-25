@@ -2008,6 +2008,7 @@ def get_major_publisher_prefix(con: sqlite3.Connection, series_id: int) -> str |
 # publisher-aliases.yml(別名同一実体 merge、 ISBN帯確認済)。 long尾は key無し=生社名表示のみ。
 _PUBKEY: dict | None = None        # norm社名 → key
 _ISBN2PUB: dict | None = None      # isbn(digits) → 生社名
+_ISBN2MULTI: dict = {}             # isbn(digits) → 元の書誌に並んでいる社名(2社以上の本だけ)
 
 
 def _to_isbn13(s) -> str | None:
@@ -2243,6 +2244,7 @@ def _load_pub_resolver() -> None:
                 _ISBN2PUB[k] = p
                 if len(_cands) > 1:
                     _multi[k] = _cands          # ★複数候補は後で ISBN出版者記号 で選び直す
+                    _ISBN2MULTI[k] = _cands
                 elif _cands and k.startswith("9784"):
                     for _pf in _isbn_prefixes(k):
                         _votes[_pf][_cands[0]] += 1
@@ -2325,6 +2327,24 @@ def edition_pub_name(ed: dict) -> str | None:
     return c.most_common(1)[0][0] if c else None
 
 
+def _record_says(isbn, shown: str) -> str | None:
+    """元の書誌に記録の在る本で、いま出す社名が記録のどの会社とも合わない時、記録の会社名を返す(合う・記録が無い = None)。
+    種に手で書かれた版は、版を足した時の社名(別の版の社・「不明」・今の社名)が残っていた(2026-12-26 ユーザGO「2直して」:
+    ベルサイユのばらのマーガレットコミックスが「中央公論社」ほか102版)。同じ会社の別名・同じグループ・
+    書誌の側の誤記は publisher-seller-rulings.yml で「今のまま」にできる。"""
+    k = _to_isbn13(str(isbn or ""))
+    rec = _ISBN2PUB.get(k) if k else None
+    if not rec or not shown or k in _pub_role.rules()["isbn"]:
+        return None
+    a = _pub_role.spell(_pub_role.display(shown))
+    r = _pub_role.roles().get(k)
+    for x in [rec] + (_ISBN2MULTI.get(k) or []) + ((r[0] + r[1]) if r else []):
+        b = _pub_role.spell(_pub_role.display(x))
+        if _pub_role.norm(a) == _pub_role.norm(b) or _pub_role.keep(a, b) or _pub_role.keep(b, a):
+            return None
+    return _pub_role.resolve(k, rec)         # 記録が売る会社の名前なら、出した会社に読み替える
+
+
 def _seller_to_publisher(o: dict) -> bool:
     """種に書かれた社名(edition-canonical / edition-overrides / 付加版)にも同じ決まりを当てる最終pass。
     これらの版は clean_edition を通らない・ISBNから引き直さないので、昔の「発売元」の名前が残る(2026-12-25)。
@@ -2345,15 +2365,30 @@ def _seller_to_publisher(o: dict) -> bool:
                 if q != base:
                     x["publisher"] = base = q
                     changed = True
+            denied = False                                   # 元の書誌が「この社ではない」と言う巻が在る
             if base:
-                c = Counter(_pub_role.resolve(v.get("isbn13"), base) for v in vols if v.get("isbn13"))
+                votes, sure = [], []
+                for v in vols:
+                    if not v.get("isbn13"):
+                        continue
+                    r = _record_says(v["isbn13"], base)
+                    denied = denied or bool(r)
+                    q = r or _pub_role.resolve(v["isbn13"], base)
+                    votes.append(q)
+                    if _ISBN2PUB.get(_to_isbn13(str(v["isbn13"]))) or str(v["isbn13"]) in _pub_role.rules()["isbn"]:
+                        sure.append(q)
+                if denied and base not in sure:              # 今の社名を裏づける巻が1冊も無い = 記録の無い巻は票に数えない
+                    votes = sure
+                c = Counter(votes)
                 q = c.most_common(1)[0][0] if c else _pub_role.spell(_pub_role.display(base))
+                if denied and c.get(base) == c[q]:
+                    q = base                                 # 同数なら今の社名
                 if q and q != base:
                     x["publisher"] = q
                     changed = True
             for v in vols:
                 if v.get("publisher"):
-                    q = _pub_role.resolve(v.get("isbn13"), v["publisher"])
+                    q = _record_says(v.get("isbn13"), v["publisher"]) or _pub_role.resolve(v.get("isbn13"), v["publisher"])
                     if q == x.get("publisher"):
                         del v["publisher"]          # 版と同じになった巻は印を外す(版と違う巻だけに付ける決まり)
                         changed = True
@@ -2361,10 +2396,12 @@ def _seller_to_publisher(o: dict) -> bool:
                         v["publisher"] = q
                         changed = True
                 elif base and (_pub_role.roles().get(str(v.get("isbn13") or ""))
-                               or str(v.get("isbn13") or "") in _pub_role.rules()["isbn"]):
+                               or str(v.get("isbn13") or "") in _pub_role.rules()["isbn"]
+                               or (denied and _ISBN2PUB.get(_to_isbn13(str(v.get("isbn13") or ""))))):
                     # 種で並べた版は _mark_volume_publishers を通らない = 版の多数決と違う社の巻に、ここで印を付ける
-                    q = _pub_role.resolve(v["isbn13"], base)
-                    if q != x.get("publisher"):
+                    q = _record_says(v["isbn13"], base) or _pub_role.resolve(v["isbn13"], base)
+                    p = x.get("publisher") or ""
+                    if q != p and not (denied and (_pub_role.keep(q, p) or _pub_role.keep(p, q))):   # 同じグループの別名には付けない
                         v["publisher"] = q
                         changed = True
     return changed
