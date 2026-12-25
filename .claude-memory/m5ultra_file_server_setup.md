@@ -20,7 +20,7 @@ metadata:
 ## 2026-07-27 追記(D:共有トラブルの解決記録)
 - ★このClaude稼働PC自体が M5_Ultra(hostname確認済・192.168.0.146)。共有=D/D$/E/動画/本(+管理共有)。
 - 「D:\本」だけ共有拒否 = 幽霊SIDでなく**Authenticated Users欠け**(所有者個人+Admin+SYSTEMのみの非継承ACL)。修復= takeown /R + icacls /reset /T で継承復活(データ無傷・実施済)。
-- ★接続の合言葉=「共有は share1」: Microsoftアカウントのメール(shuichi0725@gmail.com)はSMBに使えない(ローカルアカウント認証)。空白入り「chiba shuichi」もAndroidアプリで事故る。
+- ★接続の合言葉=「共有は share1」: MicrosoftアカウントのメールはSMBに使えない(ローカルアカウント認証)。空白入り「chiba shuichi」もAndroidアプリで事故る。
 - Explorerは**検索ボックスでなくアドレスバー**に \192.168.0.146(検索ボックスだと「一致する項目はありません」)。
 - 日本語共有名「本」はAndroidアプリが弾く場合あり→ その時は D 共有経由 or 英字エイリアス(New-SmbShare -Name books -Path D:\本 -ReadAccess Everyone)。
 

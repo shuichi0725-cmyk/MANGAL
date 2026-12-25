@@ -1761,10 +1761,6 @@ dedup:
   canonical: kureyon-days
   title: くれよん・でいず
   isbns: 4
-- drop: kuriimu-lemon
-  canonical: cream-lemon
-  title: くりいむレモン
-  isbns: 13
 - drop: kurosagi-shitai-takuhaibin-supinofu-matsuoka-kunio-youkai-taiji
   canonical: matsuoka-kunio-youkai-taiji
   title: 松岡國男妖怪退治
@@ -4498,8 +4494,13 @@ dedup:
   title: 映画クレヨンしんちゃん超華麗!灼熱のカスカベダンサーズ
   isbns: 1
   note: '2026-12-25 高田ミレイの映画版26冊を1つの頁にまとめた(表の通り)'
-- drop: jigoku-shoujo-enma-ai-selection-gekikowa-story
-  canonical: jigoku-shoujo-enma-ai-selection-geki-kowa-story
-  title: 地獄少女閻魔あいセレクション激こわストーリー
-  isbns: 1
-  note: '2026-12-25 同じ本(9784063641936)が2頁に在った。統合先の2巻'
+- drop: kyou-kara-city-hunter-2021
+  canonical: kyou-kara-city-hunter
+  title: 今日から City hunter
+  isbns: 18
+  note: '2026-12-26 同じ漫画が題の書き方ちがいで2頁に割れていた(series-merge で1つに)。ユーザGO「1直して」'
+- drop: majindensetsu
+  canonical: god-mazinger
+  title: 魔神伝説
+  isbns: 3
+  note: '2026-12-26 ゴッドマジンガーを加筆修正して改題した本(ja.wikipedia「ゴッドマジンガー」)。版のタブとして god-mazinger へ。ユーザGO「3まとめて」'

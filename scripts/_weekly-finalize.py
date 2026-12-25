@@ -172,7 +172,8 @@ def main():
         # ★本棚の巻の書影 vc/ 64本(2026-10-31)も同名のまま毎週変わる JSON(edge 1日+SWR)= 一緒に落とす
         _paths += [f"/{n}" for n in VC_FILES]
         # ★"/"=トップHTML(2026-08-27追記: コーナー変更週にホームだけ最長1日古いまま=ユーザ発見)
-        for _sub in ("data", "calendar", "shinkan"):
+        #   data/nx = ビルドの時に全作品から作る表(メニューの表紙・作者の行き先。2026-12-26 初出)、data/idx = 同名のまま週で変わる表
+        for _sub in ("data", "data/idx", "data/nx", "calendar", "shinkan"):
             _dirp = os.path.join(ROOT, "out", _sub)
             if os.path.isdir(_dirp):
                 _paths += [f"/{_sub}/{f}" for f in os.listdir(_dirp) if f.endswith(".json")]

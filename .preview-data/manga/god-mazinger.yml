@@ -56,47 +56,80 @@ editions:
     isbn13: '9784091490049'
     cover_url: null
     release_date: '1984-09-15'
-  versions:
-  - label: てんとう虫コミックス(1984)
-    volumes:
-    - number: 1
-      asin: null
-      isbn13: '9784091490018'
-      cover_url: null
-      release_date: '1984-05-15'
-    - number: 2
-      asin: null
-      isbn13: '9784091490025'
-      cover_url: null
-      release_date: '1984-06-15'
-    - number: 3
-      asin: null
-      isbn13: '9784091490032'
-      cover_url: null
-      release_date: '1984-08-15'
-    - number: 4
-      asin: null
-      isbn13: '9784091490049'
-      cover_url: null
-      release_date: '1984-09-15'
-  - label: KCDX(2013)
-    volumes:
-    - number: 1
-      asin: null
-      isbn13: '9784063768398'
-      cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8398/9784063768398.jpg?_ex=300x300
-      release_date: '2013-06-06'
-    - number: 2
-      asin: null
-      isbn13: '9784063768527'
-      cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8527/9784063768527.jpg?_ex=300x300
-      release_date: '2013-07-05'
-    - number: 3
-      asin: null
-      isbn13: '9784063768718'
-      cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8718/9784063768718.jpg?_ex=300x300
-      release_date: '2013-08-06'
+- type: standard
+  label: 魔神伝説(1986)
+  publisher: 角川書店
+  imprint: ヤマト・コミックス・スペシャル
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784049210071'
+    cover_url: null
+    release_date: '1986-10-07'
+    title_display: 魔神伝説 1
+  - number: 2
+    asin: null
+    isbn13: '9784049210088'
+    cover_url: null
+    release_date: '1986-12-07'
+    title_display: 魔神伝説 2
+  - number: 3
+    asin: null
+    isbn13: '9784049210095'
+    cover_url: null
+    release_date: 1987-01
+    title_display: 魔神伝説 3
+- type: aizoban
+  label: 中公愛蔵版(1995)
+  publisher: 中央公論社
+  imprint: Chuko comics
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784120024771'
+    cover_url: null
+    release_date: '1995-09-25'
+    title_display: ムー大陸の魔神
+- type: standard
+  label: 大都社版(1998)
+  publisher: 大都社
+  imprint: St comics
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784886531001'
+    cover_url: null
+    release_date: '1998-01-05'
+  - number: 2
+    asin: null
+    isbn13: '9784886531018'
+    cover_url: null
+    release_date: '1998-01-05'
+- type: deluxe
+  label: KCDX(2013)
+  publisher: 講談社
+  imprint: KCDX
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784063768398'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8398/9784063768398.jpg?_ex=300x300
+    release_date: '2013-06-06'
+  - number: 2
+    asin: null
+    isbn13: '9784063768527'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8527/9784063768527.jpg?_ex=300x300
+    release_date: '2013-07-05'
+  - number: 3
+    asin: null
+    isbn13: '9784063768718'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8718/9784063768718.jpg?_ex=300x300
+    release_date: '2013-08-06'
 publishers:
+- chuokoron
+- daitosha
+- kadokawa
+- kodansha
 - shogakukan
 catch: 雷雨の中、自分を呼ぶ声に導かれ異世界へ。恐竜帝国に攻められるムー王国で、少年ヤマトが巨像ゴッドマジンガーを駆る——召喚されし者の戦いが始まる
 anilist_id: 94449

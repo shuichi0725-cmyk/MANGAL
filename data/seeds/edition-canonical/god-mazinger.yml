@@ -1,8 +1,9 @@
 slug: god-mazinger
 canonical_label: 通常版
-source: 'urusei-type per-case復元 2026-07-04(7ゲート通過: 著者一致[''ダイナミックプロダクション'']・同冊数別版sid=140958)'
+canonical_imprint: てんとう虫コミックス
+source: 'てんとう虫コミックス全4巻(1984)が最初の本。1986年に加筆修正して『魔神伝説』と改題(角川書店・全3巻)、1998年に大都社から元の題で全2巻(ja.wikipedia「ゴッドマジンガー」)。元の書誌と国会図書館に在る普通の単行本をすべて版として並べる(小池書院キングシリーズ2冊=コンビニ版は載せない)。2026-12-26 ユーザGO「3まとめて」'
 publisher: 小学館
-volumes: &id001
+volumes:
 - number: 1
   isbn13: '9784091490018'
   release_date: '1984-05-15'
@@ -15,17 +16,55 @@ volumes: &id001
 - number: 4
   isbn13: '9784091490049'
   release_date: '1984-09-15'
-versions:
-- label: てんとう虫コミックス(1984)
-  volumes: *id001
-- label: KCDX(2013)
+extra_editions:
+- type: standard
+  label: 魔神伝説(1986)
+  imprint: ヤマト・コミックス・スペシャル
+  publisher: 角川書店
+  volumes:
+  - number: 1
+    isbn13: '9784049210071'
+    release_date: '1986-10-07'
+    title_display: 魔神伝説 1
+  - number: 2
+    isbn13: '9784049210088'
+    release_date: '1986-12-07'
+    title_display: 魔神伝説 2
+  - number: 3
+    isbn13: '9784049210095'
+    release_date: '1987-01'
+    title_display: 魔神伝説 3
+- type: aizoban
+  label: 中公愛蔵版(1995)
+  imprint: Chuko comics
+  publisher: 中央公論社
+  volumes:
+  - number: 1
+    isbn13: '9784120024771'
+    release_date: '1995-09-25'
+    title_display: ムー大陸の魔神
+- type: standard
+  label: 大都社版(1998)
+  imprint: St comics
+  publisher: 大都社
+  volumes:
+  - number: 1
+    isbn13: '9784886531001'
+    release_date: '1998-01-05'
+  - number: 2
+    isbn13: '9784886531018'
+    release_date: '1998-01-05'
+- type: deluxe
+  label: KCDX(2013)
+  imprint: KCDX
+  publisher: 講談社
   volumes:
   - number: 1
     isbn13: '9784063768398'
-    release_date: 2013-06
+    release_date: '2013-06'
   - number: 2
     isbn13: '9784063768527'
-    release_date: 2013-07
+    release_date: '2013-07'
   - number: 3
     isbn13: '9784063768718'
-    release_date: 2013-08
+    release_date: '2013-08'

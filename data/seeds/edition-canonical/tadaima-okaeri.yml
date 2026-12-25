@@ -1,0 +1,52 @@
+slug: tadaima-okaeri
+canonical_label: 通常版
+canonical_publisher: ふゅーじょんぷろだくと
+canonical_imprint: Poe backs
+suppress_types:
+- shinsoban
+source: '国会図書館+楽天: 元の版はふゅーじょんぷろだくと全5巻(2016〜2024。2巻からは巻数でなく副題)、2026-11 からブライト出版(Tulle Comics)が新装版1〜5巻と新刊6巻。元の書誌(種2)では元の版の2〜5巻が題ちがいの3つの束に散らばり、新装版の2・6巻が通常版に入っていた。2026-12-26 ユーザGO「1直して」。4巻ひとやすみには初回限定版 9784865895605 も在る(1111円)'
+volumes:
+- number: 1
+  isbn13: '9784865892000'
+  release_date: '2016-06-24'
+- number: 2
+  isbn13: '9784865893588'
+  release_date: '2017-06-24'
+  title_display: かがやくひ
+- number: 3
+  isbn13: '9784865894813'
+  release_date: '2018-04'
+  title_display: またあした
+- number: 4
+  isbn13: '9784865895582'
+  release_date: '2019-04-24'
+  title_display: ひとやすみ
+- number: 5
+  isbn13: '9784865897791'
+  release_date: '2024-04-24'
+  title_display: はれのひ
+extra_editions:
+- type: shinsoban
+  label: 新装版
+  imprint: Tulle Comics
+  publisher: ブライト出版
+  volumes:
+  - number: 1
+    isbn13: '9784867871966'
+    release_date: '2026-11-19'
+  - number: 2
+    isbn13: '9784867871973'
+    release_date: '2026-11-19'
+    title_display: かがやくひ
+  - number: 3
+    isbn13: '9784867872048'
+    release_date: '2026-12-17'
+  - number: 4
+    isbn13: '9784867872055'
+    release_date: '2026-12-17'
+  - number: 5
+    isbn13: '9784867872093'
+    release_date: '2027-01-22'
+  - number: 6
+    isbn13: '9784867872116'
+    release_date: '2027-02-19'
