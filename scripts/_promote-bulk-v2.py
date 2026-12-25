@@ -2604,6 +2604,10 @@ def _strip_author_life_dates(doc: dict) -> bool:
 def enrich_author(a: dict) -> dict:
     """著者dictに kana(504由来カタカナ)+ romaji(kana→ヘボン)を付与。 無ければ素のまま。"""
     _load_author_yomi()
+    # ★AniList の控えから足した名前は末尾に空白が付いていることがある(「藤原嗚呼子 」)。 空白のままではよみの種を引けず、
+    #   空白は後の段(_strip_author_life_dates)で落ちるので、「種によみが在るのに頁に無い」状態になっていた(2026-12-25 実測 44人・120か所)
+    if isinstance(a.get("name"), str):
+        a["name"] = a["name"].strip()
     kana = _AUTHOR_YOMI.get(a.get("name"))
     if kana:
         a["kana"] = kana

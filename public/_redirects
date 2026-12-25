@@ -2,6 +2,8 @@
 # 旧 slug → 新 slug の 301(漫画頁は /manga/ 配下=この形状以外は届かない)
 # ★Cloudflare Pages は静的redirect上限2,000行(preview=部分カバー)。本番全件は KV REDIRECTS 側。
 
+/art-books/artbook-119338 /manga/majo-no-kaigashuu 301
+/art-books/artbook-94686 /manga/yumeiro-gashuu 301
 /manga/amagami-san-no-enmusubi /manga/amagami-sanchi-no-enmusubi 301
 /manga/ayako-2 /manga/ayako 301
 /manga/bishojo-senshi-sailor-mun /manga/bishoujo-senshi-sailor-moon 301
