@@ -129,7 +129,8 @@ export function useFilterPanelData(opts: {
   const searchPending = hasQuery && (!isFullIndexLoaded() || isAltLoading());
   // ★FilterPanel へ渡す「まだ確定していない」signal(2026-09-05)。
   //   索引未到着/検索確定前は全facetが0になり、絞り込んで0件になった廃墟と区別が付かなかった。
-  const panelLoading = indexLoading || searchLoading || searchPending;
+  // ★先頭100作だけが先に届いている間も「まだ」(2026-12-25): 条件の横に、100作だけを数えた「完結 74」が出ていた。
+  const panelLoading = indexLoading || !isFullIndexLoaded() || searchLoading || searchPending;
 
   const authorEntries = useMemo(
     () => (authorsReady ? authorsWithKana(manga, true) : []),
