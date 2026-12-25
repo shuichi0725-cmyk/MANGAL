@@ -26,7 +26,7 @@ def call(params):
     q.update(params)
     url = EP + "?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={
-        "Referer": ref, "Origin": origin, "User-Agent": "MANGAL-DataFetch/0.1", "Accept": "application/json"})
+        "Referer": ref, "Origin": origin, "User-Agent": "catalog-tools/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8"))
 

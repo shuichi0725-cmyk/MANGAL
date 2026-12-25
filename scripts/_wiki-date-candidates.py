@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TITLES = os.path.join(ROOT, ".cache", "jawiki-manga-titles.json")
 HITS = os.path.join(ROOT, ".cache", "jawiki-title-hits.json")
 ENDPOINT = "https://qlever.dev/api/wikidata"   # ★WDQSは障害が多く1req/分に絞られる
-UA = "MANGAL-bot/1.0 (manga database)"
+UA = "catalog-tools/1.0 (manga database)"
 
 QUERY = """
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>

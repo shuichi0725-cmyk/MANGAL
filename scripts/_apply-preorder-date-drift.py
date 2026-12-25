@@ -72,7 +72,7 @@ def ndl_issued(isbn: str):
     #   ヨミ照合と並走すると間隔が合算されず、NDL から見て倍速になっていた(= 連続429の一因)。
     _rate_gate.wait("ndl", 1.3)
     req = urllib.request.Request("https://ndlsearch.ndl.go.jp/api/sru?" + q,
-                                 headers={"User-Agent": "mangal/1.0"})
+                                 headers={"User-Agent": "catalog-tools/1.0"})
     # ★単発429は規制ではない(skill daily-distill NEVER): 3→10→30→90秒待って再試行、4回続けて429なら raise=中断
     #   (2026-10-03 実踏: 28件照会の途中で単発429→traceback で全体が落ちていた)。
     for _wait in (3, 10, 30, 90, None):

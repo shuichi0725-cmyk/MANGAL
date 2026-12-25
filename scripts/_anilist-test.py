@@ -18,7 +18,7 @@ except Exception:
     pass
 
 OUT = Path('.cache/anilist-test.json')
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 ENDPOINT = 'https://graphql.anilist.co'
 
 QUERY = '''

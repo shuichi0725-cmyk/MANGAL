@@ -34,7 +34,7 @@ def clean_author(a):
 def ndl_title(core):
     q = {"operation": "searchRetrieve", "query": f'title="{core}"', "recordSchema": "dcndl",
          "maximumRecords": "100", "startRecord": "1"}
-    req = urllib.request.Request(SRU + "?" + urllib.parse.urlencode(q)); req.add_header("User-Agent", "Mozilla/5.0 MANGAL")
+    req = urllib.request.Request(SRU + "?" + urllib.parse.urlencode(q)); req.add_header("User-Agent", "Mozilla/5.0")
     xml = html.unescape(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
     out = []
     for rd in re.split(r'<dcndl:BibResource ', xml)[1:]:
@@ -56,7 +56,7 @@ def rakuten_isbn(isbn):
          "affiliateId": env.get("RAKUTEN_AFFILIATE_ID", ""), "isbn": isbn,
          "outOfStockFlag": "1", "format": "json", "formatVersion": "2"}
     req = urllib.request.Request("https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?" + urllib.parse.urlencode(p))
-    req.add_header("Referer", ORIGIN + "/"); req.add_header("Origin", ORIGIN); req.add_header("User-Agent", "Mozilla/5.0 MANGAL")
+    req.add_header("Referer", ORIGIN + "/"); req.add_header("Origin", ORIGIN); req.add_header("User-Agent", "Mozilla/5.0")
     try:
         items = json.loads(urllib.request.urlopen(req, timeout=25).read()).get("Items") or []
     except Exception:

@@ -28,7 +28,7 @@ ENRICH = ROOT / ".cache" / "anilist-enrich-map.json"
 OUT = ROOT / ".cache" / "work-qid-map.json"
 # ★WDQS(query.wikidata.org)は障害中で1req/分。 QLever(独立・高速)を使う。
 ENDPOINT = "https://qlever.dev/api/wikidata"
-UA = "MANGAL-research/1.0 (https://mangal.shuichi0725.workers.dev; shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 BATCH = 400
 SLEEP = 1.0   # batch 間の待ち(0.5 だと月次 intake で 429 が続いた)
 RETRIES = 6

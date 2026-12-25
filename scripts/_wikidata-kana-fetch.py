@@ -4,7 +4,7 @@ outage 中の rate-limit (1req/min) 対策で 単発クエリ。
 import sys, json, urllib.parse, urllib.request
 sys.stdout.reconfigure(encoding='utf-8')
 
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 Q = """
 SELECT ?work ?workLabel ?kana WHERE {
   ?work wdt:P31/wdt:P279* wd:Q21198342 .

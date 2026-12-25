@@ -15,7 +15,7 @@
      到達は CapReached = **正常な打ち切り**(呼び手はexit 0で終わり次回に続き。★停止札は置かない)
   ④ 200/404 以外(429/403/5xx/timeout/接続断)は Blocked = 呼び手は**台帳に書かずに即中断(exit 2)**
      = 「規制されている」を「無い」と誤記録して偽404を永久固定しない(事故の最悪副作用)
-  ⑤ UA は正直な MangalBot(連絡先付き)。Mozilla偽装をしない
+  ⑤ UA は一般的な名前(個人名・連絡先は入れない=2026-12-25 ユーザ裁定)。Mozilla偽装をしない
 
 使い方(BookLive宛の全リクエスト):
     import _booklive
@@ -37,7 +37,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQ_INTERVAL = 2.0          # 秒/リクエスト(直列)。NDLの1.3秒より保守的
 MAX_REQ_PER_RUN = 1500      # 1実行あたりの上限
 MAX_REQ_PER_DAY = 5000      # 1日あたりの上限(プロセスをまたいで数える)
-UA = "MangalBot/1.0 (+https://mangal.shuichi0725.workers.dev; contact shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 DAYCOUNT = os.path.join(ROOT, ".cache", "tameshiyomi", "booklive-daycount.json")
 BLOCK_FLAGS = (os.path.join(ROOT, "docs", "production-diagnostics", "BOOKLIVE-BLOCKED.md"),
                os.path.join(ROOT, ".cache", "tameshiyomi", "BLOCKED"))

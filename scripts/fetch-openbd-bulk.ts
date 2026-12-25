@@ -120,7 +120,7 @@ async function main(): Promise<void> {
       const res = await fetch(url, {
         headers: {
           "User-Agent":
-            "MANGAL-OpenBDBulk/0.1 (+https://github.com/shuichi0725-cmyk/MANGAL)",
+            "catalog-tools/1.0",
         },
       });
       if (!res.ok) {

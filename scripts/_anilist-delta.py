@@ -35,7 +35,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-UA = "MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 ENDPOINT = "https://graphql.anilist.co"
 DUMP = ROOT / ".cache" / "anilist-manga-dump-v3.jsonl.gz"
 DELTA = ROOT / ".cache" / "anilist-delta.jsonl"

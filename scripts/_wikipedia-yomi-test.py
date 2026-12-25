@@ -6,7 +6,7 @@
 import sys, json, re, urllib.parse, urllib.request, time
 sys.stdout.reconfigure(encoding='utf-8')
 
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 
 def get_extract(title):
     params = urllib.parse.urlencode({

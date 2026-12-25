@@ -57,7 +57,7 @@ STATE_YML = ROOT / "data" / "madb-intake-state.yml"
 LEDGER = ROOT / "data" / "madb-distill-ledger.jsonl"
 DIAG = ROOT / "docs" / "production-diagnostics"
 REPO = "mediaarts-db/dataset"
-UA = "MANGAL-distill/1.0 (mailto:shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 JST = dt.timezone(dt.timedelta(hours=9))
 CANON = {"metadata101.json": "raw101", "metadata101-clean.json": "clean101", "metadata504.json": "raw504"}
 

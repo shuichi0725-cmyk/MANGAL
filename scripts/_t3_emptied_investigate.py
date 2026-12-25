@@ -29,7 +29,7 @@ def ndl_title(title):
     q=f'title="{title}" AND ndc=726'
     u='https://ndlsearch.ndl.go.jp/api/sru?'+urllib.parse.urlencode({'operation':'searchRetrieve','recordSchema':'dcndl','recordPacking':'xml','maximumRecords':'50','query':q})
     for at in range(3):
-        try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'MANGAL/0.1'}),timeout=25).read(); break
+        try: b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'catalog-tools/1.0'}),timeout=25).read(); break
         except Exception:
             if at<2: time.sleep(2); continue
             return []

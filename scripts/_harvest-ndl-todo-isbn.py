@@ -21,7 +21,7 @@ def call_api(isbn):
         "outOfStockFlag": "1", "format": "json", "formatVersion": "2"})
     req = urllib.request.Request("https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?" + qs)
     req.add_header("Referer", ORIGIN + "/"); req.add_header("Origin", ORIGIN)
-    req.add_header("User-Agent", "Mozilla/5.0 MANGAL")
+    req.add_header("User-Agent", "Mozilla/5.0")
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read())
 

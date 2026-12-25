@@ -12,7 +12,7 @@ IDX = os.path.join(L, "wiki-index.json")
 idx = json.load(open(IDX, encoding="utf-8")) if os.path.exists(IDX) else {}
 EX = os.path.join(L, "wiki-exists.json")
 ex = json.load(open(EX, encoding="utf-8")) if os.path.exists(EX) else {}
-UA = {"User-Agent": "MANGAL-research/1.0 (manga catalogue; magazine check)"}
+UA = {"User-Agent": "catalog-tools/1.0 (manga catalogue; magazine check)"}
 DIS = re.compile(r"\{\{\s*(?:aimai|Aimai|曖昧さ回避|Disambig|disambig|人名の曖昧さ回避)")
 
 

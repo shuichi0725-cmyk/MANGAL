@@ -38,7 +38,7 @@ MOVIES = [
 def fetch_raw(title):
     url = "https://ja.wikipedia.org/w/index.php?" + urllib.parse.urlencode(
         {"title": title, "action": "raw"})
-    req = urllib.request.Request(url, headers={"User-Agent": "MANGAL-research/0.1 (manga db)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0 (manga db)"})
     for a in range(3):
         try:
             return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")

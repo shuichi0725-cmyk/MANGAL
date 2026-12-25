@@ -219,7 +219,7 @@ async function callOnce(
     headers: {
       Referer: referer,
       Origin: origin, // 新仕様で必須化された
-      "User-Agent": "MANGAL-DataFetch/0.1",
+      "User-Agent": "catalog-tools/1.0",
       Accept: "application/json",
     },
   });

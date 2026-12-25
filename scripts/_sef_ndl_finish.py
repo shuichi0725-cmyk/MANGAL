@@ -36,7 +36,7 @@ def is_sp(t): return any(k in t for k in SP)
 def ndl_req(q):
     url=NDL+'?'+urllib.parse.urlencode({'operation':'searchRetrieve','recordSchema':'dcndl','recordPacking':'xml','maximumRecords':'500','query':q})
     for at in range(4):
-        try: return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MANGAL/0.1','Accept':'application/xml'}),timeout=40).read()
+        try: return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'catalog-tools/1.0','Accept':'application/xml'}),timeout=40).read()
         except Exception:
             if at<3: time.sleep(3+at*3); continue
             return b''

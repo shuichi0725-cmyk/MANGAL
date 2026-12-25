@@ -6,7 +6,7 @@ names=json.load(open(ROOT+"/.cache/author-residual-prod.json",encoding="utf-8"))
 CACHE=ROOT+"/.cache/author-introyomi.json"
 out=json.load(open(CACHE,encoding="utf-8")) if os.path.exists(CACHE) else {}
 VAR=str.maketrans({"髙":"高","﨑":"崎","德":"徳","廣":"広","濵":"浜","桒":"桑","槇":"槙","眞":"真","來":"来","國":"国"})
-UA={"User-Agent":"MANGAL-introyomi/1.0"}
+UA={"User-Agent":"catalog-tools/1.0"}
 def h2k(s): return ''.join(chr(ord(c)+0x60) if 'ぁ'<=c<='ん' else c for c in s)
 def fetch(name):
     for q in [name+" 漫画家",name.translate(VAR)+" 漫画家",name]:

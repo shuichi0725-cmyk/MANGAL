@@ -8,7 +8,7 @@
 import sys, csv, re, json, urllib.parse, urllib.request, time
 sys.stdout.reconfigure(encoding='utf-8')
 
-UA = 'MANGAL-research-bot/0.1 (mailto:shuichi0725@gmail.com)'
+UA = 'catalog-tools/1.0'
 IN = '.cache/furigana-wiki-targets.csv'
 OUT = '.cache/furigana-wiki-result.csv'
 

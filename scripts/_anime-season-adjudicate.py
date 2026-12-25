@@ -64,7 +64,7 @@ def gql(ids, query=None):
     for attempt in range(4):
         req = urllib.request.Request("https://graphql.anilist.co", data=body,
                                      headers={"Content-Type": "application/json",
-                                              "User-Agent": "Mozilla/5.0 (MANGAL adjudicate)"})
+                                              "User-Agent": "Mozilla/5.0"})
         try:
             return json.loads(urllib.request.urlopen(req, timeout=30).read())
         except urllib.error.HTTPError as e:

@@ -30,7 +30,7 @@ _spec = importlib.util.spec_from_file_location("_lookup", os.path.join(ROOT, "sc
 _lookup = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_lookup)
 
-UA = "MANGAL-zenshuu-collect/1.0"
+UA = "catalog-tools/1.0"
 
 # 対象全集 (= key / wikipedia記事名 / NDL CQL / 楽天titleクエリ)
 TARGETS = [

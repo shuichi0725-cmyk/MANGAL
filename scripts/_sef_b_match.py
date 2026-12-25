@@ -53,7 +53,7 @@ def author_items(author):
     for pg in (1,2,3):
         p={'applicationId':env['RAKUTEN_APP_ID'],'accessKey':env['RAKUTEN_ACCESS_KEY'],'format':'json','formatVersion':'2','author':author,'hits':30,'page':pg,'booksGenreId':'001001'}
         u='https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?'+urllib.parse.urlencode(p)
-        req=urllib.request.Request(u,headers={'Referer':REF,'Origin':ORIGIN,'User-Agent':'MANGAL-DataFetch/0.1','Accept':'application/json'})
+        req=urllib.request.Request(u,headers={'Referer':REF,'Origin':ORIGIN,'User-Agent':'catalog-tools/1.0','Accept':'application/json'})
         ok=False
         for at in range(4):
             try:

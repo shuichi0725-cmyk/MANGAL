@@ -30,7 +30,7 @@ DB = "jawiki.sqlite"
 MANGA_ARTS = "manga-articles.jsonl"     # 漫画の Infobox を持つ記事(_magazine-ledger.py が読む)
 REDIRECTS = "redirects.tsv"             # 標準名前空間の転送(_magazine-ledger.py が読む)
 META = "meta.json"
-UA = "MANGAL-research/1.0 (manga catalogue; jawiki dump)"
+UA = "catalog-tools/1.0 (manga catalogue; jawiki dump)"
 DISAMBIG = re.compile(r"\{\{\s*(?:aimai|Aimai|曖昧さ回避|Disambig|disambig|人名の曖昧さ回避|地名の曖昧さ回避)")
 CAT_RE = re.compile(r"\[\[\s*(?:Category|カテゴリ)\s*:\s*([^\]|\n]+)", re.I)
 

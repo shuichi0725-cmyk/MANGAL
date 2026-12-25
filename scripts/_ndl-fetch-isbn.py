@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 旧PCパ�
 ISBNS = json.load(open(ROOT + "/.cache/polluted-isbns.json", encoding="utf-8"))
 CACHE = ROOT + "/.cache/ndl-by-isbn.json"
 out = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
-UA = {"User-Agent": "MANGAL-ndl/1.0 (manga DB enrichment)"}
+UA = {"User-Agent": "catalog-tools/1.0 (manga DB enrichment)"}
 ROLES = ["キャラクター原案", "原作", "原案", "漫画", "作画", "脚本", "構成", "監修",
          "編集", "編", "著者", "著", "画", "絵", "イラスト", "原著", "翻訳", "訳", "解説", "案", "作"]
 

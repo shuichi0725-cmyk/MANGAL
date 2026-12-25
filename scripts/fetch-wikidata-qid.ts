@@ -25,7 +25,7 @@ import { MangaSchema, type Manga } from "../lib/schema";
 const WIKIDATA_API = "https://www.wikidata.org/w/api.php";
 const REQUEST_INTERVAL_MS = 1100;
 const USER_AGENT =
-  "MANGAL-WikidataQid/0.1 (+https://github.com/shuichi0725-cmyk/MANGAL)";
+  "catalog-tools/1.0";
 
 /**
  * P31 (instance of) で manga と判定する QID 集合。 Wikidata 上の漫画関連

@@ -45,7 +45,7 @@ def req(params):
     url = EP + "?" + urllib.parse.urlencode(params)
     for attempt in range(4):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MANGAL/0.1", "Accept": "application/xml"}), timeout=40).read()
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0", "Accept": "application/xml"}), timeout=40).read()
         except Exception:
             if attempt < 3:
                 time.sleep(4 + attempt * 4); continue

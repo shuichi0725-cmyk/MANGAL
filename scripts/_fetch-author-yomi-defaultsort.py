@@ -8,7 +8,7 @@ names = json.load(open(ROOT + "/.cache/author-residual-prod.json", encoding="utf
 CACHE = ROOT + "/.cache/author-defaultsort.json"
 out = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
 VAR = str.maketrans({"髙":"高","﨑":"崎","德":"徳","廣":"広","濵":"浜","桒":"桑","槇":"槙","劒":"剣","眞":"真","來":"来","國":"国"})
-UA = {"User-Agent": "MANGAL-authoryomi/1.0"}
+UA = {"User-Agent": "catalog-tools/1.0"}
 
 def api(params):
     url = "https://ja.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)

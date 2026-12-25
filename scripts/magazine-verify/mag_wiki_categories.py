@@ -34,7 +34,7 @@ try:
         q = urllib.parse.urlencode({"action": "query", "prop": "categories", "cllimit": "max", "format": "json", "formatversion": "2",
                                     "redirects": "1", "titles": "|".join(b)})
         req = urllib.request.Request("https://ja.wikipedia.org/w/api.php", data=q.encode(),
-                                     headers={"User-Agent": "MANGAL-research/1.0 (manga catalogue; magazine check)"})
+                                     headers={"User-Agent": "catalog-tools/1.0 (manga catalogue; magazine check)"})
         try:
             d = json.load(urllib.request.urlopen(req, timeout=60))
         except urllib.error.HTTPError as e:

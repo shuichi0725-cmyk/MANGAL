@@ -34,7 +34,7 @@ import _rate_gate  # ★wiki/楽天のプロセス間グローバル・レート
 MAT = os.path.join(ROOT, ".cache", "enrich-material")
 V2 = os.path.join(ROOT, "data", "manga.v2")
 QLEVER = "https://qlever.dev/api/wikidata"
-UA = "MANGAL-material-harvest/1.0 (contact: shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 WIKI_API = "https://ja.wikipedia.org/w/api.php"
 DATE_SEED = os.path.join(ROOT, "data", "seeds", "release-date-fill.jsonl")
 

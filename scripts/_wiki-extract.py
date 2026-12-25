@@ -4,7 +4,7 @@ usage: python scripts/_wiki-extract.py "題名" ["題名2" ...] [--chars N]
 """
 import json, sys, urllib.parse, urllib.request
 sys.stdout.reconfigure(encoding='utf-8')
-UA = {'User-Agent': 'MANGAL-research/1.0 (shuichi0725@gmail.com)'}
+UA = {'User-Agent': 'catalog-tools/1.0'}
 N = 2200
 args = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith("--") and sys.argv[i] != "--chars"]
 for i, a in enumerate(sys.argv):

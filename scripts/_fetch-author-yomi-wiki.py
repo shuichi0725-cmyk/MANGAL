@@ -21,7 +21,7 @@ def wiki_yomi(name):
         url = "https://ja.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
             {"action":"query","prop":"extracts","exintro":1,"explaintext":1,"redirects":1,"format":"json","titles":q})
         try:
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"MANGAL-authoryomi/1.0"}), timeout=20).read().decode("utf-8"))
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"catalog-tools/1.0"}), timeout=20).read().decode("utf-8"))
             for pid, pg in r["query"]["pages"].items():
                 if pid == "-1" or "extract" not in pg: continue
                 ex = pg["extract"][:160]

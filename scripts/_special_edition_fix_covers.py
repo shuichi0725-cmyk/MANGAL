@@ -19,7 +19,7 @@ ref=env.get('RAKUTEN_REFERER','https://github.com/'); o=urlparse(ref); origin=f'
 def fetch_cover(isbn):
     p={'applicationId':env['RAKUTEN_APP_ID'],'accessKey':env['RAKUTEN_ACCESS_KEY'],'format':'json','formatVersion':'2','isbn':isbn,'hits':1}
     u='https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?'+urllib.parse.urlencode(p)
-    req=urllib.request.Request(u,headers={'Referer':ref,'Origin':origin,'User-Agent':'MANGAL-DataFetch/0.1','Accept':'application/json'})
+    req=urllib.request.Request(u,headers={'Referer':ref,'Origin':origin,'User-Agent':'catalog-tools/1.0','Accept':'application/json'})
     for attempt in range(4):
         try:
             d=json.loads(urllib.request.urlopen(req,timeout=25).read())

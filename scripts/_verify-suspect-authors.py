@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 旧PCパ�
 names=[r['疑著者'] for r in csv.DictReader(open(ROOT+"/.cache/suspect-authors.csv",encoding="utf-8-sig"))]
 CACHE=ROOT+"/.cache/suspect-verify.json"
 out=json.load(open(CACHE,encoding="utf-8")) if os.path.exists(CACHE) else {}
-UA={"User-Agent":"MANGAL/1.0"}
+UA={"User-Agent":"catalog-tools/1.0"}
 MANGA=re.compile(r"漫画家|まんが家|マンガ家|イラストレーター|絵師")
 NONM=re.compile(r"声優|俳優|女優|小説家|脚本家|落語家|評論家|学者|教授|歌手|タレント|ミュージシャン|政治家|アナウンサー|野球|格闘家|騎手|お笑い|芸人|歌人|詩人|批評家|社会学者|宗教学者|思想家|編集委員会|バンド|音楽")
 def cls(name):

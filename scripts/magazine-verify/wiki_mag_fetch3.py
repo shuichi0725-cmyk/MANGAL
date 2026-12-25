@@ -11,7 +11,7 @@ OUT = os.path.join(L, "wiki")
 IDX = os.path.join(L, "wiki-index.json")
 idx = json.load(open(IDX, encoding="utf-8"))
 ex = json.load(open(os.path.join(L, "wiki-exists.json"), encoding="utf-8"))
-UA = {"User-Agent": "MANGAL-research/1.0 (manga catalogue; magazine check)"}
+UA = {"User-Agent": "catalog-tools/1.0 (manga catalogue; magazine check)"}
 DIS = re.compile(r"\{\{\s*(?:aimai|Aimai|曖昧さ回避|Disambig|disambig|人名の曖昧さ回避)")
 todo = [t for t, e in ex.items() if not e["missing"] and t not in idx]
 finals = list(dict.fromkeys(ex[t]["final"] for t in todo))

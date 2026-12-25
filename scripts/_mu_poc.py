@@ -8,7 +8,7 @@ from collections import defaultdict
 import pykakasi
 
 sys.stdout.reconfigure(encoding="utf-8")
-UA = "MANGAL-research/1.0 (https://mangal.shuichi0725.workers.dev; shuichi0725@gmail.com)"
+UA = "catalog-tools/1.0"
 _kks = pykakasi.kakasi()
 
 
