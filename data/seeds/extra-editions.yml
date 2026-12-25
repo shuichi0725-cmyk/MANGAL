@@ -1103,73 +1103,74 @@ extra:
     type: standard
     volumes:
     - isbn13: '9784061732001'
-      number: 1
+      number: 0
+      volume_label: 少女クラブ版
       release_date: '1980-03-20'
-      title_display: 少女クラブ版 第1巻(全集200)
+      title_display: 少女クラブ版(全集200)
     - isbn13: '9784061732018'
+      number: 1
+      release_date: '1978-07-25'
+      title_display: 第1巻(全集201)
+    - isbn13: '9784061732025'
       number: 2
       release_date: '1978-07-25'
-      title_display: 第2巻(全集201)
-    - isbn13: '9784061732025'
-      number: 3
-      release_date: '1978-07-25'
-      title_display: 第3巻(全集202)
+      title_display: 第2巻(全集202)
     - isbn13: '9784061732032'
-      number: 4
+      number: 3
       release_date: '1980-01-20'
-      title_display: 第4巻(全集203)
+      title_display: 第3巻(全集203)
     - isbn13: '9784061732049'
-      number: 5
+      number: 4
       release_date: '1980-08-20'
-      title_display: 第5巻(全集204)
+      title_display: 第4巻(全集204)
     - isbn13: '9784061732056'
-      number: 6
+      number: 5
       release_date: '1982-08-20'
-      title_display: 第6巻(全集205)
+      title_display: 第5巻(全集205)
     - isbn13: '9784061732063'
-      number: 7
+      number: 6
       release_date: '1982-09-20'
-      title_display: 第7巻(全集206)
+      title_display: 第6巻(全集206)
     - isbn13: '9784061732070'
-      number: 8
+      number: 7
       release_date: '1983-02-20'
-      title_display: 第8巻(全集207)
+      title_display: 第7巻(全集207)
     - isbn13: '9784061732087'
-      number: 9
+      number: 8
       release_date: '1983-03-20'
-      title_display: 第9巻(全集208)
+      title_display: 第8巻(全集208)
     - isbn13: '9784061732094'
-      number: 10
+      number: 9
       release_date: '1983-04-20'
-      title_display: 第10巻(全集209)
+      title_display: 第9巻(全集209)
     - isbn13: '9784061732100'
-      number: 11
+      number: 10
       release_date: '1983-05-20'
-      title_display: 第11巻(全集210)
+      title_display: 第10巻(全集210)
     - isbn13: '9784061732117'
-      number: 12
+      number: 11
       release_date: '1983-11-20'
-      title_display: 第12巻(全集211)
+      title_display: 第11巻(全集211)
     - isbn13: '9784061732124'
-      number: 13
+      number: 12
       release_date: '1983-12-20'
-      title_display: 第13巻(全集212)
+      title_display: 第12巻(全集212)
     - isbn13: '9784061759626'
-      number: 14
+      number: 13
       release_date: '1994-03-17'
-      title_display: 第14巻(全集362)
+      title_display: 第13巻(全集362)
     - isbn13: '9784061759633'
-      number: 15
+      number: 14
       release_date: '1995-07-17'
-      title_display: 第15巻(全集363)
+      title_display: 第14巻(全集363)
     - isbn13: '9784061759640'
-      number: 16
+      number: 15
       release_date: '1995-08-17'
-      title_display: 第16巻(全集364)
+      title_display: 第15巻(全集364)
     - isbn13: '9784061759657'
-      number: 17
+      number: 16
       release_date: '1995-09-16'
-      title_display: 第17巻(全集365)
+      title_display: 第16巻(全集365)
   - imprint: 手塚治虫文庫全集
     label: 手塚治虫文庫全集(2011–2012)
     publisher: 講談社
@@ -1221,8 +1222,9 @@ extra:
       title_display: 第11巻(BT-165)
     - isbn13: '9784063738667'
       number: 12
+      volume_label: 少女クラブ版
       release_date: 2012-03
-      title_display: 第12巻(BT-166)
+      title_display: 少女クラブ版(BT-166)
   hyou-tan-komako:
   - imprint: 手塚治虫漫画全集
     label: 手塚治虫漫画全集(1980)
