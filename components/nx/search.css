@@ -34,6 +34,11 @@
 .nx .res .story .li p { -webkit-line-clamp: 5; }
 .nx .bk1 { margin-left: auto; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .nx .more1 { padding: 18px 0; text-align: center; }
+.nx .lost { padding: 26px 0; text-align: center; font-size: 14.5px; }
+.nx .lost .b { display: inline-flex; margin-top: 14px; padding: 4px 22px 5px; background: #f5f2e9; color: #171510; --d: #a39d8d; }
+/* 紹介文は後から届く = 題名1行の作品は、文が入っても下の行が動かない高さをはじめから取る(題名が長い作品は3行ぶん空けておく) */
+@media (max-width: 759px) { .nx .res .ls .li { min-height: 163px; } }
+.nx .li .soon { display: block; height: 4.95em; }
 .nx .arts { display: grid; gap: 8px; margin-top: 14px; }
 @keyframes nx-turn { to { transform: rotate(1turn); } }
 

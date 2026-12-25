@@ -25,7 +25,7 @@ import {
 } from "@/lib/filters";
 import { liteOf, meta } from "@/lib/lite";
 import { byStory, hitThemes, markStory } from "@/lib/storySearch";
-import { isFullIndexLoaded } from "@/lib/useMangaIndex";
+import { isCatchLoaded, isFullIndexLoaded } from "@/lib/useMangaIndex";
 import { useFilterPanelData } from "@/lib/useFilterPanelData";
 import type { ArtBook, IndexSummary, ListBundle, MangaListItem } from "@/lib/schema";
 
@@ -105,7 +105,7 @@ export default function HomeClient({ data, summary, zero }: Props) {
     };
   }, [open]);
 
-  const { manga, indexLoading, hasQuery, needle, searchTiers, storyHits, matchedSlugs, searchPending, panelLoading, authorEntries } = useFilterPanelData({
+  const { manga, indexLoading, hasQuery, needle, searchTiers, storyHits, failed, retry, matchedSlugs, searchPending, panelLoading, authorEntries } = useFilterPanelData({
     query: state.query,
     withCatch: true,
     authorsReady: open,
@@ -138,13 +138,16 @@ export default function HomeClient({ data, summary, zero }: Props) {
   const inn = searchParams.get("in");
   const both = hasQuery && listA.length > 0 && listB.length > 0;
   const only = both && (inn === "title" || inn === "story") ? inn : null;
-  const paged: (MangaListItem | ArtBook)[] | null = showArt ? listArt : both && !only ? null : only === "story" || (hasQuery && !listA.length) ? listB : listA;
+  // ★話の中身を数え終わるまでは、題名の側を「先に20作+全部見る」の形で出しておく(届いてから 100作→20作 に縮んだり、見出しが割り込んだりすると、押そうとした所がずれる)
+  const telling = hasQuery && !showArt && storyHits === null && !failed;
+  const hold = telling && !inn && !searchParams.get("page");
+  const paged: (MangaListItem | ArtBook)[] | null = showArt ? listArt : hold || (both && !only) ? null : only === "story" || (hasQuery && !listA.length) ? listB : listA;
   const pages = paged ? Math.max(1, Math.ceil(paged.length / PAGE_SIZE)) : 1;
   const page = Math.min(Math.max(1, Number(searchParams.get("page")) || 1), pages);
   const cut = <T,>(l: T[]) => (paged ? l.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : l.slice(0, HEAD));
 
   const idle = !showArt && !lab.pass && !hasQuery && filtersToSearchParams(state).toString() === "" && !searchParams.get("page");
-  const waiting = !showArt && (indexLoading || (hasQuery ? !listA.length && !listB.length && (searchPending || storyHits === null) : !isFullIndexLoaded()));
+  const waiting = !showArt && (indexLoading || (hasQuery ? (!listA.length && !listB.length && searchPending) || (telling && (!listA.length || near || inn === "story")) : !isFullIndexLoaded()));
   const total = showArt ? listArt.length : listA.length + listB.length;
 
   const go = (p: URLSearchParams, scroll = true) => {
@@ -188,7 +191,7 @@ export default function HomeClient({ data, summary, zero }: Props) {
               title={<>{m.title}{m.subtitle && <small>{m.subtitle}</small>}</>}
               sub={[w.a, meta(w, false)].filter(Boolean).join("・")}
               why={tag.length ? `要素「${tag.slice(0, 3).join("」「")}」` : undefined}
-              text={story && w.p ? markStory(w.p, q).map((x, i) => (x.on ? <mark key={i}>{x.t}</mark> : x.t)) : undefined}
+              text={story && w.p ? markStory(w.p, q).map((x, i) => (x.on ? <mark key={i}>{x.t}</mark> : x.t)) : !w.p && !isCatchLoaded() ? <i className="soon" /> : undefined}
             />
           );
         })}
@@ -197,7 +200,7 @@ export default function HomeClient({ data, summary, zero }: Props) {
   };
   const A = listA.length > 0 && only !== "story" && (
     <div key="a">
-      {hasQuery && (listB.length > 0 || near) && (
+      {hasQuery && (
         <h2 className="dc">{near ? `題名が「${q}」に近い` : "題名・作者が合う"} {listA.length.toLocaleString()}作{only && <Link href={inHref(null)} replace className="bk1">話の中身も見る</Link>}</h2>
       )}
       {cards(listA, false)}
@@ -226,7 +229,7 @@ export default function HomeClient({ data, summary, zero }: Props) {
         <section className="se t res">
           {hasQuery && !showArt && !indexLoading && <Suggest q={q} hits={listA} manga={manga} data={data} />}
           {waiting ? (
-            <p className="wait">{hasQuery ? `検索しています…${summary?.total ? `(全${summary.total.toLocaleString()}作を照合中)` : ""}` : "作品データを読み込み中…"}</p>
+            failed ? <Lost retry={retry}>作品のデータを読み込めませんでした。</Lost> : <p className="wait">{hasQuery ? `検索しています…${summary?.total ? `(全${summary.total.toLocaleString()}作を照合中)` : ""}` : "作品データを読み込み中…"}</p>
           ) : (
             <>
               <div className="rs">
@@ -244,10 +247,11 @@ export default function HomeClient({ data, summary, zero }: Props) {
               ) : (
                 <>
                   {near ? [B, A] : [A, B]}
-                  {hasQuery && storyHits === null && !only && <p className="note more1">話の中身も探しています…</p>}
+                  {telling && <p className="note more1">話の中身も探しています…</p>}
+                  {failed && hasQuery && <Lost retry={retry}>{total ? "" : "題名・作者では見つかりませんでした。"}話の中身は、読み込めなかったので探せていません。</Lost>}
                 </>
               )}
-              {total === 0 && <p className="le">見つかりませんでした。言葉を短くするか、条件を1つはずしてみてください。</p>}
+              {total === 0 && !failed && <p className="le">見つかりませんでした。言葉を短くするか、条件を1つはずしてみてください。</p>}
               <Pager page={page} totalPages={pages} onChange={goPage} />
               {/* 羅針盤の入口 = 言葉で探した時だけ、いちばん上に出た作品から(2026-12-25) */}
               {hasQuery && !showArt && !searchPending && lead && (
@@ -262,6 +266,14 @@ export default function HomeClient({ data, summary, zero }: Props) {
     </div>
   );
 }
+
+/** 電波が切れて、索引か紹介文が届かなかった時(「見つからない」と言い切らない) */
+const Lost = ({ retry, children }: { retry: () => void; children: React.ReactNode }) => (
+  <div className="lost">
+    <p>{children}</p>
+    <button type="button" className="b" onClick={retry}>もう一度読み込む</button>
+  </div>
+);
 
 /** 左の柱が出ない幅の、全部入りのフィルター(全画面)。 ★画面の一番外(body)に出す = 頁の器の中だと、上の帯の下に隠れる。 */
 function Sheet({ open, close, n, children }: { open: boolean; close: () => void; n: number; children: React.ReactNode }) {

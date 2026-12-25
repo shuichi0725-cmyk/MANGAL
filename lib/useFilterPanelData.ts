@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   isAltLoading,
   onAltLoaded,
   prewarmSearch,
   searchWithTiers,
 } from "@/lib/clientSearch";
-import { ensureFullIndex, isCatchLoaded, isFullIndexLoaded, useMangaIndex } from "@/lib/useMangaIndex";
+import { ensureFullIndex, isCatchFailed, isCatchLoaded, isFullIndexLoaded, onIndexFailed, retryIndex, useMangaIndex } from "@/lib/useMangaIndex";
 import { authorsWithKana } from "@/lib/filters";
 import { peekStory, storySearch } from "@/lib/storySearch";
 import type { Genre, MangaListItem } from "@/lib/schema";
@@ -46,6 +46,9 @@ export type FilterPanelData = {
   searchTiers: Map<string, number> | null;
   /** 話の中身に当たった作品(slug→当たりの数)。 まだ数えていない間と story なしは null。 */
   storyHits: Map<string, number> | null;
+  /** 索引か紹介文が届かなかった(story を渡した画面だけ)。 retry で読み直す */
+  failed: boolean;
+  retry: () => void;
   /** 一致slug集合 = FilterPanel の matchedSlugs(story の時は、話の中身に当たった物も足す)。検索語が無ければ null。 */
   matchedSlugs: Set<string> | null;
   /** 検索語はあるが索引が未到着(= 一覧側の「検索しています…」)。 */
@@ -97,7 +100,14 @@ export function useFilterPanelData(opts: {
   // ★話の中身の検索(2026-12-25)は、題名・作者の結果を描いた後に別の仕事として回す = 結果の出る速さは今までと同じ。
   //   ★紹介文が届くまでは数えない(届く前に数えると、要素だけの半端な結果や「0作」が一瞬出る)。 届かなかった時も isCatchLoaded は立つ。
   const [told, setTold] = useState<{ q: string; of: MangaListItem[]; map: Map<string, number> } | null>(null);
-  const wantStory = !!story && hasQuery && !indexLoading && isFullIndexLoaded() && isCatchLoaded();
+  const wantStory = !!story && hasQuery && !indexLoading && isFullIndexLoaded() && isCatchLoaded() && !isCatchFailed();
+  // ★電波が切れて届かなかった時は「見つからない」と言い切らず、読み直しを出す(届かないままだと再描画も起きない = 知らせを受けて描き直す)
+  const [failed, setFailed] = useState(false);
+  useEffect(() => (story ? onIndexFailed(() => setFailed(true)) : undefined), [story]);
+  const retry = useCallback(() => {
+    setFailed(false);
+    retryIndex();
+  }, []);
   useEffect(() => {
     if (!wantStory) return;
     const id = setTimeout(() => setTold({ q: needle, of: manga, map: storySearch(needle, manga, story ?? []) }), 0);
@@ -134,6 +144,8 @@ export function useFilterPanelData(opts: {
     hasQuery,
     searchTiers,
     storyHits,
+    failed: failed && (!isFullIndexLoaded() || isCatchFailed()),
+    retry,
     matchedSlugs,
     searchLoading,
     searchPending,

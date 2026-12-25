@@ -127,7 +127,7 @@ main:has(.nx) { overflow-x: clip; }
 .nx .li > .cv { grid-row: 1 / 9; align-self: start; box-shadow: 0 4px 8px -3px #000c; }
 .nx .li b { font-size: 16px; line-height: 1.4; font-weight: 900; overflow-wrap: anywhere; }
 .nx .li small { font-size: 12.5px; line-height: 1.55; color: var(--mut); }
-.nx .li p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 13.5px; line-height: 1.65; }
+.nx .li p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 13.5px; line-height: 1.65; }
 .nx mark { background: none; color: var(--lime); font-weight: 700; }
 .nx .lw { border-bottom: 1px solid var(--ln); padding-bottom: 13px; display: flex; flex-direction: column; }
 .nx .lw .li { border: 0; padding-bottom: 0; flex: 1; }

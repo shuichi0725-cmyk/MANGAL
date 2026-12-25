@@ -46,6 +46,7 @@ function idxUrl(path: string): string {
 let _fullSrc: string | null = null; // フル索引(列形式)の src = キャッチの並び版を当ててよいかの鍵
 let _catchReady = false; // キャッチの merge まで終わったか(取得開始の _catchLoaded とは別)
 let _failed = false;
+let _catchFailed = false; // キャッチだけが届かなかった(索引は揃っている)
 const _failListeners = new Set<() => void>();
 
 /** 索引の読み先の基点を変える(最初の読み込み前に1回)。既定 "/" = 変えない。 */
@@ -64,6 +65,7 @@ export function setIndexBase(base: string): void {
   _dl = null;
   _dlT0 = 0;
   _failed = false;
+  _catchFailed = false;
 }
 
 /** キャッチ文の merge まで終わったか(merge は items を書き換えるだけで配列は同じなので、別に旗を持つ)。 */
@@ -71,7 +73,25 @@ export function isCatchLoaded(): boolean {
   return _catchReady;
 }
 
-/** フル索引の取得に失敗した時に知らせる(既に失敗していれば即時)。戻り値 = 解除。 */
+/** キャッチ文が届かなかったか(= 話の中身では探せない。 「0作」と言い切らないために見る)。 */
+export function isCatchFailed(): boolean {
+  return _catchFailed;
+}
+
+/** 届かなかった物(フル索引・キャッチ)を、もう一度読みに行く。 */
+export function retryIndex(): void {
+  _failed = false;
+  if (!_cacheIsFull) {
+    ensureFullIndex();
+  } else if (_catchFailed) {
+    _catchFailed = false;
+    _catchReady = false;
+    _catchLoaded = false;
+    loadCatch();
+  }
+}
+
+/** フル索引かキャッチの取得に失敗した時に知らせる(既に失敗していれば即時)。戻り値 = 解除。 */
 export function onIndexFailed(fn: () => void): () => void {
   if (_failed) fn();
   _failListeners.add(fn);
@@ -107,7 +127,8 @@ async function fetchCatchMerge(items: MangaListItem[], src: string | null): Prom
     }
   }
   const r = await fetch(idxUrl("/manga-catch-index.json"));
-  const cm: Record<string, string> = r.ok ? await r.json() : {};
+  if (!r.ok) throw new Error(`キャッチ取得失敗 ${r.status}`);
+  const cm: Record<string, string> = await r.json();
   perfDiag.catchFormat = "keyed";
   for (const m of items) {
     const c = cm[m.slug];
@@ -129,6 +150,7 @@ function loadCatch(): void {
     .catch(() => {
       if (g !== _gen) return;
       _catchReady = true;
+      _catchFailed = true;
       _failed = true; // キャッチが届かない = 羅針盤の糸が張れない(一覧の頁は listener を持たないので無影響)
       _failListeners.forEach((fn) => fn());
     });
