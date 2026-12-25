@@ -1674,3 +1674,4 @@
 {"slug": "shugo-chara", "op": "special-also", "special_isbn": "9784063648232", "why": "同じ巻に特装版が2種類在り、片方しか並ばなかった", "backup": ".cache/ua1225/bak4", "at": "2026-12-26", "target": "special-edition-fix.yml"}
 {"slug": "oyasumi-punpun", "op": "special-also", "special_isbn": "9784091590695", "why": "同じ巻に特装版が2種類在り、片方しか並ばなかった", "backup": ".cache/ua1225/bak4", "at": "2026-12-26", "target": "special-edition-fix.yml"}
 {"slug": "tsubasa", "op": "special-also", "special_isbn": "9784063647600", "why": "同じ巻に特装版が2種類在り、片方しか並ばなかった", "backup": ".cache/ua1225/bak4", "at": "2026-12-26", "target": "special-edition-fix.yml"}
+{"slug": "chocolat-no-mahou", "op": "seed-correct", "special_isbn": "9784091591579", "before": "9784091348272", "after": "9784091355478", "why": "9巻 ice shadow のDVD付特装版が8巻の特装版になっていた", "at": "2026-12-26", "backup": ".cache/ua1225/bak5"}
