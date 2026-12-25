@@ -1,6 +1,7 @@
 // ★羅針盤の計算(純関数・依頼書 docs/cloud-briefs/magic-shelf-compass.md)。 DOM/React に触らない(vitest で素のまま読めるよう相対 import のみ)。
 //   2026-12-25 見直し案の採用で作り直し: 真ん中の1冊のまわりに「束」(同じ作者・同じ雑誌…の本の集まり)を置き、押すとその中の本が広がる。
 //   置き場所の計算 = places.ts / 網点の出方 = tones.ts。
+import { isAhead, jstToday } from "../../lib/lite";
 import type { MangaListItem } from "../../lib/schema";
 
 /** 束の種類。 sim = ジャンルの組が近い / simel = 要素の組が近い */
@@ -450,17 +451,15 @@ export function komaCatchSize(text: string): number {
   return 10.5;
 }
 
-type Vols = Pick<MangaListItem, "status" | "max_edition_volumes" | "total_volumes" | "first_volume_date">;
-/** 日本の今日(YYYY-MM-DD) */
-const jstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+type Vols = Pick<MangaListItem, "status" | "max_edition_volumes" | "total_volumes" | "first_volume_date" | "latest_date">;
 
-/** 巻数の言い方: 完結=全N巻 / それ以外=既刊N巻(いちばん長い版の巻数) / 1巻がこれから出る本=発売日。 0巻なら出さない */
+/** 巻数の言い方: 完結=全N巻 / それ以外=既刊N巻(いちばん長い版の巻数。 予約の巻まで数えている時は「N巻」) / 1巻がこれから出る本=発売日。 0巻なら出さない */
 export function komaVolumes(m: Vols, today = jstToday()): string | null {
   const n = m.max_edition_volumes || m.total_volumes || 0;
   if (!n) return null;
   const [, month, day] = (m.first_volume_date ?? "").split("-").map(Number);
   if (month && (m.first_volume_date as string) > today) return `${month}月${day ? `${day}日` : ""}発売`;
-  return m.status === "completed" ? `全${n}巻` : `既刊${n}巻`;
+  return m.status === "completed" ? `全${n}巻` : `${isAhead(m.latest_date, today) ? "" : "既刊"}${n}巻`;
 }
 
 /** キャッチが無い本の吹き出しのコマ = 書誌から言えることだけのナレーション(作らない・推測しない) */

@@ -478,6 +478,12 @@ describe("真ん中の本のコマ割りの判断", () => {
     expect(komaVolumes({ ...m, first_volume_date: null }, "2026-12-25")).toBe("既刊1巻");
   });
 
+  it("予約の巻まで数えている時は「既刊」と言わない", () => {
+    const m = { status: "ongoing" as const, max_edition_volumes: 95, total_volumes: 95, first_volume_date: "1980-01-15" };
+    expect(komaVolumes({ ...m, latest_date: "2027-01-04" }, "2026-12-25")).toBe("95巻");
+    expect(komaVolumes({ ...m, latest_date: "2026-12-04" }, "2026-12-25")).toBe("既刊95巻");
+  });
+
   it("キャッチが無い本のナレーション = 書誌から言えることだけ(掲載誌が無ければ言わない)", () => {
     const mag = (k: string) => (k === "weekly-shonen-jump" ? "週刊少年ジャンプ" : k);
     expect(komaNarration({ year_started: 2015, magazine: "weekly-shonen-jump", status: "completed", max_edition_volumes: 38, total_volumes: 38 }, mag)).toBe(

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { isOpaque } from "@/lib/coverSlim";
+import { isAhead } from "@/lib/lite";
 import { coverUrl, type Manga } from "@/lib/schema";
 import { volCount } from "@/lib/volNotes";
 
@@ -36,6 +37,8 @@ export default function RelatedWorks({
         const cover = coverUrl(m);
         const first = i === 0 || items[i - 1].why !== why;
         const n = Math.max(1, ...m.editions.map((e) => volCount(e.volumes)));
+        // 予約の巻まで数えている時は「既刊」と言わない(lib/lite.ts の vols と同じ)
+        const ahead = isAhead(m.editions.flatMap((e) => e.volumes.map((v) => v.release_date ?? "")).sort().pop());
         const lead = m.catch || m.synopsis;
         return (
           <li key={m.slug} className={first && i > 0 ? "g" : undefined}>
@@ -50,7 +53,7 @@ export default function RelatedWorks({
                 </span>
               )}
               <b>{m.title}</b>
-              <small>{m.status === "completed" ? `全${n}巻・完結` : `既刊${n}巻`}</small>
+              <small>{m.status === "completed" ? `全${n}巻・完結` : `${ahead ? "" : "既刊"}${n}巻`}</small>
               {lead && <span className="ms-rt">{cut(lead)}</span>}
             </Link>
           </li>

@@ -20,6 +20,8 @@ export type Lite = {
   g?: 1 | 2;
   /** 巻数 */
   v?: number;
+  /** 1 = 巻数に、まだ出ていない予約の巻が入っている(「既刊」と言わない) */
+  u?: 1;
   /** 雑誌の名前 */
   m?: string;
   /** 紹介文 */
@@ -34,6 +36,14 @@ export type Lite = {
   i?: string;
 };
 
+/** 日本の今日(YYYY-MM-DD) */
+export const jstToday = (): string => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+/** いちばん新しい巻がまだ出ていないか。 月までしか分からない本は、その月が終わるまで「出た」と言い切らない。
+ *  ★「発売予定」とは書かない = 頁は中身が変わった時しか作り直さないので、発売日を過ぎても「予定」のまま残る(lib/mangaSeo.ts と同じ決まり)。
+ *    「既刊」を外すだけなら、日が過ぎても誤りにならない。 */
+export const isAhead = (latest: string | null | undefined, today = jstToday()): boolean =>
+  !!latest && (latest.length > 7 ? latest > today : latest >= today.slice(0, 7));
+
 export function liteOf(m: MangaListItem, o: { mag?: string | null; by?: boolean; text?: boolean } = {}): Lite {
   const w: Lite = { s: m.slug, t: m.title };
   const c = slimCover(m.cover);
@@ -43,6 +53,7 @@ export function liteOf(m: MangaListItem, o: { mag?: string | null; by?: boolean;
   if (m.status === "ongoing") w.g = 1;
   else if (m.status === "hiatus") w.g = 2;
   if (m.max_edition_volumes) w.v = m.max_edition_volumes;
+  if (w.g && w.v && isAhead(m.latest_date)) w.u = 1;
   if (o.mag) w.m = o.mag;
   if (o.text !== false && m.catch) w.p = m.catch;
   if (o.by) {
@@ -59,11 +70,11 @@ export function years(w: Lite): string {
   if (w.g === 1) return `${w.y}年〜`;
   return w.e && w.e > w.y ? `${w.y}〜${w.e}年` : `${w.y}年`;
 }
-/** "全38巻" / "既刊21巻" / "1冊" */
+/** "全38巻" / "既刊21巻" / "21巻"(予約の巻まで数えている) / "1冊" */
 export function vols(w: Lite): string {
   if (!w.v) return "";
-  if (w.v === 1) return w.g ? "既刊1巻" : "1冊";
-  return `${w.g ? "既刊" : "全"}${w.v}巻`;
+  if (!w.g) return w.v === 1 ? "1冊" : `全${w.v}巻`;
+  return `${w.u ? "" : "既刊"}${w.v}巻`;
 }
 /** 題名の下の1行。 mag = 雑誌も書く */
 export const meta = (w: Lite, mag = true): string => [years(w), vols(w), mag ? w.m : ""].filter(Boolean).join("・");

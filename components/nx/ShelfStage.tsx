@@ -110,7 +110,7 @@ export default function ShelfStage({ shelf, now, whole, find, children }: {
           <div className="now" aria-live={run ? "off" : "polite"}>
             <b>{y}<i>年</i></b>
             <span>
-              {born > 0 && y !== now && y >= born ? <em>{y - born}歳のころ</em> : y === now ? "続いている漫画" : "単行本が出ていた漫画"}
+              {born > 0 && y !== now && y >= born ? <em>{y - born}歳のころ</em> : y === now ? "単行本が出ている漫画" : "単行本が出ていた漫画"}
               <br />
               <strong>{n.toLocaleString()}作</strong>{born > 0 && y !== now && y >= born ? "が続いていた" : ""}
             </span>

@@ -3,7 +3,7 @@ import CompassLink from "@/components/CompassLink";
 import type { GenreShelf } from "@/lib/genrePage";
 import type { GenreSub, HubDef } from "@/lib/hubs";
 import { genreItems, hubHref } from "@/lib/hubs";
-import { liteOf, PR_NOTE } from "@/lib/lite";
+import { liteOf, PR_NOTE, vols } from "@/lib/lite";
 import type { MangaListItem } from "@/lib/schema";
 import { Amb, B2, Card } from "./parts";
 import { Grid } from "./HubRows";
@@ -73,7 +73,7 @@ export default function GenreView({ gkey, name, h1, lead, subs, sub, shelves, it
           <div className="rl">
             {s.w.map((w) => (
               <div key={w.s} className="wb">
-                <Card w={w} text sub={[w.a, w.v === 1 ? "1冊" : `${w.g ? "既刊" : "全"}${w.v}巻`].filter(Boolean).join("・")} />
+                <Card w={w} text sub={[w.a, vols(w)].filter(Boolean).join("・")} />
                 <B2 w={w} />
               </div>
             ))}

@@ -71,12 +71,12 @@ export default function YearStage({ y, now, bars, data, count }: { y: number; no
       )}
       {anime.length > 1 && (
         <section className="se">
-          <h2>{y}年にアニメになった漫画</h2>
+          <h2>{y}年にアニメに{y > now ? "なる" : "なった"}漫画</h2>
           <div className="rl">{anime.map((w) => <Card key={w.s} w={w} sub={w.a ?? ""} />)}</div>
         </section>
       )}
       <section className="se">
-        <h2>月ごとに見る <small>この年に始まった漫画</small></h2>
+        <h2>月ごとに見る <small>この年に{y > now ? "始まる" : "始まった"}漫画</small></h2>
         {dems.length > 1 && (
           <div className="ch" role="group" aria-label="分野">
             <button type="button" aria-pressed={!dem} onClick={() => setDem("")}>すべて<small>{count.toLocaleString()}</small></button>
