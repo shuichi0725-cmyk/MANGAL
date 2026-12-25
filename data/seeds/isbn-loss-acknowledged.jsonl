@@ -433,3 +433,5 @@
 {"isbn13": "9784901819909", "slug_at_loss": "arion", "reason": "コンビニ版=掲載対象外(ユーザ裁定 2026-12-21「コンビニ限定は絶対ドロップ」)。extra_editions に アイランドコミックスPRIMO 1冊", "commit": "130f8df1cd", "at": "2026-12-26"}
 {"isbn13": "9784905579908", "slug_at_loss": "tokiwasou-seishun-monogatari", "reason": "『アイヌ語イラスト辞典』の番号。トキワ荘青春物語の頁から外した(2026-12-24 ユーザ依頼)", "commit": "c48b802732", "at": "2026-12-26"}
 {"isbn13": "9784758027229", "slug_at_loss": "citrus", "reason": "続編『citrus +』6巻の番号。本編6巻の所に入っていたのを正しい番号 9784758076241 に差し替え(citrus + の頁はまだ無い)", "commit": "special-edition-fix-changelog 2026-12-26", "at": "2026-12-26"}
+{"isbn13": "9784074219193", "slug_at_loss": "onna-kudouden-rei", "reason": "『COMIC魂 別冊』(コンビニ版・載せない決まり)。女苦道伝れいは上下巻だけにした", "commit": "b2cdd91f10", "at": "2026-12-26"}
+{"isbn13": "9784864952392", "slug_at_loss": "kemono-sama-ha-ongaeshi-de-harama-setai", "reason": "同じ作者の別の本『ムシャクシャしたので妹の彼氏を寝取ってやりました』の番号。本当の1冊目 9784864954013 に差し替え", "commit": "b2cdd91f10", "at": "2026-12-26"}
