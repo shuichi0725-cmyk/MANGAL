@@ -64,7 +64,7 @@
 
 /* ジャンルの頁 */
 .nx .dw { display: grid; grid-template-columns: repeat(var(--k), 1fr); gap: 6px; margin-top: 14px; align-items: end; }
-.nx .dw a { text-align: center; font-size: 12px; line-height: 1.4; }
+.nx .dw a { text-align: center; font-size: clamp(11px, 3.1vw, 12px); line-height: 1.4; white-space: nowrap; }
 .nx .dw i { display: block; background: #ffffff73; margin-bottom: 4px; }
 .nx .dw :is(.mx, [aria-current]) i { background: var(--lime); }
 .nx .dw [aria-current] { color: var(--lime); }

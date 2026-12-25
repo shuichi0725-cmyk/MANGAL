@@ -1,83 +1,17 @@
-// 使い方(/guide)の本文。 静的な HTML(見本 2026-11-03 から生成)。 写真 = public/guide/*.jpg(本番画面をスマホ幅で撮影)
-// ★写真を撮り直したら注記の枠(.mark の %)も一緒に直す。
-export const GUIDE_BODY = `
-
-<h1>使い方</h1>
-<p class="lead">MANGAL で次の一冊を見つける2つの方法。題名がわかっている時は「検索」、決まっていない時は「羅針盤」。</p>
-<nav class="toc"><a href="#search">🔍 検索</a><a href="#compass" class="cp">🧭 羅針盤</a></nav>
-
-<!-- ───────── 検索 ───────── -->
-<section id="search">
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="#d9f843" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>検索</h2>
-<p class="sec-lead">題名・よみがな・ローマ字・作者名のどれでも探せます。</p>
-
-<div class="step">
-<h3><span class="num">1</span>検索の窓に入れて「検索」</h3>
-<p>トップページの窓か、上の「検索」から。ひらがなでも、ローマ字でもかまいません。</p>
-<div class="stage s-anim"><span class="anim-label">ANIMATION</span>
-  <div class="s-box"><div class="s-input"><span class="pr">mangal&gt;</span><span class="s-type">のだめ</span><span class="s-caret"></span></div><div class="s-btn">検索</div></div>
+// 使い方(/guide)の、動く図と羅針盤の説明。 静的な HTML(見本 2026-11-03 から生成)。 上の「やりたいこと」の答え = page.tsx
+// 写真 = public/guide/*.jpg(スマホ幅で撮影)。 ★写真を撮り直したら、注記の枠(.mark の %)も一緒に直す。
+export const SEARCH_ANIM = `<div class="stage s-anim"><span class="anim-label">ANIMATION</span>
+  <div class="s-box"><div class="s-input"><svg viewBox="0 0 24 24" fill="none" stroke="#d9f843" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span class="s-type">のだめ</span><span class="s-caret"></span></div><div class="s-btn">検索</div></div>
   <div class="s-hand"></div>
   <div class="s-res">
     <div class="s-card"><div class="s-cov" style="background:linear-gradient(135deg,#e85d3b,#f6d34a)"></div><div><div class="t">のだめカンタービレ</div><div class="a">二ノ宮知子 2002〜2010 完結</div></div></div>
     <div class="s-card"><div class="s-cov" style="background:linear-gradient(135deg,#3b7be8,#9ad1f5)"></div><div><div class="t">○○○○○</div><div class="a">作者名 2016〜2017 完結</div></div></div>
     <div class="s-card"><div class="s-cov" style="background:linear-gradient(135deg,#8a3be8,#f59ad1)"></div><div><div class="t">○○○○○○</div><div class="a">作者名 2015〜2022 完結</div></div></div>
   </div>
-</div>
-<div class="kw"><span>のだめ</span><span>nodame</span><span>二ノ宮</span><span>ノダメ</span></div>
-<p class="cap">↑ どれでも同じ作品が出ます</p>
-</div>
+</div>`;
 
-<div class="step">
-<h3><span class="num">2</span>カテゴリで1回しぼる</h3>
-<p>検索のあとに、カテゴリ(アニメ化・完結・連載中・少年・女性…)を押すと、1回で結果がしぼれます。もっと細かい条件は次の「フィルター」で。</p>
-<div class="shot"><img src="/guide/browse.jpg" width="640" height="668" loading="lazy" decoding="async" alt="検索の画面"><div class="mark" style="left:2.8%;top:21.9%;width:94.4%;height:11.6%"><b>1</b></div><div class="mark" style="left:3.7%;top:46.6%;width:92.6%;height:34.7%"><b>2</b></div><div class="mark" style="left:3.7%;top:87.5%;width:92.6%;height:9.4%"><b>3</b></div></div>
-<p class="cap">① 検索の窓 ② カテゴリ(数字はその件数) ③ フィルター</p>
-</div>
-
-<div class="step" id="filter">
-<h3><span class="num">3</span>フィルターで細かく絞る</h3>
-<p>カテゴリの下の「⚙ フィルターで絞り込む」を押すと、条件の札がならんだ画面が開きます。札を押すたびに結果が絞られ、いちばん下のボタンの数字がすぐ変わります。</p>
-<div class="shot"><img src="/guide/f1.jpg" width="640" height="1381" loading="lazy" decoding="async" alt="フィルターの画面"><div class="mark" style="left:3.9%;top:9.2%;width:92.1%;height:8.2%"><b>1</b></div><div class="mark" style="left:54.0%;top:43.5%;width:18.9%;height:3.7%"><b>2</b></div><div class="mark" style="left:65.9%;top:23.0%;width:20.9%;height:3.4%"><b>3</b></div><div class="mark" style="left:4.9%;top:64.8%;width:90.1%;height:3.9%"><b>4</b></div><div class="mark" style="left:3.9%;top:92.7%;width:92.1%;height:5.5%"><b>5</b></div></div>
-<p class="cap">① 選んでいる条件(×で1つずつ外す・「条件をリセット」で全部) ② 選んだ札は光る ③ 札の数字 = いまの条件に足した時に残る作品数 ④ 要素・出版社・連載誌・著者は押すと開く ⑤ 押すと一覧にもどる</p>
-<table class="ftab">
-<tr><th>種類</th><td>アニメ化作品のみ・受賞作品のみ</td></tr>
-<tr><th>連載状態</th><td>完結・連載中・休載</td></tr>
-<tr><th>巻数</th><td>1巻のみ / 2〜5巻 / 6〜10巻 / 11〜15巻 / 16〜20巻 / 21巻以上</td></tr>
-<tr><th>分野</th><td>少年・少女・青年・女性・児童</td></tr>
-<tr><th>ジャンル</th><td>アクション・恋愛・ミステリー・グルメ など32種</td></tr>
-<tr><th>創刊</th><td>1巻が出た年代</td></tr>
-<tr><th>要素</th><td>バンド・料理・成長 など、ジャンルより細かい特徴</td></tr>
-<tr><th>出版社・連載誌・著者</th><td>名前の一覧から選ぶ(著者は五十音)</td></tr>
-<tr><th>並び順</th><td>標準・年代(新しい順/古い順)・タイトル五十音・巻数の多い順</td></tr>
-</table>
-<div class="tip"><b>札の重なり方:</b> ジャンルと要素は「ぜんぶ持っている作品」にしぼります(音楽+コメディ = 両方ある作品)。連載状態・巻数・分野・出版社は「どれか」です(少年+青年 = どちらか)。数字が 0 の札は薄く表示されます。</div>
-</div>
-
-<div class="step">
-<h3><span class="num">4</span>要素で「こういうの」を探す</h3>
-<p>ジャンルだけでは広すぎる時は「要素」を開きます。いまの条件の中で多い順にならぶので、そのまま「この中にどんな話があるか」の目次にもなります。</p>
-<div class="shot"><img src="/guide/f2.jpg?v=20261109" width="640" height="617" loading="lazy" decoding="async" alt="要素を開いたところ"><div class="mark" style="left:4.0%;top:3.1%;width:92.0%;height:8.9%"><b>1</b></div><div class="mark" style="left:4.0%;top:14.1%;width:19.7%;height:7.8%"><b>2</b></div></div>
-<p class="cap">完結 × 音楽 で絞った後に要素を開いたところ。① 押すと開く ② バンド・アイドル・クラシック音楽…から選べる</p>
-<div class="recipe">
-<div class="rh">組み合わせの例</div>
-<div><span>完結</span><span>21巻以上</span><span>スポーツ</span><em>→ 長く一気に読める完結スポーツ</em></div>
-<div><span>1巻のみ</span><span>恋愛</span><em>→ 1冊で終わる恋の話</em></div>
-<div><span>ジャンル:グルメ</span><span>要素:お仕事</span><em>→ 料理の仕事もの</em></div>
-</div>
-<div class="tip">絞った結果の画面の「共有」を押すと、その条件のまま友だちに送れます。</div>
-</div>
-
-<div class="step">
-<h3><span class="num">5</span>一覧表で並べかえる</h3>
-<p>全作品を表で見たい時は ≡メニューの「一覧表」。人気順・50音順・開始年・巻数で並べかえられ、同じフィルターも使えます。</p>
-<div class="tip">うまく出ない時: 「の」「ノ」の違いや、のばし棒(ー)を抜いて試してください。</div>
-</div>
-<a class="cta" href="/browse">検索をひらく ›</a>
-</section>
-
-<!-- ───────── 羅針盤 ───────── -->
-<section id="compass" class="cpsec">
-<h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a5a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>羅針盤</h2>
+export const GUIDE_COMPASS = `<section id="compass" class="cpsec">
+<h2><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a5a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path class="needle" d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>羅針盤のくわしい使い方</h2>
 <p class="sec-lead">真ん中に1冊置くと、つながりのある漫画がまわりに集まります。作者・雑誌・年・ジャンル・要素をたどって、次の本へ進む道具です。読みたい本が決まっていない時に。</p>
 
 <div class="step">
@@ -234,7 +168,4 @@ export const GUIDE_BODY = `
 <dt>好きな本から始めたい</dt><dd>右上の虫めがねを押すと、題名か作者で選べます。</dd>
 </dl>
 <a class="cta cp" href="/compass">羅針盤をひらく ›</a>
-</section>
-
-<p class="foot"><a href="/about">MANGAL について(サイトの目的・データの出どころ) ›</a></p>
-`;
+</section>`;
