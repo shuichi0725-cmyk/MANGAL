@@ -777,6 +777,8 @@ DETECTORS = [
     ("author-missing-artist", ["_audit-author-missing-artist.py"], "author-missing-artist.tsv", False),
     # 始まりの年が最古の巻より後(2026-12-25 らーめん再遊記型=予約頁に前の巻を足した207頁)。0 が正常
     ("start-year-late", ["_audit-start-year-late.py"], "start-year-late.tsv", False),
+    # 題の言葉だけで漫画を外していないか(2026-12-25 キテレツ大百科型)。未判定0・食い違い0 が正常
+    ("title-word-drops", ["_audit-title-word-drops.py"], "title-word-drops.tsv", False),
 ]
 
 

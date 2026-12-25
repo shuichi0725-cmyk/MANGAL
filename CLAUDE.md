@@ -107,6 +107,7 @@
 | 39 | 新装版/完全版の別頁層 (7人のシェイクスピア型) | `scripts/_audit-reissue-split-pages.py` | reissue-split-pages.tsv | EXACT/PREFIX の新規。新装版・完全版・愛蔵版が元作品と**巻の重ならない別頁**(#38では見えない)。是正=1件ずつ楽天captionで同作確認→`extra-editions.yml`で元頁に版タブ+page-dedup。別頁でよい組は `reissue-split-ack.tsv` |
 | 40 | 作画者の抜け層 (はたらく細胞BLACK型) | `scripts/_audit-author-missing-artist.py` | author-missing-artist.tsv | **ORIG_ONLY**(著者欄が原作者だけ)の新規。取込が作者表に未登録の人を黙って飛ばすため起きる。[作画]タグの在る分は promote が自動で補う=残りをここで拾う。是正=`author-overrides.json`(公開slug)。★MISMATCH/PARTIAL は同一人物の別表記・合作が混ざる=自動適用禁止 |
 | 41 | 始まりの年が最古の巻より後の層 (らーめん再遊記型) | `scripts/_audit-start-year-late.py` | start-year-late.tsv | **LATE 0**。予約の巻だけで作った頁に前の巻を足すと、作った時の年が残る型(2026-12-25 に207頁を是正・promote に手当て済み)。出たら年の種か、混ざった古い巻を見る |
+| 42 | 題の言葉の番人 (キテレツ大百科型) | `scripts/_audit-title-word-drops.py` | title-word-drops.tsv | **未判定 0・食い違い 0**。題に「の秘密」「大百科」「映画」などが入るだけで漫画を外していた型(2026-12-25 に128頁を回収)。未判定が出たら中身を見て `title-word-rulings.tsv` に1行足す |
 
 - 既知の例外型: 再登録の別 ID 二重化 / MADB 形式変更 (= タグ消失・年→巻番号) / 成年誤 flag (= 新レーベル未カバー) / 雑誌漏れ (= cm105 凍結) / 巻番号水増し (= 下=3型)。
 
@@ -418,7 +419,7 @@ MANGAL は **漫画作品** の database。 以下は **掲載対象外** (= 弾
 ### series-level (= scripts/_promote-bulk-v2.py の DROP_TITLE_PREFIX_PATTERNS)
 
 - 「テレビアニメ版」「TVアニメ版」「アニメコミック」 = アニメコミカライズ
-- 「劇場版」「映画」「OVA」 = 映像作品 + その コミカライズ
+- 「劇場版」「映画」「OVA」 = 映像作品 と、アニメの絵を並べた本 (★漫画家が描いた漫画版は載せる = 下の「関連書 patterns」の 2026-12-25 裁定)
 - 「ノベライズ」「ノベル」 = 小説版
 - 「英訳・」「英訳」 = 翻訳版 (= 元 ja 版 別 entry で keep される、 翻訳 別 product 扱い)
 
@@ -432,6 +433,11 @@ drop imprint patterns:
   - 'novel' / 'novels' (= 「Shonen sunday novels」 等 = ライトノベルレーベル / 小説版)
 
 ### 関連書 patterns (= scripts/_promote-bulk-v2.py の DROP_TITLE_CONTAINS_PATTERNS)
+
+- ★★**題の言葉だけでは外さない**(2026-12-25 ユーザ裁定「表の通り」)。判定の正本 = `data/seeds/title-word-rulings.tsv`(題ごとに 載せる/外す)で、promote も取り込みも**この表を先に見る**。
+  下の語の一覧は「外してよいか確かめる候補を見つけるため」の物。新しく当たった題は番人(#42)の「未判定」に出る → 中身を見て表に足す。
+- ★**漫画家が描いた映画・アニメの漫画版は載せる**(劇場版ポケットモンスター・映画クレヨンしんちゃん 等。同日裁定)。外すのは、アニメの絵を並べた本(アニメコミック・フィルムコミック)・研究本・図鑑・英訳・アンソロジー・既刊の選り抜き・コンビニ版。
+- 「傑作選」「漫画集」でも、初めて本になる物は選り抜きではない = 載せる。
 
 ### 表示 sort 仕様 (= 2026-05-26 確定)
 
