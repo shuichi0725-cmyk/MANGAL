@@ -7,9 +7,10 @@ import {
   prewarmSearch,
   searchWithTiers,
 } from "@/lib/clientSearch";
-import { ensureFullIndex, isFullIndexLoaded, useMangaIndex } from "@/lib/useMangaIndex";
+import { ensureFullIndex, isCatchLoaded, isFullIndexLoaded, useMangaIndex } from "@/lib/useMangaIndex";
 import { authorsWithKana } from "@/lib/filters";
-import type { MangaListItem } from "@/lib/schema";
+import { peekStory, storySearch } from "@/lib/storySearch";
+import type { Genre, MangaListItem } from "@/lib/schema";
 
 /**
  * ★FilterPanel を出す画面の共通配線 (2026-09-06)。
@@ -27,6 +28,7 @@ import type { MangaListItem } from "@/lib/schema";
  *   - withCatch  : カード表示にキャッチ文が要るか(/browse=要る, /list=要らない)
  *   - query      : 検索語の出どころ(/browse=FilterState.query, /list=独立state の q)
  *   - authorsReady: 著者50音を作ってよいか(/list は抽斗を一度開くまで作らない=実測166msの節約)
+ *   - story       : 話の中身(紹介文と要素)でも探すか。 渡すのはジャンルの一覧(/browse と、そこに居る時の左の柱だけ)
  *   - enabled     : 索引の取得を要求してよいか(既定 true)。PC左レールだけ false から始める
  *                   = 素通りの読者に 6.06MB + haystack前計算3.7秒を課さないため(2026-09-08)。
  */
@@ -42,7 +44,9 @@ export type FilterPanelData = {
   hasQuery: boolean;
   /** 検索の一致(slug→tier)。検索語が無ければ null。 */
   searchTiers: Map<string, number> | null;
-  /** 一致slug集合 = FilterPanel の matchedSlugs。検索語が無ければ null。 */
+  /** 話の中身に当たった作品(slug→当たりの数)。 まだ数えていない間と story なしは null。 */
+  storyHits: Map<string, number> | null;
+  /** 一致slug集合 = FilterPanel の matchedSlugs(story の時は、話の中身に当たった物も足す)。検索語が無ければ null。 */
   matchedSlugs: Set<string> | null;
   /** 検索語はあるが索引が未到着(= 一覧側の「検索しています…」)。 */
   searchLoading: boolean;
@@ -59,8 +63,9 @@ export function useFilterPanelData(opts: {
   withCatch?: boolean;
   authorsReady?: boolean;
   enabled?: boolean;
+  story?: Genre[] | null;
 }): FilterPanelData {
-  const { query, withCatch = false, authorsReady = true, enabled = true } = opts;
+  const { query, withCatch = false, authorsReady = true, enabled = true, story = null } = opts;
 
   // ★一覧 manga は軽量索引をクライアント遅延ロード (= SSR props で 65k を送らない)。
   const mangaIndex = useMangaIndex({ withCatch, enabled });
@@ -88,9 +93,22 @@ export function useFilterPanelData(opts: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [hasQuery, needle, manga, altTick],
   );
+
+  // ★話の中身の検索(2026-12-25)は、題名・作者の結果を描いた後に別の仕事として回す = 結果の出る速さは今までと同じ。
+  //   ★紹介文が届くまでは数えない(届く前に数えると、要素だけの半端な結果や「0作」が一瞬出る)。 届かなかった時も isCatchLoaded は立つ。
+  const [told, setTold] = useState<{ q: string; of: MangaListItem[]; map: Map<string, number> } | null>(null);
+  const wantStory = !!story && hasQuery && !indexLoading && isFullIndexLoaded() && isCatchLoaded();
+  useEffect(() => {
+    if (!wantStory) return;
+    const id = setTimeout(() => setTold({ q: needle, of: manga, map: storySearch(needle, manga, story ?? []) }), 0);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantStory, needle, manga, altTick]);
+  const storyHits = !wantStory ? null : told?.q === needle && told.of === manga ? told.map : peekStory(needle, manga);
+
   const matchedSlugs = useMemo(
-    () => (searchTiers ? new Set(searchTiers.keys()) : null),
-    [searchTiers],
+    () => (searchTiers ? new Set([...searchTiers.keys(), ...(storyHits?.keys() ?? [])]) : null),
+    [searchTiers, storyHits],
   );
 
   const searchLoading = hasQuery && indexLoading;
@@ -115,6 +133,7 @@ export function useFilterPanelData(opts: {
     needle,
     hasQuery,
     searchTiers,
+    storyHits,
     matchedSlugs,
     searchLoading,
     searchPending,

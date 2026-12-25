@@ -1,0 +1,93 @@
+/* 検索の頁(app/HomeClient.tsx・components/BrowseShell.tsx) */
+
+/* 検索窓と条件の札 = 上に貼り付く。 PC は左の柱に窓と条件があるので出さない */
+.nx .sb { position: sticky; top: var(--chrome-h); z-index: 9; background: var(--bg); padding: 12px 16px 10px; border-bottom: 1px solid var(--ln); }
+.nx .sb form { display: flex; align-items: center; gap: 4px; border: 2px solid var(--lime); border-radius: 6px; background: #050505; padding-left: 12px; overflow: hidden; }
+.nx .sb svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--lime); stroke-width: 2.2; }
+.nx .sb input { flex: 1; min-width: 0; height: 50px; padding: 0 6px; background: none; color: var(--ink); font-size: 16.5px; font-weight: 700; outline: 0; }
+.nx .sb input::placeholder { color: #ffffffa6; font-weight: 400; }
+.nx .sb input::-webkit-search-cancel-button { display: none; }
+.nx .sb form button { flex: none; height: 50px; padding: 0 15px 1px; background: var(--lime); color: #141600; font-size: 14.5px; font-weight: 900; }
+.nx .sb form .x { width: 40px; padding: 0; background: none; color: var(--mut); text-align: center; font-size: 20px; font-weight: 400; }
+.nx .cond { margin-top: 9px; }
+.nx .cond i { width: 7px; height: 7px; margin-left: 1px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.nx .cond .set { border-color: var(--lime); color: var(--lime); }
+.nx .cond .opn { background: #1f1e1a; border-color: var(--lime); }
+.nx .pan { max-height: 46dvh; margin-top: 8px; padding: 10px 12px 12px; overflow-y: auto; overscroll-behavior: contain; background: #1f1e1a; border-top: 3px solid var(--lime); }
+.nx .pan .ch { margin: 0; padding: 0; }
+.nx .tx1 { min-height: 40px; margin-top: 8px; font-size: 13.5px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 探した言葉と同じ名前の頁 */
+.nx .sg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.nx .sg a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px 5px; border: 1px solid var(--c); border-radius: 5px; font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.nx .sg em { flex: none; font-size: 12px; color: var(--c); }
+.nx .sg small { flex: none; font-size: 12px; font-weight: 400; color: var(--mut); }
+
+/* 結果 */
+.nx .rs { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding-top: 14px; }
+.nx .rs h1 { font-size: 19px; font-weight: 900; line-height: 1.5; overflow-wrap: anywhere; }
+.nx .rs h1 span { display: none; }
+.nx .rs h1 small { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: var(--mut); }
+.nx .rs .seg { margin-left: auto; }
+.nx .res .dc:first-of-type { margin-top: 14px; }
+.nx .res .gr { --c: 4; }
+.nx .res .li b small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--mut); }
+.nx .res .story .li p { -webkit-line-clamp: 5; }
+.nx .bk1 { margin-left: auto; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.nx .more1 { padding: 18px 0; text-align: center; }
+.nx .arts { display: grid; gap: 8px; margin-top: 14px; }
+.nx .wait { padding: 46px 0; text-align: center; font-size: 14.5px; }
+.nx .wait::before { content: ""; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border: 3px solid #ffffff40; border-top-color: var(--lime); border-radius: 50%; animation: nx-turn .9s linear infinite; }
+@keyframes nx-turn { to { transform: rotate(1turn); } }
+.nx .shr { position: relative; }
+.nx .shr > button { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 11px; border: 1px solid #ffffff66; border-radius: 5px; font-size: 13px; font-weight: 700; }
+.nx .shr > button::after { content: ""; position: absolute; inset: -5px 0; }
+.nx .shr > button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.nx .shr > div { position: absolute; z-index: 8; left: 0; top: calc(100% + 7px); padding: 10px; background: #1f1e1a; border: 1px solid #ffffff59; border-radius: 6px; box-shadow: 0 10px 24px #000c; }
+.nx .shr > div > div { display: flex; gap: 7px; margin: 0; white-space: nowrap; }
+
+/* まだ探していない時 */
+.nx .sh1 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.nx .sh1 h1 { font-size: 19px; font-weight: 900; line-height: 1.5; }
+.nx .sh1 h1 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--mut); }
+.nx .sh1 .note { flex: none; margin: 0; }
+.nx .sh1 a { display: inline-block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+.nx .ex { display: grid; gap: 8px; margin-top: 12px; }
+.nx .ex a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 58px; padding: 7px 12px 7px 7px; border: 1px solid #ffffff4d; border-radius: 5px; line-height: 1.45; }
+.nx .ex .cv { width: 34px; grid-row: 1 / 3; }
+.nx .ex b { align-self: end; font-size: 15px; }
+.nx .ex small { align-self: start; font-size: 12.5px; color: var(--mut); }
+.nx .tt { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+.nx .tt a { position: relative; height: 112px; overflow: hidden; border-radius: 5px; background: #1c1b18; }
+.nx .tt b { position: absolute; left: 12px; bottom: 9px; font-size: 15px; line-height: 1.35; }
+.nx .tt b small { display: block; font-size: 12px; font-weight: 400; color: var(--mut); }
+.nx .tt .fan { position: absolute; right: -6px; top: -6px; display: flex; }
+.nx .tt .fan .cv { width: 46px; margin-left: -14px; transform: rotate(6deg); box-shadow: -2px 2px 6px #000a; }
+
+/* テスト環境だけの道具 */
+.nx .lab { margin: 40px 16px 0; padding: 10px 12px; border: 1px dashed #ffffff59; font-size: 12px; }
+.nx .lab summary { cursor: pointer; }
+.nx .lab .ch { flex-wrap: wrap; margin: 8px 0 0; padding: 0; overflow: visible; }
+
+/* ページ送り */
+.nx nav[aria-label="ページ送り"] { margin-top: 26px; }
+
+@media (hover: hover) { .nx :is(.ex a, .sg a):hover { background: #1f1e1a; } }
+@media (min-width: 760px) {
+  .nx .sb { padding: 16px 0 12px; }
+  .nx .pan { padding: 12px 16px 14px; }
+  .nx .ex { grid-template-columns: 1fr 1fr; }
+  .nx .tt { grid-template-columns: repeat(4, 1fr); }
+  .nx .tt a { height: 128px; }
+  .nx .tt .fan .cv { width: 58px; }
+  .nx .res .gr { --c: 6; }
+  .nx .arts { grid-template-columns: 1fr 1fr; }
+  .nx .lab { margin: 40px 0 0; }
+}
+@media (min-width: 1024px) {
+  .nx .sb { display: none; }
+  .nx .rs { padding-top: 26px; }
+  .nx .rs h1 { font-size: 23px; }
+  .nx .rs h1 span { display: inline; margin-right: 10px; }
+  .nx .sh1 h1 { font-size: 23px; }
+}

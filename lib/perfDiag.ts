@@ -29,6 +29,9 @@ export type PerfDiag = {
   /** 直近の検索実行 */
   searchMs: number | null;
   searchHits: number | null;
+  /** 話の中身の検索(2026-12-25・題名の結果を描いた後に別の仕事で回す) */
+  storyMs: number | null;
+  storyHits: number | null;
   /** 別名索引(初回検索時に遅延取得) */
   altFetchMs: number | null;
   /** ★2026-09-23: フル索引の形式(col=列形式・軽い / row=行配列へフォールバック) */
@@ -53,6 +56,8 @@ export const perfDiag: PerfDiag = {
   hayIdleRows: 0,
   searchMs: null,
   searchHits: null,
+  storyMs: null,
+  storyHits: null,
   altFetchMs: null,
   idxFormat: null,
   catchFormat: null,

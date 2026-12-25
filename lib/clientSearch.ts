@@ -733,6 +733,14 @@ export function searchWithTiers(query: string, items: MangaListItem[]): Map<stri
   return out;
 }
 
+/** 話の中身の検索(lib/storySearch.ts)用: その言葉が、i 番目の作品の題名か作者に当たるか。 */
+export function termMatcher(term: string, items: MangaListItem[]): (i: number) => boolean {
+  const f = tokenForms(term);
+  if (!f.q) return () => false;
+  const hay = ensureHay(items, !f.jp);
+  return (i) => rowMatchTier(hay, i, f) > 0;
+}
+
 /** 互換API: マッチした slug 集合(一覧 filter と AND 合成して使う)。 */
 export function searchSlugs(query: string, items: MangaListItem[]): Set<string> {
   return new Set(searchWithTiers(query, items).keys());

@@ -170,7 +170,10 @@ function RailInner({ masters }: { masters: RailMasters }) {
   //   それなのに索引到着と同時に 69,241件×著者を畳んでソートしていた。
   //   /list は同じ理由で `authorsReady: filterUsed` にしてある(2026-08-01)。レールだけ
   //   渡し忘れていた= 見えない物のために払う、直前に潰したのと同じ型。
-  const fp = useFilterPanelData({ query: state.query, enabled: wantIndex, authorsReady: touched });
+  //   ★/browse に居る時は、話の中身に当たった作品も数える(2026-12-25)= 真ん中の結果と件数がそろう。
+  //     紹介文は頁の本体が読むので、ここで読み足す物は無い。
+  const onBrowse = pathname === "/browse";
+  const fp = useFilterPanelData({ query: state.query, enabled: wantIndex, authorsReady: touched, withCatch: onBrowse, story: onBrowse ? masters.genres : null });
 
   // ★出版社/連載誌マスタ(48.6KB)は静的JSONから1回だけ取る(2026-09-09)。
   //   レールが見えている時(isLg)だけ = モバイルは1バイトも払わない。

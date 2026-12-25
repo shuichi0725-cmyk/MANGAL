@@ -93,6 +93,8 @@ def excluded(key: str) -> bool:
         return True
     if key.startswith("vc/"):   # 本棚の巻の書影(2026-10-31)= 週次/差分反映が data/vc から配る
         return True
+    if key.startswith("data/nx/"):   # ビルドの時に全作品から作る表(作者の行き先・メニューの表紙 2026-12-25)= 抜粋のビルドの物を本番へ出さない
+        return True
     return False
 
 

@@ -1,4 +1,5 @@
 import { hasRakutenPaper } from "./amazon";
+import { keyFromKana, slugifyRomaji as slugify } from "./authorKey";
 import { liteOf, type Lite } from "./lite";
 import { loadAllManga, loadMangaListIndex, loadMasters } from "./loadData";
 import { kanaToRomaji } from "./romaji";
@@ -33,13 +34,6 @@ const AUTHOR_KEY_PIN: Record<string, string> = {
   // 生年不明=読みで区別。 romaji ryou は 凌/りょう と衝突するので固定(既存の -2/-3 を動かさない)
   "涼（リョウ）": "ryou-samesakura",
 };
-
-function slugify(romaji: string): string {
-  return romaji
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 /** 1巻の Kindle の番号と、Amazon に紙の頁が在る ISBN(= 検索でなく商品の頁へ直行できる物だけ)。 */
 function shopOf(m: Manga): Pick<Lite, "k" | "i"> {
@@ -220,6 +214,13 @@ export function authorKeyFor(name: string): string | null {
     for (const [k, a] of authorMap()) _byName.set(a.name, k);
   }
   return _byName.get(name) ?? null;
+}
+
+/** よみから作ったアドレスと違う人だけ(名前 → key)。 ブラウザの検索が作者の頁へ送るのに使う(lib/authorKey.ts)。 */
+export function authorKeyExceptions(): Record<string, string> {
+  const x: Record<string, string> = {};
+  for (const a of authorMap().values()) if (!a.kana || keyFromKana(a.kana) !== a.key) x[a.name] = a.key;
+  return x;
 }
 
 let _pages: AuthorsPages | null = null;

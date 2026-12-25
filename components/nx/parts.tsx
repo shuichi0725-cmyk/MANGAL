@@ -6,7 +6,9 @@ import { fullCover, isOpaque } from "@/lib/coverSlim";
 import { askFor, meta, years, vols, type Lite } from "@/lib/lite";
 import { amazonByName, amazonFor, kindleDpLink, openStoreApp } from "@/lib/storeLinks";
 import { bigCover } from "@/lib/volCovers";
+import ShareButtons from "@/components/ShareButtons";
 import { tint } from "@/components/stageParts";
+import { useDismiss } from "@/lib/useDismiss";
 // ★見た目は専用CSSへ(Tailwind の新しいクラスを書くと全頁の共通CSSが変わる)。
 import "./nx.css";
 
@@ -156,4 +158,20 @@ export function useSeen<T extends HTMLElement>(): [React.RefObject<T | null>, bo
     return () => io.disconnect();
   }, []);
   return [ref, seen];
+}
+
+/** 共有 = 押すと ポスト・LINE・共有 が出る(作品頁の ShareMenu と同じ)。 送る先は、押した時のアドレス(絞り込みつき) */
+export function Share({ title }: { title: string }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useDismiss(box, open, () => setOpen(false));
+  return (
+    <div ref={box} className="shr">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M7 11H4.5v9.5h15V11H17" /></svg>
+        共有
+      </button>
+      {open && <div><ShareButtons title={title} titleSuffix={false} url="https://mangal-db.com" getUrl={() => window.location.href} className="" /></div>}
+    </div>
+  );
 }
