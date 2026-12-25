@@ -2360,7 +2360,8 @@ def _seller_to_publisher(o: dict) -> bool:
                     elif q != v["publisher"]:
                         v["publisher"] = q
                         changed = True
-                elif base and _pub_role.roles().get(str(v.get("isbn13") or "")):
+                elif base and (_pub_role.roles().get(str(v.get("isbn13") or ""))
+                               or str(v.get("isbn13") or "") in _pub_role.rules()["isbn"]):
                     # 種で並べた版は _mark_volume_publishers を通らない = 版の多数決と違う社の巻に、ここで印を付ける
                     q = _pub_role.resolve(v["isbn13"], base)
                     if q != x.get("publisher"):

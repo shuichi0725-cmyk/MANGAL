@@ -124,6 +124,7 @@ def rules():
                 g.setdefault(norm(n), set()).add(i)
         _RULE = {"group": g, "own": {norm(x) for x in d.get("own_name") or []},
                  "not": {norm(x) for x in d.get("not_company") or []},
+                 "isbn": {str(k): v for k, v in (d.get("by_isbn") or {}).items()},
                  "spell": {re.sub(r"\s", "", k): v for k, v in (d.get("spelling") or {}).items()}}
     return _RULE
 
@@ -147,6 +148,9 @@ def keep(seller, pub):
 
 def resolve(isbn13, shown):
     """いま出す名前 → 出すべき名前。印の無い本・書誌に無い本は、書き方だけ整えて返す"""
+    one = rules()["isbn"].get(str(isbn13 or ""))
+    if one:
+        return one                            # 1冊ずつ確かめて決めた物(書誌に記録の無い巻)
     now = spell(display(shown))
     r = roles().get(str(isbn13 or ""))
     if not r:
