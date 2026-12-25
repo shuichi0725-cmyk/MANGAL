@@ -283,6 +283,14 @@ def main():
         sys.exit(3)
 
     os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
+    # ★消さなかったキーは台帳に残す(2026-12-26 週次で実踏): 旧=削除を止めた回(prune_block)も --prune 無しの回も、
+    #   台帳を out/ の中身だけで上書きしていた。案内どおり `--prune --prune-max N` で再実行しても候補が0件になり、
+    #   改名・非掲載の旧ページ(この日は 5,752 キー)が本番に200で残り続ける(孤児1,041頁と同じ型)。
+    _kept = [k for k in to_del if not a.prune or prune_block]
+    for k in _kept:
+        nextm[k] = prev[k]
+    if _kept:
+        print(f"  消していないキー {len(_kept):,} 件は台帳に残した(次の --prune で消せる)")
     json.dump(nextm, open(MANIFEST, "w", encoding="utf-8"))
     print(f"完了: put {len(to_put)} / manifest更新 {MANIFEST}")
 
