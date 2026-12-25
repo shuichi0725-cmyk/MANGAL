@@ -2,6 +2,7 @@
 
 /* 大きい年と ▶ */
 .nx .now { display: flex; align-items: flex-end; gap: 12px; margin-top: 4px; }
+.nx .bar + .now { margin-top: 14px; }
 .nx .now b { flex: none; white-space: nowrap; font-size: 52px; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; font-feature-settings: "tnum"; }
 .nx .now b i { font-size: 24px; margin-left: 2px; }
 .nx .now span { min-width: 0; padding-bottom: 5px; font-size: 14px; line-height: 1.45; }

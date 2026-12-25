@@ -15,7 +15,6 @@
 .nx .cond .opn { background: #1f1e1a; border-color: var(--lime); }
 .nx .pan { max-height: 46dvh; margin-top: 8px; padding: 10px 12px 12px; overflow-y: auto; overscroll-behavior: contain; background: #1f1e1a; border-top: 3px solid var(--lime); }
 .nx .pan .ch { margin: 0; padding: 0; }
-.nx .tx1 { min-height: 40px; margin-top: 8px; font-size: 13.5px; text-decoration: underline; text-underline-offset: 4px; }
 
 /* 探した言葉と同じ名前の頁 */
 .nx .sg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -36,8 +35,6 @@
 .nx .bk1 { margin-left: auto; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .nx .more1 { padding: 18px 0; text-align: center; }
 .nx .arts { display: grid; gap: 8px; margin-top: 14px; }
-.nx .wait { padding: 46px 0; text-align: center; font-size: 14.5px; }
-.nx .wait::before { content: ""; display: block; width: 34px; height: 34px; margin: 0 auto 14px; border: 3px solid #ffffff40; border-top-color: var(--lime); border-radius: 50%; animation: nx-turn .9s linear infinite; }
 @keyframes nx-turn { to { transform: rotate(1turn); } }
 
 /* まだ探していない時 */

@@ -1,0 +1,57 @@
+/* ≡メニュー(components/nx/MenuPanel.tsx)。 body の直下に出る = .nx の外なので、色はサイト共通の変数を使う */
+.mnu { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; background: var(--color-paper); color: var(--color-ink); outline: 0; --mn-m: rgba(242, 242, 236, 0.74); --mn-b: #1c1b18; }
+.mnu a { color: inherit; text-decoration: none; }
+.mn-in { max-width: 640px; margin: auto; padding: 0 16px 40px; }
+.mn-h { display: flex; align-items: center; height: 58px; }
+.mn-h a { display: flex; align-items: center; height: 48px; font-size: 18px; font-weight: 700; letter-spacing: -0.025em; }
+.mn-h i { color: var(--color-accent); font-style: normal; }
+.mn-h button { width: 48px; height: 48px; margin: 0 -10px 0 auto; font-size: 27px; line-height: 1; }
+
+.mn-s { position: relative; display: flex; }
+.mn-s svg { position: absolute; left: 14px; top: 15px; width: 22px; height: 22px; fill: none; stroke: var(--color-accent); stroke-width: 2.2; pointer-events: none; }
+.mn-s input { flex: 1; min-width: 0; height: 52px; padding: 0 8px 0 45px; border: 2px solid var(--color-accent); border-right: 0; border-radius: 6px 0 0 6px; background: #050505; color: var(--color-ink); font-size: 16px; }
+.mn-s input::placeholder { color: var(--mn-m); opacity: 1; }
+.mn-s input:focus { outline: 0; background: #14150c; }
+.mn-s button { flex: none; width: 68px; border: 2px solid var(--color-accent); border-radius: 0 6px 6px 0; background: #050505; color: var(--color-accent); font-size: 15px; font-weight: 900; }
+
+.mn-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.mn-4 a { padding: 11px 2px 10px; border-radius: 5px; background: var(--mn-b); text-align: center; line-height: 1.35; }
+.mn-4 svg { display: block; width: 27px; height: 27px; margin: 0 auto 5px; stroke-width: 1.7 !important; }
+.mn-4 b { display: block; font-size: 14.5px; }
+.mn-4 small { display: block; font-size: 12px; color: var(--mn-m); white-space: nowrap; }
+
+.mnu h2 { margin-top: 24px; font-size: 16px; font-weight: 900; }
+.mn-6 { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; border: solid var(--color-line); border-width: 1px 0 0 1px; }
+.mn-6 a { padding: 9px 6px 10px; border: solid var(--color-line); border-width: 0 1px 1px 0; text-align: center; line-height: 1.35; }
+.mn-6 b { display: block; font-size: 16px; }
+.mn-6 small { font-size: 12px; color: var(--mn-m); }
+
+/* コーナー = 右に表紙3枚・左に名前 */
+.mn-c { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+.mn-c a { position: relative; height: 74px; overflow: hidden; border-radius: 5px; background: var(--mn-b); }
+.mn-c a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1c1b18 42%, #1c1b1800 78%); }
+.mn-c b { position: absolute; left: 11px; bottom: 8px; z-index: 1; font-size: 14px; line-height: 1.35; text-shadow: 0 0 6px #000, 0 0 2px #000, 0 1px 2px #000; }
+.mn-c span { position: absolute; right: -6px; top: 0; display: flex; }
+.mn-c img { width: 46px; height: 66px; margin-left: -14px; object-fit: cover; transform: rotate(5deg); box-shadow: -2px 2px 6px #000a; }
+
+.mn-t { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 4px; }
+.mn-t a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #ffffff73; }
+.mn-i { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--color-line); }
+.mn-i a { font-size: 13.5px; font-weight: 400; text-decoration: none; color: var(--mn-m); }
+.mn-in > p { margin-top: 12px; font-size: 12px; color: var(--mn-m); }
+
+.mnu :is(a, button):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@media (hover: hover) {
+  .mn-4 a:hover, .mn-c a:hover { background: #2a2922; }
+  .mn-6 a:hover { background: var(--mn-b); }
+  .mn-t a:hover { color: var(--color-accent); }
+}
+@media (min-width: 1000px) {
+  .mn-in { max-width: 1152px; }
+  /* 右 = コーナー / 左 = 探す・道具(1画面に収まる) */
+  .mn-2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 40px; }
+  .mn-b { grid-row: 1 / 3; grid-column: 2; }
+  .mnu .mn-b h2 { margin-top: 0; }
+  .mn-i { margin-top: 12px; }
+  .mn-6 a { padding: 13px 6px 14px; }
+}

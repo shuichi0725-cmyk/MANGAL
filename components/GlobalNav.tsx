@@ -39,12 +39,13 @@ const NAV_SVG: Record<string, { d: string; circle?: [number, number, number] }> 
   本棚: { d: "M4 4h4v16H4zM9 7h4v13H9zM14.2 6.3l3.8-1 3.3 12.6-3.8 1zM3 20h18" },
 };
 
-function NavSvg({ label }: { label: string }) {
+/** ≡メニュー(components/nx/MenuPanel.tsx)も同じ絵を使う */
+export function NavSvg({ label, className = "h-[18px] w-[18px]" }: { label: string; className?: string }) {
   const s = NAV_SVG[label];
   if (!s) return null;
   return (
     // ★羅針盤だけ赤+針が揺れる(2026-11-02 ユーザ裁定・app/globals.css の .compass-needle)
-    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" style={{ stroke: label === "羅針盤" ? "var(--color-compass)" : "var(--color-accent)", fill: "none", strokeWidth: 1.9 }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} style={{ stroke: label === "羅針盤" ? "var(--color-compass)" : "var(--color-accent)", fill: "none", strokeWidth: 1.9 }}>
       {s.circle && <circle cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} />}
       <path d={s.d} className={label === "羅針盤" ? "compass-needle" : undefined} />
     </svg>
