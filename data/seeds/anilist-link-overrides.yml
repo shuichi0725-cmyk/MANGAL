@@ -1497,3 +1497,5 @@ overrides:
   - {key: "qid:Q11278817|name:ちぇんじ!", action: drop}
   - {key: "qid:Q11454794|name:Heat", action: relink, to_id: 35309}
   - {key: "qid:Q11539842|name:TOMORROW", action: drop}
+  # 2026-12-26 同じ題の別作者の作品を自分のページにした時の付け替え(今までの結び先は別の作者の作品だった)
+  - {key: "qid:Q11411411|name:FAKE", action: drop}
