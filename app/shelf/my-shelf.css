@@ -218,6 +218,7 @@
 .sh .sh-go .b { flex: 0 1 190px; }
 .sh-ts { bottom: 14px; left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 560px; margin: 0 auto; padding: 5px 6px 5px 14px; border-radius: 6px; background: #f5f2e9; color: #171510; box-shadow: 0 6px 20px #000c; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
 .sh-ts.up { bottom: 92px; }
+.sh-ts span { word-break: auto-phrase; }
 .sh-ts button { flex: none; min-height: 42px; padding: 0 12px; border-radius: 4px; font-weight: 900; text-decoration: underline; text-underline-offset: 4px; }
 @media (hover: hover) {
   .sh-v:not(.on) > button:hover .im { transform: translateY(-5px); }

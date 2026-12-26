@@ -42,10 +42,13 @@ export default function ShelveButton({ slug, editions, maxTotal }: Props) {
   useDismiss(box, open, () => setOpen(false));
   // 直している1冊の key / "add" = ほかの版を足す
   const [edit, setEdit] = useState<string | null>(null);
+  // いま取り出した1冊(押し間違えた時に、巻数ごと元へ戻せる)
+  const [gone, setGone] = useState<ShelfItem | null>(null);
   const [covers, setCovers] = useState<Map<string, string | null>>(new Map());
   useEffect(() => {
     if (!open) return;
     setEdit(null);
+    setGone(null);
     // 一覧の小さな表紙 = その版の1巻(版が2つ以上の作品だけ・開いた時に1回)
     if (multi) loadEditionCovers(slug).then(setCovers);
   }, [open, multi, slug]);
@@ -67,6 +70,7 @@ export default function ShelveButton({ slug, editions, maxTotal }: Props) {
       }),
     );
     setEdit(null);
+    setGone(null);
   };
   // まだしまっていない版
   const rest = eds.filter((e) => !mine.some((x) => x.edition === e.label));
@@ -111,7 +115,10 @@ export default function ShelveButton({ slug, editions, maxTotal }: Props) {
             onEdition={(ed) => put(x.shelf, Math.min(x.owned ?? 0, releasedOf(ed.total, ed.soon ?? [])), ed, k)}
             onOwned={(n) => update((s) => setOwned(s, k, n))}
             onMove={(shelf) => update((s) => moveItem(s, k, shelf))}
-            onRemove={() => update((s) => removeItem(s, k))}
+            onRemove={() => {
+              setGone(x);
+              update((s) => removeItem(s, k));
+            }}
           />
         )}
       </li>
@@ -132,6 +139,20 @@ export default function ShelveButton({ slug, editions, maxTotal }: Props) {
 
       {open && (
         <div id={panelId} className="ms-pop shv">
+          {gone && (
+            <p className="shv-u" role="status">
+              棚から取り出しました
+              <button
+                type="button"
+                onClick={() => {
+                  update((s) => [...removeItem(s, itemKey(gone)), gone]);
+                  setGone(null);
+                }}
+              >
+                元に戻す
+              </button>
+            </p>
+          )}
           {mine.length > 0 && <ul>{mine.map(row)}</ul>}
           {!mine.length ? (
             <PutForm eds={multi ? eds : []} total={eds[0]?.total ?? maxTotal} soon={eds[0]?.soon ?? []} onPut={(s, n, ed) => put(s, n, ed)} />

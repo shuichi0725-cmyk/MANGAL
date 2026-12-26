@@ -355,7 +355,7 @@ export default function MyShelf({ genres, picks }: { genres: GenreDef[]; picks: 
     update(fn);
   };
   const put: PutTo = (b, shelf, owned, ed) => {
-    change(`${b.title} を「${nameOf(shelf)}」に入れました${shelf === "own" ? `(${owned}巻まで)` : ""}`, (s) =>
+    change(shelf === "own" ? `${b.title}を${owned}巻まで入れました` : `${b.title}を「${nameOf(shelf)}」に入れました`, (s) =>
       putItem(s, { slug: b.slug, title: b.title, cover: fullCover(b.cover), shelf, owned: shelf === "own" ? owned : undefined, edition: ed }),
     );
     if (!empty) chooseTab(shelf);
@@ -367,12 +367,12 @@ export default function MyShelf({ genres, picks }: { genres: GenreDef[]; picks: 
     if (now - lastBought.current < 600) return;
     lastBought.current = now;
     if (c.item.shelf !== "own") {
-      change(`${c.title} を「もってる」(1巻まで)へ移しました`, (s) => setOwned(moveItem(s, c.key, "own"), c.key, 1));
+      change(`${c.title}を「もってる」へ移しました(1巻まで)`, (s) => setOwned(moveItem(s, c.key, "own"), c.key, 1));
       setOpen(null);
     } else if (c.note?.next.length) owns(c, c.note.next[0]);
   };
   const owns = (c: Card, n: number) => {
-    if (c.item.owned !== n) change(`${c.title} を ${n}巻まで にしました`, (s) => setOwned(s, c.key, n));
+    if (c.item.owned !== n) change(`${c.title}を${n}巻までにしました`, (s) => setOwned(s, c.key, n));
   };
   const book = (c: Card, x?: string) => (
     <Book
@@ -384,11 +384,11 @@ export default function MyShelf({ genres, picks }: { genres: GenreDef[]; picks: 
       onOwned={(n) => owns(c, n)}
       onBought={() => bought(c)}
       onMove={(s) => {
-        change(`${c.title} を「${nameOf(s)}」へ移しました`, (x2) => moveItem(x2, c.key, s));
+        change(`${c.title}を「${nameOf(s)}」へ移しました`, (x2) => moveItem(x2, c.key, s));
         setOpen(null);
       }}
       onRemove={() => {
-        change(`${c.title} を棚から取り出しました`, (s) => removeItem(s, c.key));
+        change(`${c.title}を棚から取り出しました`, (s) => removeItem(s, c.key));
         setOpen(null);
       }}
     />
@@ -411,6 +411,7 @@ export default function MyShelf({ genres, picks }: { genres: GenreDef[]; picks: 
   const takeIn = (incoming: ShelfItem[], how: ImportMode): number => {
     const now = Date.now();
     let added = 0;
+    setToast(null); // 取り消しは「直前の棚まるごと」= 取り込んだ後に押すと、取り込んだ分まで消えるため
     update((s) => {
       if (how === "overwrite") return importShelf(s, incoming, "overwrite");
       const r = mergeWithMark(s, incoming, (a, b) => importShelf(a, b, "merge"), itemKey, now);

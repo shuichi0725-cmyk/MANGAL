@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Cv } from "@/components/nx/parts";
-import type { ShelfItem } from "@/lib/myShelf";
+import { type ShelfItem, SHELVES } from "@/lib/myShelf";
 import { type Soon, soonOf } from "@/lib/shelfSoon";
 import type { Starter as Pick } from "@/lib/shelfStarters";
 import { type NewBook, PutBook, type PutTo } from "./parts";
@@ -39,7 +39,7 @@ export default function Starter({ picks, items, latest, soon, today, cols, onPut
                 <button type="button" title={title} aria-expanded={open === slug} aria-label={title} onClick={() => setOpen((o) => (o === slug ? null : slug))}>
                   <Cv c={cover} t={title} cls="im" />
                   <span className="lb">
-                    <b>{mine ? (mine.shelf === "own" ? `${mine.owned}巻まで` : "ほしい") : title}</b>
+                    <b>{mine ? (mine.shelf === "own" ? `${mine.owned}巻まで` : SHELVES.find((s) => s.id === mine.shelf)!.label) : title}</b>
                   </span>
                 </button>
               </li>
