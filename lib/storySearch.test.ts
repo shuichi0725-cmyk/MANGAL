@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { __setAltIndexForTest } from "./clientSearch";
+import { setAltIndex } from "./clientSearch";
 import type { MangaListItem } from "./schema";
 import { byStory, hitThemes, markStory, peekStory, storySearch, wordForms } from "./storySearch";
 
@@ -15,7 +15,7 @@ const items = () => [
 ];
 
 describe("話の中身で探す", () => {
-  beforeEach(() => __setAltIndexForTest({}));
+  beforeEach(() => setAltIndex({}));
   const hit = (q: string) => [...storySearch(q, items(), G)];
 
   it("全部の言葉が紹介文か要素にある作品だけ", () => {

@@ -16,7 +16,8 @@ import {
 import type { ListBundle } from "@/lib/schema";
 
 /**
- * PC左レール = **検索窓 + 絞り込みパネル**(★2026-09-07 ユーザ指示)。
+ * PC左レール = **絞り込みパネル**(★2026-09-07 ユーザ指示)。
+ * ★検索窓は 2026-12-26 に上の帯(components/HeaderSearch.tsx)へ移した = PCの窓は全頁で1つだけ。
  *
  * ★経緯: 最初「一覧へ飛ぶリンク集(HomeSidebar)」を左に出したが、ユーザの求めていたものは
  *   **その右にあった絞り込みパネルそのもの**だった(「左が一覧検索になってる。これは一切いらない。
@@ -30,7 +31,6 @@ import type { ListBundle } from "@/lib/schema";
  *
  * ★lg(1024px)未満では出さない = モバイルは従来の抽斗UIのまま(見た目完全不変)。
  * ★`useSearchParams()` を使うので **Suspense 必須**(静的書き出しではフォールバックがHTMLに焼かれる)。
- *   フォールバックは素のGETフォーム = JS前でも検索に飛べる([[browse_ssr_shell_and_seo]] の教訓)。
  */
 /** ★レールに props で渡すのは**軽い2つだけ**(genres 1,199B + demographics 166B)。
  *  publishers(41,973B) / magazines(6,626B) は `/data/masters.json` からクライアント取得する
@@ -52,53 +52,12 @@ export type RailMasters = Pick<ListBundle, "genres" | "demographics">;
  *     (max- なので短い時は空箱にならない)
  *   - `overflow-y-auto` = レールだけが縦に転がる。本文の縦位置は動かない
  *   - `overscroll-contain` = レール端まで来ても頁側へスクロールが連鎖しない(独立)
- *   - `overflow-x-hidden` + `-mx-1 px-1` = 内側の `-mx-1`(適用中の絞り込み)と
- *     検索窓の 3px 影を切らずに収める
+ *   - `overflow-x-hidden` + `-mx-1 px-1` = 内側の `-mx-1`(適用中の絞り込み)を切らずに収める
  *  ★lg 未満は親 aside が `hidden` なのでモバイルは完全不変。
  *  ★FilterPanel の「適用中の絞り込み」(`sticky top-0`)は、この器が
  *    スクロールコンテナになることで**レールの上端に貼り付く**= 従来のヘッダー裏貼りより正しい。 */
 const RAIL_BOX =
-  "sticky top-[calc(var(--chrome-h)+0.5rem)] max-h-[calc(100dvh-var(--chrome-h)-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rail-scroll -mx-1 px-1 pb-4 space-y-3";
-
-const CARD = "border-2 border-[var(--color-accent)] bg-[#050505] px-2.5 py-2 shadow-[3px_3px_0_rgba(217,248,67,0.14)]";
-const BTN = "mt-2 w-full border-2 border-[var(--color-accent)] bg-[#050505] py-1.5 text-[12px] font-black text-[var(--color-accent)] transition active:scale-[0.97]";
-
-/** 検索窓(ターミナル調)。action があるので JS 前/非JS でも飛べる。 */
-function SearchCard({
-  action,
-  value,
-  onChange,
-  onSubmit,
-}: {
-  action: string;
-  value: string;
-  onChange?: (v: string) => void;
-  onSubmit?: (e: React.FormEvent) => void;
-}) {
-  return (
-    <form action={action} method="get" onSubmit={onSubmit}>
-      <div className={`flex items-center gap-1.5 ${CARD}`}>
-        <span className="shrink-0 text-[11px] font-bold text-[var(--color-accent)]" aria-hidden="true">
-          mangal&gt;
-        </span>
-        <input
-          type="search"
-          name="q"
-          defaultValue={onChange ? undefined : value}
-          value={onChange ? value : undefined}
-          onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-          placeholder="題名・よみ・著者…"
-          aria-label="作品を検索"
-          className="d3-plain min-w-0 flex-1 text-[13px] font-bold text-[var(--color-ink)] outline-none"
-        />
-        <span aria-hidden="true" className="d3-blink h-[13px] w-1.5 shrink-0 bg-[var(--color-accent)]" />
-      </div>
-      <button type="submit" className={BTN}>
-        検索
-      </button>
-    </form>
-  );
-}
+  "sticky top-[calc(var(--chrome-h)+0.5rem)] max-h-[calc(100dvh-var(--chrome-h)-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rail-scroll -mx-1 px-1 pt-3 pb-4 space-y-3";
 
 /** lg(1024px)以上か。★`hidden lg:block` は CSS で隠すだけでマウントは走るので、
  *  「見えないのに索引6.06MBを落として haystack を3.7秒前計算する」を止めるにはこれが要る。
@@ -144,7 +103,6 @@ function RailInner({ masters }: { masters: RailMasters }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key],
   );
-  const [q, setQ] = useState(state.query);
 
   // ★行き先: 一覧表に居るならそのまま /list、それ以外は /browse(絞り込み結果の本拠地)
   const dest = pathname === "/list" ? "/list" : "/browse";
@@ -205,15 +163,6 @@ function RailInner({ masters }: { masters: RailMasters }) {
       onFocusCapture={() => setTouched(true)}
       onPointerDownCapture={() => setTouched(true)}
     >
-      <SearchCard
-        action={dest}
-        value={q}
-        onChange={setQ}
-        onSubmit={(e) => {
-          e.preventDefault();
-          go({ ...state, query: q.trim() });
-        }}
-      />
       <FilterPanel
         data={{ manga: fp.manga, artBooks: [], ...masters, ...heavy }}
         state={state}
@@ -234,7 +183,6 @@ export default function FilterRail({ masters }: { masters: RailMasters }) {
       <Suspense
         fallback={
           <div className={RAIL_BOX}>
-            <SearchCard action="/browse" value="" />
             <p className="text-[11px] text-ink/40">絞り込みを読み込み中…</p>
           </div>
         }

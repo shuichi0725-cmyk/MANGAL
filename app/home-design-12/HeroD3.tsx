@@ -2,39 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect } from "react";
-import { prewarmAlt, prewarmSearch } from "@/lib/clientSearch";
 import { dotGothic } from "@/lib/fonts";
-import { ensureFullIndex, onFullIndex } from "@/lib/useMangaIndex";
-
-/** ★ホーム到着で検索を全ウォーム(2026-08-31 ユーザ裁定「ホームに来たら全読み。フォーカス待ちにしない」):
- *  旧(8/18)はDLキャッシュを温めるだけだった。素のGETフォーム遷移=フルページロードでJSヒープが
- *  捨てられるため、/browse到着後に br解凍→JSON.parse→67kデコード→haystack構築をゼロから
- *  やり直していた(=「解凍される」体感の正体)。他ページからの<Link>遷移(ヒープ生存+クエリ無し
- *  着地で打つまでに温まる)との差はここ。
- *  新: ①到着後の手すきでフル索引取得+デコード+haystack前計算+別名索引まで済ませる
- *      (全部既存の細切れ実装: 8,000行/刻みデコード+500行/刻みhaystack=初描画を汚さない)
- *      ②submitをJSで横取りして router.push のSPA遷移に=モジュールキャッシュが生きたまま
- *        /browseに着く。一度読んだらサイト内回遊中は再読しない。
- *  フォームのaction/methodはJS無効時の保険でそのまま残す(その時だけ従来のMPA遷移)。
- *  節度: saveData/2G回線は到着ウォームをスキップ(検索窓フォーカス=明示的意思の時だけ開始)。 */
-let _hooked = false;
-function warmSearch(): void {
-  ensureFullIndex(); // 冪等。DL失敗後もフォーカス等の呼び直しで再試行が効く
-  if (!_hooked) {
-    _hooked = true;
-    onFullIndex((items) => {
-      prewarmSearch(items); // haystack細切れ前計算
-      prewarmAlt(); // 別名索引も先読み(初回検索後の後追い再照合を無くす)
-    });
-  }
-}
-function warmSearchIdle(): void {
-  type NetInfo = { saveData?: boolean; effectiveType?: string };
-  const conn = (navigator as { connection?: NetInfo }).connection;
-  if (conn?.saveData || /2g/.test(conn?.effectiveType ?? "")) return;
-  if (typeof requestIdleCallback === "function") requestIdleCallback(() => warmSearch(), { timeout: 4000 });
-  else setTimeout(warmSearch, 1500);
-}
+import { warmSearch, warmSearchIdle } from "@/lib/warmSearch";
 
 /** D3ヒーロー → E融合型(2026-08-15 ユーザ指示「ヘッダーから検索窓までEを取り入れる」):
  *  - コピーは固定「次の一冊が、見つかる。」(E案採用。旧ランダムコピー16種は退役=履歴はgit)

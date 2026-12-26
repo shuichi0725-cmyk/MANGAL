@@ -147,5 +147,5 @@ export function CoverTile({ m, sizes }: { m: Manga; sizes?: string }) {
   );
 }
 
-// ★ナビ(DesignNav / NAV_SVG)は components/GlobalNav.tsx へ移設(2026-09-07)。
+// ★ナビ(DesignNav / NAV_SVG)は 2026-09-07 に layout へ移し、2026-12-26 に上の帯(components/SiteHeader.tsx)と1つにした。
 //   layout が全頁に出すので各頁からの呼び出しは全廃した。

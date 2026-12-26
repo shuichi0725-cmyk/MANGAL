@@ -32,11 +32,11 @@ export const metadata = { robots: { index: false, follow: false } };  // 実験�
  *  ガワだけ黒×アシッドライム×角丸ゼロへ(.theme-d3 トークン差し替え)。
  *  追加はD3外殻のみ: マーキー帯 / ランダムコピーのヒーロー+検索 / カテゴリ8枚(SVG線画アイコン)。
  *  ヘッダーは現行DesignNavと同一6リンクのSVG版(2026-09-02: 一覧→新作に差し替え・検索を先頭へ。DesignNavと同順)。
- *  ★2026-09-14: その「新作」はラベルを **「新刊」** に改称(行き先 /shinkan は不変)。正本= components/GlobalNav.tsx。
+ *  ★2026-09-14: その「新作」はラベルを **「新刊」** に改称(行き先 /shinkan は不変)。正本= components/SiteHeader.tsx。
  *  フッターは共通SiteFooter(layout側)のまま。 */
 
-// ★NavIcon / D3Nav は components/GlobalNav.tsx へ移設(2026-09-07 ナビを layout に一本化)。
-//   ホームだけ太線+paper地という差はパス判定で GlobalNav 側が出し分ける。
+// ★この案は 2026-08-11〜12-26 の本番のホームだった。 今のホーム = components/home/Home.tsx(テスト環境と実験環境で見比べるために残す)。
+// ★上の帯は layout が全頁に出す(components/SiteHeader.tsx)。
 
 export default function Design12() {
   const { data, manga, byNew } = bundle();

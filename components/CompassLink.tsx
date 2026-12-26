@@ -4,7 +4,7 @@ import "./compass-link.css";
  * 羅針盤への入口 = 文字つきの赤い枠(2026-12-25 羅針盤の見直し案の採用)。 作品 slug を真ん中にして開く。 作品頁と、検索の結果の下で使う。
  * 旧 = 「同ジャンル検索」の右の、文字の無い小さなマーク(28日で約10回しか開かれていなかった)。
  * ★頁を丸ごと読み直す <a>(next/link にしない): テスト環境の羅針盤は索引の読み先を本番の全件(/prod-idx)に変えるため、
- *   サイト内遷移で入るとテスト環境の抜粋の索引を持ち込む(components/GlobalNav.tsx と同じ理由)。 本番では害は無い。
+ *   サイト内遷移で入るとテスト環境の抜粋の索引を持ち込む(components/SiteHeader.tsx と同じ理由)。 本番では害は無い。
  */
 export default function CompassLink({ slug, title, note }: { slug: string; title: string; note: string }) {
   return (

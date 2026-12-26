@@ -1,0 +1,43 @@
+/* 全頁共通のフッター(components/SiteFooter.tsx)= 背表紙の棚。 PCは20冊が1段・スマホは9冊ずつ2段 */
+.sf { margin-top: 40px; border-top: 1px solid #ffffff2e; background: #131313; color: #f2f2ec; line-height: 1.8; }
+.sf-in { max-width: 1152px; margin: auto; padding: 26px 16px 30px; }
+.sf a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sf-h { font-size: 22px; font-weight: 900; line-height: 1.4; }
+.sf-s p { margin-top: 16px; font-size: 13px; color: #ffffffb8; }
+.sf-s ul { display: flex; align-items: flex-end; gap: 2px; margin-top: 6px; padding: 0 3px; border-bottom: 7px solid #57503f; box-shadow: 0 8px 12px -4px #000c; }
+.sf-s li { flex: 1; min-width: 0; }
+.sf-s .pc { display: none; }
+.sf-s a { display: flex; flex-direction: column; align-items: center; height: calc(var(--h) * 1px); padding: 5px 0 4px; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, #0004, #fff3 16%, transparent 34%, transparent 70%, #0005), var(--b); color: var(--f); transition: transform 0.16s; }
+.sf-s a:active { transform: translateY(-7px); }
+.sf-s small { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 26px; padding-bottom: 3px; border-bottom: 1px solid; font-size: 10px; line-height: 1.15; text-align: center; white-space: nowrap; }
+.sf-s b { display: grid; flex: 1; place-items: center; writing-mode: vertical-rl; font-size: 16.5px; font-weight: 900; line-height: 1; letter-spacing: 0.06em; white-space: nowrap; }
+.sf-s i { width: 100%; border-top: 1px solid; font-size: 9.5px; font-style: normal; font-weight: 800; line-height: 1.5; text-align: center; }
+.sf-b { margin-top: 20px; font-size: 13.5px; }
+.sf-n a { margin-right: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.sf-n i { color: var(--color-accent); font-style: normal; }
+/* 数は後から届く = 高さを先に取っておく */
+.sf-c { min-height: 1.8em; }
+.sf-l { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.sf-l a { font-size: 14px; font-weight: 700; line-height: 40px; text-decoration: underline #ffffff59; text-underline-offset: 4px; }
+.sf-p { margin-top: 12px; font-size: 12.5px; color: #ffffffb8; }
+
+@media (min-width: 1024px) {
+  .sf-in { padding: 34px 16px; }
+  .sf-s { display: flex; align-items: flex-end; gap: 3px; margin-top: 14px; padding: 0 3px; border-bottom: 7px solid #57503f; box-shadow: 0 8px 12px -4px #000c; }
+  .sf-s p { display: none; }
+  .sf-s ul { display: contents; }
+  .sf-s .pc { display: block; order: -1; }
+  /* 新刊・アニメ化を先頭へ = 上の帯と同じ順 */
+  .sf-s li:first-child:not(.pc) { order: -3; }
+  .sf-s .pc + li:not(.pc) { order: -2; }
+  .sf-s a { height: calc(var(--h) * 1.12px); }
+  .sf-s a:hover { transform: translateY(-9px); }
+  .sf-s small { height: 28px; font-size: 11px; }
+  .sf-s b { font-size: 18px; }
+  .sf-s i { font-size: 11px; }
+  .sf-b { display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 60px; align-items: center; margin-top: 22px; }
+  .sf-n a { font-size: 24px; }
+  .sf-l { max-width: 440px; gap: 0 22px; }
+  .sf-p { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sf-s a { transition: none; } }

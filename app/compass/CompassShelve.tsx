@@ -8,7 +8,7 @@ import type { useMyShelf } from "@/lib/useMyShelf";
 /** 本棚の状態。 ★ボタンと棚の欄で1つを使う(別々に持つと、しまった後のボタンが変わらない = 同じ画面の中では知らせが来ない) */
 type Shelf = ReturnType<typeof useMyShelf>;
 
-/** 本棚のアイコン(ヘッダーの「本棚」と同じ絵柄 = components/GlobalNav.tsx の NAV_SVG.本棚)。 */
+/** 本棚のアイコン(ヘッダーの「本棚」と同じ絵柄 = components/NavSvg.tsx)。 */
 export function ShelfIcon({ size = 14 }: { size?: number }) {
   return (
     <svg

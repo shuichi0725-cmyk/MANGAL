@@ -111,6 +111,10 @@ STEPS = [
     #   頁が在るのに「作品のページはありません」と出る巻が114冊あった。索引と ISBN索引(古ければ自動で作り直す)から引き直す。
     ("zenshuu-view",      ["_gen-zenshuu-data.py"],
      "全集10種の一覧の行き先(~1分・外部へは出ない。★索引から導出=list-indexの後)"),
+    # ★2026-12-26: ホームの一番上は表紙を大きく出す = 「coming soon」やロゴだけの仮の絵・肌の多い絵を、画像を見て外す(data/home-cover-ng.json)。
+    #   新刊・アニメ・特集・全集のデータから選ぶので、いちばん最後。 終わったら一覧2枚(.cache/home-covers-b.png・-s.png)を目で見る。
+    ("home-covers",       ["_gen-home-covers.py", "--sheet"],
+     "ホームに出さない表紙 data/home-cover-ng.json(~1分・楽天の画像配信だけ。★ほかの全部の後)"),
 ]
 
 # ★BookLive停止札(2026-08-31): 規制中はBookLive宛stepを自動skipして週次を完走させる。

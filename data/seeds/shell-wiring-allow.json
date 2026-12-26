@@ -9,7 +9,7 @@
     "索引6.06MBを取得し haystack を前計算していた。モバイルはレールが不可視なのに実機3,773msを支払っていた。"
   ],
   "components/FilterRail.tsx": {
-    "reason": "PC左レールの検索窓+絞り込みパネル。ユーザ要望『左の検索を全ページで表示』(2026-09-07)により器へ常設する。件数表示に一覧索引が要る。",
+    "reason": "PC左レールの絞り込みパネル(検索窓は2026-12-26に上の帯へ移した=索引に触らない)。ユーザ要望『左の検索を全ページで表示』(2026-09-07)により器へ常設する。件数表示に一覧索引が要る。",
     "gate": "useIsLg() で lg(1024px)未満は完全休止(レールは hidden lg:block = CSSでしか隠れないため matchMedia が必須)。lg以上は useArrivalWarmAllowed() で到着先読み、ただし saveData/2G は見送り、その場合は触れた時(touched)に読む。/browse・/list と検索語ありは無条件。実体は useFilterPanelData({enabled: wantIndex})。",
     "guards": ["useIsLg", "useArrivalWarmAllowed", "wantIndex", "enabled"]
   }

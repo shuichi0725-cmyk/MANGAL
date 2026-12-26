@@ -1,5 +1,3 @@
-"use client";
-
 import { indexVersion } from "./indexVersion";
 import { nowMs, perfDiag, since } from "./perfDiag";
 import { kanaToRomaji, normalizeForSearch, romajiToHiragana } from "./romaji";
@@ -256,7 +254,7 @@ function ensureHay(items: MangaListItem[], needRoma: boolean): Hay {
     //   働かない★ので、未畳み込みのhayには文字列追記だけで等価な結果になる。
     //   まだ埋めていない行は fillBase が最新の _alt を見て畳み込むので触らなくてよい。
     //   ★fetch到着は foldAltIntoHay が到着時に処理済(2026-08-31)= ここに来るのは
-    //     テスト注入(__setAltIndexForTest)経路のみ。二重追記はしない(注入時点の充填状態が前提)。
+    //     テスト注入(setAltIndex)経路のみ。二重追記はしない(注入時点の充填状態が前提)。
     if (!_hayHasAlt && _alt) {
       for (let i = 0; i < _hayFilled; i++) {
         const alts = _alt[items[i].slug];
@@ -593,8 +591,8 @@ export function isAltLoading(): boolean {
   return _altInflight && _alt === null;
 }
 
-/** テスト用: alt索引を直接注入(fetch不要)。nullで未ロード状態に戻す。 */
-export function __setAltIndexForTest(raw: Record<string, string[]> | null): void {
+/** 別名の索引を、読みに行かずにそのまま入れる(組み立ての時の件数 = lib/homeData.ts・試験)。 null で、まだ読んでいない状態に戻す。 */
+export function setAltIndex(raw: Record<string, string[]> | null): void {
   _altInflight = false;
   _altFailedAt = 0;
   if (raw === null) {

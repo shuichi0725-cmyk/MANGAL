@@ -55,6 +55,12 @@ export function loadMangaListIndex(): MangaListItem[] {
   return _listIndex;
 }
 
+/** 別名(英題・通称)の索引 = 画面が /manga-alt-index.json で読むのと同じ物。 無ければ空 */
+export function loadAltIndex(): Record<string, string[]> {
+  const p = path.join(DATA_DIR, "manga-alt-index.json");
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, "utf-8")) as Record<string, string[]>) : {};
+}
+
 /**
  * 索引サマリ (= 総数と分類件数)。 ★オブジェクトに復元せず {f,d} を直接数える★ ので、
  * 22MB を読んでも 68,724 件のデコードは走らない(build 時 ~0.2 秒)。
@@ -204,7 +210,8 @@ let _aiReviews: AiReviewSection[] | null = null;
 export function loadAiReviews(): AiReviewSection[] {
   if (_aiReviews) return _aiReviews;
   try {
-    const p = path.join(DATA_DIR, "seeds", "ai-reviews.yml");
+    // ★いつも元のファイルを読む(2026-12-26): テスト環境用の写し(.preview-data/seeds)は更新が止まり、本番と違う課題図書が出ていた
+    const p = path.join(process.cwd(), "data", "seeds", "ai-reviews.yml");
     const parsed = YAML.parse(fs.readFileSync(p, "utf8")) as { sections?: AiReviewSection[] };
     _aiReviews = (parsed?.sections ?? [])
       .filter((s) => s && s.reviews && s.reviews.length > 0)

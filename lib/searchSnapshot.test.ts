@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { decodeListIndex } from "./listIndexDecode";
 import {
   __resetSearchCacheForTest,
-  __setAltIndexForTest,
+  setAltIndex,
   searchWithTiers,
 } from "./clientSearch";
 import { applyFilters, filterItems, volumeBucket, emptyFilterState, type FilterState } from "./filters";
@@ -132,7 +132,7 @@ beforeAll(() => {
   const raw = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
   items = decodeListIndex(raw);
   const alt = JSON.parse(fs.readFileSync(FIXTURE_ALT, "utf8"));
-  __setAltIndexForTest(alt);
+  setAltIndex(alt);
   base = applyFilters(items, emptyFilterState());
 });
 
@@ -191,10 +191,10 @@ describe("検索スナップショット(固定コーパス)", () => {
 
   it("alt(別名)の到着前後で、alt由来のヒットだけが増える", () => {
     const altRaw = JSON.parse(fs.readFileSync(FIXTURE_ALT, "utf8"));
-    __setAltIndexForTest(null);
+    setAltIndex(null);
     __resetSearchCacheForTest();
     const before = new Set(searchWithTiers("one piece", items).keys());
-    __setAltIndexForTest(altRaw);
+    setAltIndex(altRaw);
     __resetSearchCacheForTest();
     const after = new Set(searchWithTiers("one piece", items).keys());
     // alt は増える方向にしか働かない(取りこぼしが起きたら before ⊄ after で落ちる)

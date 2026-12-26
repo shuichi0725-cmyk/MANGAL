@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NavSvg } from "@/components/GlobalNav";
-import { seasonLabel, seasonReached } from "@/lib/animeSeason";
+import { NavSvg } from "@/components/NavSvg";
+import { seasonLabel } from "@/lib/animeSeason";
 import { isOpaque } from "@/lib/coverSlim";
 import type { MenuData } from "@/lib/menuData";
+import { loadMenu, nextOut, seasonNow } from "@/lib/menuFetch";
 import "./menu.css";
 
-/** テスト環境か(本番ビルドでは定数 false)。 羅針盤だけ、ページを丸ごと読み直すリンクで入る = 理由は components/GlobalNav.tsx */
+/** テスト環境か(本番ビルドでは定数 false)。 羅針盤だけ、ページを丸ごと読み直すリンクで入る = 理由は components/SiteHeader.tsx */
 const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW_FEATURES === "1";
 const CORNERS: [key: string, name: string, href: string][] = [
   ["tokushu", "日替わり特集", "/tokushu"],
@@ -26,26 +27,14 @@ const CORNERS: [key: string, name: string, href: string][] = [
 const INFO: [string, string][] = [["使い方", "/guide"], ["一覧表", "/list"], ["お問い合わせ", "/contact"], ["利用規約", "/terms"], ["プライバシー", "/privacy"]];
 const thumb = (c: string) => (c.startsWith("http") ? c : `https://thumbnail.image.rakuten.co.jp/@0_mall/${c}?_ex=160x160`);
 
-let _d: MenuData | null = null;
-/** 新刊の添え書き = 今日の冊数(発売の無い日は、次の発売日の冊数) */
-function newLine(d: MenuData["d"]): string {
-  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-  const k = Object.keys(d).find((x) => x >= today);
-  return k ? `${k === today ? "今日" : `${+k.slice(8)}日`} ${d[k]}冊` : "発売日の順";
-}
-
 export default function MenuPanel({ close }: { close: (leave?: boolean) => void }) {
-  const [d, setD] = useState(_d);
+  const [d, setD] = useState<MenuData | null>(null);
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
-    if (_d) return;
-    fetch("/data/nx/menu.v1.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((x: MenuData) => setD((_d = x)))
-      .catch(() => {}); // 数と表紙が出ないだけ。 行き先は全部押せる
+    loadMenu().then(setD).catch(() => {}); // 数と表紙が出ないだけ。 行き先は全部押せる
   }, []);
 
   // 開いている間は、後ろのページを動かさない・読み上げない・Tab で入らない
@@ -66,12 +55,12 @@ export default function MenuPanel({ close }: { close: (leave?: boolean) => void 
     };
   }, [close]);
 
-  const seasons = d ? Object.keys(d.a) : [];
-  const season = seasons.filter(seasonReached).at(-1) ?? seasons[0];
+  const season = d ? seasonNow(d.a) : undefined;
+  const out = d ? nextOut(d.d) : null;
   const leave = () => close(true);
   const main: [name: string, href: string, sub: string][] = [
     ["羅針盤", "/compass", "次の一冊へ"],
-    ["新刊", "/shinkan", d ? newLine(d.d) : "発売日の順"],
+    ["新刊", "/shinkan", out ? `${out.day} ${out.n}冊` : "発売日の順"],
     ["本棚", "/shelf", "続きが出た本"],
     ["アニメ化", season ? `/anime/${season}` : "/anime", season ? `${seasonLabel(season).slice(-1)}アニメ ${d!.a[season]}作` : "季節ごと"],
   ];

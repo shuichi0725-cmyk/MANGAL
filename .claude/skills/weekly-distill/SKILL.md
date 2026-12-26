@@ -69,6 +69,9 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
   ビルドが読むのは `data/art-books`(公開側)で、promoteの再生成は `data/art-books.v2`(中間物)に出る=
   **昇格コピーが無いと新規画集は永遠に出ない**。週次前に diff を確認し、検証(kana非空・yaml parse)して
   `.v2 → data/art-books` へコピー。掲載可否に迷う新規はユーザ裁定を仰いでから。
+- ★**ホームの表紙を目で見る**(2026-12-26〜 step `home-covers` = いちばん最後): `.cache/home-covers-b.png`(一番上に大きく出る本)と
+  `.cache/home-covers-s.png`(新刊・アニメ・特集・棚)を開き、仮の絵・きわどい絵が残っていたら
+  `python scripts/_gen-home-covers.py --ng b12,s52 --sheet`(番号は絵の左上)で外す。 外した分は次の週も残る。
 - 生成物を commit+push。
   ★step `completion-released`(2026-11-18)が完結を適用した週は `data/seeds/status-corrections.yml` と
   `docs/production-diagnostics/completion-candidates.tsv` も変わる = 一緒に commit する(`git status` に出る)。

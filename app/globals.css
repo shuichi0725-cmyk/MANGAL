@@ -319,11 +319,12 @@ input[type="search"]::-webkit-search-decoration {
 .theme-d3 input.d3-plain { background-color: transparent !important; border: none !important; }
 
 /* ★羅針盤のマーク(2026-11-02 ユーザ裁定「4赤で・全箇所動かして」= 見本 D案4)。
-   作品頁のボタン(components/CompassLink.tsx)・ヘッダー(GlobalNav)・≡メニュー(SiteMenu)の羅針盤だけ赤にして、
+   作品頁のボタン(components/CompassLink.tsx)・ヘッダー(SiteHeader)・≡メニュー(SiteMenu)の羅針盤だけ赤にして、
    針だけを左右にゆっくり揺らす(押されない=何のボタンか分からない対策。 他のマークはライムのまま)。 */
 :root { --color-compass: #ff5a5a; }
-/* ★上端固定の帯(ヘッダー+アイコンナビ)の高さ。 実値は ChromeHeightVar が入れる(これは描画前の既定)。 */
-:root { --chrome-h: 100px; }
+/* ★上端固定の帯(ヘッダー)の高さ。 実値は ChromeHeightVar が入れる(これは描画前の既定 = components/site-header.css の高さ+線1px)。 */
+:root { --chrome-h: 57px; }
+@media (min-width: 1024px) { :root { --chrome-h: 65px; } }
 html { scroll-padding-top: var(--chrome-h); }
 .compass-needle {
   transform-box: view-box;
