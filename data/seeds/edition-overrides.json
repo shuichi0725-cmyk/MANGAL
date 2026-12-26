@@ -3496,25 +3496,6 @@
   "year_ended": 1994,
   "year_started": 1994
  },
- "bon-kudo": {
-  "_note": "誤番号是正(NDL=巻表記なし単巻/題中数字・完全版等を巻番号と誤認)。solo-truncated証拠なし監査 2026-07-27",
-  "editions": [
-   {
-    "imprint": "SPコミックス",
-    "label": "通常版",
-    "publisher": "リイド社",
-    "type": "standard",
-    "volumes": [
-     {
-      "cover_url": null,
-      "isbn13": "9784845808144",
-      "number": 1,
-      "release_date": "1994-09-09"
-     }
-    ]
-   }
-  ]
- },
  "box-2015": {
   "title": "BOX！-パンドラデイズー",
   "title_kana": "ボックスパンドラデイズ"
@@ -46817,5 +46798,490 @@
  },
  "choutanpen-kessaku-mangashuu": {
   "title_romaji": "choutanpen kessaku mangashuu"
+ },
+ "fire-emblem-seisen-no-keifu": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "メディアファクトリー",
+    "imprint": "MFコミックス",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784889917321",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784889917338",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784889917345",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 4,
+      "asin": null,
+      "isbn13": "9784889917352",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 5,
+      "asin": null,
+      "isbn13": "9784889917369",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 6,
+      "asin": null,
+      "isbn13": "9784889917376",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 7,
+      "asin": null,
+      "isbn13": "9784889917383",
+      "cover_url": null,
+      "release_date": "1999-10-23"
+     },
+     {
+      "number": 8,
+      "asin": null,
+      "isbn13": "9784889917468",
+      "cover_url": null,
+      "release_date": "2000-01-24"
+     },
+     {
+      "number": 9,
+      "asin": null,
+      "isbn13": "9784889917482",
+      "cover_url": null,
+      "release_date": "2000-04-24"
+     },
+     {
+      "number": 10,
+      "asin": null,
+      "isbn13": "9784889917543",
+      "cover_url": null,
+      "release_date": "2000-07-22"
+     },
+     {
+      "number": 11,
+      "asin": null,
+      "isbn13": "9784889917642",
+      "cover_url": null,
+      "release_date": "2000-10-23"
+     },
+     {
+      "number": 12,
+      "asin": null,
+      "isbn13": "9784889917741",
+      "cover_url": null,
+      "release_date": "2001-02-23"
+     },
+     {
+      "number": 13,
+      "asin": null,
+      "isbn13": "9784889917833",
+      "cover_url": null,
+      "release_date": "2001-04-23"
+     },
+     {
+      "number": 14,
+      "asin": null,
+      "isbn13": "9784889917895",
+      "cover_url": null,
+      "release_date": "2001-07-23"
+     },
+     {
+      "number": 15,
+      "asin": null,
+      "isbn13": "9784889917970",
+      "cover_url": null,
+      "release_date": "2001-09-23"
+     },
+     {
+      "number": 16,
+      "asin": null,
+      "isbn13": "9784840104050",
+      "cover_url": null,
+      "release_date": "2001-10-31"
+     }
+    ]
+   },
+   {
+    "type": "standard",
+    "label": "スコラ版",
+    "publisher": "スコラ",
+    "imprint": "スコラDELUXE",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784796243834",
+      "cover_url": null,
+      "release_date": "1996-07-29"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784796243971",
+      "cover_url": null,
+      "release_date": "1996-10-29"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784796244039",
+      "cover_url": null,
+      "release_date": "1997-01-29"
+     },
+     {
+      "number": 4,
+      "asin": null,
+      "isbn13": "9784796244138",
+      "cover_url": null,
+      "release_date": "1997-04-28"
+     },
+     {
+      "number": 5,
+      "asin": null,
+      "isbn13": "9784796244206",
+      "cover_url": null,
+      "release_date": "1997-07-29"
+     },
+     {
+      "number": 6,
+      "asin": null,
+      "isbn13": "9784796244268",
+      "cover_url": null,
+      "release_date": "1997-10-29"
+     },
+     {
+      "number": 7,
+      "asin": null,
+      "isbn13": "9784796244336",
+      "cover_url": null,
+      "release_date": "1998-02-25"
+     },
+     {
+      "number": 8,
+      "asin": null,
+      "isbn13": "9784796244398",
+      "cover_url": null,
+      "release_date": "1998-04-27"
+     },
+     {
+      "number": 9,
+      "asin": null,
+      "isbn13": "9784796244473",
+      "cover_url": null,
+      "release_date": "1998-07-29"
+     },
+     {
+      "number": 10,
+      "asin": null,
+      "isbn13": "9784796244480",
+      "cover_url": null,
+      "release_date": "1998-10-29"
+     },
+     {
+      "number": 11,
+      "asin": null,
+      "isbn13": "9784796244657",
+      "cover_url": null,
+      "release_date": "1999-01-29"
+     }
+    ]
+   },
+   {
+    "type": "bunkobon",
+    "label": "文庫版",
+    "publisher": "メディアファクトリー",
+    "imprint": "MF文庫",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784840110778",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011077.jpg?_ex=200x200",
+      "release_date": "2004-05"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784840110945",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011094.jpg?_ex=200x200",
+      "release_date": "2004-06"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784840111188",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011118.jpg?_ex=200x200",
+      "release_date": "2004-07"
+     },
+     {
+      "number": 4,
+      "asin": null,
+      "isbn13": "9784840111270",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011127.jpg?_ex=200x200",
+      "release_date": "2004-08"
+     },
+     {
+      "number": 5,
+      "asin": null,
+      "isbn13": "9784840111379",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011137.jpg?_ex=200x200",
+      "release_date": "2004-09"
+     },
+     {
+      "number": 6,
+      "asin": null,
+      "isbn13": "9784840111522",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011152.jpg?_ex=200x200",
+      "release_date": "2004-10"
+     },
+     {
+      "number": 7,
+      "asin": null,
+      "isbn13": "9784840111690",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011169.jpg?_ex=200x200",
+      "release_date": "2004-11"
+     },
+     {
+      "number": 8,
+      "asin": null,
+      "isbn13": "9784840111850",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011185.jpg?_ex=200x200",
+      "release_date": "2004-12"
+     },
+     {
+      "number": 9,
+      "asin": null,
+      "isbn13": "9784840111935",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011193.jpg?_ex=200x200",
+      "release_date": "2005-01"
+     },
+     {
+      "number": 10,
+      "asin": null,
+      "isbn13": "9784840112123",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011212.jpg?_ex=200x200",
+      "release_date": "2005-02"
+     },
+     {
+      "number": 11,
+      "asin": null,
+      "isbn13": "9784840112277",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8401/84011227.jpg?_ex=200x200",
+      "release_date": "2005-03"
+     }
+    ]
+   }
+  ],
+  "year_started": 1996,
+  "year_ended": 2001
+ },
+ "batsuichi-trentaine": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "竹書房",
+    "imprint": "バンブー・コミックス",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784812453209",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3209/9784812453209.jpg?_ex=300x300",
+      "release_date": "1999-09-27"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784812454459",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4459/9784812454459.jpg?_ex=300x300",
+      "release_date": "2000-11-07"
+     }
+    ]
+   },
+   {
+    "type": "shinsoban",
+    "label": "新装版『バツイチ30ans』",
+    "publisher": "祥伝社",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784396763695",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3967/39676369.jpg?_ex=300x300",
+      "release_date": "2005-10-08"
+     }
+    ]
+   }
+  ],
+  "genres": [
+   "4-koma",
+   "slice-of-life",
+   "romance",
+   "drama"
+  ],
+  "year_started": 1999,
+  "year_ended": 2000
+ },
+ "manga-ningen-no-jouken": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "草土文化",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784794503145",
+      "cover_url": null,
+      "release_date": "1988-03-25"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784794503152",
+      "cover_url": null,
+      "release_date": "1988-05-15"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784794503169",
+      "cover_url": null,
+      "release_date": "1988-07"
+     },
+     {
+      "number": 4,
+      "asin": null,
+      "isbn13": "9784794503176",
+      "cover_url": null,
+      "release_date": "1988"
+     }
+    ]
+   }
+  ]
+ },
+ "nobushi-no-gourmet": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "subtitle": "漫画版",
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "幻冬舎",
+    "imprint": null,
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784344025530",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5530/9784344025530.jpg?_ex=200x200",
+      "release_date": "2014-03"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784344027398",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7398/9784344027398.jpg?_ex=200x200",
+      "release_date": "2015-03",
+      "volume_label": "2nd"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784344838956",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8956/9784344838956.jpg?_ex=200x200",
+      "release_date": "2018-01",
+      "volume_label": "3rd"
+     }
+    ]
+   },
+   {
+    "type": "bunkobon",
+    "label": "文庫版",
+    "publisher": "幻冬舎",
+    "imprint": "幻冬舎文庫",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784344424760",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4760/9784344424760.jpg?_ex=200x200",
+      "release_date": "2016-06-10"
+     }
+    ]
+   },
+   {
+    "type": "shinsoban",
+    "label": "新装版",
+    "publisher": "幻冬舎コミックス",
+    "imprint": "バーズコミックススペシャル",
+    "volumes": [
+     {
+      "number": 1,
+      "volume_label": "上",
+      "asin": null,
+      "isbn13": "9784344845169",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5169/9784344845169.jpg?_ex=300x300",
+      "release_date": "2019-09-24"
+     },
+     {
+      "number": 2,
+      "volume_label": "下",
+      "asin": null,
+      "isbn13": "9784344845176",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5176/9784344845176.jpg?_ex=300x300",
+      "release_date": "2019-09-24"
+     }
+    ]
+   }
+  ],
+  "year_started": 2014,
+  "year_ended": 2018
+ },
+ "code-geass-soubou-no-oz": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "title_kana": "コードギアスソウボウノオズ",
+  "title_romaji": "code geass soubou no oz"
+ },
+ "bolt-and-nut": {
+  "_note": "2ページに分かれていた同じ作品を1つにまとめた時に版をそろえた(2026-12-26・裏付けは same-work-two-pages-rulings-20261226.tsv)",
+  "title_kana": "ボルトアンドナット",
+  "title_romaji": "bolt and nut"
+ },
+ "jinnairyuu-juujutsu-butouden-majima-kun-suttobasu": {
+  "publisher": "shueisha",
+  "publishers": [
+   "shueisha",
+   "ozora-shuppan",
+   "nihon-bungeisha"
+  ],
+  "note": "2026-12-26 最初の版(集英社ジャンプ・コミックス全15巻)の出版社を代表に"
  }
 }

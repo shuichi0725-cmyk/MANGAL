@@ -3,7 +3,7 @@ canonical_label: 通常版
 canonical_publisher: リイド社
 canonical_imprint: SPコミックス
 suppress_types: []
-source: 'ギャラ型仕上げ 2026-08-17: 主版=SPコミックス全6巻(リイド社。NDL日付=MADBと完全一致。刊行順が巻順と異なる(2→3→6→1→4→5)のは正史)。旧頁は2017年のリイド・クラシック1冊が1巻枠を占有し40年逆行だった。リイド・クラシック(2017)=題名別3冊(悪徳市場/眠って殺れ/孤狼の部屋)。新装「警視庁0課の女」(1997)は6巻のみ既知=1冊収載'
+source: 'ギャラ型仕上げ 2026-08-17: 主版=SPコミックス全6巻(リイド社。NDL日付=MADBと完全一致。刊行順が巻順と異なる(2→3→6→1→4→5)のは正史)。旧頁は2017年のリイド・クラシック1冊が1巻枠を占有し40年逆行だった。リイド・クラシック(2017)=題名別3冊(悪徳市場/眠って殺れ/孤狼の部屋)。新装「警視庁0課の女」(1997)は6巻のみ既知=1冊収載 / ★2026-12-26 1995〜96年の『Zero WOMAN 警視庁0課の女』全8巻(別ページに6巻だけ在った)と、リイド・クラシックの残り3冊を楽天・国会図書館で確かめて足し、1つのページにした'
 volumes:
 - number: 1
   release_date: '1978-02-25'
@@ -19,6 +19,35 @@ volumes:
   release_date: '1978-03-25'
 extra_editions:
 - type: shinsoban
+  label: Zero WOMAN 警視庁0課の女(1995-96)
+  imprint: SPコミックス
+  publisher: リイド社
+  volumes:
+  - number: 1
+    isbn13: '9784845809905'
+    release_date: '1995-02-09'
+  - number: 2
+    isbn13: '9784845809912'
+    release_date: '1995-03-09'
+  - number: 3
+    isbn13: '9784845809929'
+    release_date: '1995-05-11'
+  - number: 4
+    isbn13: '9784845809936'
+    release_date: '1995-06-16'
+  - number: 5
+    isbn13: '9784845809943'
+    release_date: '1995-07-14'
+  - number: 6
+    isbn13: '9784845809950'
+    release_date: '1995-09-07'
+  - number: 7
+    isbn13: '9784845809967'
+    release_date: '1995-12-08'
+  - number: 8
+    isbn13: '9784845809974'
+    release_date: '1996-04-23'
+- type: shinsoban
   label: リイド・クラシック(2017)
   imprint: SPコミックス LEED CLASSIC SERIES
   publisher: リイド社
@@ -30,16 +59,20 @@ extra_editions:
   - number: 2
     volume_label: 眠って殺れ
     isbn13: '9784845850426'
-    release_date: '2017-05'
+    release_date: '2017-04-21'
   - number: 3
+    volume_label: 理由なき暴走
+    isbn13: '9784845850679'
+    release_date: '2017-05-19'
+  - number: 4
+    volume_label: 明日への賭け
+    isbn13: '9784845850648'
+    release_date: '2017-06'
+  - number: 5
+    volume_label: 炎夏の日
+    isbn13: '9784845850471'
+    release_date: '2017-07-20'
+  - number: 6
     volume_label: 孤狼の部屋
     isbn13: '9784845850563'
-    release_date: '2017-09'
-- type: shinsoban
-  label: 新装版(警視庁0課の女 1997)
-  imprint: SPコミックス
-  publisher: リイド社
-  volumes:
-  - number: 6
-    isbn13: '9784845809950'
-    release_date: '1997-04'
+    release_date: '2017-08-22'

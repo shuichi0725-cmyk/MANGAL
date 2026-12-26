@@ -53,7 +53,7 @@ volumes:
   release_date: '1998-03'
 extra_editions:
 - type: shinsoban
-  label: Nichibun comics
+  label: 愛蔵版(ニチブンコミックス)
   imprint: Nichibun comics
   publisher: 日本文芸社
   volumes:
@@ -72,6 +72,21 @@ extra_editions:
   - number: 5
     isbn13: '9784537126716'
     release_date: '2010-12'
+  - number: 6
+    isbn13: '9784537126914'
+    release_date: '2011-01'
+  - number: 7
+    isbn13: '9784537127119'
+    release_date: '2011-02'
+  - number: 8
+    isbn13: '9784537127201'
+    release_date: '2011-03'
+  - number: 9
+    isbn13: '9784537127263'
+    release_date: '2011-04'
+  - number: 10
+    isbn13: '9784537127355'
+    release_date: '2011-05'
 - type: bunkobon
   label: 宙コミック文庫
   imprint: 宙コミック文庫
