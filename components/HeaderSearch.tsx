@@ -4,9 +4,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { emptyFilterState, filtersFromSearchParams, filtersToSearchParams } from "@/lib/filters";
 
-/** 上の帯の検索窓(2026-12-26)。 PCは全頁で唯一の窓・スマホはホームと検索の頁(大きい窓が在る)以外。
+/** 上の帯の検索窓(2026-12-26)。 PCは全頁で唯一の窓・スマホは、大きい窓が在る頁(ホーム・検索・一覧表)では、その窓が上へ隠れている間だけ。
  *  ★ここは全頁で動く = 作品の索引に触らない(先読みは、ホーム = lib/warmSearch.ts・PCの左の柱 = FilterRail が受け持つ)。 */
-export function HeaderForm({ value = "", onSubmit, warm }: { value?: string; onSubmit?: (q: string) => void; warm?: () => void }) {
+export function HeaderForm({ value = "", hint = "題名・作者・話の中身", onSubmit, warm }: { value?: string; hint?: string; onSubmit?: (q: string) => void; warm?: () => void }) {
   const [v, setV] = useState(value);
   const ime = useRef(false);
   const input = useRef<HTMLInputElement>(null);
@@ -36,7 +36,7 @@ export function HeaderForm({ value = "", onSubmit, warm }: { value?: string; onS
         enterKeyHint="search"
         autoComplete="off"
         placeholder=" "
-        aria-label="題名・作者・話の中身で漫画を探す"
+        aria-label={`${hint}で漫画を探す`}
         value={v}
         onChange={(e) => setV(e.target.value)}
         onFocus={warm}
@@ -44,7 +44,7 @@ export function HeaderForm({ value = "", onSubmit, warm }: { value?: string; onS
         onCompositionEnd={() => { setTimeout(() => { ime.current = false; }, 0); }}
       />
       {/* 窓の中の薄い字。 スマホは狭いので短い方 */}
-      <span aria-hidden="true"><i>さがす</i><b>題名・作者・話の中身</b></span>
+      <span aria-hidden="true"><i>さがす</i><b>{hint}</b></span>
     </form>
   );
 }
@@ -58,11 +58,13 @@ export default function HeaderSearch() {
   return (
     <HeaderForm
       value={here ? (sp.get("q") ?? "") : ""}
+      hint={path === "/list" ? "題名・作者" : undefined} // 一覧表は、話の中身までは探さない
       warm={() => router.prefetch("/browse")}
       onSubmit={(q) => {
         if (!here) return router.push(q ? `/browse?q=${encodeURIComponent(q)}` : "/browse");
         const qs = filtersToSearchParams({ ...emptyFilterState(), ...filtersFromSearchParams(sp), query: q }).toString();
         router.replace(qs ? `${path}?${qs}` : path, { scroll: false });
+        window.scrollTo({ top: 0, behavior: "instant" }); // 下の方で言葉を替えた時も、結果の先頭から見せる
       }}
     />
   );

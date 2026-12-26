@@ -33,14 +33,22 @@
 .sc-f b { font-weight: 400; }
 
 @media (max-width: 1023px) {
-  /* 頁の中に大きい窓が在る所(ホーム・検索・一覧表)= 小さい窓は出さず、うたい文句を出す */
+  /* 頁の中に大きい窓が在る所(ホーム・検索・一覧表)= はじめは うたい文句。 大きい窓が帯の下へ隠れたら小さい窓に入れ替わる(lib/useBigWindow.ts)。
+     ★打っている間は、上へ戻っても消さない(:focus-within) */
   .big .sc-f { display: none; }
+  [data-q="up"] .big .sc-f, .big .sc-f:focus-within { display: block; }
+  [data-q="up"] .big .sc-f { animation: sc-up 0.2s; }
+  [data-q="up"] .sc-tg { display: none; }
   /* 打つ時は、窓を帯いっぱいに広げる */
   .sc-in:has(.sc-f:focus-within) > :not(.sc-f) { display: none; }
   .sc-f:focus-within { margin-left: -8px; }
   .sc-f:focus-within i { display: none; }
   .sc-f:focus-within b { display: inline; }
 }
+@keyframes sc-up { from { opacity: 0; } }
+/* とても狭い画面では「さがす」が途中で切れる = 虫めがねだけにする */
+@media (max-width: 345px) { .sc-f:not(:focus-within) span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-f { animation: none !important; } }
 @media (min-width: 1024px) {
   .sc-in { gap: 22px; height: 64px; padding: 0 16px; }
   .sc-lg { order: 0; margin-right: 4px; font-size: 22px; }

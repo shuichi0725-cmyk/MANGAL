@@ -31,6 +31,7 @@ function activeCount(s: FilterState): number {
 import type { ListBundle } from "@/lib/schema";
 import { listRow, type ListRow } from "@/lib/listRow";
 import { HEAD_SORTS, isSortId, SORTS, sortRows, type SortId } from "@/lib/listSort";
+import { useBigWindow } from "@/lib/useBigWindow";
 import { isFullIndexLoaded } from "@/lib/useMangaIndex";
 import { useFilterPanelData } from "@/lib/useFilterPanelData";
 
@@ -65,6 +66,8 @@ export default function ListClient({ data, first, total }: { data: ListBundle; f
     delete (patch as { artBooks?: boolean }).artBooks;
     return { ...emptyFilterState(), ...patch };
   };
+  const win = useRef<HTMLFormElement>(null);
+  useBigWindow(win);
   const [state, setState] = useState<FilterState>(() => stateFromParams(searchParams));
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState(() => searchParams.get("q") ?? "");             // 確定済み検索語(=絞込に効く)
@@ -206,6 +209,7 @@ export default function ListClient({ data, first, total }: { data: ListBundle; f
     <>
       {/* ★PC(1024px から)では左の柱(FilterRail)が検索と絞り込みを持つので、窓と条件は隠す(2026-09-07 ユーザ「検索は左に1つ」) */}
       <form
+        ref={win}
         className="tq"
         role="search"
         onSubmit={(e) => {

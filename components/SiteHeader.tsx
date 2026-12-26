@@ -13,7 +13,7 @@ import "./site-header.css";
 /** [名前, 行き先, いま居ると見なす場所, 見た目の印]。 k = スマホでも出す(絵と名前) / r = 赤(羅針盤だけ) */
 type Item = [label: string, href: string, at: string[], cls?: string];
 
-/** 頁の中に大きい検索窓が在る所 = スマホの上の帯には小さい窓を出さず、うたい文句を出す */
+/** 頁の中に大きい検索窓が在る所 = スマホの上の帯は、はじめは うたい文句。 大きい窓が帯の下へ隠れたら小さい窓に入れ替わる(lib/useBigWindow.ts) */
 const BIG = new Set(["/", "/browse", "/list"]);
 
 /**
