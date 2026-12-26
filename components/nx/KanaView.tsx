@@ -169,7 +169,7 @@ function People({ list }: { list: AuthorRow[] }) {
           {big.map((a) => (
             <Link key={a.k} href={`/author/${a.k}`} className="mr">
               <b>{a.n}</b>
-              <span className="fan">{a.f!.map((c, i) => <Cv key={c} c={c} t={a.n} cls={i > 2 ? "np" : ""} />)}</span>
+              <span className="fan">{a.f!.map((c, i) => <Cv key={c} c={c} t={a.n} cls={i > 2 ? "np" : ""} fan />)}</span>
               <small>{a.y}<br />{[`${a.c}作`, a.a && `${a.a}年〜`].filter(Boolean).join("・")}</small>
             </Link>
           ))}

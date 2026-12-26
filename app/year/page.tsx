@@ -41,7 +41,7 @@ export default function YearIndexPage() {
             return (
               <div key={dec} className="yd">
                 <h2>{dec}年代 <small>{items.length.toLocaleString()}作</small></h2>
-                <span className="fan">{fanOf(items, 5).map((c) => <Cv key={c} c={c} t={`${dec}年代`} />)}</span>
+                <span className="fan">{fanOf(items, 5).map((c) => <Cv key={c} c={c} t={`${dec}年代`} fan />)}</span>
                 <div className="yy">{list.map((d) => <Link key={d.key} href={hubHref("year", d.key)}>{d.key}<small>{d.count.toLocaleString()}</small></Link>)}</div>
               </div>
             );

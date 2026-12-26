@@ -26,7 +26,7 @@ export default function PastFeatures({ days, built }: { /** 新しい順。 頁�
         <div className="c-pt">
           {list.map(([d, t, c, covers], i) => (
             <Link key={d} href={`/tokushu?d=${d}`} style={{ "--k": c } as React.CSSProperties} hidden={!all && i >= 8}>
-              {(all || i < 8) && <span className="c-fan">{covers.map((x, j) => <Cv key={j} c={x} t={t} />)}</span>}
+              {(all || i < 8) && <span className="c-fan">{covers.map((x, j) => <Cv key={j} c={x} t={t} fan />)}</span>}
               <small>{Number(d.slice(5, 7))}月{Number(d.slice(8))}日</small>
               <b>{t}</b>
             </Link>

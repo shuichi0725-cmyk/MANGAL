@@ -106,7 +106,7 @@ export function HubTable({ kind, rows, pubs }: { kind: "magazine" | "publisher" 
           return (
             <Link key={r.k} href={`/${kind}/${r.k}`} className="mr">
               <b>{r.n}</b>
-              {i < rich && <span className="fan">{r.f.map((c, j) => <Cv key={c} c={c} t={r.n} cls={j > 3 ? "np" : ""} />)}</span>}
+              {i < rich && <span className="fan">{r.f.map((c, j) => <Cv key={c} c={c} t={r.n} cls={j > 3 ? "np" : ""} fan />)}</span>}
               <small>
                 {[r.p, `${r.c.toLocaleString()}作${r.q ?? ""}`].filter(Boolean).join("・")}
                 {i < rich && <span className="mini" aria-hidden="true">{r.h.map((v, j) => <i key={j} style={{ height: `${(v / max) * 100}%` }} />)}</span>}
