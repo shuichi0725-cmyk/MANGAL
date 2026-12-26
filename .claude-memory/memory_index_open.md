@@ -56,6 +56,6 @@ metadata:
 - [羅針盤の見直し(方位盤と針・束・8冊題名つき・入口3か所)=12/26本番公開済](compass_redesign_proposal_2026_12_25.md)
 - [題の言葉の番人=月次の見張り#42に登録済み(12/25)](title_word_rule_false_drops_2026_12_25.md)
 - [⏳出版社の欄=出した会社に直した(12/26本番公開済・社名違い102版も是正)・残り=不明か空の約800版](publisher_seller_shown_as_publisher.md)
-- [⏳同じ題の別作者の作品=12/26に65作処理済み・残り=保留6作と逆向きの5作(薄桜鬼 ほか)](same_title_dedup_dropped_other_author.md)
+- [⏳同じ題の別作者の作品=12/26に65作処理済み・保留6作も載せた・残り=逆向きの5作(薄桜鬼 ほか)](same_title_dedup_dropped_other_author.md)
 - [⏳(いじらない=12/26夜の返事)12/26に見つけて未処理の物(双葉社コンビニ本約20・画集3・CRESCENT・できるかな3・結び違い3)](found_not_done_2026_12_26.md)
-- [⏳相談中=間違いをまとめて直す「総点検」の案(始めない・返事待ち)](bulk_check_consult_2026_12_26.md)
+- [⏳総点検=Go済み(件数の表まで・直さない)・始めるのはホームの見た目が一通り済んでから](bulk_check_consult_2026_12_26.md)

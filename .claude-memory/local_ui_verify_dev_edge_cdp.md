@@ -47,3 +47,4 @@ metadata:
   途中の見た目は、部品を種類固定で並べた**手元だけの確認頁**(app/zz-*/page.tsx・コミットしない)で撮る。
 - ★確認頁を消した後の `npx tsc --noEmit` が `.next/types/app/zz-*/page.ts` の TS2307 で落ちる = dev が作った型の残骸。 `rm -rf .next/types`(.next は git 管理外・次の dev/build で作り直される)。
 - 実頁の撮影は `MANGAL_DATA_DIR=.preview-data npx next dev -p 3456`(テスト環境と同じ作品だけ)。 羅針盤は手元だと /prod-idx が無く「索引が読めませんでした」になる(=正常)。
+- 2026-12-26 の追記: ①見本に使う中身を書き出す `*.test.ts` は **MANGAL の中に置かない**(`.cache` でも自動テストが拾って「1 failed」になる)= scratchpad に置き `npx vitest run --root . --dir <置き場>` ②手元だけに出る警告 `A tree hydrated but some attributes…` の差分が `vcdaldp-fin` `data-nodal` なら、ブラウザが足した印 = サイトの不具合ではない ③手元の本番ふう = 作業場所 mangal-site-exp で `MANGAL_DATA_DIR=.cache/pdata npx next dev --turbopack -p 4310`(最初の1頁は1分以上・以後は数秒)。

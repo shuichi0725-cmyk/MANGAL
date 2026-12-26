@@ -71,4 +71,4 @@ metadata:
 - [★特装版の種が別の本を指していた型(10組是正・同じ巻に特装版2種=also:true)](special_edition_seed_points_to_other_book.md)
 - [漫画の版の1巻だけが原作小説の本になる型(6作是正)](novel_volume_in_manga_edition.md)
 - [続編・外伝の巻が本編のページに混ざる型(35頁是正・種4の取り合いと正本検査の通し方)](branch_series_volumes_in_main_page.md)
-- [⏳同じ題の別作者の作品が重複扱いで消えていた型(12/26に65作処理済み・残り=保留6と逆向き5)](same_title_dedup_dropped_other_author.md)
+- [⏳同じ題の別作者の作品が重複扱いで消えていた型(12/26に65作+保留6作を処理済み・残り=逆向き5)](same_title_dedup_dropped_other_author.md)
