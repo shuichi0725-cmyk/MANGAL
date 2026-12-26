@@ -4,13 +4,13 @@ import "./globals.css";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import GlobalDragScroll from "@/components/GlobalDragScroll";
 import SiteHeader from "@/components/SiteHeader";
-import GlobalNav from "@/components/GlobalNav";
 import ChromeHeightVar from "@/components/ChromeHeightVar";
 import PageShell from "@/components/PageShell";
 import FilterRail from "@/components/FilterRail";
 import animeView from "@/data/anime-seasons-view.json";
 import { animeNavSeasons, type AnimeSeasonsView } from "@/lib/animeSeason";
 import { loadRailMasters } from "@/lib/loadData";
+import { OG } from "@/lib/og";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mangal-db.com"),
@@ -24,12 +24,8 @@ export const metadata: Metadata = {
   //   書影ゼロの作品頁10,837件(15.7%)とジャンル/ハブ/一覧/著者/ホームは**全部画像なし**で、
   //   SNSやチャットに貼ると真っ白だった。ここで全頁の既定を与える(頁側で上書き可)。
   //   `output: "export"` なので ImageResponse ではなく静的PNG(scripts/_gen-og-default.py で生成)。
-  openGraph: {
-    type: "website",
-    siteName: "MANGAL",
-    url: "https://mangal-db.com",
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
-  },
+  //   ★頁側で openGraph を書くと、これは丸ごと置き換わる → 頁でも `...OG` を入れる(lib/og.ts)
+  openGraph: { ...OG, url: "https://mangal-db.com" },
   twitter: { card: "summary_large_image" },
   // ★大きい画像プレビューの許可(2026-10-22 ユーザGO)。無指定だとGoogleは標準サイズ扱い=
   //   Discover の事実上の必須条件(max-image-preview:large)を満たさず、通常検索でも大サムネが出にくい。
@@ -46,7 +42,7 @@ export const metadata: Metadata = {
 //    globals.css の :root トークンとして残存=theme-d3クラスを外せば即戻せる)
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // ★PC左レール = 検索窓 + 絞り込みパネル。 渡すのは**軽い2つだけ**(genres 1,199B + demographics 166B)。
+  // ★PC左レール = 絞り込みパネル。 渡すのは**軽い2つだけ**(genres 1,199B + demographics 166B)。
   //   ★2026-09-09: publishers(41,973B)+magazines(6,626B) を props で渡していたため、
   //     全ルートの RSC ペイロード(HTML内インライン + .txt の2箇所)に焼かれて **約9.9GB** を
   //     生んでいた(out/ 19.0GB の52%・ユーザ報告「容量が倍くらいに増えた」)。
@@ -62,18 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col theme-d3">
         {/* PCマウスの横ドラッグを全横帯のスワイプ相当に変換(タッチは不介入) */}
         <GlobalDragScroll />
-        {/* 共通ヘッダー(SiteHeader=client): ★ホームでは非表示 = Design12のE型ステータスバーが代替
-            (2026-08-15 E融合型)。購入モードトグルは廃止済(2026-07-12)。 */}
-        {/* ★上端固定の帯(2026-11-24 ユーザ指示「ホームや検索ボタンがスクロールで消える。全ページで固定に」):
-            共通ヘッダーとアイコンナビを1つの sticky 器に入れる(旧= ヘッダーだけ sticky・ナビは main の中で流れていた)。
+        {/* ★上端固定の帯(2026-11-24 ユーザ指示「ホームや検索ボタンがスクロールで消える。全ページで固定に」)。 2026-12-26 に1段へ。
             実高は ChromeHeightVar が --chrome-h に入れ、下に貼り付く sticky と #飛び先がそれを使う。 */}
         <div id="site-chrome" className="sticky top-0 z-30">
-          <SiteHeader />
-          <GlobalNav animeNow={animeNav.now} animeNext={animeNav.next} />
+          <SiteHeader animeNow={animeNav.now} animeNext={animeNav.next} />
         </div>
         <ChromeHeightVar />
-        {/* ★2026-09-07: アイコンナビと PC左レールを layout へ一本化(旧= 47箇所が各自 DesignNav
-            を呼び、レールはホームと漫画頁だけ)。ホームは PageShell 側で対象外にしている。 */}
+        {/* ★PCの左の柱(絞り込み)は layout で1か所だけ描く(2026-09-07)。 ホームは PageShell 側で対象外にしている。 */}
         <main className="flex-1">
           <PageShell rail={<FilterRail masters={masters} />}>{children}</PageShell>
           <SiteFooter />

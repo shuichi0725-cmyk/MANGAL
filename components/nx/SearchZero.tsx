@@ -33,7 +33,7 @@ export default function SearchZero({ zero }: { zero: Zero }) {
         <div className="tt">
           {zero.len.map((x) => (
             <Link key={x.k} href={`/browse?volume=${encodeURIComponent(x.k)}`}>
-              <span className="fan">{x.c.map((c) => <Cv key={c} c={c} t={x.t} />)}</span>
+              <span className="fan">{x.c.map((c) => <Cv key={c} c={c} t={x.t} fan />)}</span>
               <b>{x.t}<small>{x.n.toLocaleString()}作</small></b>
             </Link>
           ))}

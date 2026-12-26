@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { jstDateStr } from "@/lib/sansedai";
 import { useKept } from "./CornerParts";
 import { B2, Cv } from "./parts";
@@ -15,11 +15,12 @@ const FIRST = 8;
 
 /** 今日の一冊の過去ログ = 日めくり(2026-12-25 見直し案 17A)。
  *  見えていない日も、題とひとことは初めからHTMLに在る(開くと表紙と買うボタンが付く) */
-export default function DayPicks({ days, names }: { /** 新しい順 */ days: PickDay[]; names: string[] }) {
+export default function DayPicks({ days: all, names, built }: { /** 新しい順(作った日の13日後まで) */ days: PickDay[]; names: string[]; /** 頁を作った日 */ built: string }) {
   const [month, setMonth] = useKept("today:m", "");
   const [n, setN] = useKept("today:n", FIRST);
   const [today, setToday] = useState("");
-  useEffect(() => setToday(jstDateStr()), []);
+  useLayoutEffect(() => setToday(jstDateStr()), []);
+  const days = all.filter(([d]) => d <= (today || built));
   const months = [...new Set(days.map(([d]) => d.slice(0, 7)))];
   const year = months[0]?.slice(0, 4);
   const pick = (m: string) => { setMonth(m); setN(FIRST); };

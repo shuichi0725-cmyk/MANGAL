@@ -1,0 +1,60 @@
+/* いつもの本屋に無い棚(components/nx/RareShelf.tsx)= ホームの「めぐる」と ≡メニュー。
+   --v = 表紙の高さ(ほかの大きさは全部ここから)。 棚の板の色は、フッターの棚と同じ */
+.rsf { container-type: inline-size; color: #f4f3ee; }
+.rsf > div { --v: 88px; --bd: #57503f; }
+.rsf ul { display: flex; align-items: flex-end; margin: 0; padding: 0; list-style: none; }
+.rsf a { color: inherit; text-decoration: none; }
+.rsf b { font-size: 13px; font-weight: 900; line-height: 1.35; }
+.rsf small { font-size: 12px; color: #ffffffc4; }
+
+/* 上の段 */
+.rsf-a li { flex: 1; min-width: 0; align-self: stretch; }
+.rsf-a a { display: block; height: 100%; text-align: center; }
+.rsf-a a > span { display: flex; justify-content: center; align-items: flex-end; height: calc(var(--v) * 1.14); border-bottom: 6px solid var(--bd); }
+.rsf-a li + li a > span { margin-left: -1px; }
+.rsf-a b { display: block; padding-top: 6px; letter-spacing: -0.03em; word-break: keep-all; }
+.rsf-a small { display: block; }
+.rsf-a i { position: relative; display: block; width: calc(var(--v) * 0.7); height: var(--v); background: #33302a; transition: transform 0.18s; }
+.rsf-a img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rsf-a i::before, .rsf-a i::after { box-sizing: border-box; }
+/* カラー版 = 左は白黒・右は色 */
+.rsf-c img + img { position: absolute; inset: 0; filter: grayscale(1) contrast(1.1); clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); }
+/* 画集 = 開いた大きな本(左の頁と右の頁を、のどに向けて傾ける) */
+.rsf-a .rsf-o { width: calc(var(--v) * 0.96); height: calc(var(--v) * 0.68); margin-bottom: 2px; background: none; filter: drop-shadow(0 -1px 0 #f4efe0) drop-shadow(0 2px 0 #cfc7b2); }
+.rsf-o img { object-position: 50% 24%; clip-path: inset(0 50% 0 0); transform: skewY(6deg); }
+.rsf-o img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); transform: skewY(-6deg); }
+.rsf-o::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, #0008 49.5%, #fff6 50.5%, transparent 60%); }
+.rsf-a .rsf-o:empty { background: #33302a; filter: none; }
+/* 愛蔵版・合本 = 厚い本(横と上に紙の束) */
+.rsf-a .rsf-t { width: calc(var(--v) * 0.62); margin-right: calc(var(--v) * 0.2); }
+.rsf-t::after { content: ""; position: absolute; left: 100%; top: 0; width: calc(var(--v) * 0.22); height: 100%; background: linear-gradient(90deg, #0006, transparent 45%), repeating-linear-gradient(90deg, #e9e3d2 0 1px, #cfc7b2 1px 2px); transform: skewY(-24deg); transform-origin: 0 0; }
+.rsf-t::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 100%; height: calc(var(--v) * 0.098); background: #f4efe0; transform: skewX(-66deg); transform-origin: 0 100%; }
+/* 特装版・限定版 = 箱から出る本 */
+.rsf-a .rsf-b { width: calc(var(--v) * 0.86); background: none; }
+.rsf-b img { position: absolute; right: 0; top: 0; width: calc(var(--v) * 0.69); }
+.rsf-b::after { content: "限定"; position: absolute; left: 0; top: 0; width: calc(var(--v) * 0.39); height: 100%; background: linear-gradient(90deg, #17140e, #3d372c 85%, #0c0b09); box-shadow: 4px 0 8px #000b; color: #e8c65a; font: 700 calc(var(--v) * 0.155) / calc(var(--v) * 0.39) "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif; writing-mode: vertical-rl; letter-spacing: 0.2em; text-align: center; }
+
+/* 下の段 = 作家の全集の背表紙 */
+.rsf-z { margin-top: 16px; }
+.rsf-z ul { gap: 2px; height: calc(var(--v) * 1.44); border-bottom: 6px solid var(--bd); }
+.rsf-z li { flex: 1; min-width: 0; height: calc(var(--p) * 1%); }
+.rsf .rsf-z a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(90deg, #0004, #fff3 16%, transparent 34%, transparent 70%, #0005), var(--b); color: var(--f); font: 700 calc(var(--v) * 0.15) / 1 "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; transition: transform 0.18s; }
+.rsf-z p { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding-top: 6px; }
+
+.rsf-a a:active i, .rsf-z a:active { transform: translateY(-6px); }
+.rsf a:focus-visible { outline: 2px solid var(--color-accent, #d9f843); outline-offset: 2px; }
+@media (hover: hover) {
+  .rsf-a a:hover i, .rsf-z a:hover { transform: translateY(-7px); }
+  .rsf-a a:hover b { color: var(--color-accent, #d9f843); }
+}
+@media (prefers-reduced-motion: reduce) { .rsf-a i, .rsf-z a { transition: none; } }
+
+/* 広い所 = 1段につなげる */
+@container (min-width: 700px) {
+  .rsf > div { --v: 112px; display: grid; grid-template-columns: 1fr minmax(0, 47%); align-items: end; }
+  .rsf-a a > span, .rsf-z ul { height: calc(var(--v) * 1.36); }
+  .rsf-z { margin: 0; align-self: stretch; }
+  .rsf b { font-size: 15px; }
+  .rsf-a b { letter-spacing: 0; }
+}
+@container (min-width: 1000px) { .rsf > div { --v: 120px; } }

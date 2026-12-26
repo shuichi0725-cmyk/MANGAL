@@ -5,6 +5,7 @@ marker(前回フルビルドのcode_commit)→HEAD の git diff をファイル�
   CODE    = 漫画頁に効くコードが動いた(app/manga・app/layout・globals.css・components/・lib/・
             next.config・package.json・tailwind) → 従来のフルビルド週次(手順3〜6)
   SURFACE = 非漫画面のコードのみ(app/のその他=ホーム/shinkan/browse等) → データ週+機能蒸留
+            ★コード変更が無くても、本番のホームの14日ぶんの中身が残り少なければここ(2026-12-26)
   DATA    = コード変更なし → データ週(diff-deploy --weekly-json + finalize --data-week)=数分・数千ops
 
   python scripts/_weekly-mode.py     # 判定+根拠ファイル+次に打つコマンドを表示。exit: 0=DATA/1=SURFACE/2=CODE
@@ -14,6 +15,8 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.request
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +41,21 @@ def shinkan_months_missing_html():
         print(f"  WARN r2-manifest が {status} → /shinkan 新月判定不能=全月を未配信扱い(安全側)")
         return months
     return [ym for ym in months if f"shinkan/{ym}.html" not in manifest]
+
+
+def home_days_left():
+    """本番のホームに焼いてある中身の、残りの日数。 ★ホームは日替わりの本・新刊・特集を14日ぶん HTML に持つ(2026-12-26 の作り直し)
+    = データ週(JSON面だけPUT)では新しくならず、2週続くと尽きて、前の14日をくり返す。 残り10日を切っていたら SURFACE週に格上げする。
+    読めない時は 0(格上げ=安全側)。 前の作りのホームなら None(見ない)。"""
+    try:
+        req = urllib.request.Request(f"https://mangal-db.com/?v={int(time.time())}", headers={"User-Agent": "Mozilla/5.0"})
+        m = re.search(r'id="ho8d">\{"b":(\d+)', urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
+    except Exception as e:
+        print(f"  WARN 本番のホームが読めない({type(e).__name__}) → 中身が尽きた扱い(安全側)")
+        return 0
+    return int(m.group(1)) + 14 - int((time.time() + 9 * 3600) // 86400) if m else None
+
+
 # _deploy-differential.py の CODE_SCOPE と同一定義(片方だけ変えるな)
 MANGA_CODE = ["app/manga", "app/layout.tsx", "app/globals.css", "components", "lib",
               "next.config.ts", "package.json", "tailwind.config.ts"]
@@ -60,6 +78,8 @@ def main() -> None:
     surface = [f for f in diff(SURFACE_CODE) if f not in set(manga)
                and not f.startswith("app/manga") and f != "app/layout.tsx" and f != "app/globals.css"]
     new_months = shinkan_months_missing_html()
+    left = None if manga else home_days_left()
+    old_home = left is not None and left < 10
     print(f"基準: 前回フル {base[:9]} → HEAD")
     if new_months:
         head = ", ".join(new_months[:6]) + (" …" if len(new_months) > 6 else "")
@@ -69,8 +89,9 @@ def main() -> None:
         for f in manga[:8]:
             print("   ", f)
         sys.exit(2)
-    if surface or new_months:
-        why = f"非漫画面のコードのみ {len(surface)}件" + (f" + /shinkan新月HTML {len(new_months)}月" if new_months else "")
+    if surface or new_months or old_home:
+        why = (f"非漫画面のコードのみ {len(surface)}件" + (f" + /shinkan新月HTML {len(new_months)}月" if new_months else "")
+               + (f" + ホームの中身の残り {left}日" if old_home else ""))
         print(f"判定: SURFACE週({why}) → データ週+機能蒸留:")
         for f in surface[:8]:
             print("   ", f)

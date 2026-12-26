@@ -1,0 +1,40 @@
+/* 本棚に入れる・直す 小さな部品(components/ShelfParts.tsx・作品頁の「しまう」と本棚の頁で共通・2026-12-27)。
+   ★どちらの頁の土台(.ms / .nx)にも頼らない = 色はここで持つ。 Tailwind の新しいクラスは書かない(全頁の共通CSSが変わる) */
+.shf { color: #f4f3ee; font-size: 13.5px; line-height: 1.6; }
+.shf-n { margin-top: 7px; font-size: 13px; color: #ffffffdb; }
+.shf-se { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; font-size: 13px; }
+.shf-se select { flex: 1; min-width: 0; height: 42px; padding: 0 6px; border: 1px solid #ffffff73; border-radius: 5px; background: #141414; color: #fff; font-size: 16px; font-weight: 700; } /* 16px = iOS が選択時に拡大しない */
+.shf-st { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.shf .shf-st button { min-width: 44px; height: 42px; border-radius: 5px; box-shadow: inset 0 0 0 1px #ffffff73; font-size: 20px; text-align: center; }
+.shf-st button:disabled { opacity: .35; }
+.shf-st input { width: 66px; height: 42px; border: 1px solid #ffffff8c; border-radius: 5px; background: #0a0a0a; color: #fff; font-size: 18px; font-weight: 900; text-align: center; }
+.shf .shf-st .all { padding: 0 12px; margin-left: auto; font-size: 13px; font-weight: 700; }
+.shf-bs { display: flex; gap: 8px; margin-top: 13px; }
+.shf .shf-bs button { flex: 1 1 0; min-height: 46px; padding: 3px 5px 4px; border-radius: 5px; box-shadow: inset 0 0 0 1px #ffffff80; background: #0000003d; color: #fff; font-size: 14.5px; font-weight: 900; text-align: center; white-space: nowrap; }
+.shf .shf-bs button:active { background: #ffffff1f; }
+.shf .shf-bs .w { background: #f5f2e9; color: #171510; box-shadow: 0 3px 0 #a39d8d; }
+.shf .shf-bs .w:active { transform: translateY(3px); box-shadow: none; }
+.shf-bs button:disabled { opacity: .45; }
+.shf-fx { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; padding: 3px 0 5px; }
+.shf-fx > :is(.shf-st, .shf-se) { width: 100%; margin: 0; }
+.shf-sg { display: flex; border: 1px solid #ffffff66; border-radius: 5px; overflow: hidden; }
+.shf-sg button { min-height: 42px; padding: 3px 14px 4px; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.shf-sg button + button { border-left: 1px solid #ffffff66; }
+.shf-sg [aria-pressed="true"] { background: #f4f3ee; color: #141414; }
+.shf-rm { min-height: 40px; font-size: 13.5px; text-decoration: underline #ffffff80; text-underline-offset: 4px; }
+
+/* 作品頁の「しまう」の窓 */
+.shv { font-size: 13.5px; line-height: 1.6; }
+.shv ul { margin: 0; padding: 0; list-style: none; }
+.shv li + li { margin-top: 10px; padding-top: 11px; border-top: 1px solid #ffffff33; }
+.shv-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 11px; align-items: center; margin-bottom: 9px; }
+.shv-h.i { grid-template-columns: 40px minmax(0, 1fr) auto; margin-bottom: 4px; }
+.shv-h img, .shv-h i { width: 40px; height: 57px; object-fit: cover; background: #ffffff14; }
+.shv-h small { display: block; font-size: 12.5px; line-height: 1.45; color: #ffffffdb; overflow-wrap: anywhere; }
+.shv-h b { display: block; font-size: 16px; font-weight: 900; line-height: 1.45; }
+.shv-h em { display: block; font-style: normal; font-weight: 700; color: var(--color-accent); }
+.shv-h button, .shv-u button, .shv-a { min-height: 40px; font-size: 13.5px; font-weight: 700; text-decoration: underline #ffffff80; text-underline-offset: 4px; }
+.shv-a { display: block; margin-top: 8px; }
+.shv-u { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; padding-bottom: 5px; border-bottom: 1px solid #ffffff33; font-weight: 700; }
+.shv-f { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin-top: 13px; padding-top: 9px; border-top: 1px solid #ffffff33; font-size: 12.5px; color: #ffffffdb; }
+.shv-f a { padding: 6px 0; font-size: 13.5px; font-weight: 700; color: #fff; text-decoration: underline #ffffff80; text-underline-offset: 4px; }

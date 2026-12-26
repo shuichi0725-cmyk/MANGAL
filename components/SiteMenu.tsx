@@ -46,12 +46,10 @@ export default function SiteMenu() {
         aria-haspopup="dialog"
         onPointerDown={load}
         onClick={show}
-        className="spring-press flex flex-col items-center gap-0.5 active:scale-90"
+        className="sc-mn"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" style={{ stroke: "currentColor", fill: "none", strokeWidth: 2 }}>
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <span className="text-[9px] text-ink/55">メニュー</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <span>メニュー</span>
       </button>
       {/* ★portal必須(2026-08-12実踏): 設置先の共通ヘッダーが backdrop-blur 持ち = 直下に描くと
           fixed がヘッダーの箱に閉じ込められ、ヘッダーより下が出ない。 body 直下へ逃がす。 */}

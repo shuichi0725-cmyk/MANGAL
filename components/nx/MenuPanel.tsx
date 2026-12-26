@@ -3,49 +3,26 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { NavSvg } from "@/components/GlobalNav";
-import { seasonLabel, seasonReached } from "@/lib/animeSeason";
-import { isOpaque } from "@/lib/coverSlim";
+import { NavSvg } from "@/components/NavSvg";
+import { seasonLabel } from "@/lib/animeSeason";
 import type { MenuData } from "@/lib/menuData";
+import { loadMenu, nextOut, seasonNow } from "@/lib/menuFetch";
+import MenuRead from "./MenuRead";
+import RareShelf from "./RareShelf";
 import "./menu.css";
 
-/** テスト環境か(本番ビルドでは定数 false)。 羅針盤だけ、ページを丸ごと読み直すリンクで入る = 理由は components/GlobalNav.tsx */
+/** テスト環境か(本番ビルドでは定数 false)。 羅針盤だけ、ページを丸ごと読み直すリンクで入る = 理由は components/SiteHeader.tsx */
 const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW_FEATURES === "1";
-const CORNERS: [key: string, name: string, href: string][] = [
-  ["tokushu", "日替わり特集", "/tokushu"],
-  ["color", "カラー版", "/color-manga"],
-  ["aizou", "愛蔵版・合本", "/aizouban"],
-  ["tokusou", "特装版・限定版", "/tokusouban"],
-  ["art", "画集", "/art-books"],
-  ["zen", "全集(10種)", "/zenshuu/mizuki"],
-  ["rank", "なんでもランキング", "/rankings"],
-  ["today", "今日の一冊", "/sansedai-archive"],
-  ["league", "AI書評家リーグ", "/column-ai-league"],
-  ["anime", "アニメの原作", "/anime"],
-];
 const INFO: [string, string][] = [["使い方", "/guide"], ["一覧表", "/list"], ["お問い合わせ", "/contact"], ["利用規約", "/terms"], ["プライバシー", "/privacy"]];
-const thumb = (c: string) => (c.startsWith("http") ? c : `https://thumbnail.image.rakuten.co.jp/@0_mall/${c}?_ex=160x160`);
-
-let _d: MenuData | null = null;
-/** 新刊の添え書き = 今日の冊数(発売の無い日は、次の発売日の冊数) */
-function newLine(d: MenuData["d"]): string {
-  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-  const k = Object.keys(d).find((x) => x >= today);
-  return k ? `${k === today ? "今日" : `${+k.slice(8)}日`} ${d[k]}冊` : "発売日の順";
-}
 
 export default function MenuPanel({ close }: { close: (leave?: boolean) => void }) {
-  const [d, setD] = useState(_d);
+  const [d, setD] = useState<MenuData | null>(null);
   const [q, setQ] = useState("");
   const box = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
-    if (_d) return;
-    fetch("/data/nx/menu.v1.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((x: MenuData) => setD((_d = x)))
-      .catch(() => {}); // 数と表紙が出ないだけ。 行き先は全部押せる
+    loadMenu().then(setD).catch(() => {}); // 数と表紙が出ないだけ。 行き先は全部押せる
   }, []);
 
   // 開いている間は、後ろのページを動かさない・読み上げない・Tab で入らない
@@ -66,12 +43,12 @@ export default function MenuPanel({ close }: { close: (leave?: boolean) => void 
     };
   }, [close]);
 
-  const seasons = d ? Object.keys(d.a) : [];
-  const season = seasons.filter(seasonReached).at(-1) ?? seasons[0];
+  const season = d ? seasonNow(d.a) : undefined;
+  const out = d ? nextOut(d.d) : null;
   const leave = () => close(true);
   const main: [name: string, href: string, sub: string][] = [
     ["羅針盤", "/compass", "次の一冊へ"],
-    ["新刊", "/shinkan", d ? newLine(d.d) : "発売日の順"],
+    ["新刊", "/shinkan", out ? `${out.day} ${out.n}冊` : "発売日の順"],
     ["本棚", "/shelf", "続きが出た本"],
     ["アニメ化", season ? `/anime/${season}` : "/anime", season ? `${seasonLabel(season).slice(-1)}アニメ ${d!.a[season]}作` : "季節ごと"],
   ];
@@ -126,17 +103,12 @@ export default function MenuPanel({ close }: { close: (leave?: boolean) => void 
             <div className="mn-6">{lists.map(([t, href, s]) => <Link key={t} href={href} replace onClick={leave}><b>{t}</b><small>{s}</small></Link>)}</div>
           </div>
           <div className="mn-b">
-            <h2>読みもの・コーナー</h2>
-            <div className="mn-c">
-              {CORNERS.map(([k, t, href]) => (
-                <Link key={k} href={href} replace onClick={leave}>
-                  <span aria-hidden="true">
-                    {(d?.c[k] ?? []).map((c) => <img key={c} src={thumb(c)} alt="" loading="lazy" className={isOpaque(c) ? undefined : "bg-white"} />)}
-                  </span>
-                  <b>{t}</b>
-                </Link>
-              ))}
-            </div>
+            <h2>読みもの</h2>
+            <MenuRead d={d} leave={leave} />
+          </div>
+          <div className="mn-k">
+            <h2>いつもの本屋に無い棚</h2>
+            <RareShelf s={d?.k} leave={leave} />
           </div>
           <div>
             <h2>読む道具</h2>

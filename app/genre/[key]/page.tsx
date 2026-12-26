@@ -4,6 +4,7 @@ import GenreView from "@/components/nx/GenreView";
 import { themeShelves } from "@/lib/genrePage";
 import { loadListBundle, loadGenreIntros } from "@/lib/loadData";
 import { genreItems, genreMagazines, genreSubs, pop, repTitle } from "@/lib/hubs";
+import { OG } from "@/lib/og";
 
 const SITE = "https://mangal-db.com";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
     title,
     description,
     alternates: { canonical: `${SITE}/genre/${key}` },
-    openGraph: { title, description, url: `${SITE}/genre/${key}`, type: "website", siteName: "MANGAL" },
+    openGraph: { ...OG, title, description, url: `${SITE}/genre/${key}` },
   };
 }
 

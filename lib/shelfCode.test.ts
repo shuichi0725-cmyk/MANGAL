@@ -127,22 +127,23 @@ describe("自動の仕切り", () => {
   });
   it("続き・状態(もってる)= 続きあり → 最新まで → 完結全巻 → 不明", () => {
     expect(ids(divide(es, "state"))).toEqual([
-      ["続きの巻あり", ["kingdom", "csm"]],
-      ["連載中・最新巻まで所持", ["berserk"]],
-      ["完結・全巻所持", ["dungeon-meshi"]],
-      ["巻数の記録なし", ["gone"]],
+      ["続きが出ています", ["kingdom", "csm"]],
+      ["つぎを待っています", ["berserk"]],
+      ["そろいました", ["dungeon-meshi"]],
+      ["巻数が分からない作品", ["gone"]],
     ]);
   });
-  it("ジャンル = 1作品1か所・この棚で多いジャンルへ寄せる・未設定は最後", () => {
-    const s = divide(es, "genre", { genre: (k) => ({ action: "アクション", fantasy: "ファンタジー" })[k] });
+  it("ジャンル = 1作品1か所・この棚で多いジャンルへ寄せる・広いジャンルはほかに無い時だけ・未設定は最後", () => {
+    const s = divide(es, "genre", { genre: (k) => ({ action: "アクション", fantasy: "ファンタジー", historical: "歴史" })[k] });
     expect(ids(s)).toEqual([
-      ["アクション", ["kingdom", "berserk", "csm"]],
-      ["ファンタジー", ["dungeon-meshi"]],
+      ["ファンタジー", ["berserk", "dungeon-meshi"]],
+      ["アクション", ["csm"]],
+      ["歴史", ["kingdom"]],
       ["ジャンル未設定", ["gone"]],
     ]);
   });
   it("著者 = ヨミ順 / 出版社 = 多い順 / 50音 = 行ごと", () => {
-    expect(divide(es, "author").map((x) => x.label)).toEqual(["九井諒子", "原泰久", "藤本タツキ", "三浦建太郎", "著者不明"]);
+    expect(divide(es, "author").map((x) => x.label)).toEqual(["九井諒子", "原泰久", "藤本タツキ", "三浦建太郎", "作者不明"]);
     expect(divide(es, "publisher", { publisher: (k) => ({ shueisha: "集英社" })[k] }).map((x) => x.label)).toEqual(["集英社", "hakusensha", "kadokawa", "出版社不明"]);
     expect(ids(divide(es, "kana"))).toEqual([
       ["カ行", ["kingdom"]],

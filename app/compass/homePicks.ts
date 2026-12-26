@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { slimCover } from "@/lib/coverSlim";
+import { fit } from "@/lib/fit";
 import { decodeListIndex } from "@/lib/listIndexDecode";
 import { loadMangaListIndex, loadMasters } from "@/lib/loadData";
 import type { MangaListItem } from "@/lib/schema";
@@ -27,10 +28,6 @@ function fullList(): MangaListItem[] {
   const words: Record<string, string> = json("prod-idx", "manga-catch-index.json") ?? {};
   return decodeListIndex(raw).map((m) => (words[m.slug] ? { ...m, catch: words[m.slug] } : m));
 }
-
-/** ★ホーム = 初めての人が最初に見る頁なので、お色気と、重い・性的な要素の本は入口に出さない(羅針盤の頁には出る) */
-const HEAVY = /官能|エログロ|残酷|拷問|猟奇|人肉|虐待|自殺|監禁|奴隷|麻薬|セフレ|^SM$|ヌード|フェチ|処女|童貞|変態|下ネタ|サキュバス|遊女|パパ活|ショタ|性教育|性愛|セックス|ティーンズラブ|大人の恋愛|不倫|幼女|^DV$/;
-const fit = (m: MangaListItem) => !!m.cover && !m.genres?.includes("ecchi") && !m.themes?.some((t) => HEAVY.test(t));
 
 let cache: EntryBook[] | null = null;
 /** 真ん中に置く本 n 冊と、その4つの束。 ★組み立てる日ごとのくじ(人気で選ばない) */

@@ -10,7 +10,8 @@ import { jstDayIndex, PERSONA_BIOS, personaName, picksForDay, type SansedaiEntry
  *  ★2026-07-30 凍結ログ方式(ユーザ裁定「一度表示した日は永久に固定。変わったら過去ログではない」):
  *  過去日は public/data/sansedai-log.json(_gen-sansedai-log.py が stock改版前に純粋追記)を正とし、
  *  未凍結の日(直近のビルド後に増えた日)だけホームと同じ式(picksForDay)で出す。
- *  ★「今日」は build時のJST = 次の週次までの数日分は出ない(過去ログなので実害なし。 2026-09-18 server化) */
+ *  ★本番は週に1度しか作り直さない = 13日先まで焼いておき、見ている人の今日までを出す(DayPicks)。
+ *   ≡メニューの「今日の一冊」を押した先に、同じ本が在るように(2026-12-26。 旧=次の週次までの数日分が出なかった) */
 export const metadata = {
   alternates: { canonical: "/sansedai-archive" },
   title: "今日の一冊 − 過去ログ",
@@ -28,7 +29,8 @@ export default function SansedaiArchive() {
   const log: Record<string, SansedaiEntry[]> = loadSansedaiLog();
   const names = [...new Set(stock.map((e) => personaName(e.persona)))];
   const days: PickDay[] = [];
-  for (let day = jstDayIndex(); stock.length && day >= EPOCH_DAY; day--) {
+  const built = jstDayIndex();
+  for (let day = built + 13; stock.length && day >= EPOCH_DAY; day--) {
     const date = new Date(day * 86400000).toISOString().slice(0, 10);
     // ★凍結ログ優先。未凍結日のみ現stock+式
     days.push([date, (log[date] ?? picksForDay(stock, day)).map((p) => {
@@ -50,7 +52,7 @@ export default function SansedaiArchive() {
       </section>
       <section className="se t">
         <h2 className="vh">日ごとの一冊</h2>
-        {days.length ? <DayPicks days={days} names={names} /> : <p className="note">データがありません。</p>}
+        {days.length ? <DayPicks days={days} names={names} built={new Date(built * 86400000).toISOString().slice(0, 10)} /> : <p className="note">データがありません。</p>}
       </section>
       <p className="prn">{PR_NOTE}</p>
       <Crumb>今日の一冊 過去ログ</Crumb>

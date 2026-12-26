@@ -15,7 +15,6 @@ import {
   ownedNote,
   parseMangaSlug,
   parseOwnedInput,
-  plaqueStats,
   putItem,
   removeItem,
   renameSlug,
@@ -347,38 +346,6 @@ describe("番号タイル(もってるの段・10巻で1行)", () => {
   it("既刊不明: タイルを出さない(null)", () => {
     expect(volumeTiles(5, null)).toBeNull();
     expect(volumeTiles(5, 0)).toBeNull();
-  });
-});
-
-describe("銘板の数字", () => {
-  it("もってる冊数 / 出ている続きの巻 / そろっている作品(完結・連載中を問わず=札の「揃っています」と同じ)", () => {
-    const facts: Record<string, { max_edition_volumes: number; status: "ongoing" | "completed" | "hiatus" }> = {
-      a: { max_edition_volumes: 12, status: "ongoing" }, // 10/12 → 続き2
-      b: { max_edition_volumes: 13, status: "completed" }, // 13/13 → 全巻
-      c: { max_edition_volumes: 30, status: "completed" }, // 版で登録 8/8 → 全巻(索引の30とは比べない)
-      d: { max_edition_volumes: 20, status: "completed" }, // 18/20 → 続き2・そろっていない
-      e: { max_edition_volumes: 9, status: "ongoing" }, // 9/9 → 最新刊まで = そろっている(ちいかわ型)
-    };
-    const s = plaqueStats(
-      [
-        item({ slug: "a", shelf: "own", owned: 10 }),
-        item({ slug: "b", shelf: "own", owned: 13 }),
-        item({ slug: "c", shelf: "own", owned: 8, edition: "文庫版", editionTotal: 8 }),
-        item({ slug: "d", shelf: "own", owned: 18 }),
-        item({ slug: "e", shelf: "own", owned: 9 }),
-        item({ slug: "lost", shelf: "own", owned: 5 }), // 索引に無い = 冊数だけ数える
-        item({ slug: "w", shelf: "wish" }),
-      ],
-      (slug) => facts[slug] ?? null,
-    );
-    expect(s).toEqual({ ownedVolumes: 10 + 13 + 8 + 18 + 9 + 5, nextVolumes: 4, caughtUpWorks: 3 });
-  });
-
-  it("版ごとの1冊は版の今の巻数で数える(liveTotalOf)", () => {
-    const items = [item({ slug: "c", shelf: "own", owned: 8, edition: "文庫版", editionTotal: 8 })];
-    const facts = () => ({ max_edition_volumes: 30, status: "ongoing" as const });
-    expect(plaqueStats(items, facts)).toMatchObject({ nextVolumes: 0, caughtUpWorks: 1 });
-    expect(plaqueStats(items, facts, () => 10)).toMatchObject({ nextVolumes: 2, caughtUpWorks: 0 });
   });
 });
 

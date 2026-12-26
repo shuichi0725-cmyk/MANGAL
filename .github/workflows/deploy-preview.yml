@@ -28,6 +28,8 @@ on:
       - "data/tameshiyomi-map.json"
       # ★全集の一覧もビルド時の入力(app/zenshuu が import する)。同じ理由で足す(2026-12-25)。
       - "data/zenshuu-view.json"
+      # ★ホームに出さない表紙(週次の手順1が作り直す)。 これもビルド時の入力(2026-12-26)。
+      - "data/home-cover-ng.json"
       - ".github/workflows/deploy-preview.yml"
       - "wrangler.jsonc"
       - "worker.js"
@@ -106,7 +108,9 @@ jobs:
           mkdir -p /tmp/prod-idx public/prod-idx
           for f in manga-list-index.json manga-list-head.json manga-catch-index.json; do
             # ★素の curl の名乗りは Cloudflare に 403 で弾かれる
-            curl -fsS --retry 3 -A "Mozilla/5.0" -o /tmp/prod-idx/$f https://mangal-db.com/$f
+            # ★?v= = 配信の控えを使わせない。 控えを消すのは「消す合図が届いた場所」だけなので、
+            #   ここ(国外)からは週次の後も最長1日 前の回の索引が返る(2026-12-26 実踏: 70,130作のはずが 70,658作)
+            curl -fsS --retry 3 -A "Mozilla/5.0" -o /tmp/prod-idx/$f "https://mangal-db.com/$f?v=$GITHUB_RUN_ID"
           done
           python3 scripts/_index_files.py ensure /tmp/prod-idx
           cp /tmp/prod-idx/manga-list-cols.v1.json /tmp/prod-idx/manga-list-head.json /tmp/prod-idx/manga-catch-index.json /tmp/prod-idx/manga-catch.v1.json public/prod-idx/
@@ -131,7 +135,7 @@ jobs:
           if [ ! -s /tmp/prod-idx/manga-list-index.json ] || [ ! -s /tmp/prod-idx/manga-catch-index.json ] || [ ! -s /tmp/prod-idx/manga-list-head.json ]; then
             echo "::warning title=exp full index::本番の索引が取れなかったので、抜粋のまま進みます"; exit 0
           fi
-          curl -fsS --retry 3 -A "Mozilla/5.0" -o /tmp/prod-idx/manga-alt-index.json https://mangal-db.com/manga-alt-index.json || rm -f /tmp/prod-idx/manga-alt-index.json
+          curl -fsS --retry 3 -A "Mozilla/5.0" -o /tmp/prod-idx/manga-alt-index.json "https://mangal-db.com/manga-alt-index.json?v=$GITHUB_RUN_ID" || rm -f /tmp/prod-idx/manga-alt-index.json
           cp data/publishers.yml data/magazines.yml .preview-data/
           python3 scripts/_exp-full-index.py /tmp/prod-idx .preview-data
           for f in manga-list-index.json manga-catch-index.json manga-list-head.json manga-alt-index.json manga-list-cols.v1.json manga-catch.v1.json; do
@@ -142,7 +146,7 @@ jobs:
           done
           # 特装版のコーナーで並べる「通常版の表紙」(lib/cornerData.ts の volCoverReader が読む)
           mkdir -p .preview-data/vc
-          curl -fsS --retry 3 -Z -A "Mozilla/5.0" -o ".preview-data/vc/#1.json" "https://mangal-db.com/vc/[00-63].json" || echo "::warning title=vc::巻ごとの表紙が全部は取れませんでした"
+          curl -fsS --retry 3 -Z -A "Mozilla/5.0" -o ".preview-data/vc/#1.json" "https://mangal-db.com/vc/[00-63].json?v=$GITHUB_RUN_ID" || echo "::warning title=vc::巻ごとの表紙が全部は取れませんでした"
           echo "vc: $(ls .preview-data/vc | wc -l) files"
           echo "MANGAL_AUTHORS_FROM_INDEX=1" >> "$GITHUB_ENV"
           echo "MANGAL_AUTHOR_PAGES=2500" >> "$GITHUB_ENV"

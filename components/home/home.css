@@ -1,0 +1,227 @@
+/* ホーム(components/home/*)。 共通の本と棚の見た目 = components/nx/nx.css。
+   ★クラス名は ho- で始める(ほかの頁の CSS は、頁を移っても残る)。 スマホの形とPCの形の境目 = 1024px(上の帯と同じ) */
+.nx.ho { max-width: none; margin: 0; padding: 0; }
+.ho svg { fill: none; stroke: currentColor; stroke-width: 1.9; }
+@media (max-width: 1023px) { .ho .ho-pc { display: none !important; } }
+@media (min-width: 1024px) { .ho .ho-sp { display: none !important; } }
+
+/* ===== 一番上 = 表紙から色をもらう面に、大きい表紙と縦書きの一文 ===== */
+.ho-h { position: relative; isolation: isolate; padding-bottom: 24px; }
+.ho-h .am { position: absolute; inset: 0; z-index: -1; overflow: hidden; isolation: isolate; background: linear-gradient(#3c3c3c, #2e2e2e 60%, #1d1d1d); }
+.ho-h .am i { position: absolute; inset: -90px; background: 50% 26% / cover; filter: blur(56px) saturate(1.35); mix-blend-mode: color; }
+.ho-h .am u { position: absolute; left: 0; right: 0; bottom: 0; height: 149.5px; background: var(--bg); --t: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='149.5'%3E%3Ccircle cx='0' cy='6.5' r='0.30'/%3E%3Ccircle cx='13' cy='6.5' r='0.30'/%3E%3Ccircle cx='6.5' cy='13' r='0.49'/%3E%3Ccircle cx='0' cy='19.5' r='0.78'/%3E%3Ccircle cx='13' cy='19.5' r='0.78'/%3E%3Ccircle cx='6.5' cy='26' r='1.11'/%3E%3Ccircle cx='0' cy='32.5' r='1.47'/%3E%3Ccircle cx='13' cy='32.5' r='1.47'/%3E%3Ccircle cx='6.5' cy='39' r='1.87'/%3E%3Ccircle cx='0' cy='45.5' r='2.28'/%3E%3Ccircle cx='13' cy='45.5' r='2.28'/%3E%3Ccircle cx='6.5' cy='52' r='2.72'/%3E%3Ccircle cx='0' cy='58.5' r='3.18'/%3E%3Ccircle cx='13' cy='58.5' r='3.18'/%3E%3Ccircle cx='6.5' cy='65' r='3.66'/%3E%3Ccircle cx='0' cy='71.5' r='4.15'/%3E%3Ccircle cx='13' cy='71.5' r='4.15'/%3E%3Ccircle cx='6.5' cy='78' r='4.66'/%3E%3Ccircle cx='0' cy='84.5' r='5.18'/%3E%3Ccircle cx='13' cy='84.5' r='5.18'/%3E%3Ccircle cx='6.5' cy='91' r='5.72'/%3E%3Ccircle cx='0' cy='97.5' r='6.27'/%3E%3Ccircle cx='13' cy='97.5' r='6.27'/%3E%3Ccircle cx='6.5' cy='104' r='6.83'/%3E%3Ccircle cx='0' cy='110.5' r='7.40'/%3E%3Ccircle cx='13' cy='110.5' r='7.40'/%3E%3Ccircle cx='6.5' cy='117' r='7.98'/%3E%3Ccircle cx='0' cy='123.5' r='8.58'/%3E%3Ccircle cx='13' cy='123.5' r='8.58'/%3E%3Ccircle cx='6.5' cy='130' r='9.18'/%3E%3Ccircle cx='0' cy='136.5' r='9.79'/%3E%3Ccircle cx='13' cy='136.5' r='9.79'/%3E%3Ccircle cx='6.5' cy='143' r='10.41'/%3E%3Crect y='144.5' width='13' height='5'/%3E%3C/svg%3E"); -webkit-mask: var(--t) 0 0 / 13px 149.5px repeat-x; mask: var(--t) 0 0 / 13px 149.5px repeat-x; }
+
+/* 大きい検索窓(スマホ) */
+.ho-q { display: flex; align-items: center; height: 50px; margin: 0 16px; border: 2px solid var(--lime); background: #070707; transform: translateY(12px); }
+.ho-q svg { flex: none; width: 20px; height: 20px; margin: 0 0 0 13px; stroke: var(--lime); stroke-width: 2.2; }
+.ho-q input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; color: #fff; font-size: 16px; outline: 0; }
+.ho-q input::placeholder { color: #ffffffb0 !important; opacity: 1; }
+.ho-q:focus-within { background: #14150c; }
+.ho-q button { align-self: stretch; padding: 0 17px 1px; background: var(--lime); color: #141600; font-size: 15px; font-weight: 900; }
+
+/* --cw = 表紙の幅 / --hh = 縦書きの高さ / --n = 列の数 / --e = いちばん長い列(字の大きさの何倍か) */
+.ho-h .g { --cw: min(204px, 52.3vw); --hh: 300px; display: grid; grid-template-columns: var(--cw) minmax(0, 1fr); padding: 30px 16px 0; }
+.ho-h .c { position: relative; align-self: start; display: block; aspect-ratio: 160 / 229; background: #2a2a2a; box-shadow: 0 10px 26px #000a; outline: 1px solid #ffffff2e; }
+.ho-h .c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; background: #fff; color: transparent; }
+.ho-h .c img:not([src]) { display: none; }
+.ho-h .tag { position: absolute; z-index: 1; left: 0; top: 0; padding: 1px 9px 2px; background: var(--lime); color: #141600; font-size: 12.5px; font-weight: 900; line-height: 1.6; }
+.ho-h .w { --lh: min(var(--l, 36px), calc((100vw - 42px - var(--cw)) / var(--n))); justify-self: end; height: var(--hh); writing-mode: vertical-rl; color: #fff; font: 700 min(var(--f, 23px), calc(var(--lh) * 0.8), calc(var(--hh) / var(--e))) / var(--lh) var(--min); letter-spacing: 0.05em; text-shadow: 0 2px 14px #000b; white-space: nowrap; }
+.ho-h .w span { display: block; margin-top: calc(var(--k) * var(--d, 0.78em)); }
+.ho-h .w b { font-weight: inherit; letter-spacing: 0; text-combine-upright: all; }
+/* 列の数で、大きさと下げ方を変える(下げ方 = lib/tategaki.ts の dropOf と同じ) */
+.ho-h .g[style*="--n: 2"] .w, .ho-h .g[style*="--n:2"] .w { --f: 26px; --l: 44px; --d: 1em; }
+.ho-h .g[style*="--n: 4"] .w, .ho-h .g[style*="--n:4"] .w { --f: 22px; --d: 0.66em; }
+.ho-h .i { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.ho-h .i div { flex: 1; min-width: 0; }
+.ho-h .t { font-size: 22px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; word-break: auto-phrase; text-wrap: balance; }
+.ho-h .t:is([data-l="2"], [data-l="3"]) { font-size: 18px; }
+.ho-h .t[data-l="4"] { font-size: 15.5px; }
+.ho-h .y { font-size: 13px; line-height: 1.6; color: var(--mut); }
+.ho-h .go { flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px 1px; border-radius: 4px; background: #f5f2e9; color: #141414; font-size: 15px; font-weight: 900; box-shadow: 0 3px 0 #a39d8d; }
+.ho-h .go:active { transform: translateY(2px); box-shadow: 0 1px 0 #a39d8d; }
+.ho-h .s { grid-column: 1 / -1; margin-top: 16px; }
+.ho-h .s p { display: none; }
+.ho-h .s div { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; min-height: 50px; }
+.ho-h .s button { position: relative; aspect-ratio: 160 / 229; overflow: hidden; background: #2a2a2a; opacity: 0.62; transition: opacity 0.16s; }
+.ho-h .s button::after { content: ""; position: absolute; inset: 0; }
+.ho-h .s img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; background: #fff; }
+.ho-h .s [aria-pressed="true"] { overflow: visible; opacity: 1; outline: 3px solid var(--lime); }
+@media (hover: hover) { .ho-h .s button:hover { opacity: 1; } }
+/* 本を替えた時だけ動く(開いた時は動かさない) */
+.ho-h .c img.in { animation: ho-in 0.3s ease-out; }
+.ho-h .sw .w span { animation: ho-in 0.45s calc(var(--k) * 70ms) ease-out backwards; }
+@keyframes ho-in { from { opacity: 0; transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .ho-h .c img.in, .ho-h .sw .w span { animation: none; } }
+
+/* アニメの一覧への入口の1行(スマホ) */
+.ho-e { display: flex; align-items: center; gap: 9px; height: 48px; margin: 15px 16px 0; padding: 0 12px 1px 13px; border-radius: 4px; background: #0b0b0bd9; box-shadow: inset 0 0 0 1px #ffffff5c; }
+.ho-e svg { width: 21px; height: 21px; }
+.ho-e b { font-size: 16px; font-weight: 900; }
+.ho-e small { font-size: 13px; color: #ffffffc4; }
+.ho-e span { display: flex; align-items: center; gap: 3px; margin-left: auto; font-size: 14px; font-weight: 700; }
+.ho-e span svg { width: 15px; height: 15px; stroke-width: 2.4; }
+
+/* ===== 章と見出し ===== */
+.ho-c { display: flex; align-items: center; gap: 14px; padding: 44px 16px 0; font-size: 50px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; }
+.ho-c small { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0; color: var(--mut); }
+@media (max-width: 345px) { .ho-c { gap: 12px; font-size: 42px; } .ho-c small { font-size: 13px; } }
+.ho-w > .ho-c:first-child { padding-top: 22px; }
+.ho-s { padding: 26px 16px 0; }
+.ho-c + * > .ho-s:first-child, .ho-c + .ho-s { padding-top: 18px; }
+.ho-s h3 { display: flex; align-items: baseline; gap: 0 11px; font-size: 20px; font-weight: 900; line-height: 1.5; }
+.ho-s h3 small { font-size: 13px; font-weight: 400; color: var(--mut); }
+.ho-s h3 span { display: flex; gap: 11px; margin-left: auto; }
+.ho-s h3 a { margin: -8px 0; padding: 8px 0; font-size: 13.5px; font-weight: 700; text-decoration: underline #ffffff80; text-underline-offset: 4px; white-space: nowrap; }
+
+/* 新刊 = 日の帯(棒の高さが冊数)と本 */
+.ho-d { display: flex; align-items: flex-end; gap: 4px; margin-top: 12px; }
+.ho-d button { flex: 1; min-width: 0; color: #ffffffd0; font-size: 12px; line-height: 1.3; text-align: center; }
+.ho-d button::before { content: ""; display: block; height: calc(var(--h) * 1px); background: #8b8b86; }
+.ho-d span { display: block; padding: 4px 0 5px; background: #1e1e1e; }
+.ho-d b { display: block; font-size: 17px; font-weight: 900; line-height: 1.25; color: #fff; }
+.ho-d [aria-pressed="true"]::before { background: var(--lime); }
+.ho-d [aria-pressed="true"] span { background: #f4f3ee; color: #141414; }
+.ho-d [aria-pressed="true"] b { color: #141414; }
+.ho-d button:disabled { cursor: default; color: #ffffff80; }
+.ho-d button:disabled b { color: #ffffff80; }
+.ho-d + .gr .lb b { min-height: 2.8em; }
+.ho-d + .gr .no { visibility: hidden; }
+.ho-n { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.ho-n button { width: 56px; height: 42px; padding-bottom: 3px; border: 1px solid #ffffff52; border-radius: 4px; font-size: 21px; line-height: 1; text-align: center; }
+.ho-n span { min-width: 4.5em; font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; }
+.ho-n[aria-busy="true"] { opacity: 0.5; }
+.ho-x { margin-top: 12px; font-size: 14px; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+
+/* アニメの原作。 最後の1枚 = 残りの表紙4つを薄く敷いて「ほか○作」 */
+.ho-a { --c: 3; }
+.ho-m .im > .cv { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); background: #0b0b0b; }
+.ho-m .cv .cv { aspect-ratio: auto; opacity: 0.36; }
+.ho-m .ho-mo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 3px; box-shadow: inset 0 0 0 1px #ffffff40; font-size: 14px; font-weight: 700; }
+.nx .ho-m .ho-mo b { display: block; font-size: 36px; font-weight: 900; line-height: 1; color: var(--lime); }
+.ho-z { display: grid; grid-template-columns: 1fr 1.32fr; gap: 8px; margin-top: 14px; }
+.ho-z a { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 8px 1px 13px; border-radius: 4px; background: #1b1b1b; white-space: nowrap; }
+.ho-z b { font-size: 14.5px; font-weight: 900; }
+.ho-z small { font-size: 12.5px; color: var(--mut); }
+.ho-z svg { width: 14px; height: 14px; margin-left: auto; stroke: #ffffffb8; stroke-width: 2.4; }
+
+/* 今日の特集 */
+.ho-f { position: relative; isolation: isolate; display: block; margin: 26px 16px 0; padding: 18px 18px 22px; overflow: hidden; background: linear-gradient(115deg, #0004, transparent 75%), linear-gradient(115deg, var(--x) 30%, var(--a)); color: #fff; }
+.ho-f::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#0003 1.6px, transparent 2px) 0 0 / 9px 9px; -webkit-mask: linear-gradient(120deg, transparent 35%, #000); mask: linear-gradient(120deg, transparent 35%, #000); }
+.ho-f small { display: block; font-size: 13px; font-weight: 700; }
+.ho-f h3 { font-size: 27px; font-weight: 900; line-height: 1.3; word-break: auto-phrase; }
+.ho-f span:not(.cv) { display: flex; margin-top: 16px; padding-left: 6px; }
+.ho-f .cv { flex: none; width: 92px; margin-right: -24px; outline: 2px solid #fff; box-shadow: 0 5px 12px #0008; }
+.ho-f .cv:nth-child(1) { transform: rotate(-5deg); }
+.ho-f .cv:nth-child(2) { transform: rotate(2deg) translateY(4px); }
+.ho-f .cv:nth-child(3) { transform: rotate(-2deg); }
+.ho-f .cv:nth-child(4) { transform: rotate(4deg) translateY(3px); }
+.ho-f .cv:nth-child(5) { transform: rotate(-3deg); }
+
+/* 今日の一冊(ふきだし)と、大きい一文の札 */
+.ho-p { display: flex; align-items: flex-start; gap: 16px; padding: 30px 16px 0; }
+.ho-p .cv { flex: none; width: 92px; box-shadow: 0 5px 9px -3px #000c; }
+.ho-p > span:not(.cv) { flex: 1; min-width: 0; }
+.ho-p b { display: block; margin-top: 7px; font-size: 14px; font-weight: 900; line-height: 1.6; }
+.ho-p .who { margin: 0 0 6px; font-size: 13px; }
+.ho-p small { font-size: 13px; font-weight: 400; color: var(--mut); }
+.ho-p q { position: relative; display: block; padding: 11px 15px 13px; border-radius: 20px; background: #f4f3ee; color: #161616; font-size: 14px; font-weight: 600; line-height: 1.7; quotes: none; }
+.ho-p q::before { content: ""; position: absolute; left: -13px; top: 30px; border: solid transparent; border-width: 7px 14px 7px 0; border-right-color: #f4f3ee; }
+.ho-t { align-items: center; }
+.ho-t em { display: block; font: 700 19px/1.55 var(--min); color: #fff; }
+.ho-t b:last-child { font-size: 13px; font-weight: 700; color: var(--mut); }
+
+/* 読みたい話から */
+.ho-r { margin-top: 12px; border-bottom: 1px solid #ffffff33; }
+.ho-r a { display: flex; align-items: center; gap: 12px; height: 66px; overflow: hidden; border-top: 1px solid #ffffff33; white-space: nowrap; }
+.ho-r b { font: 700 27px/1 var(--min); }
+.ho-r small { font-size: 13px; color: var(--mut); }
+.ho-r span:not(.cv, .tc *) { flex: none; display: flex; gap: 5px; margin-left: auto; }
+.ho-r .cv { width: 52px; height: 66px; aspect-ratio: auto; }
+.ho-r .cv:nth-child(4) { display: none; }
+/* 一覧から */
+.ho-l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 12px; border: 1px solid #ffffff30; background: #ffffff30; }
+.ho-l a { padding: 12px 6px 11px; background: var(--bg); line-height: 1.4; text-align: center; }
+.ho-l b { display: block; font-size: 17px; font-weight: 900; }
+.ho-l small { font-size: 12px; color: var(--mut); }
+/* 週末で読み切る */
+.ho-k { display: flex; gap: 12px; margin: 12px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.ho-k::-webkit-scrollbar { display: none; }
+.ho-k a { flex: none; width: 112px; }
+.ho-k b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 7px; font-size: 13.5px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.ho-k small { font-size: 12px; color: var(--mut); }
+.ho-y { padding: 34px 16px 0; font-size: 14px; color: var(--mut); text-align: center; }
+.ho-y a { display: flex; align-items: center; justify-content: center; width: max-content; min-height: 46px; margin: 10px auto 0; padding: 0 20px 1px; border-radius: 4px; background: var(--lime); color: #141600; font-size: 15px; font-weight: 900; box-shadow: 0 3px 0 #8ea21d; }
+
+/* 初めて来た人への説明 */
+.ho-i { margin: 40px 16px 0; padding-top: 22px; border-top: 1px solid #ffffff38; }
+.ho-i h2 { font-size: 17px; font-weight: 900; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+.ho-i p { margin-top: 8px; font-size: 14px; line-height: 1.85; color: #ffffffd6; }
+.ho-i a { display: inline-block; padding: 8px 0; font-size: 14px; text-decoration: underline #ffffff80; text-underline-offset: 4px; }
+
+/* ===== 幅の広いスマホ・タブレット(1列のまま、本を並べる数だけ増やす) ===== */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ho-w { max-width: 760px; margin-inline: auto; }
+  .ho-h .g { --cw: 250px; --hh: 358px; max-width: 760px; margin: auto; }
+  .ho-h .w { --f: 29px; --l: 52px; justify-self: center; }
+  .ho-e, .ho-q { width: calc(100% - 32px); max-width: 728px; margin-inline: auto; }
+  .ho-d + .gr { --c: 8; }
+  .ho-a { --c: 6; }
+}
+
+/* ===== PC ===== */
+@media (min-width: 1024px) {
+  .ho-q, .ho-e { display: none; }
+  .ho-h { padding: 0; }
+  .ho-h .g { --cw: 330px; --hh: 510px; grid-template: auto 1fr / var(--cw) minmax(0, 1fr) 148px; column-gap: 46px; height: 586px; max-width: 1152px; margin: auto; padding: 36px 16px 0; }
+  .ho-h .c { box-shadow: 0 14px 40px #000b; }
+  .ho-h .tag { font-size: 14px; }
+  .ho-h .w { --lh: var(--l, 66px); --f: 43px; grid-area: 1 / 2 / 3; margin-right: 20px; }
+  .ho-h .g[style*="--n: 2"] .w, .ho-h .g[style*="--n:2"] .w { --f: 43px; --l: 68px; }
+  .ho-h .g[style*="--n: 4"] .w, .ho-h .g[style*="--n:4"] .w { --f: 40px; --l: 60px; }
+  .ho-h .i { grid-area: 1 / 2 / 3; align-self: end; display: block; max-width: calc(100% - 40px - var(--n) * 66px); margin: 0 0 36px; }
+  .ho-h .t, .ho-h .t[data-l="2"] { font-size: 33px; }
+  .ho-h .t:is([data-l="3"], [data-l="4"]) { font-size: 24px; }
+  .ho-h .y { margin: 2px 0 16px; font-size: 15px; }
+  .ho-h .s { grid-area: 1 / 3 / 3; margin: 0; }
+  .ho-h .s p { display: block; margin-bottom: 8px; font-size: 13px; line-height: 1.6; color: var(--mut); }
+  .ho-h .s div { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .ho-w { max-width: 1152px; margin: auto; padding: 0 16px 6px; }
+  .ho-c { padding: 58px 0 0; }
+  .ho-c small { font-size: 15px; }
+  .ho-i { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; margin: 48px 0 0; padding-top: 28px; }
+  .ho-i h2 { font-size: 20px; }
+  .ho-i p { margin: 0; font-size: 15px; }
+  .ho-w > .ho-c:first-child { padding-top: 40px; }
+  .ho-s, .ho-c + * > .ho-s:first-child, .ho-c + .ho-s { padding: 18px 0 0; }
+  .ho-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; }
+  .ho-2 > .ho-f { margin: 0; align-self: center; }
+  .ho-2 > .ho-p { align-self: center; padding: 0; }
+  .ho-a { --c: 4; }
+  .ho-a .lb b { -webkit-line-clamp: 1; }
+  .ho-a, .ho-d + .gr { row-gap: 12px; }
+  .ho-f .cv { width: 104px; margin-right: -14px; }
+  .ho .hm { margin: 18px 0 0; }
+  .ho-g { margin-top: 16px; }
+  .ho-g .ho-p { padding: 30px 0 0; }
+  .ho-r a { height: 84px; }
+  .ho-r b { font-size: 34px; }
+  .ho-r .cv { width: 62px; height: 84px; }
+  .ho-r .cv:nth-child(4) { display: block; }
+  .ho-l a { padding: 18px 6px 17px; }
+  .ho-l b { font-size: 19px; }
+  .ho-w > .ho-b + .ho-s { padding-top: 34px; }
+  .ho-k { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-inline: 0; padding: 0; }
+  .ho-k a { width: auto; }
+  .ho-3 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 34px; align-items: center; margin-top: 38px; }
+  .ho-3 .ho-p { padding: 0; }
+  @media (hover: hover) { .ho-l a:hover { background: #262626; } .ho-r a:hover b, .ho-k a:hover b { color: var(--lime); } }
+}
+/* 幅の狭いPC = 題と一文が並ぶ所が狭いので、表紙・列の間・小さい表紙を詰める */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .ho-h .g { --cw: 290px; --hh: 466px; grid-template-columns: var(--cw) minmax(0, 1fr) 124px; column-gap: 30px; height: 540px; }
+  .ho-h .w, .ho-h .g[style*="--n: 2"] .w, .ho-h .g[style*="--n:2"] .w, .ho-h .g[style*="--n: 4"] .w, .ho-h .g[style*="--n:4"] .w { --f: 36px; --l: 52px; margin-right: 6px; }
+  .ho-h .i { max-width: calc(100% - 26px - var(--n) * 52px); }
+  .ho-h .t, .ho-h .t[data-l="2"] { font-size: 27px; }
+  .ho-h .t:is([data-l="3"], [data-l="4"]) { font-size: 21px; }
+}

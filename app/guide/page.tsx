@@ -53,7 +53,7 @@ export default function GuidePage() {
             <summary>題名か作者がわかる</summary>
             <div className="ans">
               <div>
-                <p>上の「検索」(パソコンでは左の窓)に、題名・よみ・ローマ字・作者のどれかを入れます。途中まででも、ひらがなでもかまいません。</p>
+                <p>どのページでも、上の検索窓に、題名・よみ・ローマ字・作者のどれかを入れます。途中まででも、ひらがなでもかまいません。</p>
                 <div className="kw"><span>のだめ</span><span>nodame</span><span>二ノ宮</span><span>ノダメ</span></div>
                 <p className="cap">どれでも『のだめカンタービレ』が出ます</p>
                 <p className="tip">出ない時は、言葉を短くするか、のばし棒(ー)を抜いてみてください。</p>
@@ -172,7 +172,7 @@ export default function GuidePage() {
           <details id="corner">
             <summary>特集や、カラー版・愛蔵版から選びたい</summary>
             <div className="ans one">
-              <p>右上の「メニュー」に、読みものとコーナーが、表紙つきでならんでいます。</p>
+              <p>右上の「メニュー」に、今日の読みものと、いつもの本屋に無い棚がならんでいます。</p>
               <p className="ln">{CORNERS.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</p>
             </div>
           </details>

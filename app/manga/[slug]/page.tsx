@@ -11,6 +11,7 @@ import MangaFacts from "@/components/MangaFacts";
 import { displayBlocks, tameshiyomiBlocks } from "@/lib/editionBlocks";
 import { kanaSameAsTitle, yearStatusLabel } from "@/lib/format";
 import { buildOnlyMangaSlugs, loadAllManga, loadTagI18n, loadWameiTags } from "@/lib/loadData";
+import { OG } from "@/lib/og";
 import { coverUrl } from "@/lib/schema";
 import { bigCover } from "@/lib/volCovers";
 import { EDITION_LABELS } from "@/lib/edition";
@@ -27,10 +28,18 @@ import { jaGenre, jaTag } from "@/lib/anilist-i18n";
 // ★「しまう」ボタン(マイ本棚 docs/cloud-briefs/my-shelf.md)。 2026-10-31 本番にも出す
 //   (旧 = プレビュー専用で、本番は require ごと刈り取っていた)。
 import ShelveButton from "@/components/ShelveButton";
+import { type Soon, jstIso } from "@/lib/shelfSoon";
 
 /** 版の巻数 = 小数の番外編(15.5 等)を数えない(一覧索引 _build-list-index.py の _card_vol_count と同じ)。 */
 function shelfVolCount(vs: import("@/lib/schema").Manga["editions"][number]["volumes"]): number {
   return vs.filter((v) => !(typeof v.number === "number" && !Number.isInteger(v.number))).length;
+}
+
+/** これから出る巻(頁を作った日より先の発売日)。 在る版だけ渡す = ほとんどの頁の HTML は変わらない。 出たかどうかは開いた日に見る(components/ShelveButton.tsx) */
+function shelfSoon(vs: import("@/lib/schema").Manga["editions"][number]["volumes"]): { soon: Soon[] } | null {
+  const today = jstIso();
+  const soon = vs.flatMap((v): Soon[] => (typeof v.number === "number" && Number.isInteger(v.number) && (v.release_date ?? "") > today ? [[v.number, v.release_date!]] : []));
+  return soon.length ? { soon } : null;
 }
 
 export function generateStaticParams() {
@@ -224,7 +233,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       //   ルートの openGraph.images を継承させるより、頁側で明示した方が上書き規則に依存しない。
       images: cover
         ? [{ url: bigCover(cover) ?? cover }] // ★共有カード用に 600px 版(元の 200px 版は実寸128×200で粗い・2026-12-22)
-        : [{ url: `${SITE}/og-default.png`, width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
+        : OG.images,
     },
     // ★共有カード = 書影が在る頁は小さい正方形(横長だと縦長の書影の上下が大きく切れる・2026-12-22 ユーザ裁定B)。
     //   書影が無い頁は既定画像が横長(1200×630)なので大きいカードのまま。
@@ -409,7 +418,7 @@ export default async function MangaDetailPage({
       <div className="ms-tl">
         <ShelveButton
           slug={manga.slug}
-          editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
+          editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes), ...shelfSoon(e.volumes) }))}
           maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
         />
         <ShareMenu title={manga.title} url={`${SITE}/manga/${manga.slug}`} />

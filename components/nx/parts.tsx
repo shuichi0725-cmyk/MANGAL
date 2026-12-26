@@ -17,15 +17,17 @@ import "./nx.css";
 const REL = "nofollow sponsored noopener";
 
 /** 書影。 無い・読めない時は、題名の入った布張りの本を描く(灰色の空き箱にしない)。
- *  飾り(aria-hidden)= 題名は必ずそばに文字で書くこと。 */
-export function Cv({ c, t, s = t, big, cls = "", eager }: { /** 可変部か URL */ c?: string | null; t: string; /** 布の色を決める言葉 */ s?: string; big?: boolean; cls?: string; eager?: boolean }) {
+ *  飾り(aria-hidden)= 題名は必ずそばに文字で書くこと。
+ *  ★絵の説明(alt)に題名を入れる = 画像検索と、検索エンジンが頁の中身を読む手がかり(12/25 の作り直しで一度ぜんぶ空になっていた)。
+ *    t が作品の題でない時(雑誌・作者・長さの札に広げた表紙)は `fan` = 説明は空(ちがう名前を付けるより、無い方がよい) */
+export function Cv({ c, t, s = t, big, cls = "", eager, fan }: { /** 可変部か URL */ c?: string | null; t: string; /** 布の色を決める言葉 */ s?: string; big?: boolean; cls?: string; eager?: boolean; fan?: boolean }) {
   const [bad, setBad] = useState<string | null>(null);
   const src = big ? bigCover(fullCover(c)) : fullCover(c);
   if (src && bad !== src)
     return (
       <span className={`cv ${cls}`} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized) */}
-        <img ref={(el) => { if (el?.complete && !el.naturalWidth) setBad(src); }} src={src} alt="" className={isOpaque(src) ? undefined : "bg-white"} draggable={false} decoding="async" onError={() => setBad(src)} {...(eager || big ? {} : { loading: "lazy" as const })} />
+        <img ref={(el) => { if (el?.complete && !el.naturalWidth) setBad(src); }} src={src} alt={fan ? "" : `${t} 表紙`} className={isOpaque(src) ? undefined : "bg-white"} draggable={false} decoding="async" onError={() => setBad(src)} {...(eager || big ? {} : { loading: "lazy" as const })} />
       </span>
     );
   // 副題やかっこの前まで

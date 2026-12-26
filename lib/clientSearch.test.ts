@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  __setAltIndexForTest,
+  setAltIndex,
   isAltLoading,
   onAltLoaded,
   prewarmAlt,
@@ -25,7 +25,7 @@ const items = [
 ] as unknown as MangaListItem[];
 
 afterEach(() => {
-  __setAltIndexForTest(null); // altを他テストへ漏らさない
+  setAltIndex(null); // altを他テストへ漏らさない
 });
 
 describe("searchSlugs 著者×題名の併走マージ", () => {
@@ -71,16 +71,16 @@ describe("searchSlugs かな⇄カタカナ畳み込み(2026-07-21)", () => {
 
 describe("searchSlugs alt(別名・英題)常時マージ(2026-07-21)", () => {
   it("altで引ける(英題略称型)", () => {
-    __setAltIndexForTest({ "five-star-stories": ["FSS", "The Five Star Stories"] });
+    setAltIndex({ "five-star-stories": ["FSS", "The Five Star Stories"] });
     expect(searchSlugs("fss", items)).toEqual(new Set(["five-star-stories"]));
   });
   it("題名ヒットが他にあってもaltがマージされる(旧: ヒット0の時だけの取りこぼし)", () => {
-    __setAltIndexForTest({ "five-star-stories": ["犬夜叉ではない別名"] });
+    setAltIndex({ "five-star-stories": ["犬夜叉ではない別名"] });
     const got = searchSlugs("犬夜叉", items);
     expect(got).toEqual(new Set(["inuyasha", "five-star-stories"]));
   });
   it("alt語+著者語のANDが成立する", () => {
-    __setAltIndexForTest({ "five-star-stories": ["FSS"] });
+    setAltIndex({ "five-star-stories": ["FSS"] });
     expect(searchSlugs("fss 永野", items)).toEqual(new Set(["five-star-stories"]));
   });
 });
@@ -185,11 +185,11 @@ describe("曖昧フォールバック(2026-08-12 ぎゃわんぶらー型)", () 
 describe("ホームwarm×alt到着の競合(2026-08-31 週次前レビュー)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
-    __setAltIndexForTest(null);
+    setAltIndex(null);
   });
 
   it("alt到着がidle充填より先でも二重畳み込みしない(継ぎ目偽ヒットの再発防止)", async () => {
-    __setAltIndexForTest(null);
+    setAltIndex(null);
     // 継ぎ目検査: alt「abc」が二重連結されると「abcabc」になり「cab」が偽ヒットする
     const raceItems = [
       { slug: "s1", title: "ぺけ", title_kana: "ペケ", authors: [] },
@@ -203,7 +203,7 @@ describe("ホームwarm×alt到着の競合(2026-08-31 週次前レビュー)", 
   });
 
   it("alt取得失敗はリスナー通知+未ロード復帰+cooldown(バッジ固着と無限再試行の防止)", async () => {
-    __setAltIndexForTest(null);
+    setAltIndex(null);
     const rejectMock = vi.fn().mockRejectedValue(new Error("net"));
     vi.stubGlobal("fetch", rejectMock);
     let notified = 0;

@@ -8,7 +8,7 @@ import {
   __hayFillForTest,
   __resetHayForTest,
   __resetSearchCacheForTest,
-  __setAltIndexForTest,
+  setAltIndex,
   searchWithTiers,
 } from "./clientSearch";
 import { decodeListIndex, indexRowCount, indexVersionOf } from "./listIndexDecode";
@@ -63,7 +63,7 @@ describe("下ごしらえの2層と端末保存(固定コーパス)", () => {
 
   beforeAll(() => {
     items = decodeListIndex(JSON.parse(fs.readFileSync(FIXTURE, "utf8")));
-    __setAltIndexForTest(JSON.parse(fs.readFileSync(FIXTURE_ALT, "utf8")));
+    setAltIndex(JSON.parse(fs.readFileSync(FIXTURE_ALT, "utf8")));
   });
 
   it("日本語の語だけならローマ字層を作らない / 英字の語で初めて作る", () => {
@@ -110,7 +110,7 @@ describe("著者の継ぎ目の誤ヒット(2026-09-23 是正)", () => {
   ] as unknown as MangaListItem[];
   it("日本語の語は著者の境目をまたいで当たらない(げら|ぶら → 「ラブ」)", () => {
     __resetHayForTest();
-    __setAltIndexForTest(null);
+    setAltIndex(null);
     __resetSearchCacheForTest();
     expect(searchWithTiers("ラブ", items).size).toBe(0);
   });

@@ -56,7 +56,8 @@ HEAVY_LOADERS = (
 FLOOR_PROBE = os.path.join("out", "contact.html")
 FLOOR_LIMIT_KB = 45.0
 
-IMPORT_RE = re.compile(r'^\s*import\s+(?:[^\'"]*?\s+from\s+)?[\'"]([^\'"]+)[\'"]', re.M)
+# ★`import type` は組み立ての時に消える = たどらない(2026-12-26: 型だけの参照を、器に載る部品と数えていた)
+IMPORT_RE = re.compile(r'^\s*import\s+(?!type\s+[{*\w])(?:[^\'"]*?\s+from\s+)?[\'"]([^\'"]+)[\'"]', re.M)
 
 # Tailwind 既定のブレイクポイント
 BP_PX = {"sm": 640, "md": 768, "lg": 1024, "xl": 1280, "2xl": 1536}

@@ -1,0 +1,70 @@
+/* 全頁共通の上の帯(components/SiteHeader.tsx・HeaderSearch.tsx・SiteMenu.tsx)。
+   ★スマホの形とPCの形の境目 = 1024px(左の柱・検索と一覧表の頁の窓と同じ幅。 片方だけ動かすと、窓が2つ出るか、1つも出ない) */
+.sc { border-bottom: 1px solid #f2f2ec2e; background: #141414; color: #f2f2ec; line-height: 1.25; }
+.sc-in { position: relative; display: flex; align-items: center; gap: 4px; height: 56px; max-width: 1152px; margin: auto; padding: 0 8px 0 16px; }
+.sc a:focus-visible, .sc button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sc-lg { flex: none; margin-right: 8px; padding: 14px 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.sc-lg i { color: var(--color-accent); font-style: normal; }
+/* うたい文句。 入りきらない幅では、文が2行目に落ちて丸ごと隠れる(途中で切れた字や、横のはみ出しを出さない) */
+.sc-tg { flex: 1; min-width: 0; height: 18px; overflow: hidden; font-size: 11px; line-height: 18px; letter-spacing: -0.02em; color: #ffffffa6; }
+.sc-tg::before { content: ""; display: inline-block; height: 18px; }
+.sc-tg span { display: inline-block; white-space: nowrap; }
+
+/* 絵と小さい字の押す所(羅針盤・本棚・≡) */
+.sc-nv { display: flex; gap: 4px; }
+.sc-nv a:not(.k) { display: none; }
+.sc-nv .k, .sc-mn { position: relative; flex: none; width: 46px; padding: 6px 0; text-align: center; font-size: 10.5px; color: #ffffffd6; transition: transform 0.12s; }
+.sc-nv .k:active, .sc-mn:active { transform: scale(0.92); }
+.sc-nv svg, .sc-mn svg { display: block; width: 21px; height: 21px; margin: 0 auto 3px; }
+.sc-mn svg { fill: none; stroke: #fff; stroke-width: 1.9; }
+.sc-nv .k[aria-current] { color: var(--color-accent); font-weight: 700; }
+.sc-nv .k[aria-current]::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 0; height: 2px; background: var(--color-accent); }
+
+/* 検索窓。 字は 16px(それより小さいと iPhone が画面ごと拡大する)・薄い字だけ 14px */
+.sc-f { position: relative; order: -1; flex: 1; min-width: 0; height: 40px; margin-right: 4px; border: 1px solid #ffffff5c; border-radius: 4px; background: #0b0b0b; }
+.sc-lg { order: -2; }
+.sc-f:focus-within { border-color: var(--color-accent); }
+.sc-f button { position: absolute; left: 0; top: 0; z-index: 1; width: 34px; height: 100%; }
+.sc-f svg { width: 18px; height: 18px; margin: auto; fill: none; stroke: var(--color-accent); stroke-width: 2.2; }
+.sc-f input { display: block; width: 100%; height: 100%; padding: 0 8px 0 35px; color: #f2f2ec; font-size: 16px; outline: 0; }
+.sc-f span { position: absolute; left: 36px; top: 0; right: 4px; overflow: hidden; font-size: 14px; line-height: 37px; color: #ffffffb8; white-space: nowrap; pointer-events: none; }
+.sc-f input:not(:placeholder-shown) + span, .sc-f b { display: none; }
+.sc-f i { font-style: normal; }
+.sc-f b { font-weight: 400; }
+
+@media (max-width: 1023px) {
+  /* 頁の中に大きい窓が在る所(ホーム・検索・一覧表)= はじめは うたい文句。 大きい窓が帯の下へ隠れたら小さい窓に入れ替わる(lib/useBigWindow.ts)。
+     ★打っている間は、上へ戻っても消さない(:focus-within) */
+  .sc:not(.big) .sc-tg { display: none; }
+  .big .sc-f { display: none; }
+  [data-q="up"] .big .sc-f, .big .sc-f:focus-within { display: block; }
+  [data-q="up"] .big .sc-f { animation: sc-up 0.2s; }
+  [data-q="up"] .sc-tg { display: none; }
+  /* 打つ時は、窓を帯いっぱいに広げる */
+  .sc-in:has(.sc-f:focus-within) > :not(.sc-f) { display: none; }
+  .sc-f:focus-within { margin-left: -8px; }
+  .sc-f:focus-within i { display: none; }
+  .sc-f:focus-within b { display: inline; }
+}
+@keyframes sc-up { from { opacity: 0; } }
+/* とても狭い画面では「さがす」が途中で切れる = 虫めがねだけにする */
+@media (max-width: 345px) { .sc-f:not(:focus-within) span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-f { animation: none !important; } }
+@media (min-width: 1024px) {
+  .sc-in { gap: 22px; height: 64px; padding: 0 16px; }
+  .sc-lg { order: 0; margin-right: 4px; padding: 8px 0 20px; font-size: 22px; }
+  .sc-tg { position: absolute; left: 17px; top: 37px; height: 14px; font-size: 10px; line-height: 14px; letter-spacing: -0.01em; overflow: visible; color: #ffffffb8; pointer-events: none; }
+  .sc-tg::before { content: none; }
+  .sc-nv svg, .sc-f i { display: none; }
+  .sc-nv { gap: 22px; margin-right: auto; }
+  .sc-nv a, .sc-nv a:not(.k), .sc-nv .k { display: block; width: auto; padding: 21px 0 19px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: #ffffffe0; }
+  .sc-nv a:hover { color: #fff; border-color: #ffffff40; }
+  .sc-nv .k:active { transform: none; }
+  .sc-nv .r { color: #ff8a8a; }
+  .sc-nv a[aria-current], .sc-nv .k[aria-current] { border-color: var(--color-accent); color: #fff; font-weight: 600; }
+  .sc-nv .k[aria-current]::after { content: none; }
+  .sc-f { order: 0; flex: 0 1 320px; margin: 0; }
+  .sc-f b { display: inline; }
+  .sc-mn { display: flex; align-items: center; gap: 8px; width: auto; padding: 10px 0; font-size: 12px; }
+  .sc-mn svg { margin: 0; }
+}

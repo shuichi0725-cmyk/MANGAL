@@ -6,6 +6,7 @@ import { authorHref, loadAuthorKeys } from "@/lib/authorKey";
 import { filterItems, VOLUME_BUCKETS, volumeBucket, type FilterState } from "@/lib/filters";
 import { normalizeForSearch } from "@/lib/romaji";
 import type { ListBundle, MangaListItem, StatusT } from "@/lib/schema";
+import { useBigWindow } from "@/lib/useBigWindow";
 import { Lens } from "./SearchZero";
 import "./search.css";
 
@@ -16,9 +17,12 @@ export function Window({ value, onSubmit }: { value: string; onSubmit: (q: strin
   const [v, setV] = useState(value);
   const ime = useRef(false);
   const input = useRef<HTMLInputElement>(null);
+  const win = useRef<HTMLFormElement>(null);
+  useBigWindow(win);
   useEffect(() => setV(value), [value]);
   return (
     <form
+      ref={win}
       role="search"
       action="/browse"
       onSubmit={(e) => {
