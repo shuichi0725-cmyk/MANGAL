@@ -16,7 +16,7 @@ export default function Hero({ b, hero }: { b: number; hero: HeroBook[][] }) {
   const m = data.d[0][0];
   const url = `/manga/${m.s}${m.n ? `#v${m.n}` : ""}`;
   const html = `<div class="am" aria-hidden="true"><i></i><u></u></div>
-<div class="g" style="--n:${m.l.length};--e:${m.e}"><a class="c" href="${url}"><img class="bg-white" alt="" fetchpriority="high"><noscript><img class="bg-white" alt="" src="${esc(bigCover(fullCover(m.c)) ?? "")}"></noscript><i class="tag">${esc(m.k)}</i></a>
+<div class="g" style="--n:${m.l.length};--e:${m.e}"><a class="c" href="${url}"><img class="bg-white" alt="${esc(m.t)} 表紙" fetchpriority="high"><noscript><img class="bg-white" alt="${esc(m.t)} 表紙" src="${esc(bigCover(fullCover(m.c)) ?? "")}"></noscript><i class="tag">${esc(m.k)}</i></a>
 <p class="w">${m.l.map((x, k) => `<span style="--k:${k}">${x.split(/(\d\d|[!?]{2})/).map((p, j) => (j % 2 ? `<b>${p}</b>` : esc(p))).join("")}</span>`).join("")}</p>
 <div class="i" aria-live="polite"><div><h2 class="t">${esc(m.t)}</h2><p class="y">${esc(m.a)}　${esc(m.v)}</p></div><a class="go" href="${url}">どんな漫画？</a></div>
 <div class="s"><p>今日の8冊</p><div></div></div></div>

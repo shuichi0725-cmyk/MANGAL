@@ -47,6 +47,8 @@ export type HomeData = {
   doors: { t: string; n: string; h: string }[];
   any: string[];
   total: number;
+  /** 全部の版の巻を足した冊数 */
+  vols: number;
   since: number;
 };
 
@@ -187,6 +189,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
     ],
     any: lot(list, `any ${base}`, (m) => m.slug).filter((m) => m.catch && book(m)).slice(0, 60).map((m) => m.slug),
     total: list.length,
+    vols: list.reduce((a, m) => a + (m.total_volumes ?? 0), 0),
     since: Number(V.order[0].split("-")[0]),
   };
 }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import HubListPage from "@/components/HubListPage";
 import { hubHref, hubMeta, hubStaticParams, resolveHubParts } from "@/lib/hubs";
+import { OG } from "@/lib/og";
 
 /** 出版社別 漫画一覧(2026-09-04 SEO ハブ面)。 /publisher/<key>(1頁目) と /publisher/<key>/<n>(続き)。
  *  対象は HUB_MIN.publisher(50作)以上の社 ≈ 100社。 それ未満の社は作品頁チップが /browse? にフォールバック。 */
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: "MANGAL" },
+    openGraph: { ...OG, title, description, url },
   };
 }
 

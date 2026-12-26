@@ -63,10 +63,10 @@ export const openDay = (days: readonly NewDay[], today: string): string =>
 /** 見出し */
 export function dayTitle(d: string, today: string): string {
   const k = dayNo(d) - dayNo(today);
-  if (k === 0) return "きょう出る本";
-  if (k === -1) return "きのう出た本";
-  if (k === 1) return "あした出る本";
-  return `${mdOf(d)}に${k < 0 ? "出た" : "出る"}本`;
+  if (k === 0) return "きょう出る漫画";
+  if (k === -1) return "きのう出た漫画";
+  if (k === 1) return "あした出る漫画";
+  return `${mdOf(d)}に${k < 0 ? "出た" : "出る"}漫画`;
 }
 /** 帯の1日の上の字。 月が変わったら月を書く */
 export const dayTag = (d: string, today: string): string => (d === today ? "今日" : d.slice(5, 7) !== today.slice(5, 7) ? `${+d.slice(5, 7)}月` : weekOf(d));

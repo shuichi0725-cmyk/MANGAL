@@ -29,7 +29,7 @@ main:has(.nx) { overflow-x: clip; }
 
 /* ===== 本 ===== */
 .nx .cv { position: relative; display: block; aspect-ratio: 160 / 229; background: #2a2a2a; overflow: hidden; }
-.nx .cv img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+.nx .cv img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; color: transparent; }
 .nx .tc { display: grid; place-items: center; container-type: size; background: linear-gradient(100deg, #0002, #fff1 30%, #0000 60%), repeating-linear-gradient(0deg, #ffffff0a 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, #0000000f 0 1px, #0000 1px 3px), var(--k, #7a2f2a); }
 .nx .tc::before { content: ""; position: absolute; inset: 4cqw; border: 1px solid #e8d9a8b3; }
 .nx .tc span { writing-mode: vertical-rl; max-height: 84cqh; overflow: hidden; font: 700 min(17cqw, calc(78cqh / var(--l))) / 1.3 var(--min); color: #f6ecd0; }

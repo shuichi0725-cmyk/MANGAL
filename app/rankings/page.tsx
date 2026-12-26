@@ -6,7 +6,7 @@ import { rankAxes } from "@/lib/ranking";
 
 export const metadata = {
   alternates: { canonical: "/rankings" },
-  title: "なんでもランキング",
+  title: "なんでもランキング — 巻数が多い漫画・連載が長い漫画", // 旧 = 名前だけ(2026-12-26)
   // ★2026-10-26 Bing「メタディスクリプションが短すぎる」(34字)→ 頁に並ぶ切り口を具体的に
   description:
     "巻数最長の連載中・完結作品、連載年数の長い作品、完結した大作など、日本の漫画データベースだから作れる切り口のランキング。" +

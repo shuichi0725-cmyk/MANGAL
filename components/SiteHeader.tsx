@@ -47,7 +47,8 @@ export default function SiteHeader({ animeNow, animeNext }: { animeNow: string; 
         <Link href="/" className="sc-lg" aria-current={path === "/" ? "page" : undefined}>
           MANGAL<i>.</i>
         </Link>
-        {big && <span className="sc-tg"><span>日本の漫画データベース</span></span>}
+        {/* 何のサイトか。 PC = 全部の頁でロゴの下に小さく(日本の人の多くは、検索から作品や作者の頁に直接着く・2026-12-26)/ スマホ = 大きい窓が在る頁だけ */}
+        <span className="sc-tg"><span>日本の漫画データベース</span></span>
         <nav aria-label="メイン" className="sc-nv">
           {items.map(([label, href, at, cls]) => (
             <Go key={label} href={href} className={cls} aria-current={at.some((a) => path === a || path.startsWith(`${a}/`)) ? "page" : undefined}>

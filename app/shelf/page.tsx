@@ -9,8 +9,9 @@ import "./my-shelf.css";
 // ★2026-10-31 本番にも出す(旧 = page.preview.tsx でプレビュー用データのビルドの時だけ頁にしていた)。
 //   依頼書 = docs/cloud-briefs/my-shelf.md。非索引(中身は端末ごと=検索結果に出す本文が無い)・sitemap にも入れない。
 export const metadata: Metadata = {
-  title: "本棚",
-  description: "作品頁の「しまう」で入れた漫画を、もってる/おすすめ！/ほしいの3段の棚に並べる。",
+  // 検索には出ない頁 = 棚のURLを人に送った時と、タブの字(2026-12-26)
+  title: "漫画の本棚 — もってる・おすすめ！・ほしい",
+  description: "もっている漫画・人にすすめたい漫画・ほしい漫画を、3段の棚に並べて見せられます。",
   robots: { index: false, follow: false },
 };
 

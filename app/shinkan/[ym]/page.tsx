@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NewPage from "@/components/nx/NewPage";
+import { OG } from "@/lib/og";
 import { jstYm, listShinkanMonths, loadShinkanMonth, monthCount, ymLabel } from "@/lib/shinkanData";
 
 /** 月別の新刊発売日ページ(2026-09-01 SEO): /shinkan/2026-09。
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ ym: strin
     title,
     description,
     alternates: { canonical: canonicalFor(ym) },
-    openGraph: { title, description, url: `${SITE}/shinkan/${ym}`, siteName: "MANGAL", type: "website" },
+    openGraph: { ...OG, title, description, url: `${SITE}/shinkan/${ym}` },
   };
 }
 

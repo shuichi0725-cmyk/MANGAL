@@ -7,12 +7,16 @@ import type { ArtBook } from "@/lib/schema";
 
 /** 画集の一覧(2026-12-25 見直し案 17A で作り直し) = 7冊に1冊を大きく見せる壁。 絵を押すと画集の頁へ。
  *  絞り込み(作画家・出版年)は検索の画集モード(/browse?artBooks=true)。 */
-export const metadata = {
-  title: "画集",
-  description:
-    "漫画家の画集・原画集・イラスト集の一覧。作画家・出版社・出版年と購入リンクつき。",
-  alternates: { canonical: "/art-books" },
-};
+export function generateMetadata() {
+  const n = loadArtBooks().length;
+  return {
+    title: `漫画家の画集・イラスト集 一覧（${n}冊）`, // 旧 = 「画集」だけ(2026-12-26)
+    description:
+      `漫画家の画集・原画集・イラスト集を${n}冊、表紙つきで並べた一覧。『ベルサイユのばら』『黒執事』『蟲師』『百鬼夜行抄』など。` +
+      "作者・出版社・出版年と購入リンクは、画集ごとのページに載せています。",
+    alternates: { canonical: "/art-books" },
+  };
+}
 
 /** 大きく見せてよい画集 = 表紙を1冊ずつ目で見て選んだ物だけ(肌の多い絵・小さくて粗い絵は大きくしない) */
 const LEADS = new Set([

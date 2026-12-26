@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NewPage from "@/components/nx/NewPage";
+import { OG } from "@/lib/og";
 import { jstYm, ymLabel } from "@/lib/shinkanDates";
 
 /** 今月の新刊発売日一覧(=常設URL /shinkan)。
@@ -24,7 +25,7 @@ export function generateMetadata(): Metadata {
     title,
     description,
     alternates: { canonical: `${SITE}/shinkan` },
-    openGraph: { title, description, url: `${SITE}/shinkan`, siteName: "MANGAL", type: "website" },
+    openGraph: { ...OG, title, description, url: `${SITE}/shinkan` },
   };
 }
 

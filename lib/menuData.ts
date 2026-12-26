@@ -50,8 +50,8 @@ export function menuData(): MenuData {
   const ng = coverNg();
   return {
     n: {
-      works: list.length,
-      vols: list.reduce((a, m) => a + (m.total_volumes ?? 0), 0),
+      works: h.total,
+      vols: h.vols,
       authors: authorsPages().gyo.reduce((s, g) => s + g.count, 0),
       magazines: hubDefs("magazine").length,
       genres: loadMasters().genres.length,

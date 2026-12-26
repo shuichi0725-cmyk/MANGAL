@@ -73,6 +73,7 @@ export function mountHero(): void {
     const m = set[at];
     marks.forEach((b, i) => b.setAttribute("aria-pressed", String(i === at)));
     const im = $(".c img");
+    big.alt = m.t + " 表紙";
     if (big !== im && im.parentNode) im.parentNode.replaceChild(big, im);
     $(".am i").style.backgroundImage = 'url("' + url(m.c, 160) + '")';
     $(".tag").textContent = m.k && old ? m.k.replace(/^.+発売$/, "新刊") : m.k;
@@ -109,7 +110,6 @@ export function mountHero(): void {
     marks.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); // 枠は、押した時にすぐ動かす
     // 表紙が届いてから、絵と字を一緒に替える(待つのは長くて0.7秒)
     const im = new Image();
-    im.alt = "";
     im.className = "bg-white in";
     let done = false;
     const go = () => {

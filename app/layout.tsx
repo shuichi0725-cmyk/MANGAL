@@ -10,6 +10,7 @@ import FilterRail from "@/components/FilterRail";
 import animeView from "@/data/anime-seasons-view.json";
 import { animeNavSeasons, type AnimeSeasonsView } from "@/lib/animeSeason";
 import { loadRailMasters } from "@/lib/loadData";
+import { OG } from "@/lib/og";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mangal-db.com"),
@@ -23,12 +24,8 @@ export const metadata: Metadata = {
   //   書影ゼロの作品頁10,837件(15.7%)とジャンル/ハブ/一覧/著者/ホームは**全部画像なし**で、
   //   SNSやチャットに貼ると真っ白だった。ここで全頁の既定を与える(頁側で上書き可)。
   //   `output: "export"` なので ImageResponse ではなく静的PNG(scripts/_gen-og-default.py で生成)。
-  openGraph: {
-    type: "website",
-    siteName: "MANGAL",
-    url: "https://mangal-db.com",
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
-  },
+  //   ★頁側で openGraph を書くと、これは丸ごと置き換わる → 頁でも `...OG` を入れる(lib/og.ts)
+  openGraph: { ...OG, url: "https://mangal-db.com" },
   twitter: { card: "summary_large_image" },
   // ★大きい画像プレビューの許可(2026-10-22 ユーザGO)。無指定だとGoogleは標準サイズ扱い=
   //   Discover の事実上の必須条件(max-image-preview:large)を満たさず、通常検索でも大サムネが出にくい。

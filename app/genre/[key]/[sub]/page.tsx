@@ -4,6 +4,7 @@ import GenreView from "@/components/nx/GenreView";
 import { lengthShelves, themeShelves } from "@/lib/genrePage";
 import { loadListBundle } from "@/lib/loadData";
 import { genreSubItems, genreSubStaticParams, genreSubs, hasGenreSub, pop, repTitle, subLabel } from "@/lib/hubs";
+import { OG } from "@/lib/og";
 
 /** ジャンル下位面(2026-09-04 SEO): /genre/<key>/completed(完結済み) と /genre/<key>/<yyyy>s(年代)。
  *  「完結済み ファンタジー漫画」「1990年代 少女漫画」型の長尾の着地面。 閾値(GENRE_SUB_MIN)以上の組だけ生成。
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: P) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: "MANGAL" },
+    openGraph: { ...OG, title, description, url },
   };
 }
 

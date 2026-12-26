@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import HubListPage from "@/components/HubListPage";
 import { hubHref, hubMeta, hubStaticParams, resolveHubParts } from "@/lib/hubs";
+import { OG } from "@/lib/og";
 
 /** 連載開始年別 漫画一覧(2026-09-04 SEO ハブ面)。 /year/<yyyy>(1頁目) と /year/<yyyy>/<n>(続き)。
  *  ★年を持つ全作品を必ず載せる = 作品頁66k枚への静的な内部リンク(孤児頁の発見経路)。 */
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: "MANGAL" },
+    openGraph: { ...OG, title, description, url },
   };
 }
 

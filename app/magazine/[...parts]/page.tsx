@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import HubListPage from "@/components/HubListPage";
 import { hubHref, hubMeta, hubStaticParams, resolveHubParts } from "@/lib/hubs";
+import { OG } from "@/lib/og";
 
 /** 雑誌別 連載作品一覧(2026-09-04 SEO ハブ面)。 /magazine/<key>(1頁目) と /magazine/<key>/<n>(続き)。
  *  対象・頁割り・文言は lib/hubs.ts が単一ソース。 sitemap は out/ の実在HTMLから拾う。 */
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: "MANGAL" },
+    openGraph: { ...OG, title, description, url },
   };
 }
 

@@ -41,7 +41,7 @@ export default function AnimeRow({ rows, today, since }: { rows: SeasonRow[]; to
   return (
     <section className="ho-s">
       <h3>
-        {nameOf(now.k)}の原作
+        {nameOf(now.k)}の原作漫画
         <small>{now.n}作</small>
         <span>
           {more.map((x) => <Link key={x.h} href={x.h} className="ho-pc">{x.t}</Link>)}

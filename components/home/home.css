@@ -22,7 +22,7 @@
 /* --cw = 表紙の幅 / --hh = 縦書きの高さ / --n = 列の数 / --e = いちばん長い列(字の大きさの何倍か) */
 .ho-h .g { --cw: min(204px, 52.3vw); --hh: 300px; display: grid; grid-template-columns: var(--cw) minmax(0, 1fr); padding: 30px 16px 0; }
 .ho-h .c { position: relative; align-self: start; display: block; aspect-ratio: 160 / 229; background: #2a2a2a; box-shadow: 0 10px 26px #000a; outline: 1px solid #ffffff2e; }
-.ho-h .c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; background: #fff; }
+.ho-h .c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; background: #fff; color: transparent; }
 .ho-h .c img:not([src]) { display: none; }
 .ho-h .tag { position: absolute; z-index: 1; left: 0; top: 0; padding: 1px 9px 2px; background: var(--lime); color: #141600; font-size: 12.5px; font-weight: 900; line-height: 1.6; }
 .ho-h .w { --lh: min(var(--l, 36px), calc((100vw - 42px - var(--cw)) / var(--n))); justify-self: end; height: var(--hh); writing-mode: vertical-rl; color: #fff; font: 700 min(var(--f, 23px), calc(var(--lh) * 0.8), calc(var(--hh) / var(--e))) / var(--lh) var(--min); letter-spacing: 0.05em; text-shadow: 0 2px 14px #000b; white-space: nowrap; }
@@ -62,8 +62,9 @@
 .ho-e span svg { width: 15px; height: 15px; stroke-width: 2.4; }
 
 /* ===== 章と見出し ===== */
-.ho-c { display: flex; align-items: baseline; gap: 14px; padding: 44px 16px 0; font-size: 50px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; }
-.ho-c small { font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--mut); }
+.ho-c { display: flex; align-items: center; gap: 14px; padding: 44px 16px 0; font-size: 50px; font-weight: 900; line-height: 1; letter-spacing: 0.02em; }
+.ho-c small { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0; color: var(--mut); }
+@media (max-width: 345px) { .ho-c { gap: 12px; font-size: 42px; } .ho-c small { font-size: 13px; } }
 .ho-w > .ho-c:first-child { padding-top: 22px; }
 .ho-s { padding: 26px 16px 0; }
 .ho-c + * > .ho-s:first-child, .ho-c + .ho-s { padding-top: 18px; }
@@ -151,6 +152,12 @@
 .ho-y { padding: 34px 16px 0; font-size: 14px; color: var(--mut); text-align: center; }
 .ho-y a { display: flex; align-items: center; justify-content: center; width: max-content; min-height: 46px; margin: 10px auto 0; padding: 0 20px 1px; border-radius: 4px; background: var(--lime); color: #141600; font-size: 15px; font-weight: 900; box-shadow: 0 3px 0 #8ea21d; }
 
+/* 初めて来た人への説明 */
+.ho-i { margin: 40px 16px 0; padding-top: 22px; border-top: 1px solid #ffffff38; }
+.ho-i h2 { font-size: 17px; font-weight: 900; line-height: 1.5; word-break: auto-phrase; text-wrap: balance; }
+.ho-i p { margin-top: 8px; font-size: 14px; line-height: 1.85; color: #ffffffd6; }
+.ho-i a { display: inline-block; padding: 8px 0; font-size: 14px; text-decoration: underline #ffffff80; text-underline-offset: 4px; }
+
 /* ===== 幅の広いスマホ・タブレット(1列のまま、本を並べる数だけ増やす) ===== */
 @media (min-width: 640px) and (max-width: 1023px) {
   .ho-w { max-width: 760px; margin-inline: auto; }
@@ -181,6 +188,10 @@
 
   .ho-w { max-width: 1152px; margin: auto; padding: 0 16px 6px; }
   .ho-c { padding: 58px 0 0; }
+  .ho-c small { font-size: 15px; }
+  .ho-i { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; margin: 48px 0 0; padding-top: 28px; }
+  .ho-i h2 { font-size: 20px; }
+  .ho-i p { margin: 0; font-size: 15px; }
   .ho-w > .ho-c:first-child { padding-top: 40px; }
   .ho-s, .ho-c + * > .ho-s:first-child, .ho-c + .ho-s { padding: 18px 0 0; }
   .ho-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; }

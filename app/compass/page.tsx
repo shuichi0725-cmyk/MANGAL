@@ -10,8 +10,9 @@ import "./compass.css";
 //   ★テスト: 索引 = preview CI が置く本番の全件(/prod-idx/)。 テスト環境の索引は抜粋で、つながりがほぼ出ないため。
 // 非索引(robots noindex・sitemap にも載らない): 描画は端末側で、配信HTMLに本文が無い(番人 _check-ssr-content.py は compass を除外)。
 export const metadata: Metadata = {
-  title: "羅針盤",
-  description: "好きな1冊から、作者・雑誌・年・ジャンル・要素のつながりをたどって、となりの漫画へ進む羅針盤。",
+  // 題と説明 = 検索には出ない頁なので、共有した時(LINE・X)とタブの字。 名前だけでは何の頁か分からないので、できる事を足した(2026-12-26)
+  title: "羅針盤 — 好きな漫画から、似た漫画を探す",
+  description: "好きな1冊から、作者・雑誌・年・ジャンル・要素のつながりをたどって、似た漫画へ進めます。",
   robots: { index: false, follow: false },
 };
 

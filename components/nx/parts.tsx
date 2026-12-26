@@ -25,7 +25,7 @@ export function Cv({ c, t, s = t, big, cls = "", eager }: { /** 可変部か URL
     return (
       <span className={`cv ${cls}`} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- 外部CDN直リンク(images.unoptimized) */}
-        <img ref={(el) => { if (el?.complete && !el.naturalWidth) setBad(src); }} src={src} alt="" className={isOpaque(src) ? undefined : "bg-white"} draggable={false} decoding="async" onError={() => setBad(src)} {...(eager || big ? {} : { loading: "lazy" as const })} />
+        <img ref={(el) => { if (el?.complete && !el.naturalWidth) setBad(src); }} src={src} alt={`${t} 表紙`} className={isOpaque(src) ? undefined : "bg-white"} draggable={false} decoding="async" onError={() => setBad(src)} {...(eager || big ? {} : { loading: "lazy" as const })} />
       </span>
     );
   // 副題やかっこの前まで

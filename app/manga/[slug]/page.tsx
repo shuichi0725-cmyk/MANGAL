@@ -11,6 +11,7 @@ import MangaFacts from "@/components/MangaFacts";
 import { displayBlocks, tameshiyomiBlocks } from "@/lib/editionBlocks";
 import { kanaSameAsTitle, yearStatusLabel } from "@/lib/format";
 import { buildOnlyMangaSlugs, loadAllManga, loadTagI18n, loadWameiTags } from "@/lib/loadData";
+import { OG } from "@/lib/og";
 import { coverUrl } from "@/lib/schema";
 import { bigCover } from "@/lib/volCovers";
 import { EDITION_LABELS } from "@/lib/edition";
@@ -224,7 +225,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       //   ルートの openGraph.images を継承させるより、頁側で明示した方が上書き規則に依存しない。
       images: cover
         ? [{ url: bigCover(cover) ?? cover }] // ★共有カード用に 600px 版(元の 200px 版は実寸128×200で粗い・2026-12-22)
-        : [{ url: `${SITE}/og-default.png`, width: 1200, height: 630, alt: "MANGAL — 日本の漫画データベース" }],
+        : OG.images,
     },
     // ★共有カード = 書影が在る頁は小さい正方形(横長だと縦長の書影の上下が大きく切れる・2026-12-22 ユーザ裁定B)。
     //   書影が無い頁は既定画像が横長(1200×630)なので大きいカードのまま。

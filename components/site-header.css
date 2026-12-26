@@ -1,7 +1,7 @@
 /* 全頁共通の上の帯(components/SiteHeader.tsx・HeaderSearch.tsx・SiteMenu.tsx)。
    ★スマホの形とPCの形の境目 = 1024px(左の柱・検索と一覧表の頁の窓と同じ幅。 片方だけ動かすと、窓が2つ出るか、1つも出ない) */
 .sc { border-bottom: 1px solid #f2f2ec2e; background: #141414; color: #f2f2ec; line-height: 1.25; }
-.sc-in { display: flex; align-items: center; gap: 4px; height: 56px; max-width: 1152px; margin: auto; padding: 0 8px 0 16px; }
+.sc-in { position: relative; display: flex; align-items: center; gap: 4px; height: 56px; max-width: 1152px; margin: auto; padding: 0 8px 0 16px; }
 .sc a:focus-visible, .sc button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .sc-lg { flex: none; margin-right: 8px; padding: 14px 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .sc-lg i { color: var(--color-accent); font-style: normal; }
@@ -35,6 +35,7 @@
 @media (max-width: 1023px) {
   /* 頁の中に大きい窓が在る所(ホーム・検索・一覧表)= はじめは うたい文句。 大きい窓が帯の下へ隠れたら小さい窓に入れ替わる(lib/useBigWindow.ts)。
      ★打っている間は、上へ戻っても消さない(:focus-within) */
+  .sc:not(.big) .sc-tg { display: none; }
   .big .sc-f { display: none; }
   [data-q="up"] .big .sc-f, .big .sc-f:focus-within { display: block; }
   [data-q="up"] .big .sc-f { animation: sc-up 0.2s; }
@@ -51,8 +52,9 @@
 @media (prefers-reduced-motion: reduce) { .sc-f { animation: none !important; } }
 @media (min-width: 1024px) {
   .sc-in { gap: 22px; height: 64px; padding: 0 16px; }
-  .sc-lg { order: 0; margin-right: 4px; font-size: 22px; }
-  .sc-tg, .sc-nv svg, .sc-f i { display: none; }
+  .sc-lg { order: 0; margin-right: 4px; padding: 8px 0 20px; font-size: 22px; }
+  .sc-tg { position: absolute; left: 17px; top: 37px; height: 14px; font-size: 10px; line-height: 14px; letter-spacing: -0.01em; color: #ffffffb8; pointer-events: none; }
+  .sc-nv svg, .sc-f i { display: none; }
   .sc-nv { gap: 22px; margin-right: auto; }
   .sc-nv a, .sc-nv a:not(.k), .sc-nv .k { display: block; width: auto; padding: 21px 0 19px; border-bottom: 3px solid transparent; font-size: 15px; font-weight: 600; color: #ffffffe0; }
   .sc-nv a:hover { color: #fff; border-color: #ffffff40; }

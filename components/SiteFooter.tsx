@@ -94,7 +94,6 @@ export default function SiteFooter() {
         <Go href={href}>
           <small>{(small[name] ?? note).split("/").map((t, i) => <span key={i}>{t}</span>)}</small>
           <b>{name}</b>
-          <i aria-hidden="true">M.</i>
         </Go>
       </li>
     ));

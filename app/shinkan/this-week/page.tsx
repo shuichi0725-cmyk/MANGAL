@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NewPage from "@/components/nx/NewPage";
+import { OG } from "@/lib/og";
 import { jstYm } from "@/lib/shinkanDates";
 
 /** 今週の新刊発売日(固定URL・2026-09-01 SEO)。build 時の今週(月〜日・JST)を静的に焼き、
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "今週発売の漫画・コミック新刊を発売日ごとに全冊掲載(月曜〜日曜)。書影・巻数・著者・出版社つきで、Amazonでの予約・購入と作品ページ(全巻の発売日)へ移動できます。毎週更新。",
   alternates: { canonical: `${SITE}/shinkan/this-week` },
-  openGraph: { title: "今週の漫画・コミック新刊発売日一覧", url: `${SITE}/shinkan/this-week`, siteName: "MANGAL", type: "website" },
+  openGraph: { ...OG, title: "今週の漫画・コミック新刊発売日一覧", url: `${SITE}/shinkan/this-week` },
 };
 
 export default function ShinkanThisWeekPage() {

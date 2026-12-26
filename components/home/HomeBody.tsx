@@ -15,8 +15,10 @@ import AnimeRow from "./AnimeRow";
 import NewStrip from "./NewStrip";
 import { useToday } from "./useToday";
 
-/** 章の見出し */
-const Chapter = ({ t, s }: { t: string; s: string }) => <h2 className="ho-c">{t}<small>{s}</small></h2>;
+/** 章の見出し = 大きいひらがな+小さい2行。
+ *  ★2行は「何の頁か」を言う所(2026-12-26): ホームを開く人の約8割は中国から(28日の実測)で、ひらがなだけの見出しは読めない。
+ *    検索に出る文も、見出しと本文から作られる → 漢字の言葉(日本の漫画・新刊・原作・画集)をここに置く。 1行は全角11字まで(幅360pxで折れない) */
+const Chapter = ({ t, a, b }: { t: string; a: string; b: string }) => <h2 className="ho-c">{t}<small>{a}<br />{b}</small></h2>;
 
 /** 今日の一冊 = 表紙と、ふきだし。 ★3人は離して置く(ユーザ裁定)・年代は書かない(2026-07-06) */
 function Person({ v }: { v: Voice | undefined }) {
@@ -63,7 +65,7 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
   return (
     <div className="ho-w">
       <SaleBanner className="ho-s" />
-      <Chapter t="きょう" s={`${mdOf(today)}(${weekOf(today)})`} />
+      <Chapter t="きょう" a={`${mdOf(today)}(${weekOf(today)})`} b="新刊漫画とアニメの原作" />
       <div className="ho-2">
         <NewStrip news={d.news} today={today} />
         <AnimeRow rows={d.anime} today={today} since={d.since} />
@@ -77,7 +79,7 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
         <Person v={v1} />
       </div>
 
-      <Chapter t="さがす" s={`${d.total.toLocaleString()}作の中から`} />
+      <Chapter t="さがす" a={`日本の漫画 ${d.total.toLocaleString()}作を`} b="題名・作者・話の中身で" />
       {/* 羅針盤の入口は 新刊 → アニメ化 → 特集 の次(2026-12-25) */}
       {compass.length > 0 && <HomeEntry books={compass} />}
       <div className="ho-2 ho-g">
@@ -102,10 +104,10 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
         </div>
       </div>
 
-      <Chapter t="めぐる" s="いつもの本屋に無い棚" />
+      <Chapter t="めぐる" a="いつもの本屋に無い棚" b="カラー版・画集・全集" />
       <div className="ho-s ho-b"><RareShelf s={d.shelf} /></div>
       <section className="ho-s">
-        <h3>週末で読み切る<small>3〜5巻で完結・週がわり</small></h3>
+        <h3>週末で読み切る<small>3〜5巻で完結した漫画</small></h3>
         <div className="ho-k">
           {week.b.map(([s, t, c, n]) => (
             <Link key={s} href={`/manga/${s}`}>
@@ -135,6 +137,17 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
           でたらめに1冊
         </Link>
       </p>
+      {/* 初めて来た人への説明(2026-12-26)。 検索に出る文の材料にもなる = 本当に載せている物だけを書く・言葉を並べない */}
+      <section className="ho-i">
+        <h2>MANGAL は、日本の漫画データベースです。</h2>
+        <div>
+          <p>
+            漫画 {d.total.toLocaleString()}作・コミック {Math.floor(d.vols / 10000)}万冊あまりの、全巻の一覧と発売日、表紙、出版社、連載誌を載せています。
+            これから出る新刊や、アニメの原作漫画も見られます。題名や作者を忘れた漫画は、話の中身から探せます。
+          </p>
+          <Link href="/guide">使い方を見る</Link>
+        </div>
+      </section>
     </div>
   );
 }
