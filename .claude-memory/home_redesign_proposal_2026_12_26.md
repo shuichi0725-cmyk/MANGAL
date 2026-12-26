@@ -16,6 +16,9 @@ metadata:
 - 中身を選ぶ = `lib/homeData.ts`(server)・一番上の本 = `lib/homeHero.ts`・縦書きの分け方 = `lib/tategaki.ts`・見た目 = `components/home/home.css`。
 - `components/home/heroMount.ts` の `mountHero()` は**文字にして HTML に埋める関数**(最初の描画の前に本を選ぶ=ちらつかない)。外の物を使うと画面で落ちるので `lib/home.test.ts` が構文木で見張る。
 - 出さない表紙 = `data/home-cover-ng.json`。URL では「coming soon」やロゴだけの絵・肌の多い絵を見分けられないので、`scripts/_gen-home-covers.py` が画像を見て決める(週次の手順1の最後の step `home-covers`)。一覧2枚を目で見て `--ng b12,s52` で足す。
+- ★くじは `lot()`(`lib/homeHero.ts`)= 1冊ずつ番号を引いて並べる。混ぜ直す式(`shuffled`)は、元の並び順が違う・1冊増えるだけで全部入れ替わり、**見て確かめていない表紙が出た**(12/26 実験環境で実踏)。画面側の開くたびのくじだけ `shuffled`。
+- 出来上がったホームに見ていない表紙が無いか = `_gen-home-covers.py --check out/index.html`(週次のビルド後の検査が呼ぶ・知らせるだけ)。
+- ホームのHTMLは14日ぶんの中身を持つ=データだけの週が続くと尽きる → `_weekly-mode.py` が残り10日を切ったら機能蒸留つきの週に上げる。
 - 題名で出さない言葉 = `lib/fit.ts`(羅針盤の入口と共通)。カラー版はページの題と違う題で売っている事がある=版の題も見る。
 - 話の言葉の件数 = 検索ページの合計と同じ数え方(`searchWithTiers` ∪ `storySearch`・別名の索引も読む)。
 - 作品の少ないテスト環境では、アニメ・新刊・特集だけでは8冊そろわない=ほかの本で埋める(`rest`)。
