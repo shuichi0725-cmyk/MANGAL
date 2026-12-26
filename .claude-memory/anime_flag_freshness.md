@@ -43,3 +43,10 @@ metadata:
 - 教訓: **.cacheの導出マップは使う直前に再構築**(seedでないキャッシュは黙って腐る)。
 
 関連: [[monthly_distill_real_pipeline]] [[anilist_matching_state]] [[feedback_one_bug_means_a_class]]
+
+## ★AniList の関係には向きが無い(2026-12-26)
+- 控えの `relationType` は古い版の値で、「漫画→アニメ」も「アニメ→漫画」も ADAPTATION で入る。だから**アニメが先の漫画**(劇場版の漫画版など)は、
+  `false_slugs` に書いても enrich の union で印が戻っていた(6頁で実踏)。
+- 直し = `anime-adapted-overrides.yml` に **`false_always`** を新設(AniList に関係が在っても付けない・`_anime-flag-delta.py` の作業表にも出ない)。
+  書いてよいのは「アニメや原作小説が先」と確かめた頁だけ。アニメ化コーナーの結び付きが在る頁はそちらで付く。
+- 同じ日に、成人の印の表(`_build-adult-us-map.py`)が結び先の直し(anilist-link-overrides)を見ていなかったのも直した(62鍵が外れ7鍵が付く・各頁へは次に作り直した時に入る)。

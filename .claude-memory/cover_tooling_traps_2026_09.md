@@ -34,4 +34,8 @@ metadata:
   少数の新頁だけ埋めたい時は `call_api` を import して対象ISBNだけ回す方が速い(実測30秒)。
 - 書影が無い新刊は「楽天に無い」だけのことがある = **否定記録にしない**([[feedback_no_negative_record_on_failure]])。
 
+- ★**`covers.jsonl.gz` の電子版の表紙は、同じ題の別の作者の本が混ざる**(2026-12-26 に5冊・山岸凉子『ヤマトタケル』、小野佳苗『チャンス!』ほか)。
+  ISBN で引いていても中身は題で当てた物が在る。新しく載せる頁の表紙は目で見る。消す時は `cover-override.jsonl` に `"cover_url": ""`。
+- 巻の番号(ISBN)だけを直した時、`edition-overrides.json` の `cover_url` に前の番号の本の表紙が残る(『大都会にほえろ』9巻)。番号と表紙は必ず一緒に直す。
+
 関連: [[cover_harvest_plan]] [[rakuten_cover_data_asset]] [[cover_release_refresh_can_downgrade]]

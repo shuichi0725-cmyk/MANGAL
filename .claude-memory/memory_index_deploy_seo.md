@@ -52,7 +52,7 @@ metadata:
 - [R2 Class Aの算数](r2_class_a_budget_arithmetic.md)
 - [PC共通シェルと幅](pc_shell_and_widths_2026_09_07.md)
 - [索引JSONのブラウザ古さ](index_json_browser_cache_stale.md)
-- [edge purgeは拠点ごと](edge_purge_is_per_colo.md)
+- [edge purgeは拠点ごと=週次の後にユーザが「すべてパージ」を押す(12/26裁定・報告に一言添える)](edge_purge_is_per_colo.md)
 - [buildにNODE_OPTIONS](build_routes_need_node_options.md)
 - [差分反映の関連計算の穴](diff_deploy_subset_related.md)
 - [容量/速度の残りレバー](size_speed_levers_2026_09_24.md)

@@ -14,6 +14,9 @@ metadata:
 - 切り分け: `?v=任意` を付けると別キャッシュキー=最新が出れば拠点キャッシュ。
 - 全拠点を消すには Cloudflare の purge API(ゾーン単位)= ダッシュボード「キャッシュ → 設定 → すべてパージ」か、
   Zone.Cache Purge 権限の API トークン。手元の鍵は CF_ANALYTICS_API_TOKEN(解析読み取り)と wrangler OAuth のみ=未保有。
-- 恒久策案(未着手・ユーザ裁定待ち): Cache Purge 権限トークンを .env に置き、finalize の purge をゾーンの purge API(URL指定 or すべて)に切替。
+- ★**2026-12-26 裁定: 鍵(API トークン)は作らない=ユーザが自分で「すべてパージ」を押す**。週次の報告の最後に、押す場所を一言添える(skill weekly-distill 手順7に入れた)。
+  公式の説明で確かめた: 「すべてパージ(Purge Everything)」は Cache API(`caches.default`)で置いた控えも全部の場所で消す。`cache.delete` は届いた場所だけ。
+  URL 指定の purge が Cache API の控えに効くとは書かれていない(= 鍵を作っても URL 指定では確実でない)。https://developers.cloudflare.com/workers/reference/how-the-cache-works/
+  ★端末のキャッシュを消しても直らない(配信側の控え)。押すのは finalize の後。
 - ★2026-12-26 再確認: 週次(06:34)の7時間後に、国外の組み立て機(GitHub Actions)が本番の索引を取ったら前の回の物だった(70,130作のはずが 70,658作)。JSON も同じ=最長24時間。実験環境の組み立ては `?v=$GITHUB_RUN_ID` を付けて取る形に直した。
 関連 [[deploy_cache_swr_hid_the_fix]] [[rsc_txt_browser_cache_stale_navigation]] [[index_json_browser_cache_stale]]
