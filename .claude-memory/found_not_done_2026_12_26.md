@@ -17,3 +17,4 @@ metadata:
 6. canonical の検査で前から NG 2(`snoopy`=外した頁の残り・`astro-kyuudan`=外したコンビニ版1冊が種4に残る)。サイトに出る影響は無い。
 
 関連 [[same_title_dedup_dropped_other_author]] [[commentator_listed_as_author]] [[feedback_confirm_merges_per_group]]
+- (サイトの側・12/26 夜に見つけた・まだ直していない)PCで羅針盤と本棚を開いた直後、「準備中…/読み込み中…」から本体に替わる時に画面が大きく動く(ずれの値 = 羅針盤0.75・本棚0.37。本番も同じ・スマホは0.001〜0.03で無事)。訳 = 待つ間の姿がスマホの1段の形で、PCの右の柱が後から出る。直すなら、待つ間の姿をPCの形に合わせる。測る道具 = `.cache/seo26/cls.py`。
