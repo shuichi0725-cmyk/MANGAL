@@ -6,13 +6,14 @@
 
 export type DivideMode = "none" | "state" | "genre" | "author" | "publisher" | "kana";
 
+/** 並べ方(2026-12-27: 横に流れる6つの札 → 1つの選ぶ欄)。 「もってる」の既定 = state / ほかの棚の既定 = none */
 export const DIVIDE_MODES: { id: DivideMode; label: string }[] = [
-  { id: "none", label: "なし" },
-  { id: "state", label: "続き・状態" },
-  { id: "genre", label: "ジャンル" },
-  { id: "author", label: "著者" },
-  { id: "publisher", label: "出版社" },
+  { id: "state", label: "続きの様子" },
+  { id: "none", label: "入れた順" },
   { id: "kana", label: "50音" },
+  { id: "author", label: "作者" },
+  { id: "publisher", label: "出版社" },
+  { id: "genre", label: "ジャンル" },
 ];
 export const DIVIDE_KEY = "mangal:shelf:divide";
 export const isDivideMode = (v: unknown): v is DivideMode => DIVIDE_MODES.some((d) => d.id === v);
@@ -33,15 +34,16 @@ export type DivideEntry<T> = {
 };
 export type DivideSection<T> = { id: string; label: string; entries: DivideEntry<T>[] };
 
-const STATE_ORDER = ["behind", "caught-up", "complete", "ongoing", "completed", "hiatus", "unknown", "lost"];
+const STATE_ORDER = ["behind", "soon", "caught-up", "complete", "ongoing", "completed", "hiatus", "unknown", "lost"];
 const STATE_LABEL: Record<string, string> = {
-  behind: "続きの巻あり",
-  "caught-up": "連載中・最新巻まで所持",
-  complete: "完結・全巻所持",
+  behind: "続きが出ています",
+  soon: "もうすぐ出ます",
+  "caught-up": "つぎを待っています",
+  complete: "そろいました",
   ongoing: "連載中",
   completed: "完結",
   hiatus: "休載中",
-  unknown: "巻数の記録なし",
+  unknown: "巻数が分からない作品",
   lost: "見つからない作品",
 };
 
@@ -86,6 +88,8 @@ function bucket<T>(entries: DivideEntry<T>[], keyOf: (e: DivideEntry<T>) => stri
   return m;
 }
 
+/** 広いジャンル(物語の調子や仕掛けを言う物) */
+const BROAD = new Set(["drama", "action", "comedy", "adventure", "slice-of-life", "supernatural", "ecchi"]);
 const LAST = "￿"; // 「不明」等の仕切りを最後へ
 
 /**
@@ -105,12 +109,15 @@ export function divide<T>(
   }
 
   if (mode === "genre") {
-    // この棚でいちばん多いジャンルへ寄せる(同数はジャンル名の順)
+    // この棚でいちばん多いジャンルへ寄せる(同数はジャンル名の順)。
+    // ★どの漫画にも付きやすい広いジャンルは、ほかに無い時だけ使う(2026-12-27。 旧 = 36作のうち27作が「ドラマ」になった)
     const count = new Map<string, number>();
     for (const e of entries) for (const g of e.facts?.genres ?? []) count.set(g, (count.get(g) ?? 0) + 1);
     const nameOf = (g: string) => names.genre?.(g) ?? g;
     const pick = (e: DivideEntry<T>) => {
-      const gs = e.facts?.genres ?? [];
+      const all = e.facts?.genres ?? [];
+      const narrow = all.filter((g) => !BROAD.has(g));
+      const gs = narrow.length ? narrow : all;
       if (!gs.length) return LAST;
       return [...gs].sort((a, b) => count.get(b)! - count.get(a)! || nameOf(a).localeCompare(nameOf(b), "ja"))[0];
     };
@@ -125,7 +132,7 @@ export function divide<T>(
     const kanaOf = new Map(entries.map((e) => [e.facts?.author?.name || LAST, e.facts?.author?.kana || e.facts?.author?.name || LAST]));
     return [...m.entries()]
       .sort(([a], [b]) => (a === LAST ? 1 : b === LAST ? -1 : kanaOf.get(a)!.localeCompare(kanaOf.get(b)!, "ja")))
-      .map(([k, es]) => ({ id: `a:${k}`, label: k === LAST ? "著者不明" : k, entries: es }));
+      .map(([k, es]) => ({ id: `a:${k}`, label: k === LAST ? "作者不明" : k, entries: es }));
   }
 
   if (mode === "publisher") {

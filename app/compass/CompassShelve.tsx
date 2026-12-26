@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MangaListItem } from "@/lib/schema";
 import { SHELVES, type ShelfId, type ShelfItem, itemKey, putItem, removeItem } from "@/lib/myShelf";
+import { type Soon, jstIso, loadSoon, releasedOf, soonOf } from "@/lib/shelfSoon";
 import type { useMyShelf } from "@/lib/useMyShelf";
 
 /** 本棚の状態。 ★ボタンと棚の欄で1つを使う(別々に持つと、しまった後のボタンが変わらない = 同じ画面の中では知らせが来ない) */
@@ -64,8 +65,17 @@ export function CompassShelveButton({ shelf: { items, ready }, open, onToggle, s
 export function CompassShelvePanel({ shelf: { items, ready, update }, item, onDone }: { shelf: Shelf; item: MangaListItem; onDone: (msg: string) => void }) {
   const { mine } = ready ? mineOf(items, item.slug) : { mine: undefined };
   const [confirm, setConfirm] = useState(false);
+  // 予約の巻まで「持っている」事にしない(索引の巻数は、これから出る巻も数えている)
+  const [soon, setSoon] = useState<Map<string, Soon[]> | null>(null);
+  useEffect(() => {
+    let on = true;
+    loadSoon().then((x) => on && setSoon(x));
+    return () => {
+      on = false;
+    };
+  }, []);
   const put = (shelf: ShelfId) => {
-    const total = item.max_edition_volumes || 0;
+    const total = releasedOf(item.max_edition_volumes || 0, soonOf(item, soon, jstIso()));
     update((s) =>
       putItem(s, {
         slug: item.slug,

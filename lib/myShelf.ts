@@ -10,12 +10,14 @@
  *   「作品が見つからなくなった時」に出すための控え。
  */
 
+import { type Soon, nextSoon, releasedOf, soonDay } from "./shelfSoon";
+
 export type ShelfId = "own" | "curious" | "wish";
 
-export const SHELVES: { id: ShelfId; label: string; note: string }[] = [
-  { id: "own", label: "もってる", note: "何巻まで持っているかを覚えて、続きの巻を知らせます" },
-  { id: "curious", label: "おすすめ！", note: "すすめられた作品・読むか迷っている作品" },
-  { id: "wish", label: "ほしい", note: "買い物リスト" },
+export const SHELVES: { id: ShelfId; label: string }[] = [
+  { id: "own", label: "もってる" },
+  { id: "wish", label: "ほしい" },
+  { id: "curious", label: "おすすめ！" },
 ];
 
 export type ShelfItem = {
@@ -273,17 +275,20 @@ export type IndexFacts = {
 };
 
 export type OwnedNote = {
-  kind: "behind" | "caught-up" | "complete" | "complete-behind" | "unknown";
+  /** soon = 出た巻は全部持っていて、次の発売日が決まっている */
+  kind: "behind" | "soon" | "caught-up" | "complete" | "complete-behind" | "unknown";
   text: string;
-  /** 続きの巻(owned+1 〜 既刊) */
+  /** 続きの巻(owned+1 〜 出ている最後の巻)。 ★発売前の巻は入れない */
   next: number[];
-  /** 比べた既刊(不明は null) */
+  /** 比べた「出ている巻の数」(不明は null)。 ★発売前の巻は数えない(2026-12-27) */
   total: number | null;
+  /** 次に出る巻と発売日(持っている巻より先で、まだ出ていない物) */
+  soon: Soon | null;
   /** 版を選んで登録した = 登録時点の既刊で比べた */
   fixedEdition: boolean;
 };
 
-function volRange(from: number, to: number): string {
+export function volRange(from: number, to: number): string {
   if (from === to) return `${from}巻`;
   if (to === from + 1) return `${from}・${to}巻`;
   return `${from}〜${to}巻`;
@@ -292,7 +297,9 @@ function volRange(from: number, to: number): string {
 /**
  * 「もってる」の札の1行。既刊 = liveTotal(版の今の巻数 = 巻の書影データから引けた時)→ 版を選んだ作品は登録時点の値 →
  * それ以外は索引の最大単一版の巻数。 fixedEdition = 登録時点の値で比べた(新刊が出ても増えない)時だけ true。
+ * ★どれも発売前の巻まで数えているので、upcoming(これから出る巻 = lib/shelfSoon)の分を引いてから比べる。
  *   未達&連載中 → 「10巻まで所持 → 11・12巻が出ています」
+ *   揃い&次の発売日あり → 「10巻まで所持・11巻は 1/4 発売」
  *   揃い&連載中 → 「最新刊まで揃っています」 / 揃い&完結 → 「全巻揃っています」
  *   未達&完結 → 「完結済み・あと2冊で全巻」
  */
@@ -300,25 +307,50 @@ export function ownedNote(
   item: Pick<ShelfItem, "owned" | "editionTotal">,
   facts: IndexFacts | null,
   liveTotal?: number | null,
+  upcoming: Soon[] = [],
 ): OwnedNote {
   const owned = item.owned ?? 0;
   const live = liveTotal && liveTotal > 0 ? liveTotal : null;
   const fixedEdition = !live && !!item.editionTotal;
-  const total = live ?? item.editionTotal ?? (facts && facts.max_edition_volumes > 0 ? facts.max_edition_volumes : null);
+  const all = live ?? item.editionTotal ?? (facts && facts.max_edition_volumes > 0 ? facts.max_edition_volumes : null);
   const had = owned > 0 ? `${owned}巻まで所持` : "1巻はまだ";
-  if (total === null) return { kind: "unknown", text: owned > 0 ? had : "巻数の記録なし", next: [], total, fixedEdition };
-  const completed = facts?.status === "completed";
-  if (owned >= total)
+  if (all === null) return { kind: "unknown", text: owned > 0 ? had : "巻数の記録なし", next: [], total: null, soon: null, fixedEdition };
+  const total = releasedOf(all, upcoming);
+  const soon = nextSoon(Math.max(owned, total), upcoming);
+  const rest = { total, soon, fixedEdition };
+  const completed = facts?.status === "completed" && !soon; // 最後の巻がまだ出ていない作品は「全巻」と言わない
+  if (owned >= total) {
+    if (soon) return { kind: "soon", text: `${had}・${soon[0]}巻は ${soonDay(soon[1])} 発売`, next: [], ...rest };
     return completed
-      ? { kind: "complete", text: "全巻揃っています", next: [], total, fixedEdition }
-      : { kind: "caught-up", text: "最新刊まで揃っています", next: [], total, fixedEdition };
+      ? { kind: "complete", text: "全巻揃っています", next: [], ...rest }
+      : { kind: "caught-up", text: "最新刊まで揃っています", next: [], ...rest };
+  }
   const next = Array.from({ length: total - owned }, (_, i) => owned + 1 + i);
-  if (completed)
-    return { kind: "complete-behind", text: `完結済み・あと${total - owned}冊で全巻`, next, total, fixedEdition };
-  return { kind: "behind", text: `${had} → ${volRange(owned + 1, total)}が出ています`, next, total, fixedEdition };
+  if (completed) return { kind: "complete-behind", text: `完結済み・あと${total - owned}冊で全巻`, next, ...rest };
+  return { kind: "behind", text: `${had} → ${volRange(owned + 1, total)}が出ています`, next, ...rest };
 }
 
-// ─── 番号タイル・銘板(見た目 C3 = docs/cloud-briefs/my-shelf-look-c3.md) ─────────────
+/**
+ * 表紙の下の2行 [主, 従](本棚・2026-12-27)。 買える続きが在る本は、主 = その巻。
+ *   もってる: 「112〜116巻 / 111巻まで」「1/4 発売 / 27巻」「39巻まで / 休載中」「全23巻」
+ *   ほかの棚: 「全42巻」「20巻まで / 連載中」「1/15 発売 / 1巻」(total = 出ている巻の数)
+ */
+export function cellLabel(x: Pick<ShelfItem, "shelf" | "owned">, note: OwnedNote | null, status: string | undefined, total: number | null, upcoming: Soon[]): [string, string] {
+  const owned = x.owned ?? 0;
+  const rest = status === "hiatus" ? "休載中" : "";
+  if (x.shelf === "own") {
+    if (!note || note.kind === "unknown") return [owned ? `${owned}巻まで` : "", ""];
+    if (note.next.length) return [volRange(note.next[0], note.next[note.next.length - 1]), owned ? `${owned}巻まで` : "まだ0冊"];
+    if (note.kind === "soon") return [`${soonDay(note.soon![1])} 発売`, `${note.soon![0]}巻`];
+    return note.kind === "complete" ? [`全${note.total}巻`, ""] : [`${owned}巻まで`, rest || "最新まで"];
+  }
+  if (total === null) return ["", rest];
+  const first = total < 1 ? nextSoon(0, upcoming) : null;
+  if (first) return [`${soonDay(first[1])} 発売`, `${first[0]}巻`];
+  return status === "completed" && !nextSoon(total, upcoming) ? [`全${total}巻`, ""] : [`${total}巻まで`, rest || "連載中"];
+}
+
+// ─── 番号タイル ─────────────
 
 export type VolumeTile = {
   n: number;
@@ -360,32 +392,6 @@ export function volumeTiles(owned: number, total: number | null): VolumeTiles | 
   for (let n = start; n <= shownTo; n++) tiles.push({ n, state: n <= own ? "owned" : "missing" });
   const tail = shownTo < last ? { from: shownTo + 1, to: last, count: last - shownTo } : null;
   return { band, tiles, tail };
-}
-
-export type PlaqueStats = {
-  /** もってる棚の owned の合計 */
-  ownedVolumes: number;
-  /** 出ている続きの巻(owned < 既刊 の差の合計) */
-  nextVolumes: number;
-  /** そろっている作品 = 完結でも連載中でも、出ている最後の巻まで持っている(札の「揃っています」と同じ集合) */
-  caughtUpWorks: number;
-};
-
-/** 真鍮の銘板の3つの数字。既刊は札と同じ規則(ownedNote)で数える = 札の文言と数字が食い違わない。 */
-export function plaqueStats(
-  items: ShelfItem[],
-  factsOf: (slug: string) => IndexFacts | null,
-  liveTotalOf?: (x: ShelfItem) => number | null | undefined,
-): PlaqueStats {
-  const s: PlaqueStats = { ownedVolumes: 0, nextVolumes: 0, caughtUpWorks: 0 };
-  for (const x of items) {
-    if (x.shelf !== "own") continue;
-    s.ownedVolumes += x.owned ?? 0;
-    const note = ownedNote(x, factsOf(x.slug), liveTotalOf?.(x));
-    s.nextVolumes += note.next.length;
-    if (note.kind === "complete" || note.kind === "caught-up") s.caughtUpWorks++;
-  }
-  return s;
 }
 
 // ─── 棚のURL(引っ越し・Safari の7日消去の保険・人に見せる) ─────────────

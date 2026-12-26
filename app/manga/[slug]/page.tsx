@@ -28,10 +28,18 @@ import { jaGenre, jaTag } from "@/lib/anilist-i18n";
 // ★「しまう」ボタン(マイ本棚 docs/cloud-briefs/my-shelf.md)。 2026-10-31 本番にも出す
 //   (旧 = プレビュー専用で、本番は require ごと刈り取っていた)。
 import ShelveButton from "@/components/ShelveButton";
+import { type Soon, jstIso } from "@/lib/shelfSoon";
 
 /** 版の巻数 = 小数の番外編(15.5 等)を数えない(一覧索引 _build-list-index.py の _card_vol_count と同じ)。 */
 function shelfVolCount(vs: import("@/lib/schema").Manga["editions"][number]["volumes"]): number {
   return vs.filter((v) => !(typeof v.number === "number" && !Number.isInteger(v.number))).length;
+}
+
+/** これから出る巻(頁を作った日より先の発売日)。 在る版だけ渡す = ほとんどの頁の HTML は変わらない。 出たかどうかは開いた日に見る(components/ShelveButton.tsx) */
+function shelfSoon(vs: import("@/lib/schema").Manga["editions"][number]["volumes"]): { soon: Soon[] } | null {
+  const today = jstIso();
+  const soon = vs.flatMap((v): Soon[] => (typeof v.number === "number" && Number.isInteger(v.number) && (v.release_date ?? "") > today ? [[v.number, v.release_date!]] : []));
+  return soon.length ? { soon } : null;
 }
 
 export function generateStaticParams() {
@@ -410,7 +418,7 @@ export default async function MangaDetailPage({
       <div className="ms-tl">
         <ShelveButton
           slug={manga.slug}
-          editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes) }))}
+          editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes), ...shelfSoon(e.volumes) }))}
           maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
         />
         <ShareMenu title={manga.title} url={`${SITE}/manga/${manga.slug}`} />

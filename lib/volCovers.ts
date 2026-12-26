@@ -1,4 +1,5 @@
 import { fullCover } from "./coverSlim";
+import { type Soon, jstIso } from "./shelfSoon";
 
 /**
  * 本棚の「番号タイルを押すと書影」用: 作品ごとの巻の書影(2026-10-04)。
@@ -60,15 +61,25 @@ export async function loadVolCovers(slug: string, edition?: string | null): Prom
   return Array.isArray(rows) ? toCovers(rows) : null;
 }
 
-/** 版の今の巻数と1巻の書影(本棚の札用)。 その版の巻が引けない時は null(= 呼ぶ側は登録時点の値・索引の書影を使う)。 */
-export async function loadEditionFacts(
-  slug: string,
-  edition: string,
-): Promise<{ total: number; cover: string | null } | null> {
-  const sh = await loadShard(slug);
-  const rows = sh?.["~e"]?.[slug]?.[edition];
-  if (!rows || !rows.length) return null;
-  return { total: rows.length, cover: fullCover(rows[0][1]) };
+/** 1つの版の今の巻数(発売前の巻も数える)・1巻の書影・これから出る巻 */
+export type EditionFacts = { label: string; total: number; cover: string | null; soon: Soon[] };
+
+const editionFacts = (label: string, rows: Row[]): EditionFacts => {
+  const today = jstIso();
+  const soon = rows.filter((r): r is [number, string | null, string] => Number.isInteger(r[0]) && !!r[2] && r[2] > today);
+  return { label, total: rows.length, cover: fullCover(rows[0][1]), soon: soon.map((r) => [r[0], r[2]]) };
+};
+
+/** しまった版の今の様子(本棚の札用)。 その版の巻が引けない時は null(= 呼ぶ側は登録時点の値・索引の書影を使う)。 */
+export async function loadEditionFacts(slug: string, edition: string): Promise<EditionFacts | null> {
+  const rows = (await loadShard(slug))?.["~e"]?.[slug]?.[edition];
+  return rows?.length ? editionFacts(edition, rows) : null;
+}
+
+/** 作品の版の一覧(本棚の「題名で足す」用・先頭 = 作品頁の先頭の版)。 版が1つの作品は空 */
+export async function loadEditionList(slug: string): Promise<EditionFacts[]> {
+  const eds = Object.entries((await loadShard(slug))?.["~e"]?.[slug] ?? {}).filter(([, rows]) => rows.length);
+  return eds.length > 1 ? eds.map(([label, rows]) => editionFacts(label, rows)) : [];
 }
 
 /** 作品の版ごとの1巻の書影(作品頁の「しまう」の一覧用)。 版ラベル → 書影。 */

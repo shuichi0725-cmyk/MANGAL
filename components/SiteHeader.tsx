@@ -14,7 +14,7 @@ import "./site-header.css";
 type Item = [label: string, href: string, at: string[], cls?: string];
 
 /** 頁の中に大きい検索窓が在る所 = スマホの上の帯は、はじめは うたい文句。 大きい窓が帯の下へ隠れたら小さい窓に入れ替わる(lib/useBigWindow.ts) */
-const BIG = new Set(["/", "/browse", "/list"]);
+const BIG = new Set(["/", "/browse", "/list", "/shelf"]);
 
 /**
  * 全頁共通の上の帯(2026-12-26 見直し案の採用 = ヘッダーA)。 2段(ロゴの段+アイコン8つの段)を1段にした。

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { bigCover, loadVolCovers, type VolCover } from "@/lib/volCovers";
-import BuyLinks from "./BuyLinks";
+import { Buy } from "./parts";
 
 /**
  * 本棚: 番号タイルを押すと段の下に開く「前後の書影を覗かせる」パネル(2026-10-04 ユーザ裁定 3D)と、
@@ -21,6 +21,7 @@ export default function VolPeek({
   author,
   n,
   owned,
+  released,
   onOwned,
   onN,
   onClose,
@@ -32,6 +33,8 @@ export default function VolPeek({
   author?: string;
   n: number;
   owned: number;
+  /** 出ている最後の巻(これより先 = 発売前) */
+  released: number | null;
   /** U1: 「ここ(N巻)まで持ってる」(見るだけの棚では渡さない) */
   onOwned?: (n: number) => void;
   onN: (n: number) => void;
@@ -53,7 +56,7 @@ export default function VolPeek({
         この作品の巻の書影はまだありません
         {n > owned && (
           <div className="shelf-vp-buy">
-            <BuyLinks title={title} author={author} n={n} label={`第${n}巻`} />
+            <Buy title={title} author={author} n={n} />
           </div>
         )}
         {onOwned && n !== owned && (
@@ -94,8 +97,8 @@ export default function VolPeek({
       <div className="shelf-vp-info">
         <b>第{cur.n}巻</b>
         <span>{fmt(cur.date)}</span>
-        {cur.n > owned && <span className="is-alert">まだ持っていない巻</span>}
-        {cur.n > owned && <BuyLinks title={title} author={author} n={cur.n} />}
+        {cur.n > owned && <span className="is-alert">{released !== null && cur.n > released ? "発売前" : "まだ持っていない巻"}</span>}
+        {cur.n > owned && <Buy title={title} author={author} n={cur.n} />}
         {/* U1(2026-10-31): 巻数をタイルから1回で直す(旧 =「⋯」→＋を1冊ずつ)。 持っている巻を押せば減らす向きにも使える */}
         {onOwned && cur.n !== owned && (
           <button type="button" className="shelf-vp-own" onClick={() => onOwned(cur.n)}>
