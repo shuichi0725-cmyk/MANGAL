@@ -16,11 +16,13 @@
         python scripts/_gen-home-covers.py --sheet  → 見て確かめる一覧(番号つき)を2枚作る
            .cache/home-covers-b.png = 一番上に大きく出る本 / .cache/home-covers-s.png = そのほか(新刊・アニメ・特集・棚)
         python scripts/_gen-home-covers.py --ng b12,s52 --sheet → 1枚目の12番 と 2枚目の52番 を外して作り直す
-呼び元 = 週次の手順1(一覧の索引を作った後)。 読む所 = lib/homeData.ts
+        python scripts/_gen-home-covers.py --check out/index.html → 出来上がったホームに、見ていない表紙・外した表紙が無いか(在れば 1)
+呼び元 = 週次の手順1(一覧の索引を作った後)・--check は手順3.5(_weekly-postbuild.py)。 読む所 = lib/homeData.ts
 """
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -81,7 +83,27 @@ def look(c):
     return None  # 取れない = 決めない(次の回にまた見る)
 
 
+def check(html):
+    """ホームのHTMLに焼いた本の表紙が、全部 画像を見て通した物か"""
+    t = open(html, encoding="utf-8").read()
+    big = [b["c"] for d in json.loads(re.search(r'id="ho8d">(.*?)</script>', t, re.S).group(1))["d"] for b in d]
+    rsc = "".join(json.loads(x)[1] for x in re.findall(r"self\.__next_f\.push\((\[1,.*?\])\)</script>", t, re.S))
+    d = json.JSONDecoder().raw_decode(rsc, rsc.index('{"base":"'))[0]
+    rows = d["news"] + d["anime"] + [x for x in d["feature"] if x] + d["weekend"] + d["words"]
+    small = [b[2] for r in rows for b in r["b"]] + [x["c"] for x in d["birthday"] if x] + [c for x in d["shelves"] for c in x["c"]]
+    seen = {json.loads(ln)["c"] for ln in open(CACHE, encoding="utf-8")}
+    ng = json.load(open(OUT, encoding="utf-8"))
+    bad = [c for c in big + small if ng.get(c, "s") != "s"] + [c for c in big if ng.get(c) == "s"]
+    new = sorted(set(big + small) - seen)
+    print(f"ホーム({d['base']} から14日)の表紙 {len(set(big + small))}枚: 見ていない {len(new)}・外したはず {len(bad)} {(new + bad)[:5]}")
+    if new or bad:
+        print("  → python scripts/_gen-home-covers.py --sheet で見直し、ビルドし直す(1〜2枚なら、次の週次まで待ってもよい)")
+    return 1 if new or bad else 0
+
+
 def main():
+    if "--check" in sys.argv:
+        sys.exit(check(sys.argv[sys.argv.index("--check") + 1]))
     seen = {}
     if os.path.exists(CACHE):
         for ln in open(CACHE, encoding="utf-8"):
@@ -101,7 +123,7 @@ def main():
         pick = json.load(open(PICK, encoding="utf-8"))
         big = set(pick["big"])
         want = sorted(big | set(pick["small"]))
-        new = [c for c in want if c not in seen]
+        new = [c for c in sorted(set(want) | set(ng)) if c not in seen]  # 外した絵も見ておく = 同じ絵を別の本で見分けるため
         with ThreadPoolExecutor(6) as ex, open(CACHE, "a", encoding="utf-8", newline="\n") as f:
             for r in ex.map(look, new):
                 if r:

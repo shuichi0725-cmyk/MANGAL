@@ -80,6 +80,10 @@ def main() -> int:
         return 1
     print(f"\n  OK   索引⊆生成頁(索引 {len(idx['d']):,} 行すべてHTMLあり)")
 
+    # 1.7 ホームに大きく出る表紙が、画像を見て通した物か(2026-12-26)。 ★止めない = 出たら中身を見て決める
+    if run("_gen-home-covers.py", "--check", os.path.join(OUT, "index.html")) != 0:
+        print("  WARN ホームに、まだ見ていない(か、外したはずの)表紙が在る")
+
     if a.no_gate:
         print("\n※ --no-gate: 配信HTMLの中身ゲートを飛ばした(理由を作業ログに残すこと)")
         return 0

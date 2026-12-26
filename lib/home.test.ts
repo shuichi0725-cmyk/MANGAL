@@ -4,7 +4,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { fit, okTitle } from "./fit";
 import { dayHref, dayNo, dayTag, dayTitle, dice, isoOf, mod, openDay, seasonOn, shuffled, stripOf, tagOf, weekOf, type NewDay } from "./homeDays";
-import { heroBook, heroDays, realCover, type HeroSource } from "./homeHero";
+import { heroBook, heroDays, lot, realCover, type HeroSource } from "./homeHero";
 import type { MangaListItem } from "./schema";
 import type { ShinkanItem } from "./shinkanDates";
 import { hookOf, tate } from "./tategaki";
@@ -104,6 +104,18 @@ describe("一番上の8冊", () => {
     expect(r.map((x) => x.length)).toEqual(Array(14).fill(8));
     expect(new Set(r.flat().map((b) => b.s)).size).toBe(112);
     expect(new Set(r.flat().map((b) => tagOf(b.k, "2026-12-26")))).toEqual(new Set(["秋アニメの原作", "今日の一冊"]));
+  });
+  it("くじの順は、元の並び順や、1冊の増減に左右されない(先に見て確かめた表紙が、そのまま出る)", () => {
+    const l = Array.from({ length: 300 }, (_, i) => `m${i}`), a = lot(l, "x", (s) => s);
+    expect(a).not.toEqual(l);
+    expect(lot([...l].reverse(), "x", (s) => s)).toEqual(a);
+    expect(lot(l.filter((s) => s !== "m7"), "x", (s) => s)).toEqual(a.filter((s) => s !== "m7"));
+    expect(lot(l, "y", (s) => s)).not.toEqual(a);
+    // かたよらない = 先頭10冊に、300冊のどれもがだいたい同じ回数だけ来る
+    const n = new Map<string, number>();
+    for (let i = 0; i < 1500; i++) for (const s of lot(l, `d${i}`, (x) => x).slice(0, 10)) n.set(s, (n.get(s) ?? 0) + 1);
+    expect(Math.min(...l.map((s) => n.get(s) ?? 0))).toBeGreaterThan(20);
+    expect(Math.max(...n.values())).toBeLessThan(90);
   });
   it("新刊は、その日の前後の発売日だけ", () => {
     heroDays(src, "2026-12-26", 14).forEach((l, i) => {

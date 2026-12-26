@@ -1,14 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { rng } from "@/app/compass/compass";
 import { visibleSectionCount } from "./aiLeagueSchedule";
 import { searchWithTiers, setAltIndex } from "./clientSearch";
 import { adjacentSeasons, currentSeasonKey, seasonLabel, type AnimeSeasonsView } from "./animeSeason";
 import { authorsPages } from "./authors";
 import { jstTodayStr, loadAizoubanStock, loadColorEditions, loadSansedaiStock, loadTokushuDay, loadTokusoubanStock } from "./cornerData";
 import { fit, okTitle } from "./fit";
-import { dayNo, isoOf, seasonOn, shuffled, type Birthday, type Book, type FeatureDay, type HeroBook, type NewBook, type NewDay, type SeasonRow, type Voice } from "./homeDays";
-import { heroDays, realCover, type CoverNg } from "./homeHero";
+import { dayNo, isoOf, seasonOn, type Birthday, type Book, type FeatureDay, type HeroBook, type NewBook, type NewDay, type SeasonRow, type Voice } from "./homeDays";
+import { heroDays, lot, realCover, type CoverNg } from "./homeHero";
 import { hubDefs } from "./hubs";
 import { loadAiReviews, loadAltIndex, loadMangaListIndex, loadMasters } from "./loadData";
 import { groupPicks } from "./monthPicks";
@@ -95,8 +94,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
   const news: NewDay[] = rows.slice(Math.max(0, (from < 0 ? rows.length : from) - 4), to + 2).map(({ date, items }) => {
     const known = items.filter((x) => ix.has(x[0]));
     const g = groupPicks(known.map((x) => ({ slug: x[0], title: x[2], authors: "", number: x[1], cover: x[3] })));
-    // ★先に くじ、後から除く = 1冊除いても、ほかの本は入れ替わらない
-    const b = shuffled(g, rng(`new ${date}`)).filter((x) => show(get(x.slug), x.cover)).slice(0, 8).map((x): NewBook => [x.slug, x.title, realCover(x.cover)!, x.vols ?? "", x.number]);
+    const b = lot(g, `new ${date}`, (x) => x.slug).filter((x) => show(get(x.slug), x.cover)).slice(0, 8).map((x): NewBook => [x.slug, x.title, realCover(x.cover)!, x.vols ?? "", x.number]);
     return { d: date, n: known.length, g: g.length, b };
   });
 
@@ -136,7 +134,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
   // ===== 棚と数 =====
   // ★版の題も見る: カラー版は、ページの題と違う題で売っている事がある
   const three = (l: { s: string; c?: string | null; t?: string | null }[], seed: string): string[] =>
-    shuffled(l, rng(`${seed} ${week}`)).filter((x) => okTitle(x.t) && show(get(x.s), x.c)).slice(0, 3).map((x) => realCover(x.c)!);
+    lot(l, `${seed} ${week}`, (x) => `${x.s} ${x.c}`).filter((x) => okTitle(x.t) && show(get(x.s), x.c)).slice(0, 3).map((x) => realCover(x.c)!);
   const aiz = loadAizoubanStock(), tks = loadTokusoubanStock(), col = Object.entries(loadColorEditions());
   const zen = readData<ZenshuuView>("zenshuu-view.json").collections;
   const genres = loadMasters().genres;
@@ -162,7 +160,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
       const b = l.length ? book(get(l[0].s)) : null;
       return b ? { s: b[0], t: b[1], c: b[2], y: l[0].y } : null;
     }),
-    weekend: [0, 1, 2].map((i) => ({ w: week + i, b: shuffled(short, rng(`weekend ${week + i}`)).filter((m) => book(m)).slice(0, 8).map((m) => [...book(m)!, m.max_edition_volumes!] as [...Book, number]) })),
+    weekend: [0, 1, 2].map((i) => ({ w: week + i, b: lot(short, `weekend ${week + i}`, (m) => m.slug).filter((m) => book(m)).slice(0, 8).map((m) => [...book(m)!, m.max_edition_volumes!] as [...Book, number]) })),
     league: [...seen.sort((a, b) => b.setsu - a.setsu).slice(0, 1), ...soon.sort((a, b) => a.setsu - b.setsu)].map((s) => ({ n: s.setsu, t: s.title, c: realCover(get(s.slug)?.cover) ?? "", ai: s.reviews.length })),
     words: WORDS.map((q) => {
       // 件数 = 検索の頁の合計(題名・作者に当たる作品 + 話の中に在る作品)。 並べる表紙は、話に当たった物から
@@ -184,7 +182,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
       { t: "出版社", n: `${hubDefs("publisher").length}社`, h: "/publisher" },
       { t: "題名", n: "五十音", h: "/titles" },
     ],
-    any: shuffled(list, rng(`any ${base}`)).filter((m) => m.catch && book(m)).slice(0, 60).map((m) => m.slug),
+    any: lot(list, `any ${base}`, (m) => m.slug).filter((m) => m.catch && book(m)).slice(0, 60).map((m) => m.slug),
     total: list.length,
     since: Number(V.order[0].split("-")[0]),
   };

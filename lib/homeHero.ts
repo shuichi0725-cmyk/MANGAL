@@ -1,7 +1,7 @@
 import { rng } from "../app/compass/compass";
 import { slimCover } from "./coverSlim";
 import { fit } from "./fit";
-import { dayNo, isoOf, shuffled, type HeroBook } from "./homeDays";
+import { dayNo, isoOf, type HeroBook } from "./homeDays";
 import { liteOf, vols } from "./lite";
 import { isTextCover } from "./monthPicks";
 import type { MangaListItem } from "./schema";
@@ -37,6 +37,11 @@ const ORDER = [0, 1, 2, 0, 1, 0, 2, 1];
 /** 新刊 = 今日から見て何日の本まで(きのう〜あさって) */
 const NEAR = [-1, 0, 1, 2];
 
+/** 日付などの種で決まる くじの順。 ★1冊ずつ番号を引いて並べる = 元の並び順に左右されず、本が1冊増えても減っても、ほかの本の順は変わらない。
+ *  (出す表紙は、先に画像を見て確かめておく = scripts/_gen-home-covers.py。 混ぜ直す式だと、少しの違いで全部入れ替わり、見ていない表紙が出る) */
+export const lot = <T,>(l: readonly T[], seed: string, key: (x: T) => string): T[] =>
+  l.map((x) => ({ x, n: rng(`${seed} ${key(x)}`)() })).sort((a, b) => a.n - b.n).map((o) => o.x);
+
 export function heroBook(m: MangaListItem | undefined, k: string, vol?: ShinkanItem, ng: CoverNg = {}): HeroBook | null {
   // 要素が1つも付いていない本は、中身が確かめられていない = 大きくは出さない
   if (!m || !fit(m) || !m.themes?.length || m.title.length > 30) return null;
@@ -52,16 +57,14 @@ export function heroDays(src: HeroSource, base: string, days: number): HeroBook[
   const used = new Set<string>();
   return Array.from({ length: days }, (_, i) => {
     const day = isoOf(dayNo(base) + i);
-    const rand = rng(`hero ${day}`);
     const an = src.anime(day);
     const pools: (HeroBook | null)[][] = [
-      an.slugs.map((s) => heroBook(src.get(s), `a${an.name}`, undefined, src.ng)),
-      NEAR.flatMap((n) => {
-        const d = isoOf(dayNo(day) + n);
-        return src.out(d).map((x) => heroBook(src.get(x[0]), `n${d}`, x, src.ng));
-      }),
-      src.feature(day).map((s) => heroBook(src.get(s), "f", undefined, src.ng)),
-    ].map((p) => shuffled(p, rand));
+      lot(an.slugs, `hero a ${day}`, (s) => s).map((s) => heroBook(src.get(s), `a${an.name}`, undefined, src.ng)),
+      lot(NEAR.map((n) => isoOf(dayNo(day) + n)).flatMap((d) => src.out(d).map((x) => [d, x] as const)), `hero n ${day}`, ([, x]) => `${x[0]} ${x[1]}`).map(([d, x]) =>
+        heroBook(src.get(x[0]), `n${d}`, x, src.ng),
+      ),
+      lot(src.feature(day), `hero f ${day}`, (s) => s).map((s) => heroBook(src.get(s), "f", undefined, src.ng)),
+    ];
     const today: HeroBook[] = [];
     const take = (p: number): HeroBook | null => {
       for (let b = pools[p].pop(); b !== undefined; b = pools[p].pop()) if (b && !used.has(b.s)) return b;
@@ -69,7 +72,7 @@ export function heroDays(src: HeroSource, base: string, days: number): HeroBook[
     };
     let more: string[] | null = null;
     const spare = (): HeroBook | null => {
-      more ??= shuffled(src.rest?.() ?? [], rng(`rest ${day}`));
+      more ??= lot(src.rest?.() ?? [], `rest ${day}`, (s) => s);
       for (let s = more.pop(); s !== undefined; s = more.pop()) {
         const b = used.has(s) ? null : heroBook(src.get(s), "z", undefined, src.ng);
         if (b) return b;
