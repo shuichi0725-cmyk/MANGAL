@@ -4491,6 +4491,16 @@ def build_yml(
             #   2026-12-11 実測167頁)。title_romaji の明示が無ければ直したヨミから作り直す
             if not _eov.get("title_romaji"):
                 o["title_romaji"] = romanize_kana(_strip_pua(_eov["title_kana"])) or o["title_romaji"]
+        if "title_en" in _eov:
+            # ★英語の題(2026-12-26): 種1の併記題は1冊ぶんの題なので、巻番号やシリーズ名が付いた物が在る
+            #   (「Kirby of the Stars 2」「Yumi Tada best 4」)。書いた題に替える / null = 出さない。
+            _alt = {k: v for k, v in (o.get("alternative_titles") or {}).items() if k != "en"}
+            if _eov["title_en"]:
+                _alt["en"] = _eov["title_en"]
+            if _alt:
+                o["alternative_titles"] = _alt
+            else:
+                o.pop("alternative_titles", None)
         if _eov.get("title_romaji"):
             o["title_romaji"] = _eov["title_romaji"]
         # ★subtitle override(2026-09-03 王様の仕立て屋 4部分割): 副題は種3curate/種2代表行由来のため、
