@@ -142,15 +142,6 @@
 .ho-l a { padding: 12px 6px 11px; background: var(--bg); line-height: 1.4; text-align: center; }
 .ho-l b { display: block; font-size: 17px; font-weight: 900; }
 .ho-l small { font-size: 12px; color: var(--mut); }
-/* いつもの本屋に無い棚 */
-.ho-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.ho-b a { position: relative; display: block; height: 118px; padding: 12px 0 0 13px; overflow: hidden; background: #1b1b1b; }
-.ho-b b { display: block; font-size: 16px; font-weight: 900; line-height: 1.35; }
-.ho-b small { position: relative; z-index: 2; font-size: 12px; color: var(--mut); text-shadow: 0 0 4px #000, 0 0 4px #000, 0 0 6px #000; }
-.ho-b .cv { position: absolute; width: 62px; bottom: -22px; }
-.ho-b .cv:nth-child(1) { right: 66px; transform: rotate(-7deg); }
-.ho-b .cv:nth-child(2) { right: 36px; transform: rotate(1deg); }
-.ho-b .cv:nth-child(3) { right: 4px; transform: rotate(8deg); }
 /* 週末で読み切る */
 .ho-k { display: flex; gap: 12px; margin: 12px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 .ho-k::-webkit-scrollbar { display: none; }
@@ -168,7 +159,6 @@
   .ho-e, .ho-q { width: calc(100% - 32px); max-width: 728px; margin-inline: auto; }
   .ho-d + .gr { --c: 8; }
   .ho-a { --c: 6; }
-  .ho-b { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ===== PC ===== */
@@ -209,20 +199,12 @@
   .ho-r .cv:nth-child(4) { display: block; }
   .ho-l a { padding: 18px 6px 17px; }
   .ho-l b { font-size: 19px; }
-  .ho-b { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ho-b a { height: 150px; }
-  .ho-b b { font-size: 18px; }
-  .ho-b small { font-size: 13px; }
-  .ho-b .cv { width: 78px; }
-  .ho-b .cv:nth-child(1) { right: 86px; }
-  .ho-b .cv:nth-child(2) { right: 48px; }
-  .ho-b .cv:nth-child(3) { right: 8px; }
   .ho-w > .ho-b + .ho-s { padding-top: 34px; }
   .ho-k { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-inline: 0; padding: 0; }
   .ho-k a { width: auto; }
   .ho-3 { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 34px; align-items: center; margin-top: 38px; }
   .ho-3 .ho-p { padding: 0; }
-  @media (hover: hover) { .ho-l a:hover, .ho-b a:hover { background: #262626; } .ho-r a:hover b, .ho-k a:hover b { color: var(--lime); } }
+  @media (hover: hover) { .ho-l a:hover { background: #262626; } .ho-r a:hover b, .ho-k a:hover b { color: var(--lime); } }
 }
 /* 幅の狭いPC = 題と一文が並ぶ所が狭いので、表紙・列の間・小さい表紙を詰める */
 @media (min-width: 1024px) and (max-width: 1199px) {

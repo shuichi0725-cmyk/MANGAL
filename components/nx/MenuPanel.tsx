@@ -5,27 +5,15 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NavSvg } from "@/components/NavSvg";
 import { seasonLabel } from "@/lib/animeSeason";
-import { isOpaque } from "@/lib/coverSlim";
 import type { MenuData } from "@/lib/menuData";
 import { loadMenu, nextOut, seasonNow } from "@/lib/menuFetch";
+import MenuRead from "./MenuRead";
+import RareShelf from "./RareShelf";
 import "./menu.css";
 
 /** テスト環境か(本番ビルドでは定数 false)。 羅針盤だけ、ページを丸ごと読み直すリンクで入る = 理由は components/SiteHeader.tsx */
 const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW_FEATURES === "1";
-const CORNERS: [key: string, name: string, href: string][] = [
-  ["tokushu", "日替わり特集", "/tokushu"],
-  ["color", "カラー版", "/color-manga"],
-  ["aizou", "愛蔵版・合本", "/aizouban"],
-  ["tokusou", "特装版・限定版", "/tokusouban"],
-  ["art", "画集", "/art-books"],
-  ["zen", "全集(10種)", "/zenshuu/mizuki"],
-  ["rank", "なんでもランキング", "/rankings"],
-  ["today", "今日の一冊", "/sansedai-archive"],
-  ["league", "AI書評家リーグ", "/column-ai-league"],
-  ["anime", "アニメの原作", "/anime"],
-];
 const INFO: [string, string][] = [["使い方", "/guide"], ["一覧表", "/list"], ["お問い合わせ", "/contact"], ["利用規約", "/terms"], ["プライバシー", "/privacy"]];
-const thumb = (c: string) => (c.startsWith("http") ? c : `https://thumbnail.image.rakuten.co.jp/@0_mall/${c}?_ex=160x160`);
 
 export default function MenuPanel({ close }: { close: (leave?: boolean) => void }) {
   const [d, setD] = useState<MenuData | null>(null);
@@ -115,17 +103,12 @@ export default function MenuPanel({ close }: { close: (leave?: boolean) => void 
             <div className="mn-6">{lists.map(([t, href, s]) => <Link key={t} href={href} replace onClick={leave}><b>{t}</b><small>{s}</small></Link>)}</div>
           </div>
           <div className="mn-b">
-            <h2>読みもの・コーナー</h2>
-            <div className="mn-c">
-              {CORNERS.map(([k, t, href]) => (
-                <Link key={k} href={href} replace onClick={leave}>
-                  <span aria-hidden="true">
-                    {(d?.c[k] ?? []).map((c) => <img key={c} src={thumb(c)} alt="" loading="lazy" className={isOpaque(c) ? undefined : "bg-white"} />)}
-                  </span>
-                  <b>{t}</b>
-                </Link>
-              ))}
-            </div>
+            <h2>読みもの</h2>
+            <MenuRead d={d} leave={leave} />
+          </div>
+          <div className="mn-k">
+            <h2>いつもの本屋に無い棚</h2>
+            <RareShelf s={d?.k} leave={leave} />
           </div>
           <div>
             <h2>読む道具</h2>

@@ -9,14 +9,14 @@ import { fit, okTitle } from "./fit";
 import { dayNo, isoOf, seasonOn, type Birthday, type Book, type FeatureDay, type HeroBook, type NewBook, type NewDay, type SeasonRow, type Voice } from "./homeDays";
 import { heroDays, lot, realCover, type CoverNg } from "./homeHero";
 import { hubDefs } from "./hubs";
-import { loadAiReviews, loadAltIndex, loadMangaListIndex, loadMasters } from "./loadData";
+import { loadAiReviews, loadAltIndex, loadArtBooks, loadMangaListIndex, loadMasters } from "./loadData";
 import { groupPicks } from "./monthPicks";
+import type { ShelfPics } from "./rareShelf";
 import { PERSONA_JOB, personaName, picksForDay } from "./sansedai";
 import type { MangaListItem } from "./schema";
 import { itemsInRange, listShinkanMonths } from "./shinkanData";
 import type { ShinkanItem } from "./shinkanDates";
 import { byStory, storySearch } from "./storySearch";
-import type { ZenshuuView } from "./zenshuu";
 
 /** ホームに入れる物を、作る日から14日ぶん用意する(server 専用)。 画面 = components/home/*。
  *  ★表紙が大きく出る所と、並びの先頭は fit(お色気・重い本を出さない)だけ。 どれを出すかは くじ(人気では選ばない)。 */
@@ -43,7 +43,7 @@ export type HomeData = {
   /** AI書評 = 節の番号の小さい順 */
   league: { n: number; t: string; c: string; ai: number }[];
   words: { q: string; n: number; b: Book[] }[];
-  shelves: { t: string; n: string; h: string; c: string[] }[];
+  shelf: ShelfPics;
   doors: { t: string; n: string; h: string }[];
   any: string[];
   total: number;
@@ -133,10 +133,13 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
 
   // ===== 棚と数 =====
   // ★版の題も見る: カラー版は、ページの題と違う題で売っている事がある
-  const three = (l: { s: string; c?: string | null; t?: string | null }[], seed: string): string[] =>
-    lot(l, `${seed} ${week}`, (x) => `${x.s} ${x.c}`).filter((x) => okTitle(x.t) && show(get(x.s), x.c)).slice(0, 3).map((x) => realCover(x.c)!);
-  const aiz = loadAizoubanStock(), tks = loadTokusoubanStock(), col = Object.entries(loadColorEditions());
-  const zen = readData<ZenshuuView>("zenshuu-view.json").collections;
+  const one = (l: { s: string; c?: string | null; t?: string | null }[], seed: string): [cover: string, n: number] => {
+    const x = lot(l, `${seed} ${week}`, (o) => `${o.s} ${o.c}`).find((o) => okTitle(o.t) && show(get(o.s), o.c));
+    return [x ? realCover(x.c)! : "", l.length];
+  };
+  // 画集は、描いた人のいちばん長い漫画で「出してよい絵か」を見る(画集そのものは作品の一覧に無い)
+  const byArtist = new Map<string, MangaListItem>();
+  for (const m of list) for (const { name } of m.authors ?? []) if ((m.max_edition_volumes ?? 0) > (byArtist.get(name)?.max_edition_volumes ?? 0)) byArtist.set(name, m);
   const genres = loadMasters().genres;
   setAltIndex(loadAltIndex());
   const years = hubDefs("year").map((d) => Number(d.key)).filter((y) => y > 0);
@@ -168,12 +171,12 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
       const n = new Set([...searchWithTiers(q, list).keys(), ...hit.keys()]).size;
       return { q, n, b: books(byStory(hit, list.filter((m) => hit.has(m.slug))).map((m) => m.slug), 4) };
     }).filter((w) => w.n > 0),
-    shelves: [
-      { t: "愛蔵版・合本", n: `${aiz.length.toLocaleString()}点`, h: "/aizouban", c: three(aiz.map((x) => ({ s: x.s, c: x.c })), "aizou") },
-      { t: "特装版・限定版", n: `${tks.length.toLocaleString()}点`, h: "/tokusouban", c: three(tks.map((x) => ({ s: x.s, c: x.c })), "tokusou") },
-      { t: "カラー版", n: `${col.length.toLocaleString()}点`, h: "/color-manga", c: three(col.map(([s, e]) => ({ s, c: e.c, t: e.t })), "color") },
-      { t: "作家の全集", n: `${zen.length}種`, h: `/zenshuu/${zen[0]?.key}`, c: zen.flatMap((z) => realCover(z.covers.find((c) => realCover(c))) ?? []).slice(0, 3) },
-    ],
+    shelf: {
+      color: one(Object.entries(loadColorEditions()).map(([s, e]) => ({ s, c: e.c, t: e.t })), "color"),
+      art: one(loadArtBooks().map((x) => ({ s: byArtist.get(x.artist)?.slug ?? "", c: x.volumes.find((v) => v.cover_url)?.cover_url, t: x.title })), "art"),
+      aizou: one(loadAizoubanStock().map((x) => ({ s: x.s, c: x.c })), "aizou"),
+      tokusou: one(loadTokusoubanStock().map((x) => ({ s: x.s, c: x.c })), "tokusou"),
+    },
     doors: [
       { t: "著者", n: `${authorsPages().gyo.reduce((s, g) => s + g.count, 0).toLocaleString()}人`, h: "/authors" },
       { t: "雑誌", n: `${hubDefs("magazine").length}誌`, h: "/magazine" },

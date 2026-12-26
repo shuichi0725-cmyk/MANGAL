@@ -1,10 +1,10 @@
 import { seasonReached } from "./animeSeason";
 import type { MenuData } from "./menuData";
 
-/** 数の小さなファイル(/data/nx/menu.v1.json)を1回だけ読む。 使う所 = ≡メニューとフッター(どちらも全頁に在る = 数をHTMLに焼かない)。 */
+/** 数の小さなファイル(/data/nx/menu.v2.json)を1回だけ読む。 使う所 = ≡メニューとフッター(どちらも全頁に在る = 数をHTMLに焼かない)。 */
 let got: Promise<MenuData> | null = null;
 export function loadMenu(): Promise<MenuData> {
-  return (got ??= fetch("/data/nx/menu.v1.json")
+  return (got ??= fetch("/data/nx/menu.v2.json")
     .then((r) => (r.ok ? (r.json() as Promise<MenuData>) : Promise.reject(new Error(String(r.status)))))
     .catch((e) => {
       got = null; // 次の機会にもう一度

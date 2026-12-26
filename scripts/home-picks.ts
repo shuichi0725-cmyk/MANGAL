@@ -17,6 +17,6 @@ const small = D.flatMap((d) => [
   ...d.birthday.flatMap((x) => (x ? [x.c] : [])),
   ...d.weekend.flatMap((x) => x.b.map((b) => b[2])),
   ...d.words.flatMap((x) => x.b.map((b) => b[2])),
-  ...d.shelves.flatMap((x) => x.c),
+  ...Object.values(d.shelf).flatMap(([c]) => (c ? [c] : [])),
 ]);
 fs.writeFileSync(out, JSON.stringify({ base: D[0].base, days: D.map((d) => d.hero.map((l) => l.length)), big: [...new Set(big)], small: [...new Set(small)] }));

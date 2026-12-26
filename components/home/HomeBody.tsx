@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import HomeEntry from "@/app/compass/HomeEntry";
 import type { EntryBook } from "@/app/compass/homePicks";
 import { Cv } from "@/components/nx/parts";
+import RareShelf from "@/components/nx/RareShelf";
 import SaleBanner from "@/components/SaleBanner";
 import { visibleSectionCount } from "@/lib/aiLeagueSchedule";
 import { isoOf, mdOf, mod, weekOf, type Voice } from "@/lib/homeDays";
@@ -102,15 +103,7 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
       </div>
 
       <Chapter t="めぐる" s="いつもの本屋に無い棚" />
-      <div className="ho-s ho-b">
-        {d.shelves.map((x) => (
-          <Link key={x.h} href={x.h}>
-            <b>{x.t}</b>
-            <small>{x.n}</small>
-            <span>{x.c.map((c) => <Cv key={c} c={c} t={x.t} />)}</span>
-          </Link>
-        ))}
-      </div>
+      <div className="ho-s ho-b"><RareShelf s={d.shelf} /></div>
       <section className="ho-s">
         <h3>週末で読み切る<small>3〜5巻で完結・週がわり</small></h3>
         <div className="ho-k">

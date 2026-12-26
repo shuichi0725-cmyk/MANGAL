@@ -172,7 +172,7 @@ export default function GuidePage() {
           <details id="corner">
             <summary>特集や、カラー版・愛蔵版から選びたい</summary>
             <div className="ans one">
-              <p>右上の「メニュー」に、読みものとコーナーが、表紙つきでならんでいます。</p>
+              <p>右上の「メニュー」に、今日の読みものと、いつもの本屋に無い棚がならんでいます。</p>
               <p className="ln">{CORNERS.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</p>
             </div>
           </details>

@@ -90,7 +90,7 @@ def check(html):
     rsc = "".join(json.loads(x)[1] for x in re.findall(r"self\.__next_f\.push\((\[1,.*?\])\)</script>", t, re.S))
     d = json.JSONDecoder().raw_decode(rsc, rsc.index('{"base":"'))[0]
     rows = d["news"] + d["anime"] + [x for x in d["feature"] if x] + d["weekend"] + d["words"]
-    small = [b[2] for r in rows for b in r["b"]] + [x["c"] for x in d["birthday"] if x] + [c for x in d["shelves"] for c in x["c"]]
+    small = [b[2] for r in rows for b in r["b"]] + [x["c"] for x in d["birthday"] if x] + [x[0] for x in d["shelf"].values() if x[0]]
     seen = {json.loads(ln)["c"] for ln in open(CACHE, encoding="utf-8")}
     ng = json.load(open(OUT, encoding="utf-8"))
     bad = [c for c in big + small if ng.get(c, "s") != "s"] + [c for c in big if ng.get(c) == "s"]
