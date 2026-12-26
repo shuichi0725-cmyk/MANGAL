@@ -96,6 +96,9 @@ def main():
     if os.path.exists(hp):
         for ln in io.open(hp, encoding="utf-8").readlines()[1:]:
             holds.add(ln.split("\t")[0])
+    # アニメや小説が先と確かめた頁(false_always)は、AniList に関係が在っても印を立てない=作業表にも出さない
+    ovp = os.path.join(ROOT, "data", "seeds", "anime-adapted-overrides.yml")
+    never = {str(x) for x in (yaml.load(open(ovp, encoding="utf-8"), Loader=L) or {}).get("false_always") or []}
     todo, rev = [], []
     for aid_s, slug in a2s.items():
         anime = aid_anime.get(int(aid_s))
@@ -106,7 +109,7 @@ def main():
             continue
         d = yaml.load(open(p, encoding="utf-8"), Loader=L) or {}
         cur = bool(d.get("anime_adapted"))
-        if anime and not cur:
+        if anime and not cur and slug not in never:
             todo.append(slug)
         elif cur and not anime and slug not in holds:
             rev.append(slug)

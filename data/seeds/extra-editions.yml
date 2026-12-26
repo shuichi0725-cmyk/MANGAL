@@ -4195,3 +4195,47 @@ extra:
       number: 16
       release_date: '2020-01-08'
     note: '2026-12-26: 楽天の題と発売日で確認。宙出版の1〜16巻の出し直し。13〜16巻だけが通常版の所に入っていた'
+  '07-ghost':
+  - imprint: 'IDコミックス ZERO-SUMコミックス'
+    label: '文庫版'
+    publisher: 一迅社
+    type: bunkobon
+    volumes:
+    - isbn13: '9784758031011'
+      number: 1
+      release_date: '2015-07'
+    - isbn13: '9784758031103'
+      number: 2
+      release_date: '2015-08-25'
+    - isbn13: '9784758031196'
+      number: 3
+      release_date: '2015-09-25'
+    - isbn13: '9784758031288'
+      number: 4
+      release_date: '2015-10-24'
+    - isbn13: '9784758031387'
+      number: 5
+      release_date: '2015-11-25'
+    - isbn13: '9784758031455'
+      number: 6
+      release_date: '2015-12'
+    - isbn13: '9784758031592'
+      number: 7
+      release_date: '2016-01'
+    - isbn13: '9784758031660'
+      number: 8
+      release_date: '2016-02'
+    - isbn13: '9784758031769'
+      number: 9
+      release_date: '2016-03-25'
+    note: '2026-12-26: 楽天の題(文庫版07-GHOST)と発売日で確認。全9巻'
+  'takayukashiki-shoujo':
+  - imprint: 'YKコミックス'
+    label: '完全版'
+    publisher: 少年画報社
+    type: kanzenban
+    volumes:
+    - isbn13: '9784785961985'
+      number: 1
+      release_date: '2018-04'
+    note: '2026-12-26: 塩崎雄二は滝川いづみの別名義。ja.wikipedia「全3巻 → 完全版全1巻」・楽天「高床式少女 完全版」'

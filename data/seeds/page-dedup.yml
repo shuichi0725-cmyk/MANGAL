@@ -74,23 +74,11 @@ dedup:
   title: 相棒
   isbns: 12
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-29)
-- drop: aishiteru-orihara-2005
-  canonical: aishiteru-morita-1997
-  title: 愛してる
-  isbns: 9
 - drop: ajia-he-no-michi
   canonical: senri-no-michi-mo
   title: 千里の道も
   isbns: 55
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: akage-no-an-2013
-  canonical: akage-no-an-matsuzaki
-  title: 赤毛のアン
-  isbns: 2
-- drop: akage-no-an-igarashi-1997
-  canonical: akage-no-an-matsuzaki
-  title: 赤毛のアン
-  isbns: 2
 - drop: akai-kami-no-shounen
   canonical: akaikaminoshounen
   title: 赤い髪の少年
@@ -240,14 +228,6 @@ dedup:
   canonical: b-t-x
   title: ビート・エックス
   isbns: 1
-- drop: babel-shigematsu-2012
-  canonical: babel
-  title: BABEL
-  isbns: 10
-- drop: bakkure-kuga-1990
-  canonical: bakkure
-  title: ばっくれ
-  isbns: 5
 - drop: bakugyaru-wao2026
   canonical: bakugyaru
   title: バクギャル
@@ -375,10 +355,6 @@ dedup:
   canonical: bouya-to-akuma
   title: ぼうやとあくま
   isbns: 1
-- drop: boy-yamashita-1984
-  canonical: boy
-  title: BOY
-  isbns: 53
 - drop: boyoyon-hani-tarou-desu
   canonical: hanitarou-desu
   title: ハニ太郎です。
@@ -413,18 +389,10 @@ dedup:
   title: 嘆きのトリスタン
   isbns: 2
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: chance-kitagawa-1993
-  canonical: chance-1996
-  title: チャンス!
-  isbns: 2
 - drop: change-h-pink
   canonical: change-h
   title: チェンジH
   isbns: 1
-- drop: change-sato-2015
-  canonical: change-kitamura-2005
-  title: ちぇんじ!
-  isbns: 6
 - drop: check
   canonical: happy-no-recipe
   title: HAPPYのRECIPE
@@ -623,10 +591,6 @@ dedup:
   canonical: denka-chotto-hitokoto-yoroshiidesuka
   title: 殿下、ちょっと一言よろしいですか?
   isbns: 1
-- drop: densetsu-kyoshin-ideon
-  canonical: densetsu-kyojin-ideon
-  title: 伝説巨神イデオン
-  isbns: 4
 - drop: devilman
   canonical: devilman-2000
   title: デビルマン
@@ -684,10 +648,6 @@ dedup:
   canonical: dragon-4-esuto-7-4koma-manga-gekijou
   title: ドラゴンクエストⅦ 4コママンガ劇場
   isbns: 6
-- drop: doubt-2002
-  canonical: doubt-amano-2012
-  title: Doubt!
-  isbns: 2
 - drop: doubutsu-no-mori
   canonical: doubutsu-no-mori-hohinda-mura-dayori
   title: どうぶつの森 ホヒンダ村だより
@@ -782,14 +742,6 @@ dedup:
   canonical: eiyuu-kyoushitsu
   title: 英雄教室
   isbns: 22
-- drop: elisabeth-mizuno-1996
-  canonical: elisabeth
-  title: エリザベート
-  isbns: 2
-- drop: engage-2005
-  canonical: engage-1994
-  title: Engage
-  isbns: 2
 - drop: enueichikee-sono-toki-rekishi-ga-ugoita
   canonical: nhk-sono-toki-rekishi-ga-ugoita
   title: NHKその時歴史が動いた
@@ -845,10 +797,6 @@ dedup:
   canonical: fate-strange-fake
   title: Fate/strange Fake
   isbns: 1
-- drop: ff-1995
-  canonical: ff
-  title: ff
-  isbns: 1
 - drop: final-fantasy-lost-stranger-2021
   canonical: final-fantasy-lost-stranger
   title: ファイナルファンタジーロスト・ストレンジャー
@@ -903,18 +851,6 @@ dedup:
   title: それでいい。
   isbns: 1
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: game-1992
-  canonical: game
-  title: Game
-  isbns: 1
-- drop: game-2014
-  canonical: game-1992
-  title: Game
-  isbns: 1
-- drop: game-ima-2006
-  canonical: game-1992
-  title: Game
-  isbns: 1
 - drop: game-o-shite-iru-to-omottara-itsunomanika-isekai-ni-ita-son2026
   canonical: game-o-shite-iru-to-omottara-itsunomanika-isekai-ni-ita
   title: ゲームをしていると思ったらいつの間にか異世界にいた
@@ -970,10 +906,6 @@ dedup:
   canonical: ginga-teikoku-kouboushi
   title: 銀河帝国興亡史
   isbns: 4
-- drop: girl-2001
-  canonical: girl-1992
-  title: Girl
-  isbns: 1
 - drop: goblin-slayer-ikeno-2018
   canonical: goblin-slayer
   title: ゴブリンスレイヤー
@@ -1044,10 +976,6 @@ dedup:
   canonical: hachinan-tte-sore-wa-nai-deshou-2024
   title: 八男って、それはないでしょう!
   isbns: 16
-- drop: hai-ni-naru-made
-  canonical: hai-ni-narumade
-  title: 灰になるまで
-  isbns: 2
 - drop: haikaburi-oji-san-to-nekoouji-yamori2026
   canonical: haikaburi-oji-san-to-nekoouji
   title: 灰かぶりおじさんと猫王子
@@ -1060,10 +988,6 @@ dedup:
   canonical: hajimeteno
   title: はじめての
   isbns: 3
-- drop: hakkenden-1995
-  canonical: hakkenden
-  title: 八犬伝
-  isbns: 15
 - drop: hakuouki
   canonical: hakuouki-2010
   title: 薄桜鬼
@@ -1114,22 +1038,6 @@ dedup:
   canonical: hazukashisou-na-kao-de-oppai-misete-moraitai
   title: 恥ずかしそうな顔でおっぱい見せてもらいたい
   isbns: 9
-- drop: hearts-1996
-  canonical: hearts
-  title: Hearts
-  isbns: 3
-- drop: heat-makoto-2005
-  canonical: heat
-  title: HEAT
-  isbns: 17
-- drop: heaven-2000-2
-  canonical: heaven-2001
-  title: HEAVEN
-  isbns: 2
-- drop: heaven-2007
-  canonical: heaven-2000-2
-  title: Heaven
-  isbns: 2
 - drop: heaven-takamure-1993
   canonical: heaven-2000-2
   title: Heaven
@@ -1191,10 +1099,6 @@ dedup:
   title: おひさま笑顔
   isbns: 1
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: himawari-hayashi-1994
-  canonical: himawari-ueno-2005
-  title: ひまわり
-  isbns: 3
 - drop: himitsu-o-aishita-hoteruou-togashi2026
   canonical: himitsu-o-aishita-hoteruou
   title: 秘密を愛したホテル王
@@ -1277,26 +1181,10 @@ dedup:
   canonical: hoshi-karu-kemono-no-koukyuu
   title: 星狩る獣の後宮
   isbns: 1
-- drop: hoshi-ni-negai-o-himawari-2004
-  canonical: hoshi-ni-negai-o-2001
-  title: 星に願いを
-  isbns: 1
-- drop: hoshi-no-kirby-1996
-  canonical: hoshi-no-kirby-manpukupupupufantajii
-  title: 星のカービィ
-  isbns: 12
 - drop: hoshizukiyo-kougyou-koukou-runa-doukoukai-mikosawa2026
   canonical: hoshizukiyo-kougyou-koukou-runa-doukoukai
   title: 星月夜工業高校ルナ同好会
   isbns: 1
-- drop: hot-milk-komura-2009
-  canonical: hot-milk
-  title: HOT MILK
-  isbns: 2
-- drop: houou-no-tsubasa-1992
-  canonical: houou-no-tsubasa
-  title: 鳳凰の翼
-  isbns: 2
 - drop: hunter-hunter-togashi2018
   canonical: hunter-hunter
   title: ハンター×ハンター
@@ -1340,10 +1228,6 @@ dedup:
   title: インハンド
   isbns: 7
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: in-the-room-2014
-  canonical: in-the-room
-  title: In the room
-  isbns: 1
 - drop: inagawa-kaidan-2
   canonical: inagawa-kaidan
   title: 稲川怪談
@@ -1452,10 +1336,6 @@ dedup:
   canonical: jiraishin-diablo-2011
   title: 地雷震ディアブロ
   isbns: 2
-- drop: joker-honda-2025
-  canonical: joker-1998
-  title: Joker
-  isbns: 2
 - drop: joshikousei
   canonical: joshi-kousei-girls-hai
   title: 女子高生Girls-High
@@ -1465,10 +1345,6 @@ dedup:
   canonical: josou-shite-mendokusai-koto-ni-natteru-nekura-to-yankee-no-ryou-kataomoi
   title: 女装してめんどくさい事になってるネクラとヤンキーの両片想い
   isbns: 15
-- drop: joy-etsuko-2018
-  canonical: joy
-  title: Joy
-  isbns: 2
 - drop: jumbo-max-takahashi-2025
   canonical: jumbo-max
   title: JUMBO MAX
@@ -1555,10 +1431,6 @@ dedup:
   title: 艦隊これくしょん-艦これ-コミックアラカルト 舞鶴鎮守府編
   isbns: 19
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: karada-no-himitsu-2005
-  canonical: karada-no-himitsu
-  title: からだのひみつ
-  isbns: 1
 - drop: karakai-jouzu-no-takagi-san
   canonical: karakaijouzu-no-takagi-san
   title: からかい上手の高木さん
@@ -1834,10 +1706,6 @@ dedup:
   title: ほんと野獣
   isbns: 20
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: love-1995
-  canonical: love
-  title: LOVE
-  isbns: 1
 - drop: love-live-superstar-liella-kila-2-life-comic
   canonical: love-live-superstar-liella-kirakira-life-comic
   title: ラブライブ!スーパースター!!liella! kila² life comic
@@ -1846,14 +1714,6 @@ dedup:
   canonical: love-1995
   title: Love
   isbns: 1
-- drop: love-song-nishi-1993
-  canonical: love-song
-  title: Love song
-  isbns: 1
-- drop: lucky-strike-1995
-  canonical: lucky-strike
-  title: LUCKY STRIKE
-  isbns: 2
 - drop: lv999-no-murabito-iwamoto-2024
   canonical: lv999-no-murabito
   title: LV999の村人
@@ -2525,10 +2385,6 @@ dedup:
   title: マンガギリシア神話
   isbns: 8
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: oishii-kankei-iwadate-1986
-  canonical: oishii-kankei
-  title: おいしい関係
-  isbns: 26
 - drop: okashina-okashina-okashina-ano-ko-sarutobi-etsu-chan
   canonical: sarutobi-ecchan
   title: さるとびエッちゃん
@@ -2563,10 +2419,6 @@ dedup:
   canonical: omoide-poroporo
   title: おもひでぽろぽろ
   isbns: 5
-- drop: one-1989
-  canonical: one
-  title: One
-  isbns: 11
 - drop: onegai-maruchi-kun
   canonical: kidou-hazure-no-meiwakusei
   title: 軌道はずれの迷惑星
@@ -2702,10 +2554,6 @@ dedup:
   canonical: q-e-d
   title: Q.E.D.証明終了
   isbns: 1
-- drop: raijin-raidiin
-  canonical: ikazuchi
-  title: 雷神
-  isbns: 11
 - drop: ranpushieedo
   canonical: satanikku-buranchi
   title: サタニックブランチ
@@ -2736,10 +2584,6 @@ dedup:
   title: PLUTO
   isbns: 1
   note: PLUTO豪華版(5)単独の断片頁。豪華版=特装は主枠に出さない方針でretire year-suffix Wave5 2026-07-10
-- drop: reverse-uchiyama-1983
-  canonical: reverse
-  title: リバース
-  isbns: 3
 - drop: rewrite-side-b
   canonical: rewrite-side-r
   title: 'Rewrite: SIDE-R'
@@ -2781,10 +2625,6 @@ dedup:
   canonical: rinjin-san-wa-okubyoumono
   title: 隣人さんは臆病者
   isbns: 1
-- drop: rinne-no-raguranjie
-  canonical: rinne-no-lagrange
-  title: 輪廻のラグランジェ
-  isbns: 4
 - drop: rival-araibaru-nagata2026
   canonical: rival-araibaru
   title: ライバルアライバル
@@ -2817,10 +2657,6 @@ dedup:
 - drop: rush-1991
   canonical: rush-1992
   title: RUSH!
-  isbns: 1
-- drop: rush-2012
-  canonical: rush-1991
-  title: Rush!
   isbns: 1
 - drop: ryojou-mystery-file-2023
   canonical: ryojou-mystery-file
@@ -2902,10 +2738,6 @@ dedup:
   canonical: scrapped-princess
   title: スクラップド・プリンセス
   isbns: 3
-- drop: seed-2009
-  canonical: seed
-  title: Seed
-  isbns: 10
 - drop: seijo-ni-naru-node-nidome-no-jinsei-wa-katte-ni-sasete-moraimasu-kogomori-2024
   canonical: seijo-ni-naru-node-nidome-no-jinsei-wa-katte-ni-sasete-moraimasu
   title: 聖女になるので二度目の人生は勝手にさせてもらいます
@@ -3077,14 +2909,6 @@ dedup:
   canonical: shin-rabutsuna
   title: 新ラブツナ
   isbns: 1
-- drop: shinkyoku-soukai-porifonika-2009
-  canonical: shinkyoku-soukai-porifonika
-  title: 神曲奏界ポリフォニカ
-  isbns: 9
-- drop: shinkyoku-soukai-porifonika-takadono-2009
-  canonical: shinkyoku-soukai-porifonika
-  title: 神曲奏界ポリフォニカ
-  isbns: 9
 - drop: shinokuchizuke
   canonical: shi-no-seppun
   title: 死の接吻
@@ -3211,10 +3035,6 @@ dedup:
   title: スパイラル
   isbns: 15
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: spotlight-narumi-2009
-  canonical: spotlight-miura-2021
-  title: スポットライト
-  isbns: 3
 - drop: star-wars
   canonical: star-wars-1997
   title: STAR WARS
@@ -3223,10 +3043,6 @@ dedup:
   canonical: strawberry-chan-no-kareina-seikatsu
   title: ストロベリーちゃんの華麗な生活
   isbns: 1
-- drop: sugao-no-mama-de
-  canonical: sugao-no-mamade-1985
-  title: 素顔のままで
-  isbns: 2
 - drop: sugata-sanshirou-kawashima-1984
   canonical: sugata-sanshirou
   title: 姿三四郎
@@ -3426,14 +3242,6 @@ dedup:
   title: 東京トイボクシーズ
   isbns: 5
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: tomorrow-orihara-1999
-  canonical: tomorrow
-  title: TOMORROW
-  isbns: 2
-- drop: tomorrow-umetaro-2004
-  canonical: tomorrow
-  title: TOMORROW
-  isbns: 1
 - drop: tomoshibi-hosokawa2026
   canonical: tomoshibi
   title: 友死日
@@ -3461,10 +3269,6 @@ dedup:
   title: 闘獣士 ベスティアリウス
   isbns: 7
   note: ISBNダブリ一括dedup(集合完全一致+同題)(2026-07-07)
-- drop: trash-2004
-  canonical: trash-2010
-  title: TRASH
-  isbns: 1
 - drop: trinity-seven
   canonical: trinity-7-shichinin-no-masho-tsukai
   title: トリニティセブン 7人の魔書使い
@@ -3651,10 +3455,6 @@ dedup:
   canonical: yakushiji-ryouko-no-kaiki-file-kiri-no-houmonsha
   title: 薬師寺涼子の怪奇事件簿 霧の訪問者
   isbns: 11
-- drop: yamato-takeru-yamagishi-1988
-  canonical: yamato-takeru
-  title: ヤマトタケル
-  isbns: 2
 - drop: yamato-yo-towa-ni
   canonical: yamato-yo-eien-ni
   title: ヤマトよ永遠に

@@ -4805,6 +4805,9 @@ def main():
     except FileNotFoundError:
         _animeov = {}
     anime_override_false = set(str(s) for s in (_animeov.get("false_slugs") or []))
+    # ★2026-12-26 false_always: AniList の関係には向きが無い(漫画→アニメ も アニメ→漫画 も ADAPTATION)ので、
+    #   アニメや小説が先の漫画は、false_slugs に書いても下の enrich union で印が戻る。ここに書いた頁は戻さない。
+    anime_false_always = set(str(s) for s in (_animeov.get("false_always") or []))
     anime_override_pages = 0
     # ★アニメ化フラグ×季節データ(2026-12-12 ④裁定): アニメ化コーナー(anime-season-links.jsonl =
     #   AniList季節+アニメイトタイムズ+裁定accept)に結線済みの頁は旗も立てる(コーナーに居るのに頁に
@@ -5089,7 +5092,7 @@ def main():
                     new_yml["score"] = en["score"]
                 # ★アニメ化フラグunion(2026-08-11): 種3は初回fill以降更新されない凍結値のため、
                 #   dump relations 由来(ADAPTATION×ANIME)を OR で重ねる。false化はしない(報告のみ)。
-                if en.get("anime") and not new_yml.get("anime_adapted"):
+                if en.get("anime") and not new_yml.get("anime_adapted") and not _sin(anime_false_always, slug):
                     new_yml["anime_adapted"] = True
                 enrich_pages += 1
                 # ★種a和訳 synopsis を anilist_id 経由で join(無ければ空のまま)

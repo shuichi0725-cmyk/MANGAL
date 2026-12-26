@@ -1490,3 +1490,10 @@ overrides:
   - {key: "name:富野由悠季|name:機動新世紀ガンダムX", action: relink, to_id: 50221}
   - {key: "qid:Q1049526|name:機動戦士ガンダム", action: relink, to_id: 39977}
   - {key: "name:富野由悠季|name:∀ガンダム", action: relink, to_id: 146167}  # 2026-12-24 ときた洸一版(34186=曽我篤士版は別頁へ)
+  # 2026-12-26 同じ題の別作者の作品を自分のページにした時の付け替え(今までの結び先は別の作者の作品だった)
+  - {key: "name:菅正太郎|name:輪廻のラグランジェ", action: relink, to_id: 65849}
+  - {key: "qid:Q10938181|name:神曲奏界ポリフォニカ", action: relink, to_id: 50717}
+  - {key: "qid:Q11672794|name:赤毛のアン", action: drop}
+  - {key: "qid:Q11278817|name:ちぇんじ!", action: drop}
+  - {key: "qid:Q11454794|name:Heat", action: relink, to_id: 35309}
+  - {key: "qid:Q11539842|name:TOMORROW", action: drop}

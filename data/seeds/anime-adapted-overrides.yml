@@ -1489,3 +1489,21 @@ false_slugs:
   - gekijoubanpokettomonsutaa-daiyamondopaaru-supesharukomikku  # アニメ映画・テレビアニメの漫画版(アニメが先)
   - gekijouban-pocket-monster-diamond-pearl-special-comic  # アニメ映画・テレビアニメの漫画版(アニメが先)
   - gekijouban-pocket-monster-diamond-pearl-special-comic-2  # アニメ映画・テレビアニメの漫画版(アニメが先)
+  # 2026-12-26 同じ題の別作者の作品を載せた時: この漫画を元にアニメになった物ではない
+  - akage-no-an-igarashi-1997  # アニメ『赤毛のアン』はモンゴメリの小説が元
+  - rinne-no-raguranjie  # アニメが先(前日譚の漫画)
+  - shinkyoku-soukai-porifonika-2009  # アニメは小説が元
+  - shinkyoku-soukai-porifonika-takadono-2009  # アニメは小説が元
+  - densetsu-kyoshin-ideon  # アニメが先(アニメの漫画版)
+# ★false_always(2026-12-26): AniList にアニメとの関係が在っても印を付けない頁。
+#   AniList の関係は向きが無い(漫画→アニメ も アニメ→漫画 も ADAPTATION)ので、アニメや小説が先の漫画は
+#   false_slugs だけでは印が戻る。載せる基準=アニメが先(または原作小説のアニメ)と確かめた物だけ。
+#   アニメ化コーナーの結び付き(anime-season-links.jsonl)が在る頁は、そちらで印が付く。
+false_always:
+  - akage-no-an-igarashi-1997  # アニメ『赤毛のアン』はモンゴメリの小説が元
+  - gekijouban-sword-art-online-ordinal-scale  # アニメ映画の漫画版(アニメが先)
+  - eiga-futari-wa-precure-max-heart  # アニメ映画の漫画版(アニメが先)
+  - eiga-youkai-watch-shadow-side-oniou-no-fukkatsu  # アニメ映画の漫画版(アニメが先)
+  - gekijouban-major-yuujou-no-ikkyuu  # アニメ映画の漫画版(アニメが先)
+  - gekijouban-wake-up-girls-shichinin-no-idol  # アニメ映画の漫画版(アニメが先)
+  - gekijouban-pocket-monster-kimi-ni-kimeta-remix  # アニメ映画の漫画版(アニメが先)

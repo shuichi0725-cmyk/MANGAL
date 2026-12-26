@@ -235,6 +235,12 @@ python scripts/_weekly-record.py      # finalize の後に1回。ログを .cach
 
 ### 7. 報告
 工程表(ビルド頁数/PUT数/疎通結果)で完了報告。異常は隠さずそのまま。
+- ★**報告の最後に「すべてパージ」の一言を必ず添える**(2026-12-26 ユーザ裁定「自分でできる」= 鍵[API トークン]は作らない):
+  「Cloudflare の管理画面で mangal-db.com →『キャッシュ(Caching)』→『構成(Configuration)』→『すべてパージ(Purge Everything)』を押すと、
+  どこから見てもすぐ新しい版になります(押さなくても最長24時間で入れ替わる)」。
+  理由 = finalize の purge(配信プログラムの `cache.delete`)は、要求が届いた1か所の控えしか消せない。「すべてパージ」は
+  Cache API で置いた控えも全部の場所で消える(公式: https://developers.cloudflare.com/workers/reference/how-the-cache-works/ )。
+  ★端末(ブラウザ)のキャッシュを消しても直らない(配信側の控えなので)。押すのは finalize が全部通った**後**(前に押すと古い物がまた控えに入る)。
 - ★対象読者(2026-12-15 ユーザ裁定「①②お願い」で**自動化**): step1 の `demographic-worklist` が `--seed-a --auto` で
   確かさA(裏付けのある根拠だけで決まり食い違いなし)を seed realign へ自動追記し、`demographic-seed-a-promote` が頁を再生成する(GOは聞かない)。
   報告には「対象読者 確かさA を自動で直した: N 頁」を1行。★**300頁を超えた週は自動で書かない**(根拠側=連載誌台帳/レーベル表の変化か異常)
