@@ -55,6 +55,7 @@
 - [★統合台帳(holes を残すのは _holes-persist.py)](intake_manifest_ledger_live.md)
 - [★著者データ全源](author_data_map.md)
 ## 本番待ち・宿題
+- [⏳総点検の表=12/27作成・1件も直していない・返事待ち](bulk_check_consult_2026_12_26.md)
 - [⏳4軸監査候補](preproduction_review.md)
 - [⏳Amazonサブスクアフィ](amazon_service_affiliate_plan.md)
 - [⏳表示データ磨き](display_data_polish_tasks.md)
