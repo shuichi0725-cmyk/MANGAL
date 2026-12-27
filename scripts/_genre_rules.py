@@ -160,6 +160,8 @@ IMPRINT_RULES = (
     ("samurai", ("時代劇", "時代コミックス", "乱コミックス"), ()),
 )
 _IMPRINT_EXACT = {"bl": {"bloom"}}
+# ★専門レーベルから出ているが、その種の作品ではない物(題の完全一致)。 八犬伝(あべ美幸)= 和風ファンタジー(2026-12-28)
+_IMPRINT_TITLE_NG = {"bl": {"八犬伝"}}
 
 
 def _norm_imprint(s) -> str:
@@ -168,14 +170,14 @@ def _norm_imprint(s) -> str:
     return re.sub(r"[\s・.．。　]", "", s)
 
 
-def _imprint_hits(imprints):
+def _imprint_hits(imprints, title=""):
     """yield (genre, 根拠レーベル)。"""
     for raw in imprints or ():
         n = _norm_imprint(raw)
         if not n:
             continue
         for g, keys, ngs in IMPRINT_RULES:
-            if any(ng in n for ng in ngs):
+            if any(ng in n for ng in ngs) or title in _IMPRINT_TITLE_NG.get(g, ()):
                 continue
             if n in _IMPRINT_EXACT.get(g, ()) or any(k in n for k in keys):
                 yield g, raw
@@ -219,7 +221,7 @@ def derive(title: str, tags, text: str, imprints=()) -> set:
     out = set()
     for g, _r in _jidai_mahou_hits(title, text):
         out.add(g)
-    for g, _r in _imprint_hits(imprints):
+    for g, _r in _imprint_hits(imprints, title):
         out.add(g)
     t = title or ""
     for pat, g in TITLE_TO_GENRE:
@@ -242,7 +244,7 @@ def derive(title: str, tags, text: str, imprints=()) -> set:
 def _reasons(title, tags, text, imprints=()):
     """--list 用: どの根拠で付いたか(人が目視できる形)。"""
     rs = [r for _g, r in _jidai_mahou_hits(title, text)]
-    rs += [f"{g}<imprint:{lab}" for g, lab in _imprint_hits(imprints)]
+    rs += [f"{g}<imprint:{lab}" for g, lab in _imprint_hits(imprints, title)]
     for pat, g in TITLE_TO_GENRE:
         if pat in (title or ""):
             rs.append(f"{g}<title:{pat}")

@@ -96,6 +96,20 @@ def _imprint_demographic_map():
                          "publishers": dict(d.get("publishers_without_imprint") or {}),
                          "realign": dict(d.get("realign") or {})}
     return _IMPRINT_DEMO
+_ORIG_LABEL: dict = {}   # 巻のISBN → その作品の元の版(頁に並べていない一番古い版)のレーベル
+
+
+def _orig_label(e: dict) -> str | None:
+    """版 e の作品の、元の版のレーベル(頁に並べている版と違う時だけ)。★表示には使わない
+    = 連載誌・ジャンル・対象読者の手がかり専用(2026-12-28)。"""
+    for v in (e.get("volumes") or []):
+        if v.get("isbn13"):
+            x = _ORIG_LABEL.get(_norm_isbn(v["isbn13"]))
+            if x:
+                return x
+    return None
+
+
 def _fill_demographic_from_imprint(d, stem=None):
     """demographic が空(or other)の頁だけ対応表で埋める。 埋めたら True。
     版ごとのレーベルが表で別の値に割れる頁は埋めない(混在=空のまま)。
@@ -109,7 +123,7 @@ def _fill_demographic_from_imprint(d, stem=None):
         return True
     if d.get("demographic") and d.get("demographic") != "other":
         return False
-    imps = [x for x in (_norm_label_for_demo(e.get("imprint")) for e in (d.get("editions") or []) if isinstance(e, dict)) if x]
+    imps = [x for x in (_norm_label_for_demo(_orig_label(e) or e.get("imprint")) for e in (d.get("editions") or []) if isinstance(e, dict)) if x]
     vals = {m["labels"][x] for x in imps if x in m["labels"]}
     if not imps:
         v = m["publishers"].get(d.get("publisher") or "")
@@ -1468,9 +1482,11 @@ def _normalize_brand_for_mag(brand: str) -> str:
 
 def infer_magazine_from_brand(editions: list[dict], valid_mags: set, ev=()) -> str | None:
     """editions の 主 brand から magazine 推定。 ev = その頁の強い根拠に在る誌。
-    推定した誌が ev に在るか、頁の始まりの年が _BRAND_MAG_RELIABLE に入る時だけ返す(ほかは空欄)。"""
+    推定した誌が ev に在るか、頁の始まりの年が _BRAND_MAG_RELIABLE に入る時だけ返す(ほかは空欄)。
+    ★見るのは元の版のレーベル(出し直しのレーベルは連載誌と関係ない)。それで決まらない時だけ、頁に並べた版の
+      レーベルの誌が ev に在れば使う(2026-12-28)。"""
     for ed in editions:
-        norm = _normalize_brand_for_mag(ed.get("imprint") or "")
+        norm = _normalize_brand_for_mag(_orig_label(ed) or ed.get("imprint") or "")
         if norm in BRAND_TO_MAGAZINE:
             mag = BRAND_TO_MAGAZINE[norm]
             if not valid_mags or mag in valid_mags:
@@ -1480,7 +1496,11 @@ def infer_magazine_from_brand(editions: list[dict], valid_mags: set, ev=()) -> s
                       if str(v.get("release_date") or "")[:4].isdigit()]
                 if ys and any(a <= min(ys) <= b for a, b in _BRAND_MAG_RELIABLE.get(mag, ())):
                     return mag
-                return None
+                break
+    for ed in editions:
+        mag = BRAND_TO_MAGAZINE.get(_normalize_brand_for_mag(ed.get("imprint") or ""))
+        if mag and mag in ev and (not valid_mags or mag in valid_mags):
+            return mag
     return None
 DROP_IMPRINT_PATTERNS = ["My first big", "コンビニ", "増刊", "同人", "ジャンプremix", "フィルムコミック",
                          "カッパ・ノベル", "カッパノベル", "カッパ・ホーム", "カッパホーム",
@@ -4033,6 +4053,13 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
         _used = {id(v) for v in merged_vols if _norm_isbn(v.get("isbn13")) not in _all_excluded_isbns()}
         _shown_eds = [e for e in ed_group if any(id(v) in _used for v in e["volumes"])]
         primary_ed = sorted(_shown_eds or ed_group, key=_ed_priority)[0]
+        # ★元の版(頁に並べていない一番古い版)のレーベルは、連載誌・ジャンル・対象読者を決める手がかりとして控える
+        #   (2026-12-28: 表示のレーベルを正しくしたら、ボンバーガール=ジャンプ・亜紀子=マーガレット 等33頁の連載誌が空になった)。
+        _first_ed = sorted(ed_group, key=_ed_priority)[0]
+        if _first_ed is not primary_ed and _first_ed.get("imprint") and _first_ed["imprint"] != primary_ed.get("imprint"):
+            for v in merged_vols:
+                if v.get("isbn13"):
+                    _ORIG_LABEL[_norm_isbn(v["isbn13"])] = _first_ed["imprint"]
         out.append(
             {
                 "type": primary_ed["type"],  # ★composite group_key でなく実 edition type
@@ -5392,7 +5419,9 @@ def main():
             new_yml.get("tags") or [],
             f"{new_yml.get('catch') or ''}／{new_yml.get('synopsis') or ''}",
             # ★レーベル規則(2026-09-24): BL/4コマ/時代劇の専門レーベル=刊行の事実から付ける
-            [e.get("imprint") for e in (new_yml.get("editions") or []) if isinstance(e, dict)],
+            # ★元の版のレーベルも見る(2026-12-28: BL の専門レーベルから別の社の一般のレーベルへ移った本)
+            [x for e in (new_yml.get("editions") or []) if isinstance(e, dict)
+             for x in (e.get("imprint"), _orig_label(e)) if x],
         ) & set(valid_gens)
         if _drv - set(new_yml.get("genres") or []):
             new_yml["genres"] = sorted(set(new_yml.get("genres") or []) | _drv)
