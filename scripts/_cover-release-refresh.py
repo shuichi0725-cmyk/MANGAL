@@ -25,6 +25,10 @@
   ロゴ89・空31・文字だけ9・題字の無い絵など50 = 179巻)。 日次の予約収集のアドレスがページと違う発売前の巻は、
   何か月先でも見る(収集に在る物だけ = 楽天への問い合わせは増えない。 良し悪しは見た目判定が決める)。
 
+★版違いと、45日を過ぎた仮の絵(2026-12-28 同じ報告の横展開): 特装版/限定版を1冊も見ておらず、発売から45日で打ち切り、
+  発売日が「年月だけ」の巻も窓に入らなかった → 本物が出ていても仮の絵(.gif)のまま残った(実測27巻)。
+  いまは版違いも同じ規則で見る + 発売から1年以内で .gif のままの巻は毎回聞く(本物が出れば外れるので増え続けない)。
+
 usage: python scripts/_cover-release-refresh.py [--days 45] [--ahead-months 0] [--limit 0=無制限] [--plan] [--harvest-only]
        --harvest-only = 日次の予約収集に在る巻だけ見る(楽天には一度も聞かない)
        --plan = 対象の数だけ出して終わる(楽天には問い合わせない)
@@ -121,7 +125,11 @@ def main() -> None:
             if o.get("isbn") and o.get("cover"):
                 harv[str(o["isbn"])] = o["cover"]
                 harv_years.add(str(o.get("ym") or "")[:4])
-    years = {lo[:4], hi[:4]} | ({ahead_hi[:4]} if ahead_hi else set()) | {y for y in harv_years if len(y) == 4}
+    # ★発売ずみなのに仮の絵(.gif)のままの巻は、窓(45日)を過ぎても1年は聞き続ける(2026-12-28)。
+    #   旧= 45日で打ち切り+「年月だけ」の発売日は窓に入らない → 本物が出ていても残った(実測27巻・2021〜2026年)。
+    late_lo = (datetime.date.fromisoformat(hi) - datetime.timedelta(days=365)).isoformat() if not a.lo else lo
+    years = ({lo[:4], hi[:4], late_lo[:4]} | ({ahead_hi[:4]} if ahead_hi else set())
+             | {y for y in harv_years if len(y) == 4})
 
     def moved_ahead(isbn: str, cur: str, d: str) -> bool:
         """発売前の巻で、日次の収集に在る実書影(.gif/noimage 以外)のアドレスがページと違うか。"""
@@ -132,7 +140,7 @@ def main() -> None:
     # 直近発売巻の収集(発売日がlo..hi・ISBN有り) + 発売前で書影が仮/無しの巻(hi<日付<=ahead_hi)
     #   + 発売前で、日次の収集に新しい絵が在る巻(何か月先でも)
     targets = []  # (slug, isbn, cur_cover)
-    n_ahead = n_moved = 0
+    n_ahead = n_moved = n_late = 0
     seen = set()
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml"))):
         t = io.open(f, encoding="utf-8").read()
@@ -144,14 +152,24 @@ def main() -> None:
             continue
         stem = os.path.basename(f)[:-4]
         for ed in y.get("editions") or []:
-            for v in ed.get("volumes") or []:
+            # ★版の中の版(versions)と、巻の版違い(特装版/限定版)も同じ規則で見る(2026-12-28: 版違いを1冊も見ておらず、
+            #   7〜11月発売の特装版9冊が仮の絵のままだった)。版違いは発売日を持たないので本体の巻の日付を使う。
+            items = []
+            for h in [ed] + [x for x in ed.get("versions") or [] if isinstance(x, dict)]:
+                for v0 in h.get("volumes") or []:
+                    items.append((v0, v0.get("release_date")))
+                    items += [(x, x.get("release_date") or v0.get("release_date"))
+                              for x in v0.get("variants") or [] if isinstance(x, dict)]
+            for v, rd in items:
                 if not v.get("isbn13"):
                     continue
                 isbn = str(v["isbn13"])
                 cur = str(v.get("cover_url") or "")
-                d = str(v.get("release_date") or "")[:10]
+                d = str(rd or "")[:10]
                 if len(d) == 10 and lo <= d <= hi:
                     pass
+                elif late_lo[:7] <= d[:7] <= hi[:7] and RE_PLACEHOLDER.search(cur) and not (len(d) == 10 and d > hi):
+                    n_late += 1
                 elif ahead_hi and in_ahead(d, hi, ahead_hi) and needs_real_cover(cur):
                     n_ahead += 1
                 elif moved_ahead(isbn, cur, d):
@@ -162,7 +180,8 @@ def main() -> None:
                     continue
                 seen.add((stem, isbn))
                 targets.append((stem, isbn, cur))
-    print(f"対象巻(発売{lo}〜{hi}): {len(targets) - n_ahead - n_moved}"
+    print(f"対象巻(発売{lo}〜{hi}): {len(targets) - n_ahead - n_moved - n_late}"
+          + f" + 発売から1年以内で仮の絵のまま: {n_late}"
           + (f" + 発売前(〜{ahead_hi}・書影が仮/無し): {n_ahead}" if ahead_hi else "")
           + f" + 発売前(日次の収集に新しい絵): {n_moved}", flush=True)
     if a.harvest_only:
