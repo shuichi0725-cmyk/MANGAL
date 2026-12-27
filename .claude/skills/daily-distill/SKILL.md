@@ -64,6 +64,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 0 | ★**Wikipedia の新版確認**(2026-11-07〜・裏で流す) | `python scripts/_wiki_local.py update` を **run_in_background** で起動して他の手順へ進む。 版が同じなら問い合わせ1回で終わる。 新版(毎月1日・20日ごろ)が出ていれば落として作り直す(約1時間・置き場は C: の `.cache/jawiki-dump`・git に何も書かない)。 ★**D: は使わない**。 終わりを待たずに push してよい(関係しない) |
 | 0b | ★**私のバックアップの鮮度**(2026-11-07〜) | `python scripts/_backup-self.py status` ← ★が出たら(最後の写しが8日より古い/失敗)報告に1行書く。 D: が外れていたら「挿し直してください」と伝え、 戻ったら `python scripts/_backup-self.py run`(週1回 日曜4:00 にタスクスケジューラが自動で回している。 手順・中身 = docs/restore-claude.md) |
 | 1 | 予約harvest | `python scripts/_rakuten-preorder-harvest.py` ← ★**最後の行を読む**: 「★★ 取りこぼし警告」が出たら進めない(楽天は1クエリ最大100頁=3,000件。頁上限で打ち切られると当月〜近い未来の新刊が**毎回同じ所で黙って落ちる**)。★上限にかかったジャンルは**自動で細分して取り直す**(子ジャンル→判型→在庫状況・2026-09-24〜。分けた先の総数合計が親に届くかを毎回検算し、届かなければ次の分け方でも取る)ので、★★が出るのは細分しても取り切れない時だけ=分け方(出版社別など)の追加が要る。「自動細分」行が出ても★★が無ければ進めてよい。「★ 取りこぼし注意」=在庫状況で分けた(品切れ本は在庫状況が空でどの値でも引けない=当月発売済みの品切れ本が漏れうるが、発売前の日次で取れていれば実害なし)=対応不要。「(情報)上限まで余裕が少ない」も対応不要。状態= `.cache/preorders/harvest-status.json`。2026-09-24 実測=その他 71/100頁 |
+| 1c | ★**下げた予約の復活**(2026-12-27 ユーザ裁定) | `python scripts/_preorder-withdraw.py --revive` ← 楽天から消えて下げた予約が収穫に戻っていたら、同じアドレスの頁・巻を新しい発売日で戻す。「復活 0」なら何もしない。戻ったら表示された反映コマンド→`_exists.py --build` を**手順2の前**に |
 | 2 | ★**増加分に絞る**(必須) | `python scripts/_preorder-increment.py`  ← prev差分+過去draft除外。飛ばすと水増し |
 | 3 | 分類 | `python scripts/_preorder-classify.py` |
 | 4 | ①続巻→種4+反映 | `python scripts/_preorder-apply-zokkan.py` → `python scripts/_reflect-targeted.py --only <touched> --commit-only` ★**--push禁止**=commit止め(最後にまとめて1回push) |
@@ -78,6 +79,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 10 | ★**prev確定**(処理完了の宣言) | `python scripts/_preorder-increment.py --commit-prev` ← full→prev昇格。**これ以外の方法でprevを触るな**。飛ばすと次回差分が壊れる |
 | 10.5 | ★**出荷前レビュー(ゲート)** | `python scripts/_preorder-review.py` ← **exit 0 まで push禁止**。下記で各行裁定 |
 | 10.6 | ★**発売日ドリフト**(2026-09-04新設・すてごろブッチ型) | `python scripts/_audit-preorder-date-drift.py` → `python scripts/_apply-preorder-date-drift.py`(dry-run で保留理由を読む) → `--apply` → `_reflect-targeted.py --only $(cat .cache/preorder-date-drift-stems.txt \| tr '\n' ',') --commit-only`。★**予約巻は後から発売日が動く**(延期/前倒し)。この日のharvestが最新スナップショットなので**ここで突合するのが一番安い**(live不要)。適用は**楽天とNDLが一致した行**+★**NDLが現在値のまま3日以上ずれた行は楽天を採る**(2026-10-08 ユーザ裁定「楽天を信じる」=延期を楽天が先に掴む型)。±2日の「奥付日 vs 店頭日」は保留に落ちる(変更しないのが正解)。日付が動いた月は `_build-calendar.py data/manga.v2 data/calendar <当月>` も回す(★2026-09-14〜: 暦は**配信しない内部中間物**= /shinkan データ生成の入力。ホームのカレンダーUIは撤去済) |
+| 10.6b | ★**楽天から消えた予約を下げる**(2026-12-27 ユーザ裁定「消えたのであれば消して。復活したらまた出して。今後もこの対応で」=**確認を取らない**) | `python scripts/_preorder-withdraw.py` で一覧を見て `--apply` → 表示された反映コマンド(`--commit-only`)。10.6 の NOT_LISTED を楽天のISBN照会と題検索で確かめ、0件の時だけ下げる。「別ISBNが在る=付け替え疑い」は下げず、ISBNを差し替える。台帳=`data/seeds/preorder-withdrawn.jsonl`。報告には件数と題だけ書く |
 | 10.7 | ★**保留頁の自動再訪**(2026-08-24新設③) | `python scripts/_preorder-refresh-held.py --limit 30` ← demographic/caption待ちで索引保留の予約由来頁を楽天再照会で埋める(捏造なし=返った時だけ)。touchedが出たら `_reflect-targeted.py --only <touched> --commit-only`。★2026-09-24 是正: 旧版は booksGenreId を先頭6桁(`001001`=漫画全体)で引き、付いた demographic が**全部 shounen**だった(29頁を null に戻した)。今は9桁で引き、楽天が「その他」(001001012)なら付かない=正常。巡回は最後に照会した日が古い順(`.cache/preorders/refresh-held-state.json`)。「更新 demographic=…」行は**題とレーベルに合っているか1行ずつ目で見る** |
 | 10.8 | レビューシート生成(★2026-10-08〜 **送らない**=ドラフト廃止で確認依頼が無くなった。生成は任意・自分の検査用)(2026-08-24新設①) | `python scripts/_gen-review-sheet.py` → `.cache/review-sheet.html` をユーザに送付(SendUserFile render)。書影/出版社/slug/ジャンル/再録疑いを一覧色付け=1頁ずつ開かせない |
 | 10.9 | ★**本番化**(2026-10-08 ユーザ裁定「ドラフト廃止」) | `python scripts/_preorder-productionize.py --keep-preview` → `python scripts/_exists.py --build`(ISBN索引)。★10.5のレビューが exit 0・手順9のチェックリストが全部通った後だけ。preorder-pages(恒久)+manga.v2+本番索引へ。previewは当日分の閲覧用に残す(次の日次の4.5で退場)。B(手順12)で作った新作も同じく本番化する |
@@ -97,7 +99,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
   週次前に一括投入するのが正規ルート。日次をまたいで残したい確認セットだけ `data/seeds/preview-keep.txt` に積む。
 - □ ★**発売日ドリフト(手順10.6)の芯が消化済み**(2026-09-04新設)。★**「もう発売済のはずなのに書影が仮のまま」は
   延期のサイン**= 書影を疑う前に発売日を疑う。`preorder-date-drift.tsv` の POSTPONED/ADVANCED が芯、
-  `-review.tsv` の「奥付日vs店頭日」は**変更しないのが正解**(NDL=こちらの値)。NOT_LISTED(楽天からも消えた)は人が裁定
+  `-review.tsv` の「奥付日vs店頭日」は**変更しないのが正解**(NDL=こちらの値)。NOT_LISTED(楽天からも消えた)は手順10.6bで下げる
 - □ **索引skip 0**(Zod検証で落ちる頁=検索に載るが404)
 - □ **索引衛生** `python scripts/_audit-index-hygiene.py data`(cover slim全行/スキーマ/head/alt。2026-07-14新設ゲート)
 - □ **`--commit-prev` 実行済み**(処理完了後のみ。件数確認だけの日は実行しない)

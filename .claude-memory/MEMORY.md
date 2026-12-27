@@ -35,6 +35,7 @@
 - [★報告は日本語で](feedback_report_in_japanese.md)
 - [★保留は調べ切ってから聞く](feedback_research_holds_before_asking.md)
 - [★日次=ドラフト廃止・途中報告なし・結果から](feedback_daily_distill_no_drafts_quiet.md)
+- [★楽天から消えた予約は聞かずに下げる・復活したら戻す(12/27)](feedback_vanished_preorder_withdraw.md)
 - [★途中経過の報告は最終報告以外なくす(12/26)](feedback_no_interim_reports.md)
 - [★全件ものは流し切ってから見直す](feedback_run_to_end_then_review.md)
 - [★NDLは手元の全件データを先に](feedback_ndl_local_dump_first.md)
@@ -48,7 +49,7 @@
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
 ## 全体構造・台帳
 - [★新装版/完全版が別頁に割れる型=12/11 20頁是正(NDL手元で三国志決定版/ODESSEYも)・#39新設・是正はextra-editions](reissue_page_split_2026_12_11.md)
-- [⏳日次の持ち越し(最新12/27: NDL429でヨミ残り・ドリフト適用・B見送り/「いいご身分だな」頁の分割は裁定待ち)+反映git add失敗の罠](daily_2026_12_11_carryover.md)
+- [⏳日次の持ち越し(最新12/27: NDL429でヨミ残り・ドリフト適用・B見送り)+反映git add失敗の罠](daily_2026_12_11_carryover.md)
 - [⏳ISBN無し同題本が別作者の頁に貼り付く型=12/11 64頁是正・真田十勇士/姫は主版も是正・藤子F大全集もpromote例外+13頁新設で是正・オバQ頁も12/12是正](noisbn_orphan_glue_2026_12_11.md)
 - [★改名でseedが届かない型=12/11 37頁是正・改名後は_seed-rekey-renamed.py(RiN=12/11独立頁rin-sakuishi2013で是正)](seed_rename_dead_keys_2026_12_11.md)
 - [⏳カムイ外伝型の横展開(#38・8/17一括canonicalの同名別作凍結・残りウルトラセブン等)](split_mix_followup_2026_12_06.md)
