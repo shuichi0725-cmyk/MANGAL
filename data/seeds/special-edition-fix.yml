@@ -370,8 +370,8 @@ corrections:
     price: null
 - special_isbn: '9784047137172'
   normal_isbn: '9784047137165'
-  normal_cover: null
-  normal_date: 2005-04
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0471/04713716.jpg?_ex=300x300
+  normal_date: '2005-04'
   variant:
     label: 限定版
     isbn13: '9784047137172'
@@ -397,8 +397,8 @@ corrections:
     price: null
 - special_isbn: '9784047270046'
   normal_isbn: '9784047270053'
-  normal_cover: null
-  normal_date: 2011-02
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0472/04727005.jpg?_ex=300x300
+  normal_date: '2011-01'
   variant:
     label: 特装版
     isbn13: '9784047270046'
@@ -739,8 +739,8 @@ corrections:
     price: null
 - special_isbn: '9784063363326'
   normal_isbn: '9784063344608'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0633/06334460.jpg?_ex=300x300
+  normal_date: '2001-09'
   variant:
     label: 初回限定版
     isbn13: '9784063363326'
@@ -757,8 +757,9 @@ corrections:
     price: null
 - special_isbn: '9784063363456'
   normal_isbn: '9784063344844'
-  normal_cover: null
-  normal_date: 2001-12
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0633/06334484.jpg?_ex=300x300
+  normal_date: '2001-12'
+  any_edition_type: true
   variant:
     label: 初回限定版
     isbn13: '9784063363456'
@@ -829,8 +830,8 @@ corrections:
     price: null
 - special_isbn: '9784063582291'
   normal_isbn: '9784063636567'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0636/06363656.jpg?_ex=300x300
+  normal_date: '2006-04-17'
   variant:
     label: 限定版
     isbn13: '9784063582291'
@@ -2656,8 +2657,8 @@ corrections:
     price: null
 - special_isbn: '9784063620177'
   normal_isbn: '9784063346220'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0633/06334622.jpg?_ex=300x300
+  normal_date: '2002-11-13'
   variant:
     label: 特装版
     isbn13: '9784063620177'
@@ -3619,8 +3620,8 @@ corrections:
     price: null
 - special_isbn: '9784063645507'
   normal_isbn: '9784063633382'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0636/06363338.jpg?_ex=300x300
+  normal_date: '2004-02-15'
   variant:
     label: 豪華版
     isbn13: '9784063645507'
@@ -4665,8 +4666,8 @@ corrections:
     price: null
 - special_isbn: '9784091590244'
   normal_isbn: '9784091266583'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0912/09126658.jpg?_ex=300x300
+  normal_date: '2004-10'
   variant:
     label: 特別限定版
     isbn13: '9784091590244'
@@ -4683,8 +4684,8 @@ corrections:
     price: null
 - special_isbn: '9784091590275'
   normal_isbn: '9784091303240'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0913/09130324.jpg?_ex=300x300
+  normal_date: '2006-02-24'
   variant:
     label: DVD付プレミアム版
     isbn13: '9784091590275'
@@ -4701,8 +4702,8 @@ corrections:
     price: null
 - special_isbn: '9784091590466'
   normal_isbn: '9784091304698'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0913/09130469.jpg?_ex=300x300
+  normal_date: '2006-06-26'
   variant:
     label: DVD付プレミアム版
     isbn13: '9784091590466'
@@ -6248,15 +6249,6 @@ corrections:
     isbn13: '9784253102414'
     cover_url: null
     price: null
-- special_isbn: '9784253102421'
-  normal_isbn: '9784253178259'
-  normal_cover: null
-  normal_date: 2009-10
-  variant:
-    label: 豪華版
-    isbn13: '9784253102421'
-    cover_url: null
-    price: null
 - special_isbn: '9784253102438'
   normal_isbn: '9784253170505'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2531/25317050.jpg?_ex=200x200
@@ -6426,15 +6418,6 @@ corrections:
   variant:
     label: 豪華版
     isbn13: '9784253103893'
-    cover_url: null
-    price: null
-- special_isbn: '9784253181860'
-  normal_isbn: '9784253244275'
-  normal_cover: null
-  normal_date: 2013-08
-  variant:
-    label: アニメDVD付き
-    isbn13: '9784253181860'
     cover_url: null
     price: null
 - special_isbn: '9784253252218'
@@ -7456,8 +7439,8 @@ corrections:
     price: null
 - special_isbn: '9784757508446'
   normal_isbn: '9784757508439'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75750843.gif?_ex=300x300
+  normal_date: '2002-12'
   variant:
     label: 初回限定版
     isbn13: '9784757508446'
@@ -7465,8 +7448,8 @@ corrections:
     price: null
 - special_isbn: '9784757510036'
   normal_isbn: '9784757510043'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751004.jpg?_ex=300x300
+  normal_date: '2003-08'
   variant:
     label: 初回限定特装版
     isbn13: '9784757510036'
@@ -7492,8 +7475,8 @@ corrections:
     price: null
 - special_isbn: '9784757512023'
   normal_isbn: '9784757512078'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751207.jpg?_ex=300x300
+  normal_date: '2004-05'
   variant:
     label: 初回限定特装版
     isbn13: '9784757512023'
@@ -7501,8 +7484,8 @@ corrections:
     price: null
 - special_isbn: '9784757512931'
   normal_isbn: '9784757512948'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751294.jpg?_ex=300x300
+  normal_date: '2004-10'
   variant:
     label: 初回限定特装版
     isbn13: '9784757512931'
@@ -7510,8 +7493,8 @@ corrections:
     price: null
 - special_isbn: '9784757513297'
   normal_isbn: '9784757513402'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751340.jpg?_ex=300x300
+  normal_date: '2004-12'
   variant:
     label: 初回限定特装版
     isbn13: '9784757513297'
@@ -7519,8 +7502,8 @@ corrections:
     price: null
 - special_isbn: '9784757514485'
   normal_isbn: '9784757514492'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751449.jpg?_ex=300x300
+  normal_date: '2005-06'
   variant:
     label: 初回限定特装版
     isbn13: '9784757514485'
@@ -7528,8 +7511,8 @@ corrections:
     price: null
 - special_isbn: '9784757515482'
   normal_isbn: '9784757515727'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751572.jpg?_ex=300x300
+  normal_date: '2005-11'
   variant:
     label: 初回限定特装版
     isbn13: '9784757515482'
@@ -7564,8 +7547,8 @@ corrections:
     price: null
 - special_isbn: '9784757517165'
   normal_isbn: '9784757517363'
-  normal_cover: null
-  normal_date: 2006-09
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751736.jpg?_ex=300x300
+  normal_date: '2006-08'
   variant:
     label: 初回限定特装版
     isbn13: '9784757517165'
@@ -7573,8 +7556,8 @@ corrections:
     price: null
 - special_isbn: '9784757517172'
   normal_isbn: '9784757517721'
-  normal_cover: null
-  normal_date: 2006-10
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751772.jpg?_ex=300x300
+  normal_date: '2006-09'
   variant:
     label: 初回限定特装版
     isbn13: '9784757517172'
@@ -7582,8 +7565,8 @@ corrections:
     price: null
 - special_isbn: '9784757517189'
   normal_isbn: '9784757518063'
-  normal_cover: null
-  normal_date: 2006-11
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751806.jpg?_ex=300x300
+  normal_date: '2006-10'
   variant:
     label: 初回限定特装版
     isbn13: '9784757517189'
@@ -7591,8 +7574,8 @@ corrections:
     price: null
 - special_isbn: '9784757517356'
   normal_isbn: '9784757518070'
-  normal_cover: null
-  normal_date: 2006-11
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751807.jpg?_ex=300x300
+  normal_date: '2006-10'
   variant:
     label: 初回限定特装版
     isbn13: '9784757517356'
@@ -7600,8 +7583,8 @@ corrections:
     price: null
 - special_isbn: '9784757517677'
   normal_isbn: '9784757517684'
-  normal_cover: null
-  normal_date: 2006-11
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7575/75751768.jpg?_ex=300x300
+  normal_date: '2006-10-27'
   variant:
     label: 初回限定特装版
     isbn13: '9784757517677'
@@ -10478,51 +10461,6 @@ corrections:
     isbn13: '9784776796114'
     cover_url: null
     price: null
-- special_isbn: '9784785946456'
-  normal_isbn: '9784785914806'
-  normal_cover: null
-  normal_date: 1995-10
-  variant:
-    label: 豪華本
-    isbn13: '9784785946456'
-    cover_url: null
-    price: null
-- special_isbn: '9784785946494'
-  normal_isbn: '9784785914936'
-  normal_cover: null
-  normal_date: 1995-12
-  variant:
-    label: 豪華本
-    isbn13: '9784785946494'
-    cover_url: null
-    price: null
-- special_isbn: '9784785946500'
-  normal_isbn: '9784785946432'
-  normal_cover: null
-  normal_date: null
-  variant:
-    label: 豪華本
-    isbn13: '9784785946500'
-    cover_url: null
-    price: null
-- special_isbn: '9784785946517'
-  normal_isbn: '9784785946548'
-  normal_cover: null
-  normal_date: 1991-07
-  variant:
-    label: 豪華本
-    isbn13: '9784785946517'
-    cover_url: null
-    price: null
-- special_isbn: '9784785946524'
-  normal_isbn: '9784785915025'
-  normal_cover: null
-  normal_date: 1996-01
-  variant:
-    label: 豪華本
-    isbn13: '9784785946524'
-    cover_url: null
-    price: null
 - special_isbn: '9784785950194'
   normal_isbn: '9784785950583'
   normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0583/9784785950583.jpg?_ex=200x200
@@ -11074,8 +11012,8 @@ corrections:
     price: 3636
 - special_isbn: '9784861270208'
   normal_isbn: '9784861270345'
-  normal_cover: null
-  normal_date: 2004-04
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8612/86127034.jpg?_ex=300x300
+  normal_date: '2004-03-10'
   variant:
     label: 初回限定版
     isbn13: '9784861270208'
@@ -11515,8 +11453,8 @@ corrections:
     price: null
 - special_isbn: '9784901926348'
   normal_isbn: '9784901926393'
-  normal_cover: null
-  normal_date: null
+  normal_cover: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9019/90192639.jpg?_ex=300x300
+  normal_date: '2003-03'
   variant:
     label: 初回限定版
     isbn13: '9784901926348'
