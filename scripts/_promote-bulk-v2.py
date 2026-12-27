@@ -3789,8 +3789,15 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             continue
         # merge_edition_types: true なら shinsoban/aizoban/kanzenban → standard 統合
         effective_type = ed["type"]
+        _ed_imprint = ed["imprint"]
+        _ed_label = ed["label"]
         if apply_edt_merge and effective_type in ("shinsoban", "aizoban", "kanzenban", "deluxe"):
             effective_type = "standard"
+            _ed_label = "通常版"   # ★2026-12-28: 種類を合わせた後も「デラックス版」のタブ名が残っていた(RiN・蝶か犯か ほか)
+        # ★「Akita Bunko」= 秋田文庫(2026-12-28): 種2 はこの表記の22版を standard で持つ。通常版の巻と番号を取り合い、
+        #   文庫版のタブは歯抜けになっていた(男どアホウ甲子園 1〜18 / 750ライダー 1〜10 / 妖精国の騎士 1〜5)。
+        if effective_type == "standard" and (_ed_imprint or "").strip().lower() == "akita bunko":
+            effective_type, _ed_label, _ed_imprint = "bunkobon", "文庫版", "秋田文庫"
         # ★版統合 opt-in: separate_editions 群は source sid 単位で別版を畳まない。
         #   ("type" フィールドは実 edition type を保持 = 後段 output で primary_ed["type"] 採用)
         #   ★sid単位 = imprint共有(KCデラックス通常版/新装版/premium 全部同imprint)でも分離可。
@@ -3800,11 +3807,10 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             if sep_mode == "imprint":
                 # ★1 sid に複数版が入っている古典(銀河鉄道999 等)は imprint で割る。
                 #   ★ed は sqlite3.Row(.get 不可・publisher列も無い)なので imprint 空は sid へ。
-                _k = _norm_imprint(ed["imprint"]) or f"sid{ed['series_id']}"
+                _k = _norm_imprint(_ed_imprint) or f"sid{ed['series_id']}"
                 group_key = f"{effective_type}\x00imp{_k}"
             else:
                 group_key = f"{effective_type}\x00sid{ed['series_id']}"
-        _ed_label = ed["label"]
         _jcw = JA_COMPLETE_WORKS_IMPRINTS.get((ed["imprint"] or "").strip().lower())
         if not _jcw and _norm_imprint(ed["imprint"] or "") in JA_COMPLETE_WORKS_IMPRINTS.values():
             # 同じ全集の「和文 = 欧文」並列表記の記録も同じタブへ(海の王子=3冊が2記録に分かれる)
@@ -3821,7 +3827,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             {
                 "type": effective_type,
                 "label": _ed_label,
-                "imprint": ed["imprint"],
+                "imprint": _ed_imprint,
                 "year_started": ed["year_started"],
                 "year_ended": ed["year_ended"],
                 "volumes": primary_vols,
