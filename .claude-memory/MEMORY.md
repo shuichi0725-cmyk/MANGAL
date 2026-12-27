@@ -57,7 +57,7 @@
 - [★作者の頁のアドレスは台帳で固定(author-keys.json)](author_address_registry.md)
 - [★題のよみの助詞はワ・オ+作者のよみの決まり(_kana_rules.py)](kana_rules_wa_o.md)
 ## 本番待ち・宿題
-- [⏳総点検=12/27に17,314頁を直し・寄せ集め1,091頁を外し・画集238冊を移した(次の週次で本番)・残りの型は README](bulk_check_consult_2026_12_26.md)
+- [⏳総点検=12/27に18,049頁を直し・寄せ集め1,091頁を外し・画集238冊を移した(次の週次で本番)・残りの型は README](bulk_check_consult_2026_12_26.md)
 - [⏳4軸監査候補](preproduction_review.md)
 - [⏳Amazonサブスクアフィ](amazon_service_affiliate_plan.md)
 - [⏳表示データ磨き](display_data_polish_tasks.md)

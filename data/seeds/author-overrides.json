@@ -21119,24 +21119,16 @@
  "kenka-dokugaku": {
   "authors": [
    {
-    "name": "テジュン パク",
-    "role": "writer_artist"
+    "name": "パクテジュン",
+    "role": "writer"
    },
    {
     "name": "キムゾンヒョン",
-    "role": "writer_artist"
-   },
-   {
-    "name": "パクテジュン",
-    "role": "writer_artist"
+    "role": "artist"
    }
   ],
   "credits": [],
-  "_src": "ndl-author-roles 2026-11-23",
-  "_isbn": [
-   "9784088842059",
-   "9784088844893"
-  ]
+  "_src": "ウィキペディア: 作者=T.Jun(パク・テジュン)・作画=金正賢。同じ人が「テジュン パク」「パクテジュン」で2回 (2026-12-27)"
  },
  "kenseijo-aderu-no-yarinaoshi": {
   "authors": [
@@ -31061,29 +31053,25 @@
  "pluto": {
   "authors": [
    {
-    "name": "浦沢直樹",
-    "role": "writer_artist"
-   },
-   {
     "name": "手塚治虫",
-    "role": "writer_artist"
+    "role": "writer"
    },
    {
-    "name": "長崎尚志 プロデュース",
-    "role": "writer_artist"
+    "name": "浦沢直樹",
+    "role": "artist"
    }
   ],
   "credits": [
+   {
+    "name": "長崎尚志",
+    "role": "プロデュース"
+   },
    {
     "name": "手塚眞",
     "role": "監修"
    }
   ],
-  "_src": "ndl-author-roles 2026-11-23",
-  "_isbn": [
-   "9784091874313",
-   "9784091826688"
-  ]
+  "_src": "ウィキペディア: 作者=手塚治虫・作画=浦沢直樹・プロデューサー=長崎尚志・監修=手塚眞 / 楽天: 浦沢直樹×手塚治虫/長崎尚志プロデュース (2026-12-27)"
  },
  "police-tribe-k-9": {
   "authors": [
@@ -75132,21 +75120,21 @@
  "saki-to-final-fantasy-footeiin": {
   "authors": [
    {
-    "name": "木吉紗",
-    "role": "writer_artist"
+    "name": "小林立",
+    "role": "writer"
    },
    {
-    "name": "スクウェア・エニックス",
-    "role": "writer_artist"
+    "name": "木吉紗",
+    "role": "artist"
    }
   ],
   "credits": [
    {
-    "name": "ファイナルファンタジーⅩⅣ開発運営チーム",
+    "name": "ファイナルファンタジーXIV 開発/運営チーム",
     "role": "監修"
    }
   ],
-  "_src": "元の書誌・楽天・国会図書館で確かめた: mv-c ファイナルファンタジーⅩⅣ開発運営チーム 監修 元の書誌+国会+楽天 (2026-12-27)"
+  "_src": "国会図書館: 木吉紗 漫画・開発/運営チーム 監修 / 楽天: 小林立(咲の作者)/木吉紗 (2026-12-27)"
  },
  "sakura-no-mori-no-mankai-no-shita": {
   "authors": [
@@ -81952,5 +81940,224 @@
    }
   ],
   "_src": "同じ人が2つの字で二重に載っていた(国会・元の書誌の役 2026-12-27)"
+ },
+ "code-geass-shinketsu-no-almaria": {
+  "authors": [
+   {
+    "name": "サンライズ",
+    "role": "writer"
+   },
+   {
+    "name": "谷口廣次朗",
+    "role": "writer"
+   },
+   {
+    "name": "BANDAI SPIRITS",
+    "role": "writer"
+   },
+   {
+    "name": "曽我篤士",
+    "role": "artist"
+   }
+  ],
+  "_src": "「コードギアス 反逆のルルーシュ」シリーズより = 人でなく出典の表記。BANDAI SPIRITS は原作の会社の表記 (2026-12-27)"
+ },
+ "kidou-senshi-gundam-eight": {
+  "authors": [
+   {
+    "name": "鴨志田一",
+    "role": "writer"
+   },
+   {
+    "name": "高木秀栄",
+    "role": "artist"
+   }
+  ],
+  "credits": [
+   {
+    "name": "矢立肇",
+    "role": "原案"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "原案"
+   }
+  ],
+  "_src": "国会図書館: 鴨志田一 シナリオ・高木秀栄 漫画・矢立肇, 富野由悠季 原案 (2026-12-27)"
+ },
+ "metaphor-refantazio": {
+  "authors": [
+   {
+    "name": "アトラス",
+    "role": "writer"
+   },
+   {
+    "name": "天野洋一",
+    "role": "artist"
+   }
+  ],
+  "credits": [],
+  "_src": "国会図書館・楽天: アトラスはゲームの会社(原作の会社は原作の欄 = 10/4 の裁定) (2026-12-27)"
+ },
+ "mobile-shinseiki-gundam-ekkusu-flash": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "ときた洸一",
+    "role": "artist"
+   }
+  ],
+  "credits": [],
+  "_src": "矢立肇・富野由悠季 は原作の2人 (2026-12-27)"
+ },
+ "mobile-suit-gundam-age-climax-hero": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "鷹岬諒",
+    "role": "writer_artist"
+   }
+  ],
+  "credits": [],
+  "_src": "国会図書館: 鷹岬諒 作・矢立肇, 富野由悠季 原作 (2026-12-27)"
+ },
+ "mobile-suit-gundam-jion-no-saikou": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "近藤和久",
+    "role": "writer_artist"
+   }
+  ],
+  "credits": [],
+  "_src": "国会図書館: 近藤和久 著 / 同じ作者の続き(レムナント・ワン)は 矢立肇, 富野由悠季 原作 (2026-12-27)"
+ },
+ "mobile-suit-gundam-mobirusuutsu-senki": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "高橋昌也",
+    "role": "writer"
+   },
+   {
+    "name": "近藤和久",
+    "role": "writer_artist"
+   }
+  ],
+  "credits": [],
+  "_src": "楽天: 近藤和久/富野由悠季。矢立肇は原作の表記 (2026-12-27)"
+ },
+ "shien-wa-minovsky-no-eikyou-o-ukenai": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "大森倖三",
+    "role": "artist"
+   }
+  ],
+  "credits": [],
+  "_src": "「機動戦士ガンダム」より = 原作の表記 (2026-12-27)"
+ },
+ "yoroi-shinden-samurai-trooper-seiden": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "水無月ゆう",
+    "role": "artist"
+   }
+  ],
+  "credits": [],
+  "_src": "楽天: 矢立肇/武藤将吾/水無月ゆう。矢立肇はアニメの原作の表記 (2026-12-27)"
+ },
+ "uterus-of-za-blackgoat-kuroyagi-no-kobukuro": {
+  "authors": [
+   {
+    "name": "ニトロオリジン",
+    "role": "writer"
+   },
+   {
+    "name": "春輝",
+    "role": "artist"
+   }
+  ],
+  "credits": [
+   {
+    "name": "内田弘樹",
+    "role": "監修"
+   }
+  ],
+  "_src": "国会図書館: 春輝 作画・ニトロオリジン 原作・内田弘樹 監修 (2026-12-27)"
+ },
+ "double-fake-reprise-under-the-gundam": {
+  "authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "小太刀右京",
+    "role": "writer_artist"
+   },
+   {
+    "name": "高遠るい",
+    "role": "writer_artist"
+   },
+   {
+    "name": "山本賢治",
+    "role": "writer_artist"
+   },
+   {
+    "name": "うしだゆうじ",
+    "role": "writer_artist"
+   },
+   {
+    "name": "福地仁",
+    "role": "writer_artist"
+   }
+  ],
+  "credits": [],
+  "_src": "矢立肇・富野由悠季 は原作の2人。ほかの人の役は記録がまだ無い = 今のまま (2026-12-27)"
  }
 }

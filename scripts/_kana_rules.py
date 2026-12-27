@@ -188,11 +188,106 @@ def pair_author_kana(names: list[str], raw_kana, split=None) -> list[str]:
     return [tab.get(re.sub(r"\s", "", n)) or c or o for n, c, o in zip(names, cells, own)]
 
 
+# ── 作者の名前の書かれ方 ─────────────────────────────────────────
+# 楽天は同じ人を「新井英樹」とも「新井 英樹」とも書く。 そのままだと作者の頁が2つに割れる(2026-12-27 実測 357人)。
+_NAME_SPACE = re.compile("[ぁ-ゖァ-ヺー一-鿿々ゝゞヽヾ〆・☆★]+[ \\u3000]+[ぁ-ゖァ-ヺー一-鿿々ゝゞヽヾ〆・☆★]+")
+_VARIANTS: dict | None = None
+
+
+def name_variants() -> dict:
+    """data/seeds/author-name-variants.tsv(書かれ方 → サイトでの名前)。"""
+    global _VARIANTS
+    if _VARIANTS is None:
+        p = ROOT / "data" / "seeds" / "author-name-variants.tsv"
+        rows = [l.split("\t") for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if p.exists() else []
+        _VARIANTS = {r[0]: r[1] for r in rows if len(r) > 1}
+    return _VARIANTS
+
+
+def tidy_author_name(name: str | None) -> str:
+    """同じ人の書かれ方の違いをそろえた名前。 日本語だけの2語の間の空白は外す(英字や . の入る名前は触らない)。"""
+    n = str(name or "").strip()
+    v = name_variants()
+    if n in v:
+        return v[n]
+    if _NAME_SPACE.fullmatch(n):
+        n = re.sub(r"\s+", "", n)
+    return v.get(n, n)
+
+
+def _split_joined(lst: list) -> list:
+    """表で「A|B」と書いた名前(2人がつながった物)を、同じ役の2人に分ける。 よみは表の値だけ(無ければ付けない)。"""
+    out = []
+    for a in lst:
+        t = tidy_author_name(a.get("name")) if isinstance(a, dict) and isinstance(a.get("name"), str) else ""
+        if "|" not in t:
+            out.append(a)
+            continue
+        ns = t.split("|")
+        ys = [yomi_table().get(re.sub(r"\s", "", n)) or _kana_only(n) for n in ns]
+        whole = re.sub(r"[\s・]+", "", h2k(a.get("kana") or ""))
+        if len(ns) == 2 and whole and bool(ys[0]) != bool(ys[1]):  # 片方だけ分かる → つながったよみから引き算
+            if ys[0] and whole.startswith(ys[0]):
+                ys[1] = re.sub("^アンド", "", whole[len(ys[0]):])
+            elif ys[1] and whole.endswith(ys[1]):
+                ys[0] = re.sub("アンド$", "", whole[:-len(ys[1])])
+        for n, y in zip(ns, ys):
+            b = {x: v for x, v in a.items() if x not in ("name", "kana", "romaji")}
+            out.append({"name": n, **b, **({"kana": y} if y else {})})
+    return out
+
+
+def tidy_authors(doc: dict) -> bool:
+    """頁の作者ぜんぶの名前をそろえる。 名前が変わった人のよみは表の値(無ければ空白を外した物)。 同じ欄に同じ人が2回になったら1つにする。"""
+    ch = False
+    for k in ("authors", "original_authors"):
+        out: list = []
+        at: dict = {}
+        for a in _split_joined(doc.get(k) or []):
+            if not isinstance(a, dict) or not isinstance(a.get("name"), str):
+                out.append(a)
+                continue
+            nm = tidy_author_name(a["name"])
+            y = a.get("kana")
+            if nm != a["name"]:
+                a["name"] = nm
+                y = yomi_table().get(re.sub(r"\s", "", nm)) or y
+                ch = True
+            if isinstance(y, str) and not re.search(r"[\sA-Za-z]", nm):
+                y = re.sub(r"\s+", "", y)
+            if y and y != a.get("kana"):
+                a["kana"] = y
+                ch = True
+            if nm in at:
+                b = at[nm]
+                if {a.get("role"), b.get("role")} == {"writer", "artist"}:
+                    b["role"] = "writer_artist"
+                if not b.get("kana") and a.get("kana"):
+                    b["kana"] = a["kana"]
+                ch = True
+                continue
+            at[nm] = a
+            out.append(a)
+        if doc.get(k) and [id(x) for x in out] != [id(x) for x in doc[k]]:
+            doc[k] = out
+            ch = True
+    if ch:  # 名前をそろえた結果、原作の欄の人が著者の欄にも「原作だけ」で居る → 著者の欄から外す(著者が居なくなる時は残す)
+        orig = {a.get("name") for a in doc.get("original_authors") or [] if isinstance(a, dict)}
+        rest = [a for a in doc.get("authors") or [] if not (isinstance(a, dict) and a.get("role") == "writer" and a.get("name") in orig)]
+        if rest and len(rest) != len(doc["authors"]):
+            doc["authors"] = rest
+    return ch
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
     assert fix_particles("私は彼を愛する", "ワタシハカレヲアイスル") == "ワタシワカレオアイスル"
     assert fix_particles("母は強し", "ハハハツヨシ") == "ハハワツヨシ"
+    assert tidy_author_name("新井　英樹") == "新井英樹" and tidy_author_name("J.R. ウォード") == "J.R. ウォード" and tidy_author_name("カズ 山本") == "カズ 山本"
+    assert tidy_author_name("高田 郁") == "髙田郁" and tidy_author_name("kai") == "kai" and tidy_author_name("KAI") == "KAI"
+    d_ = {"authors": [{"name": "新井 英樹", "role": "writer", "kana": "アライ ヒデキ"}, {"name": "新井英樹", "role": "artist"}]}
+    assert tidy_authors(d_) and d_["authors"] == [{"name": "新井英樹", "role": "writer_artist", "kana": "アライヒデキ"}], d_
     assert fix_particles("困った時には星に聞け", "コマッタトキニハホシニキケ") == "コマッタトキニワホシニキケ"
     for t_, k_ in (("はじめての恋", "ハジメテノコイ"), ("冬はなび", "フユハナビ"), ("はだかの林檎", "ハダカノリンゴ"),
                    ("団地っ子はらぺこだより", "ダンチッコハラペコダヨリ"), ("リリカルなのは The 1st", "リリカルナノハザファースト"),

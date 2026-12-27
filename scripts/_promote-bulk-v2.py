@@ -3051,6 +3051,8 @@ def _apply_author_override(o: dict) -> bool:
         return out
     _auth = [a for a in _ov["authors"] if a.get("role") in ("artist", "writer_artist", "editor")]
     _orig = [{"name": a["name"], "role": "writer"} for a in _ov["authors"] if a.get("role") == "writer"]
+    # 原作の人は authors に role=writer で書く決まり。 頁の yml と同じ original_authors で書いてあっても黙って捨てない(2026-12-27 PLUTO の手塚治虫が消えかけた)
+    _orig += [{"name": a["name"], "role": "writer"} for a in _ov.get("original_authors") or [] if a.get("name")]
     if not _auth:   # 原作のみ等 = authors空回避(現role保持)
         _auth = [{"name": a["name"], "role": a.get("role", "writer_artist")} for a in _ov["authors"]]
         _orig = []
@@ -5489,6 +5491,7 @@ def main():
                 for _i, (_ce, _d) in enumerate(zip(_grp, _fd), 1):
                     _ce["label"] = f"{_base}({_d[:4]})[{_i}]" if _d else f"{_base}[{_i}]"
         _strip_author_life_dates(new_yml)
+        _kana_rules.tidy_authors(new_yml)  # ★同じ人の書かれ方の違い(「新井 英樹」)をそろえる(2026-12-27・作者の頁が2つに割れる)
         _author_keys.apply(new_yml, romanize_kana)  # ★作者の頁のアドレスは台帳の値(2026-12-27)
         # ★他言語名: 全edition操作・enrich join の後(英題/AniList/作品QIDが確定してから)に組む
         new_yml["other_names"] = _other_names.build(new_yml, other_names_src, series["series_key"])
@@ -5854,6 +5857,8 @@ def main():
                 _pd["year_started"] = min(_years_after)
                 _touched = True
             if _strip_author_life_dates(_pd):
+                _touched = True
+            if _kana_rules.tidy_authors(_pd):  # ★本流と同じ(予約頁の名前は楽天の「姓 名」のままの物が在る)
                 _touched = True
             # ★作者の頁のアドレスも本流と同じく(2026-12-27・「予約頁は本流を通らない」穴の13件目):
             #   予約頁はよみだけで romaji が無く、予約頁にしか出ない作者 約2,900人に作者の頁が作られていなかった
