@@ -1,6 +1,6 @@
 ---
 name: build-input-wiring-three-places
-description: 新しいビルド入力ファイルを足したら結線(step1 STEPS/週次preflight staging/★機能蒸留staging/消費者/preview paths)。titles-pagesで2回実踏
+description: 新しいビルド入力ファイルを足したら結線(step1 STEPS/週次preflight staging/★機能蒸留staging/消費者/preview paths)。titles-pages・vc/・別名の索引で3回実踏。12/27〜 staging の抜けは preflight が lib/ を読んで自動で止める
 metadata: 
   node_type: memory
   type: feedback
@@ -23,6 +23,11 @@ titles-pages.json は週次側(②)だけ直して機能蒸留側が漏れてい
 次の機能蒸留が **本番の /titles を「データ準備中」の空頁で上書き**するところだった(予行 --dry のビルドログで発見)。
 恒久封鎖 = ビルドログに `[loadData] …が無い` が1行でもあれば **同期せず abort**(commit 0ea46b206)。
 ★staging は2系統ある(週次=.cache/proddata / 機能=.cache/featdata)。片方だけ直すな。
+
+★**3回目 = 2026-12-27**: `data/vc/`(巻の表紙の索引)と `manga-alt-index.json`(別名の索引)が週次の staging に無く、
+特装版の頁(/tokusouban)の通常版の表紙が 1,301件中 0件・ホームの「後宮」の件数が 146 でなく 137。どちらもローダが空を返すだけで無症状。
+→ `_weekly-preflight.py` が `lib/*.ts` の `path.join(DATA_DIR, "…")` を拾い、staging に無ければ FAIL(手で覚えなくてよい)。
+★拾えるのは**その書き方だけ** = 変数で名前を組み立てる読み方や、フォルダの中の一部だけ無い形は見えない。機能蒸留側(.cache/featdata)には同じ検査は無い(vc/ は足した)。
 
 **How to apply**: 新入力ファイル追加のレビュー時に「stagingに同期されるか?」を必ず問う。
 空フォールバックで通るローダは便利だが症状を隠す=ビルド後に新ルートの out/ 枚数を1回数える。
