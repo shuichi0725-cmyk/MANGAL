@@ -84,12 +84,23 @@ def apply(doc: dict, romanize) -> bool:
 def _read(fn: str):
     import yaml
     s = (MV2 / fn).read_text(encoding="utf-8")
-    out = []
+    out, nokana = [], []
     for m in re.finditer(r"^(?:original_)?authors:\n((?:[- ].*\n)+)", s, re.M):
         for a in yaml.load("x:\n" + m[1], Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))["x"] or []:
             if isinstance(a, dict) and a.get("name") and a.get("kana"):
                 out.append((str(a["name"]).strip(), str(a.get("romaji") or "")))
-    return fn[:-4], out
+            elif isinstance(a, dict) and a.get("name"):
+                nokana.append(str(a["name"]).strip())
+    return fn[:-4], out, nokana
+
+
+def twins(new: set, known: set) -> list:
+    """新しい名前のうち、台帳の誰かと「書かれ方だけ」が違う物(同じ人なら作者の頁が2つに割れる・片方の作品が並ばない)。"""
+    from _kana_rules import name_key
+    at = collections.defaultdict(list)
+    for n in known:
+        at[name_key(n)].append(n)
+    return sorted((n, sorted(x for x in at[name_key(n)] if x != n)) for n in new if name_key(n) and any(x != n for x in at[name_key(n)]))
 
 
 def scan():
@@ -107,7 +118,7 @@ def main() -> int:
     reg = load()
     pages = scan()
     new: dict[str, str] = {}
-    for _, au in pages:                       # 頁の名前順 = いつ回しても同じ順
+    for _, au, _ in pages:                    # 頁の名前順 = いつ回しても同じ順
         for nm, rom in au:
             if nm not in reg and nm not in new and slug(rom):
                 k = slug(rom)
@@ -117,14 +128,20 @@ def main() -> int:
                 _note(k)
     al = {**reg, **new}
     dup = [k for k, n in collections.Counter(al.values()).items() if n > 1]
-    bad = sorted({st for st, au in pages for nm, rom in au if nm in al and slug(rom) != al[nm]})
-    norom = sorted({nm for _, au in pages for nm, rom in au if not slug(rom) and nm not in al})
+    bad = sorted({st for st, au, _ in pages for nm, rom in au if nm in al and slug(rom) != al[nm]})
+    norom = sorted({nm for _, au, _ in pages for nm, rom in au if not slug(rom) and nm not in al})
     print(f"台帳 {len(reg)} 人 / 台帳に無い人 {len(new)} / 頁の値が台帳と違う頁 {len(bad)} / アドレスの重なり {len(dup)} / よみからローマ字を作れない人 {len(norom)}")
     if norom:
         print("  作れない人の例:", "、".join(norom[:8]))
     if dup:
         print("  ★重なり:", dup[:10])
         return 1
+    # ★新しい人・よみの無い人が、前から居る人と書かれ方だけ違わないか(2026-12-27: 「さいとうプロ」と「さいとう・プロ」型 46組)
+    tw = twins(set(new) | {n for _, _, nk in pages for n in nk if n not in reg}, set(reg) | set(new))
+    if tw:
+        print(f"  ★書かれ方だけ違う人 {len(tw)}(同じ人なら data/seeds/author-name-variants.tsv に1行。 別の人ならそのまま):")
+        for n, xs in tw[:20]:
+            print(f"     {n} ↔ {'、'.join(xs)}")
     if a.add and new:
         REG.write_text(json.dumps(dict(sorted(al.items())), ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
         print(f"  台帳へ {len(new)} 人を足した")

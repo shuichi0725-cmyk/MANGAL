@@ -1,26 +1,25 @@
 {
  "generated_for": "data/manga.v2",
  "generated_at": "2026-12-27",
- "pages": 68833,
+ "pages": 68809,
  "pages_no_holes": 6111,
  "by_field": {
-  "magazine": 44577,
-  "alt_title_en": 31363,
-  "anilist_unmatched": 30859,
-  "release_date_month_only": 29267,
-  "synopsis": 25415,
-  "catch": 18975,
-  "cover_all_missing": 10232,
+  "magazine": 44554,
+  "alt_title_en": 31355,
+  "anilist_unmatched": 30835,
+  "release_date_month_only": 29250,
+  "synopsis": 25396,
+  "catch": 18956,
+  "cover_all_missing": 10220,
   "synonyms_japanese": 4029,
-  "demographic": 1661,
+  "demographic": 1659,
   "genres": 939,
-  "author_kana_missing": 193,
-  "author_unknown": 16
+  "author_kana_missing": 181
  },
  "by_severity": {
-  "T2": 194717,
-  "T0": 2600,
-  "T1": 209
+  "T2": 194595,
+  "T0": 2598,
+  "T1": 181
  },
  "t0_blockers": [
   {
@@ -2140,10 +2139,6 @@
    "field": "demographic"
   },
   {
-   "slug": "gyakkyounimakenaichaariiburaun",
-   "field": "demographic"
-  },
-  {
    "slug": "gyara-nomi-joshi-to-ramen-ojisan",
    "field": "demographic"
   },
@@ -2201,10 +2196,6 @@
   },
   {
    "slug": "haikaburitohimitsunoyakata",
-   "field": "demographic"
-  },
-  {
-   "slug": "haikei-catalog-mangaka-animeetaa-hikkei-no-shashin-shiryoushuu",
    "field": "demographic"
   },
   {

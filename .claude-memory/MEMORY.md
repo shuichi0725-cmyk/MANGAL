@@ -54,7 +54,7 @@
 - [⏳カムイ外伝型の横展開(#38・8/17一括canonicalの同名別作凍結・残りウルトラセブン等)](split_mix_followup_2026_12_06.md)
 - [★統合台帳(holes を残すのは _holes-persist.py)](intake_manifest_ledger_live.md)
 - [★著者データ全源](author_data_map.md)
-- [★作者の頁のアドレスは台帳で固定(author-keys.json)](author_address_registry.md)
+- [★作者の頁のアドレスは台帳で固定(author-keys.json)・⏳旧字/新字の同じ人36組は裁定待ち](author_address_registry.md)
 - [★題のよみの助詞はワ・オ+作者のよみの決まり(_kana_rules.py)](kana_rules_wa_o.md)
 ## 本番待ち・宿題
 - [⏳総点検=12/27に18,049頁を直し・寄せ集め1,091頁を外し・画集238冊を移した(次の週次で本番)・残りの型は README](bulk_check_consult_2026_12_26.md)

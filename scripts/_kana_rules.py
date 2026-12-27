@@ -215,6 +215,45 @@ def tidy_author_name(name: str | None) -> str:
     return v.get(n, n)
 
 
+# 旧字体・異体字 → 今の字(同じ字の書き方の違いだけ)。 name_key が使う
+_OLD_FORMS = """
+亞亜 惡悪 壓圧 圍囲 醫医 爲為 壹壱 稻稲 飮飲 隱隠 營営 榮栄 衞衛 驛駅 悅悦 閱閲 圓円 緣縁 艷艶 應応 歐欧 櫻桜 奧奥 橫横 溫温 穩穏 假仮 價価 畫画 會会 繪絵 壞壊 懷懐 槪概 擴拡 殼殻
+覺覚 學学 嶽岳 樂楽 渴渇 勸勧 卷巻 寬寛 歡歓 罐缶 觀観 關関 陷陥 顏顔 歸帰 氣気 龜亀 僞偽 戲戯 犧犠 舊旧 據拠 擧挙 虛虚 峽峡 狹狭 鄕郷 曉暁 區区 驅駆 勳勲 薰薫 徑径 惠恵 揭掲 溪渓
+經経 繼継 莖茎 螢蛍 輕軽 鷄鶏 藝芸 擊撃 儉倹 劍剣 劒剣 圈圏 檢検 權権 獻献 硏研 縣県 險険 顯顕 驗験 嚴厳 效効 廣広 恆恒 鑛鉱 號号 國国 黑黒 濟済 齋斎 齊斉 劑剤 册冊 雜雑 參参 慘惨
+棧桟 蠶蚕 贊賛 殘残 絲糸 齒歯 兒児 辭辞 濕湿 實実 舍舎 釋釈 壽寿 收収 從従 澁渋 獸獣 縱縦 肅粛 處処 緖緒 敍叙 奬奨 將将 涉渉 燒焼 稱称 證証 乘乗 剩剰 壤壌 孃嬢 條条 淨浄 狀状 疊畳
+穰穣 讓譲 釀醸 觸触 寢寝 愼慎 眞真 盡尽 圖図 粹粋 醉酔 隨随 髓髄 數数 樞枢 瀨瀬 聲声 靜静 攝摂 專専 戰戦 淺浅 潛潜 纖繊 踐践 錢銭 禪禅 雙双 壯壮 搜捜 插挿 巢巣 爭争 瘦痩 總総 聰聡
+莊荘 裝装 騷騒 增増 臟臓 藏蔵 卽即 屬属 續続 墮堕 體体 對対 帶帯 滯滞 臺台 瀧滝 擇択 澤沢 單単 擔担 膽胆 團団 彈弾 斷断 癡痴 遲遅 晝昼 蟲虫 鑄鋳 廳庁 徵徴 聽聴 鎭鎮 遞逓 鐵鉄 轉転
+點点 傳伝 黨党 盜盗 燈灯 當当 鬪闘 德徳 獨独 讀読 屆届 繩縄 貳弐 惱悩 腦脳 霸覇 廢廃 拜拝 賣売 麥麦 發発 髮髪 拔抜 晚晩 蠻蛮 祕秘 濱浜 濵浜 甁瓶 拂払 佛仏 倂併 竝並 變変 邊辺 邉辺
+步歩 舖舗 寶宝 萠萌 豐豊 沒没 飜翻 每毎 萬万 滿満 默黙 彌弥 藥薬 與与 豫予 餘余 譽誉 搖揺 樣様 謠謡 來来 賴頼 亂乱 覽覧 龍竜 兩両 獵猟 綠緑 壘塁 淚涙 勵励 禮礼 靈霊 齡齢 曆暦 歷歴
+戀恋 鍊錬 爐炉 勞労 樓楼 郞郎 錄録 祿禄 亙亘 灣湾 瑤瑶 遙遥 槇槙 凜凛 嶋島 嶌島 冨富 﨑崎 髙高 渕淵 薮藪 桒桑 舘館 曾曽 鷗鴎 兔兎 頰頬 剝剥 塡填 峯峰 埜野 穗穂 鹽塩 瀆涜 彥彦 靑青
+淸清 黃黄 靱靭 籠篭 檜桧 蘆芦 ヶケ ヵカ 薗園
+"""
+_OLD = str.maketrans({x[0]: x[1] for x in _OLD_FORMS.split()})
+
+
+def name_key(name: str | None) -> str:
+    """書かれ方の違い(記号・空白・大文字小文字・旧字体・「株式会社」)を除いた名前。 これが同じ2つの名前は、同じ人かもしれない。
+    ★「かもしれない」だけ(kai と KAI は別の人のことが多い)= 自動ではまとめない。 国会図書館の作者見出しで確かめてから author-name-variants.tsv に書く。"""
+    s = unicodedata.normalize("NFKC", re.sub("[\ufe00-\ufe0f\U000e0100-\U000e01ef]", "", str(name or ""))).translate(_OLD)
+    return re.sub(r"[\W_]+", "", re.sub("株式会社|有限会社", "", s)).lower()
+
+
+_SPELL: dict | None = None
+
+
+def other_spellings(name: str | None) -> list:
+    """その人の、ほかの書かれ方(表の左側)。 検索の別名に使う = 「漫☆画太郎」にそろえた後も「漫・画太郎」で見つかる。
+    サイトの検索は「・」「-」「ー」と空白と大文字小文字の違いを自分でそろえる(lib/romaji.ts)ので、それだけの違いと、注記が付いただけの物は要らない。"""
+    global _SPELL
+    if _SPELL is None:
+        nz = lambda s: re.sub(r"[\s・ー\-]", "", unicodedata.normalize("NFKC", s)).lower()
+        _SPELL = {}
+        for a, b in name_variants().items():
+            if "|" not in b and nz(b) not in nz(a):
+                _SPELL.setdefault(b, []).append(a)
+    return _SPELL.get(str(name or "").strip(), [])
+
+
 def _split_joined(lst: list) -> list:
     """表で「A|B」と書いた名前(2人がつながった物)を、同じ役の2人に分ける。 よみは表の値だけ(無ければ付けない)。"""
     out = []
@@ -285,6 +324,8 @@ if __name__ == "__main__":
     assert fix_particles("私は彼を愛する", "ワタシハカレヲアイスル") == "ワタシワカレオアイスル"
     assert fix_particles("母は強し", "ハハハツヨシ") == "ハハワツヨシ"
     assert tidy_author_name("新井　英樹") == "新井英樹" and tidy_author_name("J.R. ウォード") == "J.R. ウォード" and tidy_author_name("カズ 山本") == "カズ 山本"
+    assert name_key("さいとう・プロ") == name_key("さいとうプロ") and name_key("竹宮惠子") == name_key("竹宮恵子") and name_key("楢󠄀崎ねねこ") == name_key("楢崎ねねこ") and name_key("明") != name_key("明石")
+    assert other_spellings("髙田郁") == ["高田郁"] and other_spellings("OKAMA") == [] and other_spellings("新井英樹") == []
     assert tidy_author_name("高田 郁") == "髙田郁" and tidy_author_name("kai") == "kai" and tidy_author_name("KAI") == "KAI"
     d_ = {"authors": [{"name": "新井 英樹", "role": "writer", "kana": "アライ ヒデキ"}, {"name": "新井英樹", "role": "artist"}]}
     assert tidy_authors(d_) and d_["authors"] == [{"name": "新井英樹", "role": "writer_artist", "kana": "アライヒデキ"}], d_

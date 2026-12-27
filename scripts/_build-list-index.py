@@ -8,6 +8,8 @@ loadData.loadMangaListIndex() がこれを読む。検証(loadData)は別途 man
 import sys, json, glob, time, os, re
 sys.stdout.reconfigure(encoding="utf-8")
 import yaml
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _kana_rules import other_spellings  # noqa: E402  作者の「ほかの書かれ方」
 try: from yaml import CSafeLoader as L
 except ImportError: from yaml import SafeLoader as L
 
@@ -289,7 +291,9 @@ for f in _files:
                + [o.get("name") for o in (d.get("other_names") or []) if o.get("name")]
                # ★巻の個別題(title_display)も検索可: 「副題(著者)〔新N〕」から括弧書きを剥いだ純副題を拾う
                + [t for e in (d.get("editions") or []) for v in (e.get("volumes") or [])
-                  for t in [re.sub(r"[（(].*?[)）]|〔.*?〕", "", str(v.get("title_display") or "")).strip()] if t],
+                  for t in [re.sub(r"[（(].*?[)）]|〔.*?〕", "", str(v.get("title_display") or "")).strip()] if t]
+               # ★作者の「ほかの書かれ方」も検索可(2026-12-27: 名前を1つにそろえた後も、漫・画太郎 / 月ケ瀬ゆりの で引ける)
+               + [x for a in aus + oaus for x in other_spellings(a.get("name"))],
         "au": [a.get("name") for a in aus if a.get("name")]
               + [a.get("name") for a in oaus if a.get("name")]
               + [c.get("name") for c in (d.get("credits") or []) if c.get("name")],

@@ -4385,3 +4385,8 @@ dedup:
   title: Warning(9)
   isbns: 1
   note: '2026-12-26 同じ作品が2ページに分かれていたので1つにした(裏付け = docs/production-diagnostics/same-work-two-pages-rulings-20261226.tsv)。ユーザGO「6表を作り裏付けるるなら直して」'
+- drop: moegi-sensation-2009
+  canonical: moegi-sensation
+  title: MOEGI・せんせーしょん!
+  isbns: 2
+  note: '2026-12-27 同じ作品の文庫版が別の頁になっていた(作者欄が「戸川?友」と化けていた)。元の頁の文庫版にまとめた。ユーザ Go「まず2と3終わらせて。」(2026-12-27)'
