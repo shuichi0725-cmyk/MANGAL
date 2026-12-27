@@ -57,9 +57,6 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
   `author-keys`(masters-json の前)= **作者の頁のアドレスの台帳** `data/seeds/author-keys.json` に新しい人を足す。台帳に在る人のアドレスは、よみを直しても同じよみの人が増えても動かない。
   「★書かれ方だけ違う人」が出たら、国会図書館の作者見出しで同じ人か確かめ、同じなら `data/seeds/author-name-variants.tsv` に1行足して該当頁を反映する(別の人ならそのまま)。
   「アドレスの重なり」が 0 でなければ exit 1 = 台帳を見る。**台帳の行は消さない・書き換えない**(名前の字を直した同じ人だけ、名前の方を書き換える)。
-- ★2026-12-27 の直しの後の最初の週次は、作者の頁が約4,480増え(よみ・ローマ字が無くて頁が無かった人)、漫画の頁が約1,375・作者の頁が約860減る
-  (寄せ集めの本を外した・画集を棚へ移した)。**R2 の削除は約4,500ファイル(+古い部品)の見込み = 上限 3,000 で止まる** → `.cache/r2-pruned-*.txt` の一覧が
-  `data/seeds/pending-r2-prune.jsonl` と作者の頁だけなのを見て、`_r2sync.ps1 -PruneMax <出た件数+100>` で続ける(この1回だけ)。
 - ai-reviews 等 seed 由来はそのまま(生成不要)。
 - ★★**2026-11-15 から下の「未反映書影の反映」は step1 が自動でやる**(step `cover-unreflected` = cover-refresh の直後・shinkan と索引の前。
   非空の時だけ promote を連鎖)。手で挟む必要は無い。step1 完了後に `_cover-override-unreflected.py` を回して「未反映 0」を見るだけでよい
@@ -90,6 +87,8 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
 set -o pipefail; python scripts/_weekly-preflight.py --fix 2>&1 | tee .cache/preflight.log     # FAILが1つでもあればビルド開始禁止(exit 1)
 ```
 - 内蔵: コード未コミット検査(2026-07-04実害)/timeout=300/D:空き20GB+/out・.next junction再作成(★実体dirは絶対に自動削除しない=中身有りは手動退避を指示)/staging junction+masters6+索引3本の同期/生成物鮮度WARN。
+  ★**ビルドが読む data/ のファイルが作業場所(.cache/proddata)に全部在るか**も見る(2026-12-27〜。`lib/*.ts` の `path.join(DATA_DIR, "…")` を拾って突き合わせ・無ければ FAIL)。
+  無いとビルドは止まらず画面だけが黙って欠ける(同日実踏: 巻の表紙の索引 `vc/` が無く、特装版の頁で通常版の表紙が 1,301件中 0件しか出ていなかった・別名の索引が無くホームの件数がずれた)。
 - ★ISBN消失FAIL(理由なしN件)の標準対応(2026-08-31確立): 1件ずつ調べる前に**機械帰属**=
   snapshot日以降の `git log -p -- data/seeds/` の -行ISBN net集合と突合(大半が裁定済み作業の正当削除)。
   残りは `git log -S <isbn>`。全件コミットに紐付いたら `data/seeds/isbn-loss-acknowledged.jsonl` へ
@@ -170,8 +169,11 @@ set -o pipefail; python scripts/_weekly-postbuild.py 2>&1 | tee .cache/postbuild
 
 ### 4. R2 同期 (差分PUT + ★不要頁の削除)
 ```
-python scripts/_r2-sync.py --bucket mangal-site --prune
+python scripts/_prune-check.py                             # ★先に(2026-12-27〜・数秒・読み取り専用): 消えるページに理由が在るか
+python scripts/_r2-sync.py --bucket mangal-site --prune    # 実際は _r2sync.ps1 を WMI で起こす(下の「ビルド環境の罠」)
 ```
+- ★**`_prune-check.py` が exit 1 なら同期しない**(理由の無い作品ページ・行き先の無い転送が在る)。上限に当たる週は、付ける `-PruneMax` の値まで出る
+  = 一度止めてからやり直さず、最初からその値で1回で流す(2026-12-27 = 4,684件を1回で完了)。
 - ★**アップ無しのリハーサル= `--dry --prune`**(認証不要。索引/カレンダー overlay+差分計算+prune判定だけで終了。
   2026-09-02実測: ハッシュ照合~10分、PUT 180,880 / 削除136 と出た=CODE週の全量PUT見込みが事前に分かる)。
 - ★**2026-09-08 夜 2回目(CODE週・同日再走)**: 手順1 **1h05m**(書影refresh 33分=1,408巻→更新15巻/14頁)/ ビルド **46分** /
@@ -209,8 +211,7 @@ python scripts/_deploy-worker.py
   ③削除キーは実行前に `.cache/r2-pruned-<日時>.txt` へ必ず記録
 - 中止された時は一覧を確認し、意図した削除なら `--prune --prune-max <件数+100>` で再実行
   (デタッチ起動なら `_r2sync.ps1` の引数に `-PruneMax <件数+100>`)。
-  ★2026-12-26 実踏(改名1,743・非掲載670・作者395 = 候補5,752): 一覧の確かめ方 = 消える漫画ページが **転送表(slug-aliases)か非掲載の台帳
-  (pending-r2-prune)のどちらかに必ず在る**事と、転送先のページが out/ に在る事を機械で突き合わせる(どちらにも無い=0 が合格)。
+  一覧の確かめ方 = 上の `_prune-check.py`(消える作品ページが転送表か外した頁の台帳に必ず在る事・転送先が out/ に在る事)。
   ★旧版は削除を止めた回でも台帳(`.cache/r2-manifest.json`)を今回分だけで上書きしていて、再実行しても候補0件=旧ページが200で残る穴だった。
   今は「消していないキー N 件は台帳に残した」と出る。
 - ★★**ISBN消失snapshot / prune待ち台帳の突合は finalize が自動実行**(2026-08-26 機械化):

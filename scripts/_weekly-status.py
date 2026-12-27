@@ -100,7 +100,7 @@ def main():
     m = re.search(r"完了: put (\d+)", rl)
     stage("R2同期", mt(".cache/r2sync.exit"), (code.group(1) == "0") if code else None,
           f"PUT {int(m.group(1)):,}" if m else (f"EXIT={code.group(1)}" if code else ""),
-          "WMI で scripts/weekly/_r2sync.ps1(exit 4=KVだけ失敗→_kv-redirects-sync.py 単独・r2-sync 再実行禁止)")
+          "先に python scripts/_prune-check.py(消えるページの理由・-PruneMax の値)→ WMI で scripts/weekly/_r2sync.ps1(exit 4=KVだけ失敗→_kv-redirects-sync.py 単独・r2-sync 再実行禁止)")
     fin_t = mt(".cache/prod-deploy-marker.json")
     stage("finalize", fin_t, True if fin_t else None, "", "python scripts/_weekly-finalize.py 2>&1 | tee .cache/finalize.log")
     last = ""
