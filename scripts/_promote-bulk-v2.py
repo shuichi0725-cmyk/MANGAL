@@ -182,6 +182,13 @@ def _special_fix_map():
 #   楽天の題(手元の題索引 + 予約収穫の履歴)で「特装版/限定版…」を名乗るかを見る。
 #   ★手元に無い PC では題が引けない = 従来どおり(種2優先)に倒れる(誤って入れ替えない側)。
 _SPECIAL_SWAPS: list = []   # (通常版ISBN, 特装版ISBN) = 今回入れ替えた巻(終了時に件数を出す)
+# ★通常版ISBN → 先に出た特装版の発売日(2026-12-28)。 限定版が先・通常版が何年か後に出た本(ナイトミルクヘブン 2017→2020)で、
+#   入れ替えた後も「始まりの年」を最初に本が出た年のままにする。 年の計算だけに使う(巻の発売日は通常版の日付)。
+_SEF_FIRST: dict = {}
+def _first_pub(v):
+    d = str(v.get("release_date") or "")
+    s = _SEF_FIRST.get(_norm_isbn(v.get("isbn13"))) if v.get("isbn13") else None
+    return min(d, s) if d and s else d
 _SPECIAL_TITLE_RE = re.compile(r"特装版|限定版|特別版|豪華版|同梱版|特装|限定")
 _RAKUTEN_TITLES = None
 def _rakuten_title(isbn):
@@ -3359,7 +3366,7 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
     sc = _STATUS_CORR.get(slug) or _STATUS_CORR.get(o.get("slug") or "")
     eds = o.get("editions") or []
     if recalc_years:
-        ys = [int(str(v["release_date"])[:4]) for e in eds
+        ys = [int(_first_pub(v)[:4]) for e in eds
               for vs in [e.get("volumes") or []] + [x.get("volumes") or [] for x in (e.get("versions") or [])]
               for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
         if ys and eov.get("year_started") is None:
@@ -3372,7 +3379,7 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
             pvm: dict = {}
             for e in stds:
                 for v in (e.get("volumes") or []):
-                    n, d = v.get("number"), v.get("release_date")
+                    n, d = v.get("number"), _first_pub(v)
                     if n and d and (n not in pvm or str(d) < str(pvm[n])):
                         pvm[n] = str(d)
             if pvm and pvm[max(pvm)][:4].isdigit():
@@ -5369,6 +5376,9 @@ def main():
                 if _sef_k in _sef_ovr:
                     _v["cover_url"] = _norm_cover_ex(_sef_ovr[_sef_k]) or None
                 if _c.get("normal_date"):
+                    _od = str(_v.get("release_date") or "")
+                    if _od and _od[:4] < str(_c["normal_date"])[:4]:
+                        _SEF_FIRST[_norm_isbn(_c["normal_isbn"])] = _od
                     _v["release_date"] = _c["normal_date"]
                 _var = _c.get("variant") or {}
                 _v["variants"] = [{k: _var.get(k) for k in ("label", "isbn13", "cover_url", "price")}]

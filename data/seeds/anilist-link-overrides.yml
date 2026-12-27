@@ -1502,3 +1502,288 @@ overrides:
   # 2026-12-27 同じ題の別の作者の読み切りに結び付いていた(総点検で見つけた物)。別の作品のあらすじ・ジャンルが載っていた
   - {key: "qid:Q11666180|name:ピアス", action: drop}
   - {key: "qid:Q11270850|name:リンゴ", action: drop}
+  # 2026-12-28 同じ題の別の作者の作品に結び付いていた頁(表紙を1件ずつ見比べて確かめた)。正しい作品が在る物は付け替え、無い物は外す
+  - {key: "qid:Q11561033|name:17歳", action: drop}
+  - {key: "name:葉芝真己|name:A to z", action: relink, to_id: 36208}
+  - {key: "name:梨村なる|name:愛だの、恋だの。", action: drop}
+  - {key: "qid:Q11677649|name:愛玩教師", action: drop}
+  - {key: "qid:Q11476822|name:赤い靴", action: drop}
+  - {key: "qid:Q11671970|name:アルプスの少女ハイジ", action: drop}
+  - {key: "qid:Q3478624|name:甘えんじゃねぇよ!", action: drop}
+  - {key: "qid:Q9320748|name:アマガミ～すなおのそのあと～", action: relink, to_id: 47607}
+  - {key: "qid:Q9019844|name:アムネジア", action: drop}
+  - {key: "name:瀬都ナルミ|name:Ares", action: drop}
+  - {key: "qid:Q11323688|name:バックステージ", action: drop}
+  - {key: "qid:Q11399441|name:ベートーベン", action: drop}
+  - {key: "qid:Q11599191|name:ビックリマン", action: relink, to_id: 218869}
+  - {key: "qid:Q11659258|name:微熱", action: drop}
+  - {key: "name:金田伊功|name:バース", action: drop}
+  - {key: "qid:Q11531267|name:Birthday", action: drop}
+  - {key: "qid:Q11455219|name:Bitter Trap", action: drop}
+  - {key: "qid:Q24045825|name:ブラインド・デート", action: drop}
+  - {key: "qid:Q9215775|name:BLT", action: drop}
+  - {key: "qid:Q60627559|name:ボディランゲージ", action: drop}
+  - {key: "qid:Q1050794|name:慕情", action: drop}
+  - {key: "qid:Q11463826|name:ブーゲンビリア", action: relink, to_id: 214885}
+  - {key: "qid:Q1332841|name:Box|sub:暗い箱", action: drop}
+  - {key: "name:こうじま奈月|name:Boys life", action: drop}
+  - {key: "qid:Q6410148|name:謝肉祭", action: drop}
+  - {key: "qid:Q20042291|name:カリスマ", action: drop}
+  - {key: "qid:Q11603026|name:CHERRY", action: drop}
+  - {key: "qid:Q6666477|name:地球最後の日", action: drop}
+  - {key: "qid:Q11385542|name:チョコレート・キス", action: drop}
+  - {key: "qid:Q463594|name:ちょこれいと", action: relink, to_id: 47720}
+  - {key: "name:ぽんこつわーくす|name:超昂閃忍ハルカ", action: relink, to_id: 166708}
+  - {key: "name:夏原エヰジ|name:Cocoon", action: drop}
+  - {key: "qid:Q11589661|name:Cool!", action: drop}
+  - {key: "qid:Q13365079|name:クラッシュバンディクー", action: relink, to_id: 55510}
+  - {key: "qid:Q64996143|name:Cross", action: drop}
+  - {key: "qid:Q11560171|name:CUT!!", action: drop}
+  - {key: "qid:Q8193684|name:大空魔竜ガイキング", action: drop}
+  - {key: "qid:Q43424557|name:だいすき", action: drop}
+  - {key: "qid:Q45819660|name:抱きしめたい", action: drop}
+  - {key: "qid:Q60627555|name:Darling!", action: drop}
+  - {key: "qid:Q11557567|name:堕天", action: drop}
+  - {key: "qid:Q11653302|name:デビュー", action: drop}
+  - {key: "qid:Q16482060|name:電人ザボーガー", action: relink, to_id: 187532}
+  - {key: "qid:Q11473033|name:Doll", action: relink, to_id: 43796}
+  - {key: "name:太田康徳|name:Doubles!", action: drop}
+  - {key: "qid:Q11668640|name:二重奏", action: drop}
+  - {key: "qid:Q1578169|name:エデン", action: drop}
+  - {key: "qid:Q11405238|name:EDEN", action: relink, to_id: 193117}
+  - {key: "qid:Q11461285|name:エジソン", action: drop}
+  - {key: "qid:Q9215775|name:EGOIST", action: drop}
+  - {key: "qid:Q3138661|name:ESC.ape", action: drop}
+  - {key: "name:ゆきもりりょう|name:フェイス", action: drop}
+  - {key: "name:虫歯|name:フェイクファー", action: drop}
+  - {key: "qid:Q11405238|name:ファウスト", action: relink, to_id: 191303}
+  - {key: "qid:Q11603403|name:ファイアーエムブレム", action: relink, to_id: 31306}
+  - {key: "name:佐野真砂輝,わたなべ京|name:ファイアーエムブレム", action: drop}
+  - {key: "qid:Q11624410|name:ファイアーエムブレム 聖戦の系譜", action: relink, to_id: 41712}
+  - {key: "qid:Q11510591|name:ファイアーエムブレム トラキア776", action: drop}
+  - {key: "name:わたなべ京|name:ファイアーエムブレム", action: relink, to_id: 132920}
+  - {key: "qid:Q112238233|name:フラワー", action: drop}
+  - {key: "qid:Q11229086|name:フシダラ", action: drop}
+  - {key: "name:火野俊平|name:風俗王", action: drop}
+  - {key: "qid:Q8917466|name:Garland", action: drop}
+  - {key: "qid:Q11605805|name:餓狼伝説", action: drop}
+  - {key: "qid:Q535183|name:源氏物語", action: relink, to_id: 159562}
+  - {key: "qid:Q958256|name:源氏物語", action: drop}
+  - {key: "qid:Q11394041|name:限定彼女", action: drop}
+  - {key: "qid:Q11365176|name:ギフト", action: drop}
+  - {key: "name:Moonstone|name:Gift", action: drop}
+  - {key: "qid:Q11428743|name:gift", action: drop}
+  - {key: "qid:Q60627555|name:Gift", action: drop}
+  - {key: "qid:Q38277645|name:ガールフレンド", action: drop}
+  - {key: "qid:Q11256629|name:ガールズトーク", action: drop}
+  - {key: "qid:Q7339093|name:Go!go!heaven!!", action: drop}
+  - {key: "qid:Q18233587|name:ごあいさつ|sub:田島列島短編集", action: drop}
+  - {key: "qid:Q11330386|name:Go go・heaven", action: relink, to_id: 38500}
+  - {key: "qid:Q11267196|name:はい、チーズ!!!", action: relink, to_id: 213557}
+  - {key: "qid:Q1319237|name:白鯨", action: relink, to_id: 176701}
+  - {key: "name:ひらく椥|name:薄桜鬼", action: relink, to_id: 53353}
+  - {key: "qid:Q11279182|name:ハムレット", action: drop}
+  - {key: "name:松野美鳥|name:花", action: drop}
+  - {key: "qid:Q6838451|name:花に嵐!", action: drop}
+  - {key: "qid:Q11553925|name:華の宴", action: drop}
+  - {key: "qid:Q11632868|name:花いちもんめ", action: drop}
+  - {key: "qid:Q11500003|name:花物語", action: drop}
+  - {key: "qid:Q11281122|name:HAPPY BIRTHDAY", action: drop}
+  - {key: "qid:Q11409648|name:HAPPY BIRTHDAY", action: drop}
+  - {key: "qid:Q11466564|name:HAPPY DAYS", action: drop}
+  - {key: "qid:Q471137|name:HARVEST", action: drop}
+  - {key: "qid:Q11388090|name:初華", action: drop}
+  - {key: "name:中村雅|name:初恋", action: drop}
+  - {key: "name:ShimoyamaTakashi|name:HELLO!!", action: drop}
+  - {key: "qid:Q9019518|name:ヘンカノ", action: drop}
+  - {key: "qid:Q18545787|name:陽のあたる場所", action: drop}
+  - {key: "name:又吉直樹|name:火花", action: drop}
+  - {key: "qid:Q17160231|name:ヒドイ男", action: drop}
+  - {key: "qid:Q11480142|name:ひまわり", action: drop}
+  - {key: "qid:Q11422738|name:ひめごと", action: drop}
+  - {key: "qid:Q9332488|name:ひみつ", action: drop}
+  - {key: "name:めぐみ京香|name:ヒミツの花園", action: drop}
+  - {key: "qid:Q11278399|name:秘密の花園", action: drop}
+  - {key: "qid:Q11388964|name:ひなた", action: drop}
+  - {key: "qid:Q6965929|name:ホーム・ドラマ", action: drop}
+  - {key: "qid:Q9139736|name:Honey Moon", action: relink, to_id: 34349}
+  - {key: "qid:Q11276127|name:星のカービィ", action: relink, to_id: 81917}
+  - {key: "qid:Q112237875|name:星のカービィ|sub:まんぷくプププファンタジー", action: relink, to_id: 145133}
+  - {key: "qid:Q11505152|name:Howling", action: drop}
+  - {key: "name:けんたろう|name:百騎夜行", action: relink, to_id: 88589}
+  - {key: "qid:Q2857952|name:I LOVE YOU", action: drop}
+  - {key: "qid:Q11394041|name:いちご・みるく", action: drop}
+  - {key: "qid:Q128840997|name:イチカバチカ", action: drop}
+  - {key: "qid:Q11664780|name:異邦人", action: drop}
+  - {key: "qid:Q16263950|name:いくじなしの恋", action: drop}
+  - {key: "qid:Q9359938|name:旬", action: drop}
+  - {key: "name:すあま|name:インモラル|sub:目覚めたら不倫漬けの人妻だった", action: drop}
+  - {key: "qid:Q11368912|name:Imp!", action: drop}
+  - {key: "qid:Q132461860|name:いぬ会社", action: drop}
+  - {key: "name:たなかしんこ|name:いっしょに歩こう", action: drop}
+  - {key: "qid:Q11541279|name:いとをかし", action: drop}
+  - {key: "qid:Q11516658|name:いとこ同士", action: drop}
+  - {key: "qid:Q11412836|name:いつも、あなたのことばかり。", action: drop}
+  - {key: "qid:Q11267194|name:Jealousy", action: drop}
+  - {key: "name:西岡兄妹|name:地獄", action: relink, to_id: 102731}
+  - {key: "qid:Q7334539|name:Juicy", action: drop}
+  - {key: "qid:Q11438983|name:十五少年漂流記", action: drop}
+  - {key: "qid:Q11414350|name:籠の鳥", action: drop}
+  - {key: "name:創美社|name:神様お願い!", action: drop}
+  - {key: "qid:Q11303326|name:かんとく", action: drop}
+  - {key: "name:マーガレット・ミッチェル|name:風と共に去りぬ", action: drop}
+  - {key: "name:古田久恵|name:禁断の果実", action: drop}
+  - {key: "qid:Q110403918|name:キラ・キラ", action: drop}
+  - {key: "qid:Q11359655|name:キラ・キラ", action: relink, to_id: 89223}
+  - {key: "qid:Q551359|name:機神", action: drop}
+  - {key: "qid:Q59551930|name:こちら、あたためますか?", action: drop}
+  - {key: "qid:Q11364641|name:恋検", action: drop}
+  - {key: "qid:Q16264777|name:恋唄", action: drop}
+  - {key: "qid:Q11278504|name:ここだけの話", action: drop}
+  - {key: "qid:Q11279291|name:コロンブス", action: drop}
+  - {key: "qid:Q11624649|name:紅艶", action: drop}
+  - {key: "name:黒川あづさ|name:黒い羊", action: drop}
+  - {key: "qid:Q11572014|name:空中庭園", action: drop}
+  - {key: "qid:Q11548393|name:喰うか、喰われるか", action: drop}
+  - {key: "name:松森正/北河正郎|name:恐怖への招待", action: drop}
+  - {key: "qid:Q11395926|name:境界線", action: drop}
+  - {key: "qid:Q11388090|name:LOVE BEAST", action: drop}
+  - {key: "qid:Q20042581|name:LOVE DRUG", action: drop}
+  - {key: "qid:Q11523385|name:ラブジュース", action: drop}
+  - {key: "name:梅沢春人|name:Love ＆ peace", action: drop}
+  - {key: "qid:Q47470180|name:ラブ・ポーション", action: drop}
+  - {key: "qid:Q11370679|name:LUCKY STRIKE", action: drop}
+  - {key: "qid:Q11424848|name:Magic|sub:競技カラテドー漫画", action: drop}
+  - {key: "qid:Q471103|name:魔法使いの弟子", action: drop}
+  - {key: "qid:Q11643425|name:MAKOTO", action: drop}
+  - {key: "qid:Q9332488|name:めまい", action: drop}
+  - {key: "qid:Q11260291|name:メメ", action: relink, to_id: 219967}
+  - {key: "qid:Q11528722|name:ミックス。", action: drop}
+  - {key: "qid:Q11560265|name:みみっく", action: drop}
+  - {key: "qid:Q11596354|name:Miracle", action: drop}
+  - {key: "qid:Q3776935|name:ミスターレディ", action: drop}
+  - {key: "name:植木金矢|name:宮本武蔵", action: relink, to_id: 47718}
+  - {key: "qid:Q11590535|name:宮本武蔵", action: relink, to_id: 196036}
+  - {key: "name:富野由悠季|name:機動戦士ガンダム00", action: relink, to_id: 36732}
+  - {key: "qid:Q3194504|name:Mother", action: drop}
+  - {key: "qid:Q11258271|name:マザー・テレサ", action: drop}
+  - {key: "qid:Q723853|name:無防備都市", action: drop}
+  - {key: "name:雪魚|name:息子の彼女", action: relink, to_id: 205260}
+  - {key: "qid:Q11366646|name:needle", action: drop}
+  - {key: "qid:Q11463550|name:願ったり、叶ったり。", action: drop}
+  - {key: "qid:Q11476822|name:熱帯夜", action: drop}
+  - {key: "qid:Q21019283|name:ナイトゲーム", action: drop}
+  - {key: "qid:Q11278399|name:人形の家", action: drop}
+  - {key: "name:沢田ふろぺ|name:ニセ婚!", action: drop}
+  - {key: "qid:Q96675380|name:お熱いのがお好き?", action: drop}
+  - {key: "qid:Q11267967|name:お気に召すまま。", action: drop}
+  - {key: "qid:Q11307079|name:お気に召すまま|sub:シギサワカヤ短編集", action: relink, to_id: 109717}
+  - {key: "qid:Q9146730|name:お気に召すまま?", action: drop}
+  - {key: "qid:Q11278840|name:想い人", action: drop}
+  - {key: "qid:Q11470669|name:おねがい", action: drop}
+  - {key: "qid:Q11583978|name:鬼姫", action: drop}
+  - {key: "qid:Q11587362|name:お兄ちゃんのいうとおり", action: drop}
+  - {key: "qid:Q11624305|name:ONLY ONE!", action: drop}
+  - {key: "name:ガストン・ルルー|name:オペラ座の怪人", action: drop}
+  - {key: "qid:Q52717668|name:オセロ", action: drop}
+  - {key: "name:Sachiyo|name:王様ゲーム", action: drop}
+  - {key: "name:永松健夫|name:黄金バット", action: relink, to_id: 158678}
+  - {key: "name:L.F.バウム|name:オズの魔法使い", action: drop}
+  - {key: "qid:Q18818317|name:パラベラム", action: relink, to_id: 37324}
+  - {key: "qid:Q84976173|name:パラダイス", action: relink, to_id: 106892}
+  - {key: "qid:Q11657910|name:PARTY", action: drop}
+  - {key: "name:アトラス|name:ペルソナQシャドウオブザラビリンスSide:P4", action: drop}
+  - {key: "name:佐野真砂輝|name:プラチナ", action: drop}
+  - {key: "qid:Q11598040|name:ポンチョ", action: drop}
+  - {key: "qid:Q276378|name:Pops", action: drop}
+  - {key: "qid:Q2601844|name:PRIVATE LESSON", action: drop}
+  - {key: "qid:Q441692|name:プライベートレッスン|sub:永遠のハリウッドロマンス", action: relink, to_id: 221134}
+  - {key: "qid:Q11535017|name:Pure", action: drop}
+  - {key: "qid:Q11459918|name:Queen Bee", action: drop}
+  - {key: "name:安達拓実|name:クインズゲーム", action: drop}
+  - {key: "qid:Q20042291|name:ラブレター", action: drop}
+  - {key: "qid:Q11668955|name:ラブレター", action: drop}
+  - {key: "qid:Q11280478|name:ライン", action: drop}
+  - {key: "qid:Q10884012|name:RAKUEN", action: drop}
+  - {key: "qid:Q9013687|name:楽園", action: drop}
+  - {key: "qid:Q119295596|name:乱刃", action: drop}
+  - {key: "qid:Q2601844|name:Real love", action: drop}
+  - {key: "name:高橋ユキ|name:リセット|sub:囚われの全身整形", action: drop}
+  - {key: "qid:Q11045602|name:Reset", action: drop}
+  - {key: "qid:Q3519220|name:RESET", action: drop}
+  - {key: "qid:Q20042581|name:Return", action: relink, to_id: 38419}
+  - {key: "qid:Q11551656|name:REVENGE", action: drop}
+  - {key: "qid:Q11523608|name:リバース!", action: drop}
+  - {key: "qid:Q11269548|name:リバーシブル!", action: relink, to_id: 50424}
+  - {key: "name:李相世|name:Run", action: drop}
+  - {key: "qid:Q11383215|name:RUSH!", action: drop}
+  - {key: "qid:Q3778273|name:サイレン", action: drop}
+  - {key: "name:Teamバンミカス|name:西遊記", action: drop}
+  - {key: "qid:Q11678876|name:坂本龍馬", action: drop}
+  - {key: "qid:Q3072264|name:SAKURA❤", action: drop}
+  - {key: "name:水野石文|name:三国志", action: drop}
+  - {key: "name:辻真先|name:更級日記", action: drop}
+  - {key: "qid:Q3776891|name:さよならゲーム", action: drop}
+  - {key: "qid:Q11387657|name:さよなら、またね。", action: drop}
+  - {key: "qid:Q47582971|name:さよならの時間", action: drop}
+  - {key: "qid:Q9350099|name:セカンド・キス", action: relink, to_id: 37554}
+  - {key: "qid:Q11463739|name:SECRET HEAVEN", action: drop}
+  - {key: "qid:Q18054544|name:先生、あのね!", action: drop}
+  - {key: "qid:Q11463264|name:センセイあのね?", action: drop}
+  - {key: "name:香日ゆら|name:先生と僕|sub:夏目漱石を囲む人々", action: drop}
+  - {key: "qid:Q11615515|name:セ・ブ・ン", action: drop}
+  - {key: "name:マルクス|name:資本論", action: relink, to_id: 42795}
+  - {key: "qid:Q11540269|name:死神", action: relink, to_id: 208262}
+  - {key: "qid:Q11573868|name:少年ヴィーナス", action: drop}
+  - {key: "qid:Q11623324|name:その気にさせないで", action: drop}
+  - {key: "name:李志清|name:孫子の兵法", action: drop}
+  - {key: "qid:Q11265637|name:卒業", action: drop}
+  - {key: "qid:Q11298812|name:スコール", action: drop}
+  - {key: "qid:Q11438516|name:スタンドバイミー", action: drop}
+  - {key: "qid:Q5362298|name:スターライト", action: drop}
+  - {key: "name:伊藤かずや|name:ロスタイム", action: drop}
+  - {key: "qid:Q11530981|name:ストレイキャット", action: drop}
+  - {key: "qid:Q2661273|name:水滸伝", action: relink, to_id: 181186}
+  - {key: "name:北方謙三|name:水滸伝", action: relink, to_id: 182088}
+  - {key: "qid:Q268152|name:翠星のガルガンティア", action: relink, to_id: 80169}
+  - {key: "qid:Q11261772|name:スーパービックリマン", action: drop}
+  - {key: "qid:Q10882406|name:Sweet", action: relink, to_id: 65423}
+  - {key: "qid:Q2601844|name:Sweet home", action: drop}
+  - {key: "qid:Q11563767|name:Sweet Little Devil", action: drop}
+  - {key: "name:内藤隆|name:テイルズオブエクシリア2", action: relink, to_id: 77541}
+  - {key: "qid:Q9122912|name:テイルズオブデスティニー", action: relink, to_id: 52600}
+  - {key: "name:実弥島巧|name:テイルズオブジアビス", action: relink, to_id: 48017}
+  - {key: "qid:Q11465222|name:他人同士", action: drop}
+  - {key: "qid:Q16264777|name:天使かもしれない", action: drop}
+  - {key: "qid:Q11526412|name:天使の誘惑", action: drop}
+  - {key: "qid:Q11455234|name:イノセント", action: drop}
+  - {key: "qid:Q9332488|name:とびら", action: drop}
+  - {key: "qid:Q11606019|name:友死日", action: drop}
+  - {key: "name:山口しずか|name:遠回り|sub:それでも好きになっていいですか?", action: drop}
+  - {key: "qid:Q11465222|name:通り雨", action: drop}
+  - {key: "qid:Q41698730|name:TORIKO", action: drop}
+  - {key: "qid:Q11274926|name:年下の男の子", action: drop}
+  - {key: "qid:Q108776612|name:TRASH", action: drop}
+  - {key: "qid:Q11519792|name:トリック・スター", action: drop}
+  - {key: "qid:Q11457107|name:Trickster", action: drop}
+  - {key: "qid:Q6883357|name:トリガー", action: drop}
+  - {key: "name:えだお|name:つきがきれいですね★", action: drop}
+  - {key: "qid:Q11565543|name:罪と罰", action: relink, to_id: 46754}
+  - {key: "qid:Q11263853|name:うちタマ?!うちのタマ知りませんか?", action: relink, to_id: 198074}
+  - {key: "name:剣名舞|name:うさぎ", action: drop}
+  - {key: "qid:Q11653302|name:ユートピア", action: drop}
+  - {key: "name:藤田丈士|name:ヴァンパイアハンター", action: drop}
+  - {key: "qid:Q438220|name:若草物語", action: drop}
+  - {key: "qid:Q7813586|name:Wake up!", action: drop}
+  - {key: "qid:Q6145200|name:罠", action: relink, to_id: 43079}
+  - {key: "name:真保裕一|name:ホワイトアウト", action: drop}
+  - {key: "qid:Q20042581|name:ワイルドダーリン!", action: drop}
+  - {key: "qid:Q1851836|name:wish", action: drop}
+  - {key: "qid:Q1062844|name:WORKS", action: drop}
+  - {key: "qid:Q11622621|name:約束", action: drop}
+  - {key: "qid:Q17158599|name:やさしい悪魔", action: drop}
+  - {key: "name:島崎藤村|name:夜明け前", action: drop}
+  - {key: "qid:Q11548360|name:夢で逢いましょう。", action: drop}
+  - {key: "name:奥たまむし|name:百合ドリル", action: drop}
+  - {key: "qid:Q17572|name:ユリシーズ", action: drop}
+  - {key: "name:暁かおり|name:薄桜鬼 黎明録", action: drop}
