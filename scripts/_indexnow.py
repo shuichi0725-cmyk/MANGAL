@@ -60,6 +60,7 @@ LOG = os.path.join(ROOT, ".cache", "indexnow-log.jsonl")
 #   新 = 1 POST は小分け(CHUNK)・POST の間を空ける(GAP_SEC)・1回の drain で溜まった分を全部送り切る。
 CHUNK = 500              # 1 POST の件数(仕様上限は 10,000。 Bing はまとめ送りを嫌う)
 GAP_SEC = 2.0            # POST と POST の間の待ち(9万件でも約6分)
+RETRY_SEC = 30           # 相手の一時的な不調(5xx・通信の失敗)で断られた束を、最後にもう一度送るまでの待ち
 MAX_PER_DRAIN = 200000   # 1回の drain で送る上限(実質無制限=送り切る。 超過分は pending に残して次回。 黙って捨てない)
 UA = "Mozilla/5.0 (compatible; MANGAL-deploy/1.0; +https://mangal-db.com/about)"
 
@@ -411,6 +412,8 @@ def submit(urls, dry=False, verify=True):
     ok_urls = []
     bad = 0
     notes = []
+    again = []       # 相手の一時的な不調(5xx)・通信の失敗で断られた束(2026-12-27: 54,974件受理・500件が 503)
+    stopped = False
     for i in range(0, len(urls), CHUNK):
         part = urls[i:i + CHUNK]
         if i:
@@ -423,13 +426,31 @@ def submit(urls, dry=False, verify=True):
         _log({"ev": "post", "n": len(part), "code": code, "msg": msg, "sample": part[:3]})
         if accepted:
             ok_urls.extend(part)
+        elif code == 0 or code >= 500:
+            again.append(part)
         else:
             bad += len(part)
             notes.append(f"HTTP {code} {msg}".strip())
             if code in (403, 429):
                 # 403=鍵が無効(全チャンクで同じ結果) / 429=送りすぎ。 残りを投げても無駄なので中断し pending に残す
                 bad += len(urls) - (i + len(part))
+                stopped = True
                 break
+    if again and not stopped:
+        print(f"    IndexNow: 相手の一時的な不調で {sum(map(len, again)):,} 件が断られた → {RETRY_SEC}秒待って1回だけ送り直す", flush=True)
+        time.sleep(RETRY_SEC)
+    for n, part in enumerate(again):
+        code, msg = 0, "送り直さず中断"
+        if not stopped:
+            if n:
+                time.sleep(GAP_SEC)
+            code, msg = _post(key, part)
+            _log({"ev": "repost", "n": len(part), "code": code, "msg": msg, "sample": part[:3]})
+        if code in (200, 202):
+            ok_urls.extend(part)
+        else:
+            bad += len(part)
+            notes.append(f"HTTP {code} {msg}".strip())
     summary = f"IndexNow: 受理 {len(ok_urls):,} / 失敗 {bad:,} URL" + (f" ({'; '.join(notes[:2])})" if notes else "")
     return ok_urls, bad, summary
 
@@ -575,6 +596,26 @@ def selftest():
         finally:
             PENDING, LOG = _p, _l
 
+    # ★断られた束の送り直し(2026-12-27): 5xx は最後に1回だけ送り直す / 403 が出たら送り直さず全部残す。 通信はしない(送る所を差し替える)
+    g = globals()
+    keep = {k: g[k] for k in ("_post", "_log", "find_key", "RETRY_SEC", "GAP_SEC")}
+    try:
+        g.update(_log=lambda *_a, **_k: None, find_key=lambda: "k", RETRY_SEC=0, GAP_SEC=0)
+        many = [f"/manga/t{i}" for i in range(CHUNK * 3)]
+        for codes, want_ok, want_bad, want_posts in (
+            ([200, 503, 200, 200], 3, 0, 4),   # 2束目だけ不調 → 送り直しで全部受理
+            ([200, 503, 200, 503], 2, 1, 4),   # 送り直しても不調 → その束だけ残る
+            ([503, 403], 0, 3, 2),             # 鍵が無効 → そこで止めて全部残す
+            ([200, 422, 200], 2, 1, 3),        # 形の誤りは送り直さない
+        ):
+            seq = list(codes)
+            g["_post"] = lambda _k, _u, *_a: (seq.pop(0), "")
+            ok_u, nb, _s = submit(many, verify=False)
+            assert (len(ok_u), nb, len(codes) - len(seq)) == (want_ok * CHUNK, want_bad * CHUNK, want_posts), (codes, len(ok_u), nb, seq)
+            assert len(set(ok_u)) == len(ok_u) and len(ok_u) + nb == len(many)
+    finally:
+        g.update(keep)
+
     # ★URLの形の番人(Git Bash の `/` → `C:/Program Files/Git/` 化を送信の一点で止める)
     ok, bad = sanitize_urls(["/", "/manga/one-piece", "/genre/action/completed",
                              "/C:/Program Files/Git/", "/a b", "//evil.com", "https://x/y", "", "/x\\y"])
@@ -632,7 +673,10 @@ def main():
         urls = [u if u.startswith("/") else "/" + u for u in urls]
         _, _, s = submit(urls, dry=a.dry, verify=not a.no_verify); print(s); return
     if a.drain:
-        print(drain(dry=a.dry, verify=not a.no_verify, max_urls=a.max, purge=a.purge)); return
+        print(drain(dry=a.dry, verify=not a.no_verify, max_urls=a.max, purge=a.purge))
+        if not a.dry and not a.max < MAX_PER_DRAIN and _load_pending()["urls"]:
+            sys.exit(1)  # 送り切れていない = .cache/indexnow-drain.exit に出る(2026-12-27 まで 0 で気づけなかった)
+        return
     print(status())
 
 

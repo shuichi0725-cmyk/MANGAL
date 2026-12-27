@@ -202,6 +202,13 @@ def main():
                 shutil.copyfile(src, dst)
             linked += 1
         print(f"staging完了: 頁{linked} (ローカル欠={missing_local})", flush=True)
+        # ★サイトが読むファイルの抜けは、ビルドの前に止める(2026-12-27)。理由 = _site_inputs.py の冒頭
+        from _site_inputs import lacking
+        _need, _lack = lacking(FEATDATA)
+        if _lack:
+            print(f"★abort: サイトが読むファイルが staging に無い: {', '.join(_lack)} → 上の MASTERS / コピーするフォルダに足す")
+            sys.exit(6)
+        print(f"サイトが読む {len(_need)} 種類 = staging に全部在る", flush=True)
 
         # --- 2. ビルド(漫画詳細スキップ) ---
         print(f"機能ビルド開始(MANGAL_FEATURE_BUILD=1)… log={BUILD_LOG}", flush=True)

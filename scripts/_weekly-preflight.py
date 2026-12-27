@@ -181,15 +181,11 @@ def main():
             fail(f"staging未同期 {len(stale)} 件: {', '.join(stale)}", "--fix でコピー")
         elif not fix:
             ok("staging masters+索引 = 同期済")
-        # ★サイトのコードが作業場所から読む名前が、全部そこに在るか(2026-12-27)。読む側は無ければ黙って空を返すので、
-        #   足し忘れは頁の中身が欠けるだけで気づけない(titles-pages・別名の索引・巻の表紙で3回起きた)
-        import glob as _g
-        import re as _re0
-        need = {"/".join(_re0.findall(r'"([^"]+)"', m)) for f in _g.glob(os.path.join(ROOT, "lib", "*.ts"))
-                for m in _re0.findall(r'path\.join\(DATA_DIR((?:,\s*"[^"]+")+)\)', open(f, encoding="utf-8").read())}
-        lack = sorted(n for n in need if not os.path.exists(os.path.join(STAGE, n)))
-        if lack or len(need) < 8:
-            fail(f"サイトが読むファイルが staging に無い: {', '.join(lack) or '(読む名前を拾えていない)'}",
+        # ★サイトのコードが作業場所から読む名前が、全部そこに在るか(2026-12-27)。理由 = _site_inputs.py の冒頭
+        from _site_inputs import lacking
+        need, lack = lacking(STAGE)
+        if lack:
+            fail(f"サイトが読むファイルが staging に無い: {', '.join(lack)}",
                  "この script の MASTERS / INDEXES / 同期するフォルダに足す(_deploy-feature.py の staging にも)")
         else:
             ok(f"サイトが読む {len(need)} 種類 = staging に全部在る")
