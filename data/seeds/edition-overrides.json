@@ -11348,7 +11348,7 @@
   ],
   "editions": [
    {
-    "imprint": "Akebono-Comics",
+    "imprint": "赤塚不二夫のまんが古典入門",
     "label": "通常版",
     "type": "standard",
     "volumes": [
@@ -11358,6 +11358,21 @@
       "isbn13": "9784051002640",
       "number": 1,
       "release_date": "1983-06"
+     }
+    ]
+   },
+   {
+    "imprint": "赤塚不二夫の古典入門",
+    "label": "赤塚不二夫の古典入門(2001)",
+    "publisher": "学習研究社",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784054014398",
+      "number": 1,
+      "release_date": "2001-07-05"
      }
     ]
    }
@@ -11858,9 +11873,9 @@
   ],
   "editions": [
    {
-    "imprint": "カドカワコミックス・エース",
-    "label": "カドカワコミックスA",
-    "publisher": "角川書店",
+    "imprint": "電撃コミックス",
+    "label": "通常版",
+    "publisher": "アスキー・メディアワークス",
     "type": "standard",
     "volumes": [
      {
@@ -16684,8 +16699,8 @@
   ],
   "editions": [
    {
-    "imprint": "ビッグコミックス",
-    "label": "ビッグコミックス",
+    "imprint": "ゴールデン・コミックス",
+    "label": "ゴールデン・コミックス",
     "publisher": "小学館",
     "type": "standard",
     "volumes": [
@@ -16824,10 +16839,10 @@
     ]
    },
    {
-    "imprint": "小学館文庫",
-    "label": "小学館文庫",
+    "imprint": "ビッグコミックスワイド",
+    "label": "ビッグコミックスワイド",
     "publisher": "小学館",
-    "type": "bunkobon",
+    "type": "wideban",
     "volumes": [
      {
       "cover_url": null,
@@ -19154,7 +19169,7 @@
   ],
   "editions": [
    {
-    "imprint": "",
+    "imprint": "戦場ロマン・シリーズ",
     "label": "秋田コミックス",
     "publisher": "秋田書店",
     "type": "standard",
@@ -19168,30 +19183,16 @@
     ]
    },
    {
-    "imprint": "",
-    "label": "再版(1996)",
+    "imprint": "秋田文庫",
+    "label": "文庫版",
     "publisher": "秋田書店",
-    "type": "shinsoban",
+    "type": "bunkobon",
     "volumes": [
      {
       "cover_url": null,
       "isbn13": "9784253171922",
       "number": 1,
       "release_date": "1996-08"
-     }
-    ]
-   },
-   {
-    "imprint": "秋田文庫",
-    "label": "文庫(2006)",
-    "publisher": "秋田書店",
-    "type": "bunkobon",
-    "volumes": [
-     {
-      "cover_url": null,
-      "isbn13": "9784253242240",
-      "number": 1,
-      "release_date": "2006-09"
      }
     ]
    }
@@ -29553,9 +29554,9 @@
   ],
   "editions": [
    {
-    "imprint": "MFコミックス→カドカワコミックスA",
-    "label": "コミックス",
-    "publisher": "メディアファクトリー/角川書店",
+    "imprint": "電撃コミックス",
+    "label": "通常版",
+    "publisher": "アスキー・メディアワークス",
     "type": "standard",
     "volumes": [
      {
@@ -55179,5 +55180,519 @@
   ],
   "note": "2026-12-27 ユーザGo: 別作品『下剋上揺籃編』(杠葉こゆき作画)の2〜4巻が混ざっていたので外し、別頁 ii-gomibun-dana-ore-ni-kureyo-gekokujou-youranhen に。1・2巻=村上よしゆき作画(楽天の題・著者)。対象読者は種3の誤り(女性向けBL)を、レーベルの対応表どおり seinen に",
   "demographic": "seinen"
+ },
+ "genji-monogatari-2023": {
+  "authors": [
+   {
+    "name": "Teamバンミカス",
+    "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "紫式部",
+    "role": "writer"
+   }
+  ],
+  "subtitle": "",
+  "editions": [
+   {
+    "imprint": "まんがで読破ジュニア",
+    "label": "通常版",
+    "publisher": "Gakken",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784052058622",
+      "number": 1,
+      "release_date": "2023-12-07"
+     }
+    ]
+   }
+  ],
+  "year_started": 2023,
+  "year_ended": 2023
+ },
+ "waga-seishun-no-arcadia": {
+  "editions": [
+   {
+    "imprint": "少年サンデーコミックス",
+    "label": "通常版",
+    "publisher": "小学館",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784091200549",
+      "number": 1,
+      "release_date": "1976-08-15"
+     }
+    ]
+   }
+  ],
+  "year_started": 1976,
+  "year_ended": 1976
+ },
+ "gomiyashiki-to-toipuudoru-to-watashi": {
+  "subtitle": ""
+ },
+ "onii-sama-e": {
+  "editions": [
+   {
+    "imprint": "マーガレットコミックス",
+    "label": "通常版",
+    "publisher": "集英社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1975-08-20"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 2,
+      "release_date": "1975-09-20"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 3,
+      "release_date": "1975-10-20"
+     }
+    ]
+   },
+   {
+    "imprint": "",
+    "label": "愛蔵版",
+    "publisher": "中央公論社",
+    "type": "aizoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784120018022",
+      "number": 1,
+      "release_date": "1989-05-20"
+     }
+    ]
+   },
+   {
+    "imprint": "中公文庫コミック版",
+    "label": "文庫版",
+    "publisher": "中央公論新社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784122040335",
+      "number": 1,
+      "release_date": "2002-05-25"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784122040489",
+      "number": 2,
+      "release_date": "2002-06-25"
+     }
+    ]
+   },
+   {
+    "imprint": "フェアベルコミックス",
+    "label": "フェアベルコミックス(2006)",
+    "publisher": "フェアベル",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784902026283",
+      "number": 1,
+      "release_date": "2006-10-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784902026306",
+      "number": 2,
+      "release_date": "2006-10-05"
+     }
+    ]
+   }
+  ],
+  "year_started": 1975,
+  "year_ended": 1975,
+  "publisher": "shueisha",
+  "publishers": [
+   "chuokoron",
+   "feaberu",
+   "shueisha"
+  ]
+ },
+ "shigatsukaidan": {
+  "editions": [
+   {
+    "imprint": "GLコミックス",
+    "label": "通常版",
+    "publisher": "主婦の友社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1981-05-01"
+     }
+    ]
+   },
+   {
+    "imprint": "大島弓子選集",
+    "label": "大島弓子選集(1986)",
+    "publisher": "朝日ソノラマ",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784257900726",
+      "number": 1,
+      "release_date": "1986-01-31"
+     }
+    ]
+   },
+   {
+    "imprint": "サンコミックス・ストロベリー・シリーズ",
+    "label": "ストロベリー・シリーズ(1987)",
+    "publisher": "朝日ソノラマ",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784257918882",
+      "number": 1,
+      "release_date": "1987-09-30"
+     }
+    ]
+   },
+   {
+    "imprint": "白泉社文庫",
+    "label": "文庫版",
+    "publisher": "白泉社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784592883562",
+      "number": 1,
+      "release_date": "1999-03"
+     }
+    ]
+   }
+  ],
+  "year_started": 1981,
+  "year_ended": 1981,
+  "publisher": "shufu-no-tomo",
+  "publishers": [
+   "asahi-sonorama",
+   "hakusensha",
+   "shufu-no-tomo"
+  ]
+ },
+ "iraka-no-nami": {
+  "editions": [
+   {
+    "imprint": "マーガレット・コミックス",
+    "label": "通常版",
+    "publisher": "集英社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1979-03"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 2,
+      "release_date": "1979-04"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 3,
+      "release_date": "1979-04"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 4,
+      "release_date": "1980-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 5,
+      "release_date": "1980-02"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 6,
+      "release_date": "1980-03"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 7,
+      "release_date": "1980-04-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 8,
+      "release_date": "1980-12-25"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 9,
+      "release_date": "1981-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 10,
+      "release_date": "1981-02-28"
+     }
+    ]
+   },
+   {
+    "imprint": "KCスペシャル",
+    "label": "KCスペシャル(1984–1985)",
+    "publisher": "講談社",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061010864",
+      "number": 1,
+      "release_date": "1984-09-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061010871",
+      "number": 2,
+      "release_date": "1984-10-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061010888",
+      "number": 3,
+      "release_date": "1984-11-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061010895",
+      "number": 4,
+      "release_date": "1984-12-06"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784061010901",
+      "number": 5,
+      "release_date": "1985-01-10"
+     }
+    ]
+   },
+   {
+    "imprint": "集英社文庫 コミック版",
+    "label": "文庫版",
+    "publisher": "集英社",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086176330",
+      "number": 1,
+      "release_date": "2000-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086176347",
+      "number": 2,
+      "release_date": "2000-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086176354",
+      "number": 3,
+      "release_date": "2000-12"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086176361",
+      "number": 4,
+      "release_date": "2000-12"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784086176378",
+      "number": 5,
+      "release_date": "2000-12"
+     }
+    ]
+   }
+  ],
+  "year_started": 1979,
+  "year_ended": 1981
+ },
+ "cross-2002": {
+  "editions": [
+   {
+    "imprint": "ヤングコミックコミックス",
+    "label": "通常版",
+    "publisher": "少年画報社",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784785921590",
+      "number": 1,
+      "release_date": "2002-01"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784785922467",
+      "number": 2,
+      "release_date": "2002-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784785923099",
+      "number": 3,
+      "release_date": "2003-05"
+     }
+    ]
+   }
+  ],
+  "year_started": 2002,
+  "year_ended": 2003
+ },
+ "uchuu-senkan-yamato-matsumoto": {
+  "editions": [
+   {
+    "imprint": "サンデーコミックス",
+    "label": "通常版",
+    "publisher": "秋田書店",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 1,
+      "release_date": "1975-07-20"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 2,
+      "release_date": "1979-04-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 3,
+      "release_date": "1980-04-01"
+     }
+    ]
+   },
+   {
+    "imprint": "",
+    "label": "1992年版",
+    "publisher": "秋田書店",
+    "type": "shinsoban",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253103848",
+      "number": 1,
+      "release_date": "1992-11-30"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253103855",
+      "number": 2,
+      "release_date": "1992-12-25"
+     }
+    ]
+   },
+   {
+    "imprint": "秋田文庫",
+    "label": "文庫版",
+    "publisher": "秋田書店",
+    "type": "bunkobon",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253170178",
+      "number": 1,
+      "release_date": "1994-08-15"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784253170185",
+      "number": 2,
+      "release_date": "1994-08"
+     }
+    ]
+   }
+  ],
+  "year_started": 1975,
+  "year_ended": 1980
  }
 }

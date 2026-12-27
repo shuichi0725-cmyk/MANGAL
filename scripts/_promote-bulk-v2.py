@@ -16,6 +16,7 @@ filter (= step A/B、 「本編以外は極力表示しない」):
             spinoff series は max(release_date) >= CUTOFF_YEAR なら keep
 """
 
+import csv
 import datetime
 import html
 import json
@@ -2305,7 +2306,7 @@ def _load_pub_resolver() -> None:
     #   うち1,537版が複数候補からの誤採用(講談社←→一迅社だけで501)。
     #   ★ISBN出版者記号は不変の事実なので、単一出版社ISBNから記号→社名を自己学習し、
     #     複数候補のときは記号に一致する候補を採る。
-    global _PREFIX_PUB
+    global _PREFIX_PUB, _PREFIX_RATIO
     # ★票数だけで採否を決め、比率で切らない。 引く時に「最長の有効記号だけ」を使い
     #   **桁をまたぐフォールバックをしない**(短い記号は別社と共有する帯。
     #   4-8342[ホーム社126/集英社54]が未学習→4-83..→芳文社 に化けた 2026-07-26)。
@@ -2364,12 +2365,27 @@ def edition_pub_name(ed: dict) -> str | None:
             continue
         k13 = _to_isbn13(isbn)
         nm = _ISBN2PUB.get(k13)
-        if not nm and k13 and k13.startswith("9784") and _PREFIX_PUB:
-            # ★metadata101に無いISBN(新刊/予約)は **出版者記号** から社名を引く。
-            #   これが無いと edition.publisher に予約頁の**内部キー**(kadokawa等)が
-            #   そのまま表示に残る(2026-07-26 実測1,248版、うち894が未収載ISBN)。
-            nm = _implied_pub(k13, _PREFIX_PUB, _PREFIX_RATIO or {})
         if nm:
+            c[nm] += 1
+    return c.most_common(1)[0][0] if c else None
+
+
+def _pub_by_code(vols) -> str | None:
+    """記録の無い本だけの版の社名を、本の番号の「出版社の番号」から引く(最後まで社名が空の版だけに使う)。
+    日本の本は 978-4 の後の数字で桁数が決まっている(00-19=2桁, 200-699=3桁, 7000-8499=4桁, 85000-89999=5桁,
+    900000-949999=6桁, それより上=7桁)。その桁ちょうどの番号を使い、記録の95%以上が同じ社の時だけ名乗る。
+    ★短い桁に下りて探さない: 2026-07-26 に入れた _implied_pub での推測は、割合の表が関数の外に渡っておらず
+    1度も効いていなかった。効かせると小さな出版社を別の社と取り違える版が約140出た(2026-12-28 実測)ので外した。"""
+    from collections import Counter
+    c = Counter()
+    for v in vols:
+        k = _to_isbn13(str(v.get("isbn13") or "")) if v.get("isbn13") else None
+        if not k or not k.startswith("9784"):
+            continue
+        b = k[4:]
+        n = 2 if b[:2] < "20" else 3 if b[:3] < "700" else 4 if b[:4] < "8500" else 5 if b[:5] < "90000" else 6 if b[:6] < "950000" else 7
+        nm = (_PREFIX_PUB or {}).get(b[:n])
+        if nm and (_PREFIX_RATIO or {}).get(b[:n], 0) >= 0.95:
             c[nm] += 1
     return c.most_common(1)[0][0] if c else None
 
@@ -2403,10 +2419,15 @@ def _seller_to_publisher(o: dict) -> bool:
         for x in [e] + (e.get("versions") or []):
             base = x.get("publisher")
             vols = x.get("volumes") or []
-            if not base and x is e:                          # 社名の無い版 = 元の書誌に在る本だけ入れる(番号からの推測はしない)
+            if not base and x is e:                          # 社名の無い版 = 元の書誌に在る本から入れる
                 if any(_ISBN2PUB.get(_to_isbn13(str(v.get("isbn13") or ""))) for v in vols):
                     x["publisher"] = base = edition_pub_name(x)
                     changed = True
+                else:                                        # 記録が1冊も無い版 = 出版社の番号が1社だけの物なら入れる
+                    q = _pub_by_code(vols)
+                    if q:
+                        x["publisher"] = base = q
+                        changed = True
             if base and re.fullmatch(r"[a-z0-9-]+", base):   # 種に内部の印(kadokawa 等)で書かれた版 = そのままページに出る
                 q = edition_pub_name(x) or _pub_display_name(base) or base
                 if q != base:
@@ -3254,6 +3275,36 @@ def _apply_volnum_override(o: dict) -> int:
     return n
 
 
+_LABEL_FIX = None
+
+
+def _label_fix_map() -> dict:
+    """版(タブ)の1冊目の ISBN → その版のレーベル名(空 = 出さない)。 data/seeds/edition-label-fix.tsv(2026-12-28)。"""
+    global _LABEL_FIX
+    if _LABEL_FIX is None:
+        _LABEL_FIX = {}
+        p = ROOT / "data" / "seeds" / "edition-label-fix.tsv"
+        if p.exists():
+            with p.open(encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f, delimiter="\t"):
+                    if r.get("isbn13"):
+                        _LABEL_FIX[_norm_isbn(r["isbn13"])] = (r.get("label") or "").strip() or None
+    return _LABEL_FIX
+
+
+def _apply_label_fix(o: dict) -> bool:
+    """★レーベル名だけを直す口(2026-12-28)。 出版社の欄は「出版社 / レーベル」と出るが、別の版のレーベル・雑誌の名前・
+    巻の番号などが入っている版が約1,400あった。 edition-overrides で直すと巻の並びごと固定され新刊が入らなくなる
+    (月次 #35 の型)ので、レーベルだけの表にする。 鍵は版の1冊目の ISBN = 中身が別の本に入れ替われば何もしない。"""
+    m, hit = _label_fix_map(), False
+    for e in (o.get("editions") or []):
+        i = next((_norm_isbn(v["isbn13"]) for v in (e.get("volumes") or []) if v.get("isbn13")), None)
+        if i in m and (e.get("imprint") or None) != m[i]:
+            e["imprint"] = m[i]
+            hit = True
+    return hit
+
+
 def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
     """★頁の最終充填(2026-12-06 仕様書§5): 著者ヨミ + 巻ごとの書影/巻説明/Kindle/発売日の正規化・精密化。
     本流と予約頁の合流経路の**両方**から呼ぶ(予約頁は本流を通らない=片方だけ直す穴の12件目を作らない)。
@@ -3262,6 +3313,7 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
         _st = {}
     _before = json.dumps(o, ensure_ascii=False, sort_keys=True, default=str)
     _apply_volnum_override(o)  # ★巻番号 override(叢書番号の単独本→1。2026-12-07 promote へ結線)
+    _apply_label_fix(o)  # ★レーベル名の直し(2026-12-28)= 本流・予約頁とも最後はここを通る
     # ★著者ヨミ最終pass(2026-07-04 join漏れ659名/974頁の根治): どの経路で入った著者でも
     #   kana欠け×seed有りなら充填(冪等)。個別経路のenrich漏れを構造的にカバー
     for _ak in ("authors", "original_authors"):
@@ -3975,7 +4027,12 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             _isb = [str(v.get("isbn13") or "") for v in e["volumes"] if v.get("isbn13")]
             _all_special = bool(_isb) and all(i in _sfm for i in _isb)
             return (_all_special, first_date, -len(e["volumes"]))
-        primary_ed = sorted(ed_group, key=_ed_priority)[0]
+        # ★レーベルは「実際に並べた本」の版から取る(2026-12-28)。全部の版から最古を選んでいたので、同じ番号の取り合いに
+        #   負けて1冊も並んでいない元の版のレーベルが残り、「本は角川書店・レーベルは小学館」のような頁が約1,000できていた。
+        #   巻の除外(volume-exclude)に載る本は、このあと頁から消えるので数えない。
+        _used = {id(v) for v in merged_vols if _norm_isbn(v.get("isbn13")) not in _all_excluded_isbns()}
+        _shown_eds = [e for e in ed_group if any(id(v) in _used for v in e["volumes"])]
+        primary_ed = sorted(_shown_eds or ed_group, key=_ed_priority)[0]
         out.append(
             {
                 "type": primary_ed["type"],  # ★composite group_key でなく実 edition type
@@ -5149,6 +5206,7 @@ def main():
                 slug, new_yml.get("editions") or [], extra_editions_map)
             if _xadded:
                 extra_editions_pages += 1
+        _apply_label_fix(new_yml)   # ★ジャンル・対象読者の「レーベルから決める」規則より前に直しておく(2026-12-28)
         # ★キャッチコピーを slug 経由で join(無ければ未設定=カードは出版社表示にfallback)
         if _sget(catch_map, slug):
             new_yml["catch"] = _sget(catch_map, slug)
@@ -5386,6 +5444,10 @@ def main():
                     if _od and _od[:4] < str(_c["normal_date"])[:4]:
                         _SEF_FIRST[_norm_isbn(_c["normal_isbn"])] = _od
                     _v["release_date"] = _c["normal_date"]
+                # ★発売日の上書きの種(release-date-override)は、差し替えた**後**の通常版の番号でも引く
+                #   (2026-12-28 おにいちゃん★コントロール1巻: 1年後に出た限定版の日付が残り、種に書いても効かなかった)。
+                if get_release_date_override().get(_sef_k):
+                    _v["release_date"] = get_release_date_override()[_sef_k]
                 _var = _c.get("variant") or {}
                 _v["variants"] = [{k: _var.get(k) for k in ("label", "isbn13", "cover_url", "price")}]
                 _sef_rewritten.append((_ce, _v))
@@ -5795,6 +5857,8 @@ def main():
                     _pd["tags"] = (_pd.get("tags") or []) + _tadd
                     _touched = True
             # ★派生ジャンル規則 = 本流と同じ層を予約頁にも(2026-08-03。規則の正本=_genre_rules.py)
+            if _apply_label_fix(_pd):   # ★本流と同じ(レーベルから決める規則より前)
+                _touched = True
             _pdrv = _derive_genres(
                 _pd.get("title") or "",
                 _pd.get("tags") or [],
