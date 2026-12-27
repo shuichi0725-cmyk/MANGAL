@@ -16,7 +16,7 @@
   2. next.config.ts staticPageGenerationTimeout=300(無いと重頁3回超過でビルドkill)
   3. ディスク: C:空き30GB+(out/.next 10-15GB + staging ~3GB。ENOSPC=2026-07-05実害)
   4. out/ と .next/ が junctionでない(残骸junctionは--fixで除去。実体dirはそのまま=nextが管理)
-  5. staging .cache/proddata: 実体コピー3dir(manga=manga.v2/seeds/art-books)+masters6+索引3本を同期(--fix=robocopy /MIR)
+  5. staging .cache/proddata: 実体コピー4dir(manga=manga.v2/seeds/art-books/vc)+masters6+索引4本を同期(--fix=robocopy /MIR)
   6. 手順1の生成物鮮度(本番索引が7日超古い=再生成忘れ疑い)=WARN
 """
 import os, sys, json, shutil, subprocess, time
@@ -29,7 +29,9 @@ MASTERS = ["demographics.yml", "genres.yml", "magazines.yml",
 INDEXES = ["manga-list-index.json", "manga-catch-index.json",
            # ★titles-pages(2026-08-31): /titles静的ルートの単一ソース。staging未同期だと
            #   ビルドが空フォールバックで351頁が _empty だけになる(初回週次で実踏)
-           "titles-pages.json"]
+           "titles-pages.json",
+           # ★別名の索引(2026-12-27): ホームの「話の言葉」の件数が読む。無いと黙って空になり、検索の頁と数が違った(後宮 146→137)
+           "manga-alt-index.json"]
 
 fails, warns = [], []
 
@@ -139,7 +141,10 @@ def main():
     os.makedirs(STAGE, exist_ok=True)
     for sub, src_name in (("manga", os.path.join("data", "manga.v2")),
                           ("seeds", os.path.join("data", "seeds")),
-                          ("art-books", os.path.join("data", "art-books"))):
+                          ("art-books", os.path.join("data", "art-books")),
+                          # ★巻の表紙の索引(2026-12-27): /tokusouban が通常版の表紙を引く。12/26 の公開分は作業場所に無く、
+                          #   通常版が1冊も出ていなかった(1,301冊・黙って空になる作りなので気づけなかった)
+                          ("vc", os.path.join("data", "vc"))):
         sp, dp = os.path.join(ROOT, src_name), os.path.join(STAGE, sub)
         if not os.path.isdir(sp):
             fail(f"{src_name} が無い")
@@ -176,6 +181,18 @@ def main():
             fail(f"staging未同期 {len(stale)} 件: {', '.join(stale)}", "--fix でコピー")
         elif not fix:
             ok("staging masters+索引 = 同期済")
+        # ★サイトのコードが作業場所から読む名前が、全部そこに在るか(2026-12-27)。読む側は無ければ黙って空を返すので、
+        #   足し忘れは頁の中身が欠けるだけで気づけない(titles-pages・別名の索引・巻の表紙で3回起きた)
+        import glob as _g
+        import re as _re0
+        need = {"/".join(_re0.findall(r'"([^"]+)"', m)) for f in _g.glob(os.path.join(ROOT, "lib", "*.ts"))
+                for m in _re0.findall(r'path\.join\(DATA_DIR((?:,\s*"[^"]+")+)\)', open(f, encoding="utf-8").read())}
+        lack = sorted(n for n in need if not os.path.exists(os.path.join(STAGE, n)))
+        if lack or len(need) < 8:
+            fail(f"サイトが読むファイルが staging に無い: {', '.join(lack) or '(読む名前を拾えていない)'}",
+                 "この script の MASTERS / INDEXES / 同期するフォルダに足す(_deploy-feature.py の staging にも)")
+        else:
+            ok(f"サイトが読む {len(need)} 種類 = staging に全部在る")
 
     # 6. 生成物鮮度(WARN)
     idx = os.path.join(ROOT, "data", "manga-list-index.json")

@@ -186,6 +186,9 @@ def main():
             ab = os.path.join(ROOT, "data", "art-books.v2")
         if os.path.isdir(ab):
             shutil.copytree(ab, os.path.join(FEATDATA, "art-books"))
+        # ★巻の表紙の索引(2026-12-27): /tokusouban が通常版の表紙を引く(週次の _weekly-preflight と同じ理由)
+        if os.path.isdir(os.path.join(ROOT, "data", "vc")):
+            shutil.copytree(os.path.join(ROOT, "data", "vc"), os.path.join(FEATDATA, "vc"))
         linked, missing_local = 0, 0
         for st in prod_stems:
             src = os.path.join(ROOT, "data", "manga.v2", f"{st}.yml")
