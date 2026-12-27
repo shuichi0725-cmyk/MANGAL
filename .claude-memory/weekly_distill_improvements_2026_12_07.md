@@ -21,6 +21,8 @@ metadata:
 ★アップの前に out/ を手元で開いて見る時は、手元のサーバの待ち行列を大きくする(既定の5だと部品が落ち、CSS なしの崩れた画面に見える = 本物の不具合と間違える)。
 ★検索エンジンへの知らせは `.exit` が EXIT=0 でも一部が断られている事がある(12/27 = 54,974件受理・500件は相手の一時的な不調 503)。log の最後の行の「失敗 N」を見て、`python scripts/_indexnow.py --drain --purge` をもう一度 = 残りだけ送る(500件・数秒)。
 ★ビルドのどこが遅いかは `.next/trace`(0.2MB・区間ごとの時間)を読めば一発で分かる = 推測で直さない。12/27 はこれで [[tailwind-scans-data-compile-time]] が見つかった。
-⏳出した案(Go 待ち): ①CSS はコードだけ見る(−8分) ②転送の表 = 404 を返す直前に古ければ読み直す(公開直後の揺れを無くす。知らせを公開直後に送るので、検索エンジンが古いアドレスを見に来るのがちょうどその時間) ③断られた知らせの自動の送り直し・機能蒸留にもファイルの抜けの検査。
+★12/27「やりやすい順番で直して」= 3つとも実装: ①CSS はコードだけ見る(コンパイル 12.8分 → 1.8分・[[tailwind-scans-data-compile-time]]) ②転送の表 = 頁の404を返す直前に、控えが5分より古ければ読み直す(`workers/r2-serve.js` の recheckRedirect。`workers/r2-serve.test.js` で前の版は落ち・新しい版は通る) ③断られた知らせは30秒待って1回だけ自動で送り直し(残れば `--drain` が exit 1)・「サイトが読むファイルの抜け」の検査は `scripts/_site_inputs.py` に1本化して機能蒸留にも。
+  ③は作業ブランチに入れて済み。⏳①②は exp/site(`258914b75f`)=「テスト環境に移して」待ち。**②は合流後の週次で `_deploy-worker.py` が要る**(R2 の同期だけでは配信プログラムは変わらない)。
+  このPCでは wrangler の手元の実行(workerd)が `spawn UNKNOWN` で動かない = 配信プログラムの確かめは vitest(`cloudflare:email` は vi.mock)+ `wrangler deploy --dry-run` で。
 ⏳全量PUT問題: 12/3 = PUT 190,735 に対し本文が変わった頁 8,839+新規93(86,468頁は共通JSファイル名の指紋違いだけ)。R2 Class A 1M/月に5週月で肉薄。超過しても $4.50/100万。方針は記録が数週たまってから決める(ファイル名を固定する手は CDN キャッシュ設計に触るので慎重に)。
 関連 [[build_routes_need_node_options]] [[cover_visual_judge_survey]] [[detached_job_dies_on_session_teardown]]

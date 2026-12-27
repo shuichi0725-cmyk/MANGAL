@@ -77,7 +77,7 @@
 - [題の言葉の規則で外れていた漫画=128頁を載せた(12/26本番公開済・月次の見張り#42)](title_word_rule_false_drops_2026_12_25.md)
 - [⏳広域監査修正queue](audit_fix_queue_post_kobo.md)
 - [⏳全頁PUTの主因=webpack起動ファイル名の揺れ(12/15のCODE週=46,654で効いた・12/26・27は全頁の作りを変えたので約19万=想定内)](r2_full_put_cause_webpack_runtime.md)
-- [⏳ビルドの約8分は見た目の部品が data/ を読んでいるだけ=直し方は確認済・Go待ち](tailwind_scans_data_compile_time.md)
+- [⏳ビルドを約11分短く(CSS はコードだけ見る)+転送の404直前の読み直し=12/27 実験環境に実装済・「テスト環境に移して」待ち](tailwind_scans_data_compile_time.md)
 - [週次の改善(12/27の実測つき・削除の理由の確かめ=_prune-check.py)](weekly_distill_improvements_2026_12_07.md)
 ## 厳守(★・他分野から)
 - [★月次=_monthly-distill](monthly_distill_orchestrator.md)
