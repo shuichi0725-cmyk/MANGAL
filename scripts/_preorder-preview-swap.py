@@ -61,7 +61,12 @@ def main():
     keep = load_keep()
     preview = sorted(stems(f"{ROOT}/.preview-data/manga/*.yml"))
 
-    recoverable = drafts | productionized | prod
+    # ★本番の実体はファイル名(SRC slug)と公開slugが違うことがある(2026-12-27: 奇子・斉木楠雄 など12頁が「実体なし」と
+    #   誤判定され、毎回の入れ替えで残り続けていた)。公開slugが本番索引に在れば実体は在る。
+    import json
+    _ix = json.load(open(f"{ROOT}/data/manga-list-index.json", encoding="utf-8"))
+    _si = _ix["f"].index("slug")
+    recoverable = drafts | productionized | prod | {r[_si] for r in _ix["d"]}
     orphan = [s for s in preview if s not in recoverable]        # A: 復元不可=安全弁で残す
     kept = [s for s in preview if s in keep and s in recoverable]  # B: 明示keep
     out = [s for s in preview if s in recoverable and s not in keep]

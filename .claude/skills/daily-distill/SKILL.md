@@ -86,6 +86,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 11 | 索引+暦(**commit止め**) | `python scripts/_build-list-index.py .preview-data/manga .preview-data` ; `git add .preview-data && git commit`(★**pushしない**)。★2026-09-14: preview暦(public/calendar)の再生成は**廃止**(ホームのカレンダー/タイムマシン撤去で読み手が消えた) |
 | 12 | B NDL新着(任意) | `python scripts/_distill_daily.py --discover`→`--plan`→`--emit` ★**push前に済ませる**(Bもpreviewドラフトを作る=最後の1pushに同梱) |
 | 13 | ★**最後に1回だけpush** | `git push` ← 全工程(①〜B)完了後にここで**初めてpush**。Pagesビルドは1回だけ発火=追いpush回避([[reflect_protocol_fast]] NEVER)。中間で絶対pushしない |
+| 13b | ★**テスト環境が本当に新しくなったか**(2026-12-27新設) | push の前に `npx tsc --noEmit`(docs/ や scripts/ に置いた .ts でも CI の型検査は落ちる)。push の約5分後に `https://mangal-preview.pages.dev/manga-list-index.json` の件数(`d` の長さ)が `.preview-data/manga` の頁数と同じか見る。違えば GitHub Actions の Deploy Preview が失敗している= 「テスト環境に入れた」と報告しない |
 
 ### ★生成後チェックリスト (= 全部2026-07-09に実際踏んだ罠。毎回数える)
 - □ **kana純カタカナ**(漢字/ひらがな0)。楽天ヨミ無し/汚染は**捏造せずhold**が効いているか
