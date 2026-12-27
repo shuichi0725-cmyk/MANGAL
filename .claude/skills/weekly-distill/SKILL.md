@@ -233,6 +233,7 @@ set -o pipefail; python scripts/_weekly-finalize.py 2>&1 | tee .cache/finalize.l
   `/anime` などが最長1日古いまま、しかも `--prune` で消した旧い部品を呼んで崩れうる状態だった。
 - ★**検索エンジンへの知らせが 12,000件を超える週**(全ページの中身が変わった週。2026-12-26 = 97,840件・約1時間)は finalize が前面で送らず、
   `scripts/weekly/_indexnow-drain.ps1` を WMI で起こすコマンドを出す。起こしたら `.cache/indexnow-drain.exit` で終わりを見る
+  ★終わったら `.cache/indexnow-drain.log` の最後の行の「失敗 N」も見る(EXIT=0 でも一部が相手の一時的な不調 503 で断られる。12/27 = 500件)→ `python scripts/_indexnow.py --drain --purge` をもう一度(残りだけ送る)。
   (同日に前面で待って10分の時間切れで途中で止まった。止まっても待ちの一覧は残るので、流し直せばよい)。
 - ★**①〜③のどれかがFAILならmarkerを書かずabort**(=diff-deployは前回基準のまま安全側)。手動one-liner写経は廃止。
 - 疎通だけ単独で回す時: `python scripts/_prod-smoke.py`(検証練習は `--no-post`)。URL正解はscriptに焼き込み済(索引は**ルート直下**=/data/ではない。2026-07-04誤検証の教訓)。
