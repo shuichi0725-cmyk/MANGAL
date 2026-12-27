@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { fit, okTitle } from "./fit";
 import { dayHref, dayNo, dayTag, dayTitle, dice, isoOf, mod, openDay, seasonOn, shuffled, stripOf, tagOf, weekOf, type NewDay } from "./homeDays";
 import { heroBook, heroDays, lot, realCover, type HeroSource } from "./homeHero";
+import { WORDS, wordsOn } from "./homeWords";
 import type { MangaListItem } from "./schema";
 import type { ShinkanItem } from "./shinkanDates";
 import { hookOf, tate } from "./tategaki";
@@ -133,6 +134,29 @@ describe("一番上の8冊", () => {
     for (const t of ["えーぶいカントク", "異世界AV撮影隊", "あの娘はヤリマン", "ラブホの上野さん", "異世界ソープランド輝夜", "緊縛千一夜"]) expect(f(t), t).toBe(false);
     for (const t of ["私に勃ってくれて", "社内処女"]) expect(okTitle(t), t).toBe(false);
     for (const t of ["スレイプニル", "魔人ヌードル", "地縛少年花子くん", "ミクロイドS", "ラーメン赤猫"]) expect(f(t), t).toBe(true);
+  });
+});
+
+describe("読みたい話の言葉", () => {
+  const from = dayNo("2026-12-27");
+  const days = (n: number) => Array.from({ length: n }, (_, i) => wordsOn(from + i).map((g) => g[0]));
+  it("1日に5つ・毎日ぜんぶ入れ替わり、組の言葉を出し終えるまで同じ言葉は出ない", () => {
+    const min = Math.min(...WORDS.map((g) => g.length));
+    expect(min).toBeGreaterThanOrEqual(28); // 作り直しは週に1度・14日ぶん焼く = その倍は続くこと
+    const l = days(min);
+    expect(l.every((d) => d.length === 5)).toBe(true);
+    expect(new Set(l.flat()).size).toBe(min * 5);
+  });
+  it("どの言葉も、いつかは出る・同じ日なら、いつ作っても同じ言葉", () => {
+    const seen = new Set(days(Math.max(...WORDS.map((g) => g.length))).flat());
+    expect(WORDS.flat().filter((w) => !seen.has(w))).toEqual([]);
+    expect(wordsOn(from)).toEqual(wordsOn(from));
+    for (const [i, g] of wordsOn(from).entries()) expect([...g].sort()).toEqual([...WORDS[i]].sort()); // 続き = 代わりに出す言葉
+  });
+  it("重なりなし・6文字まで・ホームに出さない言葉が混ざっていない", () => {
+    const all = WORDS.flat();
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.filter((w) => !w || [...w].length > 6 || !fit({ title: w, cover: "x", genres: [], themes: [w] }))).toEqual([]);
   });
 });
 

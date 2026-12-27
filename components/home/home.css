@@ -130,12 +130,13 @@
 .ho-t em { display: block; font: 700 19px/1.55 var(--min); color: #fff; }
 .ho-t b:last-child { font-size: 13px; font-weight: 700; color: var(--mut); }
 
-/* 読みたい話から */
+/* 読みたい話から(毎日ちがう言葉 = 6文字まで)。 表紙は入るだけ並べる = 長い言葉の日は枚数が減る
+   (入らない表紙は下の段に回り、行の高さで隠れる = 途中で切れた表紙を出さない) */
 .ho-r { margin-top: 12px; border-bottom: 1px solid #ffffff33; }
 .ho-r a { display: flex; align-items: center; gap: 12px; height: 66px; overflow: hidden; border-top: 1px solid #ffffff33; white-space: nowrap; }
-.ho-r b { font: 700 27px/1 var(--min); }
+.ho-r b { font: 700 min(27px, 7.2vw)/1 var(--min); }
 .ho-r small { font-size: 13px; color: var(--mut); }
-.ho-r span:not(.cv, .tc *) { flex: none; display: flex; gap: 5px; margin-left: auto; }
+.ho-r span:not(.cv, .tc *) { flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; height: 100%; }
 .ho-r .cv { width: 52px; height: 66px; aspect-ratio: auto; }
 .ho-r .cv:nth-child(4) { display: none; }
 /* 一覧から */
