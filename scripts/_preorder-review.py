@@ -155,7 +155,8 @@ def main():
         #   run長の計算からは外す(2026-09-19: green-boy-tashiroyumiya2026 /
         #   kaguya-omikawanamari2026 が正しい命名なのに毎回ブロッキングに出ていた)。
         _runslug = re.sub(r"-[a-z]{3,}(?:19|20)\d{2}$", "", slug)
-        _maxrun = max((len(x) for x in _runslug.split("-")), default=0)
+        # ★本番で決まっている長い1語(生活魔術師達シリーズ6頁の慣行)は塊と数えない(2026-12-27)
+        _maxrun = max((len(x) for x in _runslug.split("-") if x not in {"majutsushitachi"}), default=0)
         if _maxrun >= 15 or len(slug) >= 78:
             rows.append(("SLUG_MUSH", slug, f"無分割塊(run={_maxrun})/語中切り(len={len(slug)})→題の切れ目でrename", title))
         elif _maxrun >= 11:

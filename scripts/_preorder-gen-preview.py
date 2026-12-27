@@ -147,6 +147,12 @@ if ONLY_ISBN is not None:
         if _m and WHICH in (_m.group(1), "both") and str(_r.get("isbn")) in ONLY_ISBN:
             targets.append((_m.group(1), _r))
     targets = [(k, r) for k, r in targets if str(r.get("isbn")) in ONLY_ISBN]
+if "--requeue" in sys.argv:
+    # ★保留していた新作をまとめて出し直す(2026-12-27): 一度保留した新作は翌日から「再投入」に回り、毎日の new1a/new1b に
+    #   二度と載らない= ゲートを直しても出てこず、約100作が溜まっていた。日次の手順5で毎回これも回す。
+    targets = [(_m.group(1), _r) for _r in cls.get("requeue_hold", [])
+               for _m in [re.match(r"再投入=(new1a|new1b)", str(_r.get("reason") or ""))]
+               if _m and WHICH in (_m.group(1), "both")]
 targets = targets[:LIMIT]
 
 made = []

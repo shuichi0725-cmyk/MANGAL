@@ -70,6 +70,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 4b | ★**兄弟巻の掃引**(2026-12-24新設) | `python scripts/_exists.py --build` → `python scripts/_preorder-sibling-sweep.py`(約5秒・読むだけ) ← 分類器で拾えず埋もれた続巻の候補表。**必ず手順4の反映の後**(前だと当日分も並ぶ)。下「2026-12-24 の恒久修正」1 |
 | 4.5 | ★**preview入れ替え**(2026-08-11 ユーザ裁定=「追加でなく黙って入れ替え」/ 2026-08-15 範囲是正) | `python scripts/_preorder-preview-swap.py` ← **preview の現掲示物を由来を問わず全部退場**(日次ドラフト・手作業の確認用コピーとも)。データは消えない= ドラフトは `.cache/preorders/drafts/`、手作業コピーは `data/manga.v2` が実体。残したいセットは `data/seeds/preview-keep.txt` に1行1slugで明示。**確認を取らず毎回実行** |
 | 5 | ②③新作ドラフト | `python scripts/_preorder-gen-preview.py new1a` ; `new1b` |
+| 5b | ★**保留していた新作の出し直し**(2026-12-27新設) | `python scripts/_preorder-gen-preview.py new1a --requeue` ; `new1b --requeue` ← 一度保留した新作は翌日から「再投入」に回り手順5に載らない。保留の理由が消えた分だけドラフトになる(ヨミ無し等は保留のまま) |
 | 6 | ④途中巻ドラフト | `python scripts/_preorder-gen-midfill.py` |
 | 7 | genre付与(★worksheet化 2026-07-10) | `python scripts/_preorder-genre-worksheet.py --emit` → AIがworksheetのgenres[]にmaster32キー記入(確信なければ空) → `--apply`(master32外=abort・純粋追加・provisional自動)。caption無し頁は先に `_preorder-capture-captions.py` |
 | 8 | Cヨミ照合 | `python scripts/_verify-kana-pending.py --limit 200` |
@@ -493,6 +494,16 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
    - ジャンルの材料は同じ応答の itemCaption(1巻のもの)。取り直さない。著者末尾「ほか」・レーベル名の混入も落とす。
    - 2巻が「発売日3099年」(=未定)なら1巻だけで載せる(既刊が1巻だけの作品と同じ)。
    - 既存頁の版の中に同じ副題の巻が居る型(悲劇の元凶… The Savior's Pride 3)は新作にせず人裁定。
+
+### ★2026-12-27 の恒久修正(実踏5型)
+1. ★**保留した新作が永久に埋もれる**(約100作): 分類が「再投入」になり new1a/new1b に載らない。`--requeue` を新設し手順5bに入れた。
+2. **楽天ヨミは在るが副題・レーベル読みが混じって保留の新作**: classified.json の titleKana を**楽天ヨミの本編題の部分だけ**に切り詰め(写しのみ・足さない)、
+   `preorder-slug-manual.tsv` に slug を書いて `--isbn` で出す。32作をこれで出した。漢字の写しのヨミ・著者なし・(仮)題は保留のまま。
+3. ★**生成器は著者を全員「作画も原作も」で書く**: 2人以上の頁は本番化の前に直す。楽天の並びは KADOKAWA 等=漫画/原作/キャラクター原案、
+   集英社・双葉社の一部=原作が先。紹介文・書影・公式で確かめ、決められない頁は触らない。前例= 漫画は authors(artist)、原作は original_authors(writer)、原案は credits。
+4. **3巻だけ先に頁になる型**(題末尾の裸数字「…レベルアップ！3」/副題巻「3 LEVEL…」): 紹介文が無く題の尾に数字が残る新作は、楽天の題検索1回で1〜2巻が在るか見る。
+5. **発売前にISBNが付け替わる**(PSO2 ニュージェネシス セントラル 5): 頁の予約巻のISBNが、楽天では別の本になっていた。同じ題+同じ巻で別ISBNが来たら、古い方を楽天ISBN照会で確かめて差し替える。
+- `_preorder-review.py`: 本番で決まっている長い1語 majutsushitachi は塊と数えない。
 
 ### ★今日の学び(runbookに焼いた恒久修正・再発防止)
 - 増加分ゲート(過去draft再カウント防止) / kana捏造hold / slug辞書装置 / 発売日=種2引き当て / 書影=実URL(構築禁止) / 1API全フィールド捕捉(caption→genre) / preview今回のみ。
