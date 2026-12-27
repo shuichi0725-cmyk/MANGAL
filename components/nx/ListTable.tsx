@@ -18,6 +18,8 @@ const COLS: [string, string, SortId, SortId][] = [
   ["c-s", "連載", "on", "done"],
   ["c-d np", "最新刊", "latest-desc", "latest-asc"],
 ];
+/** ★テスト環境だけ、題名の下にフォルダ名(slug)を出す = 出荷前の目視用。本番のビルドには出ない */
+const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW_FEATURES === "1";
 const DOWN = /desc$|^done$/;
 
 export default function ListTable({ rows, sort, onSort, onOpen }: { rows: ListRow[]; sort?: SortId; onSort?: (s: SortId) => void; onOpen?: () => void }) {
@@ -41,7 +43,7 @@ export default function ListTable({ rows, sort, onSort, onOpen }: { rows: ListRo
             <td className="c-t">
               <Link href={`/manga/${w.s}`} onClick={onOpen}>
                 <Cv c={w.c} t={w.t} s={w.s} />
-                <span><b>{w.t}</b><small className="nd">{w.a}</small></span>
+                <span><b>{w.t}</b><small className="nd">{w.a}</small>{PREVIEW && <code>{w.s}</code>}</span>
               </Link>
             </td>
             <td className="c-a np">{w.a}</td>

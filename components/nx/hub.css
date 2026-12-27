@@ -135,6 +135,7 @@
 .nx .tb .c-t b { display: block; font-size: 14.5px; overflow-wrap: anywhere; }
 .nx .tb small { display: block; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nx .tb small.nd { display: block; }
+.nx .tb code { display: block; font-size: 12px; line-height: 1.4; color: var(--lime); overflow-wrap: anywhere; }
 .nx .tb :is(.c-y, .c-v, .c-s, .c-d) { text-align: right; font-feature-settings: "tnum"; }
 .nx .tb .c-s { color: var(--mut); }
 .nx .tb td.on { color: var(--lime); font-weight: 700; }
