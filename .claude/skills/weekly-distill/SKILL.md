@@ -58,8 +58,8 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
   「★書かれ方だけ違う人」が出たら、国会図書館の作者見出しで同じ人か確かめ、同じなら `data/seeds/author-name-variants.tsv` に1行足して該当頁を反映する(別の人ならそのまま)。
   「アドレスの重なり」が 0 でなければ exit 1 = 台帳を見る。**台帳の行は消さない・書き換えない**(名前の字を直した同じ人だけ、名前の方を書き換える)。
 - ★2026-12-27 の直しの後の最初の週次は、作者の頁が約4,480増え(よみ・ローマ字が無くて頁が無かった人)、漫画の頁が約1,375・作者の頁が約860減る
-  (寄せ集めの本を外した・画集を棚へ移した)。**R2 の削除は約4,400ファイルの見込み = 上限 3,000 で止まる** → `.cache/r2-pruned-*.txt` の一覧が
-  `data/seeds/pending-r2-prune.jsonl` と作者の頁だけなのを見て、`_r2sync.ps1 -PruneMax 5000` で続ける(この1回だけ)。
+  (寄せ集めの本を外した・画集を棚へ移した)。**R2 の削除は約4,500ファイル(+古い部品)の見込み = 上限 3,000 で止まる** → `.cache/r2-pruned-*.txt` の一覧が
+  `data/seeds/pending-r2-prune.jsonl` と作者の頁だけなのを見て、`_r2sync.ps1 -PruneMax <出た件数+100>` で続ける(この1回だけ)。
 - ai-reviews 等 seed 由来はそのまま(生成不要)。
 - ★★**2026-11-15 から下の「未反映書影の反映」は step1 が自動でやる**(step `cover-unreflected` = cover-refresh の直後・shinkan と索引の前。
   非空の時だけ promote を連鎖)。手で挟む必要は無い。step1 完了後に `_cover-override-unreflected.py` を回して「未反映 0」を見るだけでよい
