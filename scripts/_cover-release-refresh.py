@@ -20,7 +20,13 @@
   --ahead-months N = 今日の翌日〜N か月後の月末に発売予定の巻のうち、**書影が仮(.gif)か無い巻だけ**を足す
   (実書影の巻は発売後に上の窓で追従するので、ここでは引かない=照会数を絞る)。日付が年月だけの予約巻も含む。
 
-usage: python scripts/_cover-release-refresh.py [--days 45] [--ahead-months 0] [--limit 0=無制限] [--plan]
+★発売前の巻のロゴだけの絵(2026-12-27 ユーザ発見の横展開): 上の「仮」は .gif だけを数えるので、「MFコミックス」
+  「Kadokawa Comics A」のようなロゴの .jpg は発売まで残っていた(実測 = 日次の予約収集に本物が在るのに
+  ロゴ89・空31・文字だけ9・題字の無い絵など50 = 179巻)。 日次の予約収集のアドレスがページと違う発売前の巻は、
+  何か月先でも見る(収集に在る物だけ = 楽天への問い合わせは増えない。 良し悪しは見た目判定が決める)。
+
+usage: python scripts/_cover-release-refresh.py [--days 45] [--ahead-months 0] [--limit 0=無制限] [--plan] [--harvest-only]
+       --harvest-only = 日次の予約収集に在る巻だけ見る(楽天には一度も聞かない)
        --plan = 対象の数だけ出して終わる(楽天には問い合わせない)
 """
 import argparse
@@ -35,6 +41,8 @@ import time
 
 import yaml
 from collections import Counter
+
+_YL = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # 読み込みが約8倍速い(結果は同じ)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -91,24 +99,47 @@ def main() -> None:
                     help="発売前の巻も見る: 窓の翌日〜Nか月後の月末(0=見ない)。書影が仮/無しの巻だけ")
     ap.add_argument("--plan", action="store_true", help="対象数だけ出して終わる(楽天に問い合わせない)")
     ap.add_argument("--no-harvest", action="store_true", help="日次の予約収集を使わず全部 API で聞く(従来の動き)")
+    ap.add_argument("--harvest-only", action="store_true", help="日次の予約収集に在る巻だけ見る(楽天に問い合わせない)")
     ap.add_argument("--dry", action="store_true", help="楽天に聞いて見た目判定まで行うが seed と touched には書かない(確認用)")
     a = ap.parse_args()
     today = datetime.date.today()
     lo = a.lo or (today - datetime.timedelta(days=a.days)).isoformat()
     hi = a.hi or today.isoformat()
     ahead_hi = ahead_end(datetime.date.fromisoformat(hi), a.ahead_months).isoformat() if a.ahead_months > 0 else None
-    years = {lo[:4], hi[:4]} | ({ahead_hi[:4]} if ahead_hi else set())
+    # ★日次の予約収集を使い回す(2026-12-07): 日次蒸留の _rakuten-preorder-harvest.py は毎朝、同じ楽天Books API の
+    #   largeImageUrl を当月〜未来の本について取ってくる。収集が36時間以内なら、そこに在るISBNは問い合わせを省く
+    #   (判定の規則は同じ。古い/無い時は全部 API = 従来どおり)。収集に書影が無い本(cover=null)は API で聞き直す。
+    harv = {}
+    harv_years = set()
+    hp = os.path.join(ROOT, ".cache", "preorders", "preorders-latest-full.jsonl")
+    if not a.no_harvest and os.path.exists(hp) and time.time() - os.path.getmtime(hp) < 36 * 3600:
+        for ln in io.open(hp, encoding="utf-8"):
+            try:
+                o = json.loads(ln)
+            except Exception:
+                continue
+            if o.get("isbn") and o.get("cover"):
+                harv[str(o["isbn"])] = o["cover"]
+                harv_years.add(str(o.get("ym") or "")[:4])
+    years = {lo[:4], hi[:4]} | ({ahead_hi[:4]} if ahead_hi else set()) | {y for y in harv_years if len(y) == 4}
+
+    def moved_ahead(isbn: str, cur: str, d: str) -> bool:
+        """発売前の巻で、日次の収集に在る実書影(.gif/noimage 以外)のアドレスがページと違うか。"""
+        h = harv.get(isbn) or ""
+        return (bool(h) and d[:7] >= hi[:7] and not (len(d) == 10 and d <= hi)
+                and h.split("?")[0] != cur.split("?")[0] and "noimage" not in h and not RE_PLACEHOLDER.search(h))
 
     # 直近発売巻の収集(発売日がlo..hi・ISBN有り) + 発売前で書影が仮/無しの巻(hi<日付<=ahead_hi)
+    #   + 発売前で、日次の収集に新しい絵が在る巻(何か月先でも)
     targets = []  # (slug, isbn, cur_cover)
-    n_ahead = 0
+    n_ahead = n_moved = 0
     seen = set()
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml"))):
         t = io.open(f, encoding="utf-8").read()
         if not any(yr in t for yr in years):
             continue
         try:
-            y = yaml.safe_load(t)
+            y = yaml.load(t, Loader=_YL)
         except Exception:
             continue
         stem = os.path.basename(f)[:-4]
@@ -123,27 +154,19 @@ def main() -> None:
                     pass
                 elif ahead_hi and in_ahead(d, hi, ahead_hi) and needs_real_cover(cur):
                     n_ahead += 1
+                elif moved_ahead(isbn, cur, d):
+                    n_moved += 1
                 else:
                     continue
                 if (stem, isbn) in seen:
                     continue
                 seen.add((stem, isbn))
                 targets.append((stem, isbn, cur))
-    print(f"対象巻(発売{lo}〜{hi}): {len(targets) - n_ahead}"
-          + (f" + 発売前(〜{ahead_hi}・書影が仮/無し): {n_ahead}" if ahead_hi else ""), flush=True)
-    # ★日次の予約収集を使い回す(2026-12-07): 日次蒸留の _rakuten-preorder-harvest.py は毎朝、同じ楽天Books API の
-    #   largeImageUrl を当月〜未来の本について取ってくる。収集が36時間以内なら、そこに在るISBNは問い合わせを省く
-    #   (判定の規則は同じ。古い/無い時は全部 API = 従来どおり)。収集に書影が無い本(cover=null)は API で聞き直す。
-    harv = {}
-    hp = os.path.join(ROOT, ".cache", "preorders", "preorders-latest-full.jsonl")
-    if not a.no_harvest and os.path.exists(hp) and time.time() - os.path.getmtime(hp) < 36 * 3600:
-        for ln in io.open(hp, encoding="utf-8"):
-            try:
-                o = json.loads(ln)
-            except Exception:
-                continue
-            if o.get("isbn") and o.get("cover"):
-                harv[str(o["isbn"])] = o["cover"]
+    print(f"対象巻(発売{lo}〜{hi}): {len(targets) - n_ahead - n_moved}"
+          + (f" + 発売前(〜{ahead_hi}・書影が仮/無し): {n_ahead}" if ahead_hi else "")
+          + f" + 発売前(日次の収集に新しい絵): {n_moved}", flush=True)
+    if a.harvest_only:
+        targets = [t for t in targets if t[1] in harv]
     n_harv_plan = sum(1 for _s, ib, _c in targets if ib in harv)
     print(f"日次の予約収集で済む巻: {n_harv_plan}" + ("" if harv else "(収集が無い/36時間より古い=全部 API)"), flush=True)
     if a.plan:
@@ -152,6 +175,11 @@ def main() -> None:
     if a.limit:
         targets = targets[: a.limit]
 
+    # ★見た目判定の画像を先に並べて取り寄せる(1枚ずつ0.5秒あけて取ると、数百巻で数分かかるため)
+    _pre = [u for _s, ib, cur in targets if ib in harv and cur and harv[ib].split("?")[0] != cur.split("?")[0]
+            and not RE_PLACEHOLDER.search(harv[ib]) for u in (cur, harv[ib])]
+    if _pre:
+        print(f"見た目判定の画像: {_CV.prefetch(_pre)} 枚を取り寄せた", flush=True)
     env = load_env()
     out = (io.StringIO() if a.dry else
            io.open(os.path.join(ROOT, "data", "seeds", "cover-override.jsonl"), "a", encoding="utf-8", newline="\n"))

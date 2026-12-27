@@ -14,7 +14,8 @@
 
 使い方: python scripts/_gen-home-covers.py          → data/home-cover-ng.json を書く
         python scripts/_gen-home-covers.py --sheet  → 見て確かめる一覧(番号つき)を2枚作る
-           .cache/home-covers-b.png = 一番上に大きく出る本 / .cache/home-covers-s.png = そのほか(新刊・アニメ・特集・棚)
+           .cache/home-covers-b.png = 一番上に大きく出る本 / .cache/home-covers-s.png = そのほか(新刊・アニメ・特集・棚・読みたい話)
+           ★そのほかが多い時は2枚目から home-covers-s2.png …(1枚 14段まで = 開いた時に番号と絵が見える大きさ。 番号は通し)
         python scripts/_gen-home-covers.py --ng b12,s52 --sheet → 1枚目の12番 と 2枚目の52番 を外して作り直す
         python scripts/_gen-home-covers.py --check out/index.html → 出来上がったホームに、見ていない表紙・外した表紙が無いか(在れば 1)
 呼び元 = 週次の手順1(一覧の索引を作った後)・--check は手順3.5(_weekly-postbuild.py)。 読む所 = lib/homeData.ts
@@ -157,7 +158,16 @@ def main():
         sheet(pick["small"], 22, 100, "home-covers-s.png")
 
 
-def sheet(covers, cols, w, name):
+def sheet(allc, cols, w, name):
+    for p in range(1, 10):          # 前の回の2枚目からを残さない(枚数が減った時に、古い一覧を見てしまう)
+        old = os.path.join(ROOT, ".cache", name.replace(".png", f"{p + 1}.png"))
+        if os.path.exists(old):
+            os.remove(old)
+    for p, at in enumerate(range(0, len(allc), cols * 14)):
+        page(allc[at:at + cols * 14], at, cols, w, name.replace(".png", f"{p + 1}.png") if p else name)
+
+
+def page(covers, at, cols, w, name):
     h = int(w * 1.43)
     o = Image.new("RGB", (cols * (w + 6), -(-len(covers) // cols) * (h + 6)), "#333")
     dr = ImageDraw.Draw(o)
@@ -175,9 +185,9 @@ def sheet(covers, cols, w, name):
             if im:
                 o.paste(im, (x, y))
             dr.rectangle([x, y, x + 24, y + 12], fill="#000")
-            dr.text((x + 3, y + 1), str(i + 1), fill="#d8f838")
+            dr.text((x + 3, y + 1), str(at + i + 1), fill="#d8f838")
     o.save(os.path.join(ROOT, ".cache", name))
-    print(f"一覧: .cache/{name}({len(covers)}枚)")
+    print(f"一覧: .cache/{name}({at + 1}〜{at + len(covers)}番)")
 
 
 if __name__ == "__main__":

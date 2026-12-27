@@ -104,6 +104,30 @@ def judge(url: str) -> dict | None:
     return r
 
 
+def prefetch(urls, workers: int = 6) -> int:
+    """まだ判定していない画像を並べて取り寄せ、台帳に足す(1枚ずつ judge() を呼ぶ前の下ごしらえ)。 戻り値 = 足した枚数。
+    取れなかった物は台帳に書かない = あとの judge() がもう一度取りに行く。 本数は _gen-home-covers.py と同じ6本。"""
+    from concurrent.futures import ThreadPoolExecutor
+    v = _load()
+    todo = [k for k in dict.fromkeys(_key(u) for u in urls) if k.startswith("http") and k not in v]
+
+    def one(k):
+        try:
+            req = urllib.request.Request(k + "?_ex=300x300", headers={"User-Agent": "Mozilla/5.0"})
+            return {"u": k, **analyze_bytes(urllib.request.urlopen(req, timeout=20).read()), "at": time.strftime("%Y-%m-%d")}
+        except Exception:
+            return None
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    n = 0
+    with ThreadPoolExecutor(workers) as ex, io.open(CACHE, "a", encoding="utf-8", newline="\n") as f:
+        for r in ex.map(one, todo):
+            if r:
+                v[r["u"]] = r
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                n += 1
+    return n
+
+
 def same_picture(a: dict, b: dict) -> bool:
     return bin(int(a["dh"]) ^ int(b["dh"])).count("1") <= SAME_HAM
 

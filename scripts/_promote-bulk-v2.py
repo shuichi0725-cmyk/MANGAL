@@ -358,6 +358,31 @@ def _norm_cover_ex(url):
         return url                      # 想定外クエリは触らない
     return base + COVER_EX
 
+# ★楽天の本の絵のアドレス = 差し替えるたびに末尾の番号が上がる({ISBN}.jpg → {ISBN}_1_2.jpg → {ISBN}_1_4.jpg)。
+#   古い番号の絵も消えずに残るので、古いアドレスを書いたままだと「発売前の仮の絵」が出続ける。
+_RKT_BOOK_IMG = re.compile(
+    r"^https://thumbnail\.image\.rakuten\.co\.jp/@0_mall/book/cabinet/\d{4}/(\d{13})(?:_(\d+)_(\d+))?\.(jpg|gif)")
+
+
+def _fresher_cover(isbn13, cur):
+    """cur(表や種2に書かれた書影)より手元の書影の種が新しければ、種の方を返す。 そうでなければ cur のまま。
+
+    2026-12-27 ユーザ発見(シャニマス5巻 = 「Kadokawa Comics A」のロゴだけ): special-edition-fix 系の表が
+    6月に組み立てた {ISBN}.jpg を固定で持ち、本物(_1_4.jpg)が種に在るのに負けていた。 ロゴのほか、題字の無い
+    発売前の絵や「SAMPLE」も同じ型(差のあった1,518巻を絵で見比べて、見た目が変わるのは約30巻)。
+    ★比べるのは同じISBNの楽天の本の絵どうしだけ。 文字だけの .gif は .jpg に勝たない。
+      あえて古い絵にしたい時は cover-override.jsonl に書く(キーが在れば必ず勝つ = ここは通らない)。"""
+    a = _RKT_BOOK_IMG.match(cur or "")
+    if not a:
+        return cur
+    new = _cover_for(isbn13)
+    b = _RKT_BOOK_IMG.match(new or "")
+    if not b or a.group(1) != b.group(1) or b.group(4) == "gif":
+        return cur
+    age = lambda m: (m.group(4) == "jpg", int(m.group(2) or 0), int(m.group(3) or 0))
+    return new if age(b) > age(a) else cur
+
+
 # ★発売日 精密化 seed (= release-date-fill.jsonl。 2026-07-18 結線=素材ハーベスト①)。
 #   楽天salesDate由来の年月日フル値。 収集時に「現在値が空 or 新値のprefix」ゲート済みだが、
 #   promote時にも同条件を再チェック=純粋な精密化(年月→年月日)以外は絶対に書かない。
@@ -3252,21 +3277,36 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
                     if _cu:
                         _v["cover_url"] = _cu
                 _cov_ovr = get_cover_override()
+                if _v.get("isbn13") and _norm_isbn(_v["isbn13"]) not in _cov_ovr:   # ★固定された古い絵に負けない(2026-12-27)
+                    _fc = _fresher_cover(_v["isbn13"], _v.get("cover_url"))
+                    if _fc != _v.get("cover_url"):
+                        _v["cover_url"] = _fc
+                        _st["cover_fresher"] = _st.get("cover_fresher", 0) + 1
                 if _v.get("isbn13") and _norm_isbn(_v["isbn13"]) in _COVER_PAPER:
                     _v["paper_listed"] = True
                 # ★版違い(特装版/限定版)の書影にも cover-override を通す(2026-12-25)。
                 #   特装版の書影は special-edition-fix 系 seed の組み立て URL がそのまま出ており、画像が消えた13冊
                 #   (ぱにぽに11・12巻 等)を直す口が無かった。規則は巻と同じ=キーが在れば勝つ・空文字は「書影なし確定」。
                 for _va in (_v.get("variants") or []):
-                    if isinstance(_va, dict) and _va.get("isbn13") and _norm_isbn(_va["isbn13"]) in _cov_ovr:
+                    if not (isinstance(_va, dict) and _va.get("isbn13")):
+                        continue
+                    if _norm_isbn(_va["isbn13"]) in _cov_ovr:
                         _va["cover_url"] = _norm_cover_ex(_cov_ovr[_norm_isbn(_va["isbn13"])]) or None
+                    elif _va.get("cover_url"):
+                        _va["cover_url"] = _fresher_cover(_va["isbn13"], _va["cover_url"])
+                    else:   # ★空の時は種から(2026-12-27 = 種には在るのに出ていない版違いが729冊)。電子の絵(別の本)と文字だけの .gif は使わない
+                        _cu = _cover_for(_va["isbn13"])
+                        if _cu and "/rakutenkobo-ebooks/" not in _cu and ".gif" not in _cu:
+                            _va["cover_url"] = _cu
                 # ★巻説明も同じ最終passで充填(canonical再構築でclean_vol充填が消えるため。書影と同型)
                 if not _v.get("description"):
                     _dd = _desc_for(_v.get("isbn13"))
                     if _dd:
                         _v["description"] = _dd
                 if not _v.get("kindle_asin"):
-                    _ka = _kindle_for(_v.get("isbn13"))
+                    # ★特装版が主の位置に居た時に集めた分は、番号が特装版のまま(2026-12-28 とある科学の超電磁砲21)= 引き継ぐ
+                    _ka = _kindle_for(_v.get("isbn13")) or next(filter(None, (
+                        _kindle_for(_va.get("isbn13")) for _va in (_v.get("variants") or []) if isinstance(_va, dict))), None)
                     if _ka:
                         _v["kindle_asin"] = _ka
                 # ★2026-11-26: 最終passの充填は clean_vol の _norm_date を通らない(ガラスの城2巻=「１９９１」が

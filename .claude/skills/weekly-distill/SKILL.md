@@ -48,6 +48,9 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
 - ★**2026-12-07〜 cover-refresh は日次の予約収集を使い回す**: `.cache/preorders/preorders-latest-full.jsonl` が36時間以内なら、そこに在る巻は楽天に聞かない
   (12/7 計測 = 2,638巻中 1,063巻・照会 57分→34分。抜き取り30件で live と28件一致・残2件は版数上げのみ)。**週次の前日か当日に日次蒸留を回しておくと効く**。
   従来どおり全部聞く = `--no-harvest`。あわせて**見た目判定**(scripts/_cover_visual.py)で同じ絵の上げ直し・ロゴ/文字だけを書かない。
+- ★**2026-12-28〜 発売前の「ロゴだけの絵」も直る**: 上の「仮」は `.gif` だけを数えるので、「MFコミックス」「Kadokawa Comics A」のロゴ(.jpg)は発売まで残っていた。
+  日次の予約収集のアドレスがページと違う発売前の巻は、何か月先でも見る(楽天への問い合わせは増えない・良し悪しは見た目判定)。初回 = 2,150巻を36秒で見て179巻が本物に。
+  楽天に聞かずにここだけ回す = `python scripts/_cover-release-refresh.py --days 45 --ahead-months 1 --harvest-only`(`--dry` で書かない)。
 - ★**新刊一覧は ISBN で巻を引く**(2026-10-11 ユーザ裁定 C): カレンダーの発売1冊 = `[slug, 巻, 題, ISBN]`。
   `_gen-shinkan-data.py` は ①ISBN → ②発売日が合う版 → ③最初の版 の順で引き、旧規則(巻番号で最初の版)と結果が違った冊数を
   「版の取り違えを直した: N冊」と出す(0でなくてよい=直した数。内訳 = `--audit`)。旧=新装版・文庫版・全巻再刊の発売日に
@@ -75,7 +78,7 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
   **昇格コピーが無いと新規画集は永遠に出ない**。週次前に diff を確認し、検証(kana非空・yaml parse)して
   `.v2 → data/art-books` へコピー。掲載可否に迷う新規はユーザ裁定を仰いでから。
 - ★**ホームの表紙を目で見る**(2026-12-26〜 step `home-covers` = いちばん最後): `.cache/home-covers-b.png`(一番上に大きく出る本)と
-  `.cache/home-covers-s.png`(新刊・アニメ・特集・棚)を開き、仮の絵・きわどい絵が残っていたら
+  `.cache/home-covers-s.png`(新刊・アニメ・特集・棚・読みたい話。多い週は `home-covers-s2.png` も)を開き、仮の絵・きわどい絵が残っていたら
   `python scripts/_gen-home-covers.py --ng b12,s52 --sheet`(番号は絵の左上)で外す。 外した分は次の週も残る。
 - 生成物を commit+push。
   ★step `completion-released`(2026-11-18)が完結を適用した週は `data/seeds/status-corrections.yml` と
