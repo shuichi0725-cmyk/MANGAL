@@ -6,6 +6,11 @@ import fs from "node:fs";
 import { homeData } from "../lib/homeData";
 import { isoOf, todayNo } from "../lib/homeDays";
 
+// ★全作品の YAML は読まない(2026-12-27): 表紙選びに使うのは索引だけなのに、作者の人数を数える所が data/manga(元データ)を7万頁読んで
+//   全部読み飛ばしていた = 1回約2分 x 5〜7回で、手順1の10分がこれだった。 選ばれる表紙は変わらない(同じ除外の一覧で一致を確認)。
+const ls = fs.readdirSync;
+Object.assign(fs, { readdirSync: (...a: Parameters<typeof ls>) => (/[\\/]manga$/.test(String(a[0])) ? [] : ls(...a)) });
+
 const [ngFile, out] = process.argv.slice(2);
 const ng = JSON.parse(fs.readFileSync(ngFile, "utf8"));
 const D = [0, 1].map((i) => homeData(isoOf(todayNo() + i), ng));
