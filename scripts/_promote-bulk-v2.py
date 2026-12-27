@@ -5348,14 +5348,17 @@ def main():
         for _ce in (new_yml.get("editions") or []):
             for _v in (_ce.get("volumes") or []):
                 _c = _sfm.get(str(_v.get("isbn13") or ""))
-                if not _c or not _c.get("normal_cover"):
+                # ★seed の表紙が空でも、書影の種に通常版の表紙が在れば入れ替える(2026-12-28: 登録した時に表紙が無かった
+                #   63件のうち BECK 13巻・ぱにぽに 3〜9巻など24巻が、表紙が手に入った後も特装版のままだった)。
+                _c_cov = (_c.get("normal_cover") or _cover_for(_c.get("normal_isbn"))) if _c else None
+                if not _c_cov:
                     continue
                 # standard 以外の版(愛蔵版/完全版等)は seed が any_edition_type: true で明示した時だけ
                 # (2026-11-25 テニスの王子様完全版Season3 8巻=版の型が aizoban で効かなかった)
                 if _ce.get("type") != "standard" and not _c.get("any_edition_type"):
                     continue
                 _v["isbn13"] = _c["normal_isbn"]
-                _v["cover_url"] = _norm_cover_ex(_c["normal_cover"])
+                _v["cover_url"] = _norm_cover_ex(_c_cov)
                 # ★cover-override は「キーが在れば必ず勝つ」(2026-09-11 汗と石鹸7巻で発覚)。
                 #   この pass は巻のISBNを 特装版→通常版 に差し替えてから seed の凍結書影を焼くため、
                 #   上流の override 適用時点では通常版ISBNがまだ巻に無く、参照されない。

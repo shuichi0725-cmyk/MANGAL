@@ -310,6 +310,16 @@ def tidy_authors(doc: dict) -> bool:
         if doc.get(k) and [id(x) for x in out] != [id(x) for x in doc[k]]:
             doc[k] = out
             ch = True
+    cr: list = []   # 監修・キャラクター原案などの欄も同じ書き方に(2026-12-28: 作者の頁と、同じ頁の別の欄で字が違って見える)
+    for c in doc.get("credits") or []:
+        if isinstance(c, dict) and isinstance(c.get("name"), str) and "|" not in tidy_author_name(c["name"]) and tidy_author_name(c["name"]) != c["name"]:
+            c["name"] = tidy_author_name(c["name"])
+            ch = True
+        if c not in cr:
+            cr.append(c)
+    if len(cr) != len(doc.get("credits") or []):
+        doc["credits"] = cr
+        ch = True
     if ch:  # 名前をそろえた結果、原作の欄の人が著者の欄にも「原作だけ」で居る → 著者の欄から外す(著者が居なくなる時は残す)
         orig = {a.get("name") for a in doc.get("original_authors") or [] if isinstance(a, dict)}
         rest = [a for a in doc.get("authors") or [] if not (isinstance(a, dict) and a.get("role") == "writer" and a.get("name") in orig)]
@@ -329,6 +339,8 @@ if __name__ == "__main__":
     assert tidy_author_name("高田 郁") == "髙田郁" and tidy_author_name("kai") == "kai" and tidy_author_name("KAI") == "KAI"
     d_ = {"authors": [{"name": "新井 英樹", "role": "writer", "kana": "アライ ヒデキ"}, {"name": "新井英樹", "role": "artist"}]}
     assert tidy_authors(d_) and d_["authors"] == [{"name": "新井英樹", "role": "writer_artist", "kana": "アライヒデキ"}], d_
+    d_ = {"authors": [{"name": "鈴木大", "role": "artist"}], "credits": [{"name": "新井 英樹", "role": "監修"}, {"name": "新井英樹", "role": "監修"}, {"name": "新井英樹", "role": "原案"}]}
+    assert tidy_authors(d_) and d_["credits"] == [{"name": "新井英樹", "role": "監修"}, {"name": "新井英樹", "role": "原案"}], d_
     assert fix_particles("困った時には星に聞け", "コマッタトキニハホシニキケ") == "コマッタトキニワホシニキケ"
     for t_, k_ in (("はじめての恋", "ハジメテノコイ"), ("冬はなび", "フユハナビ"), ("はだかの林檎", "ハダカノリンゴ"),
                    ("団地っ子はらぺこだより", "ダンチッコハラペコダヨリ"), ("リリカルなのは The 1st", "リリカルナノハザファースト"),
