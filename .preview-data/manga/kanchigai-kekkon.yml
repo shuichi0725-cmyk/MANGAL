@@ -5,14 +5,9 @@ title_kana: カンチガイケッコン
 title_romaji: kanchigai kekkon
 authors:
 - name: 絹莢にえり
-  role: writer_artist
   kana: キヌサヤニエリ
-- name: 森下りんご
-  role: writer_artist
-  kana: モリシタリンゴ
-- name: m/g
-  role: writer_artist
-  kana: メグ
+  role: artist
+  romaji: kinusayanieri
 publisher: overlap
 publishers:
 - overlap
@@ -51,4 +46,12 @@ editions:
     release_date: '2027-01-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 森下りんご
+  kana: モリシタリンゴ
+  role: writer
+  romaji: morishitaringo
+credits:
+- name: m/g
+  role: キャラクター原案
 other_names: []

@@ -4,14 +4,8 @@ title_kana: コウシャクケノチョウジョデシタ
 title_romaji: koushakuke no choujo deshita
 authors:
 - name: 彩川　ぬるぴょ
-  role: writer_artist
   kana: アヤカワ　ヌルピョ
-- name: 鈴音　さや
-  role: writer_artist
-  kana: スズネ　サヤ
-- name: たむ
-  role: writer_artist
-  kana: タム
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-10-05'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-07-20 kana=?
+original_authors:
+- name: 鈴音　さや
+  kana: スズネ　サヤ
+  role: writer
+credits:
+- name: たむ
+  role: キャラクター原案

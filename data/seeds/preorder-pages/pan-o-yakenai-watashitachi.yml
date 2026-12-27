@@ -7,8 +7,7 @@ year_ended: null
 status: ongoing
 authors:
 - name: まめこ
-  role: writer_artist
-- name: リケコ レシピ監修
+  kana: マメコ
   role: writer_artist
 publisher: shufu-to-seikatsu
 publishers:
@@ -34,3 +33,6 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8389/9784391168389_1_2.jpg?_ex=300x300
     release_date: 2026-07
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+credits:
+- name: リケコ レシピ監修
+  role: 監修

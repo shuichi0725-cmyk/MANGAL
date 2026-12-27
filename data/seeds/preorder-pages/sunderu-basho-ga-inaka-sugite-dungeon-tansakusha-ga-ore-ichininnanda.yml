@@ -4,14 +4,8 @@ title_kana: スンデルバショガイナカスギテダンジョンタンサ�
 title_romaji: sunderu basho ga inaka sugite dungeon tansakusha ga ore ichininnanda
 authors:
 - name: 天音ナツシロ
-  role: writer_artist
   kana: アマネナツシロ
-- name: 赤月ヤモリ
-  role: writer_artist
-  kana: アカツキヤモリ
-- name: タカヤマトシアキ
-  role: writer_artist
-  kana: タカヤマトシアキ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-26'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=pending
+original_authors:
+- name: 赤月ヤモリ
+  kana: アカツキヤモリ
+  role: writer
+credits:
+- name: タカヤマトシアキ
+  role: キャラクターデザイン

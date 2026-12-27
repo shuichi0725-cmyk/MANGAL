@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: えぽしま
-  role: writer_artist
-- name: ゆいち
-  role: writer_artist
-- name: HYPERGRYPH
-  role: writer_artist
+  kana: エポシマ
+  role: artist
 publisher: bushiroad-works
 publishers:
 - bushiroad-works
@@ -36,3 +33,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1696/9784049211696_1_12.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: HYPERGRYPH
+  kana: ハイパーグリフ
+  role: writer
+credits:
+- name: ゆいち
+  role: 脚本

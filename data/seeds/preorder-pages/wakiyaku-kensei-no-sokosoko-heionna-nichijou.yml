@@ -4,14 +4,8 @@ title_kana: ワキヤクケンセイノソコソコヘイオンナニチジョ�
 title_romaji: wakiyaku kensei no sokosoko heionna nichijou
 authors:
 - name: みやけりく
-  role: writer_artist
   kana: ミヤケリク
-- name: さとう
-  role: writer_artist
-  kana: サトウ
-- name: Garuku
-  role: writer_artist
-  kana: ガルク
+  role: artist
 publisher: overlap
 publishers:
 - overlap
@@ -32,3 +26,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8076/9784824018076.gif?_ex=200x200
     release_date: '2026-08-20'
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=?
+original_authors:
+- name: さとう
+  kana: サトウ
+  role: writer
+credits:
+- name: Garuku
+  role: キャラクター原案

@@ -7,6 +7,7 @@ authors:
 - name: 恵那
   role: writer_artist
   kana: エナ
+  romaji: ena
 publisher: mag-garden
 publishers:
 - mag-garden
@@ -15,9 +16,7 @@ year_started: 2025
 status: ongoing
 demographic: seinen
 genres:
-- mystery
-- suspense
-- school
+- horror
 editions:
 - type: standard
   label: 通常版
@@ -39,10 +38,18 @@ editions:
     isbn13: '9784800018663'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8663/9784800018663_1_2.jpg?_ex=300x300
     release_date: '2027-01-14'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 194114
+genres_anilist:
+- Horror
+popularity: 34
+tags:
+- name: Shounen
+  category: Demographic
+  rank: 20
 other_names: []
 original_authors:
 - name: 株式会社エクスペリエンス
   role: writer
   kana: カブシキカイシャエクスペリエンス
+  romaji: kabushikikaishaekusuperiensu

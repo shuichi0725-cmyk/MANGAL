@@ -4,12 +4,9 @@ title_kana: エイガレイトンキョウジュトエイエンノウタヒメ
 title_romaji: eiga layton kyouju to eien no utahime
 authors:
 - name: 椎葉ナナ
-  role: artist
   kana: シイバナナ
-original_authors:
-- name: レベルファイブ
-  role: writer
-  kana: レベルファイブ
+  role: writer_artist
+original_authors: []
 publisher: shogakukan
 publishers:
 - shogakukan
@@ -32,3 +29,6 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0915/09159068.jpg?_ex=300x300
     release_date: '2009-12-19'
 _note_origin: title-word-rulings 2026-12-25(題の言葉で外れていた漫画・表の新しく作るページ)
+credits:
+- name: レベルファイブ
+  role: 監修

@@ -5,11 +5,9 @@ title_kana: ケヤキショウテンガイサクラノユ
 title_romaji: keyaki shoutengai sakura no yu
 authors:
 - name: 杜若わか
-  role: writer_artist
   kana: カキツバタワカ
-- name: 椿ゆず
-  role: writer_artist
-  kana: ツバキユズ
+  role: artist
+  romaji: kakitsubatawaka
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -19,7 +17,8 @@ status: ongoing
 demographic: null
 genres:
 - bl
-- school
+- comedy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -41,6 +40,28 @@ editions:
     isbn13: '9784046606020'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6020/9784046606020_1_8.jpg?_ex=300x300
     release_date: '2026-12-25'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+original_authors:
+- name: 椿ゆず
+  kana: ツバキユズ
+  role: writer
+  romaji: tsubakiyuzu
+anilist_id: 197461
+genres_anilist:
+- Comedy
+- Romance
+popularity: 177
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 79
+- name: Boys' Love
+  category: Theme-Romance
+  rank: 79
+- name: Work
+  category: Setting-Scene
+  rank: 79
+synopsis: 社交的なケヤキ高校三年のタツミは、後輩のシュンペイにぶつかって手を骨折させてしまう。だが無表情なシュンペイは、目を合わせた者を殺すと噂される危険人物。報復を恐れたタツミは償いを申し出て、彼の実家が営む銭湯「桜ノ湯」で働かされることに。下町を舞台にした学園コメディ。
+other_names:
+- lang: en
+  name: Keyaki Shopping District’s Sakura Bathhouse

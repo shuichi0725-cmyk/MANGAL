@@ -1,14 +1,11 @@
 slug: tsuki-wa-tapioka-mitai-ni
 title: 月はタピオカみたいに
-title_kana: ツキハタピオカミタイニ
+title_kana: ツキワタピオカミタイニ
 title_romaji: tsuki wa tapioka mitai ni
 authors:
 - name: 小畠泪
-  role: writer_artist
   kana: オバタルイ
-- name: 今安
-  role: writer_artist
-  kana: ジンアン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-09-26'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=pending
+original_authors:
+- name: 今安
+  kana: ジンアン
+  role: writer

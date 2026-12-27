@@ -4,11 +4,8 @@ title_kana: シュウドウインソダチノハナヨメ
 title_romaji: shuudouin sodachi no hanayome
 authors:
 - name: 英洋子
-  role: writer_artist
   kana: ハナブサヨウコ
-- name: ケイトリン・クルーズ
-  role: writer_artist
-  kana: ケイトリンクルーズ
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4626/9784302124626.gif?_ex=200x200
     release_date: '2026-10-01'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=confirmed
+original_authors:
+- name: ケイトリン・クルーズ
+  kana: ケイトリンクルーズ
+  role: writer

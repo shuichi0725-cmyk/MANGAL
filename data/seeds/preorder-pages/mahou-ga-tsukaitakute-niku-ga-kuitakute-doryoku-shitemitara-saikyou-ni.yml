@@ -3,15 +3,9 @@ title: 魔法が使いたくて肉が食いたくて努力してみたら最強�
 title_kana: マホウガツカイタクテニクガクイタクテドリョクシテミタラサイキョウニナッテイタ
 title_romaji: mahou ga tsukaitakute niku ga kuitakute doryoku shitemitara saikyou
 authors:
-- name: 大野半兵衛
-  role: writer_artist
-  kana: オオノハンベエ
 - name: hash
-  role: writer_artist
   kana: ハッシュ
-- name: 宇田川みぅ
-  role: writer_artist
-  kana: ウダガワミゥ
+  role: artist
 publisher: sb-creative
 publishers:
 - sb-creative
@@ -40,3 +34,10 @@ editions:
     release_date: '2027-03-13'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-14 kana=pending
+original_authors:
+- name: 大野半兵衛
+  kana: オオノハンベエ
+  role: writer
+credits:
+- name: 宇田川みぅ
+  role: キャラクター原案

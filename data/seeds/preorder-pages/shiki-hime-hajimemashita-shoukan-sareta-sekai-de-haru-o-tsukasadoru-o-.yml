@@ -1,14 +1,11 @@
 slug: shiki-hime-hajimemashita-shoukan-sareta-sekai-de-haru-o-tsukasadoru-o-
 title: 四季姫、始めました〜召喚された世界で春を司るお仕事します〜
-title_kana: シキヒメハジメマシタショウカンサレタセカイデハルヲツカサドルオシゴトシマス
+title_kana: シキヒメハジメマシタショウカンサレタセカイデハルオツカサドルオシゴトシマス
 title_romaji: 'shiki hime hajimemashita shoukan sareta sekai de haru o tsukasadoru o '
 authors:
-- name: もちだもちこ
-  role: writer_artist
-  kana: モチダモチコ
 - name: 漆児皐
-  role: writer_artist
   kana: ウルシジサツキ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -47,3 +44,7 @@ genres:
 - fantasy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-11 kana=pending
+original_authors:
+- name: もちだもちこ
+  kana: モチダモチコ
+  role: writer

@@ -12,6 +12,9 @@
   python scripts/_ndl-author-roles.py scan [--slugs a,b] [--all] [--limit N]   # NDL照会(1.2秒/回・再開可)→ .cache/ndl-author-roles/
   python scripts/_ndl-author-roles.py plan                                      # 照会結果 → 自動適用案 / 見直し表(TSV)
   python scripts/_ndl-author-roles.py apply                                     # 自動適用案を data/seeds/author-overrides.json に純粋追加
+  python scripts/_ndl-author-roles.py auto --out <stem の一覧> [--max 300] [--dry]   # ★週次 step1(2026-12-27): 手元の NDL 全件データだけで
+        scan-dump → 判定 → 追記まで。 新しい頁(楽天の予約から作る頁)は、原作と絵の区別が無く全員「作・画」で生まれる。
+        国会図書館に本が入った後にここで直る(予約頁にも author-overrides が効く= promote の _apply_author_override)
 判定(偽適用より偽保留):
   - うちの著者が全員 NDL の名前(1巻・無ければ最終巻も)に居る → 自動(役割は NDL・NDL にだけ居る漫画/原作の人は足す)
   - うちの著者に NDL に居ない名前がある(別人化・外国名の表記違い等) → 見直し(書かない)
@@ -121,9 +124,9 @@ def page_targets(slugs=None, all_=False):
             continue
         names = re.findall(r"^- name: (.+)$", m.group(1), re.M)
         roles = re.findall(r"role: (\S+)", m.group(1))
-        o = re.search(r"^original_authors: (\[\])?", s, re.M)
+        o = re.search(r"^original_authors:[ \t]*(\[\])?", s, re.M)   # 欄が無い=None / 空=[] / 人が居る=group(1) なし
         if not slugs:
-            if not (len(roles) >= 2 and all(r == "writer_artist" for r in roles) and o and o.group(1)):
+            if not (len(roles) >= 2 and all(r == "writer_artist" for r in roles) and (o is None or o.group(1))):   # 予約頁は original_authors の欄が無い(2026-12-27)
                 continue
         isbns = re.findall(r"^\s+isbn13: '?(\d{13})'?", s, re.M)
         nums = re.findall(r"^\s+- number: (\S+)", s, re.M)
@@ -183,10 +186,11 @@ def scan(a):
 def scan_dump(a):
     """NDL 全件ダウンロード(_ndl-dump-extract.py の .cache/ndl-dump/extract)から dc:creator を引く = NDL に1回も照会しない。
     2026-11-24 新設(opensearch が 429 続きで 2,471頁が残った)。 live の creators_raw と同じ dc:creator 文字列。
+    ★2026-12-27: 読む元を extract/(11月の分だけ)から all.jsonl.gz(_ndl-oai-delta.py が新しい分を足していく物)に変えた。
     ダンプに無い ISBN の頁は記録しない(否定記録にしない)= 後で live scan が拾える。"""
-    import gzip, glob
+    import gzip
     idx = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, ".cache", "ndl-dump", "extract", "*.jsonl.gz"))):
+    for f in [os.path.join(ROOT, ".cache", "ndl-dump", "all.jsonl.gz")]:
         for l in gzip.open(f, "rt", encoding="utf-8"):
             r = json.loads(l)
             dc = r.get("dc_creator") or []
@@ -208,7 +212,7 @@ def scan_dump(a):
             if t["first"] not in idx:
                 miss += 1
                 continue
-            rec = {**t, "ndl": {t["first"]: idx[t["first"]]}, "src": "ndl-dump-20261107"}
+            rec = {**t, "ndl": {t["first"]: idx[t["first"]]}, "src": "ndl-dump"}
             got = {norm(nm) for c in idx[t["first"]] for nm, _ in parse_creator(c)}
             if t["last"] and t["last"] != t["first"] and not all(norm(x) in got for x in t["names"]) and t["last"] in idx:
                 rec["ndl"][t["last"]] = idx[t["last"]]
@@ -325,14 +329,62 @@ def apply(a):
         "\n".join(r["stem"] for r in map(json.loads, open(SCAN, encoding="utf-8")) if r["slug"] in auto))
 
 
+def auto(a):
+    """★週次 step1: 手元のデータだけで、役の無い頁を直して頁の一覧を書く。 外へは聞かない。"""
+    out = os.path.join(ROOT, a.out)
+    open(out, "w", encoding="utf-8").write("")
+    n0 = sum(1 for _ in open(SCAN, encoding="utf-8")) if os.path.exists(SCAN) else 0
+    a.slugs, a.all = None, False
+    scan_dump(a)
+    ovr = json.load(open(OVR, encoding="utf-8"))
+    new = {}
+    for i, l in enumerate(open(SCAN, encoding="utf-8")):
+        r = json.loads(l)
+        if i >= n0:
+            new[r["stem"]] = r
+    got, why_n = {}, {}
+    for st, r in new.items():
+        if r["slug"] in ovr:
+            continue
+        d, why = decide(r)
+        if d is None or d.get("same"):
+            why_n[(why or "").split(":")[0][:30]] = why_n.get((why or "").split(":")[0][:30], 0) + 1
+            continue
+        got[r["slug"]] = {**d, "_src": "ndl-author-roles auto " + time.strftime("%Y-%m-%d"), "_isbn": list(r["ndl"])}
+    print(f"新しく調べた {len(new)} 頁 / 直せる {len(got)} 頁 / 直さない {why_n}")
+    for s, d in list(got.items())[:8]:
+        print("  ", s, " / ".join(f"{x['name']}={x['role']}" for x in d["authors"]))
+    if a.dry or len(got) > a.max:
+        if len(got) > a.max:
+            print(f"★{a.max} 頁を超えた = 自動では書かない(元のデータか頁の作り方が変わった疑い。中身を見てから --max を上げる)")
+        # 調べた記録も戻す = 次の回にもう一度見る
+        keep = open(SCAN, encoding="utf-8").readlines()[:n0]
+        open(SCAN, "w", encoding="utf-8").writelines(keep)
+        return
+    if not got:
+        return
+    bak = os.path.join(ROOT, ".cache", f"author-overrides.json.bak-{time.strftime('%Y%m%d-%H%M%S')}")
+    open(bak, "w", encoding="utf-8").write(json.dumps(ovr, ensure_ascii=False, indent=1))
+    ovr.update(got)
+    json.dump(ovr, open(OVR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(os.path.join(ROOT, "data", "seeds", "author-overrides-changelog.jsonl"), "a", encoding="utf-8") as f:
+        for slug, d in got.items():
+            f.write(json.dumps({"op": "ndl-author-roles", "slug": slug, "after": d, "at": time.strftime("%Y-%m-%d"),
+                                "revert": "author-overrides.json から slug を外す", "backup": os.path.relpath(bak, ROOT)},
+                               ensure_ascii=False) + "\n")
+    open(out, "w", encoding="utf-8").write("".join(st + "\n" for st, r in new.items() if r["slug"] in got))
+    print(f"author-overrides.json に {len(got)} 頁を追加(控え {bak}) → {a.out}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("scan"); s.add_argument("--slugs"); s.add_argument("--all", action="store_true"); s.add_argument("--limit", type=int, default=0)
     s = sub.add_parser("scan-dump"); s.add_argument("--slugs"); s.add_argument("--all", action="store_true")
     sub.add_parser("plan"); sub.add_parser("apply")
+    s = sub.add_parser("auto"); s.add_argument("--out", required=True); s.add_argument("--max", type=int, default=300); s.add_argument("--dry", action="store_true")
     a = ap.parse_args()
-    {"scan": scan, "scan-dump": scan_dump, "plan": plan, "apply": apply}[a.cmd](a)
+    {"scan": scan, "scan-dump": scan_dump, "plan": plan, "apply": apply, "auto": auto}[a.cmd](a)
 
 
 if __name__ == "__main__":

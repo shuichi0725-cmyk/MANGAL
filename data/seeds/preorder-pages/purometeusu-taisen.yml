@@ -3,12 +3,9 @@ title: プロメテウス大戦
 title_kana: プロメテウスタイセン
 title_romaji: purometeusu taisen
 authors:
-- name: 知念実希人
-  role: writer_artist
-  kana: チネンミキト
 - name: 蓮井きよ
-  role: writer_artist
   kana: ハスイキヨ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-25'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-19 kana=pending
+original_authors:
+- name: 知念実希人
+  kana: チネンミキト
+  role: writer

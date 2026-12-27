@@ -4,11 +4,8 @@ title_kana: サキノコウセツヒャクモノガタリ
 title_romaji: sakinokousetsuhyakumonogatari
 authors:
 - name: 日高建男
-  role: writer_artist
   kana: ヒダカタテオ
-- name: 京極夏彦
-  role: writer_artist
-  kana: キョウゴクナツヒコ
+  role: artist
 publisher: leed
 publishers:
 - leed
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-10-13'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 京極夏彦
+  kana: キョウゴクナツヒコ
+  role: writer

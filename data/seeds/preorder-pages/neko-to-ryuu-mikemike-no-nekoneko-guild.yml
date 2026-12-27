@@ -4,11 +4,8 @@ title_kana: ネコトリュウミケミケノネコネコギルド
 title_romaji: neko to ryuu mikemike no nekoneko guild
 authors:
 - name: ノブヨシ侍
-  role: writer_artist
   kana: ノブヨシザムライ
-- name: アマラ
-  role: writer_artist
-  kana: アマラ
+  role: artist
 publisher: takarajimasha
 publishers:
 - takarajimasha
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-01-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=pending
+original_authors:
+- name: アマラ
+  kana: アマラ
+  role: writer

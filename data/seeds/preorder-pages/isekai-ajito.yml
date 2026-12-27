@@ -4,14 +4,8 @@ title_kana: イセカイアジトヘンキョウニヒミツキチツクッテ�
 title_romaji: isekaiajitohenkyou ni himitsukichitsukuttemita
 authors:
 - name: 鈴木詩万
-  role: writer_artist
   kana: スズキシマ
-- name: あいおいあおい
-  role: writer_artist
-  kana: アイオイアオイ
-- name: 福きつね
-  role: writer_artist
-  kana: フクキツネ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-10-23'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-23 kana=pending
+original_authors:
+- name: あいおいあおい
+  kana: アイオイアオイ
+  role: writer
+credits:
+- name: 福きつね
+  role: キャラクター原案

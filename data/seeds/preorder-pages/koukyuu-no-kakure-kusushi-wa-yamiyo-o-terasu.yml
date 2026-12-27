@@ -1,14 +1,11 @@
 slug: koukyuu-no-kakure-kusushi-wa-yamiyo-o-terasu
 title: 後宮の隠れ薬師は闇夜を照らす
-title_kana: コウキュウノカクレクスシハヤミヨヲテラス
+title_kana: コウキュウノカクレクスシワヤミヨオテラス
 title_romaji: koukyuu no kakure kusushi wa yamiyo o terasu
 authors:
 - name: 熊井れん
-  role: writer_artist
   kana: クマイレン
-- name: 絹乃
-  role: writer_artist
-  kana: キヌノ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-23'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-10-03 kana=confirmed
+original_authors:
+- name: 絹乃
+  kana: キヌノ
+  role: writer

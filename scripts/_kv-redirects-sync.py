@@ -32,11 +32,13 @@ def main() -> None:
     if r.returncode != 0:
         sys.exit("abort: _gen-redirects.py 失敗")
 
-    # ② 検証: 全キー/宛先が /manga/ 形状・空でない(画集の棚から漫画へ移した頁だけ /art-books/ → /manga/)
+    # ② 検証: 全キー/宛先が決まった形・空でない(漫画・画集の棚・作者の頁。 作者の頁の行き先は作品さがしの作者しぼりでもよい)
     m = json.loads(JSON_PATH.read_text(encoding="utf-8"))
-    bad = [k for k, v in m.items() if not (k.startswith(("/manga/", "/art-books/")) and v.startswith("/manga/"))]
+    bad = [k for k, v in m.items() if k == v or v in m or not (
+        k.startswith(("/manga/", "/art-books/", "/author/"))
+        and v.startswith(("/manga/", "/art-books/", "/author/", "/browse?author=")))]
     if not m or bad:
-        sys.exit(f"abort: redirects.json 異常 (件数={len(m)}, 非/manga/形状={len(bad)}: {bad[:5]})")
+        sys.exit(f"abort: redirects.json 異常 (件数={len(m)}, 形がおかしい・二段になる={len(bad)}: {bad[:5]})")
 
     # ③ KV投入(--remote=本番。バインディングは wrangler-r2.jsonc の REDIRECTS)
     cmd = ("npx wrangler kv key put redirects.json "

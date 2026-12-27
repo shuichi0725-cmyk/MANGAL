@@ -4,14 +4,8 @@ title_kana: トリカゴノカグヤヒメ
 title_romaji: torikago no kaguyahime
 authors:
 - name: 永倉早
-  role: writer_artist
   kana: ナガクラサキ
-- name: 鶴葉ゆら
-  role: writer_artist
-  kana: ツルハユラ
-- name: セカイメグル
-  role: writer_artist
-  kana: セカイメグル
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ genres:
 - fantasy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-31 kana=pending
+original_authors:
+- name: 鶴葉ゆら
+  kana: ツルハユラ
+  role: writer
+credits:
+- name: セカイメグル
+  role: キャラクター原案

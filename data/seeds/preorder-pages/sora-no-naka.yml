@@ -4,11 +4,8 @@ title_kana: ソラノナカ
 title_romaji: sora no naka
 authors:
 - name: 弓きいろ
-  role: writer_artist
   kana: ユミキイロ
-- name: 有川ひろ
-  role: writer_artist
-  kana: アリカワヒロ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -42,3 +39,7 @@ editions:
     release_date: '2026-12-04'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-31 kana=mismatch
+original_authors:
+- name: 有川ひろ
+  kana: アリカワヒロ
+  role: writer

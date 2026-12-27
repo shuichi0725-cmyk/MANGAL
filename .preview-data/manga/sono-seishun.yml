@@ -7,6 +7,7 @@ authors:
 - name: 信楽大賀
   role: writer_artist
   kana: シガラキタイガ
+  romaji: shigarakitaiga
 publisher: kodansha
 publishers:
 - kodansha
@@ -15,8 +16,8 @@ year_started: 2026
 status: ongoing
 demographic: null
 genres:
-- drama
-- school
+- comedy
+- slice-of-life
 editions:
 - type: standard
   label: 通常版
@@ -48,6 +49,14 @@ editions:
     isbn13: '9784065468906'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8906/9784065468906.gif?_ex=300x300
     release_date: '2027-02-09'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+anilist_id: 219724
+synonyms:
+- That Youth
+genres_anilist:
+- Comedy
+- Slice of Life
+popularity: 4
+other_names:
+- lang: alt
+  name: That Youth

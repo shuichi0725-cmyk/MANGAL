@@ -1,20 +1,14 @@
 slug: shokei-flag-no-akuyaku-kizoku-ni-tensei-shita-ga-shinitakunai
 title: 処刑フラグの悪役貴族に転生したが、死にたくないので闇魔法を極めてヒロインたちを救います
-title_kana: ショケイフラグノアクヤクキゾクニテンセイシタガシニタクナイノデヤミマホウヲキワメテヒロインタチヲスクイマス
+title_kana: ショケイフラグノアクヤクキゾクニテンセイシタガシニタクナイノデヤミマホウオキワメテヒロインタチオスクイマス
 title_romaji: shokeifuragu no akuyakukizoku ni tenseishita ga shi ni takunai no deyamimahou o
 authors:
-- name: 青空あかな
-  role: writer_artist
-  kana: アオゾラアカナ
 - name: 高岡侑
-  role: writer_artist
   kana: タカオカユウ
-- name: 長谷川絢也
-  role: writer_artist
-  kana: ハセガワシュンヤ
+  role: artist
 - name: 赤井てら
-  role: writer_artist
   kana: アカイテラ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -35,3 +29,10 @@ editions:
     cover_url: null
     release_date: '2026-10-09'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 青空あかな
+  kana: アオゾラアカナ
+  role: writer
+credits:
+- name: 長谷川絢也
+  role: ネーム構成

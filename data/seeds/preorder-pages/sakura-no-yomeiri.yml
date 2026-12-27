@@ -3,15 +3,9 @@ title: 桜の嫁入り
 title_kana: サクラノヨメイリ
 title_romaji: sakura no yomeiri
 authors:
-- name: 朱音ゆうひ
-  role: writer_artist
-  kana: アカネユウヒ
 - name: みよしふるまち
-  role: writer_artist
   kana: ミヨシフルマチ
-- name: 庭春樹
-  role: writer_artist
-  kana: ニワハルキ
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -32,3 +26,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8200/9784824208200.gif?_ex=300x300
     release_date: '2026-12-04'
 _note_origin: rakuten-preorder new1a promoted=2026-09-28 kana=mismatch
+original_authors:
+- name: 朱音ゆうひ
+  kana: アカネユウヒ
+  role: writer
+credits:
+- name: 庭春樹
+  role: キャラクター原案

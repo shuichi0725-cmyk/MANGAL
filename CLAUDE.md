@@ -108,6 +108,7 @@
 | 40 | 作画者の抜け層 (はたらく細胞BLACK型) | `scripts/_audit-author-missing-artist.py` | author-missing-artist.tsv | **ORIG_ONLY**(著者欄が原作者だけ)の新規。取込が作者表に未登録の人を黙って飛ばすため起きる。[作画]タグの在る分は promote が自動で補う=残りをここで拾う。是正=`author-overrides.json`(公開slug)。★MISMATCH/PARTIAL は同一人物の別表記・合作が混ざる=自動適用禁止 |
 | 41 | 始まりの年が最古の巻より後の層 (らーめん再遊記型) | `scripts/_audit-start-year-late.py` | start-year-late.tsv | **LATE 0**。予約の巻だけで作った頁に前の巻を足すと、作った時の年が残る型(2026-12-25 に207頁を是正・promote に手当て済み)。出たら年の種か、混ざった古い巻を見る |
 | 42 | 題の言葉の番人 (キテレツ大百科型) | `scripts/_audit-title-word-drops.py` | title-word-drops.tsv | **未判定 0・食い違い 0**。題に「の秘密」「大百科」「映画」などが入るだけで漫画を外していた型(2026-12-25 に128頁を回収)。未判定が出たら中身を見て `title-word-rulings.tsv` に1行足す |
+| 43 | 寄せ集めの本の番人 (総点検1,091頁型) | `scripts/_audit-anthology-credits.py` | anthology-credits.tsv | **前回に無かった頁**。題に「アンソロジー」と出ない寄せ集めを、国会図書館の作者欄「[ほか]著」「4人以上」「○○編だけ」で拾う(頁を作る時は国会にまだ本が無いので後から分かる)。★自動で外さない(学習まんが・1人の原作を何人かで描いた本・1人の選集が混ざる)。残すなら `-ack.tsv` に1行 |
 
 - 既知の例外型: 再登録の別 ID 二重化 / MADB 形式変更 (= タグ消失・年→巻番号) / 成年誤 flag (= 新レーベル未カバー) / 雑誌漏れ (= cm105 凍結) / 巻番号水増し (= 下=3型)。
 

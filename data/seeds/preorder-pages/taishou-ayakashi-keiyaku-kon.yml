@@ -4,11 +4,8 @@ title_kana: タイショウアヤカシケイヤクコン
 title_romaji: taishou ayakashi keiyaku kon
 authors:
 - name: ウヱ
-  role: writer_artist
   kana: ウエ
-- name: 湊祥
-  role: writer_artist
-  kana: ミナトショウ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -38,3 +35,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=pending
+original_authors:
+- name: 湊祥
+  kana: ミナトショウ
+  role: writer

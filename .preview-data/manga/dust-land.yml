@@ -7,6 +7,7 @@ authors:
 - name: 高橋ヒロシ
   role: writer_artist
   kana: タカハシヒロシ
+  romaji: takahashihiroshi-2
 publisher: akita
 publishers:
 - akita
@@ -16,7 +17,6 @@ status: ongoing
 demographic: seinen
 genres:
 - action
-- drama
 editions:
 - type: standard
   label: 通常版
@@ -38,6 +38,16 @@ editions:
     isbn13: '9784253022255'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2255/9784253022255_1_49.jpg?_ex=300x300
     release_date: '2027-02-18'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 206029
+genres_anilist:
+- Action
+popularity: 192
+tags:
+- name: Seinen
+  category: Demographic
+  rank: 20
+- name: Delinquents
+  category: Cast-Traits
+  rank: 79
 other_names: []

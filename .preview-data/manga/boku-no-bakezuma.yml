@@ -7,6 +7,7 @@ authors:
 - name: 藤生ナミ
   role: writer_artist
   kana: フジオナミ
+  romaji: fujionami
 publisher: shogakukan
 publishers:
 - shogakukan
@@ -16,7 +17,7 @@ status: ongoing
 demographic: shoujo
 genres:
 - romance
-- yokai
+- supernatural
 editions:
 - type: standard
   label: 通常版
@@ -33,6 +34,14 @@ editions:
     isbn13: '9784098736256'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6256/9784098736256_1_15.jpg?_ex=300x300
     release_date: '2026-12-24'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 207706
+genres_anilist:
+- Romance
+- Supernatural
+popularity: 9
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 20
 other_names: []

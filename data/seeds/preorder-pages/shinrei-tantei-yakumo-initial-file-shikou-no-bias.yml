@@ -3,12 +3,9 @@ title: 心霊探偵八雲 INITIAL FILE 思考のバイアス
 title_kana: シンレイタンテイヤクモイニシャルファイルシコウノバイアス
 title_romaji: shinrei tantei yakumo initial file shikou no bias
 authors:
-- name: 神永学
-  role: writer_artist
-  kana: カミナガマナブ
 - name: 小田すずか
-  role: writer_artist
   kana: オダスズカ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-11-20'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=pending
+original_authors:
+- name: 神永学
+  kana: カミナガマナブ
+  role: writer

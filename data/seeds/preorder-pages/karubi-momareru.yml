@@ -3,15 +3,9 @@ title: かるび、もまれる。
 title_kana: カルビモマレル
 title_romaji: ka rubi momareru
 authors:
-- name: 赤見かるび・Crazy Raccoon
-  role: writer_artist
-  kana: アカミカルビクレイジーラクーン
-- name: 赤坂アカ・しろまんた
-  role: writer_artist
-  kana: アカサカアカシロマンタ
 - name: しろまんた
-  role: writer_artist
   kana: シロマンタ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -32,3 +26,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0077/9784825100077.gif?_ex=200x200
     release_date: '2026-11-25'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 赤坂アカ
+  kana: アカサカアカ
+  role: writer
+- name: 赤見かるび
+  kana: アカミカルビ
+  role: writer

@@ -435,3 +435,6 @@
 {"isbn13": "9784758027229", "slug_at_loss": "citrus", "reason": "続編『citrus +』6巻の番号。本編6巻の所に入っていたのを正しい番号 9784758076241 に差し替え(citrus + の頁はまだ無い)", "commit": "special-edition-fix-changelog 2026-12-26", "at": "2026-12-26"}
 {"isbn13": "9784074219193", "slug_at_loss": "onna-kudouden-rei", "reason": "『COMIC魂 別冊』(コンビニ版・載せない決まり)。女苦道伝れいは上下巻だけにした", "commit": "b2cdd91f10", "at": "2026-12-26"}
 {"isbn13": "9784864952392", "slug_at_loss": "kemono-sama-ha-ongaeshi-de-harama-setai", "reason": "同じ作者の別の本『ムシャクシャしたので妹の彼氏を寝取ってやりました』の番号。本当の1冊目 9784864954013 に差し替え", "commit": "b2cdd91f10", "at": "2026-12-26"}
+{"isbn13": "9784107717856", "slug_at_loss": "shabake-manga", "reason": "『しゃばけ漫画』=何人もの作者の短編を集めた本(アンソロジーは載せない決まり)。頁は みもり『しゃばけ』全4巻にした", "commit": "(総点検の直し 2026-12-27)", "at": "2026-12-27"}
+{"isbn13": "9784101461687", "slug_at_loss": "shabake-manga", "reason": "同じ『しゃばけ漫画』の文庫版(アンソロジーは載せない決まり)", "commit": "(総点検の直し 2026-12-27)", "at": "2026-12-27"}
+{"isbn13": "9784592760221", "slug": "supeshiyaru-banguutara-mama", "reason": "絵本『てっちゃんのつばさ』のISBN(国会・楽天)。元の書誌の取り違え 総点検の表(2026-12-27)・ユーザ Go「1なおす」", "at": "2026-12-27"}

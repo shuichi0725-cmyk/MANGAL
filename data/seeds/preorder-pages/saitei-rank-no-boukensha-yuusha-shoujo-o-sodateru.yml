@@ -1,17 +1,11 @@
 slug: saitei-rank-no-boukensha-yuusha-shoujo-o-sodateru
 title: 最低ランクの冒険者、勇者少女を育てる
-title_kana: サイテイランクノボウケンシャユウシャショウジョヲソダテル
+title_kana: サイテイランクノボウケンシャユウシャショウジョオソダテル
 title_romaji: saitei rank no boukensha yuusha shoujo o sodateru
 authors:
-- name: 農民ヤズー
-  role: writer_artist
-  kana: ノウミンヤズー
 - name: 津保昭博
-  role: writer_artist
   kana: ツボアキヒロ
-- name: 桑島黎音
-  role: writer_artist
-  kana: クワシマレイン
+  role: artist
 publisher: akita
 publishers:
 - akita
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-24'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-08 kana=pending
+original_authors:
+- name: 農民ヤズー
+  kana: ノウミンヤズー
+  role: writer
+credits:
+- name: 桑島黎音
+  role: キャラクター原案

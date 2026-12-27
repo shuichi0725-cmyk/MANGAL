@@ -1,17 +1,11 @@
 slug: majo-hime-kurea-wa-ningyou-to-odoru
 title: 魔女姫クレアは人形と踊る
-title_kana: マジョヒメクレアハニンギョウトオドル
+title_kana: マジョヒメクレアワニンギョウトオドル
 title_romaji: majo hime kurea wa ningyou to odoru
 authors:
-- name: 小野崎えいじ
-  role: writer_artist
-  kana: オノサキエイジ
 - name: 鹿野やよい
-  role: writer_artist
   kana: カノヤヨイ
-- name: daichi
-  role: writer_artist
-  kana: ダイチ
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -32,3 +26,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7746/9784824207746.gif?_ex=200x200
     release_date: '2026-10-23'
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=mismatch
+original_authors:
+- name: 小野崎えいじ
+  kana: オノサキエイジ
+  role: writer
+credits:
+- name: daichi
+  role: キャラクター原案

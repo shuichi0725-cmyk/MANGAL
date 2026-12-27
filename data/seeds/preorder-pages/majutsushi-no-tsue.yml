@@ -4,14 +4,11 @@ title_kana: マジュツシノツエ
 title_romaji: majutsushi no tsue
 authors:
 - name: ひつじロボ
-  role: writer_artist
   kana: ヒツジロボ
-- name: 粉雪
-  role: writer_artist
-  kana: コナユキ
+  role: artist
 - name: よろづ
-  role: writer_artist
   kana: ヨロヅ
+  role: artist
 publisher: mag-garden
 publishers:
 - mag-garden
@@ -39,3 +36,7 @@ editions:
     release_date: '2026-12-14'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-31 kana=mismatch
+original_authors:
+- name: 粉雪
+  kana: コナユキ
+  role: writer

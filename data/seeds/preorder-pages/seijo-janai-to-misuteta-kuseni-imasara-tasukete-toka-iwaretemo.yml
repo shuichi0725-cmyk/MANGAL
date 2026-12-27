@@ -3,12 +3,9 @@ title: 聖女じゃないと見捨てたくせに、今さら助けてとか言�
 title_kana: セイジョジャナイトミステタクセニイマサラタスケテトカイワレテモモウムリデス
 title_romaji: seijo janai to misuteta kuseni imasara tasukete toka iwaretemo
 authors:
-- name: てんてんどんどん
-  role: writer_artist
-  kana: テンテンドンドン
 - name: 椎山
-  role: writer_artist
   kana: シイヤマ
+  role: artist
 publisher: takeshobo
 publishers:
 - takeshobo
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-06'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=?
+original_authors:
+- name: てんてんどんどん
+  kana: テンテンドンドン
+  role: writer

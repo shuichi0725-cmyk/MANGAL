@@ -1,17 +1,11 @@
 slug: hatsukoi-no-shounen-wa-reitetsu-kishi-ni-hyouhen-shite-imashita
 title: 初恋の少年は冷徹騎士に豹変していました
-title_kana: ハツコイノショウネンハレイテツキシニヒョウヘンシテイマシタ
+title_kana: ハツコイノショウネンワレイテツキシニヒョウヘンシテイマシタ
 title_romaji: hatsukoi no shounen wa reitetsu kishi ni hyouhen shite imashita
 authors:
 - name: 稚丸イトコ
-  role: writer_artist
   kana: チマルイトコ
-- name: 雨咲はな
-  role: writer_artist
-  kana: アマサキハナ
-- name: 宮波
-  role: writer_artist
-  kana: ミヤナミ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-17'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 雨咲はな
+  kana: アマサキハナ
+  role: writer
+credits:
+- name: 宮波
+  role: キャラクター原案

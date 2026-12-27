@@ -3,12 +3,9 @@ title: 異世界ヤニカス
 title_kana: イセカイヤニカス
 title_romaji: isekai yanikasu
 authors:
-- name: カズキ
-  role: writer_artist
-  kana: カズキ
 - name: 野原もさえ
-  role: writer_artist
   kana: ノハラモサエ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -34,3 +31,7 @@ editions:
     cover_url: null
     release_date: '2027-01-15'
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-11 kana=pending
+original_authors:
+- name: カズキ
+  kana: カズキ
+  role: writer

@@ -7,9 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 霜谷佳
-  role: writer_artist
-- name: 葵すみれ
-  role: writer_artist
+  kana: シモヤケイ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -39,3 +38,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5436/9784046605436_1_2.jpg?_ex=200x200
     release_date: '2027-01-15'
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 葵すみれ
+  kana: アオイスミレ
+  role: writer

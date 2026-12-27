@@ -1,14 +1,11 @@
 slug: akogare-no-sakka-wa-ningen-ja-arimasen-deshita
 title: 憧れの作家は人間じゃありませんでした
-title_kana: アコガレノサッカハニンゲンジャアリマセンデシタ
+title_kana: アコガレノサッカワニンゲンジャアリマセンデシタ
 title_romaji: akogare no sakka wa ningen ja arimasen deshita
 authors:
 - name: 相尾灯自
-  role: writer_artist
   kana: アイオトウジ
-- name: 澤村御影
-  role: writer_artist
-  kana: サワムラミカゲ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 澤村御影
+  kana: サワムラミカゲ
+  role: writer

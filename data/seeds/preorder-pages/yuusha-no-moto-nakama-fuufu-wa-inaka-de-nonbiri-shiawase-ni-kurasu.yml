@@ -1,17 +1,11 @@
 slug: yuusha-no-moto-nakama-fuufu-wa-inaka-de-nonbiri-shiawase-ni-kurasu
 title: 勇者の元仲間夫婦は田舎でのんびり幸せに暮らす
-title_kana: ユウシャノモトナカマフウフハイナカデノンビリシアワセニクラス
+title_kana: ユウシャノモトナカマフウフワイナカデノンビリシアワセニクラス
 title_romaji: yuusha no moto nakama fuufu wa inaka de nonbiri shiawase ni kurasu
 authors:
-- name: 相野　仁
-  role: writer_artist
-  kana: アイノ　ジン
 - name: 薊　マスラオ
-  role: writer_artist
   kana: アザミ　マスラオ
-- name: nima
-  role: writer_artist
-  kana: ニマ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-09'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-11 kana=pending
+original_authors:
+- name: 相野　仁
+  kana: アイノ　ジン
+  role: writer
+credits:
+- name: nima
+  role: キャラクター原案

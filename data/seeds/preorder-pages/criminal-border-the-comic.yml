@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: さめまんま
-  role: writer_artist
-- name: Purple software
-  role: writer_artist
-- name: CHIHIRO
-  role: writer_artist
+  kana: サメマンマ
+  role: artist
 publisher: amazia
 publishers:
 - amazia
@@ -36,3 +33,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3963/9784537173963_1_3.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: Purple software
+  kana: パープルソフトウェア
+  role: writer
+credits:
+- name: CHIHIRO
+  role: 構成

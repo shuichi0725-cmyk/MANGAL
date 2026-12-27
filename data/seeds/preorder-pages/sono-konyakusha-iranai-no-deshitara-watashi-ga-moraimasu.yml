@@ -4,14 +4,8 @@ title_kana: ソノコンヤクシャイラナイノデシタラワタシガモ�
 title_romaji: sono konyakusha iranai no deshitara watashi ga moraimasu
 authors:
 - name: 安芸緒
-  role: writer_artist
   kana: アゲヲ
-- name: 氷山三真
-  role: writer_artist
-  kana: コオリヤマミマ
-- name: 萩原凛
-  role: writer_artist
-  kana: ハギワラリン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2027-01-04'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-06 kana=pending
+original_authors:
+- name: 氷山三真
+  kana: コオリヤマミマ
+  role: writer
+credits:
+- name: 萩原凛
+  role: キャラクター原案

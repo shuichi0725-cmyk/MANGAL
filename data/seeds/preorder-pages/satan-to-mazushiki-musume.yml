@@ -4,11 +4,8 @@ title_kana: サタントマズシキムスメ
 title_romaji: satan to mazushiki musume
 authors:
 - name: さちみりほ
-  role: writer_artist
   kana: サチミリホ
-- name: クリスティン・メリル
-  role: writer_artist
-  kana: クリスティンメリル
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-13 kana=confirmed
+original_authors:
+- name: クリスティン・メリル
+  kana: クリスティンメリル
+  role: writer

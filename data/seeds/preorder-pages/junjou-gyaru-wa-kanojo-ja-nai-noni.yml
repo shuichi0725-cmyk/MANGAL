@@ -1,17 +1,11 @@
 slug: junjou-gyaru-wa-kanojo-ja-nai-noni
 title: 純情ギャルはカノジョじゃないのに
-title_kana: ジュンジョウギャルハカノジョジャナイノニ
+title_kana: ジュンジョウギャルワカノジョジャナイノニ
 title_romaji: junjou gyaru wa kanojo ja nai noni
 authors:
-- name: 水卜みう
-  role: writer_artist
-  kana: ミウラミウ
 - name: momoru
-  role: writer_artist
   kana: モモル
-- name: おりょう
-  role: writer_artist
-  kana: オリョウ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-11-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-31 kana=pending
+original_authors:
+- name: 水卜みう
+  kana: ミウラミウ
+  role: writer
+credits:
+- name: おりょう
+  role: キャラクター原案

@@ -3,12 +3,9 @@ title: 異世界でヤクザ始めました
 title_kana: イセカイデヤクザハジメマシタ
 title_romaji: isekai de yakuza hajimemashita
 authors:
-- name: まさかミケ猫
-  role: writer_artist
-  kana: マサカミケネコ
 - name: 井上恭平
-  role: writer_artist
   kana: イノウエキョウヘイ
+  role: artist
 publisher: tokuma
 publishers:
 - tokuma
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-25'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: まさかミケ猫
+  kana: マサカミケネコ
+  role: writer

@@ -4,11 +4,8 @@ title_kana: セイジョサマニナリタイノニコウゲキマホウシカ�
 title_romaji: seijo sama ni naritai noni kougeki mahou shika tsukaenai n desu
 authors:
 - name: 久保田美冬
-  role: writer_artist
   kana: クボタミフユ
-- name: 青季ふゆ
-  role: writer_artist
-  kana: アオキフユ
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-11 kana=pending
+original_authors:
+- name: 青季ふゆ
+  kana: アオキフユ
+  role: writer

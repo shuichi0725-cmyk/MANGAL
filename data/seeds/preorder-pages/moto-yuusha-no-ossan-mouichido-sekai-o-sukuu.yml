@@ -1,14 +1,11 @@
 slug: moto-yuusha-no-ossan-mouichido-sekai-o-sukuu
 title: 元勇者のおっさん、もう一度世界を救う
-title_kana: モトユウシャノオッサンモウイチドセカイヲスクウ
+title_kana: モトユウシャノオッサンモウイチドセカイオスクウ
 title_romaji: moto yuusha no ossan mouichido sekai o sukuu
 authors:
-- name: 霜月
-  role: writer_artist
-  kana: シモツキ
 - name: 蒼津ウミヒト
-  role: writer_artist
   kana: アオツウミヒト
+  role: artist
 publisher: takeshobo
 publishers:
 - takeshobo
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-07'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=confirmed
+original_authors:
+- name: 霜月
+  kana: シモツキ
+  role: writer

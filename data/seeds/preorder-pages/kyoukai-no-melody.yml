@@ -3,15 +3,9 @@ title: 境界のメロディ
 title_kana: キョウカイノメロディ
 title_romaji: kyoukai no melody
 authors:
-- name: 宮田俊哉
-  role: writer_artist
-  kana: ミヤタトシヤ
 - name: 杉基イクラ
-  role: writer_artist
   kana: スギモトイクラ
-- name: LAM
-  role: writer_artist
-  kana: ラム
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -41,3 +35,10 @@ genres:
 - supernatural
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-31 kana=pending
+original_authors:
+- name: 宮田俊哉
+  kana: ミヤタトシヤ
+  role: writer
+credits:
+- name: LAM
+  role: キャラクター原案

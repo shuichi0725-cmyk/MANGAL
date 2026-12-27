@@ -4,14 +4,8 @@ title_kana: ヤミオチシュジンコウノママニナリマシタ
 title_romaji: yami ochi shujinkou no mama ni narimashita
 authors:
 - name: C.shoes
-  role: writer_artist
   kana: シーシューズ
-- name: C.night
-  role: writer_artist
-  kana: シーナイト
-- name: peril
-  role: writer_artist
-  kana: ペリル
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -36,3 +30,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1685/9784825101685.gif?_ex=200x200
     release_date: '2026-10-20'
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-18 kana=confirmed
+original_authors:
+- name: peril
+  kana: ペリル
+  role: writer
+credits:
+- name: C.night
+  role: 脚色

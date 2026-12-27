@@ -1,14 +1,11 @@
 slug: sokuhi-no-oshigoto-wa-shuuryou-desu
 title: 側妃のお仕事は終了です。
-title_kana: ソクヒノオシゴトハシュウリョウデス
+title_kana: ソクヒノオシゴトワシュウリョウデス
 title_romaji: sokuhi no oshigoto wa shuuryou desu
 authors:
 - name: とぐろなす
-  role: writer_artist
   kana: トグロナス
-- name: 火野村志紀
-  role: writer_artist
-  kana: ヒノムラシキ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-10-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=confirmed
+original_authors:
+- name: 火野村志紀
+  kana: ヒノムラシキ
+  role: writer

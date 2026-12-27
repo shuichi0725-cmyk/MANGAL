@@ -4,14 +4,11 @@ title_kana: シャチサントラッコクン
 title_romaji: shachi san to rakko kun
 authors:
 - name: 雁飛
-  role: writer_artist
   kana: エンヒ
-- name: まつぼっくり
-  role: writer_artist
-  kana: マツボックリ
+  role: artist
 - name: みずかねりょう
-  role: writer_artist
   kana: ミズカネリョウ
+  role: artist
 publisher: libre
 publishers:
 - libre
@@ -32,3 +29,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9798/9784799779798.gif?_ex=200x200
     release_date: '2026-10-20'
 _note_origin: rakuten-preorder new1a promoted=2026-08-31 kana=confirmed
+original_authors:
+- name: まつぼっくり
+  kana: マツボックリ
+  role: writer

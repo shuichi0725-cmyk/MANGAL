@@ -1,17 +1,14 @@
 slug: yuusha-kara-wa-nigerarenai
 title: 勇者からは逃げられない
-title_kana: ユウシャカラハニゲラレナイ
+title_kana: ユウシャカラワニゲラレナイ
 title_romaji: yuusha kara wa nigerarenai
 authors:
 - name: D．P
-  role: writer_artist
   kana: ディーピー
-- name: 富士田けやき
-  role: writer_artist
-  kana: フジタケヤキ
+  role: artist
 - name: toi8
-  role: writer_artist
   kana: トイハチ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +32,7 @@ editions:
     release_date: '2026-11-20'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-19 kana=pending
+original_authors:
+- name: 富士田けやき
+  kana: フジタケヤキ
+  role: writer

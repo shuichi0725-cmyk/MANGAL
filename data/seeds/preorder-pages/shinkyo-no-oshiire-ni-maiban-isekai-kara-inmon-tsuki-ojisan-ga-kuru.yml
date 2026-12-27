@@ -7,9 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 山田パン
-  role: writer_artist
-- name: 鳥下ビニール
-  role: writer_artist
+  kana: ヤマダパン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +34,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1256/9784049721256_1_11.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 鳥下ビニール
+  kana: トリノシタビニール
+  role: writer

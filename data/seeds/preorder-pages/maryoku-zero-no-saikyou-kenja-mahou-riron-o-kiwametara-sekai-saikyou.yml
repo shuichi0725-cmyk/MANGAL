@@ -1,17 +1,11 @@
 slug: maryoku-zero-no-saikyou-kenja-mahou-riron-o-kiwametara-sekai-saikyou
 title: 魔力ゼロの最強賢者 〜魔法理論を極めたら、世界最強になっていた〜
-title_kana: マリョクゼロノサイキョウケンジャマホウリロンヲキワメタラセカイサイキョウニナッテイタ
+title_kana: マリョクゼロノサイキョウケンジャマホウリロンオキワメタラセカイサイキョウニナッテイタ
 title_romaji: maryokuzero no saikyoukenjamahouriron o kiwametarasekaisaikyou ni natteita
 authors:
-- name: 進行諸島
-  role: writer_artist
-  kana: シンコウショトウ
-- name: kodamazon
-  role: writer_artist
-  kana: コダマゾン
 - name: 絵本奈央
-  role: writer_artist
   kana: エモトナオ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -37,3 +31,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9320/9784301009320.gif?_ex=200x200
     release_date: '2026-12-07'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 進行諸島
+  kana: シンコウショトウ
+  role: writer
+- name: kodamazon
+  kana: コダマゾン
+  role: writer

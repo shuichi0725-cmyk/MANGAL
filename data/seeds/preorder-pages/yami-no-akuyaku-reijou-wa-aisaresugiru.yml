@@ -1,14 +1,11 @@
 slug: yami-no-akuyaku-reijou-wa-aisaresugiru
 title: 闇の悪役令嬢は愛されすぎる
-title_kana: ヤミノアクヤクレイジョウハアイサレスギル
+title_kana: ヤミノアクヤクレイジョウワアイサレスギル
 title_romaji: yami no akuyaku reijou wa aisaresugiru
 authors:
 - name: 小河なな
-  role: writer_artist
   kana: オガワナナ
-- name: 葵川真衣
-  role: writer_artist
-  kana: アオイカワマイ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -38,3 +35,7 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-09-14 kana=confirmed
+original_authors:
+- name: 葵川真衣
+  kana: アオイカワマイ
+  role: writer

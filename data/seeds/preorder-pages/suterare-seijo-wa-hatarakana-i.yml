@@ -1,14 +1,11 @@
 slug: suterare-seijo-wa-hatarakana-i
 title: 捨てられ聖女は働かないっ!
-title_kana: ステラレセイジョハハタラカナイッ
+title_kana: ステラレセイジョワハタラカナイッ
 title_romaji: suterare seijo wa hatarakana i
 authors:
 - name: 犬丸咲
-  role: writer_artist
   kana: イヌマルサキ
-- name: イチカ
-  role: writer_artist
-  kana: イチカ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4546/9784065404546.gif?_ex=300x300
     release_date: '2026-10-29'
 _note_origin: rakuten-preorder new1a promoted=2026-09-19 kana=mismatch
+original_authors:
+- name: イチカ
+  kana: イチカ
+  role: writer

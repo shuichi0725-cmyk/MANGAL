@@ -3,15 +3,12 @@ title: 機動戦士ガンダムエイト
 title_kana: キドウセンシガンダムエイト
 title_romaji: kidousenshigandamueito
 authors:
-- name: 鴨志田一
-  role: writer_artist
-  kana: カモシダハジメ
 - name: 高木秀栄
-  role: writer_artist
   kana: タカギシュウエイ
+  role: artist
 - name: 矢立肇・富野由悠季
-  role: writer_artist
   kana: ヤタテハジメトミノヨシユキ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +42,7 @@ genres:
 - sci-fi
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-23 kana=pending
+original_authors:
+- name: 鴨志田一
+  kana: カモシダハジメ
+  role: writer

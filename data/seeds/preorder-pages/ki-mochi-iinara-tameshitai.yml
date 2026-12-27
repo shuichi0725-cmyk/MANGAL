@@ -4,11 +4,8 @@ title_kana: キモチイイナラタメシタイ
 title_romaji: ki mochi iinara tameshitai
 authors:
 - name: 灰縁てふ
-  role: writer_artist
   kana: ハイブチテフ
-- name: 明巣
-  role: writer_artist
-  kana: アス
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1593/9784825101593_1_2.jpg?_ex=200x200
     release_date: '2026-09-15'
 _note_origin: rakuten-preorder new1b promoted=2026-07-14 kana=pending
+original_authors:
+- name: 明巣
+  kana: アス
+  role: writer

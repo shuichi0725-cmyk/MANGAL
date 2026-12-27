@@ -1,14 +1,11 @@
 slug: otona-o-shiritai-onna-tomodachi
 title: オトナを知りたい女友達
-title_kana: オトナヲシリタイオンナトモダチ
+title_kana: オトナオシリタイオンナトモダチ
 title_romaji: otona o shiritai onna tomodachi
 authors:
-- name: 望公太
-  role: writer_artist
-  kana: ノゾミコウタ
 - name: ぷよちゃ
-  role: writer_artist
   kana: プヨチャ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -42,3 +39,7 @@ editions:
     release_date: '2026-12-09'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-22 kana=confirmed
+original_authors:
+- name: 望公太
+  kana: ノゾミコウタ
+  role: writer

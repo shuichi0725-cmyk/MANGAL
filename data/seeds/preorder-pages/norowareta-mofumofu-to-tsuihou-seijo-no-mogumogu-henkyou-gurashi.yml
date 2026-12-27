@@ -4,14 +4,8 @@ title_kana: ノロワレタモフモフトツイホウセイジョノモグモ�
 title_romaji: norowareta mofumofu to tsuihou seijo no mogumogu henkyou gurashi
 authors:
 - name: すちて
-  role: writer_artist
   kana: スチテ
-- name: りょうとかえ
-  role: writer_artist
-  kana: リョウトカエ
-- name: Shabon
-  role: writer_artist
-  kana: シャボン
+  role: artist
 publisher: shufu-to-seikatsu
 publishers:
 - shufu-to-seikatsu
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-12-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-13 kana=pending
+original_authors:
+- name: りょうとかえ
+  kana: リョウトカエ
+  role: writer
+credits:
+- name: Shabon
+  role: キャラクター原案

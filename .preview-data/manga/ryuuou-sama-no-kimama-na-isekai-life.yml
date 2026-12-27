@@ -4,15 +4,10 @@ title: 竜王さまの気ままな異世界ライフ
 title_kana: リュウオウサマノキママナイセカイライフ
 title_romaji: ryuuou sama no kimama na isekai life
 authors:
-- name: よっしゃあっ！
-  role: writer_artist
-  kana: ヨッシャアッ
 - name: QZO。
-  role: writer_artist
   kana: キュウゾウ
-- name: 和狸ナオ
-  role: writer_artist
-  kana: ワタヌキナオ
+  role: artist
+  romaji: kyuuzou
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -42,4 +37,12 @@ editions:
     release_date: '2027-01-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: よっしゃあっ！
+  kana: ヨッシャアッ
+  role: writer
+  romaji: yosshaa
+credits:
+- name: 和狸ナオ
+  role: キャラクター原案
 other_names: []

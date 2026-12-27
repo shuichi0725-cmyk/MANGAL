@@ -4,11 +4,8 @@ title_kana: テンセイショウジョノテイヘンカラハジメルシア�
 title_romaji: tensei shoujo no teihen kara hajimeru shiawase slow life
 authors:
 - name: 梅原うめ
-  role: writer_artist
   kana: ウメハラウメ
-- name: 鳥助
-  role: writer_artist
-  kana: トリスケ
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-01-28'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=pending
+original_authors:
+- name: 鳥助
+  kana: トリスケ
+  role: writer

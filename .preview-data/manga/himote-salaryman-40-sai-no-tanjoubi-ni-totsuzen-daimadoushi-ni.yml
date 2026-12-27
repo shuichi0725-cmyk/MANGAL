@@ -5,11 +5,9 @@ title_kana: ヒモテサラリーマンヨンジュウサイノタンジョウ�
 title_romaji: himote salaryman 40 sai no tanjoubi ni totsuzen daimadoushi ni
 authors:
 - name: 核電猴子
-  role: writer_artist
   kana: カクデンサル
-- name: 海翔
-  role: writer_artist
-  kana: カイト
+  role: artist
+  romaji: kakudensaru
 publisher: futabasha
 publishers:
 - futabasha
@@ -38,4 +36,9 @@ editions:
     release_date: '2027-01-15'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 海翔
+  kana: カイト
+  role: writer
+  romaji: kaito
 other_names: []

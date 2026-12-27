@@ -4,14 +4,8 @@ title_kana: セイジョトコウシャクサマノバンシャク
 title_romaji: seijo to koushaku sama no banshaku
 authors:
 - name: 春兎あや
-  role: writer_artist
   kana: ハルトアヤ
-- name: 夢生明
-  role: writer_artist
-  kana: ムウミン
-- name: 匈歌ハトリ
-  role: writer_artist
-  kana: キョウカハトリ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -41,3 +35,10 @@ editions:
     release_date: '2027-01-15'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-14 kana=pending
+original_authors:
+- name: 夢生明
+  kana: ムウミン
+  role: writer
+credits:
+- name: 匈歌ハトリ
+  role: キャラクター原案

@@ -4,17 +4,8 @@ title_kana: アンアンサードバタフライソードアートオンライ�
 title_romaji: unanswered butterfly sword art online
 authors:
 - name: 子新唯一
-  role: writer_artist
   kana: コアラユイチ
-- name: 川原礫
-  role: writer_artist
-  kana: カワハラレキ
-- name: abec
-  role: writer_artist
-  kana: アベシ
-- name: バンダイナムコエンターテインメント
-  role: writer_artist
-  kana: バンダイナムコエンターテインメント
+  role: artist
 publisher: kadokawa-game-linkage
 publishers:
 - kadokawa-game-linkage
@@ -38,3 +29,13 @@ editions:
     release_date: '2026-11-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-08 kana=confirmed
+original_authors:
+- name: バンダイナムコエンターテインメント
+  kana: バンダイナムコエンターテインメント
+  role: writer
+- name: 川原礫
+  kana: カワハラレキ
+  role: writer
+credits:
+- name: abec
+  role: キャラクター原案

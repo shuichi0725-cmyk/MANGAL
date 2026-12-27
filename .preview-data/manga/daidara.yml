@@ -7,6 +7,7 @@ authors:
 - name: 高橋碁飯
   role: writer_artist
   kana: タカハシゴハン
+  romaji: takahashigohan
 publisher: hiiroozu
 publishers:
 - hiiroozu
@@ -14,7 +15,9 @@ year_ended: null
 year_started: 2025
 status: ongoing
 demographic: null
-genres: []
+genres:
+- action
+- sci-fi
 editions:
 - type: standard
   label: 通常版
@@ -52,4 +55,9 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2630/9784868052630.gif?_ex=300x300
     release_date: '2027-02-05'
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 205886
+genres_anilist:
+- Action
+- Sci-Fi
+popularity: 79
 other_names: []

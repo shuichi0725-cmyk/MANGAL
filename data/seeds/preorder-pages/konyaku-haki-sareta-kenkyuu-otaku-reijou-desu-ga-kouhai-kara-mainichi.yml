@@ -4,14 +4,8 @@ title_kana: コンヤクハキサレタケンキュウオタクレイジョウ�
 title_romaji: konyaku haki sareta kenkyuu otaku reijou desu ga kouhai kara mainichi
 authors:
 - name: 小堀こるり
-  role: writer_artist
   kana: コボリコルリ
-- name: nenono
-  role: writer_artist
-  kana: ネノノ
-- name: いとをっかし
-  role: writer_artist
-  kana: イトヲッカシ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2027-01-15'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-06 kana=pending
+original_authors:
+- name: nenono
+  kana: ネノノ
+  role: writer
+credits:
+- name: いとをっかし
+  role: キャラクター原案

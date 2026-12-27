@@ -4,11 +4,8 @@ title_kana: ショウワナキミトレイワナボク
 title_romaji: shouwana kimi to reiwana boku
 authors:
 - name: ゆたか
-  role: writer_artist
   kana: ユタカ
-- name: 高井潮
-  role: writer_artist
-  kana: タカイウシオ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-09-26'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-08-02 kana=pending
+original_authors:
+- name: 高井潮
+  kana: タカイウシオ
+  role: writer

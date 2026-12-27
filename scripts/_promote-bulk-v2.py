@@ -32,6 +32,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genre_rules import derive as _derive_genres  # 派生ジャンル規則(正本=scripts/_genre_rules.py)
 import _other_names  # 他言語名(other_names)の組み立て(正本=scripts/_other_names.py)
+import _kana_rules  # よみの決まり(正本=scripts/_kana_rules.py・題の助詞 は→ワ/を→オ・作者のよみの肩書き落とし)
+import _author_keys  # 作者の頁のアドレスの台帳(正本=scripts/_author_keys.py・よみを直しても公開済みのアドレスを動かさない)
 import _pub_role  # 出版社 = 売る会社(発売元)でなく出した会社(発行元)(正本=scripts/_pub_role.py)
 
 # 高速 YAML loader (= libyaml の CSafeLoader、 なければ pure-python に fallback)。
@@ -83,7 +85,7 @@ def _norm_label_for_demo(x):
     if len(w) >= 2 and w[0] == w[1]:
         x = w[0]
     x = re.sub(r" (CM|CMK|C)$", "", x)
-    return x.strip()
+    return re.sub(r"\s", "", x).casefold()   # ★大文字小文字・空白のちがい(GUSH COMICS / Gush comics)は同じレーベル(2026-12-27)
 def _imprint_demographic_map():
     global _IMPRINT_DEMO
     if _IMPRINT_DEMO is None:
@@ -2583,6 +2585,9 @@ def _load_author_yomi() -> None:
         return
     p = ROOT / "data" / "seeds" / "author-yomi.yml"
     _AUTHOR_YOMI = (yaml.safe_load(open(p, encoding="utf-8")) or {}).get("yomi", {}) if p.exists() else {}
+    # ★ひらがなで入っている よみ はカタカナにそろえる(2026-12-27 実測 209人・487か所が作者の頁にひらがなで出ていた)
+    _AUTHOR_YOMI = {k: ("".join(chr(ord(c) + 96) if "ぁ" <= c <= "ゖ" else c for c in v) if isinstance(v, str) else v)
+                    for k, v in _AUTHOR_YOMI.items()}
 
 
 def _load_author_corr() -> None:
@@ -3027,6 +3032,48 @@ def _load_author_overrides() -> dict:
     return _AUTHOR_OVERRIDES
 
 
+def _apply_author_override(o: dict) -> bool:
+    """手で決めた作者(author-overrides.json・公開slug)を頁に入れる。 本流と予約頁の**両方**から呼ぶ。
+    ★2026-12-27: 予約頁には効いていなかった(「予約頁は本流を通らない」穴の14件目)= 国会図書館の記録で
+      原作と絵の人を分けても、予約から作った頁だけ全員「作・画」のまま残る形だった。"""
+    _ov = _load_author_overrides().get(o.get("slug"))
+    if not (_ov and _ov.get("authors")):
+        return False
+    _before = json.dumps([o.get("authors"), o.get("original_authors"), o.get("credits")], ensure_ascii=False, sort_keys=True, default=str)
+
+    def _uniq(lst):
+        seen, out = set(), []
+        for a in lst:
+            nk = re.sub(r"[\s　・.,]", "", str(a.get("name") or "")).lower()
+            if nk not in seen:
+                seen.add(nk)
+                out.append(a)
+        return out
+    _auth = [a for a in _ov["authors"] if a.get("role") in ("artist", "writer_artist", "editor")]
+    _orig = [{"name": a["name"], "role": "writer"} for a in _ov["authors"] if a.get("role") == "writer"]
+    if not _auth:   # 原作のみ等 = authors空回避(現role保持)
+        _auth = [{"name": a["name"], "role": a.get("role", "writer_artist")} for a in _ov["authors"]]
+        _orig = []
+    # 予約頁は種の yml に書いたよみが在る = 同じ人なら引き継ぐ
+    _yk = {a.get("name"): a["kana"] for k in ("authors", "original_authors") for a in o.get(k) or [] if a.get("kana")}
+    o["authors"] = [enrich_author(a) for a in _uniq(_auth)]
+    o["original_authors"] = [enrich_author(a) for a in _uniq(_orig)]
+    for a in o["authors"] + o["original_authors"]:
+        if not a.get("kana") and _yk.get(a["name"]):
+            a["kana"] = _yk[a["name"]]
+    if _ov.get("credits"):
+        o["credits"] = [{"name": c["name"], "role": c.get("role", "編集")} for c in _ov["credits"] if c.get("name")]
+    elif o.get("credits"):
+        # ★手の表で原作の欄に入れた人・会社を、役の欄の「原作」に重ねて出さない(2026-12-27 総点検)
+        _hv = {x["name"] for x in o["authors"] + o["original_authors"]}
+        _cr = [c for c in o["credits"] if not (c.get("role") == "原作" and c.get("name") in _hv)]
+        if _cr:
+            o["credits"] = _cr
+        else:
+            o.pop("credits", None)
+    return json.dumps([o.get("authors"), o.get("original_authors"), o.get("credits")], ensure_ascii=False, sort_keys=True, default=str) != _before
+
+
 _EDITION_OVERRIDES = None
 
 
@@ -3187,6 +3234,11 @@ def _final_fill_page(o: dict, _st: dict | None = None) -> bool:
         for _a in (o.get(_ak) or []):
             if not _a.get("kana"):
                 enrich_author(_a)
+            if _a.get("kana"):   # ★国会図書館の「亀, 漫画家」の肩書きが よみ に付く型(カメマンガカ)を落とす(2026-12-27)
+                _a["kana"] = _kana_rules.strip_author_title(_a.get("name"), _a["kana"])
+    # ★題のよみの助詞は「ワ・オ」(2026-12-27 ユーザ裁定)。言い切れる所だけ直す= _kana_rules
+    if o.get("title_kana"):
+        o["title_kana"] = _kana_rules.fix_particles(o.get("title"), o["title_kana"])
     # ★書影 最終充填 (= 全edition操作後=edition-canonical/override/exclude/version の後。
     #   clean_vol充填が canonical再構築で消える件を確実に埋める。 旧 _apply-covers-stage 廃止)。
     # ★発売日 精密化も同じ最終passで(2026-07-18): 現在値が空 or 新値のprefix(年月→年月日)の時だけ。
@@ -4320,17 +4372,7 @@ def build_yml(
         o["credits"] = creds
 
     # ★著者override適用(slug単位・confident分のみ。 writer=原作→original_authors / artist・writer_artist→authors)
-    _ov = _load_author_overrides().get(o["slug"])
-    if _ov and _ov.get("authors"):
-        _auth = [a for a in _ov["authors"] if a.get("role") in ("artist", "writer_artist", "editor")]
-        _orig = [{"name": a["name"], "role": "writer"} for a in _ov["authors"] if a.get("role") == "writer"]
-        if not _auth:   # 原作のみ等 = authors空回避(現role保持)
-            _auth = [{"name": a["name"], "role": a.get("role", "writer_artist")} for a in _ov["authors"]]
-            _orig = []
-        o["authors"] = [enrich_author(a) for a in _dedup_authors(_auth)]
-        o["original_authors"] = [enrich_author(a) for a in _dedup_authors(_orig)]
-        if _ov.get("credits"):
-            o["credits"] = [{"name": c["name"], "role": c.get("role", "編集")} for c in _ov["credits"] if c.get("name")]
+    _apply_author_override(o)
 
     # publisher: 種3 → 旧 yml の 優先で 取得、 master 未定義なら 旧 yml に fallback
     pub_cand = (seed3 or {}).get("publisher") or src_yml.get("publisher")
@@ -4627,9 +4669,14 @@ def build_artbook(
         return None
     flat.sort(key=lambda v: (v.get("release_date") or "9999-99", v.get("number") or 0,
                              _norm_isbn(v.get("isbn13"))))
+    # ★同じ月に ISBN つきの同じ本が在る時、ISBN も巻の名も無い控えは二重なので出さない(2026-12-27 セラフィック・フェザー)
+    _ym = {str(v.get("release_date"))[:7] for v in flat if _norm_isbn(v.get("isbn13"))}
+    flat = [v for v in flat if _norm_isbn(v.get("isbn13")) or v.get("volume_label")
+            or str(v.get("release_date"))[:7] not in _ym]
     volumes = []
     for i, v in enumerate(flat, start=1):
         cv = clean_vol(v)
+        cv["cover_url"] = _norm_cover_ex(cv.get("cover_url"))   # 漫画の頁と同じ大きさの画像にそろえる
         cv["number"] = i
         volumes.append(cv)
 
@@ -5442,6 +5489,7 @@ def main():
                 for _i, (_ce, _d) in enumerate(zip(_grp, _fd), 1):
                     _ce["label"] = f"{_base}({_d[:4]})[{_i}]" if _d else f"{_base}[{_i}]"
         _strip_author_life_dates(new_yml)
+        _author_keys.apply(new_yml, romanize_kana)  # ★作者の頁のアドレスは台帳の値(2026-12-27)
         # ★他言語名: 全edition操作・enrich join の後(英題/AniList/作品QIDが確定してから)に組む
         new_yml["other_names"] = _other_names.build(new_yml, other_names_src, series["series_key"])
         if new_yml["other_names"]:
@@ -5782,6 +5830,8 @@ def main():
             #   (手で入れた年・連載開始年を上書きしない)。
             # ★本流と同じ最終充填(2026-12-06 仕様書§5 = 「予約頁は本流を通らない」穴の12件目を関数共有で封じる):
             #   著者ヨミ(実測127頁179人が空)・発売日の精密化(63頁70巻)・Kindle・日付正規化。
+            if _apply_author_override(_pd):   # ★本流と同じ(2026-12-27)
+                _touched = True
             if _final_fill_page(_pd):
                 _touched = True
             _years_after = _pp_years(_pd)
@@ -5804,6 +5854,10 @@ def main():
                 _pd["year_started"] = min(_years_after)
                 _touched = True
             if _strip_author_life_dates(_pd):
+                _touched = True
+            # ★作者の頁のアドレスも本流と同じく(2026-12-27・「予約頁は本流を通らない」穴の13件目):
+            #   予約頁はよみだけで romaji が無く、予約頁にしか出ない作者 約2,900人に作者の頁が作られていなかった
+            if _author_keys.apply(_pd, romanize_kana):
                 _touched = True
             # ★他言語名も本流と同じ規則で(予約頁は本流を通らない穴の7件目にしない)
             _on_new = _other_names.build(_pd, other_names_src)

@@ -4,14 +4,11 @@ title_kana: テイコクサイキョウノテンサイキシボウケンシャ�
 title_romaji: teikoku saikyou no tensai kishi boukensha ni akogareru
 authors:
 - name: 今井ムジイ
-  role: writer_artist
   kana: イマイムジイ
-- name: 蒼井美紗
-  role: writer_artist
-  kana: アオイミサ
+  role: artist
 - name: LINO
-  role: writer_artist
   kana: リノ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +37,7 @@ editions:
     release_date: '2027-01-22'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-14 kana=pending
+original_authors:
+- name: 蒼井美紗
+  kana: アオイミサ
+  role: writer

@@ -7,6 +7,7 @@ authors:
 - name: 葵季むつみ
   role: writer_artist
   kana: アオキムツミ
+  romaji: aokimutsumi
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -14,7 +15,10 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: shoujo
-genres: []
+genres:
+- ecchi
+- fantasy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -27,4 +31,23 @@ editions:
     cover_url: null
     release_date: '2027-02-17'
 _note_origin: rakuten-preorder new1a promoted=2026-12-24 kana=pending
+anilist_id: 215603
+genres_anilist:
+- Ecchi
+- Fantasy
+- Romance
+popularity: 239
+tags:
+- name: Yuri
+  category: Theme-Romance
+  rank: 79
+- name: Magic
+  category: Theme-Fantasy
+  rank: 60
+- name: Swordplay
+  category: Theme-Action
+  rank: 60
+- name: Medieval
+  category: Setting-Time
+  rank: 79
 other_names: []

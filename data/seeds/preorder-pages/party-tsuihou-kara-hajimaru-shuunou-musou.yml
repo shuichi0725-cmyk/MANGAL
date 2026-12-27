@@ -4,11 +4,8 @@ title_kana: パーティツイホウカラハジマルシュウノウムソウ
 title_romaji: party tsuihou kara hajimaru shuunou musou
 authors:
 - name: chiYOMI
-  role: writer_artist
   kana: チヨミ
-- name: くーねるでぶる（戒め）
-  role: writer_artist
-  kana: クーネルデブルイマシメ
+  role: artist
 publisher: bunkasha
 publishers:
 - bunkasha
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2333/9784821112333.gif?_ex=200x200
     release_date: '2026-11-05'
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: くーねるでぶる（戒め）
+  kana: クーネルデブルイマシメ
+  role: writer

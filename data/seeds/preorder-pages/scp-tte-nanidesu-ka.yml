@@ -3,12 +3,9 @@ title: SCPって何ですか?
 title_kana: エスシーピーッテナンデスカ
 title_romaji: scp tte nanidesu ka
 authors:
-- name: 梨
-  role: writer_artist
-  kana: ナシ
 - name: 三山高・ハチフン
-  role: writer_artist
   kana: ミヤマタカ　ハチフン
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -48,3 +45,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1159/9784825101159.gif?_ex=200x200
     release_date: '2026-09-15'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=pending
+original_authors:
+- name: 梨
+  kana: ナシ
+  role: writer

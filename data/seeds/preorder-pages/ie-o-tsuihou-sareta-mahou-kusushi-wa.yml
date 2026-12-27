@@ -1,17 +1,11 @@
 slug: ie-o-tsuihou-sareta-mahou-kusushi-wa
 title: 家を追放された魔法薬師は、薬獣や妖精に囲まれて秘密の薬草園で第二の人生を謳歌する
-title_kana: イエヲツイホウサレタマホウクスシハヤクジュウヤヨウセイニカコマレテヒミツノヤクソウエンデダイニノジンセイヲオウカスル
+title_kana: イエオツイホウサレタマホウクスシワヤクジュウヤヨウセイニカコマレテヒミツノヤクソウエンデダイニノジンセイオオウカスル
 title_romaji: ie o tsuihou sareta mahou kusushi wa
 authors:
 - name: nouc
-  role: writer_artist
   kana: ノウチャ
-- name: 江本マシメサ
-  role: writer_artist
-  kana: エモトマシメサ
-- name: 天領寺セナ
-  role: writer_artist
-  kana: テンリョウジセナ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -39,3 +33,10 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 江本マシメサ
+  kana: エモトマシメサ
+  role: writer
+credits:
+- name: 天領寺セナ
+  role: キャラクター原案

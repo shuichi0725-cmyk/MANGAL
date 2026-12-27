@@ -1,14 +1,11 @@
 slug: watashi-o-tsuihou-shita-koto-o-koukai-shite-moraou
 title: 私を追放したことを後悔してもらおう
-title_kana: ワタシヲツイホウシタコトヲコウカイシテモラオウ
+title_kana: ワタシオツイホウシタコトオコウカイシテモラオウ
 title_romaji: watashi o tsuihou shita koto o koukai shite moraou
 authors:
 - name: 野山かける
-  role: writer_artist
   kana: ノヤマカケル
-- name: ヒツキノドカ
-  role: writer_artist
-  kana: ヒツキノドカ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -46,3 +43,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-31 kana=pending
+original_authors:
+- name: ヒツキノドカ
+  kana: ヒツキノドカ
+  role: writer

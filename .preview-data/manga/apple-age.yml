@@ -7,6 +7,7 @@ authors:
 - name: Arata
   role: writer_artist
   kana: アラタ
+  romaji: arata
 publisher: shogakukan
 publishers:
 - shogakukan
@@ -15,8 +16,11 @@ year_started: 2026
 status: ongoing
 demographic: null
 genres:
+- adventure
+- mystery
 - sci-fi
-- drama
+- slice-of-life
+- supernatural
 editions:
 - type: standard
   label: 通常版
@@ -38,6 +42,13 @@ editions:
     isbn13: '9784098550838'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0838/9784098550838_1_44.jpg?_ex=300x300
     release_date: '2027-01-12'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 193544
+genres_anilist:
+- Adventure
+- Mystery
+- Sci-Fi
+- Slice of Life
+- Supernatural
+popularity: 105
 other_names: []

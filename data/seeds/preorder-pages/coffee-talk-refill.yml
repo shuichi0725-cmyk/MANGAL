@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: D.kijima
-  role: writer_artist
-- name: Toge Productions
-  role: writer_artist
-- name: Chorus Worldwide
-  role: writer_artist
+  kana: ディーキジマ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -38,3 +35,10 @@ editions:
 alternative_titles:
   en: COFFEE TALK Refill
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: Toge Productions
+  kana: トゲプロダクション
+  role: writer
+credits:
+- name: Chorus Worldwide
+  role: 監修

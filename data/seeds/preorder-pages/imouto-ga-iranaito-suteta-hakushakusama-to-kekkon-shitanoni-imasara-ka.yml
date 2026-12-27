@@ -6,12 +6,9 @@ year_started: 2026
 year_ended: null
 status: ongoing
 authors:
-- name: 当麻リコ
-  role: writer_artist
 - name: 雨宮エマ
-  role: writer_artist
-- name: コユコム
-  role: writer_artist
+  kana: アマミヤエマ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -41,3 +38,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0205/9784434370205.jpg?_ex=200x200
     release_date: '2026-12-01'
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 当麻リコ
+  kana: トウマリコ
+  role: writer
+credits:
+- name: コユコム
+  role: キャラクター原案

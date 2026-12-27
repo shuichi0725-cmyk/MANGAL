@@ -4,17 +4,8 @@ title_kana: ヤミカクセイシテシュジンコウニボコサレルカマ�
 title_romaji: yami kakusei shite shujinkou ni boko sarerukamase inu ni hyoui
 authors:
 - name: 三木モリ
-  role: writer_artist
   kana: ミキモリ
-- name: 機内
-  role: writer_artist
-  kana: キナイ
-- name: 恋狸
-  role: writer_artist
-  kana: コイダヌキ
-- name: kodamazon
-  role: writer_artist
-  kana: コダマゾン
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -40,3 +31,12 @@ editions:
     cover_url: null
     release_date: '2026-12-09'
 _note_origin: rakuten-preorder new1a promoted=2026-07-27 kana=pending
+original_authors:
+- name: 恋狸
+  kana: コイダヌキ
+  role: writer
+credits:
+- name: 機内
+  role: 構成
+- name: kodamazon
+  role: キャラクター原案

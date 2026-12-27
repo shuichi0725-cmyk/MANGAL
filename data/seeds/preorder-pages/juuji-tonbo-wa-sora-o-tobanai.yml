@@ -1,14 +1,11 @@
 slug: juuji-tonbo-wa-sora-o-tobanai
 title: 十字トンボは空を飛ばない
-title_kana: ジュウジトンボハソラヲトバナイ
+title_kana: ジュウジトンボワソラオトバナイ
 title_romaji: juuji tonbo wa sora o tobanai
 authors:
-- name: 織日ちひろ
-  role: writer_artist
-  kana: オリヒチヒロ
 - name: 虫原
-  role: writer_artist
   kana: ムシハラ
+  role: artist
 publisher: houbunsha
 publishers:
 - houbunsha
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-03 kana=pending
+original_authors:
+- name: 織日ちひろ
+  kana: オリヒチヒロ
+  role: writer

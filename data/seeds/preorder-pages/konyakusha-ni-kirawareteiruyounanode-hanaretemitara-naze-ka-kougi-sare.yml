@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 小鳩ねねこ
-  role: writer_artist
-- name: 花々
-  role: writer_artist
-- name: 梅之シイ
-  role: writer_artist
+  kana: コバトネネコ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +33,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6364/9784046856364_1_13.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 花々
+  kana: ハナハナ
+  role: writer
+credits:
+- name: 梅之シイ
+  role: キャラクター原案

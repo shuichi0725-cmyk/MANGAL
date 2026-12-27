@@ -7,6 +7,7 @@ authors:
 - name: 小雨
   role: writer_artist
   kana: コサメ
+  romaji: kosame
 publisher: takeshobo
 publishers:
 - takeshobo
@@ -16,7 +17,6 @@ status: ongoing
 demographic: seinen
 genres:
 - romance
-- ecchi
 editions:
 - type: standard
   label: 通常版
@@ -38,6 +38,22 @@ editions:
     isbn13: '9784801991811'
     cover_url: null
     release_date: '2027-02-17'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+anilist_id: 211603
+genres_anilist:
+- Romance
+popularity: 17
+tags:
+- name: Josei
+  category: Demographic
+  rank: 79
+- name: Heterosexual
+  category: Theme-Romance
+  rank: 79
+- name: Cohabitation
+  category: Theme-Romance
+  rank: 79
+- name: Maids
+  category: Cast-Traits
+  rank: 79
 other_names: []

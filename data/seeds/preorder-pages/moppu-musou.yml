@@ -4,11 +4,8 @@ title_kana: モップムソウ
 title_romaji: moppu musou
 authors:
 - name: 原田靖生
-  role: writer_artist
   kana: ハラダヤスオウ
-- name: 妹尾尻尾
-  role: writer_artist
-  kana: セノオシッポ
+  role: artist
 publisher: flex-comix
 publishers:
 - flex-comix
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-10-15'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-21 kana=pending
+original_authors:
+- name: 妹尾尻尾
+  kana: セノオシッポ
+  role: writer

@@ -3,15 +3,9 @@ title: 婚約破棄された私、目覚めたら隣に婚約破棄された侯�
 title_kana: コンヤクハキサレタワタシメザメタラトナリニコンヤクハキサレタコウシャクサマガネムッテイタ
 title_romaji: konyaku haki sareta watashi mezametara tonari ni konyaku haki sareta
 authors:
-- name: 琴乃葉
-  role: writer_artist
-  kana: コトノハ
 - name: 音羽すずめ
-  role: writer_artist
   kana: オトバスズメ
-- name: 堀部健和
-  role: writer_artist
-  kana: ホリベタケオ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -32,3 +26,10 @@ editions:
     cover_url: null
     release_date: '2026-09-30'
 _note_origin: rakuten-preorder new1a promoted=2026-07-21 kana=pending
+original_authors:
+- name: 琴乃葉
+  kana: コトノハ
+  role: writer
+credits:
+- name: 堀部健和
+  role: キャラクター原案

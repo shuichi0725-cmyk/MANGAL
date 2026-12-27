@@ -4,11 +4,8 @@ title_kana: ミワクノオウジトミリョウノキカナイハクシャク�
 title_romaji: miwaku no ouji to miryou no kikanai hakushaku reijou no keiyaku kekkon
 authors:
 - name: ひのもとめぐる
-  role: writer_artist
   kana: ヒノモトメグル
-- name: 瀬尾優梨
-  role: writer_artist
-  kana: セオユウリ
+  role: artist
 publisher: futabasha
 publishers:
 - futabasha
@@ -37,3 +34,7 @@ genres:
 - romance
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=pending
+original_authors:
+- name: 瀬尾優梨
+  kana: セオユウリ
+  role: writer

@@ -6,10 +6,9 @@ year_started: 2026
 year_ended: null
 status: ongoing
 authors:
-- name: みぬひのめ
-  role: writer_artist
 - name: タケオキュージュウ
-  role: writer_artist
+  kana: タケオ キュージュウ
+  role: artist
 publisher: akita
 publishers:
 - akita
@@ -36,3 +35,7 @@ editions:
 alternative_titles:
   en: The DESTINY of'OCHIYOMERU'
 _note_origin: ndl-distill promoted=2026-07-27 kana=?
+original_authors:
+- name: みぬひのめ
+  kana: ミヌヒノメ
+  role: writer

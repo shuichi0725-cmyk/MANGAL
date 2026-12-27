@@ -1319,7 +1319,9 @@
    }
   ],
   "year_ended": 1968,
-  "year_started": 1968
+  "year_started": 1968,
+  "title_kana": "アカイフウシャ",
+  "title_romaji": "akai fuusha"
  },
  "akai-ito-no-densetsu": {
   "authors": [
@@ -4711,10 +4713,6 @@
    {
     "name": "沢田翔",
     "role": "writer_artist"
-   },
-   {
-    "name": "クリエイティヴ・SANO・ジャパン",
-    "role": "writer_artist"
    }
   ],
   "editions": [
@@ -5714,7 +5712,8 @@
      }
     ]
    }
-  ]
+  ],
+  "original_authors": []
  },
  "d-boy-1998": {
   "title_kana": "ディーボーイ"
@@ -8867,7 +8866,9 @@
   "note": "2026-09-03 editions/年をcanonical(edition-canonical/ekurea-kibun.yml)へ移行(再刊を通常版1巻にしていた型)。authors等は温存"
  },
  "engage-1994": {
-  "title": "星の瞳のシルエット番外編 ENGAGE"
+  "title": "星の瞳のシルエット番外編 ENGAGE",
+  "title_kana": "ホシノヒトミノシルエットバンガイヘンエンゲージ",
+  "title_romaji": "hoshi no hitomi no shiruetto bangaihen engeji"
  },
  "enueichikei-manga-chikyuu-daikikou": {
   "editions": [
@@ -9126,6 +9127,13 @@
       "isbn13": "9784301005162",
       "number": 14,
       "release_date": "2026-05"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784301008071",
+      "number": 15,
+      "release_date": "2026-11"
      }
     ]
    }
@@ -11096,7 +11104,9 @@
      }
     ]
    }
-  ]
+  ],
+  "title_kana": "ツキヒメ",
+  "title_romaji": "tsukihime"
  },
  "genji-monogatari-1989": {
   "authors": [
@@ -11378,7 +11388,7 @@
   "authors": [
    {
     "name": "叶精作",
-    "role": "writer_artist"
+    "role": "artist"
    }
   ],
   "editions": [
@@ -11405,7 +11415,13 @@
   ],
   "note": "2026-09-03 standard版に2巻追記(override固定で出なかった。楽天『下駄を履くまで（2）』叶精作/小池一夫/竹書房/近代麻雀コミックス/2004-04)",
   "year_ended": 1980,
-  "year_started": 1980
+  "year_started": 1980,
+  "original_authors": [
+   {
+    "name": "小池一夫",
+    "role": "writer"
+   }
+  ]
  },
  "gift-2012": {
   "title": "gift-神様の悪戯-",
@@ -13114,16 +13130,14 @@
    }
   ],
   "year_ended": 1977,
-  "year_started": 1977
+  "year_started": 1977,
+  "title_kana": "ハツコイジダイ",
+  "title_romaji": "hatsukoi jidai"
  },
  "hatsumeisonta": {
   "authors": [
    {
     "name": "あさのりじ",
-    "role": "writer_artist"
-   },
-   {
-    "name": "あさりのりじ",
     "role": "writer_artist"
    }
   ],
@@ -13217,7 +13231,9 @@
     ]
    }
   ],
-  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。松元陽版2〜4巻は hayou-no-tsurugi に在る"
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。松元陽版2〜4巻は hayou-no-tsurugi に在る",
+  "title_kana": "ハヨウノツルギ",
+  "title_romaji": "hayou no tsurugi"
  },
  "heart-kyatchi-izumi-chan-zenbu": {
   "demographic": "shounen",
@@ -13307,6 +13323,10 @@
   "original_authors": [
    {
     "name": "竜騎士07",
+    "role": "writer"
+   },
+   {
+    "name": "07th Expansion",
     "role": "writer"
    }
   ],
@@ -14920,17 +14940,19 @@
    {
     "name": "麗太朗",
     "role": "artist"
-   },
-   {
-    "name": "川上亮",
-    "role": "writer"
    }
   ],
   "note": "2026-08-17 ギャラ型r6: 人狼ゲーム本編頁からシリーズ分離した新頁(作画=麗太朗=NDL/楽天確認)",
   "title": "人狼ゲーム ロスト・エデン",
   "title_kana": "ジンロウゲームロストエデン",
   "title_romaji": "jinrou game lost eden",
-  "year_started": 2021
+  "year_started": 2021,
+  "original_authors": [
+   {
+    "name": "川上亮",
+    "role": "writer"
+   }
+  ]
  },
  "jinzou-ningen-kikaider": {
   "authors": [
@@ -15455,11 +15477,15 @@
    }
   ],
   "year_ended": 1986,
-  "year_started": 1986
+  "year_started": 1986,
+  "title_kana": "カイジャンオウ",
+  "title_romaji": "kaijanou"
  },
  "kaiketsu-shirano": {
   "demographic": "shounen",
-  "note": "分野是正2026-08-10: kodomo→shounen(レーベル確証=手塚治虫の少年誌作品(オリジナル版復刻))"
+  "note": "分野是正2026-08-10: kodomo→shounen(レーベル確証=手塚治虫の少年誌作品(オリジナル版復刻))",
+  "title_kana": "サボテンクンカイケツシラノ",
+  "title_romaji": "sabotenkun kaiketsu shirano"
  },
  "kaiki-shinsatsushitsu": {
   "authors": [
@@ -19701,10 +19727,6 @@
    {
     "name": "ちばてつや",
     "role": "writer_artist"
-   },
-   {
-    "name": "八木基克",
-    "role": "writer_artist"
    }
   ],
   "editions": [
@@ -22344,7 +22366,9 @@
      }
     ]
    }
-  ]
+  ],
+  "title_kana": "ナカヨシテチョウ",
+  "title_romaji": "nakayoshi techou"
  },
  "nanatsu-no-umi-nanatsu-no-sora": {
   "authors": [
@@ -26850,12 +26874,14 @@
  "project-zeoraimaa-omega": {
   "authors": [
    {
-    "name": "ちみもりを",
-    "role": "writer"
-   },
-   {
     "name": "ワタリユウ",
     "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "ちみもりを",
+    "role": "writer"
    }
   ]
  },
@@ -28707,7 +28733,9 @@
     ]
    }
   ],
-  "note": "2026-07-19 デラックス・レーベル割れ一括統合(バーテンダー型・厳格ゲート): dx1+st1→通常版1..2"
+  "note": "2026-07-19 デラックス・レーベル割れ一括統合(バーテンダー型・厳格ゲート): dx1+st1→通常版1..2",
+  "title_kana": "センセイダイスキ",
+  "title_romaji": "sensei daisuki"
  },
  "sensei-to-watashi-takahashi-2019": {
   "title_kana": "センセイトワタシ"
@@ -29284,6 +29312,20 @@
       "release_date": "1996-03"
      }
     ]
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "矢立肇",
+    "role": "writer"
+   },
+   {
+    "name": "富野由悠季",
+    "role": "writer"
+   },
+   {
+    "name": "冬凪れく",
+    "role": "writer"
    }
   ]
  },
@@ -30948,7 +30990,9 @@
  },
  "sora-meshi": {
   "demographic": "seinen",
-  "note": "分野是正2026-08-10: kodomo→seinen(レーベル確証=ビッグコミックス)"
+  "note": "分野是正2026-08-10: kodomo→seinen(レーベル確証=ビッグコミックス)",
+  "title_kana": "ソラメシ",
+  "title_romaji": "sorameshi"
  },
  "sotsugyou-m-1998": {
   "title_kana": "ソツギョウエムプラス"
@@ -33853,14 +33897,16 @@
    {
     "name": "藤川桂介",
     "role": "writer"
-   },
-   {
-    "name": "松本零士",
-    "role": "writer"
    }
   ],
   "year_ended": 1983,
-  "year_started": 1974
+  "year_started": 1974,
+  "credits": [
+   {
+    "name": "松本零士",
+    "role": "監督・総設定デザイン"
+   }
+  ]
  },
  "uchuu-senkan-yamato-hijiri": {
   "authors": [
@@ -33885,7 +33931,13 @@
   ],
   "note": "混成解消(2026-07-11): スタジオぬえ/藤川桂介クラスタのソノラマ漫画文庫1976(=ひおあきら版文庫)がv1/v3幽霊として張り付いていた→NDL確認の上、聖悠紀の2025復刻単巻のみに再構築。文庫3冊はひお版の版として別途補完候補(ISBN無し) / year=1974(テレビランド連載=放送同時、khara.co.jp/アニメ!アニメ!で裏取り。全6話・2025初単行本化)",
   "title": "宇宙戦艦ヤマト",
-  "year_started": 1974
+  "year_started": 1974,
+  "credits": [
+   {
+    "name": "西﨑義展",
+    "role": "企画・原案"
+   }
+  ]
  },
  "uesugi-kenshin": {
   "editions": [
@@ -35001,7 +35053,9 @@
     ]
    }
   ],
-  "note": "2026-07-19 デラックス・レーベル割れ一括統合(バーテンダー型・厳格ゲート): dx2+st1→通常版1..3"
+  "note": "2026-07-19 デラックス・レーベル割れ一括統合(バーテンダー型・厳格ゲート): dx2+st1→通常版1..3",
+  "title_kana": "ギボアイコノワタシノキョウフタイケン",
+  "title_romaji": "gibo aiko no watashi no kyoufutaiken"
  },
  "watashi-wa-shijimi": {
   "authors": [
@@ -36326,7 +36380,9 @@
  },
  "ayakashi-no-tsuma": {
   "subtitle": "",
-  "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明"
+  "note": "2026-09-30 副題を消す(B 作者名入り): 作者名つきのレーベル・本の種類の説明",
+  "title_kana": "アヤカシノオンナ",
+  "title_romaji": "ayakashi no onna"
  },
  "chanbara-zuma-ritsuko": {
   "subtitle": "",
@@ -38316,7 +38372,19 @@
     "role": "キャラクターデザイン"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「もりのほん 作画 / 神崎紫電 原作 / 鵜飼沙樹 キャラクターデザイン」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「もりのほん 作画 / 神崎紫電 原作 / 鵜飼沙樹 キャラクターデザイン」",
+  "authors": [
+   {
+    "name": "もりのほん",
+    "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "神崎紫電",
+    "role": "writer"
+   }
+  ]
  },
  "black-bullet-interlude-fuck-you": {
   "credits": [
@@ -38397,7 +38465,9 @@
     "role": "原案"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「コージィ城倉 著 / ちばあきお 原案」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「コージィ城倉 著 / ちばあきお 原案」",
+  "title_kana": "キャプテンツー",
+  "title_romaji": "kyaputen tsu"
  },
  "chikujouin-san-hashagisugi": {
   "credits": [
@@ -38562,7 +38632,9 @@
     "role": "キャラクター・ストーリー原案"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「神田正宏 著 / 横井孝二, 大河広行, レイアップ キャラクター・ストーリー原案」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「神田正宏 著 / 横井孝二, 大河広行, レイアップ キャラクター・ストーリー原案」",
+  "title_kana": "エスディーコマンドセンキ",
+  "title_romaji": "esudei komando senki"
  },
  "ex-maiden": {
   "credits": [
@@ -38623,9 +38695,25 @@
    {
     "name": "まったくモー助",
     "role": "キャラクター原案"
+   },
+   {
+    "name": "ぼく",
+    "role": "レシピ監修"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「小野ミサオ 漫画 / 月見秋水 原作 / まったくモー助 キャラクター原案 / ぼく レシピ監修」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「小野ミサオ 漫画 / 月見秋水 原作 / まったくモー助 キャラクター原案 / ぼく レシピ監修」",
+  "authors": [
+   {
+    "name": "小野ミサオ",
+    "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "月見秋水",
+    "role": "writer"
+   }
+  ]
  },
  "hatena-illusion": {
   "credits": [
@@ -39186,7 +39274,9 @@
     "role": "原案協力"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「新井隆広 著 / 青山剛昌 原案協力」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「新井隆広 著 / 青山剛昌 原案協力」",
+  "title_kana": "メイタンテイコナンゼロノティータイム",
+  "title_romaji": "meitantei konan zero no tei taimu"
  },
  "mijissou-no-rasubosu-tachi-ga-nakama-ni-narimashita": {
   "credits": [
@@ -39434,7 +39524,9 @@
     "role": "キャラクター原案"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「鏡貴也 原作 / 浅見よう 漫画 / 山本ヤマト キャラクター原案」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「鏡貴也 原作 / 浅見よう 漫画 / 山本ヤマト キャラクター原案」",
+  "title_kana": "オワリノセラフイチノセグレンジュウロクサイノカタストロフィ",
+  "title_romaji": "owari no serafu ichinose guren juurokusai no katasutorofi"
  },
  "plastic-memories-say-to-good-bye": {
   "credits": [
@@ -39519,7 +39611,9 @@
     "role": "キャラクター原案"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「羊太郎 原作 / 常深アオサ 漫画 / 三嶋くろね キャラクター原案」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「羊太郎 原作 / 常深アオサ 漫画 / 三嶋くろね キャラクター原案」",
+  "title_kana": "ロクデナシマジュツコウシトアカシックレコード",
+  "title_romaji": "rokudenashi majutsu koushi to akashikku rekodo"
  },
  "rokunin-no-usotsuki-na-daigakusei-plus-1": {
   "credits": [
@@ -40069,7 +40163,9 @@
     "role": "原案・監修"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「高橋和希 原案・監修 / 影山なおゆき 漫画」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「高橋和希 原案・監修 / 影山なおゆき 漫画」",
+  "title_kana": "ユウギオウジーエックス",
+  "title_romaji": "yuugiou jiekkusu"
  },
  "yuugiouaaru": {
   "credits": [
@@ -40078,7 +40174,9 @@
     "role": "原案・監修"
    }
   ],
-  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「高橋和希 原案・監修 / 伊藤彰 漫画」"
+  "note_credits": "クレジット追加2026-10-22(著者QID監査OK_CREDIT): NDL 1巻書誌「高橋和希 原案・監修 / 伊藤彰 漫画」",
+  "title_kana": "ユウギオウアール",
+  "title_romaji": "yuugiou aru"
  },
  "yuujin-ni-500-en-kashitara-shakkin-no-kata-ni-imouto-o-yokoshitekita-nodakeredo-ore-ha-ittai": {
   "credits": [
@@ -40201,16 +40299,18 @@
  "mira-kuru-1": {
   "authors": [
    {
-    "name": "佐々木多利尓",
-    "role": "writer_artist"
-   },
-   {
     "name": "藤子・F・不二雄",
     "role": "writer_artist"
    }
   ],
   "original_authors": [],
-  "note_authorqid": "著者是正2026-10-22(著者QID監査 要裁定): NDL 1巻書誌と作家表(QID)に合わせて表記/役割/ゴミ名を是正"
+  "note_authorqid": "著者是正2026-10-22(著者QID監査 要裁定): NDL 1巻書誌と作家表(QID)に合わせて表記/役割/ゴミ名を是正",
+  "credits": [
+   {
+    "name": "佐々木多利尓",
+    "role": "装丁・デザイン"
+   }
+  ]
  },
  "erion-to-iante": {
   "authors": [
@@ -40613,20 +40713,22 @@
  "igaku-no-himitsu": {
   "authors": [
    {
-    "name": "茨木保",
-    "role": "writer_artist"
-   },
-   {
-    "name": "筒井海砂",
-    "role": "writer_artist"
-   },
-   {
     "name": "鵼りつき",
     "role": "artist"
    }
   ],
   "original_authors": [],
-  "note_authorqid": "著者是正2026-10-22(著者QID監査 要裁定): NDL 1巻書誌と作家表(QID)に合わせて表記/役割/ゴミ名を是正"
+  "note_authorqid": "著者是正2026-10-22(著者QID監査 要裁定): NDL 1巻書誌と作家表(QID)に合わせて表記/役割/ゴミ名を是正",
+  "credits": [
+   {
+    "name": "茨木保",
+    "role": "監修"
+   },
+   {
+    "name": "筒井海砂",
+    "role": "カバーイラスト"
+   }
+  ]
  },
  "kokubou-no-shinjitsu-konnani-tsuyoi-jieitai": {
   "authors": [
@@ -40901,13 +41003,13 @@
     "role": "artist"
    }
   ],
-  "original_authors": [],
-  "credits": [
+  "original_authors": [
    {
     "name": "宝塚歌劇団",
-    "role": "原作"
+    "role": "writer"
    }
   ],
+  "credits": [],
   "note_authorqid": "著者是正2026-10-22(著者QID監査 要裁定): NDL 1巻書誌と作家表(QID)に合わせて表記/役割/ゴミ名を是正"
  },
  "shussei-to-sokai-soshite-sengo": {
@@ -44697,7 +44799,9 @@
     ]
    }
   ],
-  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。日下皓の本編(羽田鷹志編)だけに。AniList 51716=Rhapsody"
+  "note": "2026-12-23 別の漫画化が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-16-20261223.tsv)。日下皓の本編(羽田鷹志編)だけに。AniList 51716=Rhapsody",
+  "title_kana": "オレタチニツバサワナイ",
+  "title_romaji": "oretachi ni tsubasa wa nai"
  },
  "torufan-no-nishi": {
   "year_started": 1991,
@@ -50162,5 +50266,4647 @@
    }
   ],
   "note": "2026-12-26 同じ題の別作者の作品と重複扱いで載っていなかった。版・題・よみは楽天・国会図書館・元の書誌で確かめて固定"
+ },
+ "akumu-koushoujin": {
+  "title_kana": "ナイトメアネゴジエーター",
+  "title_romaji": "naito mea negojieta"
+ },
+ "ao": {
+  "title_kana": "オールー",
+  "title_romaji": "oru"
+ },
+ "baki-gaiden-kizumen": {
+  "title_kana": "バキガイデンスカーフェイス",
+  "title_romaji": "baki gaiden sukafeisu"
+ },
+ "buraioo": {
+  "title_kana": "ヨウジュウブソウブライオー",
+  "title_romaji": "youjuu busou buraio"
+ },
+ "chikyuugi": {
+  "title_kana": "ホシ",
+  "title_romaji": "hoshi"
+ },
+ "chou-honkaku-mystery-mangasuiri-no-hoshi-kun": {
+  "title_kana": "スイリノホシクン",
+  "title_romaji": "suiri no hoshikun"
+ },
+ "dagekiou-rin": {
+  "title_kana": "リトルスラッガーリン",
+  "title_romaji": "ritoru suragga rin"
+ },
+ "denei-yuugi": {
+  "title_kana": "ムービーゲーム",
+  "title_romaji": "mubi gemu"
+ },
+ "dennou-oku-sama": {
+  "title_kana": "ハイパーオクサマ",
+  "title_romaji": "haipa okusama"
+ },
+ "drum-knuckle": {
+  "title_kana": "ドラムナックル",
+  "title_romaji": "doramu nakkuru"
+ },
+ "ebiru-kun": {
+  "title_kana": "ガチャガチャファミリーエビルクン",
+  "title_romaji": "gacha gacha famiri ebirukun"
+ },
+ "eien-no-shi": {
+  "title_kana": "トワノウタ",
+  "title_romaji": "towa no uta"
+ },
+ "eizou": {
+  "title_kana": "カゲ",
+  "title_romaji": "kage"
+ },
+ "enueichikee-manga-kyoui-no-shouuchuu-jintai": {
+  "title_kana": "エヌエイチケイマンガキョウイノショウウチュウジンタイ",
+  "title_romaji": "enueichikei manga kyoui no shouuchuu jintai"
+ },
+ "fuefuki-densetsu": {
+  "title_kana": "パイドパイパーデンセツ",
+  "title_romaji": "paido paipa densetsu"
+ },
+ "gekiga-saigo-no-danzaemon": {
+  "title_kana": "ゲキガサイゴノダンザエモン",
+  "title_romaji": "gekiga saigo no danzaemon"
+ },
+ "gekiga-shousetsu-yoshida-gakkou": {
+  "title_kana": "ゲキガショウセツヨシダガッコウ",
+  "title_romaji": "gekiga shousetsu yoshida gakkou"
+ },
+ "getsutekiaijin": {
+  "title_kana": "ルナティックラヴァーズ",
+  "title_romaji": "runateikku ravazu"
+ },
+ "hitori-toranpu": {
+  "title_kana": "ユメノハテ",
+  "title_romaji": "yume no hate"
+ },
+ "iseijin-kousaten": {
+  "title_kana": "エイリアンクロスロード",
+  "title_romaji": "eirian kurosurodo"
+ },
+ "itoshi-no-honoo": {
+  "title_kana": "カナシノホムラ",
+  "title_romaji": "kanashi no homura"
+ },
+ "itoshi-no-sei-sankakkei": {
+  "title_kana": "イトシノセントトライアングル",
+  "title_romaji": "itoshi no sento toraianguru"
+ },
+ "jikkai": {
+  "title_kana": "ジッカイ",
+  "title_romaji": "jikkai"
+ },
+ "kaiketsu-shinkirou": {
+  "title_kana": "カイケツミラージュ",
+  "title_romaji": "kaiketsu miraju"
+ },
+ "kairaigi": {
+  "title_kana": "カーレイヒ",
+  "title_romaji": "kareihi"
+ },
+ "karyuu": {
+  "title_kana": "ファイヤードラゴン",
+  "title_romaji": "faiya doragon"
+ },
+ "kiriko-koujou": {
+  "title_kana": "キリコファクトリー",
+  "title_romaji": "kiriko fakutori"
+ },
+ "kirisuto": {
+  "title_kana": "セカイノヨンダイセイジン",
+  "title_romaji": "sekai no yondai seijin"
+ },
+ "koganeiro-no-hana": {
+  "title_kana": "コンジキノハナ",
+  "title_romaji": "konjiki no hana"
+ },
+ "kohaku-no-kage": {
+  "title_kana": "コハクノシルエット",
+  "title_romaji": "kohaku no shiruetto"
+ },
+ "koi-furu-shunkan": {
+  "title_kana": "コイフルトキ",
+  "title_romaji": "koi furu toki"
+ },
+ "koisuru-uchuu": {
+  "title_kana": "コイスルコスモ",
+  "title_romaji": "koisuru kosumo"
+ },
+ "konpeki-no-kantai": {
+  "title_kana": "コンペキノカンタイ",
+  "title_romaji": "konpeki no kantai"
+ },
+ "kosodate-kyousoukyoku": {
+  "title_kana": "コソダテラプソディ",
+  "title_romaji": "kosodate rapusodei"
+ },
+ "kouhekitora": {
+  "title_kana": "ホンピーフー",
+  "title_romaji": "honpifu"
+ },
+ "kurenai-1999": {
+  "title_kana": "クライシスレッド",
+  "title_romaji": "kuraishisu reddo"
+ },
+ "kyoukai-sensen": {
+  "title_kana": "マージナルバトルライン",
+  "title_romaji": "majinaru batorurain"
+ },
+ "manga-daichoukon": {
+  "title_kana": "マンガテジャングム",
+  "title_romaji": "manga tejangumu"
+ },
+ "manga-girishia-shinwa-1991": {
+  "title_kana": "マンガギリシアシンワ",
+  "title_romaji": "manga girishia shinwa"
+ },
+ "mijuku-kajitsu": {
+  "title_kana": "ヴァージンフルーツ",
+  "title_romaji": "vajin furutsu"
+ },
+ "mitsugetsu-2007": {
+  "title_kana": "ミツズキ",
+  "title_romaji": "mitsuzuki"
+ },
+ "muteki-na-utahime": {
+  "title_kana": "ムテキナディーバ",
+  "title_romaji": "mutekina deiba"
+ },
+ "nibelung-no-yubiwa-1989": {
+  "title_kana": "ニーベルングノユビワ",
+  "title_romaji": "niberungu no yubiwa"
+ },
+ "nova": {
+  "title_kana": "ノヴァ",
+  "title_romaji": "nova"
+ },
+ "oikomiya-ginji": {
+  "title_kana": "スキップトレーサーギンジ",
+  "title_romaji": "sukippu toresa ginji"
+ },
+ "oku-sama-wa-onna-ninja": {
+  "title_kana": "オクサマワクノイチ",
+  "title_romaji": "okusama wa kunoichi"
+ },
+ "oniharuten": {
+  "title_kana": "キジンルテン",
+  "title_romaji": "kijin ruten"
+ },
+ "onihitobosatsu": {
+  "title_kana": "キジンボサツ",
+  "title_romaji": "kijin bosatsu"
+ },
+ "p-rumiko-kessakushuu": {
+  "title_kana": "ピーノヒゲキ",
+  "title_romaji": "pi no higeki"
+ },
+ "rekishi-gekiga-daisaishou": {
+  "title_kana": "レキシゲキガダイサイショウ",
+  "title_romaji": "rekishi gekiga daisaishou"
+ },
+ "ryuu": {
+  "title_kana": "ロン",
+  "title_romaji": "ron"
+ },
+ "satoshi": {
+  "title_kana": "サトシ",
+  "title_romaji": "satoshi"
+ },
+ "sennen-oukoku": {
+  "title_kana": "ミレニアム",
+  "title_romaji": "mireniamu"
+ },
+ "seven-colors-girl": {
+  "title_kana": "ナナイロガール",
+  "title_romaji": "nanairo garu"
+ },
+ "shin-esudii-gundam-gaiden": {
+  "title_kana": "ナイトガンダムガイトウシンセンキ",
+  "title_romaji": "naito gandamu gaitoushin senki"
+ },
+ "shippuu-no-ten": {
+  "title_kana": "タイショウカクトウロマンハヤテノソラ",
+  "title_romaji": "taishou kakutou roman hayate no sora"
+ },
+ "shisaku-nansensu-senshuu": {
+  "title_kana": "シサクナンセンスセンシュウ",
+  "title_romaji": "shisaku nansensu senshuu"
+ },
+ "shuki": {
+  "title_kana": "テキ",
+  "title_romaji": "teki"
+ },
+ "sora-chan-no-koi": {
+  "title_kana": "オフルイアソバセ",
+  "title_romaji": "ofurui asobase"
+ },
+ "sugiura-shigeru-mangakan": {
+  "title_kana": "スギウラシゲルマンガカン",
+  "title_romaji": "sugiura shigeru mangakan"
+ },
+ "suhada-de-kakumei": {
+  "title_kana": "スハダデレボリューション",
+  "title_romaji": "suhada de reboryushon"
+ },
+ "suka-tan-tengoku": {
+  "title_kana": "スカタンパラダイス",
+  "title_romaji": "sukatan paradaisu"
+ },
+ "takutamago": {
+  "title_kana": "タクラン",
+  "title_romaji": "takuran"
+ },
+ "youkai-gari": {
+  "title_kana": "ゴーストハンターズ",
+  "title_romaji": "gosuto hantazu"
+ },
+ "yume-miru-wakusei-note": {
+  "title_kana": "リュウノユメソノタノユメ",
+  "title_romaji": "ryuu no yume sonota no yume"
+ },
+ "1-noshitsuketokenkou": {
+  "title_kana": "イチニサンサイノシツケトケンコウ",
+  "title_romaji": "ichi ni sansai no shitsuke to kenkou"
+ },
+ "aa-megami-sama": {
+  "title_kana": "アアッメガミサマッ",
+  "title_romaji": "aa megamisama"
+ },
+ "ai-to-seishun-no-natchanzu": {
+  "title_kana": "アイトセーシュンノナッチャンズ",
+  "title_romaji": "ai to seshun no nacchanzu"
+ },
+ "aijin-tanaka": {
+  "title_kana": "アイレン",
+  "title_romaji": "airen"
+ },
+ "akuma-no-shisha": {
+  "title_kana": "アクムノシシャ",
+  "title_romaji": "akumu no shisha"
+ },
+ "akumujou-no-aruji": {
+  "title_kana": "アクムジョウノヌシ",
+  "title_romaji": "akumujou no nushi"
+ },
+ "ashita-anata-ga-mezametara": {
+  "title_kana": "アスアナタガメザメタラ",
+  "title_romaji": "asu anata ga mezametara"
+ },
+ "ashita-he-no-dengon": {
+  "title_kana": "アスエノデンゴン",
+  "title_romaji": "asu eno dengon"
+ },
+ "ashita-mo-kimi-ni-ai-ni-iku": {
+  "title_kana": "アシタモキミニアイニイク",
+  "title_romaji": "ashita mo kimi ni ainiiku"
+ },
+ "atana-ni-soba-ni-ite-hoshii": {
+  "title_kana": "アナタニソバニイテホシイ",
+  "title_romaji": "anata ni soba ni itehoshii"
+ },
+ "baabuu-aka-chan": {
+  "title_kana": "バーブーアカチン",
+  "title_romaji": "babu akachin"
+ },
+ "butennokaito": {
+  "title_kana": "ムテンノカイト",
+  "title_romaji": "muten no kaito"
+ },
+ "chikyuu-no-rhythm": {
+  "title_kana": "テラノリズム",
+  "title_romaji": "tera no rizumu"
+ },
+ "chikyuu-hyoukai-gotoki-no": {
+  "title_kana": "チキュウヒョウカイジキ",
+  "title_romaji": "chikyuu hyoukai jiki"
+ },
+ "chippai-joshi-to-osuppai-danshi": {
+  "title_kana": "チッパイジョシトオッパイダンシ",
+  "title_romaji": "chippai joshi to oppai danshi"
+ },
+ "chou-nihon-mutsukashi-hanashi": {
+  "title_kana": "チョウニホンムツカシバナシ",
+  "title_romaji": "chou nihon mutsukashi banashi"
+ },
+ "christmas-star-satsujin-jiken": {
+  "title_kana": "ホシカザリサツジンジケン",
+  "title_romaji": "hoshikazari satsujin jiken"
+ },
+ "dai-tokyo-toibokkusu": {
+  "title_kana": "ダイトウキョウトイボックス",
+  "title_romaji": "daitoukyou toibokkusu"
+ },
+ "densetsu-no-atama-shou": {
+  "title_kana": "デンセツノヘッドショウ",
+  "title_romaji": "densetsu no heddo shou"
+ },
+ "dokudane-tokuhain-kasuga": {
+  "title_kana": "ドクダネトクハインカスガ",
+  "title_romaji": "dokudane tokuhain kasuga"
+ },
+ "dokutaa-funaki-wa-gokigen-naname": {
+  "title_kana": "ドクターエフワゴキゲンナナメ",
+  "title_romaji": "dokuta efu wa gokigen naname"
+ },
+ "dou-danjo": {
+  "title_kana": "ドウナンニョ",
+  "title_romaji": "dou nannyo"
+ },
+ "dream-meikaazu-retsuten": {
+  "title_kana": "ドリームメイカーズレツデン",
+  "title_romaji": "dorimumeikazu retsuden"
+ },
+ "dynamite-ai-otoko": {
+  "title_kana": "ダイナマイトラブボーイ",
+  "title_romaji": "dainamaito rabu boi"
+ },
+ "eien-no-hajime-eyes-sakagura-monogatari": {
+  "title_kana": "トワノハジメアイズサカグラモノガタリ",
+  "title_romaji": "towa no hajime aizu sakagura monogatari"
+ },
+ "eien-no-yoru-ni-mukatte": {
+  "title_kana": "トワノヨルニムカッテ",
+  "title_romaji": "towa no yoru ni mukatte"
+ },
+ "enga": {
+  "title_kana": "オンガ",
+  "title_romaji": "onga"
+ },
+ "eros-shushi": {
+  "title_kana": "エロスノシュシ",
+  "title_romaji": "erosu no shushi"
+ },
+ "everyday": {
+  "title_kana": "エヴリデイ",
+  "title_romaji": "evuridei"
+ },
+ "fue-fuki-doushi": {
+  "title_kana": "フエフキドウジ",
+  "title_romaji": "fuefuki douji"
+ },
+ "fun-kii-na-oyaji": {
+  "title_kana": "ファンキィナカレ",
+  "title_romaji": "fankiina kare"
+ },
+ "fushigi-machi-kaiki-doori": {
+  "title_kana": "フシギチョウカイキドオリ",
+  "title_romaji": "fushigichou kaikidoori"
+ },
+ "fushigi-na-jin-girl": {
+  "title_kana": "フシギナジジガール",
+  "title_romaji": "fushigina jiji garu"
+ },
+ "futsuuna-watashi-no-yuruyuru-sakka-seikatsu": {
+  "title_kana": "フツウナワタシノユルユルサッカセイカツ",
+  "title_romaji": "futsuuna watashi no yuruyuru sakka seikatsu"
+ },
+ "ganbaranakucha": {
+  "title_kana": "ガンバラナクッチャ",
+  "title_romaji": "ganbaranakuccha"
+ },
+ "gekisai-uchuuken": {
+  "title_kana": "ゲキサツウチュウケン",
+  "title_romaji": "gekisatsu uchuuken"
+ },
+ "glass-hakusho": {
+  "title_kana": "クリスタルハクショ",
+  "title_romaji": "kurisutaru hakusho"
+ },
+ "gokurakumachi-itchoume": {
+  "title_kana": "ゴクラクチョウイッチョウメ",
+  "title_romaji": "gokurakuchou icchoume"
+ },
+ "gordias-no-musubime": {
+  "title_kana": "ゴルディオスノムスビメ",
+  "title_romaji": "gorudeiosu no musubime"
+ },
+ "grant-leauvas-monogatari": {
+  "title_kana": "グランローヴァモノガタリ",
+  "title_romaji": "guran rova monogatari"
+ },
+ "great-minagoroshi": {
+  "title_kana": "グレートミナゴロシ",
+  "title_romaji": "gureto minagoroshi"
+ },
+ "gunshi-kuroda-kanbei-den": {
+  "title_kana": "グンシクロダカンベエデン",
+  "title_romaji": "gunshi kuroda kanbee den"
+ },
+ "hachitenshiyou": {
+  "title_kana": "ハッテンショウ",
+  "title_romaji": "hattenshou"
+ },
+ "hadan-kara-yoroshiku-onegai-itashimasu": {
+  "title_kana": "ハダンカラヨロシクオネガイイタシマス",
+  "title_romaji": "hadan kara yoroshiku onegaiitashimasu"
+ },
+ "hanabishi-gusa": {
+  "title_kana": "ハナビシソウ",
+  "title_romaji": "hana bishi sou"
+ },
+ "hanatakanai-saibou": {
+  "title_kana": "ハタラカナイサイボウ",
+  "title_romaji": "hatarakanai saibou"
+ },
+ "hanjuku-eiyuu-1994": {
+  "title_kana": "ハンジュクヒーロー",
+  "title_romaji": "hanjuku hiro"
+ },
+ "harukanari-itoshi-mugen": {
+  "title_kana": "ハルカナリイトシロマン",
+  "title_romaji": "harukanari itoshi roman"
+ },
+ "heart-no-kuni-de-ochakai": {
+  "title_kana": "ハートノクニデティーパーティ",
+  "title_romaji": "hato no kuni de tei patei"
+ },
+ "hitomi-o-sorasazu-ni-ite": {
+  "title_kana": "メオソラサズニイテ",
+  "title_romaji": "me o sorasazuni ite"
+ },
+ "houshin-exaxxion": {
+  "title_kana": "ホウジンエグザクソン",
+  "title_romaji": "houjin eguzakuson"
+ },
+ "houkago-adventure-valiant": {
+  "title_kana": "ホウカゴアドベンチャーヴァリアント",
+  "title_romaji": "houkago adobencha varianto"
+ },
+ "houmatsu-no-mujina": {
+  "title_kana": "ウタカタノムジナ",
+  "title_romaji": "utakata no mujina"
+ },
+ "hyakkaen": {
+  "title_kana": "ビャッカエン",
+  "title_romaji": "byakkaen"
+ },
+ "hyakki-yagyou-show": {
+  "title_kana": "ヒャッキヤコウショウ",
+  "title_romaji": "hyakki yakou shou"
+ },
+ "hyakuren-no-fang": {
+  "title_kana": "ビャクレンノファング",
+  "title_romaji": "byakuren no fangu"
+ },
+ "itsukushimi-no-shiya": {
+  "title_kana": "イツクシミノシヤ",
+  "title_romaji": "itsukushimi no shiya"
+ },
+ "inu-hanteingu": {
+  "title_kana": "ドッグハンティング",
+  "title_romaji": "doggu hanteingu"
+ },
+ "inu-neko-jump": {
+  "title_kana": "イヌッネコッジャンプ",
+  "title_romaji": "inu neko janpu"
+ },
+ "inyou-taisenki": {
+  "title_kana": "オンミョウタイセンキ",
+  "title_romaji": "onmyou taisenki"
+ },
+ "jinrou-tensei": {
+  "title_kana": "ワーウルフテンセイ",
+  "title_romaji": "waurufu tensei"
+ },
+ "jissen-pachisuro-ore-shugi": {
+  "title_kana": "ジッセンパチスロオレイズム",
+  "title_romaji": "jissen pachisuro oreizumu"
+ },
+ "jojo-no-shi": {
+  "title_kana": "ジョジョノウタ",
+  "title_romaji": "jojo no uta"
+ },
+ "jouou-sama-no-tamago": {
+  "title_kana": "ジョオウサマノタマゴ",
+  "title_romaji": "joousama no tamago"
+ },
+ "jououbachi": {
+  "title_kana": "ジョオウバチ",
+  "title_romaji": "jooubachi"
+ },
+ "jukyousuke-sai-reisashitsu": {
+  "title_kana": "ノロイキョウスケサイレイサシツ",
+  "title_romaji": "noroi kyousuke sai reisashitsu"
+ },
+ "just-lovers": {
+  "title_kana": "ジャストラヴァーズ",
+  "title_romaji": "jasuto ravazu"
+ },
+ "kabuku-mono": {
+  "title_kana": "カブクモン",
+  "title_romaji": "kabuku mon"
+ },
+ "kakekegurui-midari": {
+  "title_kana": "カケグルイミダリ",
+  "title_romaji": "kakegurui midari"
+ },
+ "kandou-tenshi-unpoko": {
+  "title_kana": "マドウテンシウンポコ",
+  "title_romaji": "madou tenshi unpoko"
+ },
+ "kangon-gattai-goodannaa": {
+  "title_kana": "シンコンガッタイゴーダンナー",
+  "title_romaji": "shinkon gattai godanna"
+ },
+ "karakurizoushi-ayatsuri-sakon": {
+  "title_kana": "カラクリゾウシアヤツリサコン",
+  "title_romaji": "karakurizoushi ayatsuri sakon"
+ },
+ "kaze-no-keruuimu": {
+  "title_kana": "カゼノケルヴィム",
+  "title_romaji": "kaze no keruvimu"
+ },
+ "kaze-o-kiku-iu": {
+  "title_kana": "カゼオキクイヴ",
+  "title_romaji": "kaze o kiku ivu"
+ },
+ "kaze-utau-oujou": {
+  "title_kana": "カゼウタウシロ",
+  "title_romaji": "kaze utau shiro"
+ },
+ "kimitachi-ni-ashita-wa-nai": {
+  "title_kana": "キミタチニアスワナイ",
+  "title_romaji": "kimitachi ni asu wa nai"
+ },
+ "kioku-no-kaseki": {
+  "title_kana": "ユメノカセキ",
+  "title_romaji": "yume no kaseki"
+ },
+ "kishi-gundam-seiden": {
+  "title_kana": "ナイトガンダムセイデン",
+  "title_romaji": "naito gandamu seiden"
+ },
+ "kisshougafuchi": {
+  "title_kana": "キッショウガブチ",
+  "title_romaji": "kisshougabuchi"
+ },
+ "kogitsune-warawara-inarigami-no-makanai-meshi-itadakimasu": {
+  "title_kana": "コギツネワラワライナリガミノマカナイメシイタダキマスッ",
+  "title_romaji": "kogitsune warawara inarigami no makanaimeshi itadakimasu"
+ },
+ "kokoro-de-nugasete": {
+  "title_kana": "ハートデヌガセテ",
+  "title_romaji": "hato de nugasete"
+ },
+ "kono-ie-de-kimi-to": {
+  "title_kana": "コノウチデキミト",
+  "title_romaji": "kono uchi de kimi to"
+ },
+ "kouryuu": {
+  "title_kana": "コウリョウ",
+  "title_romaji": "kouryou"
+ },
+ "koutei-to-yobareta-otoko": {
+  "title_kana": "ツァーリトヨバレタオトコ",
+  "title_romaji": "tsuari to yobareta otoko"
+ },
+ "kuroudo": {
+  "title_kana": "クロード",
+  "title_romaji": "kurodo"
+ },
+ "kuzu-no-ichi": {
+  "title_kana": "クズノマチ",
+  "title_romaji": "kuzu no machi"
+ },
+ "kyougeki-burai-ryouran": {
+  "title_kana": "キョウゲキテキブライリョウラン",
+  "title_romaji": "kyougekiteki burai ryouran"
+ },
+ "kyousha-daigekijou": {
+  "title_kana": "ツワモノダイゲキジョウ",
+  "title_romaji": "tsuwamono daigekijou"
+ },
+ "kyuutei-jokan-changumu-no-chikai": {
+  "title_kana": "キュウテイニョカンチャングムノチカイ",
+  "title_romaji": "kyuutei nyokan changumu no chikai"
+ },
+ "lady-victorian": {
+  "title_kana": "レディーヴィクトリアン",
+  "title_romaji": "redei vikutorian"
+ },
+ "lost-virgin-project": {
+  "title_kana": "ロストヴァージンプロジェクト",
+  "title_romaji": "rosuto vajin purojiekuto"
+ },
+ "lovers-alpha": {
+  "title_kana": "ラヴァーズアルファ",
+  "title_romaji": "ravazu arufa"
+ },
+ "lovers-kiss": {
+  "title_kana": "ラヴァーズキス",
+  "title_romaji": "ravazu kisu"
+ },
+ "maigo-no-omega-wa-juujinalpha-ni-mitasaretai": {
+  "title_kana": "マイゴノオメガワジュウジンアルファニミタサレタイ",
+  "title_romaji": "maigo no omega wa juujin arufa ni mitasaretai"
+ },
+ "maiko-no-shi": {
+  "title_kana": "マイコノウタ",
+  "title_romaji": "maiko no uta"
+ },
+ "makaron-ni-imakase": {
+  "title_kana": "マカロンニオマカセ",
+  "title_romaji": "makaron ni omakase"
+ },
+ "majin-eiyuuden-wataru-shichikon-no-ryuujinmaru": {
+  "title_kana": "マシンエイユウデンワタルシチコンノリュウジンマル",
+  "title_romaji": "mashin eiyuuden wataru shichikon no ryuujinmaru"
+ },
+ "mei-no-hotori": {
+  "title_kana": "ヨルノホトリ",
+  "title_romaji": "yoru no hotori"
+ },
+ "meikai-ningyou-levi-doll": {
+  "title_kana": "メイカイニンギョウレヴィドール",
+  "title_romaji": "meikai ningyou revi doru"
+ },
+ "menou-futatsuki": {
+  "title_kana": "メンキングフタツキ",
+  "title_romaji": "menkingu futatsuki"
+ },
+ "migiko-nipponichi": {
+  "title_kana": "ミギコニホンイチ",
+  "title_romaji": "migiko nihonichi"
+ },
+ "mitsuhashi-otsuya-tokuhon": {
+  "title_kana": "ミツハシオトヤドクホン",
+  "title_romaji": "mitsuhashi otoya dokuhon"
+ },
+ "mizuki-shigeru-no-nippon-koufuku-aika": {
+  "title_kana": "ミズキシゲルノニッポンコウフクエレジー",
+  "title_romaji": "mizukishigeru no nippon koufuku ereji"
+ },
+ "mobile-suit-gundam-uchuu-no-ixtab": {
+  "title_kana": "キドウセンシガンダムソラノイシュタム",
+  "title_romaji": "kidou senshi gandamu sora no ishutamu"
+ },
+ "mourekke-no-himegimi": {
+  "title_kana": "モツレッケノヒメギミ",
+  "title_romaji": "motsurekke no himegimi"
+ },
+ "munekata-kyouju-denkikou": {
+  "title_kana": "ムナカタキョウジュデンキコウ",
+  "title_romaji": "munakata kyouju denkikou"
+ },
+ "nankou-furaku-shounen": {
+  "title_kana": "ナンコウフラクボーイ",
+  "title_romaji": "nankou furaku boi"
+ },
+ "nannara-ore-ni-hanashishite-miro": {
+  "title_kana": "ナンナラオレニハナシテミロ",
+  "title_romaji": "nannara ore ni hanashite miro"
+ },
+ "nasubi-jouou": {
+  "title_kana": "ナスビジョオウ",
+  "title_romaji": "nasubi joou"
+ },
+ "night-lovers": {
+  "title_kana": "ナイトラヴァーズ",
+  "title_romaji": "naito ravazu"
+ },
+ "ningyohensei": {
+  "title_kana": "ニンギョヘンショウ",
+  "title_romaji": "ningyo henshou"
+ },
+ "ninjaman": {
+  "title_kana": "ホノオノニンジャマン",
+  "title_romaji": "honoo no ninjaman"
+ },
+ "nise-honey-kakeru-kari-darling": {
+  "title_kana": "ニセハニィカリダーリン",
+  "title_romaji": "nise hanii kari darin"
+ },
+ "noroi-ningyou": {
+  "title_kana": "マジナイニンギョウ",
+  "title_romaji": "majinai ningyou"
+ },
+ "oasis-project": {
+  "title_kana": "オアシスプロジェクト",
+  "title_romaji": "oashisu purojiekuto"
+ },
+ "ojou-sama-densha": {
+  "title_kana": "オジョウサマトレイン",
+  "title_romaji": "ojousama torein"
+ },
+ "ojuken-ibuki-haitenshon": {
+  "title_kana": "オジュケンキッズイブキハイテンション",
+  "title_romaji": "ojuken kizzu ibuki haitenshon"
+ },
+ "okutauian-fantasy": {
+  "title_kana": "オクタヴィアンファンタジー",
+  "title_romaji": "okutavian fantaji"
+ },
+ "onhito-inochi-mugen-no-ki": {
+  "title_kana": "オンヒトイノチユメマボロシノキ",
+  "title_romaji": "onhito inochi yume maboroshi no ki"
+ },
+ "onna-niwa-mukanai-shokugyou": {
+  "title_kana": "ワタシニワムカナイショクギョウ",
+  "title_romaji": "watashi niwa mukanai shokugyou"
+ },
+ "ore-tatsu-wa-shinkon-san-kamo-shirenai": {
+  "title_kana": "オレタチワシンコンサンカモシレナイ",
+  "title_romaji": "oretachi wa shinkonsan kamo shirenai"
+ },
+ "orenietsuushin": {
+  "title_kana": "オレンチツウシン",
+  "title_romaji": "orenchi tsuushin"
+ },
+ "ou-sama-no-mimi-wa-roba-no-mimi": {
+  "title_kana": "オウジサマノミミワロバノミミ",
+  "title_romaji": "oujisama no mimi wa roba no mimi"
+ },
+ "oumagatoki-2000": {
+  "title_kana": "オウマガドキ",
+  "title_romaji": "oumagadoki"
+ },
+ "peek-a-boo": {
+  "title_kana": "ピィクアブゥー",
+  "title_romaji": "piiku a buu"
+ },
+ "pekintekinatsu": {
+  "title_kana": "ペキンノナツ",
+  "title_romaji": "pekin no natsu"
+ },
+ "ponzu-hyakukei": {
+  "title_kana": "ポンズヒャッケイ",
+  "title_romaji": "ponzu hyakkei"
+ },
+ "porikouman": {
+  "title_kana": "ポリコーマン",
+  "title_romaji": "porikoman"
+ },
+ "puramo-kiyoushirou-shin": {
+  "title_kana": "シンプラモキョウシロウ",
+  "title_romaji": "shin puramo kyoushirou"
+ },
+ "levante-no-kurotaishi": {
+  "title_kana": "レヴァンテノコクタイシ",
+  "title_romaji": "revante no kokutaishi"
+ },
+ "rokudoutsuji-no-meifugaeri": {
+  "title_kana": "ロクドウツジノヨミガエリ",
+  "title_romaji": "rokudoutsuji no yomigaeri"
+ },
+ "romance-ni-tsutaete": {
+  "title_kana": "ローマンニツタエテ",
+  "title_romaji": "roman ni tsutaete"
+ },
+ "roumangari": {
+  "title_kana": "ローマンガリ",
+  "title_romaji": "romangari"
+ },
+ "ryoumenman": {
+  "title_kana": "リャンメンマン",
+  "title_romaji": "ryanmenman"
+ },
+ "ryouran-no-tsuki-no-shita-de": {
+  "title_kana": "リョウランノツキノモトデ",
+  "title_romaji": "ryouran no tsuki no moto de"
+ },
+ "ryuushin-densetsu": {
+  "title_kana": "リュウジンデンセツ",
+  "title_romaji": "ryuujin densetsu"
+ },
+ "saigo-no-denwa": {
+  "title_kana": "サイゴノベル",
+  "title_romaji": "saigo no beru"
+ },
+ "sakuragaoka-angels": {
+  "title_kana": "サクラガオカエンジェルズ",
+  "title_romaji": "sakuragaoka enjieruzu"
+ },
+ "sarura": {
+  "title_kana": "サーラ",
+  "title_romaji": "sara"
+ },
+ "sei-kurarisu-tanteidan": {
+  "title_kana": "セントクラリスタンテイダン",
+  "title_romaji": "sento kurarisu tanteidan"
+ },
+ "sei-mikaera-gakuen-hyouryuu-ki": {
+  "title_kana": "セントミカエラガクエンヒョウリュウキ",
+  "title_romaji": "sento mikaera gakuen hyouryuuki"
+ },
+ "sei-onii-san": {
+  "title_kana": "セイントオニイサン",
+  "title_romaji": "seinto oniisan"
+ },
+ "sen-no-yume-o-daite": {
+  "title_kana": "センノユメオイダイテ",
+  "title_romaji": "sen no yume o idaite"
+ },
+ "shibito-tsukai": {
+  "title_kana": "シビトズカイ",
+  "title_romaji": "shibito zukai"
+ },
+ "shin-big-magnum-kuroiwa-sensei": {
+  "title_kana": "ネオビッグマグナムクロイワセンセイ",
+  "title_romaji": "neo biggu magunamu kuroiwa sensei"
+ },
+ "shin-ninja-mugeijou": {
+  "title_kana": "シンニンジャムゲイチョウ",
+  "title_romaji": "shin ninja mugeichou"
+ },
+ "shin-sei-seikatsu-neo-life": {
+  "title_kana": "シンセイカツネオライフ",
+  "title_romaji": "shinseikatsu neo raifu"
+ },
+ "cinderella-kishi": {
+  "title_kana": "シンデレラナイト",
+  "title_romaji": "shinderera naito"
+ },
+ "shindou-okarutozoushi": {
+  "title_kana": "シントウオカルトゾウシ",
+  "title_romaji": "shintou okaruto zoushi"
+ },
+ "shinigami-koujo-no-kekkon": {
+  "title_kana": "シニガミコウジョノケッコン",
+  "title_romaji": "shinigami koujo no kekkon"
+ },
+ "shinin-gari": {
+  "title_kana": "シビトガリ",
+  "title_romaji": "shibitogari"
+ },
+ "shippuu-densetsu-hikosa": {
+  "title_kana": "カゼデンセツヒコザ",
+  "title_romaji": "kaze densetsu hikoza"
+ },
+ "shiro-no-yuukyuu-kuro-no-eien": {
+  "title_kana": "シロノユウキュウクロノトワ",
+  "title_romaji": "shiro no yuukyuu kuro no towa"
+ },
+ "shitarou-kun": {
+  "title_kana": "シタロークン",
+  "title_romaji": "shitarokun"
+ },
+ "shoujosame": {
+  "title_kana": "ショウジョザメ",
+  "title_romaji": "shoujozame"
+ },
+ "shounen-ha-ashita-o-korosu": {
+  "title_kana": "ショウネンワアスオコロス",
+  "title_romaji": "shounen wa asu o korosu"
+ },
+ "shounen-venus": {
+  "title_kana": "ショウネンヴィーナス",
+  "title_romaji": "shounen vinasu"
+ },
+ "shugen-hakuryuu-rubikura": {
+  "title_kana": "シュゲンビャクリュウルビクラ",
+  "title_romaji": "shugen byakuryuu rubikura"
+ },
+ "shuppatsu-seishunki": {
+  "title_kana": "タビダチセイシュンキ",
+  "title_romaji": "tabidachi seishunki"
+ },
+ "shuumaku-no-nai-satsujin": {
+  "title_kana": "フィナーレノナイサツジン",
+  "title_romaji": "finare no nai satsujin"
+ },
+ "shuyu-oukaku": {
+  "title_kana": "シュユロウカク",
+  "title_romaji": "shuyu roukaku"
+ },
+ "sign-wa-ui": {
+  "title_kana": "サインワブイ",
+  "title_romaji": "sain wa bui"
+ },
+ "sokkou-seitokai": {
+  "title_kana": "ソッコーセイトカイ",
+  "title_romaji": "sokko seitokai"
+ },
+ "someya-mako-no-jakusou-meshi": {
+  "title_kana": "ソメヤマコノジャンソウメシ",
+  "title_romaji": "someya mako no jansou meshi"
+ },
+ "sonogo-crows": {
+  "title_kana": "ソノゴノクローズ",
+  "title_romaji": "sonogo no kurozu"
+ },
+ "sonoki-de-ee-bii-shii": {
+  "title_kana": "ソノキデエイビーシー",
+  "title_romaji": "sono ki de eibishi"
+ },
+ "sora-yori-mo-gunsei": {
+  "title_kana": "ソラヨリモブルー",
+  "title_romaji": "sora yorimo buru"
+ },
+ "soredemo-chikyuu-wa-mawatteiru": {
+  "title_kana": "ソレデモチキュウワマワッテル",
+  "title_romaji": "soredemo chikyuu wa mawatteru"
+ },
+ "spiral-alive": {
+  "title_kana": "スパイラルアライヴ",
+  "title_romaji": "supairaru araivu"
+ },
+ "suizokukan-ikomiinzu-ai-rabu-yuu": {
+  "title_kana": "スイゾクカンユコミーンズアイラブユー",
+  "title_romaji": "suizokukan yuko minzu ai rabu yu"
+ },
+ "super-girl-ni-onagai": {
+  "title_kana": "スーパーガールニオネガイ",
+  "title_romaji": "supa garu ni onegai"
+ },
+ "sutedouji-matsudaira-tadateru": {
+  "title_kana": "ステドウジマツダイラタダテル",
+  "title_romaji": "sutedouji matsudaira tadateru"
+ },
+ "suzu-ga-oto-no-sayasaya": {
+  "title_kana": "スズガネノサヤサヤ",
+  "title_romaji": "suzu ga ne no sayasaya"
+ },
+ "suzuki-keiji": {
+  "title_kana": "スズキケイシ",
+  "title_romaji": "suzuki keishi"
+ },
+ "takouyama": {
+  "title_kana": "タコーヤマ",
+  "title_romaji": "takoyama"
+ },
+ "takumashii-ude-ni-ubawareru": {
+  "title_kana": "タクマシイウデニウバワレル",
+  "title_romaji": "takumashii ude ni ubawareru"
+ },
+ "tenjinkarakusa": {
+  "title_kana": "テンニンカラクサ",
+  "title_romaji": "tennin karakusa"
+ },
+ "tokkou-kaishain": {
+  "title_kana": "トッコウリーマン",
+  "title_romaji": "tokkou riman"
+ },
+ "tonari-no-anata": {
+  "title_kana": "トナリノカナタ",
+  "title_romaji": "tonari no kanata"
+ },
+ "torikae-kazabanaden": {
+  "title_kana": "トリカエフウカデン",
+  "title_romaji": "torikae fuukaden"
+ },
+ "transilvania-apple": {
+  "title_kana": "トランシルヴァニアアップル",
+  "title_romaji": "toranshiruvania appuru"
+ },
+ "uanpaia-game": {
+  "title_kana": "ヴァンパイアゲーム",
+  "title_romaji": "vanpaia gemu"
+ },
+ "uanpaia-savior-tamashii-no-mayoigo": {
+  "title_kana": "ヴァンパイアセイヴァータマシイノマヨイゴ",
+  "title_romaji": "vanpaia seiva tamashii no mayoigo"
+ },
+ "uanpu-meshimase": {
+  "title_kana": "ヴァンプメシマセ",
+  "title_romaji": "vanpu meshimase"
+ },
+ "uanpu-ni-bara-bara": {
+  "title_kana": "ヴァンプニバラバラ",
+  "title_romaji": "vanpu ni bara bara"
+ },
+ "uiinasu-wa-manekuyo": {
+  "title_kana": "ヴィーナスワマネクヨ",
+  "title_romaji": "vinasu wa manekuyo"
+ },
+ "vampire-1996": {
+  "title_kana": "ヴァンパイア",
+  "title_romaji": "vanpaia"
+ },
+ "vampire-kiss": {
+  "title_kana": "ヴァンパイアキス",
+  "title_romaji": "vanpaia kisu"
+ },
+ "vandemieeru-no-tsubasa": {
+  "title_kana": "ヴァンデミエールノツバサ",
+  "title_romaji": "vandemieru no tsubasa"
+ },
+ "venus-party": {
+  "title_kana": "ヴィーナスパーティー",
+  "title_romaji": "vinasu patei"
+ },
+ "violinist": {
+  "title_kana": "ヴァイオリニスト",
+  "title_romaji": "vaiorinisuto"
+ },
+ "virgin-rabbit": {
+  "title_kana": "ヴァージンラビット",
+  "title_romaji": "vajin rabitto"
+ },
+ "virgin-try": {
+  "title_kana": "ヴァージントライ",
+  "title_romaji": "vajin torai"
+ },
+ "wagamamana-shitsuji": {
+  "title_kana": "ワガママナバトラー",
+  "title_romaji": "wagamamana batora"
+ },
+ "watashi-no-koibito": {
+  "title_kana": "ワタシノコイビト",
+  "title_romaji": "watashi no koibito"
+ },
+ "watashi-to-ouji-sama-hoshino": {
+  "title_kana": "ワタシトオウジサマ",
+  "title_romaji": "watashi to oujisama"
+ },
+ "watashi-wa-kagojo": {
+  "title_kana": "ワタシワカゴメ",
+  "title_romaji": "watashi wa kagome"
+ },
+ "yappari-ai-shiterunoni": {
+  "title_kana": "ヤッパリアイシテイルノニ",
+  "title_romaji": "yappari aishiteirunoni"
+ },
+ "yasashii-tatsu-no-koroshikata": {
+  "title_kana": "ヤサシイリュウノコロシカタ",
+  "title_romaji": "yasashii ryuu no koroshikata"
+ },
+ "yubiwa-no-yakusoku": {
+  "title_kana": "リングノヤクソク",
+  "title_romaji": "ringu no yakusoku"
+ },
+ "yuusha-party-o-tsuihousareta-beast-tamer-tamer-no-neko-ji-shoujo-to-deau": {
+  "title_kana": "ユウシャパーティーオツイホウサレタビーストテイマーサイキョウシュノネコミミショウジョトデアウ",
+  "title_romaji": "yuusha patei o tsuihou sareta bisuto teima saikyoushu no nekomimi shoujo to deau"
+ },
+ "zenmai-shikake-no-hanzai-hakusho": {
+  "title_kana": "ゼンマイジカケノハンザイハクショ",
+  "title_romaji": "zenmaijikake no hanzai hakusho"
+ },
+ "zennippon-misu-konbini-senshuken": {
+  "title_kana": "ゼンニホンミスコンビニセンシュケン",
+  "title_romaji": "zennihon misu konbini senshuken"
+ },
+ "zingy": {
+  "title_kana": "ジンギィ",
+  "title_romaji": "jingii"
+ },
+ "abracadabra": {
+  "title_kana": "アブラカダブラ",
+  "title_romaji": "aburakadabura"
+ },
+ "ai-no-akujotachi": {
+  "title_kana": "アイノアクジョタチ",
+  "title_romaji": "ainoakujotachi"
+ },
+ "akki-goyou-garan": {
+  "title_kana": "アッキゴヨウガラン",
+  "title_romaji": "akki goyou garan"
+ },
+ "akuryoumu": {
+  "title_kana": "ナイトメア",
+  "title_romaji": "naitomea"
+ },
+ "ayashii-hana": {
+  "title_kana": "アヤシイハナ",
+  "title_romaji": "ayashii hana"
+ },
+ "bara-meikyuu": {
+  "title_kana": "ローズラビリンス",
+  "title_romaji": "rozurabirinsu"
+ },
+ "barairo-no-jinsei": {
+  "title_kana": "バライロノジンセイ",
+  "title_romaji": "barairo no jinsei"
+ },
+ "basquash": {
+  "title_kana": "バスカッシュ",
+  "title_romaji": "basukasshu"
+ },
+ "biki": {
+  "title_kana": "ミキ",
+  "title_romaji": "miki"
+ },
+ "blood-snow": {
+  "title_kana": "ブラッドスノー",
+  "title_romaji": "buraddo suno"
+ },
+ "chinkasai": {
+  "title_kana": "ハナシズメノマツリ",
+  "title_romaji": "hanashizume no matsuri"
+ },
+ "chuuka-doushi": {
+  "title_kana": "チャイニーズマジック",
+  "title_romaji": "chainizu majikku"
+ },
+ "daiketsuga": {
+  "title_kana": "デーヒョルハ",
+  "title_romaji": "dehyoruha"
+ },
+ "doll-1992": {
+  "title_kana": "シンダンガイオウセイデンドール",
+  "title_romaji": "shindangaiouseiden doru"
+ },
+ "doriinahime-douwa": {
+  "title_kana": "ドリーナヒメフェアリーテール",
+  "title_romaji": "dorinahime feariteru"
+ },
+ "foto-garaya-hikoma": {
+  "title_kana": "フォトガラヤヒコマ",
+  "title_romaji": "fotogaraya hikoma"
+ },
+ "fukuyama-keiko-sakuhinshiyuu": {
+  "title_kana": "ヘノヘノ",
+  "title_romaji": "he no he no"
+ },
+ "fukuyama-keiko-shoki-sakuhinshuu": {
+  "title_kana": "フクヤマケイコショキサクヒンシュウ",
+  "title_romaji": "fukuyama keiko shoki sakuhinshuu"
+ },
+ "genkin-tokkoutai": {
+  "title_kana": "キャッシュアタッカー",
+  "title_romaji": "kyasshu atakka"
+ },
+ "go": {
+  "title_kana": "ナンバーファイブ",
+  "title_romaji": "nanba faibu"
+ },
+ "guren-no-tsuki": {
+  "title_kana": "グレンノツキ",
+  "title_romaji": "guren no tsuki"
+ },
+ "haishi": {
+  "title_kana": "ワザシ",
+  "title_romaji": "wazashi"
+ },
+ "haku": {
+  "title_kana": "ハク",
+  "title_romaji": "haku"
+ },
+ "hana-no-shitone": {
+  "title_kana": "ハナノシトネ",
+  "title_romaji": "hana no shitone"
+ },
+ "hanzai-shinrigaku": {
+  "title_kana": "ハンザイシンリガク",
+  "title_romaji": "hanzai shinrigaku"
+ },
+ "hiramatsu-tsutomu-tanpenshuu": {
+  "title_kana": "ミアフィールドノショウジョアニー",
+  "title_romaji": "miafirudo no shoujo ani"
+ },
+ "hontou-ni-kowai-gakkou-no-kaidan": {
+  "title_kana": "ホントウニコワイガッコウノカイダン",
+  "title_romaji": "hontou ni kowai gakkou no kaidan"
+ },
+ "ichigo-tachi-no-koutei": {
+  "title_kana": "ストロベリータチノフィールド",
+  "title_romaji": "sutoroberitachi no firudo"
+ },
+ "ihoujin-haranoriko": {
+  "title_kana": "イホウジン",
+  "title_romaji": "i houjin"
+ },
+ "toyoda-minoru-tanpenshuu": {
+  "title_kana": "トヨダミノルタンペンシュウ",
+  "title_romaji": "toyoda minoru tanpenshuu"
+ },
+ "inochi-kurenai-no-shugoshin": {
+  "title_kana": "ミコトクレナイノマモリガミ",
+  "title_romaji": "mikoto kurenai no mamorigami"
+ },
+ "inu-go": {
+  "title_kana": "イヌファイブ",
+  "title_romaji": "inu faibu"
+ },
+ "itazura-ouji": {
+  "title_kana": "トリックプリンス",
+  "title_romaji": "torikku purinsu"
+ },
+ "iya-na-yatsu": {
+  "title_kana": "イヤナヤツ",
+  "title_romaji": "iyana yatsu"
+ },
+ "iza-tatsuma": {
+  "title_kana": "イザリョウマ",
+  "title_romaji": "iza ryouma"
+ },
+ "juuoku-shoujo": {
+  "title_kana": "ビリオンガール",
+  "title_romaji": "birion garu"
+ },
+ "kataku-makiko": {
+  "title_kana": "カタク",
+  "title_romaji": "kataku"
+ },
+ "kekkon-monogatari": {
+  "title_kana": "ケッコンモノガタリ",
+  "title_romaji": "kekkon monogatari"
+ },
+ "kennedy-knights": {
+  "title_kana": "ケネディナイツ",
+  "title_romaji": "kenedei naitsu"
+ },
+ "kieta-otoko": {
+  "title_kana": "キエタオトコ",
+  "title_romaji": "kieta otoko"
+ },
+ "kiken-na-shuumatsu": {
+  "title_kana": "キケンナシュウマツ",
+  "title_romaji": "kikennashuumatsu"
+ },
+ "kimi-ni-saku-hana": {
+  "title_kana": "キミニサクハナ",
+  "title_romaji": "kimi ni saku hana"
+ },
+ "kindan-no-kajitsu": {
+  "title_kana": "キンダンノカジツ",
+  "title_romaji": "kindan no kajitsu"
+ },
+ "koharubi": {
+  "title_kana": "コハルビ",
+  "title_romaji": "koharubi"
+ },
+ "kokuchou": {
+  "title_kana": "ブラックスワン",
+  "title_romaji": "burakku suwan"
+ },
+ "kokuunsou-1-1": {
+  "title_kana": "コクーンソウワンバイワン",
+  "title_romaji": "kokunsou wan bai wan"
+ },
+ "konnichiwa-sensei": {
+  "title_kana": "ハロードク",
+  "title_romaji": "haro doku"
+ },
+ "koutei-gentei": {
+  "title_kana": "エンペラーリミテッド",
+  "title_romaji": "enperarimiteddo"
+ },
+ "kurayami-no-chinkonka": {
+  "title_kana": "クラヤミノレクイエム",
+  "title_romaji": "kurayami no rekuiemu"
+ },
+ "kuroi-kaze": {
+  "title_kana": "デンジンエックスマンプラスクロイカゼ",
+  "title_romaji": "denjin ekkusuman purasu kuroi kaze"
+ },
+ "kyoto-sagano-satsujin-jiken": {
+  "title_kana": "チクリンワササヤク",
+  "title_romaji": "chikurin wa sasayaku"
+ },
+ "kyoufushou-hakase": {
+  "title_kana": "ドクターフォービア",
+  "title_romaji": "dokuta fobia"
+ },
+ "kyuuketsuki": {
+  "title_kana": "ヴァンパイアプリンセス",
+  "title_romaji": "vanpaia purinsesu"
+ },
+ "machigai-darake-no-chuusainin": {
+  "title_kana": "マチガイダラケノメディエーター",
+  "title_romaji": "machigaidarake no medeieta"
+ },
+ "manga-shouwashi": {
+  "title_kana": "マンガショウワシ",
+  "title_romaji": "manga shouwashi"
+ },
+ "meguru-88": {
+  "title_kana": "メグルエイティエイト",
+  "title_romaji": "meguru eiteieito"
+ },
+ "mienai-ringo": {
+  "title_kana": "ミエナイリンゴ",
+  "title_romaji": "mienairingo"
+ },
+ "mizuchi": {
+  "title_kana": "スイジャ",
+  "title_romaji": "suija"
+ },
+ "mu-no-kurofune": {
+  "title_kana": "ムノクロフネ",
+  "title_romaji": "mu no kurofune"
+ },
+ "muken-jigoku": {
+  "title_kana": "ムゲンジゴク",
+  "title_romaji": "mugen jigoku"
+ },
+ "muma": {
+  "title_kana": "ムマ",
+  "title_romaji": "muma"
+ },
+ "mumyou-sakanagare": {
+  "title_kana": "ムミョウサカナガレ",
+  "title_romaji": "mumyou sakanagare"
+ },
+ "nakanai-baby": {
+  "title_kana": "ナカナイベイビー",
+  "title_romaji": "nakanai beibi"
+ },
+ "nanawo-chiitoitsu-kouryuu": {
+  "title_kana": "ナナオチートイツレッドドラゴン",
+  "title_romaji": "nanao chitoitsu reddo doragon"
+ },
+ "nani-ni-mo-shiranai": {
+  "title_kana": "ナンニモシラナイ",
+  "title_romaji": "nannimo shiranai"
+ },
+ "nezumi": {
+  "title_kana": "フクワジュツシネズミ",
+  "title_romaji": "fukuwajutsushi nezumi"
+ },
+ "nigeru-kodomo": {
+  "title_kana": "ジドウフクシシイッカンダイツコ",
+  "title_romaji": "jidou fukushishi ikkanda itsuko"
+ },
+ "nobunaga-kouki": {
+  "title_kana": "シンチョウコウキ",
+  "title_romaji": "shinchoukouki"
+ },
+ "nurse-no-oshigoto": {
+  "title_kana": "ナースノオシゴト",
+  "title_romaji": "nasu no o shigoto"
+ },
+ "ollie": {
+  "title_kana": "オーリー",
+  "title_romaji": "o ri"
+ },
+ "omajinai-komitsuku-shiyuu": {
+  "title_kana": "ハートノナイショバナシ",
+  "title_romaji": "hato no naishobanashi"
+ },
+ "onna-no-kawa": {
+  "title_kana": "ミナノガワ",
+  "title_romaji": "mina no gawa"
+ },
+ "onnagarasu": {
+  "title_kana": "レディクロウ",
+  "title_romaji": "redei kurou"
+ },
+ "pride-1989": {
+  "title_kana": "プライド",
+  "title_romaji": "puraido"
+ },
+ "retasu-tengoku": {
+  "title_kana": "レタスパラダイス",
+  "title_romaji": "retasu paradaisu"
+ },
+ "rikon-hakusho": {
+  "title_kana": "リコンハクショ",
+  "title_romaji": "rikon hakusho"
+ },
+ "rokkunrooru-igai-wa-zenbu-uso": {
+  "title_kana": "ロックンロールイガイワゼンブウソ",
+  "title_romaji": "rokkunroru igai wa zenbu uso"
+ },
+ "romance-kiryuu": {
+  "title_kana": "ロマンスキリュウ",
+  "title_romaji": "romansu kiryuu"
+ },
+ "sasurai-no-haken-shain-oryuu": {
+  "title_kana": "サスライノハケンシャインオリュウ",
+  "title_romaji": "sasurai no haken shain oryuu"
+ },
+ "sensei-ga-suki": {
+  "title_kana": "センセイガスキ",
+  "title_romaji": "sensei ga suki"
+ },
+ "sento-peach-monogatari": {
+  "title_kana": "モモノユモノガタリ",
+  "title_romaji": "momo no yu monogatari"
+ },
+ "shiawase-san": {
+  "title_kana": "オヨネコブーニャン",
+  "title_romaji": "oyoneko bunyan"
+ },
+ "shin-bigin-za-bigin": {
+  "title_kana": "トコナツデサンバ",
+  "title_romaji": "tokonatsu de sanba"
+ },
+ "shinkokyuu-no-hitsuyou": {
+  "title_kana": "シンコキュウノヒツヨウ",
+  "title_romaji": "shinkokyuu no hitsuyou"
+ },
+ "shinyuu-jingi": {
+  "title_kana": "マブダチジンギ",
+  "title_romaji": "ma budachijingi"
+ },
+ "shouma-no-senritsu": {
+  "title_kana": "デーモニッシュメロディ",
+  "title_romaji": "demonisshu merodei"
+ },
+ "shouwa-ginrouden": {
+  "title_kana": "ショウワギンロウデン",
+  "title_romaji": "shouwaginrouden"
+ },
+ "sougen-no-ookami": {
+  "title_kana": "ソウゲンノオオカミ",
+  "title_romaji": "sougen no ookami"
+ },
+ "sugiura-shigeru-no-omoshiro-sekai": {
+  "title_kana": "スギウラシゲルノオモシロセカイ",
+  "title_romaji": "sugiura shigeru no omoshiro sekai"
+ },
+ "sukisuki-daisuki-mejiro": {
+  "title_kana": "スキスキダイスキ",
+  "title_romaji": "sukisukidaisuki"
+ },
+ "suu-sento-mary-no-koi": {
+  "title_kana": "スーセントマリーノコイ",
+  "title_romaji": "su sento mari no koi"
+ },
+ "taboo-yahagi": {
+  "title_kana": "タブー",
+  "title_romaji": "tabu"
+ },
+ "tamashii-no-tsurugi": {
+  "title_kana": "タマシイノツルギ",
+  "title_romaji": "tamashii no tsurugi"
+ },
+ "tanin-doushi": {
+  "title_kana": "タニンドウシ",
+  "title_romaji": "tanin doushi"
+ },
+ "taru-no-naka-enupii-teacher": {
+  "title_kana": "タルノナカエヌピーティーチャー",
+  "title_romaji": "taru no naka enupi teicha"
+ },
+ "tetsu-kiba": {
+  "title_kana": "メタルホース",
+  "title_romaji": "metaru hosu"
+ },
+ "tezuka-osamu-meisakushuu": {
+  "title_kana": "ミドリノネコ",
+  "title_romaji": "midori no neko"
+ },
+ "tezuka-osamu-rea-collection-toukoudou-sakuhinshuu": {
+  "title_kana": "テヅカオサムレアコレクショントウコウドウサクヒンシュウ",
+  "title_romaji": "tezuka osamu reakorekushon toukoudou sakuhinshuu"
+ },
+ "tsuki-no-shizuku": {
+  "title_kana": "ツキノシズク",
+  "title_romaji": "tsuki no shizuku"
+ },
+ "uchuu-no-hito": {
+  "title_kana": "ソラノヒト",
+  "title_romaji": "sora no hito"
+ },
+ "usotsuki": {
+  "title_kana": "ウソツキ",
+  "title_romaji": "usotsuki"
+ },
+ "wakabairo-no-juujiro": {
+  "title_kana": "ワカバイロノジュウジロ",
+  "title_romaji": "wakabairo no juujiro"
+ },
+ "yokohama-meikyuu": {
+  "title_kana": "ヨコハマラビリンス",
+  "title_romaji": "yokohama rabirinsu"
+ },
+ "youkai-gundan": {
+  "title_kana": "ヨウカイグンダン",
+  "title_romaji": "youkai gundan"
+ },
+ "youkai-tanmono": {
+  "title_kana": "ヨウカイタンモノ",
+  "title_romaji": "youkai tanmono"
+ },
+ "yubiwa": {
+  "title_kana": "ユビワ",
+  "title_romaji": "yubi wa"
+ },
+ "yukai-de-waraeru-hontou-no-hanashi-watashi-wa-koushite-damasareta": {
+  "title_kana": "ユカイデワラエルホントウノハナシワタクシワコウシテダマサレタ",
+  "title_romaji": "yukai de waraeru hontou no hanashi watakushi wa koushite damasareta"
+ },
+ "zange-kano-hattashiuk": {
+  "title_kana": "ザンゲ",
+  "title_romaji": "zange"
+ },
+ "zokuzoku-sutoppu-ryuubi-kun": {
+  "title_kana": "ゾクゾクストップリュウビクン",
+  "title_romaji": "zokuzoku sutoppuryuubikun"
+ },
+ "hoshi-yo-kirameke": {
+  "title_kana": "ホシクズ",
+  "title_romaji": "hoshikuzu"
+ },
+ "abunai-koto-hodo-kane-ni-naru": {
+  "title_kana": "ヤバイコトホドカネニナル",
+  "title_romaji": "yabai koto hodo kane ni naru"
+ },
+ "afuganisu-tan-de-okotta-koto": {
+  "title_kana": "ヨゴレタダンガンアフガニスタンデオコッタコト",
+  "title_romaji": "yogoreta dangan afuganisutan de okotta koto"
+ },
+ "ai-no-shushi": {
+  "title_kana": "アイノタネ",
+  "title_romaji": "ai no tane"
+ },
+ "aishikihaanata": {
+  "title_kana": "イトシキワアナタ",
+  "title_romaji": "itoshikiwaanata"
+ },
+ "aka-no-higeki": {
+  "title_kana": "ロドンノヒゲキ",
+  "title_romaji": "rodon no higeki"
+ },
+ "akuryuu-no-niwa": {
+  "title_kana": "アクリョウノニワ",
+  "title_romaji": "akuryou no niwa"
+ },
+ "anata-dake-kyou-wa": {
+  "title_kana": "アナタダケコンニチワ",
+  "title_romaji": "anatadakekonnichiwa"
+ },
+ "aoi-i-shiroi-hana-yutakana-kajitsu": {
+  "title_kana": "アオイキシロイキユタカナカジツ",
+  "title_romaji": "aoi ki shiroi ki yutaka na kajitsu"
+ },
+ "atama-ga-bikkuban": {
+  "title_kana": "アタマガビッグバン",
+  "title_romaji": "a tama ga bigguban"
+ },
+ "banana-bread-no-pudding": {
+  "title_kana": "バナナブレッドノプディング",
+  "title_romaji": "bananabureddo no pudeingu"
+ },
+ "beauty-otoko": {
+  "title_kana": "ビューティマン",
+  "title_romaji": "byutei man"
+ },
+ "beni-no-kosei": {
+  "title_kana": "クレナイノコセイ",
+  "title_romaji": "kurenai no ko sei"
+ },
+ "bokura-no-nanokakan-sensou": {
+  "title_kana": "ボクラノナノカカンセンソウ",
+  "title_romaji": "bokuranonanokakansensou"
+ },
+ "bungaku-shoujo-to-oishii-hanashi": {
+  "title_kana": "ブンガクショウジョトオイシイレシピ",
+  "title_romaji": "bungaku shoujo to oishii reshipi"
+ },
+ "chibiki-no-ishi": {
+  "title_kana": "チビキノイワ",
+  "title_romaji": "chibiki no iwa"
+ },
+ "chou-puroresu-fun-retsuden": {
+  "title_kana": "サイキョウスーパープロレスファンレツデン",
+  "title_romaji": "saikyou supa puroresu fan retsuden"
+ },
+ "daraku-nisshi": {
+  "title_kana": "ダラクニッシ",
+  "title_romaji": "daraku nisshi"
+ },
+ "denpa-no-otoko-yo": {
+  "title_kana": "デンパノヒトヨ",
+  "title_romaji": "denpa no hito yo"
+ },
+ "diva": {
+  "title_kana": "ディーヴァ",
+  "title_romaji": "deiva"
+ },
+ "don-giovanni": {
+  "title_kana": "ドンジョヴァンニ",
+  "title_romaji": "don jovanni"
+ },
+ "doraemon-no-kokugo-omoshiro-kouryaku-surasura-sakubun-ga-kakeru": {
+  "title_kana": "ドラエモンノコクゴオモシロコウリャクスラスラサクブンガカケル",
+  "title_romaji": "doraemon no kokugo omoshiro kouryaku surasura sakubun ga kakeru"
+ },
+ "doraemon-no-taiiku-omoshiro-kouryaku-suiei-ga-tanoshiku-dekiru": {
+  "title_kana": "ドラエモンノタイイクオモシロコウリャクスイエイガタノシクデキル",
+  "title_romaji": "doraemon no taiiku omoshiro kouryaku suiei ga tanoshiku dekiru"
+ },
+ "eejanai-ka": {
+  "title_kana": "エエジャナイカ",
+  "title_romaji": "ee janai ka"
+ },
+ "famicom-zeminaaru": {
+  "title_kana": "ワレラホビーズファミコンゼミナール",
+  "title_romaji": "warera hobizu famikon zeminaru"
+ },
+ "ff": {
+  "title_kana": "フォルテッシモ",
+  "title_romaji": "forutesshimo"
+ },
+ "fuse-shoujo-to-kemono-no-rekka-tan": {
+  "title_kana": "フセショウジョトケモノノレッカタン",
+  "title_romaji": "fuse shoujo to kemono no rekkatan"
+ },
+ "gakuen-magic": {
+  "title_kana": "ハイスクールマジック",
+  "title_romaji": "haisukuru majikku"
+ },
+ "genpatsu-rettou": {
+  "title_kana": "マンガゲンパツレットウ",
+  "title_romaji": "manga genpatsu rettou"
+ },
+ "ginyoku": {
+  "title_kana": "ツバサ",
+  "title_romaji": "tsubasa"
+ },
+ "green-blood-shibata": {
+  "title_kana": "グリーンブラッド",
+  "title_romaji": "gurin buraddo"
+ },
+ "gurasanshishou-no-hyakumankai-kaiten": {
+  "title_kana": "グラサンシショウノヒャクマンカイテンニッキ",
+  "title_romaji": "gurasan shishou no hyakumankaiten nikki"
+ },
+ "gyuwanburaa-jiko-chuushinha": {
+  "title_kana": "ギュワンブラアジコチュウシンハ",
+  "title_romaji": "gyuwanburaa jiko chuushinha"
+ },
+ "hakake-no-uta": {
+  "title_kana": "ハカケノコイ",
+  "title_romaji": "hakake no koi"
+ },
+ "hana-no-yakata": {
+  "title_kana": "ハナノヤカタ",
+  "title_romaji": "hana no yakata"
+ },
+ "hanjuku-uiinasu": {
+  "title_kana": "ハンジュクヴィーナス",
+  "title_romaji": "hanjuku vinasu"
+ },
+ "hinkon-makyou-den-hiyapaka": {
+  "title_kana": "ヒンコンマキョウデンヒヤパカ",
+  "title_romaji": "hinkon makyouden hiyapaka"
+ },
+ "hitomenchou": {
+  "title_kana": "ジンメンチョウ",
+  "title_romaji": "jinmenchou"
+ },
+ "honnori-vanilla": {
+  "title_kana": "ホンノリヴァニラ",
+  "title_romaji": "honnori vanira"
+ },
+ "hyakuiro-dougubako": {
+  "title_kana": "モモイロドウグバコ",
+  "title_romaji": "momoiro dougubako"
+ },
+ "ichimai-no-yume": {
+  "title_kana": "イチヨウノユメ",
+  "title_romaji": "ichiyou no yume"
+ },
+ "ittou-ryoudan": {
+  "title_kana": "キメンセキイットウリョウダン",
+  "title_romaji": "kimenseki ittou ryoudan"
+ },
+ "jiyunan-no-shoujotachi-zoku": {
+  "title_kana": "ゾクジュナンノショウジョタチ",
+  "title_romaji": "zoku junan no shoujotachi"
+ },
+ "kagami-no-naka-no-isho": {
+  "title_kana": "ヒソムコエカガミノナカノイショ",
+  "title_romaji": "hisomu koe kagami no naka no isho"
+ },
+ "kagamino-nakano-yuugekitai": {
+  "title_kana": "カガミノナカノゲリラ",
+  "title_romaji": "kagami no naka no gerira"
+ },
+ "kaikeisaketen": {
+  "title_kana": "カイケイシュテン",
+  "title_romaji": "kaikei shuten"
+ },
+ "kamaruchou-no-hanamusubi": {
+  "title_kana": "ハナマルチョウノハナムスビ",
+  "title_romaji": "hanamaruchou no hanamusubi"
+ },
+ "kanata-seven-change": {
+  "title_kana": "シンセイキアイドルデンセツカナタセブンチェンジ",
+  "title_romaji": "shinseiki aidoru densetsu kanata sebun chienji"
+ },
+ "kantou-todonpa-otoko": {
+  "title_kana": "カントウドドンパオトコ",
+  "title_romaji": "kantou dodonpa otoko"
+ },
+ "kare-wa-hanazono-de-yume-o-miru": {
+  "title_kana": "コドモノタイオンカレワハナゾノデユメオミル",
+  "title_romaji": "kodomo no taion kare wa hanazono de yume o miru"
+ },
+ "kasekitou": {
+  "title_kana": "カセキトウ",
+  "title_romaji": "kasekitou"
+ },
+ "kimagure-shijuushi": {
+  "title_kana": "キマグレヨンジュウシ",
+  "title_romaji": "kimagure yon juushi"
+ },
+ "kimochi-mangetsu": {
+  "title_kana": "キモチフルムーン",
+  "title_romaji": "kimochifurumun"
+ },
+ "kishi-gundam-maryuu-zero-no-kishiden": {
+  "title_kana": "ナイトガンダムマリュウゼロノキシデン",
+  "title_romaji": "naito gandamu maryuu zero no kishiden"
+ },
+ "koibito-o-tsukutsu-100-no-houhou": {
+  "title_kana": "コイビトオツクルヒャクノホウホウ",
+  "title_romaji": "koibito o tsukuru hyaku no houhou"
+ },
+ "kojira": {
+  "title_kana": "ゴジラ",
+  "title_romaji": "gojira"
+ },
+ "kouriyuu-densetsu-vuirugasuto": {
+  "title_kana": "コウリュウデンセツヴィルガスト",
+  "title_romaji": "kouryuu densetsu virugasuto"
+ },
+ "kurayami-de-hatsuratsu": {
+  "title_kana": "クラヤミデゲンキハツラツ",
+  "title_romaji": "kurayami de genki hatsuratsu"
+ },
+ "kurenai-no-chousensha": {
+  "title_kana": "クレナイノチャレンジャー",
+  "title_romaji": "kurenainocharenja"
+ },
+ "kurokoshou-wa-tenshi-no-yume": {
+  "title_kana": "ブラックペパーワテンシノユメ",
+  "title_romaji": "burakku pepa wa tenshi no yume"
+ },
+ "kyojin-no-samurai-honoo": {
+  "title_kana": "ジャイアンツノサムライホノオ",
+  "title_romaji": "jaiantsu no samurai honoo"
+ },
+ "ladies-komiku-nanka-iranai": {
+  "title_kana": "レディースコミックナンカイラナイ",
+  "title_romaji": "redeisu komikku nanka iranai"
+ },
+ "lost-stars": {
+  "title_kana": "スターウォーズロストスターズ",
+  "title_romaji": "suta uozu rosuto sutazu"
+ },
+ "lover-s-kiss": {
+  "title_kana": "ラヴァーズキス",
+  "title_romaji": "ravazukisu"
+ },
+ "mayonaka-no-shinryoushitsu": {
+  "title_kana": "マヨナカノシンサツシツ",
+  "title_romaji": "mayonaka no shinsatsushitsu"
+ },
+ "momoiro-anito": {
+  "title_kana": "モモイロアニイモウト",
+  "title_romaji": "momoiro aniimouto"
+ },
+ "nakasorachi-boueigun": {
+  "title_kana": "ナカソラチボウエイグン",
+  "title_romaji": "nakasorachi boueigun"
+ },
+ "nansou-satomi-hakkenden": {
+  "title_kana": "マンガナンソウサトミハッケンデン",
+  "title_romaji": "manga nansou satomi hakkenden"
+ },
+ "niji-no-hotori-de": {
+  "title_kana": "ニジノトリデ",
+  "title_romaji": "niji no toride"
+ },
+ "nippon-no-rekishi": {
+  "title_kana": "マンガニホンノレキシ",
+  "title_romaji": "manga nihon no rekishi"
+ },
+ "obake-no-muura-chan": {
+  "title_kana": "フーシギクンオバケノムーラチャン",
+  "title_romaji": "fushigikun obake no murachan"
+ },
+ "okubyou-na-dia": {
+  "title_kana": "オクビョウナディアヒャクタケセンセイノゼイタクナナヤミ",
+  "title_romaji": "okubyounadeiahyakutakesenseinozeitakunanayami"
+ },
+ "omae-o-aisuru-koto-wa-nai-to-iwareta-node-sou-na-no-watakushi-mo-yo-to-iikaeshite-okimashita": {
+  "title_kana": "オマエオアイスルコトワナイトイワレタノデソウナノワタシモヨトイイカエシテオキマシタコオリノキコウシサマトツムグデキアイケッコンセイカツ",
+  "title_romaji": "omaeoaisurukotowanaitoiwaretanodesounanowatashimoyotoiikaeshiteokimashitakoorinokikoushisamatotsumugudekiaikekkonseikatsu"
+ },
+ "oomon-paradise": {
+  "title_kana": "セツゲッカオオモンパラダイス",
+  "title_romaji": "setsugekka oomon paradaisu"
+ },
+ "oosawa-reika-te-gozaimasu": {
+  "title_kana": "オオサワレイカデゴザイマス",
+  "title_romaji": "oosawa reikadegozaimasu"
+ },
+ "otome-wa-onee-sama-ni-koishiteru": {
+  "title_kana": "オトメワボクニコイシテル",
+  "title_romaji": "otome wa boku ni koishiteru"
+ },
+ "otona-no-1-peeshi-shinrigaku": {
+  "title_kana": "オトナノイチページシンリガク",
+  "title_romaji": "otona no ichipeji shinrigaku"
+ },
+ "ougon-no-mayu-gin-no-ito": {
+  "title_kana": "キンノマユギンノイト",
+  "title_romaji": "kin no mayu gin no ito"
+ },
+ "ougon-no-saryuure": {
+  "title_kana": "キンノサリューレ",
+  "title_romaji": "kin no saryure"
+ },
+ "ougon-no-zakuro": {
+  "title_kana": "キンノザクロ",
+  "title_romaji": "kin no zakuro"
+ },
+ "paakeki-no-chichi": {
+  "title_kana": "パーペキノチチ",
+  "title_romaji": "papeki no chichi"
+ },
+ "pachisuro-naniwa-ryouzanhaku": {
+  "title_kana": "パチプロナニワリョウザンパク",
+  "title_romaji": "pachipuro naniwa ryouzanpaku"
+ },
+ "peppermint-graffiti": {
+  "title_kana": "ペパーミントグラフィティ",
+  "title_romaji": "pepamintogurafitei"
+ },
+ "rakuen-no-kamimusume": {
+  "title_kana": "ラクエンノクロリス",
+  "title_romaji": "rakuen no kurorisu"
+ },
+ "risutora-daimon": {
+  "title_kana": "リストラエンブレム",
+  "title_romaji": "risutoraenburemu"
+ },
+ "riuaiasan": {
+  "title_kana": "リヴァイアサン",
+  "title_romaji": "rivaiasan"
+ },
+ "ryuu-no-senshi": {
+  "title_kana": "ブレスオブファイアーリュウノセンシ",
+  "title_romaji": "buresu obu faia ryuu no senshi"
+ },
+ "saiaku-no-josei": {
+  "title_kana": "サイアクノヒト",
+  "title_romaji": "saiaku no hito"
+ },
+ "saiji-no-otometachi-plus": {
+  "title_kana": "マツリゴトノオトメタチプラス",
+  "title_romaji": "matsurigoto no otometachi purasu"
+ },
+ "samurai-chichi": {
+  "title_kana": "サムライパパ",
+  "title_romaji": "samurai papa"
+ },
+ "seire-sama-no-nangina-nichijou": {
+  "title_kana": "セイレイサマノナンギナニチジョウ",
+  "title_romaji": "seireisama no nangina nichijou"
+ },
+ "shi-no-white-magic-shin": {
+  "title_kana": "シンシノホワイトマジック",
+  "title_romaji": "shin shi no howaito majikku"
+ },
+ "shikai-no-teiou": {
+  "title_kana": "シデムノテイオウ",
+  "title_romaji": "shi demu no teiou"
+ },
+ "shin-ninkyouden": {
+  "title_kana": "シンジュウキョウデン",
+  "title_romaji": "shin juukyouden"
+ },
+ "shin-shounen-sanpakugan": {
+  "title_kana": "シンショウネンサンパクガン",
+  "title_romaji": "shin shounen sanpakugan"
+ },
+ "shinken-de-watashi-ni-koishinasai": {
+  "title_kana": "マジデワタシニコイシナサイ",
+  "title_romaji": "maji de watashi ni koishinasai"
+ },
+ "shoujo-no-mousou-wa-itsu-hiraku": {
+  "title_kana": "ショウジョノユメワイツヒラク",
+  "title_romaji": "shoujo no yume wa itsuhiraku"
+ },
+ "shoutai-fumei-no-bikkubomu": {
+  "title_kana": "ショウタイフメイノビッグボム",
+  "title_romaji": "shoutai fumei no biggu bomu"
+ },
+ "souko-isshinjou-no-tsugou": {
+  "title_kana": "サトコイッシンジョウノツゴウ",
+  "title_romaji": "satoko isshinjou no tsugou"
+ },
+ "spiral-over": {
+  "title_kana": "スパイラルオーヴァ",
+  "title_romaji": "supairaru ova"
+ },
+ "stay-lovely-shounen": {
+  "title_kana": "ステイラブリーショウネン",
+  "title_romaji": "sutei raburi shounen"
+ },
+ "stay-next-natsuyasumi-kappa-to": {
+  "title_kana": "ステイネクストナツヤスミカッパト",
+  "title_romaji": "sutei nekusuto natsuyasumi kappa to"
+ },
+ "suruga-jou-gozanjiai": {
+  "title_kana": "スルガジョウゴゼンジアイ",
+  "title_romaji": "surugajou gozen jiai"
+ },
+ "taiyou-no-hari": {
+  "title_kana": "ティダノガラス",
+  "title_romaji": "teida no garasu"
+ },
+ "tamossan-no-jikan": {
+  "title_kana": "タモッサンノページ",
+  "title_romaji": "tamossan no peji"
+ },
+ "tatamidori-kasajirou": {
+  "title_kana": "タタミドリカサジロウ",
+  "title_romaji": "tatamidori kasajirou"
+ },
+ "taxi-driver": {
+  "title_kana": "タクシードライバー",
+  "title_romaji": "takushidoraiba"
+ },
+ "tenkanin-soul": {
+  "title_kana": "テンカビトソウル",
+  "title_romaji": "tenkabito souru"
+ },
+ "tenshi-no-shinzou": {
+  "title_kana": "テンシノハート",
+  "title_romaji": "tenshi no hato"
+ },
+ "the-uumu-eyes": {
+  "title_kana": "ザウームズアイズ",
+  "title_romaji": "zaumuzuaizu"
+ },
+ "tondemo-kishi": {
+  "title_kana": "トンデモナイト",
+  "title_romaji": "tondemo naito"
+ },
+ "toorima": {
+  "title_kana": "トオリマ",
+  "title_romaji": "toorima"
+ },
+ "tsukimi-san": {
+  "title_kana": "スーパーシュフツキミサン",
+  "title_romaji": "supa shufu tsukimisan"
+ },
+ "tsurugi-no-mai-iwaaki": {
+  "title_kana": "ユキノトウゲツルギノマイ",
+  "title_romaji": "yuki no touge tsurugi no mai"
+ },
+ "uaruna-collection": {
+  "title_kana": "ヴァルナコレクション",
+  "title_romaji": "varuna korekushon"
+ },
+ "uchuu-no-stellvia": {
+  "title_kana": "ウチュウノステルヴィア",
+  "title_romaji": "uchuu no suteruvia"
+ },
+ "uchuu-orionpikku": {
+  "title_kana": "スペースオリオンピック",
+  "title_romaji": "supesu orionpikku"
+ },
+ "umibe-no-jokei": {
+  "title_kana": "リサンイッカウミベノジョケイ",
+  "title_romaji": "ri san ikka umibe no jokei"
+ },
+ "vagabond-fish": {
+  "title_kana": "ヴァガボンドフィッシュ",
+  "title_romaji": "vagabondo fisshu"
+ },
+ "vanilla": {
+  "title_kana": "ヴァニラ",
+  "title_romaji": "vanira"
+ },
+ "venus-project": {
+  "title_kana": "ヴィーナスプロジェクト",
+  "title_romaji": "vinasu purojiekuto"
+ },
+ "vunpaia-gensou-tan": {
+  "title_kana": "ヴァンパイアゲンソウタン",
+  "title_romaji": "vanpaia gensoutan"
+ },
+ "wagahai-wa-otoko-no-musume-de-aru": {
+  "title_kana": "ワガワイワオトコノコデアル",
+  "title_romaji": "wagawai wa otokonoko de aru"
+ },
+ "yamabuki-no-hyou": {
+  "title_kana": "ヤマブキノシルシ",
+  "title_romaji": "yamabuki no shirushi"
+ },
+ "yamahara-banban": {
+  "title_kana": "ヤンバルバンバン",
+  "title_romaji": "yanbaru banban"
+ },
+ "yami-o-tsugu-mino": {
+  "title_kana": "ヤミオツグモノ",
+  "title_romaji": "yami o tsugu mono"
+ },
+ "yoake-no-uanpaia": {
+  "title_kana": "ヨアケノヴァンパイア",
+  "title_romaji": "yoake no vanpaia"
+ },
+ "youkai-monogatari": {
+  "title_kana": "オチャズケノリノヨウカイモノガタリ",
+  "title_romaji": "ochazuke nori no youkai monogatari"
+ },
+ "yuujou-baibureeshon": {
+  "title_kana": "ユウジョウバイブレーション",
+  "title_romaji": "yuujou baibureshon"
+ },
+ "zoku-hakugin-no-marou": {
+  "title_kana": "ゾクハクギンノマロウ",
+  "title_romaji": "zoku hakugin no ma rou"
+ },
+ "zoku-manga-mitai-na-koi-shitai": {
+  "title_kana": "ゾクマンガミタイナコイシタイッ",
+  "title_romaji": "zoku manga mitaina koishita i"
+ },
+ "zoku-shounen-sanpakugan": {
+  "title_kana": "ゾクショウネンサンパクガン",
+  "title_romaji": "zoku shounen sanpakugan"
+ },
+ "zoku-suzuhime-sama": {
+  "title_kana": "ゾクスズヒメサマ",
+  "title_romaji": "zoku suzuhimesama"
+ },
+ "street-tenshi": {
+  "title_kana": "ストリートエンジェル",
+  "title_romaji": "sutorito enjieru"
+ },
+ "1-2-love": {
+  "title_kana": "ニブンノイチラブ",
+  "title_romaji": "nibunnoichi rabu"
+ },
+ "1702-chuushingura": {
+  "title_kana": "イチナナゼロニチュウシングラ",
+  "title_romaji": "ichinanazeroni chuushingura"
+ },
+ "abunazaka-hotel": {
+  "title_kana": "アブナザカホテル",
+  "title_romaji": "abunazaka hoteru"
+ },
+ "ai-meikyuu-uroko-meikyuu": {
+  "title_kana": "アイメイキュウリンメイキュウ",
+  "title_romaji": "ai meikyuu rin meikyuu"
+ },
+ "aidorumasutaa-shainiikaraazu-jimuteki-koukuu-kiroku": {
+  "title_kana": "アイドルマスターシャイニーカラーズジムテキシャイノグラフィ",
+  "title_romaji": "aidoru masuta shaini karazu jimuteki shainogurafi"
+ },
+ "akatoki-no-yami": {
+  "title_kana": "アカトキノヤミ",
+  "title_romaji": "akatoki no yami"
+ },
+ "akatsuka-fujio-ura-1000-peeji": {
+  "title_kana": "アカツカフジオウラセンページ",
+  "title_romaji": "akatsuka fujio ura senpeji"
+ },
+ "akihabara-deep": {
+  "title_kana": "アキハバラアットディープ",
+  "title_romaji": "akihabara atto deipu"
+ },
+ "akuma-no-mama": {
+  "title_kana": "アクマノママ",
+  "title_romaji": "akuma no mama"
+ },
+ "anata-no-danna-uwaki-shitemasu-yo": {
+  "title_kana": "アナタノダンナウワキシテマスヨ",
+  "title_romaji": "anata no danna uwaki shitemasuyo"
+ },
+ "ane-ni-naritai-gishi-vs-yuri-ni-naritai-imouto": {
+  "title_kana": "アネニナリタイアネバーサスユリニナリタイイモウト",
+  "title_romaji": "ane ni naritai ane basasu yuri ni naritai imouto"
+ },
+ "angel-engine": {
+  "title_kana": "エンジェルエンジン",
+  "title_romaji": "enjieru enjin"
+ },
+ "angou-gakuen-no-iroha": {
+  "title_kana": "アンゴウガクエンノイロハ",
+  "title_romaji": "angou gakuen no iroha"
+ },
+ "ankoku-kishi-no-ore-desuga-saikyou-no-sei-kishi-o-mezashimasu": {
+  "title_kana": "アンコクキシノオレデスガサイキョウノパラディンオメザシマス",
+  "title_romaji": "ankoku kishi no oredesuga saikyou no paradein o mezashimasu"
+ },
+ "arerugen-aaru": {
+  "title_kana": "アレルゲンリターンズ",
+  "title_romaji": "are rugen ritanzu"
+ },
+ "arerugen-efu": {
+  "title_kana": "アレルゲンファイナル",
+  "title_romaji": "arerugen fainaru"
+ },
+ "arerugen-esu": {
+  "title_kana": "アレルゲンスーパー",
+  "title_romaji": "arerugen supa"
+ },
+ "arknights-operators": {
+  "title_kana": "アークナイツオペレーターズ",
+  "title_romaji": "akunaitsu operetazu"
+ },
+ "arthur-garage": {
+  "title_kana": "アーサーガレージ",
+  "title_romaji": "asa gareji"
+ },
+ "ayashimon": {
+  "title_kana": "アヤシモン",
+  "title_romaji": "ayashimon"
+ },
+ "azufareo-no-sobayounin": {
+  "title_kana": "アズファレオノソバヨウニン",
+  "title_romaji": "azufareo no sobayounin"
+ },
+ "bad-da-ne-yoshio-kun": {
+  "title_kana": "バッドダネヨシオクン",
+  "title_romaji": "baddo dane yoshiokun"
+ },
+ "baka-to-test-to-shoukanjuu-spinout": {
+  "title_kana": "バカトテストトショウカンジュウスピンアウト",
+  "title_romaji": "baka to tesuto to shoukanjuu supinauto"
+ },
+ "belles-ruelles": {
+  "title_kana": "ベルリュエル",
+  "title_romaji": "beru ryueru"
+ },
+ "beyblade-soul-taku-ando-show": {
+  "title_kana": "ベイブレードソウルタクアンドショウ",
+  "title_romaji": "beiburedo souru taku ando shou"
+ },
+ "biibii-senshi-sangokuden-eiyuu-gekitotsuhen": {
+  "title_kana": "ビービーセンシサンゴクデンエイユウゲキトツヘンマル",
+  "title_romaji": "bibisenshisangokudeneiyuugekitotsuhen maru"
+ },
+ "black-clover-esudii-asuta-kun-mahoutei-e-no-michi": {
+  "title_kana": "ブラッククローバーエスディーアスタクンマホウテイエノミチ",
+  "title_romaji": "burakku kuroba esudei asuta kun mahoutei eno michi"
+ },
+ "blue-dragon-ral-omega-grado": {
+  "title_kana": "ラルグラド",
+  "title_romaji": "raru gurado"
+ },
+ "boku-no-hero-academia-chiimuappu-mission": {
+  "title_kana": "ボクノヒーローアカデミアチームアップミッション",
+  "title_romaji": "boku no hiro akademia chimu appu misshon"
+ },
+ "bokura-no-ketsumei": {
+  "title_kana": "ボクラノケツメイ",
+  "title_romaji": "bokura no ketsumei"
+ },
+ "bungaku-shoujo-to-shinitagari-no-douke": {
+  "title_kana": "ブンガクショウジョトシニタガリノピエロ",
+  "title_romaji": "bungaku shoujo to shinitagari no piero"
+ },
+ "cafe-stella-to-shinigami-no-chou": {
+  "title_kana": "カフェステラトシニガミノチョウ",
+  "title_romaji": "kafe sutera to shinigami no chou"
+ },
+ "card-warrior-kamen-riders": {
+  "title_kana": "カードウォリアーカメンライダーズ",
+  "title_romaji": "kado uoria kamen raidazu"
+ },
+ "chaos-no-shiro": {
+  "title_kana": "カオスノシロ",
+  "title_romaji": "kaosu no shiro"
+ },
+ "cheese": {
+  "title_kana": "チーズ",
+  "title_romaji": "chizu"
+ },
+ "chikita-gugu": {
+  "title_kana": "チキタグーグー",
+  "title_romaji": "chikitagugu"
+ },
+ "chikyuu-no-ko": {
+  "title_kana": "チキュウノコ",
+  "title_romaji": "chikyuu no ko"
+ },
+ "chin-piece": {
+  "title_kana": "チンピース",
+  "title_romaji": "chin pisu"
+ },
+ "chokoreito": {
+  "title_kana": "チョコレイト",
+  "title_romaji": "chokoreito"
+ },
+ "clear-itsuka-tatta-ano-oka-de": {
+  "title_kana": "クリアイツカタッタアノオカデ",
+  "title_romaji": "kuria itsuka tatta ano oka de"
+ },
+ "d-no-gorugota": {
+  "title_kana": "ディーノゴルゴタ",
+  "title_romaji": "dei no gorugota"
+ },
+ "dai-tokyo-oniyome-den": {
+  "title_kana": "ダイトウキョウオニヨメデン",
+  "title_romaji": "daitoukyou oniyomeden"
+ },
+ "daichouhen-duel-masters": {
+  "title_kana": "ダイチョウヘンデュエルマスターズ",
+  "title_romaji": "daichouhen deyueru masutazu"
+ },
+ "dangerous-share": {
+  "title_kana": "デンジャラスシェア",
+  "title_romaji": "denjarasu shiea"
+ },
+ "digimon-dreamers": {
+  "title_kana": "デジモンドリーマーズ",
+  "title_romaji": "dejimon dorimazu"
+ },
+ "diiteii-danshi-nyotaika-kaihatsu-seikatsu": {
+  "title_kana": "ディーティーダンシニョタイカカイハツセイカツ",
+  "title_romaji": "deitei danshi nyotaika kaihatsu seikatsu"
+ },
+ "dobe-to-nora": {
+  "title_kana": "ドベトノラ",
+  "title_romaji": "dobe to nora"
+ },
+ "doraemon-nobita-no-uchuu-eiyuuki": {
+  "title_kana": "ドラエモンノビタノウチュウエイユウキ",
+  "title_romaji": "doraemon nobita no uchuu eiyuuki"
+ },
+ "doron-dororon": {
+  "title_kana": "ドロンドロロン",
+  "title_romaji": "doron dororon"
+ },
+ "doroneko-9": {
+  "title_kana": "ドロネコニャイン",
+  "title_romaji": "doroneko nyain"
+ },
+ "dr-no-fureru-yubisaki": {
+  "title_kana": "ドクターノフレルユビサキ",
+  "title_romaji": "dokuta no fureru yubisaki"
+ },
+ "dr-wa-ijiwaru-na-kisu-de": {
+  "title_kana": "ドクターワイジワルナキスデ",
+  "title_romaji": "dokuta wa ijiwaruna kisu de"
+ },
+ "dragon-ball-super": {
+  "title_kana": "ドラゴンボールスーパー",
+  "title_romaji": "doragon boru supa"
+ },
+ "dragon-quest-dai-no-dai-bouken-cross-blade": {
+  "title_kana": "ドラゴンクエストダイノダイボウケンクロスブレイド",
+  "title_romaji": "doragon kuesuto dai no daibouken kurosu bureido"
+ },
+ "dragon-quest-treasures-another-adventure-fadora-no-takarajima": {
+  "title_kana": "ドラゴンクエストトレジャーズアナザーアドベンチャーファドラノタカラジマ",
+  "title_romaji": "doragon kuesuto torejazu anaza adobencha fadora no takarajima"
+ },
+ "dream-club-dear-girls": {
+  "title_kana": "ドリームクラブディアガールズ",
+  "title_romaji": "dorimu kurabu deia garuzu"
+ },
+ "duel-masters-fe": {
+  "title_kana": "デュエルマスターズファイティングエッジ",
+  "title_romaji": "deyueru masutazu faiteingu ejji"
+ },
+ "dungeon-busters": {
+  "title_kana": "ダンジョンバスターズ",
+  "title_romaji": "danjon basutazu"
+ },
+ "esudii-gundam-sangokuden-brave-battle-uooriaazu": {
+  "title_kana": "エスディーガンダムサンゴクデンブレイブバトルウォーリアーズ",
+  "title_romaji": "esudeigandamusangokuden bureibubatoruuoriazu"
+ },
+ "fancy-gai-kyatoran": {
+  "title_kana": "ファンシーガイキャトラン",
+  "title_romaji": "fanshi gai kyatoran"
+ },
+ "full-moon-ni-sasayaite": {
+  "title_kana": "フルムーンニササヤイテ",
+  "title_romaji": "furumun ni sasayaite"
+ },
+ "futari-nara-dokoedemo": {
+  "title_kana": "フタリナラドコエデモ",
+  "title_romaji": "futari nara dokoedemo"
+ },
+ "gense-no-shimei": {
+  "title_kana": "ウツシヨノシメイ",
+  "title_romaji": "utsushiyo no shimei"
+ },
+ "getup-getlive": {
+  "title_kana": "ゲラゲラ",
+  "title_romaji": "gera gera"
+ },
+ "gifuu-doudou-kaze-no-gunshi-kuroda-kanbei": {
+  "title_kana": "ギフウドウドウカゼノグンシクロダカンベエ",
+  "title_romaji": "gifuu doudou kaze no gunshi kuroda kanbee"
+ },
+ "ginka-to-ryuuna": {
+  "title_kana": "ギンカトリューナ",
+  "title_romaji": "ginka to ryuna"
+ },
+ "god-eater": {
+  "title_kana": "ゴッドイーター",
+  "title_romaji": "goddo ita"
+ },
+ "goze-hotaru": {
+  "title_kana": "ゴゼホタル",
+  "title_romaji": "gozehotaru"
+ },
+ "hammer-session-in-high-school": {
+  "title_kana": "ハンマーセッションインハイスクール",
+  "title_romaji": "hanma sesshon in hai sukuru"
+ },
+ "heart-cocktail-sweet": {
+  "title_kana": "ハートカクテルスイート",
+  "title_romaji": "hato kakuteru suito"
+ },
+ "hentai-kamen": {
+  "title_kana": "キュウキョクヘンタイカメン",
+  "title_romaji": "kyuukyokuhentaikamen"
+ },
+ "hi-keisatsu-24-yoji-plus": {
+  "title_kana": "マルヒケイサツニジュウヨジプラス",
+  "title_romaji": "maruhi keisatsu nijuuyoji purasu"
+ },
+ "hitchuu-suiipaazu": {
+  "title_kana": "ヒッチュウスイーパーズ",
+  "title_romaji": "hicchuu suipazu"
+ },
+ "hitokowa": {
+  "title_kana": "ヒトコワ",
+  "title_romaji": "hitokowa"
+ },
+ "hitozuma-no-kuchibiru-wa-kan-chuuhai-no-aji-ga-shite": {
+  "title_kana": "ヒトズマノクチビルワカンチューハイノアジガシテ",
+  "title_romaji": "hitozuma no kuchibiru wa kanchuhai no aji ga shite"
+ },
+ "honoo-meikyuu-kagi-meikyuu": {
+  "title_kana": "エンメイキュウカギメイキュウ",
+  "title_romaji": "en meikyuu kagi meikyuu"
+ },
+ "houou-gakuen-misora-gumi": {
+  "title_kana": "ホウオウガクエンミソラグミ",
+  "title_romaji": "houou gakuen misoragumi"
+ },
+ "hourou-no-kaseifu-san": {
+  "title_kana": "サスライノカセイフサン",
+  "title_romaji": "sasurai no kaseifusan"
+ },
+ "ichigooki-soujuuchuu": {
+  "title_kana": "イチゴーキソウジュウチュウ",
+  "title_romaji": "ichigoki soujuuchuu"
+ },
+ "ichinoseke-no-taizai": {
+  "title_kana": "イチノセケノタイザイ",
+  "title_romaji": "ichinose ke no taizai"
+ },
+ "iku-natsu": {
+  "title_kana": "イクナツ",
+  "title_romaji": "ikunatsu"
+ },
+ "in-the-hero": {
+  "title_kana": "インザヒーロー",
+  "title_romaji": "in za hiro"
+ },
+ "inazuma-eleven-special": {
+  "title_kana": "イナズマイレブンスペシャル",
+  "title_romaji": "inazumairebun supesharu"
+ },
+ "indulgence-hotel": {
+  "title_kana": "タンデキホテル",
+  "title_romaji": "tandeki hoteru"
+ },
+ "inokashira-koukou-beasts": {
+  "title_kana": "イノガシラコウコウビースト",
+  "title_romaji": "inogashira koukou bisuto"
+ },
+ "inui-kun-wa-inukai-san-no-tazuna-o-nigiritai": {
+  "title_kana": "イヌイクンワイヌカイサンノリードオニギリタイ",
+  "title_romaji": "inuikun wa inukaisan no rido o nigiritai"
+ },
+ "isekai-cheat-magician": {
+  "title_kana": "イセカイチートマジシャン",
+  "title_romaji": "isekai chito majishan"
+ },
+ "isekai-of-the-dead": {
+  "title_kana": "イセカイオブザデッド",
+  "title_romaji": "isekai obu za deddo"
+ },
+ "ishuzoku-kyoshoujo-sextet": {
+  "title_kana": "オーバーサイズセクステット",
+  "title_romaji": "oba saizu sekusutetto"
+ },
+ "jingai-coupling-catalog": {
+  "title_kana": "ジンガイカップリングカタログ",
+  "title_romaji": "jingai kappuringu katarogu"
+ },
+ "jinzou-ningen-100": {
+  "title_kana": "ジンゾウニンゲンヒャク",
+  "title_romaji": "jinzou ningen hyaku"
+ },
+ "jun-waidan": {
+  "title_kana": "ジュンワイダン",
+  "title_romaji": "junwaidan"
+ },
+ "k-san-drill": {
+  "title_kana": "ケイサンドリル",
+  "title_romaji": "keisan doriru"
+ },
+ "kaara": {
+  "title_kana": "カーラ",
+  "title_romaji": "kara"
+ },
+ "kaiki-kuukan-zozozozoon": {
+  "title_kana": "カイキクウカンゾゾゾゾーン",
+  "title_romaji": "kaiki kuukan zozozozon"
+ },
+ "kamichama-karin-chu": {
+  "title_kana": "カミチャマカリンチュ",
+  "title_romaji": "kamichama karin chu"
+ },
+ "kansuto-yuusha-no-chouma-kyoudou": {
+  "title_kana": "カンストユウシャノオーバーレイズ",
+  "title_romaji": "kansuto yuusha no oba reizu"
+ },
+ "karei-naru-shokutaku": {
+  "title_kana": "カレーナルショクタク",
+  "title_romaji": "karenaru shokutaku"
+ },
+ "kaze-densetsu-bukkomi-no-taku-after-dikeido": {
+  "title_kana": "カゼデンセツブッコミノタクアフターデケイド",
+  "title_romaji": "kaze densetsu bukkomi no taku afuta dekeido"
+ },
+ "kenshuui-shoujo": {
+  "title_kana": "ケンシュウイショウジョ",
+  "title_romaji": "kenshuui shoujo"
+ },
+ "kimetsu-gakuen": {
+  "title_kana": "キメツガクエン",
+  "title_romaji": "kimetsu gakuen"
+ },
+ "kimi-no-sumire": {
+  "title_kana": "キミノスミレ",
+  "title_romaji": "kimi no sumire"
+ },
+ "kimi-o-shinasenai-tame-no-storia": {
+  "title_kana": "キミオシナセナイタメノストーリア",
+  "title_romaji": "kimi o shinasenai tame no sutoria"
+ },
+ "kimikiss-sweet-lips": {
+  "title_kana": "キミキスジアンソロジー",
+  "title_romaji": "kimikisu ji ansoroji"
+ },
+ "king-abyss": {
+  "title_kana": "キングアビス",
+  "title_romaji": "kingu abisu"
+ },
+ "kisekae-doll-mami-chan": {
+  "title_kana": "キセカエドールマミチャン",
+  "title_romaji": "kisekae doru mamichan"
+ },
+ "koi-meikyuu-kuro-meikyuu": {
+  "title_kana": "コイメイキュウクロメイキュウ",
+  "title_romaji": "koi meikyuu kuro meikyuu"
+ },
+ "koibumi-to-13-sai-no-joyuu": {
+  "title_kana": "コイブミトジュウサンサイノアクトレス",
+  "title_romaji": "koibumi to juusansai no akutoresu"
+ },
+ "koisuru-asteroid": {
+  "title_kana": "コイスルアステロイド",
+  "title_romaji": "koisuru asuteroido"
+ },
+ "koisuru-wan-piisu": {
+  "title_kana": "コイスルワンピース",
+  "title_romaji": "koisuru wan pisu"
+ },
+ "komikkuban-kaiketsu-zorori-no-arajin-to-mahou-no-lamp": {
+  "title_kana": "コミックバンカイケツゾロリノアラジントマホウノランプ",
+  "title_romaji": "komikkuban kai ketsu zorori no arajin to mahou no ranpu"
+ },
+ "komikkuban-kaiketsu-zorori-no-jack-to-mamenoki": {
+  "title_kana": "コミックバンカイケツゾロリノジャックトマメノキ",
+  "title_romaji": "komikkuban kai ketsu zorori no jakku to mame no ki"
+ },
+ "komikkuban-kaiketsu-zorori-no-nemuri-no-mori-no-hime": {
+  "title_kana": "コミックバンカイケツゾロリノネムリノモリノヒメ",
+  "title_romaji": "komikkuban kai ketsu zorori no nemuri no mori no hime"
+ },
+ "kousha-no-sora-dewa-akuma-ga-waratte-iru": {
+  "title_kana": "コウシャノソラデワアクマガワラッテイル",
+  "title_romaji": "kousha no sora dewa akuma ga waratte iru"
+ },
+ "kumauchi-no-samurai": {
+  "title_kana": "クマウチノサムライ",
+  "title_romaji": "kumauchi no samurai"
+ },
+ "kyokutou-necromance": {
+  "title_kana": "キョクトウネクロマンス",
+  "title_romaji": "kyokutou nekuromansu"
+ },
+ "love-live-sunshine-school-idol-diary": {
+  "title_kana": "ラブライブサンシャインスクールアイドルダイアリー",
+  "title_romaji": "rabu raibu sanshain sukuru aidoru daiari"
+ },
+ "maid-in-akatsuka-fujio": {
+  "title_kana": "メイドインアカツカフジオ",
+  "title_romaji": "meido in akatsuka fujio"
+ },
+ "majo-no-yasashii-parade": {
+  "title_kana": "リリスノヤサシイパレード",
+  "title_romaji": "ririsu no yasashii paredo"
+ },
+ "mama-yuuyuu": {
+  "title_kana": "ママユウユウ",
+  "title_romaji": "mama yuuyuu"
+ },
+ "mamore-shugomaru": {
+  "title_kana": "マモレシュゴマル",
+  "title_romaji": "mamore shugomaru"
+ },
+ "manga-rakugo-taizen-unagi-no-houkan": {
+  "title_kana": "マンガラクゴタイゼンウナギノタイコ",
+  "title_romaji": "manga rakugo taizen unagi no taiko"
+ },
+ "mangaka-shinagara-tsuaa-nurse-shite-imasu": {
+  "title_kana": "マンガカシナガラツアーナースシテイマス",
+  "title_romaji": "mangaka shinagara tsua nasu shite imasu"
+ },
+ "mangetsu-ni-koi-o-shite": {
+  "title_kana": "フルムーンニコイオシテ",
+  "title_romaji": "furu mun ni koi o shite"
+ },
+ "mar": {
+  "title_kana": "メルオメガ",
+  "title_romaji": "meru omega"
+ },
+ "mash-go": {
+  "title_kana": "マッシュゴー",
+  "title_romaji": "masshu go"
+ },
+ "mayaku-mitsubainin-heart-no-irezumi": {
+  "title_kana": "マヤクミツバイニンハートノイレズミ",
+  "title_romaji": "mayaku mitsubainin hato no irezumi"
+ },
+ "mechamote-honey": {
+  "title_kana": "メチャモテハニィ",
+  "title_romaji": "mechamote hanii"
+ },
+ "meitantei-conan-junkoku-no-nightmare": {
+  "title_kana": "メイタンテイコナンジュンコクノナイトメア",
+  "title_romaji": "meitantei konan junkoku no naitomea"
+ },
+ "mezase-hero": {
+  "title_kana": "メザセヒーロー",
+  "title_romaji": "mezase hiro"
+ },
+ "mina-sama-no-omocha-desu": {
+  "title_kana": "ミナサマノオモチャデス",
+  "title_romaji": "minasama no omocha desu"
+ },
+ "misutaa-marikku-chou-majutsu-shounendan": {
+  "title_kana": "ミスターマリックチョウマジュツショウネンダン",
+  "title_romaji": "misuta marikku choumajutsu shounendan"
+ },
+ "mobile-00-gundam-daburuoo-sekando-season": {
+  "title_kana": "キドウセンシガンダムダブルオーセカンドシーズン",
+  "title_romaji": "kidou senshi gandamu daburuo sekando shizun"
+ },
+ "mobile-suit-gundam-daburuzeeta-gaiden-jion-no-genyou": {
+  "title_kana": "キドウセンシガンダムダブルゼータガイデンジオンノゲンヨウ",
+  "title_romaji": "kidou senshi gan damu daburuzetagaiden jion no genyou"
+ },
+ "mobile-suit-gundam-dai-08ms-shoutai-u-c-0079-alpha": {
+  "title_kana": "キドウセンシガンダムダイゼロハチエムエスショウタイユーシーレイレイ",
+  "title_romaji": "kidou senshi gandamu dai zerohachi emuesu shoutaiyushi reirei"
+ },
+ "mobile-suit-gundam-emuesu-boys": {
+  "title_kana": "キドウセンシガンダムエムエスボーイズ",
+  "title_romaji": "kidou senshi gandamu emuesu boizu"
+ },
+ "mobile-suit-gundam-seed-destiny-za-edge-dezaia": {
+  "title_kana": "キドウセンシガンダムシードデスティニージエッジデザイア",
+  "title_romaji": "kidousenshi gandamu shido desuteini ji ejji dezaia"
+ },
+ "mobile-suit-gundam-shiidiiee-wakaki-suisei-no-shouzou": {
+  "title_kana": "キドウセンシガンダムシーディエイワカキスイセイノショウゾウ",
+  "title_romaji": "kidou senshi gan damu shideieiwakakisuisei no shouzou"
+ },
+ "mobile-suit-zeta-gundam-dei-after-tomorrow": {
+  "title_kana": "キドウセンシゼータガンダムデイアフタートゥモロー",
+  "title_romaji": "kidou senshi zeta gandamudeiafutatoumoro"
+ },
+ "mokutekichi-ni-touchaku-shimashita": {
+  "title_kana": "サービスエリアニトウチャクシマシタ",
+  "title_romaji": "sabisueria ni touchaku shimashita"
+ },
+ "momiji-no-kisetsu": {
+  "title_kana": "モミジノキセツ",
+  "title_romaji": "momiji no kisetsu"
+ },
+ "moon-subaru-solitude-standing": {
+  "title_kana": "ムーンスバルソリチュードスタンディング",
+  "title_romaji": "munsubaru sorichudosutandeingu"
+ },
+ "murder-murder": {
+  "title_kana": "マーダーマーダー",
+  "title_romaji": "mada mada"
+ },
+ "musume-biyori-poteto-biyori": {
+  "title_kana": "ムスメビヨリポテトビヨリ",
+  "title_romaji": "musume biyori poteto biyori"
+ },
+ "musume-to-yakiniku": {
+  "title_kana": "ムスメトヤキニク",
+  "title_romaji": "musume to yakiniku"
+ },
+ "neko-ga-4-hiki-iru-kurashi": {
+  "title_kana": "ネコガヨンヒキイルクラシ",
+  "title_romaji": "neko ga yonhiki iru kurashi"
+ },
+ "ninpu-to-kuiiji": {
+  "title_kana": "ニンプトクイイジ",
+  "title_romaji": "ninpu to kuiiji"
+ },
+ "oiran-girl": {
+  "title_kana": "オイランガール",
+  "title_romaji": "oiran garu"
+ },
+ "okan": {
+  "title_kana": "オカン",
+  "title_romaji": "okan"
+ },
+ "ooban-sangokushi": {
+  "title_kana": "オオバンサンゴクシ",
+  "title_romaji": "ooban sangokushi"
+ },
+ "otome-no-omocha-sweet": {
+  "title_kana": "オトメノオモチャスイート",
+  "title_romaji": "otome no omocha suito"
+ },
+ "otona-pink": {
+  "title_kana": "オトナピンク",
+  "title_romaji": "otona pinku"
+ },
+ "paura": {
+  "title_kana": "パウラ",
+  "title_romaji": "paura"
+ },
+ "primus-a-plot-of-nightmare": {
+  "title_kana": "プリマスアプロットオブナイトメア",
+  "title_romaji": "purimasu apurottoobunaitomea"
+ },
+ "raiseiden-jupitaa-oo-ee": {
+  "title_kana": "ライセイデンジュピターオーエー",
+  "title_romaji": "raiseiden jupita oe"
+ },
+ "rd-sennou-chousashitsu": {
+  "title_kana": "アールディーセンノウチョウサシツ",
+  "title_romaji": "arudei sennou chousashitsu"
+ },
+ "red-hood": {
+  "title_kana": "レッドフード",
+  "title_romaji": "reddo fudo"
+ },
+ "rejisutansu": {
+  "title_kana": "レジマン",
+  "title_romaji": "rejiman"
+ },
+ "rinjin-o-maiseyo": {
+  "title_kana": "リンジンオマイセヨ",
+  "title_romaji": "rinjin o maiseyo"
+ },
+ "romangarizero": {
+  "title_kana": "ロマンガリゼロ",
+  "title_romaji": "romangari zero"
+ },
+ "ruirui-senki": {
+  "title_kana": "ルイルイセンキ",
+  "title_romaji": "ruirui senki"
+ },
+ "samurai-nanbaa-11": {
+  "title_kana": "サムライナンバーイレブン",
+  "title_romaji": "samurai nanba irebun"
+ },
+ "sanshimai-ga-ore-o-yuuwaku-shitekuru": {
+  "title_kana": "ヒノエンマガオレオユウワクシテクル",
+  "title_romaji": "hinoenma ga ore o yuuwaku shi tekuru"
+ },
+ "school-rumble": {
+  "title_kana": "スクールランブル",
+  "title_romaji": "sukururanburu"
+ },
+ "seifuku-play": {
+  "title_kana": "セイフクプレイ",
+  "title_romaji": "seifuku purei"
+ },
+ "seiken-densetsu-princess-of-mana": {
+  "title_kana": "セイケンデンセツプリンセスオブマナ",
+  "title_romaji": "seiken densetsu purinsesu obu mana"
+ },
+ "seiketsu-no-kemono": {
+  "title_kana": "セイケツノケモノ",
+  "title_romaji": "seiketsu no kemono"
+ },
+ "seishun-sankaku": {
+  "title_kana": "セイシュントライアングル",
+  "title_romaji": "seishuntoraianguru"
+ },
+ "sekka-no-konrei": {
+  "title_kana": "ユキバナノコンレイ",
+  "title_romaji": "yukibana no konrei"
+ },
+ "sekkyaku-musou": {
+  "title_kana": "セッキャクムソウ",
+  "title_romaji": "sekkyaku musou"
+ },
+ "shachiku-diiteiipii-opereetaa-no-boku-ga-isekai-de-gijutsu-kakushin-shitemo-ii-desu-ka": {
+  "title_kana": "シャチクディーティーピーオペレーターノボクガイセカイデイノベーションシテモイイデスカ",
+  "title_romaji": "shachiku deiteipi opereta no boku ga i sekai de inobeshon shi te mo iidesu ka"
+ },
+ "shibuyaku-maruyamachou-sakura": {
+  "title_kana": "シブヤクマルヤマチョウーサクラ",
+  "title_romaji": "shibuyaku maruyamachousakura"
+ },
+ "shiori-to-shimiko-to-yoru-no-sakana": {
+  "title_kana": "シオリトシミコトヨルノウオ",
+  "title_romaji": "shiori to shimiko to yoru no uo"
+ },
+ "shiroki-otome-no-jinrou": {
+  "title_kana": "シロキオトメノウェアウルフ",
+  "title_romaji": "shiroki otome no weaurufu"
+ },
+ "shoujo-bousou-densetsu-fair": {
+  "title_kana": "ショウジョボウソウデンセツフェア",
+  "title_romaji": "shoujo bousou densetsu fea"
+ },
+ "sono-bisque-doll-wa-koi-o-suru": {
+  "title_kana": "ソノビスクドールワコイオスル",
+  "title_romaji": "sono bisuku doru wa koi o suru"
+ },
+ "sora-yorimo-tooi-basho": {
+  "title_kana": "ソラヨリモトオイバショ",
+  "title_romaji": "sora yori mo tooi basho"
+ },
+ "soukou-kihei-votoms-crimson-eyes": {
+  "title_kana": "ソウコウキヘイボトムズクリムゾンアイズ",
+  "title_romaji": "soukou kihei botomuzu kurimuzon aizu"
+ },
+ "spray-king": {
+  "title_kana": "スプレーキング",
+  "title_romaji": "supure kingu"
+ },
+ "super-dragon-ball-heroes-avatars": {
+  "title_kana": "スーパードラゴンボールヒーローズアバターズ",
+  "title_romaji": "supa doragon boru hirozu abatazu"
+ },
+ "super-dragon-ball-heroes-ultra-god-mission": {
+  "title_kana": "スーパードラゴンボールヒーローズウルトラゴッドミッション",
+  "title_romaji": "supa doragon boru hirozu urutora goddo misshon"
+ },
+ "tachibanakan-try-anguru": {
+  "title_kana": "タチバナカントライアングル",
+  "title_romaji": "tachibanakan toraianguru"
+ },
+ "tada-no-mefure-desu": {
+  "title_kana": "タダノメフレデス",
+  "title_romaji": "tada no mefure desu"
+ },
+ "takara-meikyuu-mizu-meikyuu": {
+  "title_kana": "タカラメイキュウミズメイキュウ",
+  "title_romaji": "takara meikyuu mizu meikyuu"
+ },
+ "tanin-ni-wa-mienai-oryouri-no-sensei": {
+  "title_kana": "ヒトニワミエナイオリョウリノセンセイ",
+  "title_romaji": "hito niwa mienai oryouri no sensei"
+ },
+ "tayuu": {
+  "title_kana": "ダユウ",
+  "title_romaji": "dayuu"
+ },
+ "tenmaku-cinema": {
+  "title_kana": "テンマクキネマ",
+  "title_romaji": "tenmaku kinema"
+ },
+ "tenpou-ibun-ayakashi-ayashi": {
+  "title_kana": "テンポウイブンアヤカシアヤシ",
+  "title_romaji": "tenpou ibun ayakashi ayashi"
+ },
+ "tensai-yanagisawa-kyouju-no-seikatsu-otoko-ha-kokomade-junjou-desu-serekuto-18": {
+  "title_kana": "テンサイヤナギサワキョウジュノセイカツオトコワココマデジュンジョウデスセレクトジュウハチ",
+  "title_romaji": "tensai yanagisawakyouju no seikatsu otoko wa koko made junjoudesu serekuto juuhachi"
+ },
+ "tesouka-michiru": {
+  "title_kana": "テソウカミチル",
+  "title_romaji": "tesouka michiru"
+ },
+ "tetsu-no-linebarrels": {
+  "title_kana": "クロガネノラインバレル",
+  "title_romaji": "kurogane no rainbareru"
+ },
+ "tetsunabe-no-jan-r-choujou-sakusen": {
+  "title_kana": "テツナベノジャンアールチョウジョウサクセン",
+  "title_romaji": "tetsunabe no jan aru choujou sakusen"
+ },
+ "tezuka-osamu-eros-1000-peeji": {
+  "title_kana": "テズカオサムエロスセンページ",
+  "title_romaji": "tezuka osamu erosu senpeji"
+ },
+ "toaru-majutsu-no-baacharon": {
+  "title_kana": "トアルマジュツノバーチャロン",
+  "title_romaji": "toaru majutsu no bacharon"
+ },
+ "toaru-majutsu-no-index": {
+  "title_kana": "トアルマジュツノインデックス",
+  "title_romaji": "toaru majutsu no indekkusu"
+ },
+ "tokkyuu-tansakushi-e-no-kakusei": {
+  "title_kana": "トッキュウタンサクシエノカクセイ",
+  "title_romaji": "tokkyuu tansakushi eno kakusei"
+ },
+ "tomodachi-ga-watashi-o-wakarase-ni-kuru-node-shouri-no-megami-no-chikara-o-karite-kocchi-mo": {
+  "title_kana": "メスガキガワタクシオワカラセニクルノデメスガキノチカラオカリテコッチモワカラセニイキマス",
+  "title_romaji": "mesugakigawatakushiowakarasenikurunodemesugakinochikaraokaritekocchimowakaraseniikimasu"
+ },
+ "tsuppari-fighters": {
+  "title_kana": "ツッパリファイターズ",
+  "title_romaji": "tsuppari faitazu"
+ },
+ "uchi-no-kore-ga-kore-na-monde": {
+  "title_kana": "ウチノコレガコレナモンデ",
+  "title_romaji": "uchi no kore ga kore na monde"
+ },
+ "ultraman-the-first": {
+  "title_kana": "ウルトラマンザファースト",
+  "title_romaji": "urutoraman za fasuto"
+ },
+ "unlucky-fukouda-sensei": {
+  "title_kana": "アンラッキーフコウダセンセイ",
+  "title_romaji": "anrakki fukouda sensei"
+ },
+ "uwasa-no-onna": {
+  "title_kana": "ウワサノオンナ",
+  "title_romaji": "uwasa no onna"
+ },
+ "vampire-knight-memories": {
+  "title_kana": "ヴァンパイアナイトメモリーズ",
+  "title_romaji": "vanpaia naito memorizu"
+ },
+ "vita-sexualis": {
+  "title_kana": "ヴィータセクスアリス",
+  "title_romaji": "vita sekusuarisu"
+ },
+ "wagaya-wa-machi-no-ogamiya-san": {
+  "title_kana": "ワガヤワマチノオガミヤサン",
+  "title_romaji": "wagaya wa machi no ogamiyasan"
+ },
+ "wakarase-kyoko-maid-chan": {
+  "title_kana": "ワカラセデカメイドチャン",
+  "title_romaji": "wakarase deka meidochan"
+ },
+ "watashi-no-kowamote-ouji-sama": {
+  "title_kana": "ワタクシノコワモテオウジサマ",
+  "title_romaji": "watakushi no kowamote oujisama"
+ },
+ "wizardry-zeo": {
+  "title_kana": "ウィザードリィゼオ",
+  "title_romaji": "wizadorii zeo"
+ },
+ "yajikita-gakuen-douchuuki-final": {
+  "title_kana": "ヤジキタガクエンドウチュウキファイナル",
+  "title_romaji": "yajikita gakuen douchuuki fainaru"
+ },
+ "yama-to-hawai": {
+  "title_kana": "ヤマトハワイ",
+  "title_romaji": "yama to hawai"
+ },
+ "yamindoru-hikaru-chan": {
+  "title_kana": "ヤンドルヒカリチャン",
+  "title_romaji": "yan doru hikarichan"
+ },
+ "yatchae-ukita-san": {
+  "title_kana": "ヤッチャエウキタサン",
+  "title_romaji": "ya cha e ukitasan"
+ },
+ "yellow-r": {
+  "title_kana": "イエローアール",
+  "title_romaji": "iero aru"
+ },
+ "yogoreta-kao-no-tenshi": {
+  "title_kana": "ヨゴレタカオノテンシ",
+  "title_romaji": "yogoreta kao no tenshi"
+ },
+ "yokubou-no-seijo-reijou-terejia": {
+  "title_kana": "ヨクボウノセイントレイジョウテレジア",
+  "title_romaji": "yokubou no seinto reijou terejia"
+ },
+ "yuugiou-goorasshu": {
+  "title_kana": "ユウギオウゴーラッシュ",
+  "title_romaji": "yuugiou go rasshu"
+ },
+ "yuusha-no-kuzu": {
+  "title_kana": "ユウシャノクズ",
+  "title_romaji": "yuusha no kuzu"
+ },
+ "zetsurin-bengoshi-no-yoru-no-kao": {
+  "title_kana": "ゼツリンベンゴシノヨルノカオ",
+  "title_romaji": "zetsurin bengoshi no yoru no kao"
+ },
+ "adesugata-junjou-boy": {
+  "title_kana": "アデスガタジュンジョウボーイ",
+  "title_romaji": "adesugata junjou boi"
+ },
+ "ai-no-goitsuka": {
+  "title_kana": "アイノゴイッカ",
+  "title_romaji": "ai no goikka"
+ },
+ "akachiyan-shinniyuusei": {
+  "title_kana": "アカチャンシンニュウセイ",
+  "title_romaji": "akachan shinnyuusei"
+ },
+ "asari-yoshitoo-tanpen-shiyuu": {
+  "title_kana": "アサリヨシトオタンペンシュウ",
+  "title_romaji": "asari yoshitoo tanpenshuu"
+ },
+ "banzai-highway": {
+  "title_kana": "バンザイハイウェイ",
+  "title_romaji": "banzai haiwei"
+ },
+ "bara-shishaku": {
+  "title_kana": "バラシシャク",
+  "title_romaji": "bara shishaku"
+ },
+ "beniiro-majiyutsu-tanteidan": {
+  "title_kana": "ベニイロマジュツタンテイダン",
+  "title_romaji": "beniiro majutsu tanteidan"
+ },
+ "big-rival": {
+  "title_kana": "ビッグライバル",
+  "title_romaji": "biggu raibaru"
+ },
+ "bikkuriman": {
+  "title_kana": "ビックリマン",
+  "title_romaji": "bikkuriman"
+ },
+ "blue-light-collection": {
+  "title_kana": "ブルーライトコレクション",
+  "title_romaji": "buru raito korekushon"
+ },
+ "boku-no-angel-dust": {
+  "title_kana": "ボクノエンジェルダスト",
+  "title_romaji": "boku no enjieru dasuto"
+ },
+ "button-down-feeling": {
+  "title_kana": "ボタンダウンフィーリング",
+  "title_romaji": "botandaun firingu"
+ },
+ "campus-love-sensou": {
+  "title_kana": "キャンパスラブセンソウ",
+  "title_romaji": "kyanpasu rabu sensou"
+ },
+ "challenger": {
+  "title_kana": "チャレンジャー",
+  "title_romaji": "charenja"
+ },
+ "changeling": {
+  "title_kana": "チェンジリング",
+  "title_romaji": "chienjiringu"
+ },
+ "chikachika-mimi-chan": {
+  "title_kana": "チカチカミミチャン",
+  "title_romaji": "chikachika mimichan"
+ },
+ "crank-up": {
+  "title_kana": "クランクアップ",
+  "title_romaji": "kuranku appu"
+ },
+ "crystal-candy": {
+  "title_kana": "クリスタルキャンディー",
+  "title_romaji": "kurisutaru kyandei"
+ },
+ "daijunjou-kun": {
+  "title_kana": "ダイジュンジョウクン",
+  "title_romaji": "dai junjoukun"
+ },
+ "dark-queen": {
+  "title_kana": "ダーククィーン",
+  "title_romaji": "dakukuin"
+ },
+ "detsudohiito-shiyun": {
+  "title_kana": "デッドヒートシュン",
+  "title_romaji": "deddohito shun"
+ },
+ "doitakako-gurafutei": {
+  "title_kana": "ドイタカコグラフティ",
+  "title_romaji": "doi takako gurafutei"
+ },
+ "dokutaareiku-no-kiyuushinbi": {
+  "title_kana": "ドクターレイクノキュウシンビ",
+  "title_romaji": "dokuta reiku no kyuushinbi"
+ },
+ "don-dracula": {
+  "title_kana": "ドンドラキュラ",
+  "title_romaji": "don dorakyura"
+ },
+ "doyou-no-gogo-no-cheerful-tearful": {
+  "title_kana": "ドヨウノゴゴノチアフルティアフル",
+  "title_romaji": "doyou no gogo no chiafuruteiafuru"
+ },
+ "famicom-tanteidan": {
+  "title_kana": "ファミコンタンテイダン",
+  "title_romaji": "famikon tanteidan"
+ },
+ "faraway": {
+  "title_kana": "ファラウェイ",
+  "title_romaji": "farawei"
+ },
+ "fuamikon-fuuunji-tai-fuami-ken-ryuu": {
+  "title_kana": "ファミコンフウウンジタイファミケンリュウ",
+  "title_romaji": "famikon fuuunji tai famiken ryuu"
+ },
+ "gakideka-fuainaru": {
+  "title_kana": "ガキデカファイナル",
+  "title_romaji": "gakideka fainaru"
+ },
+ "getsuka-no-ichigun": {
+  "title_kana": "ゲッカノイチグン",
+  "title_romaji": "gekka no ichigun"
+ },
+ "getsukoujiyu": {
+  "title_kana": "ゲッコウジュ",
+  "title_romaji": "gekkouju"
+ },
+ "gin-no-toushiyuuzu": {
+  "title_kana": "ギンノトウシューズ",
+  "title_romaji": "gin no toushuzu"
+ },
+ "ginga-hiyouriyuu-baifuamu": {
+  "title_kana": "ギンガヒョウリュウバイファム",
+  "title_romaji": "ginga hyouryuu baifamu"
+ },
+ "giniro-no-shiyousei": {
+  "title_kana": "ギンイロノショウセイ",
+  "title_romaji": "giniro no shousei"
+ },
+ "hakuchiyou-no-uta": {
+  "title_kana": "ハクチョウノウタ",
+  "title_romaji": "hakuchou no uta"
+ },
+ "hanakanmuri-no-rouyajiyou": {
+  "title_kana": "ハナカンムリノロウヤジョウ",
+  "title_romaji": "hanakanmuri no rouyajou"
+ },
+ "hatsusuru-monta": {
+  "title_kana": "ハッスルモンタ",
+  "title_romaji": "hassuru mon ta"
+ },
+ "heart-kiyatsuchi-izumichiyan": {
+  "title_kana": "ハートキャッチイズミチャン",
+  "title_romaji": "hato kyacchi izumichan"
+ },
+ "ichiman-jiyuubiyou-monogatari": {
+  "title_kana": "イチマンジュウビョウモノガタリ",
+  "title_romaji": "ichiman juubyou monogatari"
+ },
+ "iron-muscle": {
+  "title_kana": "アイアンマッスル",
+  "title_romaji": "aianmassuru"
+ },
+ "jiyuusannichi-no-zombie": {
+  "title_kana": "ジュウサンニチノゾンビ",
+  "title_romaji": "juusannichi no zonbi"
+ },
+ "joe": {
+  "title_kana": "ジョー",
+  "title_romaji": "jo"
+ },
+ "kabadon-to-naomichiyan": {
+  "title_kana": "カバドントナオミチャン",
+  "title_romaji": "kabadon to naomichan"
+ },
+ "kappa-sen-ichiya": {
+  "title_kana": "カッパセンイチヤ",
+  "title_romaji": "kappa senichiya"
+ },
+ "kiken-na-pinkitsushiyu-boy": {
+  "title_kana": "キケンナピンキッシュボーイ",
+  "title_romaji": "kiken na pinkisshu boi"
+ },
+ "kimagure-jiyookaa": {
+  "title_kana": "キマグレジョーカー",
+  "title_romaji": "kimagure joka"
+ },
+ "kimama-ni-atsupu-daun": {
+  "title_kana": "キママニアップダウン",
+  "title_romaji": "kimama ni appudaun"
+ },
+ "kitarou-no-sekai-obake-riyokou": {
+  "title_kana": "キタロウノセカイオバケリョコウ",
+  "title_romaji": "kitarou no sekai obake ryokou"
+ },
+ "kiyouriyuu-daishiyuugou": {
+  "title_kana": "キョウリュウダイシュウゴウ",
+  "title_romaji": "kyouryuu daishuugou"
+ },
+ "koi-wa-guu-chiyoki-paa": {
+  "title_kana": "コイワグーチョキパー",
+  "title_romaji": "koi wa guchokipa"
+ },
+ "kusukusu-etsusensu": {
+  "title_kana": "クスクスエッセンス",
+  "title_romaji": "kusukusu essensu"
+ },
+ "lady-knights": {
+  "title_kana": "レディナイツ",
+  "title_romaji": "redeinaitsu"
+ },
+ "lecture": {
+  "title_kana": "レクチャー",
+  "title_romaji": "rekucha"
+ },
+ "love-and-fire": {
+  "title_kana": "ラブアンドファイヤー",
+  "title_romaji": "rabuandofaiya"
+ },
+ "lovely-mari-chan": {
+  "title_kana": "ラブリーマリチャン",
+  "title_romaji": "raburi marichan"
+ },
+ "lunatic-knight": {
+  "title_kana": "ルナティックナイト",
+  "title_romaji": "runateikkunaito"
+ },
+ "magical-konekushiyon": {
+  "title_kana": "マジカルコネクション",
+  "title_romaji": "majikaru konekushon"
+ },
+ "mamie-angel": {
+  "title_kana": "メイミーエンジェル",
+  "title_romaji": "meimi enjieru"
+ },
+ "manga-hiyakunin-itsushiyu-niyuumon": {
+  "title_kana": "マンガヒャクニンイッシュニュウモン",
+  "title_romaji": "manga hyakunin isshu nyuumon"
+ },
+ "mangetsujiyou-e-youkoso": {
+  "title_kana": "マンゲツジョウエヨウコソ",
+  "title_romaji": "mangetsujou e youkoso"
+ },
+ "mitcha-mix": {
+  "title_kana": "ミッチャミックス",
+  "title_romaji": "miccha mikkusu"
+ },
+ "moon-drop-chou-no-kashikoi-usagi-san": {
+  "title_kana": "ムーンドロップチョウノカシコイウサギサン",
+  "title_romaji": "mundoroppuchou no kashikoi usagisan"
+ },
+ "naishiyo-no-hamster": {
+  "title_kana": "ナイショノハムスター",
+  "title_romaji": "naisho no hamusuta"
+ },
+ "nanpa-chan": {
+  "title_kana": "ナンパチャン",
+  "title_romaji": "nanpachan"
+ },
+ "ninjiya-jiya-animal": {
+  "title_kana": "ニンジャジャアニマル",
+  "title_romaji": "ninja ja animaru"
+ },
+ "nippon-riyouiki": {
+  "title_kana": "ニホンリョウイキ",
+  "title_romaji": "nihon ryouiki"
+ },
+ "nobel-mansion": {
+  "title_kana": "ノーベルマンション",
+  "title_romaji": "noberu manshon"
+ },
+ "nobita-no-kaitei-kiganjiyou": {
+  "title_kana": "ノビタノカイテイキガンジョウ",
+  "title_romaji": "nobita no kaitei kiganjou"
+ },
+ "norakuro-family": {
+  "title_kana": "ノラクロファミリー",
+  "title_romaji": "norakuro famiri"
+ },
+ "nut-cracker": {
+  "title_kana": "ナットクラッカー",
+  "title_romaji": "natto kurakka"
+ },
+ "ookami-kun-totsupuu": {
+  "title_kana": "オオカミクントップウ",
+  "title_romaji": "ookamikun toppuu"
+ },
+ "ore-wa-shiyachi": {
+  "title_kana": "オレワシャチ",
+  "title_romaji": "ore wa shachi"
+ },
+ "popcorn-boogie": {
+  "title_kana": "ポップコーンブギ",
+  "title_romaji": "poppukon bugi"
+ },
+ "puro-gorufuaa": {
+  "title_kana": "プロゴルファー",
+  "title_romaji": "puro gorufa"
+ },
+ "rabu-ratsushiyu-hiroko": {
+  "title_kana": "ラブラッシュヒロコ",
+  "title_romaji": "rabu rasshu hiroko"
+ },
+ "reishiyou-gakuen": {
+  "title_kana": "レイショウガクエン",
+  "title_romaji": "reishou gakuen"
+ },
+ "retsutsu-goo-bugeichiyou": {
+  "title_kana": "レッツゴーブゲイチョウ",
+  "title_romaji": "rettsugo bugeichou"
+ },
+ "retsutsu-goo-nana": {
+  "title_kana": "レッツゴーナナ",
+  "title_romaji": "rettsu go nana"
+ },
+ "retsutsugoo-shiyunchiyan": {
+  "title_kana": "レッツゴーシュンチャン",
+  "title_romaji": "rettsu go shunchan"
+ },
+ "roman-kumi-kiyoku": {
+  "title_kana": "ロマンクミキョク",
+  "title_romaji": "roman kumikyoku"
+ },
+ "rotsukii-no-hanayome": {
+  "title_kana": "ロッキーノハナヨメ",
+  "title_romaji": "rokki no hana yome"
+ },
+ "rotsukuman-5": {
+  "title_kana": "ロックマンファイブ",
+  "title_romaji": "rokku man faibu"
+ },
+ "sailor-fuku-hangiyaku-doumei": {
+  "title_kana": "セーラーフクハンギャクドウメイ",
+  "title_romaji": "serafuku hangyaku doumei"
+ },
+ "sakkaa-sakigake": {
+  "title_kana": "サッカーサキガケ",
+  "title_romaji": "sakka sakigake"
+ },
+ "sakuranbo-deyuetsuto": {
+  "title_kana": "サクランボデュエット",
+  "title_romaji": "sakuranbo duetto"
+ },
+ "scrap-stick": {
+  "title_kana": "スクラップスチック",
+  "title_romaji": "sukurappusuchikku"
+ },
+ "seikimatsu-tetsupen-boy": {
+  "title_kana": "セイキマツテッペンボーイ",
+  "title_romaji": "seikimatsu teppen boi"
+ },
+ "seishiyun-chiketsuto": {
+  "title_kana": "セイシュンチケット",
+  "title_romaji": "seishun chiketto"
+ },
+ "sekai-no-kagakushiya": {
+  "title_kana": "セカイノカガクシャ",
+  "title_romaji": "sekai no kagakusha"
+ },
+ "shiyao-shiyao-kiyonshii": {
+  "title_kana": "シャオシャオキョンシー",
+  "title_romaji": "shaoshao kyonshi"
+ },
+ "shiyugaa-potsuto-no-naishiyo-banashi": {
+  "title_kana": "シュガーポットノナイショバナシ",
+  "title_romaji": "shugapotto no naishobanashi"
+ },
+ "shounen-tantei-jiyun-no-jiken-bo": {
+  "title_kana": "ショウネンタンテイジュンノジケンボ",
+  "title_romaji": "shounen tantei jun no jikenbo"
+ },
+ "sugar-baby": {
+  "title_kana": "シュガーベビー",
+  "title_romaji": "shuga bebi"
+ },
+ "super-kid": {
+  "title_kana": "スーパアキッド",
+  "title_romaji": "supaa kiddo"
+ },
+ "supeshiyaru-banguutara-mama": {
+  "title_kana": "スペシャルバングウタラママ",
+  "title_romaji": "supesharuban guutaramama",
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "白泉社",
+    "imprint": "ジェッツコミックス",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": null,
+      "cover_url": null,
+      "release_date": "1983-04-27"
+     }
+    ]
+   }
+  ],
+  "_src": "元の書誌のISBN 9784592760221 は絵本『てっちゃんのつばさ』(国会・楽天)の物なので外した 2026-12-27"
+ },
+ "suupaamaaketsuto-86-jiyuuroku": {
+  "title_kana": "スーパーマーケットハチジュウロク",
+  "title_romaji": "supamaketto hachijuuroku"
+ },
+ "suzume-no-chun-chan": {
+  "title_kana": "スズメノチュンチャン",
+  "title_romaji": "suzume no chunchan"
+ },
+ "takamari-shisuu-esukareeshon": {
+  "title_kana": "タカマリシスウエスカレーション",
+  "title_romaji": "takamari shisuu esukareshon"
+ },
+ "tenshi-no-appaakatto": {
+  "title_kana": "テンシノアッパーカット",
+  "title_romaji": "tenshi no appakatto"
+ },
+ "tinker-bell": {
+  "title_kana": "ティンカーベル",
+  "title_romaji": "teinkaberu"
+ },
+ "tobidase-suchiyuwaadesu": {
+  "title_kana": "トビダセスチュワーデス",
+  "title_romaji": "tobidase suchuwadesu"
+ },
+ "toukiyou-chiyarinko-musume": {
+  "title_kana": "トウキョウチャリンコムスメ",
+  "title_romaji": "toukyou charinko musume"
+ },
+ "tunnel-mitsukiizu": {
+  "title_kana": "トンネルミッキーズ",
+  "title_romaji": "ton neru mikkizu"
+ },
+ "u-boat-lady": {
+  "title_kana": "Uボートレディ",
+  "title_romaji": "boto redei"
+ },
+ "uiriamuteru-yori-anata": {
+  "title_kana": "ウィリアムテルヨリアナタ",
+  "title_romaji": "wiriamu teru yori a nata"
+ },
+ "usotsuki-lily": {
+  "title_kana": "ウソツキリリィ",
+  "title_romaji": "usotsuki ririi"
+ },
+ "waao-kenchiyan": {
+  "title_kana": "ワーオケンチャン",
+  "title_romaji": "wao kenchan"
+ },
+ "war-princess": {
+  "title_kana": "ウォープリンセス",
+  "title_romaji": "uo purinsesu"
+ },
+ "yankee-reppuutai": {
+  "title_kana": "ヤンキーレップウタイ",
+  "title_romaji": "yanki reppuutai"
+ },
+ "yokohama-furatsushiyu": {
+  "title_kana": "ヨコハマフラッシュ",
+  "title_romaji": "yokohama furasshu"
+ },
+ "youhei-kun-niwa-naishiyo": {
+  "title_kana": "ヨウヘイクンニワナイショ",
+  "title_romaji": "youheikun niwa naisho"
+ },
+ "yuuyake-banchiyou": {
+  "title_kana": "ユウヤケバンチョウ",
+  "title_romaji": "yuuyake banchou"
+ },
+ "jiko-chu-rauaazu": {
+  "title_kana": "ジコchuラヴァーズ",
+  "title_romaji": "jiko rauazu"
+ },
+ "lovin-you": {
+  "title_kana": "ラヴィンユー",
+  "title_romaji": "rauin yu"
+ },
+ "planet-lovers": {
+  "title_kana": "プラネットラヴァー",
+  "title_romaji": "puranetto raua"
+ },
+ "reisen-kikou-shiua": {
+  "title_kana": "レイセンキコウシヴァ",
+  "title_romaji": "reisen kikou shiua"
+ },
+ "salamander-orb": {
+  "title_kana": "サラマンダーオーヴ",
+  "title_romaji": "saramanda ou"
+ },
+ "vampire-ruru": {
+  "title_kana": "ヴァンパィアルル",
+  "title_romaji": "uanpaia ruru"
+ },
+ "vangaea": {
+  "title_kana": "ヴァンガイア",
+  "title_romaji": "uangaia"
+ },
+ "visionary": {
+  "title_kana": "ヴィジョナリイ",
+  "title_romaji": "uijonarii"
+ },
+ "arabian-kyousoukyoku": {
+  "title_kana": "アラビアンラプソディー",
+  "title_romaji": "arabian rapusodei"
+ },
+ "garou": {
+  "title_kana": "エキゾーストウルフ",
+  "title_romaji": "ekizosuto urufu"
+ },
+ "gensen-ningen-kousaten-212-bunnojuuyon": {
+  "title_kana": "ゲンセンヒューマンスクランブルニヒャクジュウニブンノジュウヨン",
+  "title_romaji": "gensen hyuman sukuranburu nihyakujuunibunnojuuyon"
+ },
+ "hana-no-miyako-ni-sasageru": {
+  "title_kana": "フィレンツェニササゲル",
+  "title_romaji": "firentsue ni sasageru"
+ },
+ "hugttopurikyua": {
+  "title_kana": "ハグットプリキュア",
+  "title_romaji": "hagutto purikyua"
+ },
+ "ijiwaru-matsuzaki": {
+  "title_kana": "イジワル",
+  "title_romaji": "ijiwaru"
+ },
+ "jikuu-stranger-kyooko": {
+  "title_kana": "タイムストレンジャーキョーコ",
+  "title_romaji": "taimu sutorenja kyoko"
+ },
+ "jitsukenshitsu-no-mariko": {
+  "title_kana": "シンレイタイケンジッケンシツノマリコ",
+  "title_romaji": "shinrei taiken jikkenshitsu no mariko"
+ },
+ "kagetachi-no-kokuin": {
+  "title_kana": "ダークサイドシティ",
+  "title_romaji": "daku saido shitei"
+ },
+ "kimi-ga-kureshi-sayokyoku": {
+  "title_kana": "キミガクレシセレナード",
+  "title_romaji": "kimi ga kureshi serenado"
+ },
+ "kisshou-kajin": {
+  "title_kana": "ラクシュミー",
+  "title_romaji": "rakushumi"
+ },
+ "koi-ha-yuuki-saibai": {
+  "title_kana": "コイワオーガニックカルチャー",
+  "title_romaji": "koi wa oganikku karucha"
+ },
+ "ma-no-kao": {
+  "title_kana": "デビルフェイス",
+  "title_romaji": "debiru feisu"
+ },
+ "ma-no-koibito": {
+  "title_kana": "デビルラバー",
+  "title_romaji": "debiru raba"
+ },
+ "mayonaka-no-raburetaa": {
+  "title_kana": "マヨナカノラブレター",
+  "title_romaji": "mayonaka no rabureta"
+ },
+ "missing": {
+  "title_kana": "ミッシング",
+  "title_romaji": "misshingu"
+ },
+ "mobile-suit-gundam-tanpenshuu": {
+  "title_kana": "シンエムエスセンキ",
+  "title_romaji": "shin emuesu senki"
+ },
+ "nishikaze-special-selection": {
+  "title_kana": "ニシカゼスペシャルセレクション",
+  "title_romaji": "nishikaze supesharu serekushon"
+ },
+ "noah-s-ark": {
+  "title_kana": "ノアズアーク",
+  "title_romaji": "noazu aku"
+ },
+ "q-i": {
+  "title_kana": "キューアンドアイ",
+  "title_romaji": "kyu ando ai"
+ },
+ "ryoku": {
+  "title_kana": "リョク",
+  "title_romaji": "ryoku"
+ },
+ "ryoushuu": {
+  "title_kana": "ドン",
+  "title_romaji": "don"
+ },
+ "sasshu": {
+  "title_kana": "ヒットマン",
+  "title_romaji": "hittoman"
+ },
+ "seiai": {
+  "title_kana": "セクシャルラブ",
+  "title_romaji": "sekusharu rabu"
+ },
+ "step-nakaji": {
+  "title_kana": "ステップ",
+  "title_romaji": "suteppu"
+ },
+ "tabidachi-no-bikku-ueebu": {
+  "title_kana": "タビダチノビッグウェーブ",
+  "title_romaji": "tabidachi no biggu webu"
+ },
+ "tokyo-mugenku": {
+  "title_kana": "トーキョードリームエリア",
+  "title_romaji": "tokyo dorimu eria"
+ },
+ "toppuku-kyousoukyoku": {
+  "title_kana": "トップクラプソディー",
+  "title_romaji": "toppuku rapusodei"
+ },
+ "turbulence": {
+  "title_kana": "タービュレンス",
+  "title_romaji": "tabyurensu"
+ },
+ "up-to-date": {
+  "title_kana": "アップツウデイト",
+  "title_romaji": "appu tsuu deito"
+ },
+ "youkaibana": {
+  "title_kana": "ヨウカイバナ",
+  "title_romaji": "youkai bana"
+ },
+ "zensoukyoku": {
+  "title_kana": "フォアシュピール",
+  "title_romaji": "foashupiru"
+ },
+ "2-banme-no-onegai-ha": {
+  "title_kana": "ニバンメノオネガイワ",
+  "title_romaji": "nibanme no onegai wa"
+ },
+ "3-ha-kirai": {
+  "title_kana": "3ワキライ",
+  "title_romaji": "wa kirai"
+ },
+ "7-genme-ha-himitsu": {
+  "title_kana": "ナナゲンメワヒミツ",
+  "title_romaji": "nanagenme wa himitsu"
+ },
+ "ai-ha-kaku-katariki": {
+  "title_kana": "アイワカクカタリキ",
+  "title_romaji": "ai wa kaku katariki"
+ },
+ "aihakouzui": {
+  "title_kana": "アイワコウズイ",
+  "title_romaji": "aihakouzui"
+ },
+ "aisazu-ni-wa-irarenai": {
+  "title_kana": "アイサズニワイラレナイ",
+  "title_romaji": "aisazu ni wa irarenai"
+ },
+ "aisuru-mono-ha-sukuwareru": {
+  "title_kana": "アイスルモノワスクワレル",
+  "title_romaji": "aisuru mono wa sukuwareru"
+ },
+ "akaboshi-tamiko-no-guranma-onna-o-ageru-setsuyakujutsu": {
+  "title_kana": "アカボシタミコノグランマオンナオアゲルセツヤクジュツ",
+  "title_romaji": "akaboshi tamiko no guranma onna o ageru setsuyakujutsu"
+ },
+ "akatsuki-no-umi-o-yuke": {
+  "title_kana": "アカツキノウミオユケ",
+  "title_romaji": "akatsuki no umi o yuke"
+ },
+ "akuma-ha-nemura-nai": {
+  "title_kana": "アクマワネムラナイ",
+  "title_romaji": "akuma wa nemura nai"
+ },
+ "akuma-wa-nemurazu": {
+  "title_kana": "アクマワネムラズ",
+  "title_romaji": "akuma wa nemurazu"
+ },
+ "anata-dake-o": {
+  "title_kana": "アナタダケオ",
+  "title_romaji": "anata dake o"
+ },
+ "anata-ha-ano-hoshi-no-moto-ni": {
+  "title_kana": "アナタワアノホシノモトニ",
+  "title_romaji": "anata wa ano hoshi no moto ni"
+ },
+ "anata-ni-hana-o-sasagemashou": {
+  "title_kana": "アナタニハナオササゲマショウ",
+  "title_romaji": "anata ni hana o sasagemashou"
+ },
+ "anata-ni-wa-kiken-na-kaori": {
+  "title_kana": "アナタニワキケンナカオリ",
+  "title_romaji": "anata ni wa kikenna kaori"
+ },
+ "aru-hi-totsuzen-koi-ha-kuru": {
+  "title_kana": "アルヒトツゼンコイワクル",
+  "title_romaji": "aru hi totsuzen koi wa kuru"
+ },
+ "arujaanon-ni-yurikago-o": {
+  "title_kana": "アルジャーノンニユリカゴオ",
+  "title_romaji": "arujanon ni yurikago o"
+ },
+ "archimedes-wa-te-o-yogosanai": {
+  "title_kana": "アルキメデスワテオヨゴサナイ",
+  "title_romaji": "arukimedesu wa te o yogosanai"
+ },
+ "ashita-ha-ashita-no-hi-ga-noboru": {
+  "title_kana": "アシタワアシタノヒガノボル",
+  "title_romaji": "ashita wa ashita no hi ga noboru"
+ },
+ "ashita-ha-docchi-da": {
+  "title_kana": "アシタワドッチダ",
+  "title_romaji": "ashita wa docchi da"
+ },
+ "atashi-ha-pet": {
+  "title_kana": "アタシワペット",
+  "title_romaji": "atashi wa petto"
+ },
+ "atashi-ha-sore-o-gamandekinai": {
+  "title_kana": "アタシワソレオガマンデキナイ",
+  "title_romaji": "atashi wa sore o gamandekinai"
+ },
+ "atashi-no-onna-ni-te-o-dasuna": {
+  "title_kana": "アタシノオンナニテオダスナ",
+  "title_romaji": "atashi no onna ni te o dasuna"
+ },
+ "atashihakai": {
+  "title_kana": "アタシワカイ",
+  "title_romaji": "atashihakai"
+ },
+ "ayame-wa-aru-asa-totsuzen-ni": {
+  "title_kana": "アヤメワアルアサトツゼンニ",
+  "title_romaji": "ayame wa aru asa totsuzen ni"
+ },
+ "bara-no-hitomi-ha-bakudan": {
+  "title_kana": "バラノヒトミワバクダン",
+  "title_romaji": "bara no hitomi wa bakudan"
+ },
+ "boku-ga-katai-ishi-o-butsukeruto-kimi-ha-itai-to-itte-kureru-darouka": {
+  "title_kana": "ボクガカタイイシオブツケルトキミワイタイトイッテクレルダロウカ",
+  "title_romaji": "boku ga katai ishi o butsukeruto kimi wa itai to itte kureru darouka"
+ },
+ "boku-ha-kimi-no-tameno-boku": {
+  "title_kana": "ボクワキミノタメノボク",
+  "title_romaji": "boku wa kimi no tameno boku"
+ },
+ "boku-ha-kiss-de-uso-o-tsuku": {
+  "title_kana": "ボクワキスデウソオツク",
+  "title_romaji": "boku wa kisu de uso o tsuku"
+ },
+ "boku-ha-ne": {
+  "title_kana": "ボクワネ",
+  "title_romaji": "boku wa ne"
+ },
+ "boku-no-chikyuu-o-mamotte": {
+  "title_kana": "ボクノチキュウオマモッテ",
+  "title_romaji": "boku no chikyuu o mamotte"
+ },
+ "boku-no-kanojo-ha-18sai": {
+  "title_kana": "ボクノカノジョワジュウハッサイ",
+  "title_romaji": "boku no kanojo wa juuhassai"
+ },
+ "boku-o-tsutsumu-tsuki-no-hikari": {
+  "title_kana": "ボクオツツムツキノヒカリ",
+  "title_romaji": "boku o tsutsumu tsuki no hikari"
+ },
+ "boku-tachi-ha-asu-ni-mukatte-ikiru-no-da": {
+  "title_kana": "ボクタチワアスニムカッテイキルノダ",
+  "title_romaji": "boku tachi wa asu ni mukatte ikiru no da"
+ },
+ "bokuhamangaka": {
+  "title_kana": "ボクワマンガカ",
+  "title_romaji": "boku wa mangaka"
+ },
+ "boku-wa-rounin-doutei-papa": {
+  "title_kana": "ボクワロウニンドウテイパパ",
+  "title_romaji": "boku wa rounin doutei papa"
+ },
+ "bokura-ha-itsumo": {
+  "title_kana": "ボクラワイツモ",
+  "title_romaji": "bokura wa itsumo"
+ },
+ "bokura-no-mura-ni-ha-mizuumi-ga-atta": {
+  "title_kana": "ボクラノムラニワミズウミガアッタ",
+  "title_romaji": "bokura no mura ni wa mizuumi ga atta"
+ },
+ "botamochi-o-sagashite": {
+  "title_kana": "ボタモチオサガシテ",
+  "title_romaji": "botamochi o sagashite"
+ },
+ "boushi-otoko-wa-nemurenai": {
+  "title_kana": "ボウシオトコワネムレナイ",
+  "title_romaji": "boushi otoko wa nemurenai"
+ },
+ "chiisai-hitsuji-ha-yume-o-miru": {
+  "title_kana": "チイサイヒツジワユメオミル",
+  "title_romaji": "chiisai hitsuji wa yume o miru"
+ },
+ "chikaku-he-ikitai-hikyou-to-shite-no-kinjo-butai-wa-eguchi-to-iu-ramen-ya": {
+  "title_kana": "チカクヘイキタイヒキョウトシテノキンジョブタイワエグチトイウラーメンヤ",
+  "title_romaji": "chikaku he ikitai hikyou toshite no kinjo butai wa e guchi toiu ramenya"
+ },
+ "chi-o-hau-sakana-hideo-no-seishun-nikki": {
+  "title_kana": "チオハウサカナヒデオノセイシュンニッキ",
+  "title_romaji": "chi o hau sakana hide ono seishun nikki"
+ },
+ "code-name-ha-baby-face": {
+  "title_kana": "コードネームワベイビーフェイス",
+  "title_romaji": "kodo nemu wa beibi feisu"
+ },
+ "daisuki-ga-mushi-ha-tadashi-kun-no": {
+  "title_kana": "ダイスキガムシワタダシクンノ",
+  "title_romaji": "daisuki ga mushi wa tadashikun no"
+ },
+ "dareka-kono-ko-o-shikatte": {
+  "title_kana": "ダレカコノコオシカッテ",
+  "title_romaji": "dareka kono ko o shikatte"
+ },
+ "doyoubi-ni-ha-kitto-iku-kara": {
+  "title_kana": "ドヨウビニワキットイクカラ",
+  "title_romaji": "doyoubi ni wa kitto iku kara"
+ },
+ "fair-lady-ha-namida-o-nagasu": {
+  "title_kana": "フェアレディワナミダオナガス",
+  "title_romaji": "fea redei wa namida o nagasu"
+ },
+ "furimuku-na-kimi-ha": {
+  "title_kana": "フリムクナキミワ",
+  "title_romaji": "furimuku na kimi wa"
+ },
+ "furin-to-iu-na-no-koi-o-shita": {
+  "title_kana": "フリントイウナノコイオシタ",
+  "title_romaji": "furin to iu na no koi o shita"
+ },
+ "fuyu-no-niji-o-mi-ni-ikou": {
+  "title_kana": "フユノニジオミニイコウ",
+  "title_romaji": "fuyu no niji o mi ni ikou"
+ },
+ "ganbaru-mono-ha-sukuwareru": {
+  "title_kana": "ガンバルモノワスクワレル",
+  "title_romaji": "ganbaru mono wa sukuwareru"
+ },
+ "ganso-jinsei-to-ha-nanda": {
+  "title_kana": "ガンソジンセイトワナンダ",
+  "title_romaji": "ganso jinsei to wa nanda"
+ },
+ "gegege-no-jinsei-waga-michi-o-yuku": {
+  "title_kana": "ゲゲゲノジンセイワガミチオユク",
+  "title_romaji": "gegege no jinsei waga michi o yuku"
+ },
+ "glass-no-kutsu-ha-niawanai": {
+  "title_kana": "ガラスノクツワニアワナイ",
+  "title_romaji": "garasu no kutsu wa niawanai"
+ },
+ "god-does-not-play-furanai": {
+  "title_kana": "カミワサイコロオフラナイ",
+  "title_romaji": "kami wa saikoro o furanai"
+ },
+ "gunyou-kenjuu-government-o-motta-shounen": {
+  "title_kana": "グンヨウケンジュウガバメントオモッタショウネン",
+  "title_romaji": "gunyou kenjuu gabamento o motta shounen"
+ },
+ "gyakkouakujohayarukotogaoosugiru": {
+  "title_kana": "ギャッコウアクジョワヤルコトガオオスギル",
+  "title_romaji": "gyakkou akujo wa yaru koto ga oosugiru"
+ },
+ "hakushaku-sama-ha-yokujou-suru": {
+  "title_kana": "ハクシャクサマワヨクジョウスル",
+  "title_romaji": "hakushaku sama wa yokujou suru"
+ },
+ "hana-ha-kasukani": {
+  "title_kana": "ハナワカスカニ",
+  "title_romaji": "hana wa kasukani"
+ },
+ "hana-ha-saku-ka": {
+  "title_kana": "ハナワサクカ",
+  "title_romaji": "hana wa saku ka"
+ },
+ "happy-ha-soko-ni-aru": {
+  "title_kana": "ハッピーワソコニアル",
+  "title_romaji": "happi wa soko ni aru"
+ },
+ "hareta-hi-wa-gakkou-o-yasunde": {
+  "title_kana": "ハレタヒワガッコウオヤスンデ",
+  "title_romaji": "hareta hi wa gakkou o yasun de"
+ },
+ "haru-ha-akebono-satsujin-jiken": {
+  "title_kana": "ハルワアケボノサツジンジケン",
+  "title_romaji": "haru wa akebono satsujin jiken"
+ },
+ "harukeshi-kawa-o-wataru": {
+  "title_kana": "ハルケシカワオワタル",
+  "title_romaji": "harukeshi kawa o wataru"
+ },
+ "hatsukakan-wa-naku-deshou": {
+  "title_kana": "ハツカカンワナクデショウ",
+  "title_romaji": "hatsukakan wa nakudeshou"
+ },
+ "hatsukoi-o-yumemite": {
+  "title_kana": "ハツコイオユメミテ",
+  "title_romaji": "hatsukoi o yumemite"
+ },
+ "herumesu-ai-ha-kaze-no-gotoku": {
+  "title_kana": "ヘルメスアイワカゼノゴトク",
+  "title_romaji": "herumesu ai wa kaze no gotoku"
+ },
+ "hirokaneryuu-kouhansei-wa-jinsei-tanoshindamon-gachi": {
+  "title_kana": "ヒロカネリュウコウワンセイワジンセイタノシンダモンガチ",
+  "title_romaji": "hirokaneryuu kouhansei wa jinsei tanoshindamon gachi"
+ },
+ "hisho-ha-madonna": {
+  "title_kana": "ヒショワマドンナ",
+  "title_romaji": "hisho wa madonna"
+ },
+ "hitodama-o-kau-otoko-kaiki-senketsu-no-me": {
+  "title_kana": "ヒトダマオカウオトコカイキセンケツノメ",
+  "title_romaji": "hitodama o kau otoko kaiki senketsu no me"
+ },
+ "hitode-ha-konya-mo-matteiru": {
+  "title_kana": "ヒトデワコンヤモマッテイル",
+  "title_romaji": "hitode wa konya mo matteiru"
+ },
+ "hitoribocchi-ha-samishikute": {
+  "title_kana": "ヒトリボッチワサミシクテ",
+  "title_romaji": "hitoribocchi wa samishikute"
+ },
+ "ikichi-o-suu-youjo": {
+  "title_kana": "イキチオスウヨウジョ",
+  "title_romaji": "ikichi o suu youjo"
+ },
+ "ima-kanjiteiru-koto-o": {
+  "title_kana": "イマカンジテイルコトオ",
+  "title_romaji": "ima kanjiteiru koto o"
+ },
+ "invader-ha-ai-o-daku": {
+  "title_kana": "インベーダーワアイオダク",
+  "title_romaji": "inbeda wa ai o daku"
+ },
+ "itsumo-kokoro-ni-taiyou-o-yamada": {
+  "title_kana": "イツモココロニタイヨウオ",
+  "title_romaji": "itsumo kokoro ni taiyou o"
+ },
+ "jagan-ha-gachirin-ni-tobu": {
+  "title_kana": "ジャガンワガチリンニトブ",
+  "title_romaji": "jagan wa gachirin ni tobu"
+ },
+ "jierashii-o-tomete": {
+  "title_kana": "ジェラシーオトメテ",
+  "title_romaji": "jierashi o tomete"
+ },
+ "jinsei-ha-iroiroda": {
+  "title_kana": "ジンセイワイロイロダ",
+  "title_romaji": "jinsei wa iroiroda"
+ },
+ "jinsei-to-ha-nanda": {
+  "title_kana": "ジンセイトワナンダ",
+  "title_romaji": "jinsei to wa nanda"
+ },
+ "kaaman-ni-shirei-o": {
+  "title_kana": "カーマンニシレイオ",
+  "title_romaji": "kaman ni shirei o"
+ },
+ "kami-no-na-ha": {
+  "title_kana": "カミノナワ",
+  "title_romaji": "kami no na wa"
+ },
+ "kami-o-kirimashouka": {
+  "title_kana": "カミオキリマショウカ",
+  "title_romaji": "kami o kirimashou ka"
+ },
+ "kankanbashi-o-watatte": {
+  "title_kana": "カンカンバシオワタッテ",
+  "title_romaji": "kankanbashi o watatte"
+ },
+ "kanojo-ha-delicate": {
+  "title_kana": "カノジョワデリケート",
+  "title_romaji": "kanojo wa deriketo"
+ },
+ "kanojo-wa-sore-o-gaman-dekinai": {
+  "title_kana": "カノジョワソレオガマンデキナイ",
+  "title_romaji": "kanojo wa sore o gaman dekinai"
+ },
+ "kenhamichinari": {
+  "title_kana": "ケンワミチナリ",
+  "title_romaji": "ken wa michinari"
+ },
+ "kenja-ha-nemuru": {
+  "title_kana": "ケンジャワネムル",
+  "title_romaji": "kenja wa nemuru"
+ },
+ "kibun-wa-groovy": {
+  "title_kana": "キブンワグルービー",
+  "title_romaji": "kibun wa gurubi"
+ },
+ "kikaseteyo-ai-no-kotoba-o": {
+  "title_kana": "キカセテヨアイノコトバオ",
+  "title_romaji": "kikaseteyo ai no kotoba o"
+ },
+ "kimi-ga-boku-o-mite-itakara": {
+  "title_kana": "キミガボクオミテイタカラ",
+  "title_romaji": "kimi ga boku o mite itakara"
+ },
+ "kimi-ha-ai-ni-naru": {
+  "title_kana": "キミワアイニナル",
+  "title_romaji": "kimi wa ai ni naru"
+ },
+ "kimi-ha-ai-o-utau": {
+  "title_kana": "キミワアイオウタウ",
+  "title_romaji": "kimi wa ai o utau"
+ },
+ "kimi-ha-boku-no-mono": {
+  "title_kana": "キミワボクノモノ",
+  "title_romaji": "kimi wa boku no mono"
+ },
+ "kimi-ha-boku-no-taiyou-da": {
+  "title_kana": "キミワボクノタイヨウダ",
+  "title_romaji": "kimi wa boku no taiyou da"
+ },
+ "kimi-ha-boku-no-toriko-nare": {
+  "title_kana": "キミワボクノトリコナレ",
+  "title_romaji": "kimi wa boku no toriko nare"
+ },
+ "kimi-ha-bokura-no-taiyou-da": {
+  "title_kana": "キミワボクラノタイヨウダ",
+  "title_romaji": "kimi wa bokura no taiyou da"
+ },
+ "kimi-ha-suki-no-daimeishi": {
+  "title_kana": "キミワスキノダイメイシ",
+  "title_romaji": "kimi wa suki no daimeishi"
+ },
+ "kimi-o-noseta-fune": {
+  "title_kana": "キミオノセタフネ",
+  "title_romaji": "kimi o noseta fune"
+ },
+ "kimidake-ni-ai-o": {
+  "title_kana": "キミダケニアイオ",
+  "title_romaji": "kimidake ni ai o"
+ },
+ "kimitachi-wa-midori-no-igusuri": {
+  "title_kana": "キミタチワミドリノイグスリ",
+  "title_romaji": "kimitachi wa midori no i gusuri"
+ },
+ "kindan-no-koi-o-shiyou": {
+  "title_kana": "キンダンノコイオシヨウ",
+  "title_romaji": "kindan no koi o shiyou"
+ },
+ "kiss-wa-hitomi-ni-shite": {
+  "title_kana": "キッスワメニシテ",
+  "title_romaji": "kissu wa me ni shite"
+ },
+ "kisu-o-hitotsu-todoketekure": {
+  "title_kana": "キスオヒトツトドケテクレ",
+  "title_romaji": "kisu o hitotsu todoketekure"
+ },
+ "kodomo-ha-byouki-o-tabete-iru": {
+  "title_kana": "コドモワビョウキオタベテイル",
+  "title_romaji": "kodomo wa byouki o tabete iru"
+ },
+ "koi-ha-hitotsuyane-no-shita-de": {
+  "title_kana": "コイワヒトツヤネノシタデ",
+  "title_romaji": "koi wa hitotsuyane no shita de"
+ },
+ "koi-ha-i-na-mono-myou-na-mono": {
+  "title_kana": "コイワイナモノミョウナモノ",
+  "title_romaji": "koi wa i na mono myou na mono"
+ },
+ "koi-ha-itsumo-amando-pink": {
+  "title_kana": "コイワイツモアマンドピンク",
+  "title_romaji": "koi wa itsumo amando pinku"
+ },
+ "koi-ha-itsumo-arashi-no-youni": {
+  "title_kana": "コイワイツモアラシノヨウニ",
+  "title_romaji": "koi wa itsumo arashi no youni"
+ },
+ "koibito-ha-mori-ni-iru": {
+  "title_kana": "コイビトワモリニイル",
+  "title_romaji": "koibito wa mori ni iru"
+ },
+ "koihamiracle": {
+  "title_kana": "コイワミラクル",
+  "title_romaji": "koi wa mirakuru"
+ },
+ "koko-ha-green-uddo": {
+  "title_kana": "ココワグリーンウッド",
+  "title_romaji": "koko wa gurin uddo"
+ },
+ "kokoro-ni-hana-o": {
+  "title_kana": "ココロニハナオ",
+  "title_romaji": "kokoro ni hana o"
+ },
+ "kokoro-okinaku-shouki-o-sutee": {
+  "title_kana": "ココロオキナクショウキオステエ",
+  "title_romaji": "kokoro okinaku shouki o sute e"
+ },
+ "konna-ni-kimi-o-ai-rabu-yuu": {
+  "title_kana": "コーンナニキミオ",
+  "title_romaji": "konnanikimio"
+ },
+ "konna-yoru-ha-soba-ni-ite": {
+  "title_kana": "コンナヨルワソバニイテ",
+  "title_romaji": "konna yoru wa soba ni ite"
+ },
+ "konnichiha-otokotachi": {
+  "title_kana": "コンニチワオトコタチ",
+  "title_romaji": "konnichiwa otokotachi"
+ },
+ "konpeito-ha-amai": {
+  "title_kana": "コンペイトワアマイ",
+  "title_romaji": "konpeito wa amai"
+ },
+ "konya-ha-gekkou-shounen": {
+  "title_kana": "コンヤワゲッコウショウネン",
+  "title_romaji": "konya wa gekkou shounen"
+ },
+ "kotae-ha-3tsu": {
+  "title_kana": "コタエワミツ",
+  "title_romaji": "kotae wa mitsu"
+ },
+ "kumo-o-tsukamu": {
+  "title_kana": "クモオツカム",
+  "title_romaji": "kumo o tsukamu"
+ },
+ "kumowoketobase": {
+  "title_kana": "クモオケトバセ",
+  "title_romaji": "kumo o ketobase"
+ },
+ "lady-emu-o-sagase": {
+  "title_kana": "レディーエムオサガセ",
+  "title_romaji": "redei emu o sagase"
+ },
+ "leonard-genshou-ni-ha-wake-ga-aru": {
+  "title_kana": "レナードゲンショウニワワケガアル",
+  "title_romaji": "renado genshou ni wa wake ga aru"
+ },
+ "lion-ha-okite-iru": {
+  "title_kana": "ライオンワオキテイル",
+  "title_romaji": "raion wa okite iru"
+ },
+ "lost-girl-ha-koi-o-suru": {
+  "title_kana": "ロストガールワコイオスル",
+  "title_romaji": "rosuto garu wa koi o suru"
+ },
+ "madonna-ha-nemuranai": {
+  "title_kana": "マドンナワネムラナイ",
+  "title_romaji": "madonna wa nemuranai"
+ },
+ "madowoakereba": {
+  "title_kana": "マドオアケレバ",
+  "title_romaji": "mado o akere ba"
+ },
+ "mahou-o-shinjirukai": {
+  "title_kana": "マホウオシンジルカイ",
+  "title_romaji": "mahou o shinjirukai"
+ },
+ "mahou-shoujo-lyrical-nanoha-strikers-the-comics": {
+  "title_kana": "マホウショウジョリリカルナノワstrikersTHECOMICS",
+  "title_romaji": "mahou shoujo ririkaru nanoha"
+ },
+ "maigo-no-bambi-ni-kiss-o-1mm": {
+  "title_kana": "マイゴノバンビニキスオイチミリ",
+  "title_romaji": "maigo no banbi ni kisu o ichimiri"
+ },
+ "mama-ha-tenparist": {
+  "title_kana": "ママワテンパリスト",
+  "title_romaji": "mama wa tenparisuto"
+ },
+ "mattanashi-yoshiko-ha-old-lady": {
+  "title_kana": "マッタナシヨシコワオールドレディー",
+  "title_romaji": "mattanashi yoshiko wa orudo redei"
+ },
+ "megane-goshi-no-sora-ha": {
+  "title_kana": "メガネゴシノソラワ",
+  "title_romaji": "megane goshi no sora wa"
+ },
+ "meikyuu-wa-kaoru": {
+  "title_kana": "メイキュウワカオル",
+  "title_romaji": "meikyuu wa kaoru"
+ },
+ "meshimase-hana-o": {
+  "title_kana": "メシマセハナオ",
+  "title_romaji": "meshimase hana o"
+ },
+ "miihaa-bonbon": {
+  "title_kana": "ミーワーボンボン",
+  "title_romaji": "miha bonbon"
+ },
+ "mou-hatarakitakunaindesu-boukensha-nanka-yameteyaru": {
+  "title_kana": "「モウ‥‥ハタラキタクナインデス」ボウケンシャナンカヤメテヤル。イマサラ、タイグウオカエルカラトオネガイイサレテモオコトワリデス。ボクワゼーッタイハタラキマセン。",
+  "title_romaji": "mou hatarakitakunaindesu boukensha nanka yameteyaru imasara taiguu o kaeru kara to onegaiisaretemo okotowaridesu bokuhazettai hatarakimasen"
+ },
+ "nagashima-o-ageru": {
+  "title_kana": "ナガシマオアゲル",
+  "title_romaji": "nagashima o ageru"
+ },
+ "naito-ha-oatsui-no-ga-osuki": {
+  "title_kana": "ナイトワオアツイノガオスキ",
+  "title_romaji": "naito wa oatsui no ga osuki"
+ },
+ "namida-o-rappingu": {
+  "title_kana": "ナミダオラッピング",
+  "title_romaji": "namida o rappingu"
+ },
+ "nanji-chikai-no-kuchizuke-o": {
+  "title_kana": "ナンジチカイノクチズケオ",
+  "title_romaji": "nanji chikai no kuchizuke o"
+ },
+ "negao-ha-micha-iya": {
+  "title_kana": "ネガオワミチャイヤッ",
+  "title_romaji": "negao wa micha iya"
+ },
+ "nemurenu-mori-no-hime-ookami-o-daku": {
+  "title_kana": "ネムレヌモリノヒメオオカミオダク",
+  "title_romaji": "nemurenu mori no hime ookami o daku"
+ },
+ "nemurenu-yoru-ha-knock-shite": {
+  "title_kana": "ネムレヌヨルワノックシテ",
+  "title_romaji": "nemurenu yoru wa nokku shite"
+ },
+ "nemuri-hime-ha-yume-o-minai": {
+  "title_kana": "ネムリヒメワユメオミナイ",
+  "title_romaji": "nemuri hime wa yume o minai"
+ },
+ "nichiyoubi-ni-ha-ame-ga-futte": {
+  "title_kana": "ニチヨウビニワアメガフッテ",
+  "title_romaji": "nichiyoubi ni wa ame ga futte"
+ },
+ "nose-kun-ha-daimeiwaku": {
+  "title_kana": "ノセクンワダイメイワク",
+  "title_romaji": "nose kun wa daimeiwaku"
+ },
+ "okaa-san-ha-akagenoan-ga-daisuki": {
+  "title_kana": "オカアサンワアカゲノアンガダイスキ",
+  "title_romaji": "okaasan wa akagenoan ga daisuki"
+ },
+ "omae-ga-sekai-o-kowashitai-nara": {
+  "title_kana": "オマエガセカイオコワシタイナラ",
+  "title_romaji": "omae ga sekai o kowashitai nara"
+ },
+ "omae-ha-zettai-ore-no-mono": {
+  "title_kana": "オマエワゼッタイオレノモノ",
+  "title_romaji": "omae wa zettai ore no mono"
+ },
+ "omiyage-wa-naani": {
+  "title_kana": "オミヤゲワナアニ",
+  "title_romaji": "o miyage wa naani"
+ },
+ "onaji-tsuki-o-miteiru": {
+  "title_kana": "オナジツキオミテイル",
+  "title_romaji": "onaji tsuki o miteiru"
+ },
+ "onaka-ha-suita": {
+  "title_kana": "オナカワスイタ",
+  "title_romaji": "onaka wa suita"
+ },
+ "onna-no-teki-ha-onna": {
+  "title_kana": "オンナノテキワオンナ",
+  "title_romaji": "onna no teki wa onna"
+ },
+ "oohara-2-chi-no-2saiji-o-amaku-mitemashita": {
+  "title_kana": "オオハラサンチノニサイジオアマクミテマシタ",
+  "title_romaji": "ooharasan chino nisaiji o amaku mi temashita"
+ },
+ "ore-ha-pikaichi": {
+  "title_kana": "オレワピカイチ",
+  "title_romaji": "ore wa pikaichi"
+ },
+ "ore-o-moritatero": {
+  "title_kana": "オレオモリタテロ",
+  "title_romaji": "ore o moritatero"
+ },
+ "ore-wa-onna-ga-kirai-da": {
+  "title_kana": "オレワオンナガキライダ",
+  "title_romaji": "ore wa onna ga kiraida"
+ },
+ "orei-ha-mite-no-okaeri": {
+  "title_kana": "オレイワミテノオカエリ",
+  "title_romaji": "orei wa mite no okaeri"
+ },
+ "ore-niha-ore-no-uta-ga-aru": {
+  "title_kana": "オレニワオレノウタガアル",
+  "title_romaji": "ore ni wa ore no uta ga aru"
+ },
+ "osaka-ha-moete-iruka": {
+  "title_kana": "オオサカワモエテイルカ",
+  "title_romaji": "oosaka wa moete iruka"
+ },
+ "otogibanashi-o-anata-ni": {
+  "title_kana": "オトギバナシオアナタニ",
+  "title_romaji": "otogibanashi o anata ni"
+ },
+ "otonari-ha-pekepeke": {
+  "title_kana": "オトナリワペケペケ",
+  "title_romaji": "otonari wa pekepeke"
+ },
+ "ou-sama-ha-neko-ga-kirai": {
+  "title_kana": "オウサマワネコガキライ",
+  "title_romaji": "ousama wa neko ga kirai"
+ },
+ "oya-ni-ha-naisho": {
+  "title_kana": "オヤニワナイショ",
+  "title_romaji": "oya ni wa naisho"
+ },
+ "pachisuro-kibun-ha-konohazumi": {
+  "title_kana": "パチスロキブンワコノハヅミ",
+  "title_romaji": "pachisuro kibun wa konohazumi"
+ },
+ "papa-ha-oomono": {
+  "title_kana": "パパワオオモノ",
+  "title_romaji": "papa wa oomono"
+ },
+ "paradise-o-sagashite": {
+  "title_kana": "パラダイスオサガシテ",
+  "title_romaji": "paradaisu o sagashite"
+ },
+ "piisu-o-sagase": {
+  "title_kana": "ピースオサガセ",
+  "title_romaji": "pisu o sagase"
+ },
+ "pikachuu-ha-meitantei": {
+  "title_kana": "ピカチュウワメイタンテイ",
+  "title_romaji": "pikachuu wa meitantei"
+ },
+ "popcorn-o-hoobatte": {
+  "title_kana": "ポップコーンオホオバッテ",
+  "title_romaji": "poppukon o hoobatte"
+ },
+ "princess-ni-kuchizuke-o": {
+  "title_kana": "プリンセスニクチズケオ",
+  "title_romaji": "purinsesu ni kuchizuke o"
+ },
+ "reitetsushiiiioohainakanomegaminikoiwosuru": {
+  "title_kana": "レイテツシーイーオーワイナカノメガミニコイオスル",
+  "title_romaji": "reitetsu shiio wa inaka no megami ni koi o suru"
+ },
+ "ruuruu-wa-chiisana-tomodachi": {
+  "title_kana": "ルウルウワチイサナトモダチ",
+  "title_romaji": "ruuruu wa chiisana tomodachi"
+ },
+ "ryouki-yume-ha-yoru-hiraku": {
+  "title_kana": "リョウキユメワヨルヒラク",
+  "title_romaji": "ryouki yume wa yoru hiraku"
+ },
+ "saikena-natsu-o-yokohama-de": {
+  "title_kana": "サイケナナツオヨコハマデ",
+  "title_romaji": "saikena natsu o yokohama de"
+ },
+ "saitou-takawo-gekiga-no-sekai": {
+  "title_kana": "サイトウタカオゲキガノセカイ",
+  "title_romaji": "saitou takao gekiga no sekai"
+ },
+ "sayonara-wa-kotoba-dewa-iwanai": {
+  "title_kana": "サヨナラワコトバデワイワナイ",
+  "title_romaji": "sayonara wa kotoba deha iwanai"
+ },
+ "sekai-ha-bokura-no-tameni": {
+  "title_kana": "セカイワボクラノタメニ",
+  "title_romaji": "sekai wa bokura no tameni"
+ },
+ "sekai-ha-happy-de-dekiteru": {
+  "title_kana": "セカイワハッピーデデキテル",
+  "title_romaji": "sekai wa happi de dekiteru"
+ },
+ "sekai-o-ageyou": {
+  "title_kana": "セカイオアゲヨウ",
+  "title_romaji": "sekai o ageyou"
+ },
+ "sekaiichi-mijikai-uta-o-kimi-ni": {
+  "title_kana": "セカイイチミジカイウタオキミニ",
+  "title_romaji": "sekaiichi mijikai uta o kimi ni"
+ },
+ "sensei-ha-egoist": {
+  "title_kana": "センセイワエゴイスト",
+  "title_romaji": "sensei wa egoisuto"
+ },
+ "sensei-ha-sadistic": {
+  "title_kana": "センセイワサディスティック",
+  "title_romaji": "sensei wa sadeisuteikku"
+ },
+ "sensei-ha-yoi-ko": {
+  "title_kana": "センセイワヨイコ",
+  "title_romaji": "sensei wa yoi ko"
+ },
+ "sentou-jousai-masurawo": {
+  "title_kana": "セントウジョウサイマスラオ",
+  "title_romaji": "sentou jousai masurao"
+ },
+ "shijin-wa-ichinichi-ni-shite-narazu": {
+  "title_kana": "シジンワイチニチニシテナラズ",
+  "title_romaji": "shijin wa ichinichi ni shi te narazu"
+ },
+ "shitsuji-wa-dai-tan-futeki-ni-uso-o-tsuku": {
+  "title_kana": "シツジワダイタンフテキニウソオツク",
+  "title_romaji": "shitsuji wa daitan futeki ni uso o tsuku"
+ },
+ "shizuka-wa-otomeza": {
+  "title_kana": "シズカワオトメザ",
+  "title_romaji": "shizuka wa otomeza"
+ },
+ "shuumatsu-ni-hanataba-o-daite": {
+  "title_kana": "シュウマツニハナタバオダイテ",
+  "title_romaji": "shuumatsu ni hanataba o daite"
+ },
+ "sister-ruka-ha-inoranaide": {
+  "title_kana": "シスタールカワイノラナイデ",
+  "title_romaji": "shisuta ruka wa inoranaide"
+ },
+ "soko-kara-saki-ha": {
+  "title_kana": "ソコカラサキワ",
+  "title_romaji": "soko kara saki wa"
+ },
+ "soko-kara-saki-wa-ke-sera-sera": {
+  "title_kana": "ソコカラサキワケセラセラ",
+  "title_romaji": "soko kara saki wa ke sera sera"
+ },
+ "soredemo-koi-wa-koi": {
+  "title_kana": "ソレデモコイワコイ",
+  "title_romaji": "soredemo koi wa koi"
+ },
+ "soredemo-machi-ha-mawatte-iru": {
+  "title_kana": "ソレデモマチワマワッテイル",
+  "title_romaji": "soredemo machi wa mawatte iru"
+ },
+ "sore-wa-chotto-oishii-kusuri": {
+  "title_kana": "ソレワチョットオイシイクスリ",
+  "title_romaji": "sore wa chotto oishii kusuri"
+ },
+ "soshite-jinsei-to-ha-nanda": {
+  "title_kana": "ソシテジンセイトワナンダ",
+  "title_romaji": "soshite jinsei to wa nanda"
+ },
+ "soshite-kokoro-ha-haru-no-iro": {
+  "title_kana": "ソシテココロワハルノイロ",
+  "title_romaji": "soshite kokoro wa haru no iro"
+ },
+ "soshite-boku-wa-kekkon-ni-hashitta": {
+  "title_kana": "ソシテボクワケッコンニハシッタ",
+  "title_romaji": "soshite boku wa kekkon ni hashitta"
+ },
+ "soto-ha-ii-tenki-dayo": {
+  "title_kana": "ソトワイイテンキダヨ",
+  "title_romaji": "soto wa ii tenki dayo"
+ },
+ "sprinter-ha-nemurenai": {
+  "title_kana": "スプリンターワネムレナイ",
+  "title_romaji": "supurinta wa nemurenai"
+ },
+ "sue-chan-ha-himitsu": {
+  "title_kana": "スエチャンワヒミツ",
+  "title_romaji": "suechan wa himitsu"
+ },
+ "suppon-no-yume-o-miru": {
+  "title_kana": "スッポンノユメオミル",
+  "title_romaji": "suppon no yume o miru"
+ },
+ "suzuran-ha-chi-no-nioi": {
+  "title_kana": "スズランワチノニオイ",
+  "title_romaji": "suzuran wa chi no nioi"
+ },
+ "te-o-tsunaide-aruita": {
+  "title_kana": "テオツナイデアルイタ",
+  "title_romaji": "te o tsunaide aruita"
+ },
+ "teiiesutenseishitawatashigashozokusurubuichuubaajimushonoraibaawozen-in-otoshiniikuhanashi": {
+  "title_kana": "ティーエステンセイシタワタシガショゾクスルブイチューバージムショノライバーオゼンインオトシニイクハナシ",
+  "title_romaji": "teiesutensei shita watashi ga shozoku suru buichubajimusho no raiba o zenin o to shi ni iku hanashi"
+ },
+ "tenshi-o-kudasai": {
+  "title_kana": "テンシオクダサイ",
+  "title_romaji": "tenshi o kudasai"
+ },
+ "tenshi-tachi-ha-nemurenai": {
+  "title_kana": "テンシタチワネムレナイ",
+  "title_romaji": "tenshi tachi wa nemurenai"
+ },
+ "tezuka-osamu-ha-dokoni-iru": {
+  "title_kana": "テズカオサムワドコニイル",
+  "title_romaji": "tezuka osamu wa dokoni iru"
+ },
+ "toki-ni-ha-sentimental": {
+  "title_kana": "トキニワセンチメンタル",
+  "title_romaji": "toki ni wa senchimentaru"
+ },
+ "tonii-no-sebone-ha-yoku-magaru": {
+  "title_kana": "トニーノセボネワヨクマガル",
+  "title_romaji": "toni no sebone wa yoku magaru"
+ },
+ "touruu-blue-ha-kesshite-iroasenai": {
+  "title_kana": "トゥルーブルーワケッシテイロアセナイ",
+  "title_romaji": "touru buru wa kesshite iroasenai"
+ },
+ "tsuki-ha-nandemo-shitteiru-kamo": {
+  "title_kana": "ツキワナンデモシッテイルカモ",
+  "title_romaji": "tsuki wa nandemo shitteiru kamo"
+ },
+ "tsure-ha-papa-1nensei": {
+  "title_kana": "ツレワパパイチネンセイ",
+  "title_romaji": "tsure wa papa ichinensei"
+ },
+ "ue-o-muite-arukou-1986": {
+  "title_kana": "ウエオムイテアルコウ",
+  "title_romaji": "ue o muite arukou"
+ },
+ "ue-o-shita-e-no-giretta": {
+  "title_kana": "ウエオシタヘノジレッタ",
+  "title_romaji": "ue o shita he no jiretta"
+ },
+ "uhauchuusennou": {
+  "title_kana": "ウワウチュウセンノウ",
+  "title_romaji": "u wa uchuusen no u"
+ },
+ "ushi-ni-negai-o": {
+  "title_kana": "ウシニネガイオ",
+  "title_romaji": "ushi ni negai o"
+ },
+ "uta-ha-yo-ni-tsure-kimi-ni-tsure": {
+  "title_kana": "ウタワヨニツレキミニツレ",
+  "title_romaji": "uta wa yo ni tsure kimi ni tsure"
+ },
+ "uta-o-kikasete": {
+  "title_kana": "ウタオキカセテ",
+  "title_romaji": "uta o kikasete"
+ },
+ "wagana-ha-misesu": {
+  "title_kana": "ワガナワミセス",
+  "title_romaji": "wagana wa misesu"
+ },
+ "waihaasashioya": {
+  "title_kana": "ワイワアサシオヤ",
+  "title_romaji": "wai wa asashioya"
+ },
+ "watashi-ha-karasu": {
+  "title_kana": "ワタシワカラス",
+  "title_romaji": "watashi wa karasu"
+ },
+ "watashi-no-neko-ha-ouji-sama": {
+  "title_kana": "ワタシノネコワオウジサマ",
+  "title_romaji": "watashi no neko wa oujisama"
+ },
+ "watashi-no-tamashii-o-tabete-kudasai": {
+  "title_kana": "ワタシノタマシイオタベテクダサイ",
+  "title_romaji": "watashi no tamashii o tabe tekudasai"
+ },
+ "watashihabara": {
+  "title_kana": "ワタシワバラ",
+  "title_romaji": "watashi wa bara"
+ },
+ "yappa-jinsei-to-ha-nanda": {
+  "title_kana": "ヤッパジンセイトワナンダ",
+  "title_romaji": "yappa jinsei to wa nanda"
+ },
+ "yatsu-no-na-ha-maria": {
+  "title_kana": "ヤツノナワマリア",
+  "title_romaji": "yatsu no na wa maria"
+ },
+ "yoru-o-yuku-hito": {
+  "title_kana": "ヨルオユクヒト",
+  "title_romaji": "yoru o yuku hito"
+ },
+ "yoruhasanposha": {
+  "title_kana": "ヨルワサンポシャ",
+  "title_romaji": "yoru wa sanposha"
+ },
+ "yume-ha-utakata": {
+  "title_kana": "ユメワウタカタ",
+  "title_romaji": "yume wa utakata"
+ },
+ "yume-o-miru-dake-de-ii": {
+  "title_kana": "ユメオミルダケデイイ",
+  "title_romaji": "yume o miru dake de ii"
+ },
+ "zoku-ai-ha-kaku-katariki": {
+  "title_kana": "ゾクアイワカクカタリキ",
+  "title_romaji": "zoku ai wa kaku katariki"
+ },
+ "zoku-eguri-no-anata-no-nani-o-egutchau": {
+  "title_kana": "ゾクエグリノアナタノナニオエグッチャウ",
+  "title_romaji": "zoku eguri no anata no nani o egucchau"
+ },
+ "chikyuuwonomu": {
+  "title_kana": "チキュウオノム",
+  "title_romaji": "chikyuu o nomu"
+ },
+ "erufu-san-no-mahou-ryouriten-yousei-joou-to-shite-tensei-shita-keredo-mazu-wa": {
+  "title_kana": "エルフサンノマホウリョウリテンヨウセイジョオウトシテテンセイシタケレドマズワノンビリオリョウリツクリマクリマス",
+  "title_romaji": "erufusan no mahou ryouriten yousei joou to shite tensei shitakeredo mazuwa nonbiri oryouri tsukurimakurimasu"
+ },
+ "ishikawa-kiyuuta-no-yasei-series-1": {
+  "title_kana": "シートンノドウブツキ",
+  "title_romaji": "shiton no doubutsuki"
+ },
+ "jiyunji-no-kyoufu-collection-4": {
+  "title_kana": "ロジウラ",
+  "title_romaji": "roji ura"
+ },
+ "juteimu": {
+  "title_kana": "ジュテイム",
+  "title_romaji": "juteimu"
+ },
+ "kawahara-yumiko-kessakushuu-2": {
+  "title_kana": "ハナヌスビトタチノヨル",
+  "title_romaji": "hananusubitotachi no yoru"
+ },
+ "kuwata-jirou-meisakusen-6": {
+  "title_kana": "シナヤカニヨルワオドル",
+  "title_romaji": "shinayaka ni yoru wa odoru"
+ },
+ "madara-archives": {
+  "title_kana": "マダラアーカイヴス",
+  "title_romaji": "madara akaivusu"
+ },
+ "miko-densetsu": {
+  "title_kana": "ミコデンセツ",
+  "title_romaji": "miko densetsu"
+ },
+ "natte-choudai-oomono-ni": {
+  "title_kana": "ナッテチョウダイオオモノニ",
+  "title_romaji": "natte choudai oomono ni"
+ },
+ "saitou-chiho-kessakushuu-1": {
+  "title_kana": "メオトジテアイ",
+  "title_romaji": "me o tojite ai"
+ },
+ "seijirou-sakura": {
+  "title_kana": "セイジロウザクラ",
+  "title_romaji": "seijirouzakura"
+ },
+ "shin-karate-sangokushi": {
+  "title_kana": "シンカラテサンゴクシ",
+  "title_romaji": "shin karate sangokushi"
+ },
+ "udegashi-no-ten": {
+  "title_kana": "ウデカシノテン",
+  "title_romaji": "udekashi no ten"
+ },
+ "ukiyo-no-fukurou": {
+  "title_kana": "ウキヨノフクロウ",
+  "title_romaji": "ukiyo no fukurou"
+ },
+ "hisauchi-michio-kenkyuu-2-ai-no-tabou-ni-tsuite-sukebe-wa-tsurai-yotsu": {
+  "title_kana": "ヒサウチミチオケンキュウアイノタボウニツイテスケベワツライヨ",
+  "title_romaji": "hisauchi michio kenkyuu ai no tabou ni tsuite sukebe wa tsuraiyo"
+ },
+ "toritsu-mahou-gakuen": {
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "海王社",
+    "imprint": "Kaiohsha comics. Gush comics",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784877242879",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/2569/2000002802569.jpg?_ex=300x300",
+      "release_date": "2003-08-28"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784877244347",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8772/87724434.jpg?_ex=200x200",
+      "release_date": "2005-12-28"
+     }
+    ]
+   }
+  ],
+  "year_started": 2003,
+  "year_ended": 2005,
+  "note": "1巻の所に『都立魔法学園入学案内』(イラスト集 9784877245740)が入っていた。本当の1巻は 9784877242879 = 2003-08(国会図書館・元の書誌)。表紙は電子版1巻の絵"
+ },
+ "shabake-manga": {
+  "title": "しゃばけ",
+  "title_kana": "シャバケ",
+  "title_romaji": "shabake",
+  "title_en": null,
+  "authors": [
+   {
+    "name": "みもり",
+    "role": "artist"
+   }
+  ],
+  "original_authors": [
+   {
+    "name": "畠中恵",
+    "role": "writer"
+   }
+  ],
+  "editions": [
+   {
+    "type": "standard",
+    "label": "通常版",
+    "publisher": "新潮社",
+    "imprint": "バンチコミックス",
+    "volumes": [
+     {
+      "number": 1,
+      "asin": null,
+      "isbn13": "9784107720634",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0634/9784107720634.jpg?_ex=300x300",
+      "release_date": "2018-04-09"
+     },
+     {
+      "number": 2,
+      "asin": null,
+      "isbn13": "9784107721983",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1983/9784107721983.jpg?_ex=300x300",
+      "release_date": "2019-07-09"
+     },
+     {
+      "number": 3,
+      "asin": null,
+      "isbn13": "9784107724038",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4038/9784107724038_1_2.jpg?_ex=300x300",
+      "release_date": "2021-07-08"
+     },
+     {
+      "number": 4,
+      "asin": null,
+      "isbn13": "9784107726087",
+      "cover_url": "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6087/9784107726087_1_2.jpg?_ex=300x300",
+      "release_date": "2023-06-08"
+     }
+    ]
+   }
+  ],
+  "year_started": 2018,
+  "year_ended": 2023,
+  "note": "1巻と文庫版の所に、何人もの作者の短編を集めた『しゃばけ漫画』が入っていた。2〜4巻は みもり『しゃばけ』(全4巻・原作 畠中恵)なので、その作品の頁にそろえた(楽天・国会図書館・AniList 115064)"
  }
 }

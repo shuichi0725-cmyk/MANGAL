@@ -3,15 +3,9 @@ title: 最強の整備士
 title_kana: サイキョウノセイビシ
 title_romaji: saikyou no seibishi
 authors:
-- name: 手嶋ゆっきー
-  role: writer_artist
-  kana: テシマユッキー
 - name: けーすけ
-  role: writer_artist
   kana: ケースケ
-- name: ダイエクスト
-  role: writer_artist
-  kana: ダイエクスト
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -36,3 +30,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7814/9784824207814.gif?_ex=200x200
     release_date: '2026-10-23'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-20 kana=mismatch
+original_authors:
+- name: 手嶋ゆっきー
+  kana: テシマユッキー
+  role: writer
+credits:
+- name: ダイエクスト
+  role: キャラクター原案

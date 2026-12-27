@@ -4,11 +4,8 @@ title_kana: ソクタイジョウシタイワキヤクナノニネトッテシ�
 title_romaji: soku taijou shitai wakiyaku nanoni
 authors:
 - name: 一花夜
-  role: writer_artist
   kana: イチゲヨル
-- name: 琴子
-  role: writer_artist
-  kana: コトコ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -32,3 +29,7 @@ editions:
     release_date: '2024-05-28'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 琴子
+  kana: コトコ
+  role: writer

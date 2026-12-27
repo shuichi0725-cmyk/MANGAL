@@ -1,14 +1,11 @@
 slug: watashi-no-kazoku-wa-high-spec-desu
 title: 私の家族はハイスペックです!
-title_kana: ワタシノカゾクハハイスペックデス
+title_kana: ワタシノカゾクワハイスペックデス
 title_romaji: watashi no kazoku wa high spec desu
 authors:
 - name: ゆんける
-  role: writer_artist
   kana: ユンケル
-- name: りーさん
-  role: writer_artist
-  kana: リーサン
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -36,3 +33,7 @@ editions:
     release_date: '2026-12-23'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-25 kana=pending
+original_authors:
+- name: りーさん
+  kana: リーサン
+  role: writer

@@ -3,12 +3,9 @@ title: ミセス・アケチ
 title_kana: ミセスアケチ
 title_romaji: misesuakechi
 authors:
-- name: 梶研吾
-  role: writer_artist
-  kana: カジケンゴ
 - name: ひだかひんでん
-  role: writer_artist
   kana: ヒダカヒンデン
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -47,3 +44,7 @@ genres:
 - suspense
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-02 kana=?
+original_authors:
+- name: 梶研吾
+  kana: カジケンゴ
+  role: writer

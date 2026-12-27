@@ -4,14 +4,8 @@ title_kana: カバンノユウシャノイセカイノンビリタビ
 title_romaji: kaban no yuusha no isekai nonbiri tabi
 authors:
 - name: きしだしき
-  role: writer_artist
   kana: キシダシキ
-- name: 茨木野
-  role: writer_artist
-  kana: イバラキノ
-- name: いずみけい
-  role: writer_artist
-  kana: イズミケイ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-24'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 茨木野
+  kana: イバラキノ
+  role: writer
+credits:
+- name: いずみけい
+  role: キャラクター原案

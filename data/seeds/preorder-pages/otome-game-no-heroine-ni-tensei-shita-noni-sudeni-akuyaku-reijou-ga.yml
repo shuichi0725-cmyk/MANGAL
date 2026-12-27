@@ -3,12 +3,9 @@ title: 乙女ゲームのヒロインに転生したのに、既に悪役令嬢�
 title_kana: オトメゲームノヒロインニテンセイシタノニスデニアクヤクレイジョウガチヤホヤサレテイタ
 title_romaji: otome game no heroine ni tensei shita noni sudeni akuyaku reijou ga
 authors:
-- name: 櫻田りん
-  role: writer_artist
-  kana: サクラダリン
 - name: 村瀬佳子
-  role: writer_artist
   kana: ムラセヨシコ
+  role: artist
 publisher: akita
 publishers:
 - akita
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-03 kana=mismatch
+original_authors:
+- name: 櫻田りん
+  kana: サクラダリン
+  role: writer

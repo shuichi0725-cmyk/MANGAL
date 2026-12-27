@@ -1,14 +1,11 @@
 slug: shinpen-o-kiyometekara-denaoshitekudasaimase
 title: 身辺を清めてから出直してくださいませ
-title_kana: シンペンヲキヨメテカラデナオシテクダサイマセ
+title_kana: シンペンオキヨメテカラデナオシテクダサイマセ
 title_romaji: shinpen o kiyometekara denaoshitekudasaimase
 authors:
 - name: 坂崎春
-  role: writer_artist
   kana: サカザキハル
-- name: ミナソコミナモ
-  role: writer_artist
-  kana: ミナソコミナモ
+  role: artist
 publisher: shuusuisha
 publishers:
 - shuusuisha
@@ -28,3 +25,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2651/9784867782651.gif?_ex=200x200
     release_date: '2026-09-25'
 _note_origin: rakuten-preorder new1b promoted=2026-07-11 kana=pending
+original_authors:
+- name: ミナソコミナモ
+  kana: ミナソコミナモ
+  role: writer

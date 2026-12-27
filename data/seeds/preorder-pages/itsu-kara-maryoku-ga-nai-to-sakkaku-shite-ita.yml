@@ -4,11 +4,8 @@ title_kana: イツカラマリョクガナイトサッカクシテイタ
 title_romaji: itsu kara maryoku ga nai to sakkaku shite ita
 authors:
 - name: 黒川レイジ
-  role: writer_artist
   kana: クロカワレイジ
-- name: 犬丸まお
-  role: writer_artist
-  kana: イヌマルマオ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -47,3 +44,7 @@ editions:
     release_date: '2026-12-03'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-04 kana=pending
+original_authors:
+- name: 犬丸まお
+  kana: イヌマルマオ
+  role: writer

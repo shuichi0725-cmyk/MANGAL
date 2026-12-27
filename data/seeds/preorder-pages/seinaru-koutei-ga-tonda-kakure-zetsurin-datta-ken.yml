@@ -4,11 +4,8 @@ title_kana: セイナルコウテイガトンダカクレゼツリンダッタ�
 title_romaji: seinaru koutei ga tonda kakure zetsurin datta ken
 authors:
 - name: pipipi
-  role: writer_artist
   kana: ピピピ
-- name: 葛城阿高
-  role: writer_artist
-  kana: カツラギアタカ
+  role: artist
 publisher: j-publishing
 publishers:
 - j-publishing
@@ -38,3 +35,7 @@ editions:
     release_date: '2027-02-12'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 葛城阿高
+  kana: カツラギアタカ
+  role: writer

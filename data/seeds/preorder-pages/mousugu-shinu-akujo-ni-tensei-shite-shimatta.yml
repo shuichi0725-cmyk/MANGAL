@@ -4,11 +4,8 @@ title_kana: モウスグシヌアクジョニテンセイシテシマッタ
 title_romaji: mousugu shinu akujo ni tensei shite shimatta
 authors:
 - name: 染井吉乃
-  role: writer_artist
   kana: ソメイヨシノ
-- name: 来須みかん
-  role: writer_artist
-  kana: クルスミカン
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -38,3 +35,7 @@ genres:
 - romance
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-31 kana=pending
+original_authors:
+- name: 来須みかん
+  kana: クルスミカン
+  role: writer

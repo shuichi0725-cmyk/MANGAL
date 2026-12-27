@@ -4,14 +4,11 @@ title_kana: ムゲンマリョクノイセカイキカンシャ
 title_romaji: mugen maryoku no i sekai kikansha
 authors:
 - name: サーシ
-  role: writer_artist
-  kana: さーし
-- name: 黒頭白尾
-  role: writer_artist
-  kana: コクトウハクビ
+  kana: サーシ
+  role: artist
 - name: 縞
-  role: writer_artist
   kana: シマ
+  role: artist
 publisher: hobby-japan
 publishers:
 - hobby-japan
@@ -35,3 +32,7 @@ editions:
     release_date: '2026-09-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-27 kana=?
+original_authors:
+- name: 黒頭白尾
+  kana: コクトウハクビ
+  role: writer

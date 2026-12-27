@@ -4,14 +4,8 @@ title_kana: ソウムカノハタガミクンノオベントウヒトクチモ�
 title_romaji: soumuka no hatagami kun no obentou
 authors:
 - name: あしかうみ
-  role: writer_artist
   kana: アシカウミ
-- name: 森崎緩
-  role: writer_artist
-  kana: モリサキユルカ
-- name: くにみつ
-  role: writer_artist
-  kana: クニミツ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=pending
+original_authors:
+- name: 森崎緩
+  kana: モリサキユルカ
+  role: writer
+credits:
+- name: くにみつ
+  role: キャラクター原案

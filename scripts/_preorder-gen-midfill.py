@@ -134,6 +134,7 @@ def _jp_registrant(isbn13):
     ln = 2 if int(b[:2]) <= 19 else 3 if int(b[:3]) <= 699 else 4 if int(b[:4]) <= 8499 else 5 if int(b[:5]) <= 89999 else 6 if int(b[:6]) <= 949999 else 7
     return "9784" + b[:ln]
 from _preorder_draft_lib import split_credits as _split_credits
+from _kana_rules import pair_author_kana as _pair_kana, fix_particles as _fix_particles  # ★よみの対応と助詞(2026-12-27)
 def author_names(s):
     out = []
     # ★著者欄の出版社注記「（GAノベル／SBクリエイティブ刊）」「(ファンタジア文庫/KADOKAWA刊)」を分割前に落とす(2026-11-14:
@@ -204,7 +205,7 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
     kana = _strip_kana_known_vol(kana, r.get("_vol"), None, _bt)
     ym = r.get("ym")
     auths = author_names(r.get("author"))
-    akanas = author_names(r.get("authorKana"))
+    akanas = _pair_kana(auths, r.get("authorKana"))   # ★1人ずつずれる型を防ぐ(2026-12-27)
     if kana is None:
         holds.append((r.get("isbn"), title, "楽天ヨミ無し/汚染=捏造回避hold")); continue
     if not (title and ym and auths):
@@ -226,7 +227,7 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
     if slug in existing:
         # ★同名異作品の衝突=規則「-姓+発売年」(chuka-ichiban-manabe1993型)。裸の-西暦は禁止(shion-2026事故 2026-07-14)
         from _slug_kana_lib import kana2romaji as _k2r
-        _sr = re.sub(r"[^a-z0-9]", "", _k2r(akanas[0].split()[0])) if akanas else ""
+        _sr = re.sub(r"[^a-z0-9]", "", _k2r(akanas[0].split()[0])) if akanas and akanas[0] else ""
         if not _sr:
             holds.append((r.get("isbn"), title, "slug衝突(著者ヨミ無し=姓suffix不可hold)")); continue
         slug = f"{slug}-{_sr}{ym[:4]}"
@@ -277,7 +278,7 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
             a["kana"] = akanas[i2]
         authors.append(a)
     doc = {"slug": slug, "title": title,
-           "title_kana": kana.replace(" ", "").replace("　", ""),
+           "title_kana": _fix_particles(title, kana.replace(" ", "").replace("　", "")),
            "title_romaji": romaji.replace("-", " "),
            "authors": authors, "publisher": (_pk if (_pk:=_pubkey(r.get("publisher"))) in _pubs else None), "publishers": ([_pk] if _pk in _pubs else []), "year_ended": None, "year_started": (min([int(str(_v["release_date"])[:4]) for _v in volumes if _v.get("release_date")] or [int(ym[:4])])), "status": "ongoing",  # ★巻1年=最古巻年(ひよこcomic型: 予約巻の年を拾う誤り是正 2026-07-21)
            "demographic": DEMO.get(r.get("subgenre")),  # ★不明はNone(旧"other"廃止2026-07-13。schemaはnullable化済み)

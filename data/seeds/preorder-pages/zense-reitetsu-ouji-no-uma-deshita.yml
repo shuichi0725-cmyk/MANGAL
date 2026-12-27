@@ -4,11 +4,8 @@ title_kana: ゼンセレイテツオウジノウマデシタ
 title_romaji: zense reitetsu ouji no uma deshita
 authors:
 - name: 千歳六
-  role: writer_artist
   kana: チトセロク
-- name: 田中涼丸
-  role: writer_artist
-  kana: タナカスズマル
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -47,3 +44,7 @@ editions:
     release_date: '2026-12-17'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 田中涼丸
+  kana: タナカスズマル
+  role: writer

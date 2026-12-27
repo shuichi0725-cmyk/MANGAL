@@ -5,11 +5,9 @@ title_kana: ダンコトシテコンヤクジタイハイタシマセン
 title_romaji: danko toshite konyaku jitai wa itashimasen
 authors:
 - name: 一之瀬絢
-  role: writer_artist
   kana: イチノセアヤ
-- name: 春時雨よわ
-  role: writer_artist
-  kana: ハルシグレヨワ
+  role: artist
+  romaji: ichinoseaya
 publisher: daitosha
 publishers:
 - daitosha
@@ -38,4 +36,9 @@ editions:
     release_date: '2026-12-23'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 春時雨よわ
+  kana: ハルシグレヨワ
+  role: writer
+  romaji: harushigureyowa
 other_names: []

@@ -7,10 +7,12 @@ authors:
 - name: 練間エリ
   role: artist
   kana: ネリマエリ
+  romaji: nerimaeri
 original_authors:
 - name: 石田リンネ
   role: writer
   kana: イシダリンネ
+  romaji: ishidarinne
 credits:
 - name: ごもさわ
   role: キャラクター原案
@@ -24,7 +26,6 @@ demographic: josei
 genres:
 - fantasy
 - mystery
-genres_provisional: true
 editions:
 - type: standard
   label: 通常版
@@ -44,8 +45,21 @@ editions:
 _note_origin: title-word-rulings 2026-12-25(題の言葉で外れていた漫画・表の新しく作るページ)
 catch: 与えられた時間は、たった十日。自分を殺した犯人を知るためによみがえった女王が、怪しい者ばかりの王宮で真相を追う。
 synopsis: 何者かに殺された女王オフィーリアは、死の間際の願いを妖精王に聞き届けられ、十日間だけ生き返る。権力をねらう夫、頼りない弟、恋心を寄せる近衛騎士。疑わしい人々を相手に、言いたいことを言いながら犯人を探していく。
+anilist_id: 170030
+synonyms:
+- Solving Queen Ophelia's Mysterious Death
+genres_anilist:
+- Fantasy
+- Mystery
+popularity: 380
+score: 60
 tags:
+- name: Josei
+  category: Demographic
+  rank: 60
 - name: Royal Affairs
   category: AI
   rank: 55
-other_names: []
+other_names:
+- lang: alt
+  name: Solving Queen Ophelia's Mysterious Death

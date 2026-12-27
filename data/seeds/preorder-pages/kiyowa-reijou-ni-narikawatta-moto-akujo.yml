@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 桜木晶
-  role: writer_artist
-- name: 白猫
-  role: writer_artist
-- name: 八尋八尾
-  role: writer_artist
+  kana: サクラギアキラ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -41,3 +38,10 @@ editions:
     cover_url: null
     release_date: '2026-12-28'
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 白猫
+  kana: シロネコ
+  role: writer
+credits:
+- name: 八尋八尾
+  role: キャラクター原案

@@ -4,14 +4,11 @@ title_kana: コンヤクハキカラノデキアイセイカツリュウジン�
 title_romaji: konyaku haki kara no dekiai seikatsu ryuujin koutaishi no ban ni eraba
 authors:
 - name: むぎちゃぽよこ
-  role: writer_artist
   kana: ムギチャポヨコ
-- name: 彩戸ゆめ
-  role: writer_artist
-  kana: アヤトユメ
+  role: artist
 - name: 小田すずか
-  role: writer_artist
   kana: オダスズカ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -32,3 +29,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1432/9784825101432.gif?_ex=200x200
     release_date: '2026-09-30'
 _note_origin: rakuten-preorder new1a promoted=2026-07-14 kana=pending
+original_authors:
+- name: 彩戸ゆめ
+  kana: アヤトユメ
+  role: writer

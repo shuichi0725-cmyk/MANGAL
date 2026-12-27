@@ -4,14 +4,8 @@ title_kana: コンヤクハキマデノトオカカン
 title_romaji: konyaku haki made no tooka kan
 authors:
 - name: きなつk
-  role: writer_artist
   kana: キナツ
-- name: 小鳩子鈴
-  role: writer_artist
-  kana: コバトコスズ
-- name: すずむし
-  role: writer_artist
-  kana: スズムシ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2027-01-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-06 kana=pending
+original_authors:
+- name: 小鳩子鈴
+  kana: コバトコスズ
+  role: writer
+credits:
+- name: すずむし
+  role: キャラクター原案

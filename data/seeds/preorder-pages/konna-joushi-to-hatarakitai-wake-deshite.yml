@@ -3,12 +3,9 @@ title: こんな上司と働きたいわけでして!
 title_kana: コンナジョウシトハタラキタイワケデシテ
 title_romaji: konna joushi to hatarakitai wake deshite
 authors:
-- name: かねもと
-  role: writer_artist
-  kana: カネモト
 - name: キタハラナナエ
-  role: writer_artist
   kana: キタハラナナエ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-01-06'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: かねもと
+  kana: カネモト
+  role: writer

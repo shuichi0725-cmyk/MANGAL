@@ -3,12 +3,9 @@ title: この男、優良物件につき
 title_kana: コノオトコユウリョウブッケンニツキ
 title_romaji: kono otoko yuuryou bukken nitsuki
 authors:
-- name: 柚月しずく
-  role: writer_artist
-  kana: ユヅキシズク
 - name: ハルタミミ
-  role: writer_artist
   kana: ハルタミミ
+  role: artist
 publisher: futabasha
 publishers:
 - futabasha
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-11-17'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: 柚月しずく
+  kana: ユヅキシズク
+  role: writer

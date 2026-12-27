@@ -4,11 +4,8 @@ title_kana: キョウセイジョレイシイツキオーラノヌマ
 title_romaji: kyousei jo reishi toki oora no numa
 authors:
 - name: 小林薫
-  role: writer_artist
   kana: コバヤシカオル
-- name: 斎
   role: writer_artist
-  kana: イツキ
 publisher: bunkasha
 publishers:
 - bunkasha
@@ -29,3 +26,6 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2180/9784821112180.gif?_ex=200x200
     release_date: '2026-09-16'
 _note_origin: rakuten-preorder new1a promoted=2026-07-14 kana=?
+credits:
+- name: 斎
+  role: 監修

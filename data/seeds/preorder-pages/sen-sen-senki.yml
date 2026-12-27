@@ -3,12 +3,9 @@ title: 千仙戦記
 title_kana: センセンセンキ
 title_romaji: sen sen senki
 authors:
-- name: エーテン
-  role: writer_artist
-  kana: エーテン
 - name: 川崎りゅうが
-  role: writer_artist
   kana: カワサキリュウガ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -39,3 +36,7 @@ editions:
     cover_url: null
     release_date: '2027-02-17'
 _note_origin: rakuten-preorder new1b promoted=2026-07-27 kana=pending
+original_authors:
+- name: エーテン
+  kana: エーテン
+  role: writer

@@ -4,17 +4,14 @@ title_kana: センゴクネハンイブン
 title_romaji: sengoku nehan ibun
 authors:
 - name: 吉野彫
-  role: writer_artist
-  kana: ヨシノホリ
-- name: 十文字青
-  role: writer_artist
-  kana: ジュウモンジアオ
+  kana: ヨシノボリ
+  role: artist
 - name: ニジハヤシ
-  role: writer_artist
   kana: ニジハヤシ
+  role: artist
 - name: 増田幹生
-  role: writer_artist
   kana: マスダミキオ
+  role: artist
 publisher: bookbase
 publishers:
 - bookbase
@@ -44,3 +41,7 @@ editions:
     release_date: '2027-02-25'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-27 kana=pending
+original_authors:
+- name: 十文字青
+  kana: ジュウモンジアオ
+  role: writer

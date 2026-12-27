@@ -4,11 +4,8 @@ title_kana: オチコボレタイマシノショホウセン
 title_romaji: ochikobore taimashi no shohousen
 authors:
 - name: 香野イツキ
-  role: writer_artist
   kana: カノイツキ
-- name: 田井ノエル
-  role: writer_artist
-  kana: タイノエル
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-24'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 田井ノエル
+  kana: タイノエル
+  role: writer

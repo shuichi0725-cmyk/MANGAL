@@ -4,14 +4,11 @@ title_kana: リゼロカラハジメルイセカイセイカツダイゴショ�
 title_romaji: ri zero kara hajimeru isekai seikatsu dai goshou mizu no miyako
 authors:
 - name: 高瀬若弥
-  role: writer_artist
   kana: タカセワカヤ
-- name: 長月達平
-  role: writer_artist
-  kana: ナガツキタッペイ
+  role: artist
 - name: 大塚真一郎
-  role: writer_artist
   kana: オオツカシンイチロウ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -51,3 +48,7 @@ editions:
     release_date: '2027-02-27'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-03 kana=mismatch
+original_authors:
+- name: 長月達平
+  kana: ナガツキタッペイ
+  role: writer

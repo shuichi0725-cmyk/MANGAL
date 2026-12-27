@@ -4,11 +4,8 @@ title_kana: コドモアツカイシナイデクダサイ
 title_romaji: kodomo atsukai shinai de kudasai
 authors:
 - name: 十屋つぐみ
-  role: writer_artist
   kana: トオヤツグミ
-- name: 佐崎咲
-  role: writer_artist
-  kana: ササキサキ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -47,3 +44,7 @@ editions:
     release_date: '2026-12-23'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-25 kana=pending
+original_authors:
+- name: 佐崎咲
+  kana: ササキサキ
+  role: writer

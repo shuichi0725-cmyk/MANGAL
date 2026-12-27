@@ -4,18 +4,14 @@ title: 非戦闘職の魔道具研究員、実は規格外のSランク魔導師
 title_kana: ヒセントウショクノマドウグケンキュウインジツハキカクガイノエスランクマドウシ
 title_romaji: hisentoushoku no madougu kenkyuuin
 authors:
-- name: えぞぎんぎつね
-  role: writer_artist
-  kana: エゾギンギツネ
 - name: 高畠宗太
-  role: writer_artist
   kana: タカハタソウタ
-- name: 四谷ゼンジ
-  role: writer_artist
-  kana: ヨツヤゼンジ
+  role: artist
+  romaji: takahatasouta
 - name: トモゼロ
-  role: writer_artist
   kana: トモゼロ
+  role: artist
+  romaji: tomozero
 publisher: square-enix
 publishers:
 - square-enix
@@ -48,4 +44,12 @@ editions:
     release_date: '2026-12-07'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: えぞぎんぎつね
+  kana: エゾギンギツネ
+  role: writer
+  romaji: ezogingitsune
+credits:
+- name: 四谷ゼンジ
+  role: 構成
 other_names: []

@@ -779,6 +779,8 @@ DETECTORS = [
     ("start-year-late", ["_audit-start-year-late.py"], "start-year-late.tsv", False),
     # 題の言葉だけで漫画を外していないか(2026-12-25 キテレツ大百科型)。未判定0・食い違い0 が正常
     ("title-word-drops", ["_audit-title-word-drops.py"], "title-word-drops.tsv", False),
+    # 寄せ集めの本(アンソロジー)が後から分かる(2026-12-27 総点検で1,091頁)。国会図書館の作者欄「ほか」。前回に無かった頁を見る
+    ("anthology-credits", ["_audit-anthology-credits.py"], "anthology-credits.tsv", False),
 ]
 
 

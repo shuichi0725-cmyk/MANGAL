@@ -3,15 +3,12 @@ title: さようなら、私たちに優しくなかった、すべての人々
 title_kana: サヨウナラワタシタチニヤサシクナカッタスベテノヒトビト
 title_romaji: sayounara watashitachi ni yasashiku nakatta subete no hitobito
 authors:
-- name: 中西鼎
-  role: writer_artist
-  kana: ナカニシカナエ
 - name: enem
-  role: writer_artist
   kana: エネム
+  role: artist
 - name: しおん
-  role: writer_artist
   kana: シオン
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -45,3 +42,7 @@ editions:
     release_date: '2026-12-07'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-13 kana=pending
+original_authors:
+- name: 中西鼎
+  kana: ナカニシカナエ
+  role: writer

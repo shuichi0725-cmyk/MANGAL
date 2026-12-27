@@ -7,9 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: wogura
-  role: writer_artist
-- name: Key
-  role: writer_artist
+  kana: ヲグラ
+  role: artist
 publisher: shueisha
 publishers:
 - shueisha
@@ -34,3 +33,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3343/9784088943343_1_17.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: Key
+  kana: キー
+  role: writer

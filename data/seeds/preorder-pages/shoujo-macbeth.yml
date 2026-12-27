@@ -3,12 +3,9 @@ title: 少女マクベス
 title_kana: ショウジョマクベス
 title_romaji: shoujo macbeth
 authors:
-- name: 降田天
-  role: writer_artist
-  kana: フルタテン
 - name: うまみザウルス
-  role: writer_artist
   kana: ウマミザウルス
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -38,3 +35,7 @@ genres:
 - drama
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-19 kana=confirmed
+original_authors:
+- name: 降田天
+  kana: フルタテン
+  role: writer

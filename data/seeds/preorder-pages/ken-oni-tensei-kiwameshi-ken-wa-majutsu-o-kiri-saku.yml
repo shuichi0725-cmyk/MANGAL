@@ -1,17 +1,14 @@
 slug: ken-oni-tensei-kiwameshi-ken-wa-majutsu-o-kiri-saku
 title: 剣鬼転生 極めし剣は魔術を斬り裂く
-title_kana: ケンキテンセイキワメシケンハマジュツヲキリサク
+title_kana: ケンキテンセイキワメシケンワマジュツオキリサク
 title_romaji: ken oni tensei kiwameshi ken wa majutsu o kiri saku
 authors:
-- name: 文月 紲
-  role: writer_artist
-  kana: フミツキセツ
 - name: 黒森真矢
-  role: writer_artist
   kana: クロモリマヤ
+  role: artist
 - name: ミユキルリア
-  role: writer_artist
   kana: ミユキルリア
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -36,3 +33,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1388/9784825101388.gif?_ex=200x200
     release_date: '2026-09-26'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=pending
+original_authors:
+- name: 文月 紲
+  kana: フミツキセツ
+  role: writer

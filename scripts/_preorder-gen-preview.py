@@ -100,6 +100,7 @@ def _pubkey(name):
     return _name2key.get(_ud.normalize("NFKC", str(name or "")))
 
 from _preorder_draft_lib import split_credits as _split_credits
+from _kana_rules import pair_author_kana as _pair_kana, fix_particles as _fix_particles  # ★よみの対応と助詞(2026-12-27)
 def author_names(s):
     out = []
     # ★著者欄の出版社注記「（GAノベル／SBクリエイティブ刊）」「(ファンタジア文庫/KADOKAWA刊)」を分割前に落とす(2026-11-14:
@@ -278,7 +279,8 @@ for klass, r in targets:
     ym = r.get("ym")
     isbn = r.get("isbn")
     auths = author_names(r.get("author"))
-    akanas = author_names(r.get("authorKana"))
+    # ★よみ欄の空(「/タナカ」)を捨ててから番号で対応させると1人ずつずれる(2026-12-27)→ 対応は _kana_rules に任せる
+    akanas = _pair_kana(auths, r.get("authorKana"))
     if _scope_out(raw_title):                                     # カレンダー/画集/グッズ=掲載外
         holds.append((klass, isbn, raw_title, "scope外(非漫画)")); continue
     if _scope_review(raw_title):                                  # ★大百科/大事典 等 = 言葉だけでは決めない(2026-12-25)
@@ -349,7 +351,7 @@ for klass, r in targets:
     doc = {
         "slug": slug,
         "title": title,
-        "title_kana": kana.replace(" ", "").replace("　", ""),
+        "title_kana": _fix_particles(title, kana.replace(" ", "").replace("　", "")),
         "title_romaji": romaji.replace("-", " "),
         "authors": authors,
         # ★トップレベルpublisher=edition社キー(2026-07-09 索引skip恒久修正: Noneだと表示ガードでskip)。未登録キーなら None のまま(=skipは正=publisher未整備signal)

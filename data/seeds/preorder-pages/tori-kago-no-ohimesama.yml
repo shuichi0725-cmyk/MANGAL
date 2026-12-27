@@ -3,15 +3,9 @@ title: 鳥籠のお姫様
 title_kana: トリカゴノオヒメサマ
 title_romaji: tori kago no ohimesama
 authors:
-- name: mieun-lee
-  role: writer_artist
-  kana: イミウン
-- name: Samyeon
-  role: writer_artist
-  kana: サミョン
 - name: DOHA
-  role: writer_artist
   kana: ドハ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -37,3 +31,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2446/9784825102446.gif?_ex=300x300
     release_date: '2026-12-18'
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-22 kana=confirmed
+original_authors:
+- name: mieun-lee
+  kana: イミウン
+  role: writer
+credits:
+- name: Samyeon
+  role: 脚色

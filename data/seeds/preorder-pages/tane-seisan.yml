@@ -4,11 +4,8 @@ title_kana: タネセイサン
 title_romaji: tane seisan
 authors:
 - name: まるやす
-  role: writer_artist
   kana: マルヤス
-- name: Reppuu
-  role: writer_artist
-  kana: レップウ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-01-07'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=pending
+original_authors:
+- name: Reppuu
+  kana: レップウ
+  role: writer

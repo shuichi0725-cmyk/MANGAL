@@ -4,14 +4,8 @@ title_kana: ワタシタチリコンシマスノデ
 title_romaji: watashitachi rikon shimasu node
 authors:
 - name: まりも　璃茉
-  role: writer_artist
   kana: マリモ　リマ
-- name: 教山　ハル
-  role: writer_artist
-  kana: キョウヤマ　ハル
-- name: 條
-  role: writer_artist
-  kana: エダ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-17'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=?
+original_authors:
+- name: 教山　ハル
+  kana: キョウヤマ　ハル
+  role: writer
+credits:
+- name: 條
+  role: キャラクター原案

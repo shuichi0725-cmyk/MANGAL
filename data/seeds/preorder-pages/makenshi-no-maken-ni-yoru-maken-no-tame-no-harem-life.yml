@@ -3,15 +3,9 @@ title: 魔剣師の魔剣による魔剣のためのハーレムライフ
 title_kana: マケンシノマケンニヨルマケンノタメノハーレムライフ
 title_romaji: makenshi no maken ni yoru maken no tame no harem life
 authors:
-- name: 伏（龍）
-  role: writer_artist
-  kana: フクリュウ
 - name: 小島紗
-  role: writer_artist
   kana: コジマサヤ
-- name: そよき
-  role: writer_artist
-  kana: ソヨキ
+  role: artist
 publisher: takeshobo
 publishers:
 - takeshobo
@@ -74,3 +68,10 @@ editions:
     release_date: '2027-02-05'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-14 kana=pending
+original_authors:
+- name: 伏（龍）
+  kana: フクリュウ
+  role: writer
+credits:
+- name: そよき
+  role: 構成

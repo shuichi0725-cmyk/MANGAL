@@ -4,14 +4,8 @@ title_kana: コクロウオウジガヘンキョウニオシカケテキマシ�
 title_romaji: kokurou ouji ga henkyou ni oshikakete kimashita
 authors:
 - name: ひじかわみい
-  role: writer_artist
   kana: ヒジカワミイ
-- name: ミヤサトイツキ
-  role: writer_artist
-  kana: ミヤサトイツキ
-- name: カモバーガー
-  role: writer_artist
-  kana: カモバーガー
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2026-12-28'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-06 kana=pending
+original_authors:
+- name: ミヤサトイツキ
+  kana: ミヤサトイツキ
+  role: writer
+credits:
+- name: カモバーガー
+  role: キャラクター原案

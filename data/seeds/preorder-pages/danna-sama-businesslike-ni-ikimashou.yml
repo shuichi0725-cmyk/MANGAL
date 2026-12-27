@@ -4,14 +4,8 @@ title_kana: ダンナサマビジネスライクニイキマショウ
 title_romaji: danna sama businesslike ni ikimashou
 authors:
 - name: ぴらにあ。
-  role: writer_artist
   kana: ピラニア
-- name: 時枝小鳩
-  role: writer_artist
-  kana: トキエダコバト
-- name: 月戸
-  role: writer_artist
-  kana: ツキト
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2026-12-17'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 時枝小鳩
+  kana: トキエダコバト
+  role: writer
+credits:
+- name: 月戸
+  role: キャラクター原案

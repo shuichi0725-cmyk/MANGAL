@@ -4,14 +4,8 @@ title_kana: テンセイシタララスボスケイアクジョダッタ
 title_romaji: tensei shitara rasubosu kei akujo datta
 authors:
 - name: はんそで
-  role: writer_artist
   kana: ハンソデ
-- name: 凪
-  role: writer_artist
-  kana: ナギ
-- name: くまの　柚子
-  role: writer_artist
-  kana: クマノ　ユズコ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-17'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=?
+original_authors:
+- name: 凪
+  kana: ナギ
+  role: writer
+credits:
+- name: くまの　柚子
+  role: キャラクター原案

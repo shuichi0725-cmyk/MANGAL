@@ -1,17 +1,11 @@
 slug: tensei-shita-watashi-wa-osanai-onna-hakushaku
 title: 転生した私は幼い女伯爵
-title_kana: テンセイシタワタシハオサナイオンナハクシャク
+title_kana: テンセイシタワタシワオサナイオンナハクシャク
 title_romaji: tensei shita watashi wa osanai onna hakushaku
 authors:
 - name: 初野ふみの
-  role: writer_artist
   kana: ハツノフミノ
-- name: もーりんもも
-  role: writer_artist
-  kana: モーリンモモ
-- name: 呱々唄七つ
-  role: writer_artist
-  kana: ココウタナナツ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-09'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: もーりんもも
+  kana: モーリンモモ
+  role: writer
+credits:
+- name: 呱々唄七つ
+  role: キャラクター原案

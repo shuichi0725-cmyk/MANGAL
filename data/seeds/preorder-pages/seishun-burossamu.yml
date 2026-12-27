@@ -3,12 +3,9 @@ title: 青春ブロッサム
 title_kana: セイシュンブロッサム
 title_romaji: seishun burossamu
 authors:
-- name: ホンドク
-  role: writer_artist
-  kana: ホンドク
 - name: NEMONE
-  role: writer_artist
   kana: ネモネ
+  role: artist
 publisher: shufu-no-tomo
 publishers:
 - shufu-no-tomo
@@ -43,3 +40,7 @@ editions:
     release_date: '2027-01-22'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-10-31 kana=mismatch
+original_authors:
+- name: ホンドク
+  kana: ホンドク
+  role: writer

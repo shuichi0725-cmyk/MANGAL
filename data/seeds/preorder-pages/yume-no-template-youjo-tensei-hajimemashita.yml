@@ -4,11 +4,8 @@ title_kana: ユメノテンプレヨウジョテンセイハジメマシタ
 title_romaji: yume no template youjo tensei hajimemashita
 authors:
 - name: 宇田マキ
-  role: writer_artist
   kana: ウダマキ
-- name: ういの
-  role: writer_artist
-  kana: ウイノ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: ういの
+  kana: ウイノ
+  role: writer

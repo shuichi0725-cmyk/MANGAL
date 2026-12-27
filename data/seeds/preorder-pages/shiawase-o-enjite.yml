@@ -1,14 +1,11 @@
 slug: shiawase-o-enjite
 title: 幸せを演じて
-title_kana: シアワセヲエンジテ
+title_kana: シアワセオエンジテ
 title_romaji: shiawase o enjite
 authors:
 - name: 葉月暘子
-  role: writer_artist
   kana: ハヅキヨウコ
-- name: エマ・ダーシー
-  role: writer_artist
-  kana: エマダーシー
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9805/9784302129805.gif?_ex=200x200
     release_date: '2026-11-11'
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=confirmed
+original_authors:
+- name: エマ・ダーシー
+  kana: エマダーシー
+  role: writer

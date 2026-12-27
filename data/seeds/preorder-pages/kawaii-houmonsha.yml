@@ -4,11 +4,8 @@ title_kana: カワイイホウモンシャ
 title_romaji: kawaii houmonsha
 authors:
 - name: さちみりほ
-  role: writer_artist
   kana: サチミリホ
-- name: アネット・ブロードリック
-  role: writer_artist
-  kana: アネットブロードリック
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
     release_date: '2026-09-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-14 kana=pending
+original_authors:
+- name: アネット・ブロードリック
+  kana: アネットブロードリック
+  role: writer

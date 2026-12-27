@@ -1,17 +1,14 @@
 slug: tensai-akujo-wa-uso-o-miyaburu
 title: 天才悪女は嘘を見破る
-title_kana: テンサイアクジョハウソヲミヤブル
+title_kana: テンサイアクジョワウソオミヤブル
 title_romaji: tensai akujo wa uso o miyaburu
 authors:
 - name: 環
-  role: writer_artist
   kana: タマキ
-- name: 里海慧
-  role: writer_artist
-  kana: サトミアキラ
+  role: artist
 - name: 條
-  role: writer_artist
   kana: エダ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -37,3 +34,7 @@ editions:
     cover_url: null
     release_date: '2027-01-29'
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-11 kana=pending
+original_authors:
+- name: 里海慧
+  kana: サトミアキラ
+  role: writer

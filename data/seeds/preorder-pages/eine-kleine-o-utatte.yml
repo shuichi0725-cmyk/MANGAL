@@ -1,14 +1,11 @@
 slug: eine-kleine-o-utatte
 title: アイネクライネをうたって
-title_kana: アイネクライネヲウタッテ
+title_kana: アイネクライネオウタッテ
 title_romaji: eine kleine o utatte
 authors:
 - name: 片山愁
-  role: writer_artist
   kana: カタヤマシュウ
-- name: ヨダカケイ
-  role: writer_artist
-  kana: ヨダカケイ
+  role: artist
 publisher: shuusuisha
 publishers:
 - shuusuisha
@@ -48,3 +45,7 @@ genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-13 kana=pending
 _preorder_draft:
   rakuten_genre_id: '001001012'
+original_authors:
+- name: ヨダカケイ
+  kana: ヨダカケイ
+  role: writer

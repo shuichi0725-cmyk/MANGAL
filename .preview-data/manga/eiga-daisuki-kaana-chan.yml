@@ -8,6 +8,7 @@ authors:
 - name: 杉谷庄吾
   role: writer_artist
   kana: スギタニショウゴ
+  romaji: sugitanishougo
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -18,7 +19,6 @@ demographic: seinen
 genres:
 - comedy
 - drama
-genres_provisional: true
 editions:
 - type: standard
   label: 通常版
@@ -32,8 +32,17 @@ editions:
     release_date: '2020-09-26'
 _note_origin: title-word-rulings 2026-12-25(題の言葉で外れていた漫画・表の新しく作るページ)
 catch: スターになった先輩と、くすぶる自分。焦るカーナは科学考証家の脚本を手に、自分が主演のSF映画をつくろうとポンポさんの門をたたく。
+anilist_id: 152525
+synonyms:
+- 'Karna: The Cinéphile'
+genres_anilist:
+- Comedy
+- Drama
+popularity: 27
 tags:
 - name: Acting
   category: AI
   rank: 55
-other_names: []
+other_names:
+- lang: alt
+  name: 'Karna: The Cinéphile'

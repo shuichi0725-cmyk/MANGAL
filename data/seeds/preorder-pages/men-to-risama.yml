@@ -4,14 +4,8 @@ title_kana: メントリサマ
 title_romaji: men to risama
 authors:
 - name: 筒井いつき
-  role: writer_artist
   kana: ツツイイツキ
-- name: カムリ
-  role: writer_artist
-  kana: カムリ
-- name: コタチユウ
-  role: writer_artist
-  kana: コタチユウ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ genres:
 - supernatural
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-31 kana=pending
+original_authors:
+- name: カムリ
+  kana: カムリ
+  role: writer
+credits:
+- name: コタチユウ
+  role: キャラクター原案

@@ -4,14 +4,8 @@ title_kana: ソダチスギタタマ
 title_romaji: sodachisugita tama
 authors:
 - name: よつやのはじめ
-  role: writer_artist
   kana: ヨツヤノハジメ
-- name: 可換環
-  role: writer_artist
-  kana: ヨシガエタマキ
-- name: LINO
-  role: writer_artist
-  kana: リノ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2027-01-07'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-11-06 kana=pending
+original_authors:
+- name: 可換環
+  kana: ヨシガエタマキ
+  role: writer
+credits:
+- name: LINO
+  role: キャラクター原案

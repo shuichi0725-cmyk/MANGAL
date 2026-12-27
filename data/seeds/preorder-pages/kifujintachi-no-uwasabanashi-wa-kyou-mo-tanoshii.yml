@@ -1,17 +1,11 @@
 slug: kifujintachi-no-uwasabanashi-wa-kyou-mo-tanoshii
 title: 貴婦人たちの噂話は今日も楽しい
-title_kana: キフジンタチノウワサバナシハキョウモタノシイ
+title_kana: キフジンタチノウワサバナシワキョウモタノシイ
 title_romaji: kifujintachi no uwasabanashi wa kyou mo tanoshii
 authors:
 - name: まめ。
-  role: writer_artist
   kana: マメ
-- name: もちづき裕
-  role: writer_artist
-  kana: モチヅキユウ
-- name: 鈴ノ助
-  role: writer_artist
-  kana: スズノスケ
+  role: artist
 publisher: earth-star
 publishers:
 - earth-star
@@ -34,3 +28,10 @@ editions:
     release_date: '2026-12-11'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-08 kana=mismatch
+original_authors:
+- name: もちづき裕
+  kana: モチヅキユウ
+  role: writer
+credits:
+- name: 鈴ノ助
+  role: キャラクター原案

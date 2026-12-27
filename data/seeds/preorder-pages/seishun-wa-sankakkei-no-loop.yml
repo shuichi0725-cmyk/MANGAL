@@ -1,14 +1,11 @@
 slug: seishun-wa-sankakkei-no-loop
 title: 青春は三角形のループ
-title_kana: セイシュンハサンカッケイノループ
+title_kana: セイシュンワサンカッケイノループ
 title_romaji: seishun wa sankakkei no loop
 authors:
-- name: 保住圭
-  role: writer_artist
-  kana: ホズミケイ
 - name: ミト
-  role: writer_artist
   kana: ミト
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-01-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-06 kana=pending
+original_authors:
+- name: 保住圭
+  kana: ホズミケイ
+  role: writer

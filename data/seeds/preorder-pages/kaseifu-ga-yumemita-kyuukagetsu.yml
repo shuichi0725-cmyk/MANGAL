@@ -4,11 +4,8 @@ title_kana: カセイフガユメミタキュウカゲツ
 title_romaji: kaseifu ga yumemita kyuukagetsu
 authors:
 - name: 桜屋響
-  role: writer_artist
   kana: サクラヤヒビキ
-- name: ミランダ・リー
-  role: writer_artist
-  kana: ミランダリー
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-30'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-09-14 kana=confirmed
+original_authors:
+- name: ミランダ・リー
+  kana: ミランダリー
+  role: writer

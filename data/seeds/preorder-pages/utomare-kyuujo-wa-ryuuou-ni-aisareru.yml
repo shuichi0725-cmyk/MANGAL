@@ -1,14 +1,11 @@
 slug: utomare-kyuujo-wa-ryuuou-ni-aisareru
 title: 疎まれ宮女は龍王に愛される
-title_kana: ウトマレキュウジョハリュウオウニアイサレル
+title_kana: ウトマレキュウジョワリュウオウニアイサレル
 title_romaji: utomare kyuujo wa ryuuou ni aisareru
 authors:
 - name: 熨斗上カイ
-  role: writer_artist
   kana: ノシガミカイ
-- name: 柏てん
-  role: writer_artist
-  kana: カシワテン
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -34,3 +31,7 @@ editions:
     cover_url: null
     release_date: '2027-02-26'
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=mismatch
+original_authors:
+- name: 柏てん
+  kana: カシワテン
+  role: writer

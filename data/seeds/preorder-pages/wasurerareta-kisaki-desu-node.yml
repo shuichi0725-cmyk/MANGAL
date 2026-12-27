@@ -4,14 +4,8 @@ title_kana: ワスレラレタキサキデスノデ
 title_romaji: wasurerareta kisaki desu node
 authors:
 - name: はてな
-  role: writer_artist
   kana: ハテナ
-- name: キムラましゅろう
-  role: writer_artist
-  kana: キムラマシュロウ
-- name: 氷堂れん
-  role: writer_artist
-  kana: ヒドウレン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-11-17'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=pending
+original_authors:
+- name: キムラましゅろう
+  kana: キムラマシュロウ
+  role: writer
+credits:
+- name: 氷堂れん
+  role: キャラクター原案

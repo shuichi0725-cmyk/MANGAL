@@ -61,6 +61,10 @@ STEPS = [
     #   頁を再生成してから shinkan・索引を焼く(未承認の行=再判定待ちは触らない)。
     ("completion-released", ["_completion-judge.py", "--apply-released", "--out", ".cache/completion/released-touched.txt"],
      "完結: 承認済みで最終巻が発売された行を適用(~数秒。非空→promote自動連鎖。shinkan・索引より前)"),
+    # ★2026-12-27 総点検の根っこの直し: 予約から作る頁は原作と絵の区別が無く全員「作・画」で生まれ、直す決まった工程が無かった
+    #   (12/27 に一括で 2,584頁を是正)。国会図書館の手元データに本が入った頁から、毎週ここで直る(外へは聞かない・300頁超は書かない)。
+    ("author-roles",      ["_ndl-author-roles.py", "auto", "--out", ".cache/author-roles-stems.txt"],
+     "作者の役(原作/作画)を国会図書館の手元データで直す(~25秒。非空→promote自動連鎖。shinkan・索引より前)"),
     ("shinkan",           ["_gen-shinkan-data.py"],
      "/shinkan 月別データ(カレンダー・書影refreshの後)"),
     ("corner-stocks",     ["_gen-corner-stocks.py"], "三世代/featured stock"),
@@ -88,6 +92,10 @@ STEPS = [
      "連載誌の根拠台帳の表を焼き直す(~20秒・読み取り専用)"),
     ("demographic-worklist", ["_demographic-worklist.py", "--seed-a", "--auto"],
      "対象読者の調査一覧+確かさA/B(~1分)。★確かさAは seed realign へ自動追記→非空なら promote 自動連鎖(2026-12-15 ユーザ裁定・300頁超は書かない)"),
+    # ★2026-12-27: 作者の頁のアドレスの台帳(data/seeds/author-keys.json)。よみを直す・同じよみの人が増えると、公開済みの
+    #   アドレスが動く作りだったので、台帳で固定した。新しい人をここで足す(足し忘れると同じよみの2人が次の週に入れ替わり得る)。
+    ("author-keys",       ["_author_keys.py", "--add", "--out", ".cache/author-keys-stems.txt"],
+     "作者の頁のアドレスの台帳へ新しい人を足す(~7秒。非空→promote自動連鎖。★頁を変える工程の最後・索引より前)"),
     ("masters-json",      ["gen-masters-json.ts"],
      "左レール用マスタJSON(publishers+magazines 48.6KB を全頁RSCから外す受け皿。★2026-09-09新設)"),
     ("list-index",        ["_build-list-index.py", "data/manga.v2", "data"],
@@ -222,6 +230,13 @@ def main() -> None:
                 run_step("completion-released-promote",
                          ["_promote-bulk-v2.py", "--only-file", str(rel)])
                 print(f"  (発売された最終巻で完結にした {len(slugs)} 頁を再生成)")
+        if name in ("author-roles", "author-keys"):
+            # ★空の --only-file で promote を呼ばない(空--only=全消し事故の型)
+            lst = ROOT / ".cache" / f"{name}-stems.txt"
+            slugs = [l for l in lst.read_text(encoding="utf-8").splitlines() if l.strip()] if lst.exists() else []
+            if slugs:
+                run_step(f"{name}-promote", ["_promote-bulk-v2.py", "--only-file", str(lst)])
+                print(f"  ({name}: {len(slugs)} 頁を再生成)")
         if name == "demographic-worklist":
             # ★対象読者の確かさAの自動適用(2026-12-15 ユーザ裁定)。空の --only-file で promote を呼ばない(空--only=全消し事故の型)
             dsa = ROOT / ".cache" / "demographic-seed-a.txt"

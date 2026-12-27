@@ -1,17 +1,11 @@
 slug: tier-1-shimai-yuumei-yon-shimai-wa-boku-nashi-de-wa-ikirarenai
 title: Tier1姉妹 有名四姉妹は僕なしでは生きられない
-title_kana: ティアワンシマイユウメイヨンシマイハボクナシデハイキラレナイ
+title_kana: ティアワンシマイユウメイヨンシマイワボクナシデワイキラレナイ
 title_romaji: tier 1 shimai yuumei yon shimai wa boku nashi de wa ikirarenai
 authors:
 - name: よもぎ豆太郎
-  role: writer_artist
   kana: ヨモギマメタロウ
-- name: 紙城境介
-  role: writer_artist
-  kana: カミシロキョウスケ
-- name: 成海七海
-  role: writer_artist
-  kana: ナルミナナミ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-11-10'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=pending
+original_authors:
+- name: 紙城境介
+  kana: カミシロキョウスケ
+  role: writer
+credits:
+- name: 成海七海
+  role: キャラクター原案

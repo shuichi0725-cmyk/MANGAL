@@ -5,11 +5,9 @@ title_kana: フクロウトツガイサマ
 title_romaji: fukurou to tsugai sama
 authors:
 - name: よねやませつこ
-  role: writer_artist
   kana: ヨネヤマセツコ
-- name: 藤森フクロウ
-  role: writer_artist
-  kana: フジモリフクロウ
+  role: artist
+  romaji: yoneyamasetsuko
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -17,7 +15,9 @@ year_ended: null
 year_started: 2026
 status: ongoing
 demographic: josei
-genres: []
+genres:
+- fantasy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -42,4 +42,21 @@ editions:
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
 _preorder_draft:
   rakuten_genre_id: '001001012'
-other_names: []
+original_authors:
+- name: 藤森フクロウ
+  kana: フジモリフクロウ
+  role: writer
+  romaji: fujimorifukurou
+anilist_id: 204855
+genres_anilist:
+- Fantasy
+- Romance
+popularity: 47
+tags:
+- name: Josei
+  category: Demographic
+  rank: 20
+synopsis: 妹たちばかり優遇され、家族の愛を知らずに育った伯爵令嬢ユーフィリア。誰にも頼らず生きると決めた彼女は、ある夜、傷ついた小さな梟を介抱する。すると翌日、隣国の皇帝から熱烈な求婚が舞い込んで――。虐げられた娘と皇帝のシンデレラ物語。
+other_names:
+- lang: en
+  name: The Owl and His Fated Mate

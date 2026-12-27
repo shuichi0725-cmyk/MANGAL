@@ -4,11 +4,8 @@ title_kana: マショウノアルファトナマイキオメガビーマイン�
 title_romaji: mashou no arufa to namaiki omega beminesider
 authors:
 - name: mogu
-  role: writer_artist
   kana: モグ
-- name: りょう
-  role: writer_artist
-  kana: リョウ
+  role: artist
 publisher: mugenup
 publishers:
 - mugenup
@@ -37,3 +34,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4165/9784434384165.gif?_ex=200x200
     release_date: '2026-09-03'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-10 kana=pending
+original_authors:
+- name: りょう
+  kana: リョウ
+  role: writer

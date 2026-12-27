@@ -24,6 +24,9 @@ import os, sys, subprocess, glob, argparse, json, datetime
 sys.stdout.reconfigure(encoding="utf-8")
 try:
     import yaml
+    # ★頁の読み込みは C 版で(2026-12-27: 1万頁の反映で、前後の控えと検証だけで十数分かかる。 読む中身は同じ)
+    if hasattr(yaml, "CSafeLoader"):
+        yaml.safe_load = lambda f: yaml.load(f, Loader=yaml.CSafeLoader)
 except ImportError:
     yaml = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

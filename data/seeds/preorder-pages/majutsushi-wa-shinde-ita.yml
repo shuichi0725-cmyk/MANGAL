@@ -1,14 +1,11 @@
 slug: majutsushi-wa-shinde-ita
 title: 魔術師は死んでいた。
-title_kana: マジュツシハシンデイタ
+title_kana: マジュツシワシンデイタ
 title_romaji: majutsushi wa shinde ita
 authors:
 - name: PONSUKE
-  role: writer_artist
   kana: ポンスケ
-- name: 彩白莱灯
-  role: writer_artist
-  kana: アヤシロリト
+  role: artist
 publisher: starts-shuppan
 publishers:
 - starts-shuppan
@@ -36,3 +33,7 @@ genres:
 - fantasy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-03 kana=mismatch
+original_authors:
+- name: 彩白莱灯
+  kana: アヤシロリト
+  role: writer

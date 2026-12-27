@@ -41,3 +41,5 @@ metadata:
 - [AniList補完が同名別人を入れる(sora/三月ソラ)](anilist_author_fill_same_name_conflation.md)
 - [⏳著者欄の全頁照合12/23=382頁+予約の読み168頁(12/26本番公開済)・残り=別人の疑い75/人間失格/混在615](author_credit_audit_2026_12_23.md)
 - [解説・エッセイ・表紙デザインの人が作者欄に並ぶ型=12/26に72頁是正済み](commentator_listed_as_author.md)
+- [★作者の頁のアドレスは台帳 author-keys.json で固定(よみを直しても動かない)](author_address_registry.md)
+- [★題のよみの助詞はワ・オ・作者のよみは3つの資料のうち2つ(_kana_rules.py)](kana_rules_wa_o.md)

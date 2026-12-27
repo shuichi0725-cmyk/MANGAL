@@ -5,17 +5,9 @@ title_kana: トキシカホリックオルタネイトエピソード
 title_romaji: toxic a holic alternate episode
 authors:
 - name: しんき
-  role: writer_artist
   kana: シンキ
-- name: 佐々木禎子
-  role: writer_artist
-  kana: ササキテイコ
-- name: 藍川いち子
-  role: writer_artist
-  kana: アイカワイチコ
-- name: miyato
-  role: writer_artist
-  kana: ミヤト
+  role: artist
+  romaji: shinki
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -25,7 +17,7 @@ status: ongoing
 demographic: null
 genres:
 - action
-- fantasy
+- sci-fi
 editions:
 - type: standard
   label: 通常版
@@ -42,6 +34,30 @@ editions:
     isbn13: '9784046607959'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7959/9784046607959_1_6.jpg?_ex=300x300
     release_date: '2026-12-24'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: KADOKAWA
+  kana: カドカワ
+  role: writer
+  romaji: kadokawa
+- name: アース・スターエンターテイメント
+  kana: アーススターエンターテイメント
+  role: writer
+  romaji: asusutaentateimento
+credits:
+- name: 佐々木禎子
+  role: 構成
+- name: 藍川いち子
+  role: キャラクター原案
+- name: miyato
+  role: キャラクター原案
+anilist_id: 200544
+genres_anilist:
+- Action
+- Sci-Fi
+popularity: 11
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 20
 other_names: []

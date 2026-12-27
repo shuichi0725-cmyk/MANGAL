@@ -7,9 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 海青
-  role: writer_artist
-- name: エリザベス・ベヴァリー
-  role: writer_artist
+  kana: ミオ
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -36,3 +35,7 @@ editions:
 alternative_titles:
   en: Waitress carrying love
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: エリザベス・ベヴァリー
+  kana: エリザベスベヴァリー
+  role: writer

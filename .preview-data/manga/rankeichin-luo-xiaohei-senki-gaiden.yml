@@ -4,12 +4,10 @@ title: 藍渓鎮 羅小黒戦記外伝
 title_kana: ランケイチンロシャオヘイセンキガイデン
 title_romaji: rankeichin luo xiaohei senki gaiden
 authors:
-- name: 木頭
-  role: writer_artist
-  kana: ムートゥ
 - name: 孫呱
-  role: writer_artist
   kana: スングァ
+  role: artist
+  romaji: sungua
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -63,4 +61,9 @@ editions:
     release_date: '2027-02-27'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 木頭
+  kana: ムートゥ
+  role: writer
+  romaji: mutou
 other_names: []

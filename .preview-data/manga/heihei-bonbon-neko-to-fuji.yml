@@ -7,6 +7,7 @@ authors:
 - name: 信濃ぱんち
   role: writer_artist
   kana: シナノパンチ
+  romaji: shinanopanchi
 publisher: hiiroozu
 publishers:
 - hiiroozu
@@ -14,7 +15,9 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: null
-genres: []
+genres:
+- bl
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -29,4 +32,12 @@ editions:
 _note_origin: rakuten-preorder new1b promoted=2026-12-24 kana=pending
 _preorder_draft:
   rakuten_genre_id: '001001012'
+anilist_id: 211768
+genres_anilist:
+- Romance
+popularity: 6
+tags:
+- name: Boys' Love
+  category: Theme-Romance
+  rank: 79
 other_names: []

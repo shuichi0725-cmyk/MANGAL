@@ -4,14 +4,8 @@ title_kana: テイソウギャクテンセカイナラモテルトオモッテ�
 title_romaji: teisou gyakuten sekai nara moteru to omotte itara
 authors:
 - name: はくと
-  role: writer_artist
   kana: ハクト
-- name: 陽波ゆうい
-  role: writer_artist
-  kana: ヒナミユウイ
-- name: ゆか
-  role: writer_artist
-  kana: ユカ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2027-02-10'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-06 kana=pending
+original_authors:
+- name: 陽波ゆうい
+  kana: ヒナミユウイ
+  role: writer
+credits:
+- name: ゆか
+  role: キャラクター原案

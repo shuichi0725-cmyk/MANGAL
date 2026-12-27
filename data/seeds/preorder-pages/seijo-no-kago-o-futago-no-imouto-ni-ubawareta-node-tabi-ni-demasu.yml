@@ -1,17 +1,11 @@
 slug: seijo-no-kago-o-futago-no-imouto-ni-ubawareta-node-tabi-ni-demasu
 title: 聖女の加護を双子の妹に奪われたので旅に出ます
-title_kana: セイジョノカゴヲフタゴノイモウトニウバワレタノデタビニデマス
+title_kana: セイジョノカゴオフタゴノイモウトニウバワレタノデタビニデマス
 title_romaji: seijo no kago o futago no imouto ni ubawareta node tabi ni demasu
 authors:
 - name: 住もう
-  role: writer_artist
   kana: スモウ
-- name: ななみ
-  role: writer_artist
-  kana: ナナミ
-- name: にもし
-  role: writer_artist
-  kana: ニモシ
+  role: artist
 publisher: earth-star
 publishers:
 - earth-star
@@ -41,3 +35,10 @@ genres:
 - adventure
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: ななみ
+  kana: ナナミ
+  role: writer
+credits:
+- name: にもし
+  role: キャラクター原案

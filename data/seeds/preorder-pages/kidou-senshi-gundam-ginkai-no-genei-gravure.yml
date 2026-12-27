@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 葛木ヒヨン
-  role: writer_artist
-- name: 関西リョウジ シナリオ
-  role: writer_artist
-- name: 矢立肇, 富野由悠季
-  role: writer_artist
+  kana: カツラギヒヨン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -39,3 +36,16 @@ editions:
 alternative_titles:
   en: MOBILE SUIT GUNDAM SILVER PHANTOM GRAVURE
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 関西リョウジ
+  kana: カンサイリョウジ
+  role: writer
+- name: 矢立肇
+  kana: ヤタテハジメ
+  role: writer
+- name: 富野由悠季
+  kana: トミノヨシユキ
+  role: writer
+credits:
+- name: 明貴美加
+  role: メカニカルデザイン

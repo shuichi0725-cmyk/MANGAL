@@ -4,3 +4,5 @@
 {"op": "relink", "key": "name:富野由悠季|name:機動新世紀ガンダムX", "after": 50221, "at": "2026-12-24", "backup": ".cache/apply13-20261224-012321", "why": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"}
 {"op": "relink", "key": "qid:Q1049526|name:機動戦士ガンダム", "after": 39977, "at": "2026-12-24", "backup": ".cache/apply13-20261224-012321", "why": "2026-12-24 別の漫画が1頁に混ざっていたのを分けた(docs/betsusaku-konzai-20261224.tsv)"}
 {"op": "relink", "key": "name:富野由悠季|name:∀ガンダム", "before": 34186, "after": 146167, "at": "2026-12-24", "backup": ".cache/apply13b-20261224", "why": "2026-12-24 ときた洸一版だけに。曽我篤士版は turn-a-gundam-soga2000(docs/betsusaku-konzai-20261224.tsv)"}
+{"op": "drop", "key": "qid:Q11666180|name:ピアス", "before": 64871, "after": null, "why": "飯塚修子の作品に、井上雄彦の読み切りが結び付いていた。総点検の表(2026-12-27)・ユーザ Go「1なおす」", "at": "2026-12-27", "backup": ".cache/fix1227/bak", "reversible": true}
+{"op": "drop", "key": "qid:Q11270850|name:リンゴ", "before": 199103, "after": null, "why": "たかもちげんの作品に、井上洋介の読み切りが結び付いていた。総点検の表(2026-12-27)・ユーザ Go「1なおす」", "at": "2026-12-27", "backup": ".cache/fix1227/bak", "reversible": true}

@@ -4,14 +4,8 @@ title_kana: スープノモリ
 title_romaji: suupu no mori
 authors:
 - name: 河野スイ
-  role: writer_artist
   kana: コウノスイ
-- name: 守雨
-  role: writer_artist
-  kana: シュウ
-- name: むに
-  role: writer_artist
-  kana: ムニ
+  role: artist
 publisher: shufu-to-seikatsu
 publishers:
 - shufu-to-seikatsu
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=mismatch
+original_authors:
+- name: 守雨
+  kana: シュウ
+  role: writer
+credits:
+- name: むに
+  role: キャラクター原案

@@ -4,11 +4,8 @@ title_kana: オオカミパパトオウチゴハンデコソダテチュウ
 title_romaji: ookami papa to ouchi gohan de kosodatechuu
 authors:
 - name: にかわ柚生
-  role: writer_artist
   kana: ニカワユキ
-- name: かわい恋
-  role: writer_artist
-  kana: カワイコ
+  role: artist
 publisher: futami-shobo
 publishers:
 - futami-shobo
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-24'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-09-02 kana=confirmed
+original_authors:
+- name: かわい恋
+  kana: カワイコ
+  role: writer

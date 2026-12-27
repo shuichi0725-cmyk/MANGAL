@@ -4,11 +4,8 @@ title_kana: ザマアカクテイノアクヤクレイジョウナノニナゼ�
 title_romaji: zamaa kakutei no akuyaku reijou na noni
 authors:
 - name: 七海なむた
-  role: writer_artist
   kana: ナナミナムタ
-- name: 踊る毒林檎
-  role: writer_artist
-  kana: オドルドクリンゴ
+  role: artist
 publisher: shuusuisha
 publishers:
 - shuusuisha
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-02-25'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 踊る毒林檎
+  kana: オドルドクリンゴ
+  role: writer

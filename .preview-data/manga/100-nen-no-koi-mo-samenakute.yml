@@ -7,6 +7,7 @@ authors:
 - name: チキン
   role: writer_artist
   kana: チキン
+  romaji: chikin
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -15,8 +16,8 @@ year_started: 2026
 status: ongoing
 demographic: shoujo
 genres:
-- romcom
-- school
+- comedy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -33,6 +34,16 @@ editions:
     isbn13: '9784592226079'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6079/9784592226079_1_21.jpg?_ex=300x300
     release_date: '2026-12-18'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+anilist_id: 172925
+genres_anilist:
+- Comedy
+- Romance
+popularity: 237
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 60
+other_names:
+- lang: en
+  name: Love One Hundred Years Strong

@@ -4,11 +4,8 @@ title_kana: マイニチイエニクルギャルガキョリカンゼロデモ�
 title_romaji: mainichi ie ni kuru gal ga kyorikan zero demo yasashikunai
 authors:
 - name: くろニャン
-  role: writer_artist
   kana: クロニャン
-- name: らいと
-  role: writer_artist
-  kana: ライト
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-01-28'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=pending
+original_authors:
+- name: らいと
+  kana: ライト
+  role: writer

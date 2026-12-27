@@ -1,14 +1,11 @@
 slug: nise-reijou-no-wakeari-auction-catalog
 title: 偽令嬢の訳ありオークションカタログ エメラルドは出会いを導く
-title_kana: ニセレイジョウノワケアリオークションカタログエメラルドハデアイヲミチビク
+title_kana: ニセレイジョウノワケアリオークションカタログエメラルドワデアイオミチビク
 title_romaji: nise reijou no wakeari auction catalog
 authors:
 - name: りんこ
-  role: writer_artist
   kana: リンコ
-- name: 白瀬あお
-  role: writer_artist
-  kana: シラセアオ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-03-01'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 白瀬あお
+  kana: シラセアオ
+  role: writer

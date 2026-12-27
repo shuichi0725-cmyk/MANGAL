@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 氷凪
-  role: writer_artist
-- name: 霜月りつ
-  role: writer_artist
-- name: 睦月ムンク
-  role: writer_artist
+  kana: ヒナギ
+  role: artist
 publisher: bushiroad-works
 publishers:
 - bushiroad-works
@@ -37,3 +34,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1658/9784049211658_1_7.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 霜月りつ
+  kana: シモツキリツ
+  role: writer
+credits:
+- name: 睦月ムンク
+  role: キャラクター原案

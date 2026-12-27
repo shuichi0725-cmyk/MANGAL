@@ -1,17 +1,14 @@
 slug: konyakusha-o-sutetara-tanoshii-mahou-gakkou-no-seikatsu
 title: 婚約者を捨てたら、楽しい魔法学校の生活が待っていました!
-title_kana: コンヤクシャヲステタラタノシイマホウガッコウノセイカツガマッテイマシタ
+title_kana: コンヤクシャオステタラタノシイマホウガッコウノセイカツガマッテイマシタ
 title_romaji: konyakusha o sute tara ta no shiimahou ga kkounoseikatsugamatteimashita
 authors:
-- name: 江本マシメサ
-  role: writer_artist
-  kana: エモトマシメサ
 - name: おだやか
-  role: writer_artist
   kana: オダヤカ
+  role: artist
 - name: 仁藤あかね
-  role: writer_artist
   kana: ニトウアカネ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -37,3 +34,7 @@ editions:
     cover_url: null
     release_date: '2027-01-12'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 江本マシメサ
+  kana: エモトマシメサ
+  role: writer

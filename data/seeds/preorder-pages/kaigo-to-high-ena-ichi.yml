@@ -3,15 +3,9 @@ title: 介護とハイエナ
 title_kana: カイゴトハイエナ
 title_romaji: kaigo to high ena
 authors:
-- name: 甚野博則
-  role: writer_artist
-  kana: ジンノヒロノリ
-- name: 鈴木マサカズ
-  role: writer_artist
-  kana: スズキマサカズ
 - name: 石津のぞみ
-  role: writer_artist
   kana: イシヅノゾミ
+  role: artist
 publisher: shinchosha
 publishers:
 - shinchosha
@@ -34,3 +28,10 @@ editions:
     release_date: '2026-10-08'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-23 kana=pending
+original_authors:
+- name: 甚野博則
+  kana: ジンノヒロノリ
+  role: writer
+credits:
+- name: 鈴木マサカズ
+  role: 構成

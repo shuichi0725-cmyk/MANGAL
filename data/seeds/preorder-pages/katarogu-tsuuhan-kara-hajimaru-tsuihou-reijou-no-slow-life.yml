@@ -4,11 +4,8 @@ title_kana: カタログツウハンカラハジマルツイホウレイジョ�
 title_romaji: katarogu tsuuhan kara hajimaru tsuihou reijou no slow life
 authors:
 - name: ゑむ
-  role: writer_artist
   kana: エム
-- name: 呑兵衛和尚
-  role: writer_artist
-  kana: ノンベエオショウ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -41,3 +38,7 @@ editions:
     release_date: '2027-01-20'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 呑兵衛和尚
+  kana: ノンベエオショウ
+  role: writer

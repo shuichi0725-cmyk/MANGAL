@@ -4,11 +4,8 @@ title_kana: ココロノトビラ
 title_romaji: kokoro no tobira
 authors:
 - name: 高倉知子
-  role: writer_artist
   kana: タカクラトモコ
-- name: エマ・ダーシー
-  role: writer_artist
-  kana: エマダーシー
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-13 kana=confirmed
+original_authors:
+- name: エマ・ダーシー
+  kana: エマダーシー
+  role: writer

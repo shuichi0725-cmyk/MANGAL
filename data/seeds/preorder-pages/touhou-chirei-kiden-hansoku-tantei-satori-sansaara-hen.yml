@@ -3,12 +3,9 @@ title: 東方智霊奇伝 反則探偵さとり サンサーラ編
 title_kana: トウホウチレイキデンハンソクタンテイサトリサンサーラヘン
 title_romaji: touhou chirei kiden hansoku tantei satori sansaara hen
 authors:
-- name: ZUN
-  role: writer_artist
-  kana: ズン
 - name: 秋巻ゆう
-  role: writer_artist
   kana: アキマキユウ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -37,3 +34,7 @@ editions:
     release_date: '2027-02-27'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: ZUN
+  kana: ズン
+  role: writer

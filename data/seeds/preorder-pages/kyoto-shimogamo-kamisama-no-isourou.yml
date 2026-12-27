@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: はま
-  role: writer_artist
-- name: 望月麻衣
-  role: writer_artist
-- name: しらまめ
-  role: writer_artist
+  kana: ハマ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +33,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3195/9784049523195_1_17.jpg?_ex=300x300
     release_date: 2026-06
 _note_origin: ndl-distill promoted=2026-07-27 kana=?
+original_authors:
+- name: 望月麻衣
+  kana: モチズキマイ
+  role: writer
+credits:
+- name: しらまめ
+  role: キャラクター原案

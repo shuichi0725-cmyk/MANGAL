@@ -1,17 +1,14 @@
 slug: toutoi-5-saijitachi-ga-watashi-ni-kekkon-aite-o-assen-shitekimasu-sute
 title: 尊い5歳児たちが私に結婚相手を斡旋してきます
-title_kana: トウトイゴサイジタチガワタシニケッコンアイテヲアッセンシテキマス
+title_kana: トウトイゴサイジタチガワタシニケッコンアイテオアッセンシテキマス
 title_romaji: toutoi 5 saijitachi ga watashi ni kekkon aite o assen shitekimasu sute
 authors:
-- name: 頼爾
-  role: writer_artist
-  kana: ライジ
 - name: シロイ灯
-  role: writer_artist
   kana: シロイトモリ
+  role: artist
 - name: 仁藤あかね
-  role: writer_artist
   kana: ニトウアカネ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -51,3 +48,7 @@ genres:
 - comedy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-11 kana=pending
+original_authors:
+- name: 頼爾
+  kana: ライジ
+  role: writer

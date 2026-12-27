@@ -5,14 +5,9 @@ title_kana: アクノレイジョウトジュウニノヒトミ
 title_romaji: aku no reijou to 12 no hitomi
 authors:
 - name: 佐和井ムギ
-  role: writer_artist
   kana: サワイムギ
-- name: 駄犬
-  role: writer_artist
-  kana: ダケン
-- name: saino
-  role: writer_artist
-  kana: サイノ
+  role: artist
+  romaji: sawaimugi
 publisher: overlap
 publishers:
 - overlap
@@ -46,4 +41,12 @@ editions:
     release_date: '2026-12-08'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 駄犬
+  kana: ダケン
+  role: writer
+  romaji: daken
+credits:
+- name: saino
+  role: キャラクター原案
 other_names: []

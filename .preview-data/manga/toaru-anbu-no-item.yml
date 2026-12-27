@@ -4,18 +4,10 @@ title: とある暗部の少女共棲
 title_kana: トアルアンブノアイテム
 title_romaji: toaru anbu no item
 authors:
-- name: 鎌池和馬
-  role: writer_artist
-  kana: カマチカズマ
 - name: strelka
-  role: writer_artist
   kana: ストレルカ
-- name: はいむらきよたか
-  role: writer_artist
-  kana: ハイムラキヨタカ
-- name: ニリツ
-  role: writer_artist
-  kana: ニリツ
+  role: artist
+  romaji: sutoreruka
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -47,6 +39,37 @@ editions:
     isbn13: '9784049526097'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6097/9784049526097_1_10.jpg?_ex=300x300
     release_date: '2026-12-24'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+original_authors:
+- name: 鎌池和馬
+  kana: カマチカズマ
+  role: writer
+  romaji: kamachikazuma
+credits:
+- name: はいむらきよたか
+  role: キャラクターデザイン
+- name: ニリツ
+  role: キャラクターデザイン
+anilist_id: 162615
+synonyms:
+- Toaru Anbu no Shoujo Kyousei
+- 暗部共生少女
+genres_anilist:
+- Action
+- Sci-Fi
+popularity: 594
+score: 64
+tags:
+- name: Shounen
+  category: Demographic
+  rank: 20
+synopsis: 科学技術の粋を集め、超能力開発が進む学園都市。華やかな表向きの裏には「暗部」が潜む。レベル5の能力者・麦野沈利が率いる精鋭部隊「アイテム」に新メンバーが加わり、都市の闇に渦巻く陰謀へと巻き込まれていく。
+work_wikidata_qid: Q132449748
+anime_adapted: true
+other_names:
+- lang: en
+  name: A Certain Item of Dark Side
+- lang: zh
+  name: 暗部共生少女
+- lang: alt
+  name: Toaru Anbu no Shoujo Kyousei

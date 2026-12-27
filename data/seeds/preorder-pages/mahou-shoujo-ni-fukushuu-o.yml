@@ -1,14 +1,11 @@
 slug: mahou-shoujo-ni-fukushuu-o
 title: 魔法少女に復讐を
-title_kana: マホウショウジョニフクシュウヲ
+title_kana: マホウショウジョニフクシュウオ
 title_romaji: mahou shoujo ni fukushuu o
 authors:
-- name: 浅岡しゅく
-  role: writer_artist
-  kana: アサオカシュク
 - name: 堤りん
-  role: writer_artist
   kana: ツツミリン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=pending
+original_authors:
+- name: 浅岡しゅく
+  kana: アサオカシュク
+  role: writer

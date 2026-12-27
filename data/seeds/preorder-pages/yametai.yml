@@ -3,12 +3,9 @@ title: ヤメタイ!
 title_kana: ヤメタイ
 title_romaji: yametai
 authors:
-- name: 江坂純
-  role: writer_artist
-  kana: エサカジュン
 - name: 臼土きね
-  role: writer_artist
   kana: ウストキネ
+  role: artist
 publisher: shogakukan
 publishers:
 - shogakukan
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-17'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-22 kana=pending
+original_authors:
+- name: 江坂純
+  kana: エサカジュン
+  role: writer

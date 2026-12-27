@@ -6,12 +6,9 @@ year_started: 2026
 year_ended: null
 status: ongoing
 authors:
-- name: しろうるり
-  role: writer_artist
 - name: 如月にまる
-  role: writer_artist
-- name: RAHWIA
-  role: writer_artist
+  kana: キサラギニマル
+  role: artist
 publisher: earth-star
 publishers:
 - earth-star
@@ -43,3 +40,10 @@ editions:
 alternative_titles:
   en: the Banishment of Lady Arialaine
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: しろうるり
+  kana: シロウルリ
+  role: writer
+credits:
+- name: RAHWIA
+  role: キャラクター原案

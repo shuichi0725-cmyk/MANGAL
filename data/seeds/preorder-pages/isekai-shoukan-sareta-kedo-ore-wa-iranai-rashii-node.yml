@@ -4,11 +4,8 @@ title_kana: イセカイショウカンサレタケドオレハイラナイラ�
 title_romaji: isekai shoukan sareta kedo ore wa iranai rashii node
 authors:
 - name: ユウキチ.
-  role: writer_artist
   kana: ユウキチ
-- name: 灰色こうり
-  role: writer_artist
-  kana: ハイイロコウリ
+  role: artist
 publisher: bunkasha
 publishers:
 - bunkasha
@@ -42,3 +39,7 @@ editions:
     release_date: '2026-12-10'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-13 kana=pending
+original_authors:
+- name: 灰色こうり
+  kana: ハイイロコウリ
+  role: writer

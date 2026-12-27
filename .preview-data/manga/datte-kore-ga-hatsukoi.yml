@@ -7,6 +7,7 @@ authors:
 - name: 桃白茉乃
   role: writer_artist
   kana: モモシロマノ
+  romaji: momoshiromano
 publisher: shueisha
 publishers:
 - shueisha
@@ -16,7 +17,6 @@ status: ongoing
 demographic: shoujo
 genres:
 - romance
-- school
 editions:
 - type: standard
   label: 通常版
@@ -38,6 +38,17 @@ editions:
     isbn13: '9784088433349'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3349/9784088433349_1_9.jpg?_ex=300x300
     release_date: '2026-12-23'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+anilist_id: 205420
+synonyms:
+- I can't help it! It's first love
+genres_anilist:
+- Romance
+popularity: 82
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 20
+other_names:
+- lang: alt
+  name: I can't help it! It's first love

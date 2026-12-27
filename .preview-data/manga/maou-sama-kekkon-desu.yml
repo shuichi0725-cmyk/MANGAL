@@ -7,6 +7,7 @@ authors:
 - name: ろびこ
   role: writer_artist
   kana: ロビコ
+  romaji: robiko
 publisher: shu-cream
 publishers:
 - shu-cream
@@ -14,7 +15,10 @@ year_ended: null
 year_started: 2027
 status: ongoing
 demographic: null
-genres: []
+genres:
+- comedy
+- fantasy
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -27,4 +31,14 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0398/9784868460398.gif?_ex=300x300
     release_date: '2027-02-16'
 _note_origin: rakuten-preorder new1a promoted=2026-12-24 kana=pending
+anilist_id: 205514
+genres_anilist:
+- Comedy
+- Fantasy
+- Romance
+popularity: 389
+tags:
+- name: Josei
+  category: Demographic
+  rank: 20
 other_names: []

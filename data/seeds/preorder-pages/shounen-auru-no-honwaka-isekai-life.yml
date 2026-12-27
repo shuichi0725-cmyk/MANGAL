@@ -4,14 +4,8 @@ title_kana: ショウネンアウルノホンワカイセカイライフ
 title_romaji: shounen auru no hon waka isekai life
 authors:
 - name: なしろ
-  role: writer_artist
   kana: ナシロ
-- name: ザック・リ
-  role: writer_artist
-  kana: ザックリ
-- name: 京一
-  role: writer_artist
-  kana: キョウイチ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-10-09'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-02 kana=?
+original_authors:
+- name: ザック・リ
+  kana: ザックリ
+  role: writer
+credits:
+- name: 京一
+  role: キャラクター原案

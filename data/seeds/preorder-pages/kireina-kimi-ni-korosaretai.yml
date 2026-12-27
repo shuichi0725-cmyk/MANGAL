@@ -3,12 +3,9 @@ title: 綺麗な君に殺されたい。
 title_kana: キレイナキミニコロサレタイ
 title_romaji: kireina kimi ni korosaretai
 authors:
-- name: 芦花公園
-  role: writer_artist
-  kana: ロカコウエン
 - name: 芳野 嗣
-  role: writer_artist
   kana: ヨシノツカサ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -43,3 +40,7 @@ editions:
     cover_url: null
     release_date: '2026-09-15'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=pending
+original_authors:
+- name: 芦花公園
+  kana: ロカコウエン
+  role: writer

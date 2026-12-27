@@ -1,14 +1,11 @@
 slug: sekai-de-ichiban-kawaii-amamiya-san-nibanme-wa-ore
 title: 世界で一番『可愛い』雨宮さん、二番目は俺。
-title_kana: セカイデイチバンカワイイアマミヤサンニバンメハオレ
+title_kana: セカイデイチバンカワイイアマミヤサンニバンメワオレ
 title_romaji: sekai de ichiban kawaii amamiya san nibanme wa ore
 authors:
 - name: tokiwa.
-  role: writer_artist
   kana: トキワ
-- name: 編乃肌
-  role: writer_artist
-  kana: アミノハダ
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -52,3 +49,7 @@ editions:
     release_date: '2027-01-28'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=pending
+original_authors:
+- name: 編乃肌
+  kana: アミノハダ
+  role: writer

@@ -4,14 +4,8 @@ title_kana: マキコマレリョウリバンノイセカイゴハン
 title_romaji: makikomare ryouriban no isekai gohan
 authors:
 - name: ARATA
-  role: writer_artist
   kana: アラタ
-- name: 朝霧あさき
-  role: writer_artist
-  kana: アサギリアサキ
-- name: くにみつ
-  role: writer_artist
-  kana: クニミツ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -46,3 +40,10 @@ editions:
     release_date: '2027-02-17'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-03 kana=confirmed
+original_authors:
+- name: 朝霧あさき
+  kana: アサギリアサキ
+  role: writer
+credits:
+- name: くにみつ
+  role: キャラクター原案

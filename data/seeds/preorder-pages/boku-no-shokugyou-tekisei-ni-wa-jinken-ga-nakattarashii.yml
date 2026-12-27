@@ -1,14 +1,11 @@
 slug: boku-no-shokugyou-tekisei-ni-wa-jinken-ga-nakattarashii
 title: 僕の職業適性には人権がなかったらしい
-title_kana: ボクノショクギョウテキセイニハジンケンガナカッタラシイ
+title_kana: ボクノショクギョウテキセイニワジンケンガナカッタラシイ
 title_romaji: boku no shokugyou tekisei ni wa jinken ga nakattarashii
 authors:
 - name: 晴空
-  role: writer_artist
   kana: ハレゾラ
-- name: 赤池宗
-  role: writer_artist
-  kana: アカイケソウ
+  role: artist
 publisher: starts-shuppan
 publishers:
 - starts-shuppan
@@ -31,3 +28,7 @@ editions:
 _note_origin: rakuten-preorder new1a promoted=2026-09-02 kana=mismatch
 _preorder_draft:
   rakuten_genre_id: '001001012'
+original_authors:
+- name: 赤池宗
+  kana: アカイケソウ
+  role: writer

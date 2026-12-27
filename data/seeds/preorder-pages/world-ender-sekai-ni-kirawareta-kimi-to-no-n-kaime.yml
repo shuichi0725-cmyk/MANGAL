@@ -4,11 +4,8 @@ title_kana: ワールドエンダーセカイニキラワレタキミトノエ�
 title_romaji: world endaa sekai ni kirawareta kimi to no n kaime
 authors:
 - name: 素与雨々
-  role: writer_artist
   kana: ソヨウウ
-- name: 細音啓
-  role: writer_artist
-  kana: サザネケイ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-09-29'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-07-27 kana=?
+original_authors:
+- name: 細音啓
+  kana: サザネケイ
+  role: writer

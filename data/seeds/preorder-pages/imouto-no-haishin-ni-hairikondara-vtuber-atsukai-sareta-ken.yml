@@ -3,15 +3,12 @@ title: 妹の配信に入り込んだらVTuber扱いされた件
 title_kana: イモウトノハイシンニハイリコンダラブイチューバーアツカイサレタケン
 title_romaji: imouto no haishin ni hairikondara vtuber atsukai sareta ken
 authors:
-- name: 江波界司
-  role: writer_artist
-  kana: エバカイシ
 - name: 海戸あお
-  role: writer_artist
   kana: ウミトアオ
+  role: artist
 - name: みず(artumph)
-  role: writer_artist
-  kana: ミズアートアンフ
+  kana: ミズ
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -39,3 +36,7 @@ genres:
 - comedy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-20 kana=confirmed
+original_authors:
+- name: 江波界司
+  kana: エバカイシ
+  role: writer

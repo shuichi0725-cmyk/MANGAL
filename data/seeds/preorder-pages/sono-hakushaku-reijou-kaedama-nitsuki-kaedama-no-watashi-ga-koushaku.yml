@@ -3,12 +3,9 @@ title: その伯爵令嬢、“替え玉”につき 替え玉のわたし(妹)�
 title_kana: ソノハクシャクレイジョウカエダマニツキカエダマノワタシイモウトガコウシャクニデキアイサレルナンテアリエマセン
 title_romaji: sono hakushaku reijou kaedama nitsuki kaedama no watashi ga koushaku
 authors:
-- name: とんこつ毬藻
-  role: writer_artist
-  kana: トンコツマリモ
 - name: はやぶち伶子
-  role: writer_artist
   kana: ハヤブチレイコ
+  role: artist
 publisher: akita
 publishers:
 - akita
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-10-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-09 kana=confirmed
+original_authors:
+- name: とんこつ毬藻
+  kana: トンコツマリモ
+  role: writer

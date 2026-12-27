@@ -4,11 +4,8 @@ title_kana: マリッジフライト
 title_romaji: marriage flight
 authors:
 - name: 杉原チャコ
-  role: writer_artist
   kana: スギハラチャコ
-- name: 宝月なごみ
-  role: writer_artist
-  kana: ホウヅキナゴミ
+  role: artist
 publisher: starts-shuppan
 publishers:
 - starts-shuppan
@@ -41,3 +38,7 @@ editions:
     release_date: '2027-01-15'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 宝月なごみ
+  kana: ホウヅキナゴミ
+  role: writer

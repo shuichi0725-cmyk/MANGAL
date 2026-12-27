@@ -3,12 +3,9 @@ title: ジャドウ・シーズン
 title_kana: ジャドウシーズン
 title_romaji: jadoushiizun
 authors:
-- name: 井上敏樹
-  role: writer_artist
-  kana: イノウエトシキ
 - name: 外岡馬骨
-  role: writer_artist
   kana: トノオカバコツ
+  role: artist
 publisher: hiiroozu
 publishers:
 - hiiroozu
@@ -38,3 +35,7 @@ editions:
     cover_url: null
     release_date: '2027-02-26'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-27 kana=?
+original_authors:
+- name: 井上敏樹
+  kana: イノウエトシキ
+  role: writer

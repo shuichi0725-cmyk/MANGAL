@@ -3,12 +3,9 @@ title: 祟り屋稼業
 title_kana: タタリヤカギョウ
 title_romaji: tatariya kagyou
 authors:
-- name: 井口清満
-  role: writer_artist
-  kana: イグチキヨミツ
 - name: 三友恒平
-  role: writer_artist
   kana: ミトモコウヘイ
+  role: artist
 publisher: daitosha
 publishers:
 - daitosha
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-13'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-08-18 kana=mismatch
+original_authors:
+- name: 井口清満
+  kana: イグチキヨミツ
+  role: writer

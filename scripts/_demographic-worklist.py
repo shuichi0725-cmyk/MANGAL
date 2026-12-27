@@ -65,6 +65,11 @@ def norm_label(x):
     return x.strip()
 
 
+def lab_key(x):
+    """表を引く鍵 = 大文字小文字・空白のちがいを見ない(promote と同じ・2026-12-27)。"""
+    return re.sub(r"\s", "", norm_label(x)).casefold()
+
+
 def yl(p):
     with open(p, encoding="utf-8") as f:
         return yaml.load(f, Loader=_L)
@@ -82,7 +87,7 @@ def load_seed3_demo():
 
 def main():
     seed = yl(ROOT / "data" / "seeds" / "imprint-demographic.yml")
-    labels = seed.get("labels") or {}
+    labels = {lab_key(k): v for k, v in (seed.get("labels") or {}).items()}
     pubs = seed.get("publishers_without_imprint") or {}
     realign = seed.get("realign") or {}
     _mm = yl(ROOT / "data" / "magazines.yml") or {}
@@ -134,7 +139,7 @@ def main():
         # 根拠
         imps = sorted({x for x in (norm_label(e.get("imprint")) for e in (d.get("editions") or [])
                                    if isinstance(e, dict)) if x})
-        lab_vals = {labels[x] for x in imps if x in labels}
+        lab_vals = {labels[lab_key(x)] for x in imps if lab_key(x) in labels}
         ev = {}
         if len(lab_vals) == 1:
             ev["レーベル"] = next(iter(lab_vals))

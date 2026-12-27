@@ -4,14 +4,11 @@ title_kana: ヒャクエイユウデン
 title_romaji: hyaku eiyuuden
 authors:
 - name: 鈴木セナ
-  role: writer_artist
   kana: スズキセナ
-- name: Rabbit ＆ Bear Studios
-  role: writer_artist
-  kana: ラビットアンドベアースタジオ
+  role: artist
 - name: 505 Games
-  role: writer_artist
   kana: ファイブオーファイブゲームズ
+  role: artist
 publisher: kadokawa-game-linkage
 publishers:
 - kadokawa-game-linkage
@@ -35,3 +32,7 @@ editions:
     release_date: '2026-11-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-08 kana=confirmed
+original_authors:
+- name: Rabbit ＆ Bear Studios
+  kana: ラビットアンドベアースタジオ
+  role: writer

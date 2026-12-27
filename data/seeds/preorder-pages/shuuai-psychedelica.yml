@@ -4,11 +4,8 @@ title_kana: シュウアイサイケデリカ
 title_romaji: shuuaisaikederika
 authors:
 - name: 紡木すあ
-  role: writer_artist
   kana: ツムギスア
-- name: 琴子
-  role: writer_artist
-  kana: コトコ
+  role: artist
 publisher: bunkasha
 publishers:
 - bunkasha
@@ -38,3 +35,7 @@ genres:
 - suspense
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-23 kana=confirmed
+original_authors:
+- name: 琴子
+  kana: コトコ
+  role: writer

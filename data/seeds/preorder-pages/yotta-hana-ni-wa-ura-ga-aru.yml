@@ -1,17 +1,11 @@
 slug: yotta-hana-ni-wa-ura-ga-aru
 title: 酔った華にはウラがある
-title_kana: ヨッタハナニハウラガアル
+title_kana: ヨッタハナニワウラガアル
 title_romaji: yotta hana ni wa ura ga aru
 authors:
-- name: ものと
-  role: writer_artist
-  kana: モノト
-- name: 嶋
-  role: writer_artist
-  kana: シマ
 - name: 恵茂田喜々
-  role: writer_artist
   kana: エモダキキ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -37,3 +31,10 @@ editions:
     cover_url: null
     release_date: '2027-02-25'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=pending
+original_authors:
+- name: ものと
+  kana: モノト
+  role: writer
+- name: 嶋
+  kana: シマ
+  role: writer

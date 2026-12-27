@@ -3,18 +3,9 @@ title: STRAY BOY OVERKILL
 title_kana: ストレイボーイオーバーキル
 title_romaji: stray boy overkill
 authors:
-- name: 仇無野宋三
-  role: writer_artist
-  kana: アダムノソウゾウ
 - name: おーうち
-  role: writer_artist
   kana: オーウチ
-- name: にゃるら
-  role: writer_artist
-  kana: ニャルラ
-- name: お久しぶり
-  role: writer_artist
-  kana: オヒサシブリ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -37,3 +28,12 @@ editions:
     release_date: '2026-12-07'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-11-11 kana=pending
+original_authors:
+- name: 仇無野宋三
+  kana: アダムノソウゾウ
+  role: writer
+credits:
+- name: にゃるら
+  role: 原案
+- name: お久しぶり
+  role: キャラクター原案

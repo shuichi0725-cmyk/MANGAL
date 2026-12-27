@@ -4,14 +4,11 @@ title_kana: インタイ【ブソウショウニン】ノユルットタイリ�
 title_romaji: intai no yurutto tairiku oudan ryokou
 authors:
 - name: ヒラスエ
-  role: writer_artist
   kana: ヒラスエ
-- name: 右薙光介
-  role: writer_artist
-  kana: ウナギコウスケ
+  role: artist
 - name: クロがねや
-  role: writer_artist
   kana: クロガネヤ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +32,7 @@ editions:
     release_date: '2026-11-20'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-19 kana=pending
+original_authors:
+- name: 右薙光介
+  kana: ウナギコウスケ
+  role: writer

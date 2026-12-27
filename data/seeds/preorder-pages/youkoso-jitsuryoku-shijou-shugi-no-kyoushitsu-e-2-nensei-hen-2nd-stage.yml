@@ -4,14 +4,8 @@ title_kana: ヨウコソジツリョクシジョウシュギノキョウシツ�
 title_romaji: youkoso jitsuryoku shijou shugi no kyoushitsu e 2 nensei hen 2nd stage
 authors:
 - name: 駒田ハチ
-  role: writer_artist
   kana: コマダハチ
-- name: 衣笠彰梧
-  role: writer_artist
-  kana: キヌガサショウゴ
-- name: トモセシュンサク
-  role: writer_artist
-  kana: トモセシュンサク
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-22'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-13 kana=pending
+original_authors:
+- name: 衣笠彰梧
+  kana: キヌガサショウゴ
+  role: writer
+credits:
+- name: トモセシュンサク
+  role: キャラクター原案

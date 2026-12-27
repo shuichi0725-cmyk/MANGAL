@@ -4,14 +4,8 @@ title_kana: オジョウサマタンテイアリストショウネンシツジ�
 title_romaji: ojousama tantei arisu to shounen shitsuji yukito no jikenbo
 authors:
 - name: 兎咲みいこ
-  role: writer_artist
   kana: ウサキミイコ
-- name: 藤野恵美
-  role: writer_artist
-  kana: フジノメグミ
-- name: HACCAN
-  role: writer_artist
-  kana: ハッカン
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -39,3 +33,10 @@ genres:
 - mystery
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-03 kana=confirmed
+original_authors:
+- name: 藤野恵美
+  kana: フジノメグミ
+  role: writer
+credits:
+- name: HACCAN
+  role: キャラクター原案

@@ -4,11 +4,8 @@ title_kana: ノロワレコウシャクサマノワケアリメイド
 title_romaji: noroware koushaku sama no wake ari maid
 authors:
 - name: 夏チヨ子
-  role: writer_artist
   kana: ナツチヨコ
-- name: 小鳩子鈴
-  role: writer_artist
-  kana: コバトコスズ
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -42,3 +39,7 @@ editions:
     release_date: '2026-12-24'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-31 kana=pending
+original_authors:
+- name: 小鳩子鈴
+  kana: コバトコスズ
+  role: writer

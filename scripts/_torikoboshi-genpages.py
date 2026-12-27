@@ -34,6 +34,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from _kana_romaji import kana2romaji  # noqa: E402
+from _kana_rules import pair_author_kana as _pair_kana  # noqa: E402
 # ★slug決定は **_slug-gen-v2.decide()** が正本(CLAUDE.mdの7分岐: latin題/カタカナ外来語の
 #   音写フィルタ/数字4分岐/ヘボン)。 2026-07-25: ここで自前のkana→ヘボン1本に済ませて
 #   BEM→bemu / ヴァージン・キラー→vaajin-kiraa という誤slugを作りかけた(ユーザ指摘)。
@@ -99,11 +100,9 @@ def _authors_from(it, ndl_creators, ndl_ck):
     ★役割は種2の既定と同じ writer_artist のみ(原作/作画の別は分からないので**推測しない**)。"""
     out = []
     names = [x.strip() for x in re.split(r"[/／]", str(it.get("author") or "")) if x.strip()]
-    kanas = [x.strip() for x in re.split(r"[/／]", str(it.get("authorKana") or "")) if x.strip()]
-    for i, nm in enumerate(names):
-        nm2 = re.sub(r"[\s　]+", "", nm)
-        ka = re.sub(r"[\s　]+", "", kanas[i]) if i < len(kanas) else ""
-        out.append({"name": nm2, "kana": ka})
+    kanas = _pair_kana(names, re.split(r"[/／]", str(it.get("authorKana") or "")))   # ★よみが1人ずつずれる型を防ぐ(2026-12-27)
+    for nm, ka in zip(names, kanas):
+        out.append({"name": re.sub(r"[\s　]+", "", nm), "kana": re.sub(r"[\s　]+", "", ka)})
     if not out and ndl_creators:
         for i, c in enumerate(ndl_creators):
             parts = _ndl_name_parts(c)

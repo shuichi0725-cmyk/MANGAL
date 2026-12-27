@@ -3,12 +3,9 @@ title: 香国の下剋上
 title_kana: コウコクノゲコクジョウ
 title_romaji: koukoku no gekokujou
 authors:
-- name: 江坂純
-  role: writer_artist
-  kana: エサカジュン
 - name: 鈴宮ユニコ
-  role: writer_artist
   kana: スズミヤユニコ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -43,3 +40,7 @@ editions:
     release_date: '2026-12-11'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-11 kana=pending
+original_authors:
+- name: 江坂純
+  kana: エサカジュン
+  role: writer

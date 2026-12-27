@@ -4,11 +4,8 @@ title_kana: ジョバンデボコラレルクズアクヤクキゾクニテン�
 title_romaji: joban de bokorareru kuzu akuyaku kizoku ni tensei shita ore
 authors:
 - name: アシオ
-  role: writer_artist
   kana: アシオ
-- name: 水間ノボル
-  role: writer_artist
-  kana: ミズマノボル
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -38,3 +35,7 @@ editions:
     release_date: '2026-12-16'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=pending
+original_authors:
+- name: 水間ノボル
+  kana: ミズマノボル
+  role: writer

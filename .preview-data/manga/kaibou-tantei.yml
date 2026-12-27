@@ -5,14 +5,9 @@ title_kana: カイボウタンテイ
 title_romaji: kaibou tantei
 authors:
 - name: 螢
-  role: writer_artist
   kana: ケイ
-- name: 敷島シキ
-  role: writer_artist
-  kana: シキシマシキ
-- name: カオミン
-  role: writer_artist
-  kana: カオミン
+  role: artist
+  romaji: kei-4-3
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -39,6 +34,27 @@ editions:
     isbn13: '9784046607942'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7942/9784046607942_1_9.jpg?_ex=300x300
     release_date: '2026-12-24'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
-other_names: []
+original_authors:
+- name: 敷島シキ
+  kana: シキシマシキ
+  role: writer
+  romaji: shikishimashiki
+credits:
+- name: カオミン
+  role: キャラクター原案
+anilist_id: 198789
+synonyms:
+- Necropsy Detective
+genres_anilist:
+- Mystery
+- Supernatural
+popularity: 48
+tags:
+- name: Shoujo
+  category: Demographic
+  rank: 20
+synopsis: 孤高の天才解剖医と、霊が視えるルーキー刑事がタッグを組む。法医学の知見と特異な視点を武器に、二人は様々な事件の真相へと迫っていく本格法医学ミステリー。
+other_names:
+- lang: alt
+  name: Necropsy Detective

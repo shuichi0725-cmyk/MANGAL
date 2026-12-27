@@ -3,15 +3,9 @@ title: 家活!
 title_kana: イエカツ
 title_romaji: iekatsu
 authors:
-- name: 四ツ原フリコ
-  role: writer_artist
-  kana: ヨツハラフリコ
 - name: エイタツ
-  role: writer_artist
   kana: エイタツ
-- name: 石岡茜
-  role: writer_artist
-  kana: イシオカアカネ
+  role: artist
 publisher: akita
 publishers:
 - akita
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-11-16'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-02 kana=pending
+original_authors:
+- name: 四ツ原フリコ
+  kana: ヨツハラフリコ
+  role: writer
+credits:
+- name: 石岡茜
+  role: 監修

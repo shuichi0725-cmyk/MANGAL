@@ -4,11 +4,8 @@ title_kana: イセカイテンセイレイジョウシュッポンスル
 title_romaji: isekai tensei reijou shuppon suru
 authors:
 - name: 久城春樹
-  role: writer_artist
   kana: クジョウハルキ
-- name: 猫野美羽
-  role: writer_artist
-  kana: ネコノミウ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-10-31 kana=pending
+original_authors:
+- name: 猫野美羽
+  kana: ネコノミウ
+  role: writer

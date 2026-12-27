@@ -1,17 +1,14 @@
 slug: kouryaku-hon-o-kushi-suru-saikyou-no-mahoutsukai
 title: 「攻略本」を駆使する最強の魔法使い
-title_kana: コウリャクボンヲクシスルサイキョウノマホウツカイ
+title_kana: コウリャクボンオクシスルサイキョウノマホウツカイ
 title_romaji: kouryaku hon o kushi suru saikyou no mahoutsukai
 authors:
-- name: 福山松江
-  role: writer_artist
-  kana: フクヤママツエ
 - name: 舞嶋大
-  role: writer_artist
   kana: マイジマヒロ
+  role: artist
 - name: かかげ
-  role: writer_artist
   kana: カカゲ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -107,3 +104,7 @@ editions:
     cover_url: null
     release_date: '2027-02-05'
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 福山松江
+  kana: フクヤママツエ
+  role: writer

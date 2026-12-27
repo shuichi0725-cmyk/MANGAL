@@ -1,14 +1,11 @@
 slug: tensai-dai-ni-ouji-wa-hikikomoritai
 title: 天才第二王子は引きこもりたい
-title_kana: テンサイダイニオウジハヒキコモリタイ
+title_kana: テンサイダイニオウジワヒキコモリタイ
 title_romaji: tensai dai ni ouji wa hikikomoritai
 authors:
 - name: 終宵ロギ
-  role: writer_artist
   kana: ヨスガラロギ
-- name: 柊彼方
-  role: writer_artist
-  kana: ヒイラギカナタ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-16'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-19 kana=mismatch
+original_authors:
+- name: 柊彼方
+  kana: ヒイラギカナタ
+  role: writer

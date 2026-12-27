@@ -4,11 +4,8 @@ title_kana: オヒトリサマノナナイサン
 title_romaji: o hitori sama no nanai san
 authors:
 - name: 竹宮さとし
-  role: writer_artist
   kana: タケミヤサトシ
-- name: 築地俊彦
-  role: writer_artist
-  kana: ツキジトシヒコ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +33,12 @@ editions:
     release_date: '2027-02-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-19 kana=pending
+original_authors:
+- name: 築地俊彦
+  kana: ツキジトシヒコ
+  role: writer
+credits:
+- name: 矢立肇
+  role: 原案
+- name: 富野由悠季
+  role: 原案

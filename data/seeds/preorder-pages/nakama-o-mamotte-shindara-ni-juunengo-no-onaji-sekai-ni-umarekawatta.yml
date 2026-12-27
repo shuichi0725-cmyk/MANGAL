@@ -1,17 +1,11 @@
 slug: nakama-o-mamotte-shindara-ni-juunengo-no-onaji-sekai-ni-umarekawatta
 title: 仲間を守って死んだら二十年後の同じ世界に生まれ変わった件......でも俺、転生二回目なんだけど?
-title_kana: ナカマヲマモッテシンダラニジュウネンゴノオナジセカイニウマレカワッタケンデモオレテンセイニカイメナンダケド
+title_kana: ナカマオマモッテシンダラニジュウネンゴノオナジセカイニウマレカワッタケンデモオレテンセイニカイメナンダケド
 title_romaji: nakama o mamotte shindara ni juunengo no onaji sekai ni umarekawatta
 authors:
 - name: 樋野友行
-  role: writer_artist
   kana: ヒノトモユキ
-- name: みょん
-  role: writer_artist
-  kana: ミョン
-- name: ひやしみらの
-  role: writer_artist
-  kana: ヒヤシミラノ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-09'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-27 kana=pending
+original_authors:
+- name: みょん
+  kana: ミョン
+  role: writer
+credits:
+- name: ひやしみらの
+  role: キャラクター原案

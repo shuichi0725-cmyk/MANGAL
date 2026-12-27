@@ -1,17 +1,11 @@
 slug: ubatta-no-de-wa-arimasen-oneesama-ga-suteta-no-desu
 title: 奪ったのではありません、お姉様が捨てたのです
-title_kana: ウバッタノデハアリマセンオネエサマガステタノデス
+title_kana: ウバッタノデワアリマセンオネエサマガステタノデス
 title_romaji: ubatta no de wa arimasen oneesama ga suteta no desu
 authors:
-- name: 佐崎咲
-  role: writer_artist
-  kana: ササキサキ
 - name: 紫彗冷泉
-  role: writer_artist
   kana: シスイレイゼン
-- name: 祀花よう子
-  role: writer_artist
-  kana: マツリカヨウコ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -45,3 +39,10 @@ editions:
     release_date: '2027-01-29'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 佐崎咲
+  kana: ササキサキ
+  role: writer
+credits:
+- name: 祀花よう子
+  role: キャラクター原案

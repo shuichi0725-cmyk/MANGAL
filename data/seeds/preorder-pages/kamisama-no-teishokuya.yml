@@ -4,11 +4,8 @@ title_kana: カミサマノテイショクヤ
 title_romaji: kamisama no teishokuya
 authors:
 - name: 暮
-  role: writer_artist
   kana: クレ
-- name: 中村颯希
-  role: writer_artist
-  kana: ナカムラサツキ
+  role: artist
 publisher: futabasha
 publishers:
 - futabasha
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-10-08'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=confirmed
+original_authors:
+- name: 中村颯希
+  kana: ナカムラサツキ
+  role: writer

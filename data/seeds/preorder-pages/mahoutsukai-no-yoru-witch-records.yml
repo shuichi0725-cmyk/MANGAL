@@ -3,12 +3,9 @@ title: 魔法使いの夜 ウィッチレコーズ
 title_kana: マホウツカイノヨルウィッチレコーズ
 title_romaji: mahoutsukai no yoru witch records
 authors:
-- name: TYPE-MOON
-  role: writer_artist
-  kana: タイプムーン
 - name: 中谷
-  role: writer_artist
   kana: ナカタニ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-11-10'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=pending
+original_authors:
+- name: TYPE-MOON
+  kana: タイプムーン
+  role: writer

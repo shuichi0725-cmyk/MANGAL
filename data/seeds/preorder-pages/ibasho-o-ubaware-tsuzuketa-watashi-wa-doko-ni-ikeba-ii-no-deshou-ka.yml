@@ -1,14 +1,11 @@
 slug: ibasho-o-ubaware-tsuzuketa-watashi-wa-doko-ni-ikeba-ii-no-deshou-ka
 title: 居場所を奪われ続けた私はどこに行けばいいのでしょうか?
-title_kana: イバショヲウバワレツヅケタワタシハドコニイケバイイノデショウカ
+title_kana: イバショオウバワレツヅケタワタシワドコニイケバイイノデショウカ
 title_romaji: ibasho o ubaware tsuzuketa watashi wa doko ni ikeba ii no deshou ka
 authors:
 - name: 暮間チカ
-  role: writer_artist
   kana: クレマチカ
-- name: gacchi
-  role: writer_artist
-  kana: ガッチ
+  role: artist
 publisher: alphapolis
 publishers:
 - alphapolis
@@ -42,3 +39,7 @@ editions:
     release_date: '2026-12-23'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-25 kana=pending
+original_authors:
+- name: gacchi
+  kana: ガッチ
+  role: writer

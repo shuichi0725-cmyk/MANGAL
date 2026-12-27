@@ -3,12 +3,9 @@ title: カフネ
 title_kana: カフネ
 title_romaji: kafune
 authors:
-- name: 阿部暁子
-  role: writer_artist
-  kana: アベアキコ
 - name: 本多モコ
-  role: writer_artist
   kana: ホンダモコ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -36,3 +33,7 @@ editions:
     release_date: '2027-01-13'
     volume_label: 下
 _note_origin: rakuten-preorder new1a promoted=2026-11-11 kana=pending
+original_authors:
+- name: 阿部暁子
+  kana: アベアキコ
+  role: writer

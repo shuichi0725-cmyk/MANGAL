@@ -4,11 +4,8 @@ title_kana: ヴァンパイアサマノマズイゴチソウ
 title_romaji: vampire sama no mazui gochisou
 authors:
 - name: 酒井ゆかり
-  role: writer_artist
   kana: サカイユカリ
-- name: 愛葉もーこ
-  role: writer_artist
-  kana: アイバモーコ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-12-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-31 kana=confirmed
+original_authors:
+- name: 愛葉もーこ
+  kana: アイバモーコ
+  role: writer

@@ -6,12 +6,9 @@ year_started: 2026
 year_ended: null
 status: ongoing
 authors:
-- name: nkmr
-  role: writer_artist
 - name: 若林裕介
-  role: writer_artist
-- name: 嵐月
-  role: writer_artist
+  kana: ワカバヤシユウスケ
+  role: artist
 publisher: overlap
 publishers:
 - overlap
@@ -44,3 +41,10 @@ editions:
 alternative_titles:
   en: The C-class Magic Student who Pretends to be an SSS-Class Mage
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: nkmr
+  kana: エヌケーエムアール
+  role: writer
+credits:
+- name: 嵐月
+  role: キャラクター原案

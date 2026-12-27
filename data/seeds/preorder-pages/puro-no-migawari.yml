@@ -4,14 +4,8 @@ title_kana: プロノミガワリ
 title_romaji: puro no migawari
 authors:
 - name: 七生
-  role: writer_artist
   kana: ナナオ
-- name: 水千丞
-  role: writer_artist
-  kana: シュイチエンチェン
-- name: 角川青羽
-  role: writer_artist
-  kana: カドカワアオハネ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-10-19'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-09 kana=pending
+original_authors:
+- name: 水千丞
+  kana: シュイチエンチェン
+  role: writer
+credits:
+- name: 角川青羽
+  role: 制作協力

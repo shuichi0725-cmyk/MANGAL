@@ -4,14 +4,8 @@ title_kana: マンドラゴラッテバレタラトウバツデスカ
 title_romaji: mandoragora tte baretara toubatsu desu ka
 authors:
 - name: 大林ポチ子
-  role: writer_artist
   kana: オオバヤシポチコ
-- name: Mikura
-  role: writer_artist
-  kana: ミクラ
-- name: 中西達哉
-  role: writer_artist
-  kana: ナカニシタツヤ
+  role: artist
 publisher: earth-star
 publishers:
 - earth-star
@@ -40,3 +34,10 @@ editions:
     release_date: '2026-12-11'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: Mikura
+  kana: ミクラ
+  role: writer
+credits:
+- name: 中西達哉
+  role: キャラクター原案

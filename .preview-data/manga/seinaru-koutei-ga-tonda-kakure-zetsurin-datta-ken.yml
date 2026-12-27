@@ -5,11 +5,9 @@ title_kana: セイナルコウテイガトンダカクレゼツリンダッタ�
 title_romaji: seinaru koutei ga tonda kakure zetsurin datta ken
 authors:
 - name: pipipi
-  role: writer_artist
   kana: ピピピ
-- name: 葛城阿高
-  role: writer_artist
-  kana: カツラギアタカ
+  role: artist
+  romaji: pipipi
 publisher: j-publishing
 publishers:
 - j-publishing
@@ -18,9 +16,8 @@ year_started: 2026
 status: ongoing
 demographic: null
 genres:
-- romance
 - fantasy
-- isekai
+- romance
 editions:
 - type: standard
   label: 通常版
@@ -37,6 +34,15 @@ editions:
     isbn13: '9784866699073'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9073/9784866699073.gif?_ex=300x300
     release_date: '2027-02-12'
-genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 葛城阿高
+  kana: カツラギアタカ
+  role: writer
+  romaji: katsuragiataka
+anilist_id: 218358
+genres_anilist:
+- Fantasy
+- Romance
+popularity: 15
 other_names: []

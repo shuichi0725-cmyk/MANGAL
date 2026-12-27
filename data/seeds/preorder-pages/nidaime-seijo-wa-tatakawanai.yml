@@ -1,17 +1,11 @@
 slug: nidaime-seijo-wa-tatakawanai
 title: 二代目聖女は戦わない
-title_kana: ニダイメセイジョハタタカワナイ
+title_kana: ニダイメセイジョワタタカワナイ
 title_romaji: nidaime seijo wa tatakawanai
 authors:
 - name: 山水　ミド
-  role: writer_artist
   kana: サンスイ　ミド
-- name: 榎本　快晴
-  role: writer_artist
-  kana: エノモト　カイセイ
-- name: 茶ごま
-  role: writer_artist
-  kana: チャゴマ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-25'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=confirmed
+original_authors:
+- name: 榎本　快晴
+  kana: エノモト　カイセイ
+  role: writer
+credits:
+- name: 茶ごま
+  role: キャラクター原案

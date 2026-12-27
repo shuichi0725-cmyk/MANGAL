@@ -4,11 +4,8 @@ title_kana: レイジョウランキング
 title_romaji: reijou ranking
 authors:
 - name: 黒コマリ
-  role: writer_artist
   kana: クロコマリ
-- name: 別府マコト
-  role: writer_artist
-  kana: ベップマコト
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -34,3 +31,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2699/9784825102699.gif?_ex=300x300
     release_date: '2026-12-28'
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 別府マコト
+  kana: ベップマコト
+  role: writer

@@ -1,14 +1,11 @@
 slug: shitai-wa-kataru
 title: 死体は語る
-title_kana: シタイハカタル
+title_kana: シタイワカタル
 title_romaji: shitai wa kataru
 authors:
-- name: 上野正彦
-  role: writer_artist
-  kana: ウエノマサヒコ
 - name: 小針かわず
-  role: writer_artist
   kana: コハリカワズ
+  role: writer_artist
 publisher: bungei-shunju
 publishers:
 - bungei-shunju
@@ -38,3 +35,6 @@ genres:
 - drama
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-14 kana=pending
+credits:
+- name: 上野正彦
+  role: 原案

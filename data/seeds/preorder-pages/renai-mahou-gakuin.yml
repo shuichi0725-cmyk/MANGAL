@@ -4,11 +4,8 @@ title_kana: レンアイマホウガクイン
 title_romaji: renai mahou gakuin
 authors:
 - name: はのい
-  role: writer_artist
   kana: ハノイ
-- name: 岡村豊蔵
-  role: writer_artist
-  kana: オカムラトヨゾウ
+  role: artist
 publisher: micro-magazine
 publishers:
 - micro-magazine
@@ -37,3 +34,7 @@ editions:
     release_date: '2026-12-24'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 岡村豊蔵
+  kana: オカムラトヨゾウ
+  role: writer

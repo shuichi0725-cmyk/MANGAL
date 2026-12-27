@@ -4,11 +4,8 @@ title_kana: マオウサマノエヅケニセイコウシマシタ
 title_romaji: maousama no ezuke ni seikou shimashita
 authors:
 - name: 赤佐たな
-  role: writer_artist
   kana: アカサタナ
-- name: 笛路
-  role: writer_artist
-  kana: フエジ
+  role: artist
 publisher: futabasha
 publishers:
 - futabasha
@@ -34,3 +31,7 @@ editions:
     release_date: '2026-09-10'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-07-14 kana=pending
+original_authors:
+- name: 笛路
+  kana: フエジ
+  role: writer

@@ -4,14 +4,8 @@ title_kana: コモノキゾクガショウニアウヨウデス
 title_romaji: komono kizoku ga shou ni au you desu
 authors:
 - name: 石田彩
-  role: writer_artist
   kana: イシダアヤ
-- name: スパ郎
-  role: writer_artist
-  kana: スパロウ
-- name: すざく
-  role: writer_artist
-  kana: スザク
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-11-06'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=pending
+original_authors:
+- name: スパ郎
+  kana: スパロウ
+  role: writer
+credits:
+- name: すざく
+  role: キャラクター原案

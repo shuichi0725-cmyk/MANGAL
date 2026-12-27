@@ -1,17 +1,11 @@
 slug: isekai-ni-itta-node-te-ni-shoku-o-motte-ikinobimasu
 title: 異世界に行ったので手に職を持って生き延びます
-title_kana: イセカイニイッタノデテニショクヲモッテイキノビマス
+title_kana: イセカイニイッタノデテニショクオモッテイキノビマス
 title_romaji: isekai ni itta node te ni shoku o motte ikinobimasu
 authors:
 - name: 林ふみの
-  role: writer_artist
   kana: ハヤシフミノ
-- name: 白露鶺鴒
-  role: writer_artist
-  kana: ハクロセキレイ
-- name: LINO
-  role: writer_artist
-  kana: リノ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -40,3 +34,10 @@ genres:
 - fantasy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-19 kana=confirmed
+original_authors:
+- name: 白露鶺鴒
+  kana: ハクロセキレイ
+  role: writer
+credits:
+- name: LINO
+  role: キャラクター原案

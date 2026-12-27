@@ -1,14 +1,11 @@
 slug: totte-wa-ikenai-ie
 title: 撮ってはいけない家
-title_kana: トッテハイケナイイエ
+title_kana: トッテワイケナイイエ
 title_romaji: totte wa ikenai ie
 authors:
-- name: 矢樹純
-  role: writer_artist
-  kana: ヤギジュン
 - name: 宮口千
-  role: writer_artist
   kana: ミヤグチセン
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-20'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-10-13 kana=pending
+original_authors:
+- name: 矢樹純
+  kana: ヤギジュン
+  role: writer

@@ -1,17 +1,11 @@
 slug: kuni-ni-suterareta-rakuin-yuusha
 title: 国に捨てられた烙印勇者、幼女に拾われて幸せなスローライフを始める
-title_kana: クニニステラレタラクインユウシャヨウジョニヒロワレテシアワセナスローライフヲハジメル
+title_kana: クニニステラレタラクインユウシャヨウジョニヒロワレテシアワセナスローライフオハジメル
 title_romaji: kuni ni suterareta rakuin yuusha
 authors:
-- name: はらくろ
-  role: writer_artist
-  kana: ハラクロ
 - name: 和歌田
-  role: writer_artist
   kana: ワカタ
-- name: ディーン・ロウ
-  role: writer_artist
-  kana: ディーンロウ
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -39,3 +33,10 @@ editions:
     release_date: '2027-01-25'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: はらくろ
+  kana: ハラクロ
+  role: writer
+credits:
+- name: ディーン・ロウ
+  role: キャラクター原案

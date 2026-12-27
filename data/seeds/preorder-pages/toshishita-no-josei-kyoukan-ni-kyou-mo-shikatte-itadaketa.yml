@@ -4,14 +4,8 @@ title_kana: トシシタノジョセイキョウカンニキョウモシカッ�
 title_romaji: toshishita no josei kyoukan ni kyou mo shikatte itadaketa
 authors:
 - name: 川喜田ミツオ
-  role: writer_artist
   kana: カワキタミツオ
-- name: 岩波零
-  role: writer_artist
-  kana: イワナミリョウ
-- name: TwinBox
-  role: writer_artist
-  kana: ツインボックス
+  role: artist
 publisher: bushiroad-works
 publishers:
 - bushiroad-works
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-11-06'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: 岩波零
+  kana: イワナミリョウ
+  role: writer
+credits:
+- name: TwinBox
+  role: キャラクター原案

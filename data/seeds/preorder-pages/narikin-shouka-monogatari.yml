@@ -4,11 +4,8 @@ title_kana: ナリキンショウカモノガタリニ
 title_romaji: narikin shouka monogatari
 authors:
 - name: 奥橋睦
-  role: writer_artist
   kana: オクバシムツミ
-- name: 江本マシメサ
-  role: writer_artist
-  kana: エモトマシメサ
+  role: artist
 publisher: futami-shobo
 publishers:
 - futami-shobo
@@ -31,3 +28,7 @@ editions:
     release_date: '2026-09-16'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-11 kana=pending
+original_authors:
+- name: 江本マシメサ
+  kana: エモトマシメサ
+  role: writer

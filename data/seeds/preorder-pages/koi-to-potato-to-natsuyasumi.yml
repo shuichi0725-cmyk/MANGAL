@@ -4,14 +4,8 @@ title_kana: コイトポテトトナツヤスミ
 title_romaji: koi to poteto to natsuyasumi
 authors:
 - name: 甲斐冬雪
-  role: writer_artist
   kana: カイフユキ
-- name: 神戸遥真
-  role: writer_artist
-  kana: コウベハルマ
-- name: おとないちあき
-  role: writer_artist
-  kana: オトナイチアキ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -50,3 +44,10 @@ genres:
 - school
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-02 kana=?
+original_authors:
+- name: 神戸遥真
+  kana: コウベハルマ
+  role: writer
+credits:
+- name: おとないちあき
+  role: キャラクターデザイン

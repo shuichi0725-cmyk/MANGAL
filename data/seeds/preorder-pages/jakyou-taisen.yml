@@ -3,10 +3,9 @@ title: 邪教大戦
 title_kana: ジャキョウタイセン
 title_romaji: jakyou taisen
 authors:
-- name: 山下郁弥
-  role: writer_artist
 - name: ダダ
-  role: writer_artist
+  kana: ダダ
+  role: artist
 publisher: vivion
 publishers:
 - vivion
@@ -27,3 +26,7 @@ editions:
     cover_url: null
     release_date: '2026-09-30'
 _note_origin: rakuten-preorder new1b promoted=2026-07-15 kana=pending
+original_authors:
+- name: 山下郁弥
+  kana: ヤマシタフミヤ
+  role: writer

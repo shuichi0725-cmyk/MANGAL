@@ -1,14 +1,11 @@
 slug: ai-wa-jokyoku-ni-hajimatte
 title: 愛は序曲に始まって
-title_kana: アイハジョキョクニハジマッテ
+title_kana: アイワジョキョクニハジマッテ
 title_romaji: ai wa jokyoku ni hajimatte
 authors:
 - name: 津谷さとみ
-  role: writer_artist
   kana: ツヤサトミ
-- name: ジェシカ・スティール
-  role: writer_artist
-  kana: ジェシカスティール
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=confirmed
 _preorder_draft:
   rakuten_genre_id: '001001012'
+original_authors:
+- name: ジェシカ・スティール
+  kana: ジェシカスティール
+  role: writer

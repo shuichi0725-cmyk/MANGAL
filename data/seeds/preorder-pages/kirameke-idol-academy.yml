@@ -4,11 +4,8 @@ title_kana: キラメケアイドルアカデミー
 title_romaji: kirameke idol academy
 authors:
 - name: 司ノ
-  role: writer_artist
   kana: シノ
-- name: charme
-  role: writer_artist
-  kana: シャルム
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-05'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-07-20 kana=confirmed
+original_authors:
+- name: charme
+  kana: シャルム
+  role: writer

@@ -4,11 +4,8 @@ title_kana: ワタシノコノエキシガオネエナリユウ
 title_romaji: watashi no konoe kishi ga oneena riyuu
 authors:
 - name: 颯一郎
-  role: writer_artist
   kana: ソウイチロウ
-- name: 日車メレ：原作
-  role: writer_artist
-  kana: ヒグルマメレ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -33,3 +30,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1340/9784825101340.gif?_ex=200x200
     release_date: '2026-09-25'
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-14 kana=pending
+original_authors:
+- name: 日車メレ
+  kana: ヒグルマメレ
+  role: writer

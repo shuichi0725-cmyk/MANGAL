@@ -1,14 +1,11 @@
 slug: wata-shi-wa-ikenie-no-hazu-de-su-ga
 title: 私は生贄のはずですが
-title_kana: ワタシハイケニエノハズデスガ
+title_kana: ワタシワイケニエノハズデスガ
 title_romaji: wata shi wa ikenie no hazu de su ga
 authors:
-- name: 八緒あいら
-  role: writer_artist
-  kana: ヤオアイラ
 - name: 灰音アサナ
-  role: writer_artist
   kana: ハイネアサナ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -43,3 +40,7 @@ genres:
 - supernatural
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: 八緒あいら
+  kana: ヤオアイラ
+  role: writer

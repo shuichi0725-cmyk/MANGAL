@@ -4,11 +4,8 @@ title_kana: コイビトタチノヒャクマンノルール
 title_romaji: koibitotachi no hyakuman no rule
 authors:
 - name: 桐島ルカ
-  role: writer_artist
   kana: キリシマルカ
-- name: ジョアン・ロス
-  role: writer_artist
-  kana: ジョアンロス
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
     release_date: '2026-12-01'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-10-13 kana=pending
+original_authors:
+- name: ジョアン・ロス
+  kana: ジョアンロス
+  role: writer

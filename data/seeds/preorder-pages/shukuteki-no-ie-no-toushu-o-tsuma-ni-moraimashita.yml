@@ -1,14 +1,11 @@
 slug: shukuteki-no-ie-no-toushu-o-tsuma-ni-moraimashita
 title: 宿敵の家の当主を妻に貰いました
-title_kana: シュクテキノイエノトウシュヲツマニモライマシタ
+title_kana: シュクテキノイエノトウシュオツマニモライマシタ
 title_romaji: shukuteki no ie no toushu o tsuma ni moraimashita
 authors:
 - name: むしろやすし
-  role: writer_artist
   kana: ムシロヤスシ
-- name: 紗沙
-  role: writer_artist
-  kana: サシャ
+  role: artist
 publisher: tokuma
 publishers:
 - tokuma
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-29'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-23 kana=confirmed
+original_authors:
+- name: 紗沙
+  kana: サシャ
+  role: writer

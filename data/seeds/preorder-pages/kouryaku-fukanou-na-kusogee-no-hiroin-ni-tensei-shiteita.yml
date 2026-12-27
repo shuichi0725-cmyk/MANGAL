@@ -3,15 +3,9 @@ title: 攻略不可能なクソゲーのヒロインに転生していたので�
 title_kana: コウリャクフカノウナクソゲーノヒロインニテンセイシテイタノデコロサレルマエニリダツシタイ
 title_romaji: kouryakufuka no unakusogeenohiroin ni tenseishiteita no dekorosarerumae ni ridat
 authors:
-- name: 菜々
-  role: writer_artist
-  kana: ナナ
 - name: 夢衣
-  role: writer_artist
   kana: ムイ
-- name: 茅乃原ち子
-  role: writer_artist
-  kana: カノハラチコ
+  role: artist
 publisher: hifumi-shobo
 publishers:
 - hifumi-shobo
@@ -37,3 +31,10 @@ editions:
     cover_url: null
     release_date: '2027-02-05'
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=?
+original_authors:
+- name: 菜々
+  kana: ナナ
+  role: writer
+credits:
+- name: 茅乃原ち子
+  role: キャラクター原案

@@ -1,17 +1,11 @@
 slug: nidome-wa-ta-no-tsuku-jiyuugyou
 title: 二度目はタの付く自由業
-title_kana: ニドメハタノツクジユウギョウ
+title_kana: ニドメワタノツクジユウギョウ
 title_romaji: nidome wa ta no tsuku jiyuugyou
 authors:
 - name: 田仲千
-  role: writer_artist
   kana: タナカセン
-- name: 仏ょも
-  role: writer_artist
-  kana: ホトケョモ
-- name: 増田幹生
-  role: writer_artist
-  kana: マスダミキオ
+  role: artist
 publisher: earth-star
 publishers:
 - earth-star
@@ -46,3 +40,10 @@ editions:
     release_date: '2027-02-12'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: 仏ょも
+  kana: ホトケョモ
+  role: writer
+credits:
+- name: 増田幹生
+  role: キャラクター原案

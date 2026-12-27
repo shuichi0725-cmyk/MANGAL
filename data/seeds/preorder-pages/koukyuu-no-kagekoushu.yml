@@ -3,15 +3,9 @@ title: 後宮の影公主
 title_kana: コウキュウノカゲコウシュ
 title_romaji: koukyuu no kagekoushu
 authors:
-- name: 三沢ケイ
-  role: writer_artist
-  kana: ミサワケイ
 - name: 栗美あい
-  role: writer_artist
   kana: クリミアイ
-- name: 武田ほたる
-  role: writer_artist
-  kana: タケダホタル
+  role: artist
 publisher: shogakukan
 publishers:
 - shogakukan
@@ -46,3 +40,10 @@ editions:
     release_date: '2026-12-10'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-10-31 kana=mismatch
+original_authors:
+- name: 三沢ケイ
+  kana: ミサワケイ
+  role: writer
+credits:
+- name: 武田ほたる
+  role: 原作イラスト

@@ -1,14 +1,11 @@
 slug: sekai-saikyou-no-maryokumochi-wa-heion-ni-kurashitai-nazeka-ou-taishi
 title: 世界最強の魔力持ちは平穏に暮らしたい! 何故か王太子殿下に執着されています
-title_kana: セカイサイキョウノマリョクモチハヘイオンニクラシタイナゼカオウタイシデンカニシュウチャクサレテイマス
+title_kana: セカイサイキョウノマリョクモチワヘイオンニクラシタイナゼカオウタイシデンカニシュウチャクサレテイマス
 title_romaji: sekai saikyou no maryokumochi wa heion ni kurashitai nazeka ou taishi
 authors:
 - name: 須賀
-  role: writer_artist
   kana: スガ
-- name: 南雲いちよう
-  role: writer_artist
-  kana: ナグモイチヨウ
+  role: artist
 publisher: bushiroad-works
 publishers:
 - bushiroad-works
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-10-08'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-08-09 kana=confirmed
+original_authors:
+- name: 南雲いちよう
+  kana: ナグモイチヨウ
+  role: writer

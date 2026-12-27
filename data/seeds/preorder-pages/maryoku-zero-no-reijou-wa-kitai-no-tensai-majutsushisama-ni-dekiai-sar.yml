@@ -1,14 +1,11 @@
 slug: maryoku-zero-no-reijou-wa-kitai-no-tensai-majutsushisama-ni-dekiai-sar
 title: 魔力ゼロの令嬢は稀代の天才魔術師様に溺愛される
-title_kana: マリョクゼロノレイジョウハキダイノテンサイマジュツシサマニデキアイサレル
+title_kana: マリョクゼロノレイジョウワキダイノテンサイマジュツシサマニデキアイサレル
 title_romaji: maryoku zero no reijou wa kitai no tensai majutsushisama ni dekiai sar
 authors:
-- name: 未知香
-  role: writer_artist
-  kana: ミチカ
 - name: 柚木こま
-  role: writer_artist
   kana: ユウキコマ
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -34,3 +31,7 @@ editions:
     cover_url: null
     release_date: '2027-02-05'
 _note_origin: rakuten-preorder new1b promoted=2026-07-11 kana=pending
+original_authors:
+- name: 未知香
+  kana: ミチカ
+  role: writer

@@ -3,12 +3,9 @@ title: 歌舞伎町の嬢王アイナ、究極の接客スキルで異世界の�
 title_kana: カブキチョウノジョウオウアイナキュウキョクノセッキャクスキルデイセカイノオウニナル
 title_romaji: kabukichou no jouou aina
 authors:
-- name: 平鳥コウ
-  role: writer_artist
-  kana: ヒラトリコウ
 - name: 暁葉
-  role: writer_artist
   kana: アキハ
+  role: artist
 publisher: ichijinsha
 publishers:
 - ichijinsha
@@ -32,3 +29,7 @@ editions:
     release_date: '2022-03-26'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 平鳥コウ
+  kana: ヒラトリコウ
+  role: writer

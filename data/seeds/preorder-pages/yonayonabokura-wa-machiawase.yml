@@ -1,14 +1,11 @@
 slug: yonayonabokura-wa-machiawase
 title: 夜な夜な僕らは待ち合わせ
-title_kana: ヨナヨナボクラハマチアワセ
+title_kana: ヨナヨナボクラワマチアワセ
 title_romaji: yonayonabokura wa machiawase
 authors:
-- name: 天夏炉心
-  role: writer_artist
-  kana: アマナツロシン
 - name: 橋本つかさ
-  role: writer_artist
   kana: ハシモトツカサ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-08-31 kana=pending
+original_authors:
+- name: 天夏炉心
+  kana: アマナツロシン
+  role: writer

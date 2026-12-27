@@ -4,11 +4,8 @@ title_kana: セイリョクガマリョクニヘンカンサレルセカイニ�
 title_romaji: seiryoku ga maryoku ni henkan sareru sekai ni tenshou shimashita
 authors:
 - name: みつあし
-  role: writer_artist
   kana: ミツアシ
-- name: 紳士
-  role: writer_artist
-  kana: シンシ
+  role: artist
 publisher: frontier-works
 publishers:
 - frontier-works
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-09-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-09 kana=pending
+original_authors:
+- name: 紳士
+  kana: シンシ
+  role: writer

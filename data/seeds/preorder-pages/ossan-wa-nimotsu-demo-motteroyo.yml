@@ -1,14 +1,11 @@
 slug: ossan-wa-nimotsu-demo-motteroyo
 title: 『おっさんは荷物でも持ってろよ』と新人に舐められてるけど、実は最強の剣豪です
-title_kana: オッサンハニモツデモモッテロヨトシンジンニナメラレテルケドジツハサイキョウノケンゴウデス
+title_kana: オッサンワニモツデモモッテロヨトシンジンニナメラレテルケドジツワサイキョウノケンゴウデス
 title_romaji: ossan wa nimotsu demo motteroyo to shinjin ni namerareteru kedo jitsu wa saikyou no kengou desu
 authors:
 - name: kiri
-  role: writer_artist
   kana: キリ
-- name: 日之影ソラ
-  role: writer_artist
-  kana: ヒノカゲソラ
+  role: artist
 publisher: magazine-house
 publishers:
 - magazine-house
@@ -38,3 +35,7 @@ genres:
 - adventure
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-26 kana=pending
+original_authors:
+- name: 日之影ソラ
+  kana: ヒノカゲソラ
+  role: writer

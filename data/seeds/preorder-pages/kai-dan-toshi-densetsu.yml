@@ -3,12 +3,9 @@ title: 快談都市伝説
 title_kana: カイダントシデンセツ
 title_romaji: kai dan toshi densetsu
 authors:
-- name: 白崎カル
-  role: writer_artist
-  kana: シロサキカル
 - name: 黒糖ニッケ
-  role: writer_artist
   kana: コクトウニッケ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-11-06'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-09-14 kana=pending
+original_authors:
+- name: 白崎カル
+  kana: シロサキカル
+  role: writer

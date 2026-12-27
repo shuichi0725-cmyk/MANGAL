@@ -1,14 +1,11 @@
 slug: kanojo-wa-ore-ga-kirai-rashii
 title: カノジョは俺が嫌いらしい
-title_kana: カノジョハオレガキライラシイ
+title_kana: カノジョワオレガキライラシイ
 title_romaji: kanojo wa ore ga kirai rashii
 authors:
 - name: 宮ト青
-  role: writer_artist
   kana: ミヤトアオ
-- name: 滝井みらん
-  role: writer_artist
-  kana: タキイミラン
+  role: artist
 publisher: starts-shuppan
 publishers:
 - starts-shuppan
@@ -34,3 +31,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6919/9784813766919.gif?_ex=300x300
     release_date: '2026-11-20'
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=mismatch
+original_authors:
+- name: 滝井みらん
+  kana: タキイミラン
+  role: writer

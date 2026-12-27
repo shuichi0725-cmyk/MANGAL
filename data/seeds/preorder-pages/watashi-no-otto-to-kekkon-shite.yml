@@ -4,11 +4,8 @@ title_kana: ワタシノオットトケッコンシテ
 title_romaji: watashi no otto to kekkon shite
 authors:
 - name: STUDIO LICO
-  role: writer_artist
   kana: スタジオリコ
-- name: sungsojak
-  role: writer_artist
-  kana: ソンソジャク
+  role: artist
 publisher: starts-shuppan
 publishers:
 - starts-shuppan
@@ -44,3 +41,7 @@ editions:
     cover_url: null
     release_date: '2027-01-22'
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=mismatch
+original_authors:
+- name: sungsojak
+  kana: ソンソジャク
+  role: writer

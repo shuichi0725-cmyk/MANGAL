@@ -4,14 +4,8 @@ title_kana: レイコクサンボウノフウフエンマンケイカクナオ�
 title_romaji: reikoku sanbou no fuufu enman keikaku
 authors:
 - name: 寿千花
-  role: writer_artist
   kana: コトブキチカ
-- name: 戸瀬つぐみ
-  role: writer_artist
-  kana: トセツグミ
-- name: yuiNa
-  role: writer_artist
-  kana: ユイナ
+  role: artist
 publisher: j-publishing
 publishers:
 - j-publishing
@@ -44,3 +38,10 @@ editions:
     release_date: '2027-01-18'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 戸瀬つぐみ
+  kana: トセツグミ
+  role: writer
+credits:
+- name: yuiNa
+  role: キャラクター原案

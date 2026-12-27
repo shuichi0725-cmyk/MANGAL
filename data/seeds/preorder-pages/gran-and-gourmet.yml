@@ -3,15 +3,9 @@ title: グラン&グルメ
 title_kana: グランドグルメ
 title_romaji: gran and gourmet
 authors:
-- name: えりまし圭多
-  role: writer_artist
-  kana: エリマシケイタ
 - name: 雛咲葉
-  role: writer_artist
   kana: ヒナサキヨウ
-- name: 榊原瑞紀
-  role: writer_artist
-  kana: サカキバラミズキ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -56,3 +50,10 @@ editions:
     release_date: '2027-01-27'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: えりまし圭多
+  kana: エリマシケイタ
+  role: writer
+credits:
+- name: 榊原瑞紀
+  role: キャラクターデザイン

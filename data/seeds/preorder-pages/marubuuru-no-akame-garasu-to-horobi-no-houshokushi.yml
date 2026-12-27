@@ -4,14 +4,8 @@ title_kana: マルブールノアカメガラストホロビノホウショク�
 title_romaji: marubuuru no akame garasu to horobi no houshokushi
 authors:
 - name: 白砂
-  role: writer_artist
   kana: シラス
-- name: 宮之森大悟
-  role: writer_artist
-  kana: ミヤノモリダイゴ
-- name: 星らすく
-  role: writer_artist
-  kana: ホシラスク
+  role: artist
 publisher: overlap
 publishers:
 - overlap
@@ -32,3 +26,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9554/9784824019554.gif?_ex=300x300
     release_date: '2026-12-08'
 _note_origin: rakuten-preorder new1a promoted=2026-10-22 kana=pending
+original_authors:
+- name: 宮之森大悟
+  kana: ミヤノモリダイゴ
+  role: writer
+credits:
+- name: 星らすく
+  role: キャラクター原案

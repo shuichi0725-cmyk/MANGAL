@@ -1,17 +1,11 @@
 slug: isekai-de-wa-saioshi-ni-naritai
 title: 異世界では最推しになりたい
-title_kana: イセカイデハサイオシニナリタイ
+title_kana: イセカイデワサイオシニナリタイ
 title_romaji: isekai de wa saioshi ni naritai
 authors:
 - name: 砂尾
-  role: writer_artist
   kana: スナオ
-- name: 福澤ゆき
-  role: writer_artist
-  kana: フクザワユキ
-- name: '510'
-  role: writer_artist
-  kana: ゴトウ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-11-27'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-03 kana=pending
+original_authors:
+- name: 福澤ゆき
+  kana: フクザワユキ
+  role: writer
+credits:
+- name: '510'
+  role: キャラクター原案

@@ -4,14 +4,8 @@ title_kana: オレダケデイリーミッションガアルダンジョンセ�
 title_romaji: oredakedeiriimisshon ga arudanjonseikatsu
 authors:
 - name: 游紗吹香
-  role: writer_artist
   kana: ユサフイカ
-- name: ムサシノ・F・エナガ
-  role: writer_artist
-  kana: ムサシノエフエナガ
-- name: 天野英
-  role: writer_artist
-  kana: アマノハナ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ genres:
 - action
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-23 kana=pending
+original_authors:
+- name: ムサシノ・F・エナガ
+  kana: ムサシノエフエナガ
+  role: writer
+credits:
+- name: 天野英
+  role: キャラクター原案

@@ -4,14 +4,8 @@ title_kana: ダイソウゲンノチイサナリョウシュ
 title_romaji: daisougen no chiisana ryoushu
 authors:
 - name: きし晴護
-  role: writer_artist
   kana: キシセイゴ
-- name: 赤村咲
-  role: writer_artist
-  kana: アカムラサキ
-- name: ハナモト
-  role: writer_artist
-  kana: ハナモト
+  role: artist
 publisher: overlap
 publishers:
 - overlap
@@ -45,3 +39,10 @@ editions:
     release_date: '2026-12-20'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: 赤村咲
+  kana: アカムラサキ
+  role: writer
+credits:
+- name: ハナモト
+  role: 原作イラスト

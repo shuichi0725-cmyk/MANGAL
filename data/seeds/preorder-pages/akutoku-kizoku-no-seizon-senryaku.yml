@@ -4,17 +4,8 @@ title_kana: アクトクキゾクノセイゾンセンリャク
 title_romaji: akutoku kizoku no seizon senryaku
 authors:
 - name: テツ
-  role: writer_artist
   kana: テツ
-- name: roko.
-  role: writer_artist
-  kana: ロコ
-- name: わんた
-  role: writer_artist
-  kana: ワンタ
-- name: 夕薙
-  role: writer_artist
-  kana: ユウナギ
+  role: artist
 publisher: drecom
 publishers:
 - drecom
@@ -43,3 +34,12 @@ editions:
     release_date: '2026-12-18'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-24 kana=pending
+original_authors:
+- name: わんた
+  kana: ワンタ
+  role: writer
+credits:
+- name: roko.
+  role: 構成
+- name: 夕薙
+  role: キャラクター原案

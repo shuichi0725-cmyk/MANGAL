@@ -3,12 +3,9 @@ title: やさしい居酒屋 今日も、札幌ひとり飲み。
 title_kana: ヤサシイイザカヤキョウモサッポロヒトリノミ
 title_romaji: yasashii izakaya kyou mo sapporo hitori nomi
 authors:
-- name: さとうもえ
-  role: writer_artist
-  kana: サトウモエ
 - name: モリコヨリ
-  role: writer_artist
   kana: モリコヨリ
+  role: artist
 publisher: hokkaidoushinbunsha
 publishers:
 - hokkaidoushinbunsha
@@ -32,3 +29,7 @@ editions:
     release_date: '2026-11-21'
 genres_provisional: true
 _note_origin: rakuten-preorder new1b promoted=2026-11-11 kana=pending
+original_authors:
+- name: さとうもえ
+  kana: サトウモエ
+  role: writer

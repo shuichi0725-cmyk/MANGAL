@@ -30,6 +30,8 @@ import sys
 import time
 import unicodedata
 
+from _kana_rules import pair_author_kana as _pair_kana  # よみの対応(2026-12-27)
+
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, ".cache", "wiki-nopage")
@@ -290,8 +292,8 @@ def plan(use_ndl=True):
         box = box or {}
         # 著者と役割
         r_names = [x.strip() for x in re.split(r"[/／]", its[0].get("author") or "") if x.strip()]
-        r_kanas = [x.strip() for x in re.split(r"[/／]", its[0].get("authorKana") or "")]
-        rk = {norm(n): (r_kanas[i] if i < len(r_kanas) else "") for i, n in enumerate(r_names)}
+        # ★よみが1人ずつずれる型を防ぐ(2026-12-27 _kana_rules)
+        rk = {norm(n): k for n, k in zip(r_names, _pair_kana(r_names, re.split(r"[/／]", its[0].get("authorKana") or "")))}
         authors, other_role = [], []
         for field in ("作者", "原作", "作画", "漫画", "原案", "キャラクター原案", "原作・原案など"):
             for nm, role, src in credited(field, box.get(field, "")):

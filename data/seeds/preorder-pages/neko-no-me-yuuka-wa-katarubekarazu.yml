@@ -6,10 +6,9 @@ year_started: 2026
 year_ended: null
 status: ongoing
 authors:
-- name: 綾里けいし
-  role: writer_artist
 - name: 伊勢海老ボイル
-  role: writer_artist
+  kana: イセエビボイル
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -35,3 +34,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0441/9784592160441_1_20.jpg?_ex=300x300
     release_date: 2026-07
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: 綾里けいし
+  kana: アヤサトケイシ
+  role: writer

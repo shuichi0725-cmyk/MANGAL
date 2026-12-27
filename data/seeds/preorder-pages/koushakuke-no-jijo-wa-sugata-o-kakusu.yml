@@ -1,17 +1,11 @@
 slug: koushakuke-no-jijo-wa-sugata-o-kakusu
 title: 侯爵家の次女は姿を隠す
-title_kana: コウシャクケノジジョハスガタヲカクス
+title_kana: コウシャクケノジジョワスガタオカクス
 title_romaji: koushakuke no jijo wa sugata o kakusu
 authors:
 - name: 乾しろ
-  role: writer_artist
   kana: イヌイシロ
-- name: 中村猫
-  role: writer_artist
-  kana: ナカムラネコ
-- name: コユコム
-  role: writer_artist
-  kana: コユコム
+  role: artist
 publisher: overlap
 publishers:
 - overlap
@@ -41,3 +35,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9110/9784824019110.gif?_ex=300x300
     release_date: '2026-11-08'
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-19 kana=pending
+original_authors:
+- name: 中村猫
+  kana: ナカムラネコ
+  role: writer
+credits:
+- name: コユコム
+  role: キャラクター原案

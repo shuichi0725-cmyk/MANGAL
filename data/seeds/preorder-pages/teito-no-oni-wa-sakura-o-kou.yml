@@ -1,17 +1,11 @@
 slug: teito-no-oni-wa-sakura-o-kou
 title: 帝都の鬼は桜を恋う
-title_kana: テイトノオニハサクラヲコウ
+title_kana: テイトノオニワサクラオコウ
 title_romaji: teito no oni wa sakura o kou
 authors:
 - name: 三芳きお
-  role: writer_artist
   kana: ミヨシキオ
-- name: 卯月みか
-  role: writer_artist
-  kana: ウヅキミカ
-- name: 桜花舞
-  role: writer_artist
-  kana: オウカマイ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -40,3 +34,10 @@ editions:
     release_date: '2027-01-15'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-11-14 kana=pending
+original_authors:
+- name: 卯月みか
+  kana: ウヅキミカ
+  role: writer
+credits:
+- name: 桜花舞
+  role: キャラクター原案

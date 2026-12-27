@@ -4,11 +4,8 @@ title_kana: コウリャクナンイドハードモードノチキュウサン�
 title_romaji: kouryaku nanido hard mode no chikyuusan dungeon
 authors:
 - name: 衛知ぜろ
-  role: writer_artist
   kana: エイチゼロ
-- name: 歩谷健介
-  role: writer_artist
-  kana: ホタニケンスケ
+  role: artist
 publisher: bunkasha
 publishers:
 - bunkasha
@@ -29,3 +26,7 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2319/9784821112319.gif?_ex=200x200
     release_date: '2026-11-05'
 _note_origin: rakuten-preorder new1a promoted=2026-09-14 kana=mismatch
+original_authors:
+- name: 歩谷健介
+  kana: ホタニケンスケ
+  role: writer

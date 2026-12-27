@@ -4,11 +4,8 @@ title_kana: テンサイサギシノイセカイヨナオシ
 title_romaji: tensai sagishi no i sekai yonaoshi
 authors:
 - name: 田鵺功空
-  role: writer_artist
   kana: タヌエコウクウ
-- name: ヒグマ
-  role: writer_artist
-  kana: ヒグマ
+  role: artist
 publisher: hakusensha
 publishers:
 - hakusensha
@@ -33,3 +30,7 @@ editions:
     release_date: '2026-09-29'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-27 kana=?
+original_authors:
+- name: ヒグマ
+  kana: ヒグマ
+  role: writer

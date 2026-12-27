@@ -7,11 +7,8 @@ year_ended: null
 status: ongoing
 authors:
 - name: 青井よる
-  role: writer_artist
-- name: ハナミズキ
-  role: writer_artist
-- name: 梅之シイ
-  role: writer_artist
+  kana: アオイヨル
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -41,3 +38,10 @@ editions:
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7355/9784046607355.gif?_ex=200x200
     release_date: '2026-12-04'
 _note_origin: rakuten-preorder  promoted=2026-07-15 kana=?
+original_authors:
+- name: ハナミズキ
+  kana: ハナミズキ
+  role: writer
+credits:
+- name: 梅之シイ
+  role: キャラクター原案

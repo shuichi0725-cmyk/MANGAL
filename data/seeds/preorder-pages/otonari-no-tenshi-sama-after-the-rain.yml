@@ -3,15 +3,12 @@ title: お隣の天使様にいつの間にか駄目人間にされていた件 
 title_kana: オトナリノテンシサマニイツノマニカダメニンゲンニサレテイタケンアフターザレイン
 title_romaji: otonari no tenshi sama after the rain
 authors:
-- name: 佐伯さん
-  role: writer_artist
-  kana: サエキサン
 - name: ぷよ
-  role: writer_artist
   kana: プヨ
+  role: artist
 - name: はねこと
-  role: writer_artist
   kana: ハネコト
+  role: artist
 publisher: square-enix
 publishers:
 - square-enix
@@ -47,3 +44,7 @@ editions:
     cover_url: null
     release_date: '2027-03-05'
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-06 kana=pending
+original_authors:
+- name: 佐伯さん
+  kana: サエキサン
+  role: writer

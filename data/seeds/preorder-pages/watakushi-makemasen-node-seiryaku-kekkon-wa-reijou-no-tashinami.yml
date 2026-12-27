@@ -1,17 +1,11 @@
 slug: watakushi-makemasen-node-seiryaku-kekkon-wa-reijou-no-tashinami
 title: わたくし、負けませんので。 政略結婚は令嬢のたしなみ
-title_kana: ワタクシマケマセンノデセイリャクケッコンハレイジョウノタシナミ
+title_kana: ワタクシマケマセンノデセイリャクケッコンワレイジョウノタシナミ
 title_romaji: watakushi makemasen node seiryaku kekkon wa reijou no tashinami
 authors:
 - name: 新城一
-  role: writer_artist
   kana: シンジョウハジメ
-- name: 二三　夏一
-  role: writer_artist
-  kana: フミ　ナツイチ
-- name: 久賀　フーナ
-  role: writer_artist
-  kana: クガ　フーナ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -35,3 +29,10 @@ editions:
     release_date: '2026-09-17'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-07-20 kana=?
+original_authors:
+- name: 二三　夏一
+  kana: フミ　ナツイチ
+  role: writer
+credits:
+- name: 久賀　フーナ
+  role: キャラクター原案

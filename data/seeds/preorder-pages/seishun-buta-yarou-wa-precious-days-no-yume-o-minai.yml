@@ -1,17 +1,11 @@
 slug: seishun-buta-yarou-wa-precious-days-no-yume-o-minai
 title: 青春ブタ野郎はプレシャスデイズの夢を見ない
-title_kana: セイシュンブタヤロウハプレシャスデイズノユメヲミナイ
+title_kana: セイシュンブタヤロウワプレシャスデイズノユメオミナイ
 title_romaji: seishun buta yarou wa precious days no yume o minai
 authors:
 - name: じゃこ
-  role: writer_artist
   kana: ジャコ
-- name: 鴨志田一
-  role: writer_artist
-  kana: カモシダハジメ
-- name: 溝口ケージ
-  role: writer_artist
-  kana: ミゾグチケージ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -36,3 +30,10 @@ editions:
     release_date: '2026-10-09'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-08-09 kana=pending
+original_authors:
+- name: 鴨志田一
+  kana: カモシダハジメ
+  role: writer
+credits:
+- name: 溝口ケージ
+  role: キャラクター原案

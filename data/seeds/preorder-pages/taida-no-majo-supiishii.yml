@@ -3,12 +3,9 @@ title: 怠惰の魔女スピーシィ
 title_kana: タイダノマジョスピーシィ
 title_romaji: taida no majo supiishii
 authors:
-- name: あかのまに
-  role: writer_artist
-  kana: アカノマニ
 - name: kura
-  role: writer_artist
   kana: クラ
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +42,7 @@ genres:
 - fantasy
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-07-11 kana=pending
+original_authors:
+- name: あかのまに
+  kana: アカノマニ
+  role: writer

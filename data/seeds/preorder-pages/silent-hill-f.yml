@@ -4,14 +4,7 @@ title_kana: サイレントヒルエフ
 title_romaji: silent hill f
 authors:
 - name: 合金アメ
-  role: writer_artist
-  kana: ゴウキンアメ
-- name: コナミデジタルエンタテインメント
-  role: writer_artist
-  kana: コナミデジタルエンタテインメント
-- name: 竜騎士07・コナミデジタルエンタテインメント
-  role: writer_artist
-  kana: リュウキシゼロナナコナミデジタルエンタテインメント
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -34,3 +27,10 @@ editions:
     release_date: '2027-01-04'
 genres_provisional: true
 _note_origin: rakuten-preorder new1a promoted=2026-10-31 kana=pending
+original_authors:
+- name: 竜騎士07
+  kana: リュウキシゼロナナ
+  role: writer
+- name: コナミデジタルエンタテインメント
+  kana: コナミデジタルエンタテインメント
+  role: writer

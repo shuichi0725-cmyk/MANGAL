@@ -4,11 +4,8 @@ title_kana: シンデレラノカクシゴト
 title_romaji: cinderella no kakushigoto
 authors:
 - name: 桜井りょう
-  role: writer_artist
   kana: サクライリョウ
-- name: シャロン・ケンドリック
-  role: writer_artist
-  kana: シャロンケンドリック
+  role: artist
 publisher: harpercollins-japan
 publishers:
 - harpercollins-japan
@@ -31,3 +28,7 @@ editions:
 _note_origin: rakuten-preorder new1a promoted=2026-08-18 kana=confirmed
 _preorder_draft:
   rakuten_genre_id: '001001012'
+original_authors:
+- name: シャロン・ケンドリック
+  kana: シャロンケンドリック
+  role: writer

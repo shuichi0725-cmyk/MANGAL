@@ -1,14 +1,11 @@
 slug: shinda-kimura-o-jouen
 title: 死んだ木村を上演
-title_kana: シンダキムラヲジョウエン
+title_kana: シンダキムラオジョウエン
 title_romaji: shinda kimura o jouen
 authors:
 - name: 多鹿たまね
-  role: writer_artist
   kana: タシカタマネ
-- name: 金子玲介
-  role: writer_artist
-  kana: カネコレイスケ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -37,3 +34,7 @@ genres:
 - suspense
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-09-19 kana=confirmed
+original_authors:
+- name: 金子玲介
+  kana: カネコレイスケ
+  role: writer

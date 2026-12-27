@@ -3,12 +3,9 @@ title: KRAKEN MARE
 title_kana: クラーケンマレ
 title_romaji: kraken mare
 authors:
-- name: IZU
-  role: writer_artist
-  kana: イズ
 - name: Hagane
-  role: writer_artist
   kana: ハガネ
+  role: artist
 publisher: kodansha
 publishers:
 - kodansha
@@ -42,3 +39,7 @@ editions:
     release_date: '2027-01-21'
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-12-16 kana=pending
+original_authors:
+- name: IZU
+  kana: イズ
+  role: writer

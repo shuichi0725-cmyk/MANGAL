@@ -4,14 +4,11 @@ title_kana: ショウジョセイカンヒョウリュウキ
 title_romaji: shoujoseikanhyouryuuki
 authors:
 - name: 夜の羊雲
-  role: writer_artist
   kana: ヨルノヒツジグモ
-- name: 東崎惟子
-  role: writer_artist
-  kana: アガリザキユイコ
+  role: artist
 - name: ソノフワン
-  role: writer_artist
   kana: ソノフワン
+  role: artist
 publisher: kadokawa
 publishers:
 - kadokawa
@@ -45,3 +42,7 @@ genres:
 - adventure
 genres_provisional: true
 _note_origin: rakuten-preorder ex_mid promoted=2026-08-23 kana=pending
+original_authors:
+- name: 東崎惟子
+  kana: アガリザキユイコ
+  role: writer
