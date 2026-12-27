@@ -288,6 +288,11 @@ ${rec.body}`;
       obj = await env.BUCKET.get(key + "/index.html");
     }
     if (!obj) {
+      // ★「見つかりません」を返す直前に、転送の表が古ければ読み直してもう一度だけ引く(2026-12-27)。
+      //   公開の直後は、手元の控え(最長6時間)に新しい転送がまだ無く、名前の変わった頁が404になっていた(同日の週次の直後 = 54件中5件)。
+      //   検索エンジンへの知らせもちょうどこの時間に送る。 頁(.html)だけ = 画像や部品の404では読み直さない。
+      const moved = env.REDIRECTS && key.endsWith(".html") && (await recheckRedirect(env, url.pathname));
+      if (moved) return Response.redirect(new URL(moved, url.origin).toString(), 301);
       const nf = await env.BUCKET.get("404.html");
       return new Response(nf ? nf.body : "Not Found", {
         status: 404,
@@ -330,6 +335,12 @@ async function getRedirects(env) {
     _redirectsAt = Date.now();
   } catch { _redirects = _redirects || {}; _redirectsAt = Date.now(); }
   return _redirects;
+}
+// 控えが5分より新しければ読み直さない(= 無い頁を続けて叩かれても、KVを読むのは5分に1回まで)
+async function recheckRedirect(env, pathname) {
+  if (Date.now() - _redirectsAt < 5 * 60 * 1000) return undefined;
+  _redirectsAt = 0;
+  return (await getRedirects(env))[pathname];
 }
 let _adultUs = null;
 async function getAdultUsSlugs(env) {
