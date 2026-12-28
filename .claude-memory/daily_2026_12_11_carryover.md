@@ -1,6 +1,6 @@
 ---
 name: daily_2026_12_11_carryover
-description: "日次蒸留の持ち越し(最新=2026-12-29 の結果・返事待ちは合本の頁2つだけ・前からの保留)。「日次蒸留して」の前に読む"
+description: "日次蒸留の持ち越し(最新=2026-12-29 の結果・返事待ちは残りの合本2つだけ・前からの保留)。「日次蒸留して」の前に読む"
 metadata:
   node_type: memory
   type: project
@@ -21,7 +21,9 @@ metadata:
 4. ゴルゴ13スピンオフシリーズ = 落とす対象ではない(ビッグコミック増刊の新しい連載・再録ではない)。小学館の一覧と同じく1頁に発売順で6冊(固定頁。続きは手で足す= SKILL 12/29 の21)。
 5. 馬車馬大作戦bis = 1頁に(2015年の赤本・黒本+2026年の新装版の赤本・黒本)。
 6. ツーリング・エクスプレス「〜編」= 新しい頁 `touring-express-medusa-hen`(8冊・巻の名前=編名)。
-- ⏳聞いた事(返事待ち): 合本だけの頁 `gappon-ikoku-meiro-no-kurowaaze-memowaaru`(元の漫画の頁 `ikoku-meiro-no-kurowaaze` は在る)を下げるか・`lovely-sick-ohmine` の「新装合本版」タブ(元の5巻を3冊に合わせた物)を外すか。
+- 合本2つ = 外した(ユーザ 12/29「はずして」): `gappon-ikoku-meiro-no-kurowaaze-memowaaru` の頁は元の頁 `ikoku-meiro-no-kurowaaze` へ転送・`lovely-sick-ohmine` の「新装合本版」タブ。控え `.cache/gappon-bak-1229/`。
+- ⏳聞いた事(返事待ち): 合本はあと2つ在った = 頁 `gappon-mayonaka-no-yaji-san-kita-san`(マガジンハウス 2005・432p。元の2巻の頁 `mayonaka-no-yaji-san-kita-san` は在る)/ `hetaria` の「合本版(Axis Powers Speciale)」タブ(2014・元の6巻を3冊に。12/26 に私が足した)。外すか。
+- ⏳伝えた事: 異国迷路の合本には「単行本未収録の話が多数」(楽天の紹介文)= 載せ直すと言われたら page-dedup と slug-aliases の行を消して反映。
 - 広い分(数だけ伝えた): 種2に在るが頁の無い発売済み 約164冊 / 月次見張り#13 の芯803作のうち2026年以降504作。
 
 ### 前からの保留(簿に残っている。理由が消えた分は次の日次で出る)

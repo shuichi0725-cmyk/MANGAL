@@ -14,6 +14,8 @@
   「第一部…スペシャルプライスパック（1〜3巻）」が1巻の場所に入っていた。手元の楽天の題 (isbn-title-map.json) で
   「プライスパック・合本・合冊・巻セット・（1〜3巻）」を名乗る本が頁に在れば marker=合本の題 で並べる。
   ユーザ裁定 2026-12-29「合本は載せない方針」= 巻の代わりに入っていれば外し、ふつうの巻を入れる。
+  ★元の記録の題でも見る(同日・合本 真夜中の弥次さん喜多さん): 楽天の題には「合本」が付かず、古い本は元の記録が10桁の ISBN
+    なので頁とも結び付いていなかった = 1冊だけの合本の頁を見落とした。題を見て、10桁は13桁に直してから頁を引く。
 
 出力: docs/production-diagnostics/price-pack.tsv
 運用: 月次蒸留のサニティ監査で実行し、**本番頁掲載(=主枠奪取疑い)の新規増加**を見る。
@@ -39,6 +41,14 @@ RE_SET = re.compile(r"ISBN\(set\)")
 TITLES = os.path.join(ROOT, ".cache", "isbn-title-map.json")
 # 範囲は「巻」が付く物だけ(年の範囲「（1928〜1959）」・枝番「（2-3）」は合本ではない)
 RE_OMNIBUS = re.compile(r"プライスパック|合本|合冊|巻セット|\d+\s*[〜～~\-－・,、&＆]\s*\d+\s*巻(?!目)")
+
+
+def isbn13(s: str) -> str:
+    """10桁の ISBN を13桁に(頁の索引は13桁)。それ以外はそのまま。"""
+    if len(s) != 10:
+        return s
+    b = "978" + s[:9]
+    return b + str((10 - sum(int(c) * (3 if k % 2 else 1) for k, c in enumerate(b)) % 10) % 10)
 
 
 def main() -> None:
@@ -69,7 +79,7 @@ def main() -> None:
                 txt = "".join(buf)
                 alt_hit = RE_ALT_PACK.search(txt) and '"schema:alternativeHeadline"' in txt
                 set_hit = RE_SET.search(txt)
-                if not (alt_hit or set_hit):
+                if not (alt_hit or set_hit or "合本" in txt or "合冊" in txt):
                     continue
                 try:
                     rec = json.loads(txt.rstrip().rstrip(","))
@@ -83,12 +93,14 @@ def main() -> None:
                     marker.append("PACK語")
                 if set_hit:
                     marker.append("ISBN(set)")
+                if RE_OMNIBUS.search(str(rec.get("rdfs:label") or "")):
+                    marker.append("合本の題")
                 if not marker:
                     continue
                 isbn = rec.get("schema:isbn") or ""
                 if not isinstance(isbn, str):
                     isbn = next((x for x in isbn if isinstance(x, str)), "") if isinstance(isbn, list) else ""
-                isbn = re.sub(r"[^0-9X]", "", isbn.upper())
+                isbn = isbn13(re.sub(r"[^0-9X]", "", isbn.upper()))
                 label = rec.get("rdfs:label") or ""
                 mid = str(rec.get("@id") or "").rsplit("/", 1)[-1]
                 date = rec.get("schema:datePublished") or ""
