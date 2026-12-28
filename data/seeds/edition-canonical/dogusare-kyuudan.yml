@@ -42,4 +42,42 @@ volumes:
   release_date: '1982-09-15'
 - number: 19
   release_date: '1982-11-15'
-extra_editions: []
+extra_editions:
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  imprint: ジャンプコミックスセレクション
+  publisher: ホーム社
+  volumes:
+  - number: 1
+    isbn13: '9784834211115'
+    release_date: 1988-05
+  - number: 2
+    isbn13: '9784834211122'
+    release_date: 1988-06
+  - number: 3
+    isbn13: '9784834211139'
+    release_date: 1988-07
+  - number: 4
+    isbn13: '9784834211146'
+    release_date: 1988-08
+  - number: 5
+    isbn13: '9784834211153'
+    release_date: 1988-09
+  - number: 6
+    isbn13: '9784834211160'
+    release_date: 1988-10
+  - number: 7
+    isbn13: '9784834211177'
+    release_date: 1988-11
+  - number: 8
+    isbn13: '9784834211184'
+    release_date: 1988-12
+  - number: 9
+    isbn13: '9784834211191'
+    release_date: 1989-01
+  - number: 10
+    isbn13: '9784834211207'
+    release_date: 1989-02
+  - number: 11
+    isbn13: '9784834211214'
+    release_date: 1989-03

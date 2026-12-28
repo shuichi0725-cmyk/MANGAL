@@ -37,4 +37,30 @@ volumes:
 - number: 12
   isbn13: '9784088515328'
   release_date: 1984-09
-extra_editions: []
+extra_editions:
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  imprint: ジャンプ コミックス セレクション
+  publisher: ホーム社
+  volumes:
+  - number: 1
+    isbn13: '9784834212518'
+    release_date: 1991-03
+  - number: 2
+    isbn13: '9784834212525'
+    release_date: 1991-04
+  - number: 3
+    isbn13: '9784834212532'
+    release_date: 1991-05
+  - number: 4
+    isbn13: '9784834212549'
+    release_date: 1991-06
+  - number: 5
+    isbn13: '9784834212556'
+    release_date: '1991-07-24'
+  - number: 6
+    isbn13: '9784834212563'
+    release_date: 1991-08
+  - number: 7
+    isbn13: '9784834212570'
+    release_date: 1991-09

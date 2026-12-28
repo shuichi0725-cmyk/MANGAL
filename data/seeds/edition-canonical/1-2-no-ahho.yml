@@ -24,4 +24,27 @@ volumes:
   release_date: '1978-09-30'
 - number: 10
   release_date: 1978-11
-extra_editions: []
+extra_editions:
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  imprint: ジャンプコミックスセレクション
+  publisher: ホーム社
+  volumes:
+  - number: 1
+    isbn13: '9784834210217'
+    release_date: 1986-03
+  - number: 2
+    isbn13: '9784834210224'
+    release_date: 1986-04
+  - number: 3
+    isbn13: '9784834210231'
+    release_date: 1986-05
+  - number: 4
+    isbn13: '9784834210248'
+    release_date: 1986-06
+  - number: 5
+    isbn13: '9784834210255'
+    release_date: 1986-07
+  - number: 6
+    isbn13: '9784834210262'
+    release_date: 1986-08

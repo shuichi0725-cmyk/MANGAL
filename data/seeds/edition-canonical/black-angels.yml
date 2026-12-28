@@ -65,4 +65,45 @@ volumes:
 - number: 20
   isbn13: '9784088515205'
   release_date: 1986-08
-extra_editions: []
+extra_editions:
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  publisher: 集英社
+  volumes:
+  - number: 1
+    isbn13: '9784834212013'
+    release_date: 1989-10
+  - number: 2
+    isbn13: '9784834212020'
+    release_date: 1989-11
+  - number: 3
+    isbn13: '9784834212037'
+    release_date: 1989-12
+  - number: 4
+    isbn13: '9784834212044'
+    release_date: 1990-01
+  - number: 5
+    isbn13: '9784834212051'
+    release_date: 1990-02
+  - number: 6
+    isbn13: '9784834212068'
+    release_date: 1990-03
+  - number: 7
+    isbn13: '9784834212075'
+    release_date: 1990-04
+  - number: 8
+    isbn13: '9784834212082'
+    release_date: 1990-05
+  - number: 9
+    isbn13: '9784834212099'
+    release_date: 1990-06
+  - number: 10
+    isbn13: '9784834212105'
+    release_date: 1990-07
+  - number: 11
+    isbn13: '9784834212112'
+    release_date: 1990-08
+  - number: 12
+    isbn13: '9784834212129'
+    release_date: 1990-09
+  imprint: ジャンプコミックスセレクション

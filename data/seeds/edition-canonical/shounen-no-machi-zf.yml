@@ -2,7 +2,7 @@ slug: shounen-no-machi-zf
 canonical_label: 通常版
 canonical_publisher: 小学館
 canonical_imprint: ビッグコミックス
-source: 'ギャラ型B是正 2026-08-17: 初版=ビッグコミックス(小学館)全9巻(MADB 1977-79・NDLは1-6を確認・ISBN無) / 復刻=キングシリーズ漫画スーパーワイド(小池書院)全5冊(2011)。道草文庫タブは温存'
+source: 'ギャラ型B是正 2026-08-17: 初版=ビッグコミックス(小学館)全9巻(MADB 1977-79・NDLは1-6を確認・ISBN無) / 復刻=キングシリーズ漫画スーパーワイド(小池書院)全5冊(2011)。道草文庫タブは温存 / 2026-12-28: コンビニ版の本 5冊を外した(ユーザ Go「go」(2026-12-28)= コンビニ版だけの頁を外し、混ざっている頁からはその巻だけ抜く)'
 volumes:
 - number: 1
   release_date: '1977-08-01'
@@ -22,24 +22,4 @@ volumes:
   release_date: '1979-05-01'
 - number: 9
   release_date: '1979-06-01'
-extra_editions:
-- type: shinsoban
-  label: 復刻版(漫画スーパーワイド)
-  imprint: キングシリーズ 漫画スーパーワイド
-  publisher: 小池書院
-  volumes:
-  - number: 1
-    isbn13: '9784862257581'
-    release_date: '2011-07'
-  - number: 2
-    isbn13: '9784862257598'
-    release_date: '2011-08'
-  - number: 3
-    isbn13: '9784862257604'
-    release_date: '2011-08'
-  - number: 4
-    isbn13: '9784862257611'
-    release_date: '2011-09'
-  - number: 5
-    isbn13: '9784862257628'
-    release_date: '2011-09'
+extra_editions: []

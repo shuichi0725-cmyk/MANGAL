@@ -458,14 +458,6 @@ works:
     - number: 1
       isbn13: '9784267015199'
       release_date: 1998-12
-  - type: standard
-    label: 希望コミックス
-    publisher: 潮出版社
-    imprint: 希望コミックス
-    volumes:
-    - number: 1
-      isbn13: '9784267904080'
-      release_date: 2002-12
   - type: bunkobon
     label: 手塚治虫文庫全集
     publisher: 講談社
@@ -626,14 +618,6 @@ works:
     - number: 2
       isbn13: '9784041851333'
       release_date: '1996-12-25'
-  - type: standard
-    label: Kadokawa絶品コミック
-    publisher: KADOKAWA
-    imprint: Kadokawa絶品コミック
-    volumes:
-    - number: 1
-      isbn13: '9784048539005'
-      release_date: 2005-07
   - type: bunkobon
     label: 手塚治虫文庫全集
     publisher: 講談社

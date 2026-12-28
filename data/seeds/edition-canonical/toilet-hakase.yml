@@ -84,3 +84,16 @@ extra_editions:
   - number: 3
     isbn13: '9784872335064'
     release_date: '2000-02-21'
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  imprint: ジャンプコミックスセレクション
+  publisher: ホーム社
+  volumes:
+  - number: 1
+    isbn13: '9784834215076'
+    release_date: '1996-12-17'
+    volume_label: 上
+  - number: 3
+    isbn13: '9784834215083'
+    release_date: '1997-01-22'
+    volume_label: 下

@@ -14,4 +14,18 @@ volumes:
   release_date: 1980-06
 - number: 5
   release_date: 1980-09
-extra_editions: []
+extra_editions:
+- type: shinsoban
+  label: ジャンプコミックスセレクション
+  imprint: ジャンプコミックスセレクション
+  publisher: ホーム社
+  volumes:
+  - number: 1
+    isbn13: '9784834211610'
+    release_date: 1989-07
+  - number: 2
+    isbn13: '9784834211627'
+    release_date: '1989-08-24'
+  - number: 3
+    isbn13: '9784834211634'
+    release_date: 1989-09

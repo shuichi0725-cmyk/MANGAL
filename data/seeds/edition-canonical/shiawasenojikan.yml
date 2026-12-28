@@ -4,7 +4,7 @@ canonical_publisher: 双葉社
 canonical_imprint: アクションコミックス
 suppress_types:
 - bunkobon
-source: '残86巻の裁定 2026-09-03(Sugar&Spice型検出の見送り群): 旧canonicalは巻数最多の2012年新装版(9巻)を主版に据え、原版アクションコミックス(1997-2001 全19巻)は1-5・7巻の断片が別版に散っていた。楽天で3・5・6・8-19巻のISBNが揃ったので原版全19巻を主版に、2012新装版は別版へ。巻・ISBN・日付は楽天キャッシュ(検出器TSV)+種2+既存seed、情報は追加していない'
+source: '残86巻の裁定 2026-09-03(Sugar&Spice型検出の見送り群): 旧canonicalは巻数最多の2012年新装版(9巻)を主版に据え、原版アクションコミックス(1997-2001 全19巻)は1-5・7巻の断片が別版に散っていた。楽天で3・5・6・8-19巻のISBNが揃ったので原版全19巻を主版に、2012新装版は別版へ。巻・ISBN・日付は楽天キャッシュ(検出器TSV)+種2+既存seed、情報は追加していない / 2026-12-28: コンビニ版の本 2冊を外した(ユーザ Go「go」(2026-12-28)= コンビニ版だけの頁を外し、混ざっている頁からはその巻だけ抜く)'
 volumes:
 - number: 1
   isbn13: '9784575822847'
@@ -26,7 +26,7 @@ volumes:
   release_date: '1998-11-12'
 - number: 7
   isbn13: '9784575823998'
-  release_date: '1999-02'
+  release_date: 1999-02
 - number: 8
   isbn13: '9784575824148'
   release_date: '1999-03-12'
@@ -65,88 +65,75 @@ volumes:
   release_date: '2001-04-12'
 extra_editions:
 - type: shinsoban
-  label: '新装版(2012 ACTION COMICS)'
-  imprint: 'ACTION COMICS'
+  label: 新装版(2012 ACTION COMICS)
+  imprint: ACTION COMICS
   publisher: 双葉社
   volumes:
   - number: 1
     isbn13: '9784575841503'
-    release_date: '2012-11'
+    release_date: 2012-11
   - number: 2
     isbn13: '9784575841510'
-    release_date: '2012-11'
+    release_date: 2012-11
   - number: 3
     isbn13: '9784575841527'
-    release_date: '2012-11'
+    release_date: 2012-11
   - number: 4
     isbn13: '9784575841534'
-    release_date: '2012-11'
+    release_date: 2012-11
   - number: 5
     isbn13: '9784575841657'
-    release_date: '2012-12'
+    release_date: 2012-12
   - number: 6
     isbn13: '9784575841664'
-    release_date: '2012-12'
+    release_date: 2012-12
   - number: 7
     isbn13: '9784575841671'
-    release_date: '2012-12'
+    release_date: 2012-12
   - number: 8
     isbn13: '9784575841688'
-    release_date: '2012-12'
+    release_date: 2012-12
   - number: 9
     isbn13: '9784575841695'
-    release_date: '2012-12'
-- type: shinsoban
-  label: 'ACTION COMICS(2011 前後編)'
-  imprint: 'ACTION COMICS'
-  publisher: 双葉社
-  volumes:
-  - number: 1
-    isbn13: '9784575995718'
-    release_date: '2011-11'
-    volume_label: '前編'
-  - number: 2
-    isbn13: '9784575995725'
-    release_date: '2011-11'
-    volume_label: '後編'
+    release_date: 2012-12
 - type: bunkobon
-  label: '双葉文庫名作シリーズ'
-  imprint: '双葉文庫名作シリーズ'
+  label: 双葉文庫名作シリーズ
+  imprint: 双葉文庫名作シリーズ
   publisher: 双葉社
   volumes:
   - number: 1
     isbn13: '9784575726572'
-    release_date: '2008-01'
+    release_date: 2008-01
   - number: 2
     isbn13: '9784575726589'
-    release_date: '2008-01'
+    release_date: 2008-01
   - number: 3
     isbn13: '9784575726626'
-    release_date: '2008-02'
+    release_date: 2008-02
   - number: 4
     isbn13: '9784575726633'
-    release_date: '2008-02'
+    release_date: 2008-02
   - number: 5
     isbn13: '9784575726664'
-    release_date: '2008-03'
+    release_date: 2008-03
   - number: 6
     isbn13: '9784575726671'
-    release_date: '2008-03'
+    release_date: 2008-03
   - number: 7
     isbn13: '9784575726701'
-    release_date: '2008-04'
+    release_date: 2008-04
   - number: 8
     isbn13: '9784575726718'
-    release_date: '2008-04'
+    release_date: 2008-04
   - number: 9
     isbn13: '9784575726725'
-    release_date: '2008-05'
+    release_date: 2008-05
   - number: 10
     isbn13: '9784575726732'
-    release_date: '2008-05'
+    release_date: 2008-05
   - number: 11
     isbn13: '9784575726763'
-    release_date: '2008-06'
+    release_date: 2008-06
   - number: 12
     isbn13: '9784575726770'
-    release_date: '2008-06'
+    release_date: 2008-06
