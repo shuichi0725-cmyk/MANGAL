@@ -6125,6 +6125,10 @@ extra:
       number: 16
       release_date: '2025-11-14'
       volume_label: "2026年度版"
+    - isbn13: '9784046604330'
+      number: 17
+      release_date: '2026-10-27'
+      volume_label: "2027年度版"
     note: "2026-12-28: 5冊目からは年度版(毎年1冊)と「〜編」。日付は楽天の発売日"
   kyuubanme-no-otoko:
   - imprint: "アクション・コミックス・デラックス"
@@ -6174,3 +6178,70 @@ extra:
       number: 2
       release_date: '1997-07'
     note: "2026-12-28: 1巻だけ単行本の扱いで記録されていて、文庫の1巻と2巻が離れていたのをまとめた"
+  akuma-kun-sennen-oukoku:
+  - imprint: 'ジャンプコミックスセレクション'
+    label: 'ジャンプコミックスセレクション（1998）'
+    publisher: 集英社
+    type: standard
+    volumes:
+    - isbn13: '9784834216912'
+      number: 1
+      release_date: '1998-10-19'
+      title_display: '悪魔くん復活千年王国 1'
+    - isbn13: '9784834216929'
+      number: 2
+      release_date: '1998-11-19'
+      title_display: '悪魔くん復活千年王国 2'
+    note: '2026-12-28: 題が「悪魔くん復活千年王国」の版。日付は楽天の発売日。別の頁(千年王国)から移した。ユーザ 2026-12-28「全部まとめて」'
+  fancy-dance:
+  - imprint: 'SVコミックススペシャル'
+    label: 'SVコミックススペシャル（1994）'
+    by_date: true
+    publisher: 小学館
+    type: standard
+    volumes:
+    - isbn13: '9784091608215'
+      number: 1
+      release_date: '1994-05-16'
+      title_display: 'ファンシィダンス 1 ブライトアトモスフェア'
+    - isbn13: '9784091608222'
+      number: 2
+      release_date: '1994-06-16'
+      title_display: 'ファンシィダンス 2 キュアリアスツーリスツ'
+    - isbn13: '9784091608239'
+      number: 3
+      release_date: '1994-07-16'
+      title_display: 'ファンシィダンス 3 棺木裏瞠眼'
+    - isbn13: '9784091608246'
+      number: 4
+      release_date: '1994-08-20'
+      title_display: 'ファンシィダンス 4 百醜千拙放頑陽平'
+    - isbn13: '9784091608253'
+      number: 5
+      release_date: '1994-09-16'
+      title_display: 'ファンシィダンス 5 窮鬼子拏捉不住'
+    - isbn13: '9784091608260'
+      number: 6
+      release_date: '1994-10-15'
+      title_display: 'ファンシィダンス 6 穿開碧落天'
+    note: '2026-12-28: 1994年の版。題の「ィ」が小さい字で、巻ごとの副題が付く(国会図書館・楽天)。日付は楽天の発売日。別の頁(ファンシィダンス)から移した。ユーザ 2026-12-28「全部まとめて」'
+  nibelung-no-yubiwa:
+  - imprint: '新潮コミック'
+    label: '新潮コミック（1992）'
+    by_date: true
+    publisher: 新潮社
+    type: standard
+    volumes:
+    - isbn13: '9784106030307'
+      number: 1
+      release_date: '1992-01-25'
+      title_display: 'ラインの黄金'
+    - isbn13: '9784106030505'
+      number: 2
+      release_date: '1998-09-30'
+      title_display: 'ワルキューレ'
+    - isbn13: '9784106030543'
+      number: 3
+      release_date: '1999-12-10'
+      title_display: 'ジークフリート'
+    note: '2026-12-28: 初めの版。巻ごとの題が付き、2・3巻は国会図書館ではその題で登録されている(叢書名「ニーベルングの指環 ; 2」「; 3」)。3巻は別の頁(ジークフリート)に分かれていた。ユーザ 2026-12-28「全部まとめて」'

@@ -921,7 +921,10 @@ def _imprint_from_label(imprint, label, fallback=None):
 
 
 def apply_extra_editions(slug: str, editions: list, extra: dict) -> tuple[list, bool]:
-    """slug の extra-editions を editions 末尾へ追加。既存ISBNと重複する巻はskip。"""
+    """slug の extra-editions を editions 末尾へ追加。既存ISBNと重複する巻はskip。
+    by_date: true の版は、発売の早い順の所に入れる(2026-12-28 ニーベルングの指環の1992年の版が、2025年の版の後ろに並んだ)。"""
+    def _first(vs):
+        return min((str(v["release_date"]) for v in vs or [] if v.get("release_date")), default="9999")
     xes = _sget(extra, slug)
     if not xes:
         return editions, False
@@ -942,10 +945,11 @@ def apply_extra_editions(slug: str, editions: list, extra: dict) -> tuple[list, 
                 o["volume_label"] = v["volume_label"]
             vols.append(o)
         if vols:
-            editions.append({"type": xe.get("type") or "standard", "label": xe.get("label") or "別版",
-                             "publisher": xe.get("publisher"),
-                             "imprint": _imprint_from_label(xe.get("imprint"), xe.get("label")),
-                             "volumes": vols})
+            at = next((k for k, e in enumerate(editions) if xe.get("by_date") and _first(e.get("volumes")) > _first(vols)), len(editions))
+            editions.insert(at, {"type": xe.get("type") or "standard", "label": xe.get("label") or "別版",
+                                 "publisher": xe.get("publisher"),
+                                 "imprint": _imprint_from_label(xe.get("imprint"), xe.get("label")),
+                                 "volumes": vols})
             added = True
     return editions, added
 

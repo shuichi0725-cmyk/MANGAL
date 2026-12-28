@@ -16,6 +16,7 @@
   5. 手で版を決めた頁(edition-canonical / edition-overrides / series-merge の separate・renumber)は触らない。
 ■ 使い方
   python scripts/_edition_runs.py scan      # 頁ごとに元の記録の本を集める(約2分・元の記録か頁の源が変わった時だけ)
+  python scripts/_edition_runs.py scan --stems <頁の一覧>   # 頁をまとめた時など、書いた頁だけ集め直す(約20秒)
   python scripts/_edition_runs.py plan      # 表の案と間違いの一覧を .cache/edition-runs/ と docs/production-diagnostics/ に出す(約1分)
   python scripts/_edition_runs.py try       # 表の案で変わる頁を .cache/edition-runs/out1 に作る(本番には書かない)
   python scripts/_edition_runs.py check     # 試しに作った頁を今の頁と比べ、変になった頁(今出ている本が消える・同じ本が2か所 など)を表から外す
@@ -116,10 +117,34 @@ def _rows(con, m, ids):
     return L
 
 
-def scan():
+_GONE = None
+
+
+def merged():
+    """ほかの頁にまとめた頁(page-dedup.yml の drop)。まとめた後、作り直すまでは古い頁のファイルが残っているので、
+    数えると「別の頁に出ている本」としてまとめた先の頁から外れてしまう(2026-12-28)"""
+    global _GONE
+    if _GONE is None:
+        import yaml
+        with open(os.path.join(ROOT, "data", "seeds", "page-dedup.yml"), encoding="utf-8") as f:
+            _GONE = {str(e["drop"]) for e in yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))["dedup"] if e.get("drop")}
+        _GONE -= {f[:-4] for f in os.listdir(os.path.join(ROOT, "data", "seeds", "preorder-pages"))}      # 予約から作る頁は残る(牙人 = 同じ名前の別の漫画)
+    return _GONE
+
+
+def pages():
+    """今の頁 {stem: 中身}(ほかの頁にまとめた頁は除く)"""
+    import _pages_fast as PF
+    return {n[:-4]: d for n, d in PF.pages() if n[:-4] not in merged()}
+
+
+def scan(only=None):
     import glob
     t0 = time.time()
-    pub = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml"))}
+    pub = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml"))} - {x + ".yml" for x in merged()}
+    if only:                                                 # 書いた頁だけ集め直し、ほかは前に集めた物を使う
+        only = set(open(only, encoding="utf-8").read().split())
+        pub &= {x + ".yml" for x in only}
     F = {}
     for d in ("data/seeds/source-pages", "data/manga"):
         for p in glob.glob(os.path.join(ROOT, d, "*.yml")):
@@ -128,12 +153,20 @@ def scan():
     F = sorted(F.values())
     n = min(10, max(2, (os.cpu_count() or 4) - 2))
     R, E = {}, []
-    with ProcessPoolExecutor(n, initializer=_init) as ex:
-        for o, e in ex.map(_scan, [F[i::n * 3] for i in range(n * 3)]):
-            R.update(o)
-            E += e
+    if only:
+        _init()
+        m = _M
+        R = {k: v for k, v in pickle.load(open(os.path.join(W, "src.pkl"), "rb"))["R"].items() if k not in only and k not in merged()}
+        o, E = _scan(F)
+        R.update(o)
+        print("集め直した頁", sorted(o), "/ 元の記録の無い頁", sorted(only - set(o)))
+    else:
+        with ProcessPoolExecutor(n, initializer=_init) as ex:
+            for o, e in ex.map(_scan, [F[i::n * 3] for i in range(n * 3)]):
+                R.update(o)
+                E += e
+        m = builder()
     # どの頁にも使われていない記録(別の行に分かれた版)も、題で引けるように全部控える
-    m = builder()
     con = sqlite3.connect(m.DB)
     used = {x for _, ids, _, _ in R.values() for x in ids}
     drop = set(m._DROP_SERIES_KEYS or ()) if getattr(m, "_DROP_SERIES_KEYS", None) else set()
@@ -571,7 +604,9 @@ def pen():
         with open(p, encoding="utf-8") as f:
             L += [tuple(x.rstrip("\n").split("\t")[:2]) for x in f if "\t" in x and not x.startswith("#")]
     for a, b in L:
-        PEN[BF.person(a)] = BF.person(b)
+        a, b = BF.person(a), BF.person(b)
+        if a != b:                                           # 空白だけの違いの行(藤子・F・ 不二雄 → 藤子・F・不二雄)は、名前を比べる形にすると同じ = 上の決まりを消さない
+            PEN[a] = b
 
 
 def near(a, b):
@@ -1131,9 +1166,8 @@ def compute_all(n=4):
     """全頁の判定を n 個の処理に分けて同時に行う → (RES, env, P)"""
     MK.clear()
     NON.clear()
-    import _pages_fast as PF
     t0 = time.time()
-    P = {k[:-4]: d for k, d in PF.pages()}
+    P = pages()
     RES = {}
     with ProcessPoolExecutor(n) as ex:
         fs = [ex.submit(_compute_part, i, n) for i in range(n)]
@@ -1175,11 +1209,10 @@ def outside(L, st, F):
 
 def compute(only=None, part=None):
     """→ {stem: dict(slug, title, hand, t={type: judge の結果 + runs})}, env, F, P"""
-    import _pages_fast as PF
     t0 = time.time()
     src = pickle.load(open(os.path.join(W, "src.pkl"), "rb"))
     S, orphan = src["R"], src["orphan"]
-    P = {n[:-4]: d for n, d in PF.pages()}
+    P = pages()
     own = owners(P)
     t1 = time.time()
     F = Facts(S)
@@ -1659,7 +1692,7 @@ def check(a):
     if a.reset:
         old = [x for x in old if AUTO not in x]
     done, c, n = {tuple(x.split("\t")[:2]) for x in old if "\tそのまま\t" in x}, collections.Counter(), 0
-    own, more = owners({k[:-4]: d for k, d in PF.pages()}), collections.defaultdict(set)
+    own, more = owners(pages()), collections.defaultdict(set)
     ids = lambda d: set(owners({"": d or {}}))  # noqa: E731
     now, new = (lambda st: PF._read(os.path.join(ROOT, "data", "manga.v2", st + ".yml"))), (lambda st: PF._read(os.path.join(W, "out1", st + ".yml")))
     stems = open(os.path.join(W, "stems.txt"), encoding="utf-8").read().split()
@@ -1714,7 +1747,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--table")
     a = ap.parse_args()
-    {"scan": lambda: scan(), "plan": lambda: plan(a), "try": lambda: trial(a), "check": lambda: check(a), "refresh": lambda: refresh(a), "_build": lambda: _build(a)}[a.cmd]()
+    {"scan": lambda: scan(a.stems), "plan": lambda: plan(a), "try": lambda: trial(a), "check": lambda: check(a), "refresh": lambda: refresh(a), "_build": lambda: _build(a)}[a.cmd]()
 
 
 if __name__ == "__main__":

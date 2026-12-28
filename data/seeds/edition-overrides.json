@@ -26134,51 +26134,9 @@
     "role": "writer_artist"
    }
   ],
-  "editions": [
-   {
-    "imprint": "",
-    "label": "通常版",
-    "publisher": "リイド社",
-    "type": "standard",
-    "volumes": [
-     {
-      "cover_url": null,
-      "isbn13": "9784845805846",
-      "number": 1,
-      "release_date": "1990-01"
-     }
-    ]
-   },
-   {
-    "imprint": "",
-    "label": "再版(1996)",
-    "publisher": "リイド社",
-    "type": "shinsoban",
-    "volumes": [
-     {
-      "cover_url": null,
-      "isbn13": "9784845812752",
-      "number": 1,
-      "release_date": "1996-09"
-     },
-     {
-      "asin": null,
-      "cover_url": null,
-      "isbn13": "9784845812790",
-      "number": 2,
-      "release_date": "1996-09-05"
-     },
-     {
-      "asin": null,
-      "cover_url": null,
-      "isbn13": "9784845812929",
-      "number": 3,
-      "release_date": "1996-10-04"
-     }
-    ]
-   }
-  ],
-  "note": "2026-09-03 shinsoban版に2巻追記(override固定で出なかった。楽天『ピン！ピン！ピン！（2）』大島岳詩/リイド社/SPコミックス/1996-09-05) ／ 2026-09-03 shinsoban版に3巻追記(override固定で出なかった。楽天『ピン！ピン！ピン！（3）』大島岳詩/リイド社/SPコミックス/1996-10-04)"
+  "subtitle": "エッチでハッピー!",
+  "subtitle_kana": "エッチデハッピー",
+  "note": "2026-12-28: 手で固定していた版をやめ、1988〜89年の版(3巻)と1996年の出し直し(3巻)を元の記録と outside-books.tsv から出す。1・2巻の題の上に付く言葉「エッチでハッピー!」を副題に"
  },
  "pineapple-army-eikou-e-no-ofusaido": {
   "note": "title_kana補完2026-08-10(索引skip8の是正。確証=楽天titleKana『パイナツプル ア-ミ- エイコウ エノ オフサイド』)",
@@ -28069,14 +28027,6 @@
       "release_date": "1985-04-15"
      }
     ]
-   }
-  ]
- },
- "sennenoukoku": {
-  "authors": [
-   {
-    "name": "水木しげる",
-    "role": "writer_artist"
    }
   ]
  },
@@ -57051,5 +57001,10 @@
  "minna-musical": {
   "year_started": 2009,
   "note": "2026-12-28: 始まりの年を最初の1冊(2009年)に合わせた"
+ },
+ "birth": {
+  "title": "BIRTH",
+  "title_kana": "バース",
+  "note": "2026-12-28: 題はどの版も「BIRTH」(楽天・ja.wikipedia「山口譲司」)。よみは楽天"
  }
 }
