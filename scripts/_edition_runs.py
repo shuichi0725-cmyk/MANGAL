@@ -166,7 +166,7 @@ NAMEW = re.compile("新装再編集?版|新装完全版|新装愛蔵版|完全�
 ILL = re.compile("イラスト集|イラストレーションズ?集?|(?<![漫劇])画集|原画集|ファンブック|設定資料|ポスト ?カード|カレンダー|illustrations?", re.I)
 SEP = re.compile(r"\s*(?: / |/|\. |\s=\s| ; |;|；)\s*")
 PAR = re.compile(r"[（(\[【<].*?[)）\]】>]")
-GENERIC = re.compile(r"^(その他|(書籍扱い)?(コミックス?)?(単行本)?(コミックス?)?|漫画|マンガ|\d+|none|-)$", re.I)
+GENERIC = re.compile(r"^(その他|(ホーム社)?(書籍扱い?)?(コミックス?)?(単行本)?(コミックス?)?|漫画|マンガ|\d+|none|-)$", re.I)
 EDW = re.compile(r"(著者?再編集版|再編集版|新編集版|オーサーズ・?セレクション|[^\s　]{0,8}周年[^\s　]{0,6}版|記念版|スペシャル版|特別版|新装版|愛蔵版|完全版|決定版|復刻版|文庫版|ワイド版|新版|改訂版|デラックス版|デラックス|豪華版|新装|カラー版|完全復刻版|特装版|限定版|"
                  r"通常版|オリジナル版|普及版|合本版?|コミックス?版?|マンガ|まんが|漫画|新訂版?)")
 NUMT = re.compile(r"(第?\s*\d+\s*巻?|上巻?|中巻?|下巻?|前[編篇]?|後[編篇]?|vol\.?\s*\d+|その\s*\d+|[ivx]+|[①-⑳]|全)\s*$", re.I)
@@ -1306,13 +1306,23 @@ def desc(r):
     return f"{ymd(first(r)) or '日付なし'}〜{ymd(last(r))} {b['pn'][:14]} / {b['ln'][:24]} / {vs}巻 / 番号{'あり' if any(x['i'] for x in r['b']) else 'なし'}"
 
 
+def tidy(n):
+    """レーベル名の書き方を整える: 「Bell comics = ベルコミックス」→ 日本語の方 / [CHUKO COMICS] → 角かっこを取る / 小学館 (発売) → 小学館 / fukkan.com → 復刊ドットコム"""
+    n = re.sub(r"\s*[(（]発売[)）]\s*$", "", n.strip())
+    a = re.split(r"\s+=\s+", n)
+    if len(a) == 2:
+        n = next((x for x in a if re.search("[ぁ-ヶ一-龥]", x)), a[0])
+    n = re.sub(r"^\[([^\]]+)\]", r"\1", n)
+    return "復刊ドットコム" if n.lower() == "fukkan.com" else n
+
+
 def label(r, ty, m, both=False):
     """タブの名前 = 版の名前(年)。版の名前 = 本の題に書いてある「完全版」「新装版」など(6割以上の巻に在る時)、無ければレーベル、それも無い・「その他」などの時は会社の名前。
     年は出始めの年だけ(本棚がタブの名前で版を覚えるので、続きの巻が出ても名前が変わらないように)。both = 同じ名前のタブが2つになる時、レーベルも付ける"""
     b = max(r["b"], key=lambda x: (not GENERIC.match(x["ln"].strip()), x["i"] != ""))
-    nm = b["ln"].strip()
+    nm = tidy(b["ln"])
     if GENERIC.match(nm):
-        nm = next((x["pn"].strip() for x in r["b"] if x["pn"].strip()), "") + {"bunkobon": " 文庫版", "wideban": " ワイド版", "kanzenban": " 完全版",
+        nm = tidy(next((x["pn"].strip() for x in r["b"] if x["pn"].strip()), "")) + {"bunkobon": " 文庫版", "wideban": " ワイド版", "kanzenban": " 完全版",
                                                                              "shinsoban": " 新装版", "aizoban": " 愛蔵版", "deluxe": " デラックス版"}.get(ty, "")
     c = collections.Counter(w for n in r["n"] for w in {w for x in r["b"] if x["num"] == n for w in x["edw"]})
     w = max(c, key=lambda k: (c[k], len(k), k), default="")      # 同じ数なら決まった順(動かすたびに名前が変わらないように)
