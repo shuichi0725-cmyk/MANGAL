@@ -124,7 +124,7 @@ used |= {os.path.basename(p)[:-4] for d in ("data/manga.v2", "data/seeds/preorde
 al = yaml.load(open(P("data", "slug-aliases.yml"), encoding="utf-8"), L) or {}
 used |= set((al.get("aliases") or al) if isinstance(al, dict) else [])
 page_of = json.load(open(P(".cache", "isbn-page-index.json"), encoding="utf-8"))
-DEMO = {"001001001": "shounen", "001001002": "shoujo", "001001003": "seinen", "001001004": "josei"}
+DEMO = {"001001001": "shounen", "001001002": "shoujo", "001001003": "seinen", "001001004": "josei", "001029002": "josei"}
 names = lambda v: [x.strip() for x in re.split("、", str(v or "")) if x.strip()]
 
 made, ng, pend = [], [], []

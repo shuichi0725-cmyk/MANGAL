@@ -10,6 +10,11 @@
   (2) schema:description 内の「ISBN(set)」
   にしか無い → metadata101.json (種1 raw) を直接走査するしかない。
 
+★合本型 (本好きの下剋上 2026-12-29): 予約の収穫から入った頁は種1を通らない = 上の走査では見えない。
+  「第一部…スペシャルプライスパック（1〜3巻）」が1巻の場所に入っていた。手元の楽天の題 (isbn-title-map.json) で
+  「プライスパック・合本・合冊・巻セット・（1〜3巻）」を名乗る本が頁に在れば marker=合本の題 で並べる。
+  ユーザ裁定 2026-12-29「合本は載せない方針」= 巻の代わりに入っていれば外し、ふつうの巻を入れる。
+
 出力: docs/production-diagnostics/price-pack.tsv
 運用: 月次蒸留のサニティ監査で実行し、**本番頁掲載(=主枠奪取疑い)の新規増加**を見る。
       是正は volume-exclude(パックISBN) or edition-overrides(BOX幽霊)。
@@ -31,6 +36,9 @@ OUT = os.path.join(ROOT, "docs", "production-diagnostics", "price-pack.tsv")
 
 RE_ALT_PACK = re.compile(r"(スペシャルプライスパック|special\s*プライスパック|プライスパック|廉価版)", re.I)
 RE_SET = re.compile(r"ISBN\(set\)")
+TITLES = os.path.join(ROOT, ".cache", "isbn-title-map.json")
+# 範囲は「巻」が付く物だけ(年の範囲「（1928〜1959）」・枝番「（2-3）」は合本ではない)
+RE_OMNIBUS = re.compile(r"プライスパック|合本|合冊|巻セット|\d+\s*[〜～~\-－・,、&＆]\s*\d+\s*巻(?!目)")
 
 
 def main() -> None:
@@ -92,6 +100,15 @@ def main() -> None:
                     onpage = ",".join(str(x) for x in onpage)
                 rows.append((mid, label, isbn, "+".join(marker), str(date), pub, str(onpage or "")))
 
+    # ★楽天の題で合本を名乗る本 (予約の収穫から入った頁 = 種1に居ない)
+    if os.path.exists(TITLES) and page_idx:
+        known = {r[2] for r in rows}
+        for isbn, title in json.load(io.open(TITLES, encoding="utf-8")).items():
+            pages = page_idx.get(isbn)
+            if pages and isbn not in known and RE_OMNIBUS.search(str(title)):
+                rows.append(("楽天", re.sub(r"\s+", " ", str(title)), isbn, "合本の題", "", "",
+                             ",".join(map(str, pages)) if isinstance(pages, list) else str(pages)))
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with io.open(OUT, "w", encoding="utf-8", newline="") as f:
         f.write("mid\tlabel\tisbn13\tmarker\tdate\tpublisher\t本番頁\n")
@@ -99,7 +116,7 @@ def main() -> None:
             f.write("\t".join(r) + "\n")
 
     n_on = sum(1 for r in rows if r[6])
-    print(f"廉価パック/BOX構成員: {len(rows)} 件 (走査 {n_scan:,} レコード) / ★本番頁掲載 {n_on} 件")
+    print(f"廉価パック/BOX構成員・合本: {len(rows)} 件 (走査 {n_scan:,} レコード) / ★本番頁掲載 {n_on} 件")
     print(f"→ {os.path.relpath(OUT, ROOT)}")
     if n_on:
         print("★本番掲載 = パックISBNが主枠に居る疑い(猫と竜型)。1件ずつ裁定:")

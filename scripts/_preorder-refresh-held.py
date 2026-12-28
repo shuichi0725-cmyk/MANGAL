@@ -37,7 +37,7 @@ _LK = importlib.import_module("_lookup")
 
 # harvest(_rakuten-preorder-harvest.py SUBGENRES)と同じ写像。★001001 は漫画全体=9桁で引く(2026-09-24 是正)
 DEMO_MAP9 = {"001001001": "shounen", "001001002": "shoujo", "001001003": "seinen",
-             "001001004": "josei"}
+             "001001004": "josei", "001029002": "josei"}  # 001029002=TLの漫画
 DEMO_MAP6 = {"001021": "josei"}  # BL(skill daily-distill Layer1 の規定)
 
 

@@ -86,7 +86,7 @@ import glob as _g
 for p in _g.glob(f"{ROOT}/.preview-data/manga/*.yml"):
     existing.add(os.path.basename(p)[:-4])
 
-DEMO = {"少年": "shounen", "少女": "shoujo", "青年": "seinen", "レディース": "josei"}
+DEMO = {"少年": "shounen", "少女": "shoujo", "青年": "seinen", "レディース": "josei", "TL": "josei"}
 
 # ★publisher key正規化(2026-07-07 索引skip22事故の恒久修正): 生社名→publishers.ymlのkey。
 import unicodedata as _ud
