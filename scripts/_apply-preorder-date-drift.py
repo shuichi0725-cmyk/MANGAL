@@ -42,7 +42,7 @@ import urllib.error
 import time
 import xml.etree.ElementTree as ET
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -191,6 +191,7 @@ def main():
                     help="±3日のズレも適用する(既定=する。 源が同じ楽天のリフレッシュのため)")
     a = ap.parse_args()
     today = date.today().isoformat()
+    recent = (date.today() - timedelta(days=60)).isoformat()
 
     rows = [l.rstrip("\n").split("\t") for l in io.open(TSV, encoding="utf-8")]
     hdr, rows = rows[0], rows[1:]
@@ -233,7 +234,16 @@ def main():
         elif r[I["n_pages_with_isbn"]] != "1":
             why = "同ISBNが%s頁に在る(isbn-dup案件)" % r[I["n_pages_with_isbn"]]
         elif not (theirs >= today or (ours and ours >= today)):
-            why = "既発売(初版/再版の論争に踏み込まない)"
+            # ★2026-12-29: 発売されたばかりの本(現在値が60日以内)が3日以上ずれている時は直す。
+            #   翌月になると収穫(当月〜未来)から外れて、ずれたまま残るため(12/28 に8冊見つかった型)。
+            #   条件 = 国会図書館も楽天と同じ日 か、現在値が元々楽天から来た値(同じ源の読み直し)。
+            _g = _daydiff(ours, theirs)
+            _hit = any(h.get("issued") == theirs for h in (ndl.get(isbn) or []))
+            if ours and ours >= recent and _g is not None and abs(_g) >= 3 and (_hit or (
+                    r[I["fix_layer"]] in ("PREORDER", "SEED4") and _origin_is_rakuten(r[I["stem"]], isbn))):
+                r.append("rakuten+ndl" if _hit else "rakuten-refresh-just-released")
+            else:
+                why = "既発売(初版/再版の論争に踏み込まない)"
         else:
             hits = ndl.get(isbn)
             if hits is None:
@@ -264,8 +274,15 @@ def main():
                     #   トロワ・フルールは嘘をつく1 +60日)。人の裁定に回さず楽天の値を採る。台帳に印を残す(src)。
                     r.append("rakuten-over-stale-ndl")
             elif not any(h.get("issued") == theirs for h in hits):
-                why = "NDL(%s)と楽天(%s)が食い違う(どちらも現在値と別)" % (
-                    "/".join(sorted({h.get("issued", "") for h in hits})), theirs)
+                _gap = _daydiff(ours, theirs)
+                if _gap is not None and abs(_gap) >= 3:
+                    # ★2026-12-29: 国会図書館も楽天も「現在値は違う」と言っている(=現在値を支える物が無い)。
+                    #   日付はユーザ裁定(2026-10-08「楽天を信じる」)どおり楽天を採る。ゼノンコミックスは
+                    #   国会が毎回ちょうど2週間あと(奥付日)= 楽天が店頭日、と揃っている(豚の復讐14/美麗転生2/前田慶次24)。
+                    r.append("rakuten-over-ndl-third")
+                else:
+                    why = "NDL(%s)と楽天(%s)が食い違う(どちらも現在値と別)" % (
+                        "/".join(sorted({h.get("issued") or "" for h in hits})), theirs)
         (held if why else ok).append((r, why))
 
     print("\n適用可 %d / 保留 %d" % (len(ok), len(held)))

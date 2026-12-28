@@ -139,7 +139,8 @@ def main():
     idx = json.load(open(os.path.join(ROOT, ".cache", "isbn-page-index.json"), encoding="utf-8"))
     con = sqlite3.connect(f"file:{ROOT}/.cache/db-v2.sqlite?mode=ro", uri=True)
     resolved = set(idx) | {r[0] for r in con.execute("SELECT isbn13 FROM volumes WHERE isbn13 IS NOT NULL")}
-    files = [os.path.join(SEEDS, f) for f in EXCLUDE_FILES] + glob.glob(os.path.join(PRE, "drafts*", "*.yml"))
+    files = [os.path.join(SEEDS, f) for f in EXCLUDE_FILES] + [p for p in glob.glob(os.path.join(PRE, "drafts*", "*.yml"))
+                                                               if not os.path.basename(os.path.dirname(p)).startswith("drafts-bak")]   # ★作り直し前の控えは台帳でない(2026-12-28 _preorder-increment.py と対)
     for p in files:   # ★種4・予約頁seed は数えない(上の docstring)
         if os.path.exists(p):
             resolved |= set(ISBN_RE.findall(open(p, encoding="utf-8", errors="ignore").read()))

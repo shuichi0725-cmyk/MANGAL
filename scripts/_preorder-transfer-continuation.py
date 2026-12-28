@@ -82,6 +82,26 @@ a = ap.parse_args()
 stem = resolve_stem(a.stem)
 if not stem:
     sys.exit(f"NG: 頁が見つからない stem/slug={a.stem}")
+# ★予約頁(preorder-pages)が作っている頁は、作品が後から種2に入って series_key が引けても種4を読まない(2026-12-28 是正。
+#   以前は series_key が引けない時だけ seed へ回していた=引ける頁では種4に書いて「OK」と出るのに頁に出なかった)
+#   → series_key より先に見て seed へ直接差し込む(_preorder-apply-zokkan.py と同じ順)。
+from _preorder_page_append import is_preorder_produced, append_to_preorder_page
+if is_preorder_produced(stem):
+    if a.edition_type != "standard":
+        sys.exit(f"NG: 予約頁の別版は seed へ手で足す stem={stem}")
+    r = {"isbn": str(a.isbn), "title": a.title, "cover": a.cover,
+         "ym": (a.date or "")[:7] or None, "day": int(a.date[8:10]) if a.date and len(a.date) >= 10 else None}
+    why = append_to_preorder_page(stem, r, a.vol)
+    if why:
+        sys.exit(f"NG: 予約頁への直接追記不可 stem={stem}: {why}")
+    print(f"予約頁seed直接追記 OK: stem={stem} vol={a.vol} isbn={a.isbn}")
+    sys.exit(0)
+# ★固定頁(edition-overrides の editions 指定)も種4を読まない=「OK」と出して黙って消さない(2026-11-25 の手順書きを機械化)
+_ovr = json.load(open(os.path.join(ROOT, "data", "seeds", "edition-overrides.json"), encoding="utf-8"))
+_pub = {v: k for k, v in load_pub2stem().items()}.get(stem)
+for _k in (a.stem, _pub, stem):
+    if _k and (_ovr.get(_k) or {}).get("editions"):
+        sys.exit(f"NG: 固定頁(edition-overrides キー={_k})=種4は効かない → 巻の並びへ直接足す(classified.json の zokkan に置いて _preorder-apply-zokkan.py)")
 doc = yaml.safe_load(open(AUTO, encoding="utf-8")) or {"volumes": []}
 if str(a.isbn) in {str(v.get("isbn13")) for v in doc["volumes"]}:
     sys.exit(f"skip: 同ISBN既登録 {a.isbn}")
@@ -89,16 +109,6 @@ if a.vol in page_numbers(stem, a.edition_type):
     sys.exit(f"skip: 同巻番号{a.vol}が頁の{a.edition_type}版に既在 stem={stem}(版違い/二重登録を疑う)")
 keys = keys_for_stem(stem)
 if not keys:
-    # ★予約頁出身(preorder-pages)は種2に series が無い=種4不可 → seed へ直接追記(2026-12-09 ELECEED 2-4 型)
-    from _preorder_page_append import is_preorder_produced, append_to_preorder_page
-    if is_preorder_produced(stem) and a.edition_type == "standard":
-        r = {"isbn": str(a.isbn), "title": a.title, "cover": a.cover,
-             "ym": (a.date or "")[:7] or None, "day": int(a.date[8:10]) if a.date and len(a.date) >= 10 else None}
-        why = append_to_preorder_page(stem, r, a.vol)
-        if why:
-            sys.exit(f"NG: 予約頁への直接追記不可 stem={stem}: {why}")
-        print(f"予約頁seed直接追記 OK: stem={stem} vol={a.vol} isbn={a.isbn}")
-        sys.exit(0)
     sys.exit(f"NG: series_key逆引き不可 stem={stem}")
 
 ent = {"series_keys": keys, "number": a.vol, "isbn13": str(a.isbn),

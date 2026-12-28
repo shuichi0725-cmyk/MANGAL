@@ -88,6 +88,15 @@ ISBN_EXCLUDE_FILES = ["volume-exclude.yml", "volume-exclude-isbn.yml", "art-book
                       "volumes-supplement-retire-changelog.jsonl"]
 
 
+def ledger_draft_dirs():
+    """下書きの台帳として読む保管場所(= drafts / drafts-dropped / drafts-retired-*)。★作り直しの前の控え(drafts-bak*)は読まない。
+    2026-12-28 実害: 7/6 の控え drafts-bak-reslug(1,116本)に残った古い下書きの題・ISBNが「もう下書きがある」と扱われ、
+    ページの無い途中巻や下巻(悪役をやめたら義弟に溺愛されました3・4 / ハナタバ 下 / ハンドレッドノート コフィンロビン2 等 約70冊)が
+    分類の前に黙って捨てられ、保留簿にも出ていなかった。"""
+    return [d for d in sorted(glob.glob(os.path.join(PRE, "drafts*")))
+            if os.path.isdir(d) and not os.path.basename(d).startswith("drafts-bak")]
+
+
 def resolved_isbns():
     """「もうどこかに載っている/裁定済み」ISBN集合(再投入しない)。ISBN索引は先に作り直す(10秒)。"""
     import sqlite3, subprocess
@@ -104,7 +113,7 @@ def resolved_isbns():
     #   apply-zokkan が予約頁なら seed へ差し込む/本流の頁なら種4在で黙って飛ばす。
     files = [os.path.join(seeds, f) for f in ISBN_EXCLUDE_FILES]
     files += glob.glob(os.path.join(seeds, "preorder-pages", "*.yml"))
-    files += glob.glob(os.path.join(PRE, "drafts*", "*.yml"))
+    files += [p for d in ledger_draft_dirs() for p in glob.glob(os.path.join(d, "*.yml"))]
     for p in files:
         if os.path.exists(p):
             out |= set(ISBN_RE.findall(open(p, encoding="utf-8", errors="ignore").read()))
@@ -197,7 +206,7 @@ def main():
 
     # 2. 過去draft題を除外(★本番頁が在る題は除外しない=続巻として分類器へ通す)
     past = set()
-    for d in glob.glob(os.path.join(PRE, "drafts*")):
+    for d in ledger_draft_dirs():
         for p in glob.glob(os.path.join(d, "*.yml")):
             try:
                 import yaml
@@ -218,15 +227,22 @@ def main():
     #   preorder-pages seedを消しても再提案しない。1行={"title":..., "reason":...}(title=base正規化前でよい)
     #   ★deny は本番頁が在っても常に効かせる(再編集本が本編と同じ書き出しのことがある)。
     deny_p = os.path.join(ROOT, "data", "seeds", "preorder-deny.jsonl")
-    n_deny = 0
+    n_deny, deny_titles = 0, set()
     if os.path.exists(deny_p):
         for l in open(deny_p, encoding="utf-8"):
             try:
-                past.add(base_of(json.loads(l).get("title", ""))); n_deny += 1
+                _b = base_of(json.loads(l).get("title", ""))
+                past.add(_b); deny_titles.add(_b); n_deny += 1
             except Exception:
                 pass
     before = len(fresh)
     inc = [r for r in fresh if base_of(r.get("title", "")) not in past]
+    # ★題で外した物を黙って捨てない(2026-12-28): 恒久除外簿(deny)以外の理由で外れた物と、今日初めて見た本は題を出す。
+    for r in fresh:
+        b = base_of(r.get("title", ""))
+        if b in past and (b not in deny_titles or not r.get("_requeue")):
+            print(f"  ★題で外した: {r.get('isbn')} {str(r.get('title'))[:50]} "
+                  f"({'除外簿' if b in deny_titles else '過去の下書きの題'}{'' if r.get('_requeue') else '・今日初めて'})")
     print(f"  過去draft題({len(past)}、うち恒久deny {n_deny}・本番頁が在るので除外しない {n_live}) 除外: "
           f"{before} → {len(inc)} (再カウント防止 -{before - len(inc)})")
 

@@ -206,11 +206,15 @@ def orig_auths(c):
 page_by_title = {}
 page_by_stripped = {}   # ★設計台帳準拠の②次索引(特装版/サブ剥がし)
 page_by_loose = {}      # ★④次索引(緩和正規化。巻連続ゲート必須) 2026-09-04
+page_by_titlesub = {}   # ★⑧次索引(頁題+副題の連結。巻連続ゲート必須) 2026-12-28
+_subi = f.index("subtitle") if "subtitle" in f else None
 known_authors = set()
 for r in idx["d"]:
     page_by_title.setdefault(norm(r[ti]), []).append(r)
     page_by_stripped.setdefault(norm_strip(r[ti]), []).append(r)
     page_by_loose.setdefault(norm_loose(r[ti]), []).append(r)
+    if _subi is not None and r[_subi]:
+        page_by_titlesub.setdefault(norm_loose(f"{r[ti]}{r[_subi]}"), []).append(r)
     for a in (r[ai] or []):
         known_authors.add(norm_author(au_name(a)))
 
@@ -361,6 +365,25 @@ for r in rows:
             c, mx, _core = next(iter(_h7.values()))
             r["_slug"] = c[si]
             r["reason"] = f"⑦題の芯一致(芯={_core}, 頁max{mx}→巻{vol})"
+            out["zokkan"].append(r); continue
+    # ★⑧次マッチ(2026-12-28 ハンドレッドノートーコフィンロビンー（2）型): 頁が題と副題に分かれている(題=ハンドレッドノート /
+    #   副題=コフィンロビン)と、楽天の一続きの題は①〜⑦のどれとも一致せず途中巻に落ちる。題+副題をつないだ緩和キーで照合する。
+    #   ★著者overlap + ★巻連続(頁max+1..+3) + ★候補ちょうど1件 を必須(④と同じゲート)。
+    if r_auth and vol is not None and vol >= 2 and mvi is not None:
+        _h8 = {}
+        for c in page_by_titlesub.get(norm_loose(_split_title(r["title"])["base"]), []):
+            if not (r_auth & page_auths(c)):
+                continue
+            try:
+                mx = max(int(c[mvi] or 0), int(c[tvi] or 0) if tvi is not None else 0)
+            except Exception:
+                mx = 0
+            if mx >= 1 and mx + 1 <= vol <= mx + 3:
+                _h8[c[si]] = (c, mx)
+        if len(_h8) == 1:
+            c, mx = next(iter(_h8.values()))
+            r["_slug"] = c[si]
+            r["reason"] = f"⑧題+副題一致(頁max{mx}→巻{vol})"
             out["zokkan"].append(r); continue
     if vol is not None and vol >= 2:
         # ★版違いの途中巻(2026-10-08 佐武と市捕物控〈完全版〉（3）/ エロイカより愛をこめて Perfect Edition 2..8 型):

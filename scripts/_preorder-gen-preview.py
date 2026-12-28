@@ -272,9 +272,30 @@ def _volumes_for(r, isbn, rd):
     return out
 
 
+# ★除外簿(preorder-deny.jsonl)の本は作らない(2026-12-29): 除外は増加分の段で効くが、その日の分類の後に除外簿へ
+#   入れた本(金田一 パーフェクトブック)と、保留の出し直し(--requeue)で戻る本(アメコミ翻訳)は素通りしていた。
+_DENY = set()
+_dp = os.path.join(ROOT, "data", "seeds", "preorder-deny.jsonl")
+if os.path.exists(_dp):
+    _DENY = set(re.findall(r"97[89]\d{10}", open(_dp, encoding="utf-8").read()))
+# ★同じ本の下書きを2つ作らない(2026-12-29): slug を直した後にもう一度回すと、古い slug でもう1頁できていた。
+_DRAFTED = set()
+for _p in _g.glob(os.path.join(ROOT, ".preview-data", "manga", "*.yml")):
+    _x = open(_p, encoding="utf-8").read()
+    if "_preorder_draft" in _x:
+        _DRAFTED |= set(re.findall(r"97[89]\d{10}", _x))
+# ★漫画を描いた人でなく配信会社の名前が著者欄に入る型(約束をしたのは私じゃない=RIDI)= 著者不明として保留(2026-12-29)
+_COMPANY_AUTHOR = {"ridi", "リディ"}
+
 _joge_done = set()
 for klass, r in targets:
     raw_title = r.get("title")
+    if str(r.get("isbn")) in _DENY:
+        print(f"  除外簿: {r.get('isbn')} {raw_title}"); continue
+    if str(r.get("isbn")) in _DRAFTED:
+        print(f"  下書き済み: {r.get('isbn')} {raw_title}"); continue
+    if re.match(r"\s*[【\[(（]\s*POD\s*[】\])）]", unicodedata.normalize("NFKC", str(raw_title or "")), re.I):
+        holds.append((klass, r.get("isbn"), raw_title, "POD(注文印刷の自費出版)=掲載対象外 → preorder-deny.jsonl へ")); continue
     # ★上下セットは代表行(上/前編)だけ生成する。他の兄弟は同じ頁の巻として入るのでskip(2026-09-04)
     _js = joge_volumes(r)
     if _js:
@@ -326,6 +347,8 @@ for klass, r in targets:
     # ★著者=出版社名(2026-09-02 みにくい小鳥の婚約=楽天 author「小学館」型): 楽天が著者未登録時に出版社名を入れてくる。
     #   著者不明=捏造せず hold(発売後の楽天再訪/NDLで埋まってから通す)。
     _pubn = _ud.normalize("NFKC", str(r.get("publisher") or "")).replace(" ", "")
+    if all(_ud.normalize("NFKC", a).replace(" ", "").lower() in _COMPANY_AUTHOR for a in auths):
+        holds.append((klass, isbn, title, f"著者=配信会社名({'/'.join(auths)})=描いた人が分からない→保留")); continue
     if all(_pubkey(a) or _ud.normalize("NFKC", a).replace(" ", "") == _pubn for a in auths):
         holds.append((klass, isbn, title, f"著者=出版社名({'/'.join(auths)})=著者不明(楽天placeholder)→保留")); continue
     # ★slugはclean済みkanaから作る(生titleKanaは末尾に巻数読み「イチ」等が残りslug汚染=channel-vampire-ichi型 2026-08-31)

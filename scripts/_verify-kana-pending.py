@@ -28,7 +28,48 @@ def norm_kana(s):
     """比較用正規化: NFKC・ひら→カタ・スペース/中点/長音記号ゆらぎを吸収"""
     s = unicodedata.normalize("NFKC", str(s or ""))
     s = "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ん" else c for c in s)
-    return re.sub(r"[\s　・=・、。!！?？\-ーf~〜]", "", s)
+    # ★助詞と濁音の書き方の違い(ハ/ワ・ヲ/オ・ヅ/ズ)は不一致に数えない(2026-12-29: 国会は発音どおり「ワ・オ」で書く)
+    return re.sub(r"[\s　・=・、。!！?？\-ーf~〜]", "", s).translate(str.maketrans("ハヘヲヅヂ", "ワエオズジ"))
+
+
+_VOL_WORD = "イチ|ニ|サン|ヨン|シ|ゴ|ロク|ナナ|シチ|ハチ|キュウ|ジュウ"
+_VOL_END = re.compile(r"(?:ダイ)?(?:[0-9]{1,3}|(?:ゼロ){0,2}(?:" + _VOL_WORD + r"){1,2})(?:カン|シュウ)?|\([0-9]{1,3}\)|[0-9]{0,3}(?:ジョウ|チュウ|ゲ)(?:カン)?|アット(?:マーク)?コミック(?:ダイ)?(?:[0-9]{1,3}|" + _VOL_WORD + r")?(?:カン)?")
+
+
+def kana_match(mine, ndl):
+    """題のよみが同じか。国会のよみは「題 : 副題」・巻番号・上下巻・レーベル(@COMIC)の読みまで続くので、題の所だけで比べる。
+    2026-12-29: 副題つき・@COMIC・(001) の形がすべて「不一致」になり、本当の食い違い(約80件)が600件の中に埋もれていた。"""
+    a = norm_kana(mine)
+    if not a:
+        return False
+    for part in (ndl, re.split(r"\s*[:：]\s*", str(ndl or ""))[0]):
+        b = norm_kana(part)
+        if a == b:
+            return True
+        for x, y in ((a, b), (b, a)):
+            if x and y.startswith(x) and _VOL_END.fullmatch(y[len(x):]):
+                return True
+    return False
+
+
+def local_ndl_kana(isbns):
+    """手元の国会図書館データ(全件)から題のよみを1回で引く(約3秒)。★2026-12-29: 国会の応答が遅い日でも進むように、先にこちらを見る。"""
+    import gzip
+    f = os.path.join(ROOT, ".cache", "ndl-dump", "all.jsonl.gz")
+    out, pat = {}, re.compile(r"97[89]\d{10}")
+    if not os.path.exists(f):
+        return out
+    for l in gzip.open(f, "rt", encoding="utf-8"):
+        k = l.find('"isbn"')
+        if k < 0:
+            continue
+        hit = set(pat.findall(l[k:k + 400])) & isbns
+        if hit:
+            kana = next((t.get("kana") for t in json.loads(l).get("title") or [] if t.get("kana")), None)
+            for i in hit:
+                if kana:
+                    out.setdefault(i, kana)
+    return out
 
 def ndl_title_kana(isbn):
     """NDL SRUでISBN照会→タイトルヨミ(dc:title内のdcndl:transcription)。無ければNone。"""
@@ -60,16 +101,25 @@ if not os.path.exists(PEND):
     print("キュー無し"); sys.exit(0)
 lines = [json.loads(l) for l in open(PEND, encoding="utf-8") if l.strip()]
 pending_idx = [i for i, r in enumerate(lines) if r.get("status") == "pending"]
-targets = pending_idx[:LIMIT]
-print(f"キュー総数 {len(lines)} / pending {len(pending_idx)} / 今回照合 {len(targets)}")
+LOCAL = local_ndl_kana({lines[i].get("isbn") for i in pending_idx})
+_loc = [i for i in pending_idx if lines[i].get("isbn") in LOCAL]
+_live = [] if "--local-only" in sys.argv else [i for i in pending_idx if lines[i].get("isbn") not in LOCAL][:LIMIT]
+targets = _loc + _live   # ★手元で決まる分を先に(件数の上限は国会へ聞く分だけに掛ける)
+print(f"キュー総数 {len(lines)} / pending {len(pending_idx)} / 今回照合 {len(targets)}(手元の国会データ {len(_loc)} / 国会へ照会 {len(_live)})")
 
+if "--recheck-mismatch" in sys.argv:   # 前に不一致とした行を今の比べ方で見直す(国会へは聞かない)
+    n = 0
+    for r in lines:
+        if r.get("status") == "mismatch" and kana_match(r.get("title_kana"), r.get("ndl_kana")):
+            r["status"] = "confirmed"; r["rechecked_at"] = TODAY; n += 1
+    print(f"不一致の見直し: 確定へ {n} / 残り {sum(r.get('status') == 'mismatch' for r in lines)}")
 confirmed = mismatched = still = failed = 0
 aborted = False
 mm_rows = []
 for i in targets:
     r = lines[i]
     try:
-        ndl = ndl_title_kana(r["isbn"])
+        ndl = LOCAL.get(r["isbn"]) or ndl_title_kana(r["isbn"])
     except SystemExit:
         aborted = True   # ★429中断でもこのバッチの確定/不一致は捨てない(下で書き戻してから exit 2)
         break
@@ -82,16 +132,8 @@ for i in targets:
     if not ndl:
         still += 1
         continue  # NDL未収載=pendingのまま(漏れない)
-    na, nb = norm_kana(r.get("title_kana")), norm_kana(ndl)
     # ★NDLヨミは巻番号/上下巻を含む(ズレタ...ボクラ1 / セイデンジョウカン)→末尾の余分(数字/カン/ノ数字)を許容
-    def _match(a, b):
-        if a == b:
-            return True
-        for x, y in ((a, b), (b, a)):
-            if y.startswith(x) and re.fullmatch(r"[0-9]{1,3}|カン|[0-9]{1,3}カン|ジョウ|ゲ|チュウ", y[len(x):]):
-                return True
-        return False
-    if _match(na, nb):
+    if kana_match(r.get("title_kana"), ndl):
         r["status"] = "confirmed"
         r["ndl_kana"] = ndl
         r["verified_at"] = TODAY
