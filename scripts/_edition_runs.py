@@ -156,7 +156,7 @@ EXC = re.compile("総集編|よりぬき|傑作選|ベスト・?セレクショ�
 ODM = re.compile(r"オン・?デマンド|on・?demand|B\.O\.D", re.I)
 # コンビニ版の名前は、記録の「2つ目のレーベル」や国会図書館の叢書名にだけ書いてあることが多い(「キングシリーズ / 漫画スーパーワイド」など)= 全部の欄を区切って見る。
 #   小池書院の漫画デラックス・朝日新聞出版の AS スペシャルは Wikipedia「コンビニコミック」「小池書院」で確認。パーフェクト・メモワールは雑誌の大きさで本屋の記録が無い
-KON2 = re.compile("^(漫画スーパーワイド|小池書院漫画デラックス|ASスペシャル|パーフェクト・メモワール)$", re.I)
+KON2 = re.compile("^((劇画)?(キングシリーズ|king ?series)[ /]*)?(漫画スーパーワイド|小池書院漫画デラックス|ASスペシャル|パーフェクト・メモワール)$", re.I)
 YEN = re.compile("大創産業|ダイソー")                       # 100円ショップの版 = コンビニ版と同じ扱い
 # 番号の付いた本の中に混ざる画集など(漫画の巻ではない)。題にこの言葉が在る本は巻として数えない(「イラスト集付き特装版」はおまけの話なので漫画の巻)
 ILL = re.compile("イラスト集|イラストレーションズ?集?|(?<![漫劇])画集|原画集|ファンブック|設定資料|ポスト ?カード|カレンダー|illustrations?", re.I)
@@ -285,6 +285,7 @@ def books(L, F, env, non=None):
                 continue
             seen.add(i)
             w, rk, nd = F.MD.get(mb) or ("",) * 11, F.RK.get(i), F.ND.get(i)
+            yr = (ym(dt) - 1) // 12 if ym(dt) else None      # 出た年(コンビニ版は1999年から = それより前の本は同じレーベル名でも違う)
             br = cut(w[1].split(" / ")[0]) or imp or ""
             pnm = w[0].split(" / ")[0] or (rk[7] if rk else "")
             labs = [imp or "", br, cut(rk[3]) if rk else "", cut(nd[4][0]) if nd and nd[4] else ""]
@@ -301,7 +302,7 @@ def books(L, F, env, non=None):
                             pn=pnm, lab=F.alias.get((i[4:8], lk), lk) if i else lk,
                             ln=br or labs[2] or labs[3], au=F.people(i, mb), tt=F.titles(i, mb),
                             yo={x for x in (bare(rk[1]) if rk else "", bare(re.split(r"\s:\s", nd[1])[0]) if nd else "") if len(x) >= 2}, sp=bool(SPX.search(ti)),
-                            ill=bool(ILL.search(t2) and not re.search("付|つき|同梱|特装|限定|特別版|セット", ti)), kon=bool(YEN.search(w[0] + " " + pnm)) or any(env["konbini"](y) or KON2.match(y.strip()) for x in labs + [w[1]] + list(nd[4] if nd else ()) + [rk[3] if rk else ""] if x for y in [x] + SEP.split(x) if y),
+                            ill=bool(ILL.search(t2) and not re.search("付|つき|同梱|特装|限定|特別版|セット", ti)), kon=bool(YEN.search(w[0] + " " + pnm)) or any(env["konbini"](y, yr) or KON2.match(y.strip()) for x in labs + [w[1]] + list(nd[4] if nd else ()) + [rk[3] if rk else ""] if x for y in [x] + SEP.split(x) if y),
                             pf=env["m"]._jp_pub_prefix(i) if i else "", mook=bool(MOOKL.search(" ".join(labs) + " " + w[8]) or MOOKT.search(ti)), anime=bool(ANIME.search(" ".join(labs) + " " + ti)), fix=env["fix"].get(i, ""),
                             own=bool(re.match(r"\[", w[0]) or "同人誌" in ti or pubn(w[0]) and BF.person(re.split(r" / |／", w[0])[0]) in F.people(i, mb)),
                             exc=bool(EXC.search(t2) or "総集編" in ti), odm=bool(ODM.search(" ".join(labs) + " " + ti) or w[0].startswith("ゴマブックス") or (ym(dt) or 0) >= 2000 * 12 and not rk and re.match(r"2[5-9]|30", w[7])), sub=None))

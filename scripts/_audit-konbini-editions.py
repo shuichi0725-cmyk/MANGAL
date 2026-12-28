@@ -46,17 +46,18 @@ HIGH = re.compile(
     r'^(KPC|KPC ?mini|講談社プラチナコミックス|プラチナS・girlセレクション|'
     r'Shueisha ?home ?remix|集英社ホームリミックス|Birz ?comics ?remix|'
     r'(食)?Akita ?top ?comics( ?wide)?|秋田トップコミックス( ?WIDE)?|'
-    r'ジャンプ[ 　]?(・)?コミック(ス)?[ 　]?(・)?セレクション|ジャンプC・セレクション.*|'
-    r'ヤングジャンプ・コミックスセレクション|My ?First ?BIG.*|マイファーストビッグ.*|'
+    # ★ジャンプコミックスセレクション / ヤングジャンプ・コミックスセレクション(ホーム社)は 2026-12-28 に外した = コンビニ版ではない(下の SETTLED)
+    r'My ?First ?BIG.*|マイファーストビッグ.*|'
     r'Comic魂.*|コミック魂.*|はちどり版|'
     r'(SPコミックス[ 　.]*)?SP ?(ポケットワイド|pocket ?wide)|SPコミックス[ 　.]*ポケットワイド|'
+    r'(SP ?(コミックス|comics)[ 　.]*)?(SP ?)?(wide|ワイド) ?(pocket|ポケット)|'
     r'My ?first ?wide|マイファーストワイド|(King ?series ?)?漫画スーパーワイド|'
     # ★2026-12-21 追補(Wikipedia「コンビニコミック」「少年画報社」の出版社別レーベル一覧=手元ダンプ 2026-12-01 で裏取り)。
     #   ユーザ裁定 2026-12-21「コンビニ限定は絶対ドロップ」= C(単独版)も落とす対象になった。
     #   落とし方: 単独頁=non-manga-drop.yml(reason konbini_reprint) / 混在=volume-exclude.yml(★必ず巻ごとに楽天叢書名で確認=
     #   種2の版ラベルが誤っている型あり: 女帝の「Gコミックス」版の中身9-24巻はニチブン/芳文社の普通版だった)
     r'.*coins ?アクション ?オリジナル.*|.*Coinsアクションオリジナル.*|アクションコミックス ?Coins|'
-    r'(芳文社|まんがタイム)?(マイパル|MY ?PAL) ?(コミックス|COMICS)|(My ?first|マイファースト) ?(casual|カジュアル)|ブルーコミックス|'
+    r'(芳文社|Hou?bunsha|まんが(タイム|time)|Manga ?time)? ?(マイパル|MY ?PAL) ?(コミックス|COMICS?)( ?LJシリーズ)?(\. .*)?|(My ?first|マイファースト) ?(casual|カジュアル)|ブルーコミックス|'
     r'集英社マンガ総集編シリーズ|にゃん ?COMI|(パチスロ)?Gコミックス|Y[KC] ?(ベスト|best)( ?(コミックス|wide))?|'
     r'コアコミックス|アリババ ?コミックス( ?SPECIAL)?|セブンアリババ文庫|クライ ?max ?シリーズ|マイウェイコミックス|'
     r'ムーコミックス|Kadokawa絶品コミック|MFRシリーズ|Tokuma favorite comics|Judy comics wide|'
@@ -73,12 +74,24 @@ def norm(x):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", x or "")).strip()
 
 
-def is_konbini(x):
-    """レーベル名(元の記録・楽天・国会図書館のどれか1つ)がコンビニ版の物か。 全角は半角にそろえてから見る"""
+def is_konbini(x, year=None):
+    """レーベル名(元の記録・楽天・国会図書館のどれか1つ)がコンビニ版の物か。 全角は半角にそろえてから見る。
+    year = その本が出た年。コンビニ版は 1999年7月に始まった(Wikipedia「コンビニコミック」)ので、それより前の本は同じ名前のレーベルでも違う
+    (例 Judy comics wide の 1997年『マリエにお手!』・コアコミックスの 1995年『ころがり釘次』)"""
+    if year and int(year) < 1999:
+        return False
     return bool(HIGH.match(norm(x)))
 # ★裁定済み = 候補には当たるが**コンビニ廉価本ではない**と証拠つきで確認したもの(2026-08-30)。
 #   再掲すると毎回同じ調査をやり直すことになるので、根拠を添えてここに固定する。
 SETTLED = {
+    # --- 2026-12-28 訂正: 2026-08-30 に「価格300〜850円・名前が似ている」だけでコンビニ版と決めていた(957冊のうち892冊が1999年より前 = コンビニ版が始まる前) ---
+    "ジャンプコミックスセレクション": "ワイド版の出し直し。Wikipedia「ジャンプ・コミックス」のホーム社の節=〈JC〉作品のワイド版での再編(コンビニ版は別の行に「集英社ホームリミックス」と書いてある)。",
+    "ジャンプ・コミックスセレクション": "同上",
+    "ジャンプ コミックス セレクション": "同上",
+    "ジャンプ・コミックス・セレクション": "同上",
+    "Jump comics selection": "同上(英字表記)",
+    "ヤングジャンプ・コミックスセレクション": "同上(〈JCS〉のヤングジャンプ版)",
+    "ヤングジャンプコミックスセレクション": "同上",
     # --- 2026-12-21 Wikipedia/ネットで裁定(コンビニではない) ---
     "ホラーコミックススペシャル": "秋田書店 1991創刊『サスペリア』系のB6判の通常レーベル(Wikipedia「秋田書店」)",
     "HORROR COMICS SPECIAL": "同上(英字表記)",
@@ -134,7 +147,7 @@ def main():
 
     cands = {k: v for k, v in eds.items()
              if CAND.search((v[0][I["ed_imprint"]] or "") + " " + (v[0][I["ed_label"]] or ""))
-             or is_konbini(v[0][I["ed_imprint"]])}
+             or is_konbini(v[0][I["ed_imprint"]], v[0][I["release_date"]][:4])}
     want = {c[I["isbn13"]] for v in cands.values() for c in v if c[I["isbn13"]]}
     info = {}
     with io.open(RAK, encoding="utf-8", errors="replace") as f:
@@ -158,7 +171,7 @@ def main():
         med = pr[len(pr) // 2] if pr else 0
         sz = collections.Counter(info[i][1] for i in isbns if i in info and info[i][1])
         ser = collections.Counter(info[i][2] for i in isbns if i in info and info[i][2])
-        hi = is_konbini(imp)
+        hi = is_konbini(imp, vs[0][I["release_date"]][:4])
         if not others:
             b = "C_単独版(消すと作品が消える)"      # ★安全側の事実を最優先で表示する
         elif imp in SETTLED:
