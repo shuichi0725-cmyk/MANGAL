@@ -3443,6 +3443,10 @@ def _final_years_status_publisher(o: dict, slug: str, recalc_years: bool):
               for v in vs if v.get("release_date") and str(v["release_date"])[:4].isdigit()]
         if ys and eov.get("year_started") is None:
             o["year_started"] = min(ys)
+    _ry = _EDITION_RUNS_YEAR.get(slug)
+    if _ry and eov.get("year_started") is None and _ry < (o.get("year_started") or 9999):
+        o["year_started"] = _ry
+    if recalc_years:
         # ★終了年が空でも、連載中でなければ計算する(2026-12-06 81番地の犬: 完結なのに終了年が空のまま残った)。
         #   ongoing はこの後の 3. で null に戻るので、ここで埋めても害はない。
         if (o.get("year_ended") is not None or o.get("status") != "ongoing") and not sc and eov.get("year_ended") is None:
@@ -3672,7 +3676,69 @@ def _sep_edition_label(src_title: str, imprint: str | None, etype: str, volumes:
     return name
 
 
-def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | int) -> list[dict]:
+# ★版の割り当て表(2026-12-28・scripts/_edition_runs.py が作る)。同じ種類の版を1つのタブに畳む時、番号の取り合いに負けた本が
+#   記録も残さず消え、元の版が丸ごと出ない頁・2つの版が混ざる頁ができていた(根本の原因)。表が在れば、そこに書かれた本を
+#   「別のタブ(tab)」「出さない(hide・理由つき)」「別の行に分かれた記録から足す(add)」に分けてから畳む。
+#   表が無い時は従来と同じ。環境変数 MANGAL_EDITION_RUNS で別の表を試せる(試しに作る時だけ使う)。
+_EDITION_RUNS = None
+_EDITION_RUNS_YEAR = {}                       # 頁 → 始まりの年(出さない古い本 = 特装版だけの初版などが、漫画の始まりの時)
+_EDITION_RUNS_PUB = {}                        # (頁, 種別, 組) → 会社の名前(ISBN の無い版は、ISBN から会社を引けない)
+_EDITION_RUNS_STAT = {"tab": 0, "hide": 0, "add": 0}
+
+
+def _edition_runs(stem) -> dict:
+    """頁(源頁のファイル名)→ {元の記録の番号: (扱い, 種別, 組, タブ名か理由)}"""
+    global _EDITION_RUNS
+    if _EDITION_RUNS is None:
+        _EDITION_RUNS = {}
+        _p = Path(os.environ.get("MANGAL_EDITION_RUNS") or (ROOT / "data" / "seeds" / "edition-runs.tsv"))
+        if _p.exists():
+            with open(_p, encoding="utf-8") as _f:
+                next(_f, None)
+                for _ln in _f:
+                    _c = _ln.rstrip("\n").split("\t")
+                    if len(_c) >= 6 and _c[3] == "year":
+                        _EDITION_RUNS_YEAR[_c[1]] = int(_c[5])
+                    elif len(_c) >= 6 and _c[3] == "pub":
+                        _EDITION_RUNS_PUB[(_c[1], _c[2], _c[4])] = _c[5]
+                    elif len(_c) >= 6:
+                        _EDITION_RUNS.setdefault(_c[1], {})[_c[0]] = (_c[3], _c[2], _c[4], _c[5])
+    return _EDITION_RUNS.get(stem) or {}
+
+
+def _edition_run_parts(cur, eds, table) -> list[tuple]:
+    """[(版の行, その版の本, 組, タブ名)]。表が空なら版の行ごとにそのまま返す。"""
+    q = "SELECT * FROM volumes WHERE edition_id=? ORDER BY number, (release_date IS NULL), release_date"
+    out = []
+    want = {k for k, t in table.items() if t[0] in ("tab", "add")}
+    rows = [(ed, None) for ed in eds]
+    if want:                                  # 別の行に分かれた記録の本(この頁の記録の行には無い)を足す
+        ph = ",".join("?" * len(want))
+        have = {ed["id"] for ed in eds}
+        for (eid,) in cur.connection.execute(f"SELECT DISTINCT edition_id FROM volumes WHERE madb_book_id IN ({ph})", sorted(want)).fetchall():
+            if eid not in have:
+                rows.append((cur.execute("SELECT * FROM editions WHERE id=?", (eid,)).fetchone(), want))
+    for ed, only in rows:
+        vols = cur.execute(q, (ed["id"],)).fetchall()
+        if only is not None:
+            vols = [v for v in vols if v["madb_book_id"] in only]
+        if not table:
+            out.append((ed, vols, "", ""))
+            continue
+        parts: dict = {}
+        for v in vols:
+            t = table.get(v["madb_book_id"] or f"v{v['id']}")
+            if t:
+                _EDITION_RUNS_STAT[t[0]] += 1
+            if t and t[0] == "hide":
+                continue
+            g = (t[2], t[3]) if t and t[0] == "tab" else ("", "")
+            parts.setdefault(g, []).append(v)
+        out += [(ed, vs, g, nm) for (g, nm), vs in parts.items()]
+    return out
+
+
+def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | int, stem: str = "") -> list[dict]:
     """editions + volumes を まとめて取得し、 同 type editions を 1 つに merge。
 
     merge logic (= 同 series 内の 同 type editions = 限定版/DVD付き 等 packaging variant が
@@ -3786,15 +3852,10 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
     sep_mode = "imprint" if "imprint" in _sep_modes else "sid"
     # type → [edition+volumes] list
     by_type: dict[str, list[dict]] = defaultdict(list)
-    for ed in eds:
-        if not edition_passes_filter(dict(ed)):
-            continue
-        # ORDER BY で release_date NULL を 後回し (= date あり record を dedup で 優先採用)
-        vols = cur.execute(
-            """SELECT * FROM volumes WHERE edition_id=?
-               ORDER BY number, (release_date IS NULL), release_date""",
-            (ed["id"],),
-        ).fetchall()
+    # 本は number 順・release_date NULL を後回しで取る (= date あり record を dedup で 優先採用)。
+    #   版の割り当て表が在る頁は、ここで「別のタブ」「出さない」「足す」に分ける(_edition_run_parts)。
+    _table = _edition_runs(stem) if stem and not sep_editions else {}
+    for ed, vols, _run, _run_label in _edition_run_parts(cur, [e for e in eds if edition_passes_filter(dict(e))], _table):
         # ★画集混在巻を漫画の巻列から除外 (= うる星等に紛れた原画集1巻。 art-book-exclude-isbn.yml)
         _excl_isbn = get_art_book_exclude_isbn()
         if _excl_isbn:
@@ -3887,6 +3948,9 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
         if not _jcw and _norm_imprint(ed["imprint"] or "") in JA_COMPLETE_WORKS_IMPRINTS.values():
             # 同じ全集の「和文 = 欧文」並列表記の記録も同じタブへ(海の王子=3冊が2記録に分かれる)
             _jcw = _norm_imprint(ed["imprint"])
+        if _run and not _jcw:
+            group_key = f"{effective_type}\x00run{_run}"
+            _ed_label = _run_label
         if _jcw:
             # ★英字表記の日本語版全集(藤子・F・不二雄大全集 2026-12-11): 種2は type=standard で持つため、
             #   そのままだと本編の通常版と同typeで合流し、同じ巻番号の本編を押しのける(中年スーパーマン左江内氏の
@@ -3904,6 +3968,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 "year_ended": ed["year_ended"],
                 "volumes": primary_vols,
                 "_src_sid": ed["series_id"],  # ★sep版ラベル生成用(出力前にpop)
+                "_run_pub": _EDITION_RUNS_PUB.get((stem, ed["type"], _run)) if _table else None,
             }
         )
     # ★ 種4 補完 = volumes-supplement.yml from 該当 sid の vol を 該当 edition_type に 追加
@@ -4069,6 +4134,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                 "year_ended": primary_ed["year_ended"],
                 "volumes": merged_vols,
                 "_src_sid": primary_ed.get("_src_sid"),
+                "_run_pub": primary_ed.get("_run_pub"),
             }
         )
     # ★種4の重複外し(上の _s4_dup_ids の後半): 取り合いの後に残った種2の巻と同じ(ISBN,巻番号)の種4だけ外す。
@@ -4086,6 +4152,9 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
     #   ★完全な sequence のみ対象 (= 片側欠落の取りこぼしは触らない)。
     for ed_dict in out:
         _fix_complete_sequence_numbers(ed_dict["volumes"])
+    if _table:                                # ★版の割り当て表の頁の印(build_yml の最後で、デラックスだけの頁の主の版を通常版に戻すのに使う)
+        for e in out:
+            e["_run_split"] = True
     # editions を 第1巻 (= 最古 volume) の release_date 昇順 で sort
     def first_vol_date(ed_dict):
         dates = [v["release_date"] for v in ed_dict["volumes"] if v["release_date"]]
@@ -4264,10 +4333,12 @@ def clean_edition(ed: dict) -> dict:
         "label": ed["label"],
     }
     # publisher = 版の当時社名 (= 種2 ISBN由来、 事実・タブ表示)。 imprint(レーベル)とは別。
-    _pub = edition_pub_name(ed)
+    _pub = edition_pub_name(ed) or ed.get("_run_pub")
     if _pub:
         out["publisher"] = _pub
         ed["publisher"] = _pub          # ★巻差分の基準にする
+    if ed.get("_run_split"):
+        out["_run_split"] = True
     _mark_volume_publishers(ed)
     if ed.get("imprint"):
         out["imprint"] = _norm_imprint(ed["imprint"])
@@ -4754,11 +4825,15 @@ def build_yml(
     #     これらの頁の既存エントリは edition="deluxe" で書かれている。先に降格するとキーが外れて
     #     **補充済みのISBNが13冊消えた**(2026-09-06 reflectの減少ゲートが検出)。
     #   ★版が1本だけの時だけ降格する= 何も隠せない(比較対象が無い)ので安全。imprint(実レーベル名)は残す。
+    #   ★2026-12-28: 版の割り当て表でデラックスの版だけが2つ以上のタブに分かれた頁も同じ(主の版 = 「デラックス版」の名前のままの版を通常版に)。
     _eds1 = o.get("editions") or []
-    if len(_eds1) == 1 and _eds1[0].get("type") == "deluxe":
-        _eds1[0]["type"] = "standard"
-        if not _eds1[0].get("label") or _eds1[0].get("label") == "デラックス版":
-            _eds1[0]["label"] = "通常版"
+    _split1 = [e.pop("_run_split", None) for e in _eds1]
+    if _eds1 and all(e.get("type") == "deluxe" for e in _eds1) and (len(_eds1) == 1 or any(_split1)):
+        _main1 = _eds1[0] if len(_eds1) == 1 else next((e for e in _eds1 if e.get("label") in (None, "", "デラックス版")), None)
+        if _main1 is not None:
+            _main1["type"] = "standard"
+            if not _main1.get("label") or _main1.get("label") == "デラックス版":
+                _main1["label"] = "通常版"
     return o
 
 
@@ -5177,7 +5252,7 @@ def main():
         if not merged_series.get("title_kana") and src.get("title_kana"):
             merged_series["title_kana"] = src["title_kana"]
         related_ids = find_related_series_ids(con, merged_series)
-        editions = get_editions_with_volumes(con, related_ids)
+        editions = get_editions_with_volumes(con, related_ids, ypath.stem)
         if not editions:
             # ★edition-override が editions を持つ頁は skip しない(2026-07-10 忍空2nd stage:
             #   種2実体がリミックス(ムック=filter落ち)のみでも override の確定版で頁を建てる。
@@ -5456,6 +5531,11 @@ def main():
                 # standard 以外の版(愛蔵版/完全版等)は seed が any_edition_type: true で明示した時だけ
                 # (2026-11-25 テニスの王子様完全版Season3 8巻=版の型が aizoban で効かなかった)
                 if _ce.get("type") != "standard" and not _c.get("any_edition_type"):
+                    continue
+                # ★版の割り当て表で別のタブに分けた版(ワイド版・新装版など)の本は、入れ替え先の本が別のタブにもう在るなら入れ替えない
+                #   (2026-12-28 犬夜叉: 種がワイド版30冊を「特装版」とみなして通常版の番号に替え、2つのタブが同じ本になった)。
+                if _edition_runs(ypath.stem) and any(str(x.get("isbn13") or "") == str(_c["normal_isbn"])
+                                                     for _oe in new_yml["editions"] if _oe is not _ce for x in (_oe.get("volumes") or [])):
                     continue
                 _v["isbn13"] = _c["normal_isbn"]
                 _v["cover_url"] = _norm_cover_ex(_c_cov)

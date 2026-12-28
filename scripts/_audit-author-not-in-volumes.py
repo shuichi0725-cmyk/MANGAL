@@ -30,10 +30,11 @@ import json
 import re
 import sys
 
-import yaml
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import _pages_fast as PF  # noqa: E402
 SRC = os.path.join(ROOT, "data", "manga.v2")
 RAKUTEN = [os.path.join(ROOT, ".cache", "rakuten-isbn-delta.jsonl"),
            os.path.join(ROOT, ".cache", "rakuten-isbn.jsonl")]
@@ -85,16 +86,12 @@ def main() -> int:
         want = set(a.only.split(","))
         files = [p for p in files if os.path.basename(p)[:-4] in want]
     print(f"走査 {len(files)} 頁", flush=True)
+    docs = dict(PF.pages(only=set(a.only.split(",")) if a.only else None))
 
     pages, need = [], set()
     for n, p in enumerate(files, 1):
-        if n % 20000 == 0:
-            print(f"  読込 {n}", flush=True)
-        try:
-            d = yaml.safe_load(io.open(p, encoding="utf-8"))
-        except Exception:
-            continue
-        if not isinstance(d, dict):
+        d = docs.get(os.path.basename(p))      # 頁の中身は共通の速い読み方で(2026-12-28。旧=1枚ずつ読んで約7分)
+        if d is None:
             continue
         au = [x.get("name") for x in (d.get("authors") or []) if x.get("name")]
         oau = [x.get("name") for x in (d.get("original_authors") or []) if x.get("name")]

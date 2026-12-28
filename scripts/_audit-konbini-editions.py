@@ -30,7 +30,7 @@
 
   python scripts/_audit-konbini-editions.py
 """
-import collections, io, json, os, re, sys
+import collections, io, json, os, re, sys, unicodedata
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,11 +56,26 @@ HIGH = re.compile(
     #   落とし方: 単独頁=non-manga-drop.yml(reason konbini_reprint) / 混在=volume-exclude.yml(★必ず巻ごとに楽天叢書名で確認=
     #   種2の版ラベルが誤っている型あり: 女帝の「Gコミックス」版の中身9-24巻はニチブン/芳文社の普通版だった)
     r'.*coins ?アクション ?オリジナル.*|.*Coinsアクションオリジナル.*|アクションコミックス ?Coins|'
-    r'(芳文社|まんがタイム)?(マイパル|MY ?PAL) ?(コミックス|COMICS)|My ?first ?casual|ブルーコミックス|'
+    r'(芳文社|まんがタイム)?(マイパル|MY ?PAL) ?(コミックス|COMICS)|(My ?first|マイファースト) ?(casual|カジュアル)|ブルーコミックス|'
     r'集英社マンガ総集編シリーズ|にゃん ?COMI|(パチスロ)?Gコミックス|Y[KC] ?(ベスト|best)( ?(コミックス|wide))?|'
     r'コアコミックス|アリババ ?コミックス( ?SPECIAL)?|セブンアリババ文庫|クライ ?max ?シリーズ|マイウェイコミックス|'
     r'ムーコミックス|Kadokawa絶品コミック|MFRシリーズ|Tokuma favorite comics|Judy comics wide|'
-    r'Kibo comics[ :]*(casual ?wide|カジュアルワイド)|.*Chukoコミック ?lite|Bunch ?world|(Primo)?アイランド・?コミックス ?(PRIMO)?)$', re.I)
+    r'(Kibo comics|希望コミックス)[ :・]*(casual|カジュアル)( ?(wide|ワイド))?.*|.*Chukoコミック ?lite.*|Bunch ?world( ?special)?|(Primo)?アイランド・?コミックス ?(PRIMO)?|'
+    # ★2026-12-28 追補(総点検で、新しく足すタブの値段を全部見て見つけた漏れ):
+    #   マンサンQコミックス(実業之日本社)= ユーザ裁定 2026-09-01「コンビニコミック」・楽天 303〜631円(静かなるドン71冊・まるごし刑事41冊ほか) /
+    #   Kodansha platinum comic = 講談社プラチナコミックスの英字表記
+    #   ※フェアベルコミックスは入れない: コンビニ版の出し直し(庄司陽子ほか)と、新しく描いた漫画(ラブルートゼロ・薔薇の聖痕)の両方に使う名前
+    r'マンサン ?Q ?(コ)?ミックス|(Kodansha ?platinum|プラチナ) ?(comics?|コミックス)|Bunch ?world ?(selection|スペシャル))$', re.I)
+
+
+def norm(x):
+    """全角・半角をそろえる(楽天の叢書名は「Ｃｏｉｎｓ」「ＫＰＣ」「マンサンＱ」のように全角の英字が多い)"""
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", x or "")).strip()
+
+
+def is_konbini(x):
+    """レーベル名(元の記録・楽天・国会図書館のどれか1つ)がコンビニ版の物か。 全角は半角にそろえてから見る"""
+    return bool(HIGH.match(norm(x)))
 # ★裁定済み = 候補には当たるが**コンビニ廉価本ではない**と証拠つきで確認したもの(2026-08-30)。
 #   再掲すると毎回同じ調査をやり直すことになるので、根拠を添えてここに固定する。
 SETTLED = {
@@ -119,7 +134,7 @@ def main():
 
     cands = {k: v for k, v in eds.items()
              if CAND.search((v[0][I["ed_imprint"]] or "") + " " + (v[0][I["ed_label"]] or ""))
-             or HIGH.match((v[0][I["ed_imprint"]] or "").strip())}
+             or is_konbini(v[0][I["ed_imprint"]])}
     want = {c[I["isbn13"]] for v in cands.values() for c in v if c[I["isbn13"]]}
     info = {}
     with io.open(RAK, encoding="utf-8", errors="replace") as f:
@@ -143,7 +158,7 @@ def main():
         med = pr[len(pr) // 2] if pr else 0
         sz = collections.Counter(info[i][1] for i in isbns if i in info and info[i][1])
         ser = collections.Counter(info[i][2] for i in isbns if i in info and info[i][2])
-        hi = bool(HIGH.match(imp))
+        hi = is_konbini(imp)
         if not others:
             b = "C_単独版(消すと作品が消える)"      # ★安全側の事実を最優先で表示する
         elif imp in SETTLED:

@@ -14,6 +14,7 @@
                art-book-exclude-isbn.yml / pending-r2-prune.jsonl(頁ごと廃止) /
                ★isbn-loss-acknowledged.jsonl(2026-08-31新設: 裁定済み削除の消し込み台帳。
                  {isbn13, reason, commit, at} = 根拠コミット必須。promote挙動には一切影響しない純簿記) /
+               ★edition-runs.tsv の hide 行(2026-12-28: 版の表で「出さない」と理由つきで決めた本。表が無ければ見ない) /
                ★**別頁へ移設**(= 同じISBNが今も本番のどこかに在る)は消失でない。
   ※non-manga-drop.yml は series_key キーで slug/ISBN と直接突合できないため読まない
     (頁dropの消し込みは acknowledged 台帳に根拠コミットを書く)。
@@ -110,6 +111,21 @@ def _load_reasons():
                     continue
                 if d.get("op") == "retire_special_edition" and d.get("replaced_by"):
                     add(d.get("isbn13"), f"種4特装版退役(通常版{d.get('replaced_by')}で置換)")
+    # ★版の表(2026-12-28 度胸星型): 元の記録の本を「出さない」と決めた行(理由つき)。表が無ければ何も足さない。
+    #   表の鍵は元の記録の番号(M…)なので、元の書誌から ISBN(10桁なら13桁へ)に直して数える。
+    p = os.path.join(ROOT, "data", "seeds", "edition-runs.tsv")
+    if os.path.exists(p):
+        import _book_facts as BF
+        md = BF.madb()
+        for ln in open(p, encoding="utf-8"):
+            c = ln.rstrip("\n").split("\t")
+            if len(c) >= 6 and c[3] == "hide" and c[0] in md:
+                i = "".join(x for x in str(md[c[0]][6]) if x.isdigit() or x in "Xx")
+                if len(i) == 10:
+                    i = "978" + i[:9]
+                    i += str((10 - sum(int(x) * (3 if n % 2 else 1) for n, x in enumerate(i)) % 10) % 10)
+                if len(i) == 13:
+                    add(i, f"版の表で出さない({c[5][:40]})")
     return isbns, notes
 
 

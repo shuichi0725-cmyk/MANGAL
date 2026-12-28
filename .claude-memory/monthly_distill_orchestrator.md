@@ -39,3 +39,10 @@ MADB 最新 = 1.2.19(2026-08-21 公開)= 取込済なので実蒸留はせず、
 ## 次回(1.2.20、2026-09-17〜22頃公開見込み)の入口
 `python scripts/_monthly-distill.py status` → phase1 → 差分report引用 → Go待ち。持ち越し = 1.2.19 頁化の保留54件(`docs/production-diagnostics/torikoboshi-1219-holds.tsv`)未消化。
 関連: [[monthly_distill_real_pipeline]] [[distill_2026_08_1219]] [[seed4_auto_wipe_accident]] [[orphan_source_pages_restored]] [[promote_hangs_on_exit_windows]] [[intake_pipeline]]
+
+## ★2026-12-28 = 点検をとばさない(ユーザ「時間のかかる処理をとばしているのが原因の一つ」)
+- とばしていたのは**週次ではなく月次**の `run sanity`。重い8本(抜粋本・版の混ざり・作者の誤混入・未掲載巻・種1の脱落・AniList・フリガナ・固定頁の新刊)が 9/2〜12/19 の6回とも一度も動いていなかった。文書の `run sanity --heavy` は印が子に渡らず、黙って捨てられていた。
+- 今 = `run sanity` が全部動かす(41本・約40分。手元だけの点検は4本同時、楽天に聞く1本は最後)。1本でも動かなければ exit 1 で、`_monthly-postflight.py` の8番が止める。今回新しく出た行だけ = `sanity-runs/new-rows-<日時>.tsv`。
+- 12/28 の実走 = 動いた41・動かなかった0・新しい行 661。postflight の残り FAIL 1 =「他言語名の出所が古い」(QLever の障害・前から)。
+- 版の点検 #44 を足した [[edition_typemerge_hides_volumes]]。
+

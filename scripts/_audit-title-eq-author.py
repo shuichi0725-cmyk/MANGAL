@@ -7,21 +7,24 @@ kana も著者読みになり誤る (= 「夜明け」型)。 蒸留で再発し
 出力: docs/production-diagnostics/title-eq-author.tsv (slug / title / kana / nvol / isbn)
 使い方: python scripts/_audit-title-eq-author.py [data/manga.v2]
 """
-import glob, os, sys, yaml
+import glob, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import _pages_fast as PF  # noqa: E402
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "manga.v2")
 OUT = os.path.join(ROOT, "docs", "production-diagnostics", "title-eq-author.tsv")
 
 def main():
     hits = []
     n = 0
-    for p in glob.glob(os.path.join(SRC, "*.yml")):
+    # 頁の中身は共通の速い読み方で(2026-12-28。旧=1枚ずつ読んで約4分)。別のフォルダを渡した時だけ1枚ずつ読む
+    if os.path.abspath(SRC) == os.path.abspath(PF.SRC):
+        docs = PF.pages()
+    else:
+        docs = [(os.path.basename(p), PF._read(p)) for p in glob.glob(os.path.join(SRC, "*.yml"))]
+    for p, d in docs:
         n += 1
-        try:
-            d = yaml.safe_load(open(p, encoding="utf-8"))
-        except Exception:
-            continue
         if not isinstance(d, dict):
             continue
         t = str(d.get("title") or "").strip()

@@ -4,7 +4,10 @@
 自動適用してよいか)。 2026-09-06 に CLAUDE.md から逐語で移した(= CLAUDE.md 全体の 39.7% を占めており、
 毎セッション読み込む必要が無いため)。 内容は**一字も要約していない**。
 
-- 実行 = `python scripts/_monthly-distill.py run sanity [--heavy]`(前回比 Δ を表で出す)
+- 実行 = `python scripts/_monthly-distill.py run sanity`(前回比 Δ と、今回新しく出た行の一覧 `sanity-runs/new-rows-<日時>.tsv` を出す)
+- ★とばす点検は無い(2026-12-28)。手元だけの点検は4本ずつ同時に動き(約8分)、楽天に聞く1本(#35・約25分)は最後に動く。
+  旧 = 重い8本に「heavy」の印を付けて既定でとばし、文書に書いた `run sanity --heavy` は印が子に渡らず黙って捨てられていた
+  → 2026-09-02〜12-19 の6回とも8本が動いていなかった。今は「動かなかった点検」が1本でも在ると exit 1、`_monthly-postflight.py` も通らない。
 - 登録の突合 = `python scripts/_check-sanity-registry.py`(索引 ⇔ 本文 ⇔ DETECTORS の 3 点)
 - 新しい型を足す時 = **本文をここに書き、CLAUDE.md の索引に 1 行足し、DETECTORS に登録する**(3 つ揃わないと番人が鳴る)
 
@@ -171,7 +174,7 @@
 ## 35. 手で巻を固定した頁の新刊取りこぼしの層(SHIORI EXPERIENCE型)
 
 - 検出器 = `scripts/_audit-frozen-page-new-volumes.py` / 出力 = `docs/production-diagnostics/frozen-page-new-volumes.tsv`
-- ★heavy(楽天 live・約25分/約1,200頁)= `run sanity --heavy` の時だけ回る。
+- 楽天 live・約25分/約1,200頁 = 毎回、いちばん最後に動く(2026-12-28 より前は一度も動いていなかった)。
 - 型: `edition-overrides.json` の editions や `edition-canonical/*.yml` で巻を固定した頁は、**種2にも楽天キャッシュにも無い新刊**が
   永久に出ない。 #27 第2部(overrides-frozen-tail)は「種2に来た続巻」しか見ないので、MADB が追いつく前の新刊=本命を拾えない。
 - 発端(2026-10-05): SHIORI EXPERIENCE が 8/7 の頁統合で22巻固定 → 23〜26巻(2024-12〜2026-08・978-4-301=スクエニ新記号)が未掲載。
@@ -293,3 +296,18 @@
 - 残す線: 学習まんが / 1人の原作を何人かで漫画にした本 / 1つの話の合作・1人の選集・3人以下。残すと決めたら `docs/production-diagnostics/anthology-credits-ack.tsv` に stem と理由を1行。
 - 外し方: 予約頁は `data/seeds/preorder-pages` から外して `preorder-deny.jsonl` へ(両方要る)。ほかは `non-manga-drop.yml`(鍵が別の作品と重なる時は `company-nonmanga-drop.json`)。本番が公開中の頁は転送も見る。
 - 月次で見るもの = **前回に無かった頁**だけ。★自動では外さない。
+
+## 44. 元の版・ほかの版が出ていない層(度胸星型)
+
+- 検出器 = `scripts/_audit-edition-runs.py`(中身 = `scripts/_edition_runs.py` の scan + plan・約4分・手元だけ)/ 出力 = `docs/production-diagnostics/edition-runs-missing.tsv`(全候補: 種類・頁・出ていない版・今出ている版・確かさ)。
+- 型: 元の記録(種2)には在る版が、頁に出ていない。例 = 『度胸星』は 2000年 小学館の版が消えて 2007年 講談社の文庫だけ、『11人いる!』は初版が消えて後の版だけ。始まりの年・会社も後の版の物になる。
+- 原因: 頁を作る道具(`_promote-bulk-v2.py` の `get_editions_with_volumes`)が、同じ種類(通常版どうし・文庫版どうし)の版を1つのタブに畳み、巻の番号1つにつき1冊だけを
+  「頁の中で冊数の多い会社の本」から選んでいた。負けた本は**記録も残さず捨てられる**。番号(ISBN)の無い古い本は必ず負ける。
+- なぜ気づけなかったか: #14 は捨てられた本を「同じ巻の重なり」と数えて害なしに入れていた / この型を見る道具(`_audit-edition-typemerge-loss.py`・`_scan-hidden-editions.py`)は作っただけで月次に入っていなかった / #10(版の混ざり)は「重い」印で一度も動いていなかった。
+- 今の決まり: 元の記録の本は1冊残らず「頁に出す」か「出さない理由を書く」。判定 = 会社+レーベル+発売の流れで版に分け、一番古いそろった版を通常版、ほかは「レーベル(年)」のタブ。
+  表 `data/seeds/edition-runs.tsv`(元の記録の番号ごとに tab / hide+理由 / add)を頁を作る道具が読む。表が無ければ従来と同じ。
+- 確かめ: `_edition_runs.py try` で全部の頁を試しに作り、`check` が「今出ている本が消える・同じ本が2か所・番号と日付の順が合わない・作者や連載誌が変わる」頁を自動で表から外す(`edition-runs-rulings.tsv` に「そのまま」)。
+- 触らない頁: 手で版を決めた頁(edition-canonical / edition-overrides / separate・renumber)、番号の記録が無い本が並ぶ頁(約370・比べようが無い)。一覧には種類を分けて出る。
+- 直し方: `python scripts/_edition_runs.py refresh --write`(約8分)→ `.cache/edition-runs/changed.txt` の頁を `_reflect-targeted.py --only-file` で作り直す。★最初の1回(約3,000頁)はユーザの Go の後。
+- 月次で見るもの = 「元の版が出ていない」「2つの版が混ざっている」の新しい行 + 最後の「今の頁に出ていない本」の内わけ。
+- コンビニ版の見分けは記録の全部の欄(MADB の2つ目のレーベル・国会図書館の叢書名)で見る。レーベル欄の1つ目だけだと「キングシリーズ / 漫画スーパーワイド」を見落とす。

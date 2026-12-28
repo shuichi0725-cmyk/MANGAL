@@ -20,7 +20,7 @@ metadata:
 - [フィルムコミックの穴](film_comic_imprint_hole.md)
 - [画集=別カテゴリ](art_book_inclusion.md)
 - [電子限定版はスコープ外](ebook_only_editions_out_of_scope.md)
-- [⏳種2に在るのに出ない版](hidden_editions_pending.md)
+- [種2に在るのに出ない版=12/28 の型に合流](hidden_editions_pending.md)
 - [アンソロジー統合状態](anthology_consolidation_state.md)
 - [⏳コンビニ掃引(裁定待ち3)](konbini_sweep_2026_08_state.md)
 - [NDL漫画判定=NDC726.1](ndl_manga_filter_ndc726.md)

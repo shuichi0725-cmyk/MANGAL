@@ -99,16 +99,18 @@ python scripts/_monthly-distill.py promote-made         # 作った頁だけ pro
 
 ### 6. 月次サニティ
 ```
-python scripts/_monthly-distill.py run sanity            # 検出器18本を順に回し前回比Δ(~15分。結果= docs/production-diagnostics/sanity-runs/sanity-<ts>.json=git追跡)
+python scripts/_monthly-distill.py run sanity            # 登録してある点検を全部動かす(約40分。結果= docs/production-diagnostics/sanity-runs/sanity-<ts>.json=git追跡)
+#   手元だけの点検は4本ずつ同時(約8分)→ 版の点検 #44(約4分)→ 楽天に聞く #35(約25分)の順。★とばす点検は無い(2026-12-28)
+#   末尾の「動かなかった点検 0」を必ず見る(1本でも在ると exit 1・postflight も通らない)。1本だけ動かし直す = run sanity --only <名前>
+#   ★版の割り当て表 data/seeds/edition-runs.tsv が在る時だけ: sanity の後に `python scripts/_edition_runs.py refresh --no-scan --write` → .cache/edition-runs/changed.txt の頁を反映(#44 の新しい行はこれで直る。初回はユーザの Go の後)
+#   今回増えた物だけ見る = sanity-runs/new-rows-<ts>.tsv(点検の名前つき)
 # ★先頭で登録の番人 `_check-sanity-registry.py` が自動で走る(索引=CLAUDE.md ⇔ 本文=docs/monthly-sanity-detectors.md ⇔ DETECTORS の3点突合。差が出たら表示して続行)
-# ★heavy 7本(excerpt-subtitle / edition-mix / author-not-in-volumes / subtitle-orphan-volume / seed1-lost / anilist-verify-gate / furigana)は `--heavy` を付けた時だけ
-python scripts/_monthly-distill.py sanity --heavy        # 楽天キャッシュ走査3本(excerpt-subtitle/edition-mix/author-not-in-volumes)も
 ```
 - Δ>0 の検出器 = 今月増えた型 → **`docs/monthly-sanity-detectors.md`**(本文=経緯/実測値/是正手順・自動適用してよいか)の該当型で裁定。索引はCLAUDE.md。結果JSONと更新されたTSVは commit(次回のΔ基準)。
 - rc≠0 の読み分け: ①検出器自体の故障(traceback=直してから) / ②「該当あり」を exit 1 で表す検出器= **isbn-loss(理由なし消失あり=裁定・消し込み台帳へ) / price-pack(本番掲載あり=新規増分を裁定) / edition-canonical(異常あり=seedへ追記)**。tail で区別。
-- 2026-09-02 ベースライン実走: 17本 計~15分(title-eq-author 252s・kana-from-other-volume 228s、他は70s以下)。
+- ★2026-12-28 まで、文書の `--heavy` は子に渡らず黙って捨てられ、重い8本が月次6回とも動いていなかった(元の版が出ていない頁 約750 を見逃した一因)。頁の読み込みを `_pages_fast.py`(控えつき)に替えて、重い点検も1分前後になった。
 - 必ず見る: solo-truncated(頁化した月は新規頁ヒット0) / AUTO_FIXED急増(新誤番号型) / price-pack・vol0-hidden-first の本番掲載増 / edition-canonical NG=0 / isbn-loss 理由なし0 / 表示カタログslug集合diff(git HEAD索引 vs 新索引。消失は全件説明可能)。
-- 対象外(手動): `_furigana-audit`(NDL照会) / `_gen-publisher-keys`(publishers.yml を書く=読み取り専用でない) / `_coverage-audit`(旧 .cache 依存)。
+- 対象外(手動): `_gen-publisher-keys`(publishers.yml を書く=読み取り専用でない) / `_coverage-audit`(旧 .cache 依存)。
 
 ### 7. 成功判定
 ```

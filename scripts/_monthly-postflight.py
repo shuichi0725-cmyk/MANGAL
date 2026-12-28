@@ -12,6 +12,8 @@ exit 0 + 出力数値の引用が完了主張の条件(弱モデル耐性=_month
   5. publisher (unknown) ≤ baseline (clean差し替え漏れの下流症状)
   6. solo-truncated: 頁化した月(genpages-last.json が14日以内)は新規頁の途中巻断片=0
   7. 他言語名の出所: 作品QID/言語別ラベル(Wikidata)が enrich map の後に取り直されている
+  8. 月次の点検: 登録してある点検が全部、今月の取込の後に動いた(2026-12-28 新設。9〜12月の6回は「重い」8本が
+     一度も動いていないのに、完了の判定が見ていなかった)
 
   python scripts/_monthly-postflight.py
 """
@@ -62,6 +64,30 @@ def check_other_names_sources() -> None:
         fail(f"言語別ラベル未取得の作品QID {len(lack):,} 件", hint)
         return
     ok(f"他言語名の出所 = 作品QID {len(qids):,} / ラベル {sum(len(v) for v in labels.values()):,} (enrich map の後に取り直し済)")
+
+
+def check_sanity_all_ran() -> None:
+    """登録してある点検(_monthly-distill.py の DETECTORS)が1本残らず、頁の作り直しの後に動いたか。何回かに分けて動かしてもよい"""
+    import re as _re
+    src = io.open(os.path.join(ROOT, "scripts", "_monthly-distill.py"), encoding="utf-8").read()
+    want = _re.findall(r'^    \("([^"]+)", \["[^"]+\.py"', src.split("DETECTORS = [", 1)[1].split("\n]", 1)[0], _re.M)
+    base = os.path.join(ROOT, "data", "madb-distill-ledger.jsonl")
+    after = ""
+    if os.path.exists(base):
+        for ln in io.open(base, encoding="utf-8"):
+            if ln.strip().startswith("{"):
+                after = max(after, str(json.loads(ln).get("at") or ""))
+    ran = set()
+    for f in glob.glob(os.path.join(ROOT, "docs", "production-diagnostics", "sanity-runs", "sanity-*.json")):
+        j = json.load(io.open(f, encoding="utf-8"))
+        if str(j.get("at") or "").replace("T", " ") >= after.replace("T", " ")[:19]:
+            ran |= {k for k, v in (j.get("results") or {}).items() if "rc" in v and not v.get("broken")}
+    lack = [x for x in want if x not in ran]
+    if not want or lack:
+        fail(f"月次の点検のうち、取込({after[:16]})の後に動いていない物 {len(lack)}本: {', '.join(lack[:10])}",
+             "python scripts/_monthly-distill.py run sanity(全部・約35分)か、run sanity --only <名前> で動かす")
+    else:
+        ok(f"月次の点検 {len(want)}本が全部動いた(取込 {after[:16]} の後)")
 
 
 def main() -> None:
@@ -165,6 +191,9 @@ def main() -> None:
 
     # 7. 他言語名の出所の鮮度
     check_other_names_sources()
+
+    # 8. 月次の点検が全部動いたか
+    check_sanity_all_ran()
 
     print(f"\n結果: FAIL {len(fails)}")
     if fails:

@@ -21,7 +21,7 @@ from difflib import SequenceMatcher
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import yaml
+import _pages_fast as PF
 from _preorder_draft_lib import _to_kata_reading
 
 
@@ -40,14 +40,8 @@ def strip_vol(t):
 def main():
     tmap = json.load(open(os.path.join(ROOT, ".cache", "isbn-title-map.json"), encoding="utf-8"))
     rows, scanned, themed = [], 0, 0
-    for p in glob.glob(os.path.join(ROOT, "data", "manga.v2", "*.yml")):
+    for p, d in PF.pages():                    # 頁の中身は共通の速い読み方で(2026-12-28。旧=1枚ずつ読んで約4分)
         scanned += 1
-        try:
-            d = yaml.safe_load(open(p, encoding="utf-8"))
-        except Exception:
-            continue
-        if not isinstance(d, dict):
-            continue
         kana = norm(d.get("title_kana"))
         if not kana or re.search(r"[a-zA-Z一-鿿]", kana):
             continue                              # kana無し/壊れ別クラスは対象外

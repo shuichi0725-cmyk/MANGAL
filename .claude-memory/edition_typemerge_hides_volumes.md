@@ -1,26 +1,23 @@
 ---
 name: edition_typemerge_hides_volumes
-description: promoteは同typeの版を1タブに畳むため別出版社の版が合流し巻番号衝突で巻が消える。233頁976巻。検出器あり
+description: ⏳「元の版が出ていない」型(版を1つのタブに畳んで負けた本を捨てる)= 12/28 に全頁の候補・原因・直す道具まで完成。表を書いて約3,200頁を作り直すのは**ユーザの Go 待ち**
 metadata:
   type: project
 ---
 
-promote の版タブ生成は既定で **`group_key = effective_type`**（standard/bunkobon…）だけで束ねる。
-そのため種2が**別々の edition として持っている版**が1タブに合流し、
-**巻番号の衝突で負けた側の巻が本番から丸ごと消える**。番号は埋まるので**「巻抜け」にすら見えない**。
+2026-12-28 ユーザ「直す前に機械的に一括で同じような間違えている候補を出して調べられないか? 根本原因の解決もしたい」で実施。
+正本 = `docs/production-diagnostics/edition-runs/README.md`(数・当たり具合・原因・Go の後の手順・残りの一覧6本)。点検の本文 = `docs/monthly-sanity-detectors.md` #44。
 
-**Why:** 隻眼の竜（2026-08-30、コンビニ掃引 bucket B）で発覚。「Akita top comics wide が6巻で
-主版5巻より多い」として挙がったが、中身はリイド社SPコミックスのISBN（978-4-8458）で
-秋田書店のレーベル名を名乗っていた。種2の4版が standard 2版・bunkobon 2版に合流し、
-**秋田文庫4巻と秋田版2巻が丸ごと不可視**だった。
+**型:** 頁を作る道具が同じ種類(通常版どうし・文庫版どうし)の版を1つのタブに畳み、番号1つに1冊だけを「冊数の多い会社の本」から選ぶ。負けた本は記録なしで消える。番号は埋まるので巻抜けに見えない。
+**数:** 元の版が出ていない 864頁 / 2つの版が混ざる 39頁 / ほかの版が出ていない 2,775頁(重なり無し 3,508頁)。ほかに手で版を決めた頁 343。
 
-**How to apply:**
-- 検出 = `python scripts/_audit-edition-typemerge-loss.py` → `docs/production-diagnostics/edition-typemerge-loss.tsv`。
-  初回実測 **233頁タブ / 976巻消失**（最大 shaman-king 59巻、風雲児たち23、百鬼夜行抄22）。
-  LOST=0 の542件はレーベル名が混ざっただけで巻は失っていない＝優先度低。
-- ★判定は**名前でなく出版社の実体**（ISBN→種1 metadata101 schema:publisher）。
-  imprint文字列比較だと X の「あすかコミックス / ASUKA COMICS」型の表記ゆれを誤検出する。
-  isbn→出版社355,408件は `.cache/isbn-publisher.tsv` に焼いて再利用。
-- ★是正は**per-case で canonical seed を起こす**（隻眼の竜が型見本）。共有ロジックは触らない:
-  - `group_key` を (type×imprint) にすると ARMS型の表記ゆれを誤って割る [[imprint_split_arms_type]]
-  - `separate_editions`(series-merge.yml) は **sid単位**の分離なので、1つのsidが複数版を持つ形には効かない
+**How to apply(Go が出たら):**
+1. `python scripts/_edition_runs.py refresh --write`(約5分)→ 表 `data/seeds/edition-runs.tsv`。表が無い間は頁を作る道具は従来と同じ(800頁で確かめ済み)。
+2. `.cache/edition-runs/changed.txt` を `_reflect-targeted.py --only-file … --allow-loss` で反映(減るのは50頁: コンビニ版・アニメの絵の本・別の人の漫画)。
+3. サイトの並び(短い元の版より全巻そろう版を先に開く = exp/site `5d8b472b27`)と**同時か後に**出す。
+- 1頁だけ別扱い = `data/seeds/edition-runs-rulings.tsv`(同じ / 別 / 待ち / 抜く / 外す / 版 / そのまま + 理由)。「試し作り:」で始まる行は道具が自動で付け直す。
+- ★手で `edition-canonical` に版を足す旧い直し方(隻眼の竜・夕陽よ昇れ!!)は、もう要らない(手で決めた頁は表の対象外になるだけ)。
+- 分かった罠: 特装版の入れ替えの種が、犬夜叉のワイド版30冊を「特装版」とみなして通常版の番号に替えていた → 別のタブに入れ替え先が在る時は替えない。
+- 種2に在るのにどの頁にも出ていない本 23,394冊は、全部「新しく出す / 出さない理由」に分けた(月次 #44 が毎回数える)。
+
+関連 [[hidden_editions_pending]] [[monthly_distill_orchestrator]] [[scope_konbini_anthology_adult_drop]] [[next_work_2026_12_27]]

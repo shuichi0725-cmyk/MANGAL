@@ -31,10 +31,11 @@ import os
 import sys
 import unicodedata
 
-import yaml
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import _pages_fast as PF  # noqa: E402
 SRC = os.path.join(ROOT, "data", "manga.v2")
 OUT = os.path.join(ROOT, "docs", "production-diagnostics", "edition-mix.tsv")
 RAKUTEN = [os.path.join(ROOT, ".cache", "rakuten-isbn-delta.jsonl"),
@@ -119,16 +120,12 @@ def main() -> int:
 
     files = sorted(glob.glob(os.path.join(SRC, "*.yml")))
     print(f"走査 {len(files)} 頁", flush=True)
+    docs = dict(PF.pages())
 
     pages, all_isbn = [], set()
     for n, p in enumerate(files, 1):
-        if n % 20000 == 0:
-            print(f"  読込 {n}", flush=True)
-        try:
-            d = yaml.safe_load(io.open(p, encoding="utf-8"))
-        except Exception:
-            continue
-        if not isinstance(d, dict):
+        d = docs.get(os.path.basename(p))      # 頁の中身は共通の速い読み方で(2026-12-28。旧=1枚ずつ読んで約7分)
+        if d is None:
             continue
         eds = []
         for ed in (d.get("editions") or []):

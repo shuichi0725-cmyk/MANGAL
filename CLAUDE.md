@@ -59,7 +59,8 @@
 
 ### ★月次サニティ監査 (= silent 例外の安全網) — **索引**
 
-個別例外を全部予見できない前提で、 ★**取込後に前月差分で異常を機械 flag** する。 実行 = `python scripts/_monthly-distill.py run sanity [--heavy]` (= 前回比 Δ を表で出す)。
+個別例外を全部予見できない前提で、 ★**取込後に前月差分で異常を機械 flag** する。 実行 = `python scripts/_monthly-distill.py run sanity` (= 前回比 Δ と「今回新しく出た行」を出す・約40分)。
+★**とばす点検は無い**(2026-12-28)。旧 `--heavy` は文書どおり打っても子に渡らず、9〜12月の6回で8本が一度も動いていなかった。今は全部動き、「動かなかった点検 N」が 0 でなければ `_monthly-postflight.py` が通らない(=完了と言えない)。
 ★**本文(各型の経緯・実測値・是正手順・自動適用してよいか) = `docs/monthly-sanity-detectors.md`**。 ここは 1 行索引 (= 不具合報告を受けた時に 「既知の型か / 検出器が既に在るか」 を引く入口)。 [[feedback_one_bug_means_a_class]]
 ★**索引 ⇔ 本文 ⇔ `_monthly-distill.py` の DETECTORS は `scripts/_check-sanity-registry.py` が 3 点突合**する (= run sanity の先頭で自動。 節に書いたのに回らない/索引だけ腐る、を機構で封じる)。
 
@@ -69,7 +70,7 @@
 | 1 | 被覆の土台 | `scripts/_coverage-audit.py` | stdout | 前月差分で急増した異常 (= 巻番号外れ値・著者ゼロ急増・重複頁・新レーベルの成年カバー率・新雑誌候補・PUA 文字化け・分裂スパイク) |
 | 2 | ISBN消失層 | `scripts/_audit-isbn-loss.py` | isbn-loss.tsv | 理由なく消えたISBN = 0 |
 | 3 | 巻番号層 | `scripts/_audit-volume-numbering.py` | stdout | **AUTO_FIXED の急増** = 新しい誤番号型の signal / MISSING_HALF=種4領域 / GAP_OTHER=真の欠番 |
-| 4 | フリガナ層 | `scripts/_furigana-audit.py` | .cache/furigana-audit-proposed.json | NDL ヨミと食い違う読み (★heavy = NDL live) |
+| 4 | フリガナ層 | `scripts/_furigana-audit.py` | .cache/furigana-audit-proposed.json | NDL ヨミと食い違う読み (手元の国会図書館データで引く) |
 | 5 | ヨミ取り違え層 (坊っちゃん型) | `scripts/_audit-kana-from-other-volume.py` | kana-from-other-volume.tsv | 新規増加 (当て字注記付き巻題は既知の偽陽性) |
 | 6 | title化け層 (夜明け型) | `scripts/_audit-title-eq-author.py` | title-eq-author.tsv | title==著者名 の新規 |
 | 7 | デラックス・レーベル割れ層 (バーテンダー型) | `scripts/_audit-deluxe-label-split.py` | deluxe-label-split.tsv | SPLIT/DUP の新規 (★PARALLEL は正当2版の可能性= 自動統合禁止) |
@@ -100,7 +101,7 @@
 | 32 | 配信HTMLの中身が空の層 (AI書評家リーグ型) | `scripts/_check-ssr-content.py` | stdout | FAILの新規増加。★client頁で日付/乱数/localStorageを使うと**サーバー描画が空**になる(ブラウザでは正常に見えるので目視不可)。既定メタ共有も同時に見る |
 | 33 | 同一slugを名乗るファイル複数層 (白と黒型) | `scripts/_audit-duplicate-slug-files.py` | duplicate-slug-files.tsv | **0組**を確認。★#19では見えない(索引をby_slugで畳むため)=ファイル実体を走査。判定=`promote --only`のtotal |
 | 34 | 源(SRC)なし頁層 | `scripts/_audit-orphan-source-pages.py` | orphan-source-pages.tsv | **件数の増加**。源が無い頁は次のフルpromoteで**公開中のまま黙って消える**。復元は源stub(_skey=頁ISBNの種2逆引き)だが★親シリーズを指すと別頁と重複 |
-| 35 | 固定頁の新刊取りこぼし層 (SHIORI EXPERIENCE型) | `scripts/_audit-frozen-page-new-volumes.py` | frozen-page-new-volumes.tsv | ★heavy(楽天live)。手で巻を固定した頁(overrides/canonical)に出ていない新刊。足すのは1件ずつ確かめて=overridesは巻の並び/canonicalは本体へ |
+| 35 | 固定頁の新刊取りこぼし層 (SHIORI EXPERIENCE型) | `scripts/_audit-frozen-page-new-volumes.py` | frozen-page-new-volumes.tsv | 楽天に聞く(約25分・最後に動く)。手で巻を固定した頁(overrides/canonical)に出ていない新刊。足すのは1件ずつ確かめて=overridesは巻の並び/canonicalは本体へ |
 | 36 | 拾ったのに頁に無い層 (カクリキ2型・7/24種4全消し型) | `scripts/_audit-harvested-not-on-page.py` | harvested-not-on-page.tsv | ★LOST/NO_PAGE/HARVEST の新規増加。種4の全版・楽天予約・予約頁seedに一度来た巻が頁に無い(isbn-lossは連続2回の差、巻抜けは途中欠けしか見ない)。確認済みは -ack.jsonl |
 | 37 | seedキー不達層 (改名頁型) | `scripts/_audit-seed-key-reach.py` | seed-key-reach.tsv | UNREACHED/SHADOWED/AMBIGUOUS の新規増加。頁の2つの名前(SRC/公開slug)の取り違えで seed が黙って効かない型。★改名で旧名のまま届かない分の是正= `scripts/_seed-rekey-renamed.py`(候補表→目視→`--apply`・版指定は手で) |
 | 38 | 頁の巻が別頁に丸ごと在る層 (カムイ外伝型) | `scripts/_audit-subset-pages.py` | subset-pages.tsv | **RESURRECTED 0**(page-dedup漏れの復活)+ FRAGMENT/FOREIGN の新規。★FOREIGN=同名別作の混入=統合禁止・混入巻を外す |
@@ -109,6 +110,7 @@
 | 41 | 始まりの年が最古の巻より後の層 (らーめん再遊記型) | `scripts/_audit-start-year-late.py` | start-year-late.tsv | **LATE 0**。予約の巻だけで作った頁に前の巻を足すと、作った時の年が残る型(2026-12-25 に207頁を是正・promote に手当て済み)。出たら年の種か、混ざった古い巻を見る |
 | 42 | 題の言葉の番人 (キテレツ大百科型) | `scripts/_audit-title-word-drops.py` | title-word-drops.tsv | **未判定 0・食い違い 0**。題に「の秘密」「大百科」「映画」などが入るだけで漫画を外していた型(2026-12-25 に128頁を回収)。未判定が出たら中身を見て `title-word-rulings.tsv` に1行足す |
 | 43 | 寄せ集めの本の番人 (総点検1,091頁型) | `scripts/_audit-anthology-credits.py` | anthology-credits.tsv | **前回に無かった頁**。題に「アンソロジー」と出ない寄せ集めを、国会図書館の作者欄「[ほか]著」「4人以上」「○○編だけ」で拾う(頁を作る時は国会にまだ本が無いので後から分かる)。★自動で外さない(学習まんが・1人の原作を何人かで描いた本・1人の選集が混ざる)。残すなら `-ack.tsv` に1行 |
+| 44 | 元の版・ほかの版が出ていない層 (度胸星型) | `scripts/_audit-edition-runs.py` | edition-runs-missing.tsv | 「元の版が出ていない」「2つの版が混ざっている」の新規。同じ種類の版を1つのタブに畳み、負けた本を記録なしで捨てていた型(2026-12-28 約3,000頁)。直し方=`_edition_runs.py refresh --write` で表 `edition-runs.tsv` を作り直し、変わる頁だけ反映(★初回はユーザの Go の後)。1頁だけ別扱い=`edition-runs-rulings.tsv` |
 
 - 既知の例外型: 再登録の別 ID 二重化 / MADB 形式変更 (= タグ消失・年→巻番号) / 成年誤 flag (= 新レーベル未カバー) / 雑誌漏れ (= cm105 凍結) / 巻番号水増し (= 下=3型)。
 

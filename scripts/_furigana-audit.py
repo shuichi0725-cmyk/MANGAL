@@ -11,12 +11,14 @@ Stage A (network不要) で suspect を絞る:
   - flag3 = 種2(MADB) と 種3(AI) の独立2読みが不一致 (= 当て字 or 誤りの裁定要)
 Stage B (network) = suspect のみ NDL照合 → title-overlap guard 付き consensus pick。
 
+★2026-12-28: まず手元の国会図書館の全件データ(scripts/_book_facts.py)で引く。手元に無い本だけを NDL に聞く(--no-live で聞かない)。
+  旧 = 全部を NDL に聞いていた(1冊1.2秒 = 数時間)ので「重い」として月次で毎回とばされ、一度も回っていなかった。
 NDL応答は .cache/ndl-yomi-cache.json に蓄積 (= resumable、月次再実行が安価)。
 出力 = .cache/furigana-audit-proposed.json (= 補正候補。 人が確認後 furigana-corrections.yml へ)。
 
 使い方: python scripts/_furigana-audit.py --set flag3 [--limit N]
         python scripts/_furigana-audit.py --set flag1
-        python scripts/_furigana-audit.py --set all
+        python scripts/_furigana-audit.py --set all --no-live
 """
 import json
 import sys
@@ -94,9 +96,28 @@ def load_ndl_cache() -> dict:
     return {}
 
 
+LIVE = "--no-live" not in sys.argv
+ASKED = {"手元": 0, "前に聞いた": 0, "今回聞いた": 0, "聞かずに残した": 0}
+_LOCAL = None
+
+
 def ndl_yomi(isbn: str, cache: dict):
+    global _LOCAL
+    if _LOCAL is None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import _book_facts as BF
+        _LOCAL = BF.ndl()
+    w = _LOCAL.get(isbn)
+    if w and w[1]:
+        ASKED["手元"] += 1
+        return w[1]
     if isbn in cache:
+        ASKED["前に聞いた"] += 1
         return cache[isbn]
+    if not LIVE:
+        ASKED["聞かずに残した"] += 1
+        return None
+    ASKED["今回聞いた"] += 1
     url = f"https://ndlsearch.ndl.go.jp/api/opensearch?isbn={isbn}"
     req = urllib.request.Request(url, headers={"User-Agent": "catalog-tools/1.0 (furigana-validation)"})
     try:
@@ -104,7 +125,8 @@ def ndl_yomi(isbn: str, cache: dict):
         ms = re.findall(r"<dcndl:titleTranscription>(.*?)</dcndl:titleTranscription>", d)
         val = ms[0] if ms else None
     except Exception:
-        val = None
+        time.sleep(1.2)
+        return None                  # ★つながらなかった時は控えに残さない(残すと「よみなし」のまま二度と聞かない)
     cache[isbn] = val
     time.sleep(1.2)  # ★NDL は 1.2秒/req が規約 ([[ndl_access_rate_method]]。burst=IP遮断。2026-09-06 に0.4→1.2)
     return val
@@ -189,7 +211,7 @@ def main():
 
     changed = [p for p in proposed if p["changed"] and p["src"] != "manual"]
     print(f"\n=== 監査結果 ({argset}, {len(suspects)}件) ===")
-    print(f"  選定元: {stats}")
+    print(f"  選定元: {stats} / よみの出どころ: {ASKED}")
     print(f"  ★補正候補(種2と相違・src確定): {len(changed)}")
     print(f"  要手動(全ソース無効): {stats['manual']}")
     print(f"  → {OUT}")

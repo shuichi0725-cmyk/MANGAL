@@ -15,7 +15,8 @@
                                                             # merge --apply → 正規パス差替(旧は -<旧tag> 温存) → マーカー/台帳更新
   python scripts/_monthly-distill.py run intake|anilist|sanity   # 長時間ジョブをデタッチ起動(Bashのtimeoutで殺されない)
   python scripts/_monthly-distill.py run custom -- <cmd...>      # 任意コマンドを同様にデタッチ起動
-  python scripts/_monthly-distill.py sanity [--heavy]        # 月次サニティ検出器を順に回し、前回比(Δ)を表で出す(前景)
+  python scripts/_monthly-distill.py sanity                  # 月次サニティ検出器を全部回し、前回比(Δ)と新しい行を表で出す(前景)
+                                                            #   ★とばす点検は無い(2026-12-28)。楽天に聞く1本だけは最後に動く。とばすのは --no-live を付けた時だけで、結果に「動かなかった点検」と残る
   python scripts/_monthly-distill.py promote-made            # 頁化(genpages --run)で作った源頁だけ promote --only-file
   python scripts/_monthly-distill.py seed1-diff --old A --new B   # 種1差分だけ(検算用)
 
@@ -707,7 +708,10 @@ def anilist_seq() -> None:
 
 
 # ---------------------------------------------------------------- sanity
-# (name, cmd, tsv(docs/production-diagnostics 配下) or None, heavy)  ★全部 read-only(--apply は付けない)
+# (name, cmd, tsv(docs/production-diagnostics 配下) or None, live)  ★全部 read-only(--apply は付けない)
+# ★4つ目 = 外のサービス(楽天)に聞くので時間がかかる点検。手元だけの点検が全部終わった後に動かす(とばさない)。
+#   旧「heavy」= 重い点検を既定でとばす印だった。文書どおり `run sanity --heavy` と打っても印が子に渡らず、
+#   2026-09〜12 の月次6回で8本が一度も動いていなかった(元の版が消えている頁 2,800 を見逃した一因)。
 DETECTORS = [
     ("isbn-loss", ["_audit-isbn-loss.py"], "isbn-loss.tsv", False),
     ("solo-truncated", ["_audit-solo-truncated.py"], "solo-truncated.tsv", False),
@@ -737,16 +741,16 @@ DETECTORS = [
     ("deluxe-label-split", ["_audit-deluxe-label-split.py"], "deluxe-label-split.tsv", False),
     ("cover-dup", ["_audit-cover-dup.py"], "cover-dup.tsv", False),
     ("kana-from-other-volume", ["_audit-kana-from-other-volume.py"], "kana-from-other-volume.tsv", False),
-    ("excerpt-subtitle", ["_audit-excerpt-subtitle.py"], "excerpt-subtitle.tsv", True),
-    ("edition-mix", ["_audit-edition-mix.py"], "edition-mix.tsv", True),
-    ("author-not-in-volumes", ["_audit-author-not-in-volumes.py"], "author-not-in-volumes.tsv", True),
+    ("excerpt-subtitle", ["_audit-excerpt-subtitle.py"], "excerpt-subtitle.tsv", False),
+    ("edition-mix", ["_audit-edition-mix.py"], "edition-mix.tsv", False),
+    ("author-not-in-volumes", ["_audit-author-not-in-volumes.py"], "author-not-in-volumes.tsv", False),
     # ★2026-09-06 追加 = 月次サニティの索引/本文に在るのに DETECTORS に無く、
     #   「型化したのに一度も回らない」状態だった4本(番人 = _check-sanity-registry.py)。
-    #   いずれも重い(楽天キャッシュ1.2GB / 種1 raw 668MB / AniList dump / NDL live)ので heavy。
-    ("subtitle-orphan-volume", ["_audit-subtitle-orphan-volume.py"], "subtitle-orphan-volume-core.tsv", True),
-    ("seed1-lost", ["_audit-seed1-lost.py"], "seed1-lost-groups.tsv", True),
-    ("anilist-verify-gate", ["_anilist-verify-gate.py"], None, True),
-    ("furigana", ["_furigana-audit.py"], None, True),   # ★NDL live を叩く = --heavy の時だけ
+    #   いずれも大きな控え(楽天キャッシュ1.2GB / 種1 raw 668MB / AniList dump)を読む。
+    ("subtitle-orphan-volume", ["_audit-subtitle-orphan-volume.py"], "subtitle-orphan-volume-core.tsv", False),
+    ("seed1-lost", ["_audit-seed1-lost.py"], "seed1-lost-groups.tsv", False),
+    ("anilist-verify-gate", ["_anilist-verify-gate.py"], None, False),
+    ("furigana", ["_furigana-audit.py"], None, False),   # 国会図書館のよみは手元の全件データで引く(手元に無い数冊だけ聞く)
     # ★配信HTMLの中身ゲート(AI書評家リーグ型 2026-09-15): client頁で日付/乱数を使うと
     #   サーバー描画が空になり、ブラウザでは正常に見えるので目視では気づけない。
     #   out/(前回ビルド)を読むだけ=ビルド不要・数秒。out/が無ければ黙って exit 0。
@@ -759,7 +763,7 @@ DETECTORS = [
     ("duplicate-slug-files", ["_audit-duplicate-slug-files.py", "--tsv"], "duplicate-slug-files.tsv", False),
     # ★手で巻を固定した頁の新刊取りこぼし(SHIORI EXPERIENCE型 2026-10-05): edition-overrides / edition-canonical で
     #   巻を固定した頁は、種2にも楽天キャッシュにも無い新刊が永久に出ない(#27第2部は種2の続巻しか見ない)。
-    #   楽天 live で「題+次の巻番号」を引く=約25分(1,200頁)= heavy。 報告のみ(足すのは1件ずつ確かめてから)。
+    #   楽天 live で「題+次の巻番号」を引く=約25分(1,200頁)= 最後に動かす。 報告のみ(足すのは1件ずつ確かめてから)。
     ("frozen-page-new-volumes", ["_audit-frozen-page-new-volumes.py"], "frozen-page-new-volumes.tsv", True),
     # ★拾ったのに頁に無い(カクリキ2型 / 7/24種4全消し型 2026-10-06): 種4 の git 全版に一度でも載った ISBN と
     #   楽天予約 harvest のうち、今どの頁にも種2/種4/除外簿にも無いもの。 isbn-loss は連続2回の差しか見ず、
@@ -781,6 +785,8 @@ DETECTORS = [
     ("title-word-drops", ["_audit-title-word-drops.py"], "title-word-drops.tsv", False),
     # 寄せ集めの本(アンソロジー)が後から分かる(2026-12-27 総点検で1,091頁)。国会図書館の作者欄「ほか」。前回に無かった頁を見る
     ("anthology-credits", ["_audit-anthology-credits.py"], "anthology-credits.tsv", False),
+    # 元の記録に在るのに頁に出ていない版(2026-12-28 度胸星型)。元の版・ほかの版・混ざった版を全頁で名指しする(約4分・4つに分けて動く)
+    ("edition-runs", ["_audit-edition-runs.py"], "edition-runs-missing.tsv", False),
 ]
 
 
@@ -817,60 +823,130 @@ def tsv_rows(name: str | None) -> int | None:
 
 
 SANITY_DIR = DIAG / "sanity-runs"   # ★git追跡(前回比の基準を .cache に置かない=「あるはずなのに無い」事故の型を避ける)
+AFTER = {"shu2-unlisted-volumes": "orphan-new-series"}   # 同じ控え(live-isbn-index.json)を書くので、前の1本が終わってから
+ALONE = {"edition-runs"}                                  # 自分の中で4つに分けて動く = ほかと重ねない
+LANES = 4                                                 # 同時に動かす数(1本で最大3GBほど使う)
+
+
+def free_gb() -> float:
+    if os.name != "nt":
+        return 99.0
+    import ctypes
+
+    class M(ctypes.Structure):
+        _fields_ = [("n", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(k, ctypes.c_ulonglong) for k in ("tp", "ap", "tpf", "apf", "tv", "av", "ave")]
+    m = M()
+    m.n = ctypes.sizeof(M)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.ap / 2 ** 30
+
+
+def tsv_lines(name: str | None) -> list[str]:
+    p = DIAG / name if name else None
+    return [x for x in p.read_text(encoding="utf-8-sig", errors="replace").splitlines() if x.strip()] if p and p.exists() else []
+
+
+def detect(d) -> dict:
+    """点検を1本動かして結果をまとめる(画面には書かない = 同時に動かすため)"""
+    name, cmd, tsv, _ = d
+    before = tsv_lines(tsv)
+    t0 = time.time()
+    e = dict(os.environ)
+    e.update({"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"})
+    r = subprocess.run([PY, str(SCRIPTS / cmd[0]), *cmd[1:]], cwd=str(ROOT), env=e, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    lines = [x for x in out.splitlines() if x.strip()]
+    after = tsv_lines(tsv)
+    old = set(before)
+    extra = {}
+    # 行末の数値を取る(「AUTO_FIXED (…下=3型…): 1,696」の途中の 3 を掴まない)
+    for key, label in (("auto_fixed", "AUTO_FIXED"), ("missing_half", "MISSING_HALF"), ("gap_other", "GAP_OTHER")):
+        m = re.search(label + r"[^\n]*:\s*([\d,]+)\s*$", out, re.M)
+        if m:
+            extra[key] = int(m.group(1).replace(",", ""))
+    if name == "edition-canonical":
+        m = re.search(r"NG[^\n]*?(\d+)", out)
+        if m:
+            extra["ng"] = int(m.group(1))
+    if r.returncode != 0 and "Traceback (most recent call last)" in out:
+        extra["broken"] = True                            # 点検そのものが途中で止まった = 動かなかったのと同じ
+    res = {"rc": r.returncode, "rows": tsv_rows(tsv), "secs": round(time.time() - t0, 1), "tail": [x.strip()[:160] for x in lines[-2:]], **extra}
+    if tsv:
+        res["_new"] = [x for x in after[1:] if x not in old]
+        res["new_rows"] = len(res["_new"])
+    return res
 
 
 def sanity(a) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
     SANITY_DIR.mkdir(parents=True, exist_ok=True)
     prev_files = sorted(SANITY_DIR.glob("sanity-*.json"))
-    prev = json.loads(prev_files[-1].read_text(encoding="utf-8")) if prev_files else {}
-    prev_res = prev.get("results", {})
-    res = {}
+    prev_res = {}
+    for f in prev_files:                                  # 前回比は、点検ごとに最後に動いた回と比べる(前回動かなかった点検は、その前の回)
+        for k, v in (json.loads(f.read_text(encoding="utf-8")).get("results") or {}).items():
+            if v.get("rows") is not None:
+                prev_res[k] = v
+    todo = [d for d in DETECTORS if not a.only or d[0] in a.only]
+    skip = {d[0] for d in todo if d[3] and a.no_live}
     print("=" * 72)
-    print(f"月次サニティ  [{now()}]  前回={prev_files[-1].name if prev_files else '無し'}  ★全detector read-only")
-    print("=" * 72)
+    print(f"月次サニティ  [{now()}]  点検 {len(todo)}本(うち楽天に聞く {sum(1 for d in todo if d[3])}本は最後)  ★全detector read-only")
+    print("=" * 72, flush=True)
     # ★登録漏れ番人: 索引(CLAUDE.md) ⇔ 本文(docs/monthly-sanity-detectors.md) ⇔ DETECTORS を3点突合
     #   (= 型化して節に書いただけで一度も回らない、を機構で封じる。 2026-09-06 新設)
     reg_ng = run([PY, SCRIPTS / "_check-sanity-registry.py"], capture=True)
     if reg_ng.returncode != 0:
         print((reg_ng.stdout or "") + (reg_ng.stderr or ""), flush=True)
         print("★↑ 登録突合で差が出ている(検出器は続行する。 直してから次月に臨む)\n", flush=True)
-    for name, cmd, tsv, heavy in DETECTORS:
-        if heavy and not a.heavy:
-            res[name] = {"skipped": "heavy(--heavy で実行)"}
-            continue
-        if a.only and name not in a.only:
-            continue
-        t0 = time.time()
-        r = run([PY, SCRIPTS / cmd[0], *cmd[1:]], capture=True)
-        out = ((r.stdout or "") + (r.stderr or "")).strip()
-        lines = [l for l in out.splitlines() if l.strip()]
-        rows = tsv_rows(tsv)
-        extra = {}
-        # 行末の数値を取る(「AUTO_FIXED (…下=3型…): 1,696」の途中の 3 を掴まない)
-        for key, label in (("auto_fixed", "AUTO_FIXED"), ("missing_half", "MISSING_HALF"), ("gap_other", "GAP_OTHER")):
-            m = re.search(label + r"[^\n]*:\s*([\d,]+)\s*$", out, re.M)
-            if m:
-                extra[key] = int(m.group(1).replace(",", ""))
-        if name == "edition-canonical":
-            m = re.search(r"NG[^\n]*?(\d+)", out)
-            if m:
-                extra["ng"] = int(m.group(1))
-        res[name] = {"rc": r.returncode, "rows": rows, "secs": round(time.time() - t0, 1),
-                     "tail": [l.strip()[:160] for l in lines[-2:]], **extra}
-        pr = prev_res.get(name) or {}
+    run([PY, SCRIPTS / "_pages_fast.py"], capture=True)   # 全頁の控えを先に1回だけ作る(同時に動く点検がそれぞれ読み直さないように)
+    res, done, lock = {}, {d[0]: threading.Event() for d in todo}, threading.Lock()
+
+    def show(name, x):
+        rows, pr = x.get("rows"), prev_res.get(name) or {}
         d = None if rows is None or pr.get("rows") is None else rows - pr["rows"]
-        flag = "" if r.returncode == 0 else "  ★rc≠0"
-        ex = " ".join(f"{k}={v}" for k, v in extra.items())
-        print(f"  {name:<24} rc={r.returncode} rows={fmt(rows) if rows is not None else '-':>7} Δ={('%+d' % d) if d is not None else '-':>6} "
-              f"{res[name]['secs']:>6.0f}s {ex}{flag}", flush=True)
-        for l in res[name]["tail"]:
-            print(f"      {l}")
-    outp = SANITY_DIR / f"sanity-{ts()}.json"
-    outp.write_text(json.dumps({"at": now(), "tag": marker_tag(), "results": res}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n保存: {outp}  (git追跡。次回この結果が前回比の基準になる → TSV と一緒に commit)")
-    print("読み方: Δ>0 の検出器 = 今月増えた型 → docs/monthly-sanity-detectors.md の該当型で裁定。")
-    print("  rc≠0 = ①検出器自体の故障(traceback) か ②「該当あり」を exit 1 で表す検出器(isbn-loss=理由なし消失 / price-pack=本番掲載あり /"
-          " edition-canonical=異常あり)。tail を読んで区別する。")
+        ex = " ".join(f"{k}={v}" for k, v in x.items() if k in ("auto_fixed", "missing_half", "gap_other", "ng"))
+        print(f"  {name:<24} rc={x['rc']} rows={fmt(rows) if rows is not None else '-':>7} Δ={('%+d' % d) if d is not None else '-':>6} 新しい行={x.get('new_rows', '-'):>5} "
+              f"{x['secs']:>6.0f}s {ex}{'  ★点検が途中で止まった' if x.get('broken') else '  ★rc≠0' if x['rc'] else ''}", flush=True)
+        for t in x["tail"]:
+            print(f"      {t}", flush=True)
+
+    def one(d):
+        try:
+            if AFTER.get(d[0]) in done:
+                done[AFTER[d[0]]].wait()
+            for _ in range(120):                          # 空きメモリが6GBを切っている間は待つ(最長10分)
+                if free_gb() >= 6:
+                    break
+                time.sleep(5)
+            x = detect(d)
+        except Exception as ex:  # noqa: BLE001
+            x = {"rc": -1, "rows": None, "secs": 0, "tail": [repr(ex)[:160]], "broken": True}
+        finally:
+            done[d[0]].set()
+        with lock:
+            res[d[0]] = x
+            show(d[0], x)
+    local = [d for d in todo if not d[3] and d[0] not in ALONE]
+    with ThreadPoolExecutor(LANES) as ex:
+        list(ex.map(one, local))
+    for d in [d for d in todo if d[0] in ALONE] + [d for d in todo if d[3] and d[0] not in skip]:
+        one(d)
+    new = [(n, x) for n, v in sorted(res.items()) for x in v.pop("_new", [])]
+    stamp = ts()
+    if new:
+        with open(SANITY_DIR / f"new-rows-{stamp}.tsv", "w", encoding="utf-8", newline="\n") as f:
+            f.write("点検\t今回新しく出た行\n" + "".join(f"{n}\t{x}\n" for n, x in new))
+    not_run = sorted(skip | {d[0] for d in todo if d[0] not in res} | {n for n, x in res.items() if x.get("broken")})
+    order = {d[0]: res.get(d[0], {"skipped": "--no-live"}) for d in todo}
+    outp = SANITY_DIR / f"sanity-{stamp}.json"
+    outp.write_text(json.dumps({"at": now(), "tag": marker_tag(), "only": a.only or [], "not_run": not_run, "results": order}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n動いた点検 {len(todo) - len(not_run)} / 動かなかった点検 {len(not_run)}" + (f" ★{', '.join(not_run)}" if not_run else ""))
+    print(f"新しい行 {len(new):,}" + (f" → {SANITY_DIR.name}/new-rows-{stamp}.tsv(点検の名前つき。ここだけ見ればよい)" if new else ""))
+    print(f"保存: {outp}  (git追跡。次回この結果が前回比の基準になる → TSV と一緒に commit)")
+    print("読み方: 新しい行 = 今回増えた型 → docs/monthly-sanity-detectors.md の該当型で裁定。")
+    print("  rc≠0 = 「該当あり」を exit 1 で表す検出器(isbn-loss=理由なし消失 / price-pack=本番掲載あり / edition-canonical=異常あり)。「点検が途中で止まった」は検出器の故障 = 直して動かし直す。")
+    if not_run:
+        sys.exit(1)
 
 
 # ---------------------------------------------------------------- main
@@ -889,7 +965,8 @@ def main() -> None:
     pr.add_argument("stage", choices=["intake", "anilist", "sanity", "custom"])
     pr.add_argument("rest", nargs=argparse.REMAINDER)
     ps = sp.add_parser("sanity")
-    ps.add_argument("--heavy", action="store_true")
+    ps.add_argument("--heavy", action="store_true", help="(むかしの印。今は付けなくても全部動く)")
+    ps.add_argument("--no-live", action="store_true", help="楽天に聞く点検をとばす(結果に「動かなかった点検」と残り、postflight は通らない)")
     ps.add_argument("--only", nargs="*", default=None)
     sd = sp.add_parser("seed1-diff")
     sd.add_argument("--old", required=True)
@@ -923,9 +1000,11 @@ def main() -> None:
                     "(重ねてよいなら run intake -- --allow-kindle)", 3)
             cmd = [PY, str(SCRIPTS / "intake.py"), "--run"]
         elif a.stage == "anilist":
+            if [x for x in a.rest if x != "--"]:
+                die(f"run anilist に付けられる指定は無い: {a.rest}", 2)
             cmd = [PY, str(Path(__file__).resolve()), "anilist-seq"]
         elif a.stage == "sanity":
-            cmd = [PY, str(Path(__file__).resolve()), "sanity"]
+            cmd = [PY, str(Path(__file__).resolve()), "sanity", *[x for x in a.rest if x != "--"]]   # ★後ろの指定も渡す(旧=黙って捨てていた)
         else:
             rest = [x for x in a.rest if x != "--"]
             if not rest:
