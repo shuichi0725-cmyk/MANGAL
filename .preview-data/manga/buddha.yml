@@ -101,7 +101,7 @@ editions:
     cover_url: null
     release_date: '1984-06-01'
 - type: standard
-  label: 別冊月刊少年ワールド（1979–1980）
+  label: 別冊月刊少年ワールド（1979）
   publisher: 潮出版社
   imprint: 別冊月刊少年ワールド
   volumes:
@@ -200,6 +200,51 @@ editions:
     isbn13: '9784267013126'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3126/9784267013126.gif?_ex=200x200
     release_date: '1993-03-10'
+- type: standard
+  label: 潮ライブラリー（1998）
+  publisher: 潮出版社
+  imprint: 潮ライブラリー
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784267015113'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2670/26701511.gif?_ex=300x300
+    release_date: 1998-11
+  - number: 2
+    asin: null
+    isbn13: '9784267015120'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2670/26701512.gif?_ex=300x300
+    release_date: 1998-11
+  - number: 3
+    asin: null
+    isbn13: '9784267015137'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2670/26701513.gif?_ex=300x300
+    release_date: 1998-11
+  - number: 4
+    asin: null
+    isbn13: '9784267015144'
+    cover_url: null
+    release_date: 1998-12
+  - number: 5
+    asin: null
+    isbn13: '9784267015151'
+    cover_url: null
+    release_date: 1998-12
+  - number: 6
+    asin: null
+    isbn13: '9784267015168'
+    cover_url: null
+    release_date: 1998-12
+  - number: 7
+    asin: null
+    isbn13: '9784267015175'
+    cover_url: null
+    release_date: 1999-01
+  - number: 8
+    asin: null
+    isbn13: '9784267015182'
+    cover_url: null
+    release_date: 1999-01
 - type: standard
   label: 手塚治虫漫画全集(1983–1984)
   publisher: 講談社

@@ -1295,13 +1295,15 @@ SUPP_AUTO_YML = ROOT / "data" / "seeds" / "volumes-supplement-auto.yml"
 # OFFSET低巻補完 (= vol1取りこぼし[2,3]始まりを楽天harvestで補完、scripts/_offset_harvest.py)
 SUPP_OFFSET_YML = ROOT / "data" / "seeds" / "volumes-supplement-offset.yml"
 
+# 頁から外す巻の一覧。 環境変数は scripts/_edition_runs.py の試し作りだけが使う(まだ書いていない案で頁を作ってみるため)
+VEX_YML = Path(os.environ.get("MANGAL_VOLUME_EXCLUDE") or ROOT / "data" / "seeds" / "volume-exclude.yml")
 _VEX_ALL: set | None = None
 def _all_excluded_isbns() -> set:
     """volume-exclude.yml の全ISBN集合(slug横断)。 種4番号ガードの先読み用。"""
     global _VEX_ALL
     if _VEX_ALL is None:
         _VEX_ALL = set()
-        _p = ROOT / "data" / "seeds" / "volume-exclude.yml"
+        _p = VEX_YML
         if _p.exists():
             for _e in (yaml.safe_load(_p.read_text(encoding="utf-8")) or {}).get("excludes", []):
                 if _e.get("isbn13"):
@@ -1357,6 +1359,8 @@ def load_volumes_supplement(con: sqlite3.Connection) -> dict[int, list[dict]]:
                 "_imprint": entry.get("imprint") or entry.get("publisher") or "",
                 # ★_title = 種4の巻題(楽天題)。特装版が通常版を押し出す型の判定に使う(2026-12-19)
                 "_title": entry.get("title_display") or "",
+                # ★_run_with = 版の割り当て表(edition-runs.tsv)で分けたタブに足す巻。そのタブに在る本の「元の記録の番号」(M…)を書く
+                "_run_with": entry.get("run_with"),
             }
             for sid in sids:
                 out.setdefault(sid, []).append(vol_dict)
@@ -4002,6 +4006,11 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                     target_key = f"{target_type}\x00imp{_k}"
                 else:
                     target_key = f"{target_type}\x00sid{sid}"
+            if supp_vol.get("_run_with"):                 # 表で分けたタブの抜けた巻(2026-12-28)。そのタブが無ければ足さない(主の版に混ぜない)
+                _rw = (_table or {}).get(supp_vol["_run_with"])
+                target_key = f"{target_type}\x00run{_rw[2]}" if _rw and _rw[0] == "tab" else ""
+                if target_key not in by_type:
+                    continue
             ed_group = by_type.get(target_key)
             if not ed_group:
                 # 新 edition group 作成 (= 補完巻 1 巻のみ)
@@ -5029,7 +5038,7 @@ def main():
     print(f"  著者修正 map(新刊): {len(author_reparse):,} slug", file=sys.stderr)
     # ★巻ISBN除去 = slug単位で過剰統合により混入した別作の巻を除去(docs/overmerge-6-investigation.md)。
     #   ★グローバル除外と違いslug単位=同ISBNが正しい別ページには残る([[feedback_dont_repeat_regrouping_error]])。
-    _vex_path = ROOT / "data" / "seeds" / "volume-exclude.yml"
+    _vex_path = VEX_YML
     volume_exclude = {}
     if _vex_path.exists():
         for _e in (yaml.safe_load(_vex_path.read_text(encoding="utf-8")) or {}).get("excludes", []):

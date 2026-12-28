@@ -158,6 +158,10 @@ ODM = re.compile(r"オン・?デマンド|on・?demand|B\.O\.D", re.I)
 #   小池書院の漫画デラックス・朝日新聞出版の AS スペシャルは Wikipedia「コンビニコミック」「小池書院」で確認。パーフェクト・メモワールは雑誌の大きさで本屋の記録が無い
 KON2 = re.compile("^((劇画)?(キングシリーズ|king ?series)[ /]*)?(漫画スーパーワイド|小池書院漫画デラックス|ASスペシャル|パーフェクト・メモワール)$", re.I)
 YEN = re.compile("大創産業|ダイソー")                       # 100円ショップの版 = コンビニ版と同じ扱い
+# タブの名前に使う、本の題に書いてある版の名前。読者が本屋で見る名前(完全版・新装版など)なので、レーベルの名前より分かりやすい。
+# 「新版」「特別版」「限定版」「文庫版」は、何の版か決まらないので使わない
+NAMEW = re.compile("新装再編集?版|新装完全版|新装愛蔵版|完全復刻版|完全愛蔵版|完全版|新装版|愛蔵版|ワイド版|デラックス版|豪華版|復刻版|復刊版|ジュニア版|オリジナル版|決定版|保存版|"
+                   "リマスター版|フルカラー版|オールカラー版|カラー版|普及版|再編集版|新編集版")
 # 番号の付いた本の中に混ざる画集など(漫画の巻ではない)。題にこの言葉が在る本は巻として数えない(「イラスト集付き特装版」はおまけの話なので漫画の巻)
 ILL = re.compile("イラスト集|イラストレーションズ?集?|(?<![漫劇])画集|原画集|ファンブック|設定資料|ポスト ?カード|カレンダー|illustrations?", re.I)
 SEP = re.compile(r"\s*(?: / |/|\. |\s=\s| ; |;|；)\s*")
@@ -257,7 +261,7 @@ class Facts:
 
 
 def pubn(x):
-    x = re.split(r" / |／|\[|（|\(", x or "")[0]
+    x = re.split(r" / |／|\[|（|\(", x or "")[0].replace("シュウエイシャ", "集英社").replace("シユウエイシヤ", "集英社")
     return nz(re.sub(r"(株式会社|有限会社|出版部|発売|発行)", "", x))
 
 
@@ -304,7 +308,8 @@ def books(L, F, env, non=None):
                             ln=br or labs[2] or labs[3], au=F.people(i, mb), tt=F.titles(i, mb),
                             yo={x for x in (bare(rk[1]) if rk else "", bare(re.split(r"\s:\s", nd[1])[0]) if nd else "") if len(x) >= 2}, sp=bool(SPX.search(ti)),
                             ill=bool(ILL.search(t2) and not re.search("付|つき|同梱|特装|限定|特別版|セット", ti)), kon=bool(YEN.search(w[0] + " " + pnm)) or any(env["konbini"](y, yr) or KON2.match(y.strip()) for x in labs + [w[1]] + list(nd[4] if nd else ()) + [rk[3] if rk else ""] if x for y in [x] + SEP.split(x) if y),
-                            pf=env["m"]._jp_pub_prefix(i) if i else "", mook=bool(MOOKL.search(" ".join(labs) + " " + w[8]) or MOOKT.search(ti)), anime=bool(ANIME.search(" ".join(labs) + " " + ti)), fix=env["fix"].get(i, ""),
+                            pf=env["m"]._jp_pub_prefix(i) if i else "", xs=i in env["xs"], mook=bool(MOOKL.search(" ".join(labs) + " " + w[8]) or MOOKT.search(ti)), anime=bool(ANIME.search(" ".join(labs) + " " + ti)), fix=env["fix"].get(i, ""),
+                            edw={NW for x in (w[4], w[1], rk[0] + " " + rk[2] + " " + rk[3] if rk else "", " ".join([nd[0], nd[9], *nd[4]]) if nd else "") for NW in NAMEW.findall(unicodedata.normalize("NFKC", x))},
                             own=bool(re.match(r"\[", w[0]) or "同人誌" in ti or pubn(w[0]) and BF.person(re.split(r" / |／", w[0])[0]) in F.people(i, mb)),
                             exc=bool(EXC.search(t2) or "総集編" in ti), odm=bool(ODM.search(" ".join(labs) + " " + ti) or w[0].startswith("ゴマブックス") or (ym(dt) or 0) >= 2000 * 12 and not rk and re.match(r"2[5-9]|30", w[7])), sub=None))
     return out
@@ -780,7 +785,8 @@ def whole(r):
 
 # 目で見て決めたことの控え: 頁, 種別, 判定, 理由
 #   頁ごと: 版=言い切れない理由の本も同じ漫画の版 / 外す=言い切れない理由の本は別の本・対象外なので外す / そのまま=この頁は触らない
-#   本ごと(元の記録の番号を付ける): 同じ:M123=その本の版は同じ漫画の出し直し / 別:M123=その本の版は続き・別の本なので出さない / 待ち:M123=資料を見ても言い切れないので出さない / 抜く:M123=その1冊だけ巻から外す
+#   置き場所(1冊ずつ): 主:M1=主の版の本 / 組:M1=M2=M2 と同じタブの本
+#   本ごと(元の記録の番号を付ける): 同じ:M123=その本の版は同じ漫画の出し直し / 別:M123=その本の版は続き・別の本なので出さない / 待ち:M123=資料を見ても言い切れないので出さない / 抜く:M123=その1冊だけ巻から外す(今出ていれば頁ごと見送る) / 消す:M123=今出ていても外す
 RULED = os.path.join(ROOT, "data", "seeds", "edition-runs-rulings.tsv")
 
 
@@ -879,6 +885,13 @@ def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(),
         gap = [new[i + 1][0] - new[i][0] for i in range(len(new) - 1)] or ([new[0][0] - max(old)] if old else [])
         if first(L) >= last(r) + 12 and gap and med(gap) <= 3:  # 後の版が短い間に全巻出た = 巻の割り方のちがう出し直しか、途中で止まった元の版の出し直し。
             continue                                         #   どちらかは言い切れないので、一番そろう版を通常版のまま、元の版は別のタブにする
+        wide = {n for n, x in L["n"].items() if "ワイド版" in x["edw"]}
+        if wide and new[0][0] >= last(r) - 2 and sum(n <= k for n in wide) >= .6 * sum(n <= k for n in L["n"]) and any(n > k and n not in wide for n in L["n"]):
+            main, kind = r, "元の版 + 続きの巻"               # 大きい判の版が、元の版の続きと同じレーベルで並んで出ている(乙嫁語り・北北西に曇と往け)= ワイド版だけ別のタブにする
+            cont = {n: x for n, x in L["n"].items() if n > k and n not in wide}
+            re_ = {n: x for n, x in L["n"].items() if n <= k or n in wide}
+            rest = [dict(b=[b for b in L["b"] if b["num"] in re_], n=re_, pub=L["pub"], lab=L["lab"], stray=[], part=True)]
+            break
         if new[0][0] >= last(r) - 2 and sum(n in L["n"] for n in r["n"]) >= .9 * len(r["n"]):
             r["moved"] = True                                # 会社が変わって1巻から出し直した = 全部そろう新しい版が通常版。途中までの元の版は別のタブ(2つの版を1つのタブに混ぜない)
             continue
@@ -932,6 +945,72 @@ def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(),
 
 
 # ================================================================ 5. 全頁に当てて、表と間違いの一覧を出す
+VEX = os.path.join(ROOT, "data", "seeds", "volume-exclude.yml")
+TRYVEX = os.path.join(W, "volume-exclude.yml")
+OTHERED = re.compile("^(激マン型混入|後の版の番号が元の版の巻の所に入っていた|別の版の番号)")
+
+
+def moved_out(yaml):
+    """通常版に混ざっていたので外した「別の版の本」(volume-exclude)→ (全部の行, {ISBN})。別の漫画・コンビニ版などの理由で外した本は入れない。
+    ★表がこの本を見ないと、その版が「巻がそろわない」になって丸ごと出ない(激!!極虎一家・リングにかけろ のセレクション版。2026-12-28)"""
+    L = (yaml.load(open(VEX, encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}).get("excludes") or []
+    soft, hard = set(), set()
+    for e in L:
+        (soft if OTHERED.match(str(e.get("reason") or e.get("note") or "")) else hard).add(re.sub(r"\D", "", str(e.get("isbn13") or "")))
+    return L, soft - hard - {""}
+
+
+def core(j):
+    """主の版(続きの巻・残す本もふくむ)の本の番号"""
+    return {b["mb"] for b in j["main"]["b"] + list(j["cont"].values()) + j["stay"]}
+
+
+def cut_moved(R, keep):
+    """外した本(xs)と主の版の本 keep が1つの版にまとまった所を、2つに分ける(ブレイクブレイド: 1〜10巻だけ出し直した新装版と、元の版の続きの11〜20巻が同じレーベル)"""
+    out = []
+    for r in R:
+        a, c = [b for b in r["b"] if b["mb"] in keep], [b for b in r["b"] if b["mb"] not in keep]
+        if not a or not any(b["xs"] for b in c):
+            out.append(r)
+            continue
+        for X, kw in ((a, dict(stray=r["stray"])), (c, dict(stray=[], part=True))):
+            n = {}
+            for b in X:
+                n[b["num"]] = r["n"][b["num"]] if any(r["n"].get(b["num"]) is x for x in X) else n.get(b["num"], b)
+            out.append({**r, "b": X, "n": n, **kw})
+    return out
+
+
+def unexclude(rows, env, slug, write):
+    """自分のタブに入った本は、もう「外す」と書いておかなくてよい(残すとタブからも消える)。write = 種を直す。それ以外は試し作り用の写しを作るだけ → 消した行 [(slug, ISBN)]"""
+    import yaml
+    con = sqlite3.connect(env["m"].DB)
+    ids = {}
+    for mb, i in con.execute("select madb_book_id, isbn13 from volumes where isbn13 is not null"):
+        ids[mb] = re.sub(r"\D", "", i)
+    P = {}
+    for r in rows:
+        if r[3] == "tab" and ids.get(r[0]) in env["xs"]:
+            P.setdefault(ids[r[0]], set()).add(r[1])
+    raw = open(VEX, encoding="utf-8", newline="").read()
+    head, *blocks = re.split(r"(?m)^(?=- )", raw)
+    out, gone = [], []
+    for x in blocks:
+        e = (yaml.safe_load(x) or [{}])[0]
+        i = re.sub(r"\D", "", str(e.get("isbn13") or ""))
+        if i in P and OTHERED.match(str(e.get("reason") or e.get("note") or "")) and (e.get("slug") in P[i] or slug.get(e.get("slug")) in P[i]):
+            gone.append((e["slug"], i))
+        else:
+            out.append(x)
+    if gone or not write:
+        with open(VEX if write else TRYVEX, "w", encoding="utf-8", newline="") as f:
+            f.write(head + "".join(out))
+    if gone and write:
+        with open(os.path.join(ROOT, "data", "seeds", "audit-fix-changelog.jsonl"), "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps({"op": "volume_unexclude", "at": time.strftime("%Y-%m-%d"), "rows": gone, "why": "通常版に混ざっていたので外した別の版の本が、表で自分のタブに入った"}, ensure_ascii=False) + "\n")
+    return gone
+
+
 def environment():
     m = builder()
     kb = _load("_kb", os.path.join(ROOT, "scripts", "_audit-konbini-editions.py"))
@@ -939,7 +1018,8 @@ def environment():
     nm = os.path.join(ROOT, "data", "seeds", "non-manga-drop.yml")
     y = yaml.load(open(nm, encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     dk = {e["series_key"] for e in y.get("non_manga", []) if e.get("series_key")} | set(m.load_art_books())
-    return dict(m=m, fix={k: str(v.get("normal_isbn") or "") for k, v in m._special_fix_map().items()}, ex=m._all_excluded_isbns() | m.get_art_book_exclude_isbn(), vol0=m.get_vol0_show(), konbini=kb.is_konbini, drop=dk,
+    xs = set(moved_out(yaml)[1])
+    return dict(m=m, xs=xs, fix={k: str(v.get("normal_isbn") or "") for k, v in m._special_fix_map().items()}, ex=(m._all_excluded_isbns() - xs) | m.get_art_book_exclude_isbn(), vol0=m.get_vol0_show(), konbini=kb.is_konbini, drop=dk,
                 xe=m.get_extra_editions(), ov=m._load_edition_overrides(), can={f[:-4] for f in os.listdir(os.path.join(ROOT, "data", "seeds", "edition-canonical"))})
 
 
@@ -973,7 +1053,54 @@ def shown_ids(e):
 def by_hand(env, d, st):
     """手で足した版(extra-editions.yml)の本の番号。タブごとの集まり"""
     L = env["m"]._sget(env["xe"], d.get("slug") or st) or env["m"]._sget(env["xe"], st) or []
-    return [{re.sub(r"\D", "", str(v.get("isbn13") or "")) for v in e.get("volumes") or []} - {""} for e in L]
+    return [{re.sub(r"\D", "", str(v.get("isbn13") or "")) for v in e.get("volumes") or []} - {""} | {(v.get("number"), str(v.get("release_date") or "")[:7]) for v in e.get("volumes") or [] if v.get("release_date")} for e in L]
+
+
+def place(j, to_main, to_run):
+    """目で決めた置き場所(控えの 主:M1 = 主の版の本 / 組:M1=M2 = M2 と同じタブの本)。年の離れた刷りの記録などで、機械が別の版に分けた本を戻す"""
+    mv = {**{x: "" for x in to_main}, **dict(x.split("=", 1) for x in to_run)}
+    got = {}
+    if not mv:
+        return
+
+    def strip(r):
+        got.update({b["mb"]: b for b in r["b"] if b["mb"] in mv})
+        return {**r, "b": [b for b in r["b"] if b["mb"] not in mv], "n": {n: b for n, b in r["n"].items() if b["mb"] not in mv}}
+    j["main"] = strip(j["main"])
+    j["cont"] = strip({"b": list(j["cont"].values()), "n": j["cont"]})["n"]
+    j["stay"] = strip({"b": j["stay"], "n": {}})["b"]
+    for k in ("tabs", "out"):
+        j[k] = [(r, c) for r, c in ((strip(r), c) for r, c in j[k]) if r["b"]]
+    for x, to in mv.items():
+        r = j["main"] if not to else next((r for r, _ in j["tabs"] if any(b["mb"] == to for b in r["b"])), None)
+        if x in got and r:
+            r["b"].append(got[x])
+            r["n"][got[x]["num"]] = got[x]
+    y = first(j["main"])
+    j["y0"] = min((q for q in (j["y0"], y) if q), default=j["y0"])
+
+
+TWICE = "同じ本の二重の記録"
+ERASE = "目で見て、この漫画の巻ではないと決めた"
+
+
+def twins(j, F):
+    """同じ本が2つの番号で記録されている版(会社の番号が変わった・取次がちがう)は1つにする: レーベルが同じ(どちらも無ければ会社が同じ)で、巻と年月が全部同じ物"""
+    L, no = [], []
+    for r, c in j["tabs"]:
+        k = {(n, b["ym"]) for n, b in r["n"].items()}
+        a = next((i for i, (x, d) in enumerate(L) if c == d == "確か" and all(b["ym"] for b in r["n"].values()) and {(n, b["ym"]) for n, b in x["n"].items()} == k
+                  and r["lab"] == x["lab"] and (r["lab"] or samepub(r, x))), None)
+        if a is None:
+            L.append((r, c))
+            continue
+        hit = lambda x: sum(b["i"] in F.RK for b in x["b"])      # noqa: E731  楽天に在る方を残す
+        if hit(r) > hit(L[a][0]):
+            no.append((L[a][0], TWICE))
+            L[a] = (r, c)
+        else:
+            no.append((r, TWICE))
+    j["tabs"], j["out"] = L, j["out"] + no
 
 
 def on(b, T):
@@ -1073,7 +1200,8 @@ def compute(only=None, part=None):
             if any(b["mk"] for b in X):                       # 番号の記録が無い本が並ぶ頁は触らない(番号は日付順に付けただけ = 版の比べようが無い)
                 MK.append((st, ty, len(X)))
                 continue
-            pull = RUL.get((st, ty, "抜く"), ())               # 巻として数えない本: 目で見て抜くと決めた本・画集など
+            erase = RUL.get((st, ty, "消す"), ())
+            pull = set(RUL.get((st, ty, "抜く"), ())) | set(erase)      # 巻として数えない本: 目で見て抜くと決めた本・画集など
             take = [b for b in X if b["mb"] in pull or b["ill"]]
             if len(take) == len(X):
                 take = []
@@ -1082,23 +1210,37 @@ def compute(only=None, part=None):
             X = [b for b in X if not any(b is x for x in take)]
             if not X:
                 continue
-            R = repair(runs(X, F), F, porg)
-            if len(R) < 2 and not R[0]["stray"] and not take:
-                continue
             tn = (bare(d["title"]), bare(d.get("title_kana") or ""))
-            j = judge(R, F, porg, pau, [shown_ids(e) for e in d.get("editions") or []], RUL.get((st, ty), ""), {x for x in tn if len(x) >= 2},
-                      RUL.get((st, ty, "同じ"), ()), RUL.get((st, ty, "別"), ()), RUL.get((st, ty, "待ち"), ()), {nz(d["title"]), *tn})
+            T = [shown_ids(e) for e in d.get("editions") or []]
+            go = lambda R: judge(R, F, porg, pau, T, RUL.get((st, ty), ""), {x for x in tn if len(x) >= 2},  # noqa: E731
+                                 RUL.get((st, ty, "同じ"), ()), RUL.get((st, ty, "別"), ()), RUL.get((st, ty, "待ち"), ()), {nz(d["title"]), *tn})
+            R, j = None, None
+            if any(b["xs"] for b in X) and not all(b["xs"] for b in X):      # 前に「別の版の番号」として外した本: 主の版は変えずに、その版がそろう時だけタブにする
+                R0 = repair(runs([dict(b) for b in X if not b["xs"]], F), F, porg)
+                j0 = go(R0)
+                if j0:
+                    R = cut_moved(repair(runs([dict(b) for b in X], F), F, porg), core(j0))
+                    j = go(R)
+                    if j and (core(j) != core(j0) or not any(b["xs"] for r, _ in j["tabs"] for b in r["b"])):
+                        j = None
+            if not j:
+                R = repair(runs([b for b in X if not b["xs"]] or X, F), F, porg)
+                j = go(R) if len(R) > 1 or R[0]["stray"] or take else None
             if j:
+                place(j, RUL.get((st, ty, "主"), ()), RUL.get((st, ty, "組"), ()))
+                twins(j, F)
                 xe = by_hand(env, d, st)                      # 手で足した版と同じ本は、表で別のタブにしない(手で付けた名前と種類を残す)
-                has = lambda r: any({b["i"] for b in r["b"] if b["i"]} and {b["i"] for b in r["b"] if b["i"]} <= q for q in xe)  # noqa: E731
+                key = lambda b: b["i"] or (b["num"], b["dt"][:7])  # noqa: E731
+                nums = lambda q: {x[0] for x in q if isinstance(x, tuple)}  # noqa: E731
+                has = lambda r: any(all(key(b) in q for b in r["b"]) or sum(key(b) in q for b in r["n"].values()) >= .5 * len(r["n"]) and set(r["n"]) <= nums(q) for q in xe)  # noqa: E731
                 j["out"] += [(r, "手で足したタブに在る") for r, c in j["tabs"] if has(r)]
                 j["tabs"] = [(r, c) for r, c in j["tabs"] if not has(r)]
                 lone = [{"b": [b], "n": {b["num"]: b}, "pub": b["pub"], "lab": b["lab"], "stray": []} for b in take]
-                j["out"] += [(r, "目で見て別の本と決めた" if r["b"][0]["mb"] in pull else ELSE if any(r["b"][0] is b for b in gone) else "画集など") for r in lone]
+                j["out"] += [(r, ERASE if r["b"][0]["mb"] in erase else "目で見て別の本と決めた" if r["b"][0]["mb"] in pull else ELSE if any(r["b"][0] is b for b in gone) else "画集など") for r in lone]
                 for r in lone:                                # 別の頁に出ている本でも、同じ漫画の元の本なら、始まりの年はその本から数える(ロマンシング サ・ガ2)
                     if any(r["b"][0] is b for b in gone) and r["b"][0]["ym"] and samework(r, j["main"], F, porg) and titlecmp(r, j["main"]) == 2:
                         j["y0"] = min(x for x in (j["y0"], r["b"][0]["ym"]) if x)
-                j["R"], j["ruled"] = R + lone, RUL.get((st, ty), "")
+                j["R"], j["ruled"], j["xe"] = R + lone, RUL.get((st, ty), ""), set().union(*xe) if xe else set()
                 t[ty] = j
         if t:
             pub = d.get("slug") or st
@@ -1164,20 +1306,36 @@ def desc(r):
     return f"{ymd(first(r)) or '日付なし'}〜{ymd(last(r))} {b['pn'][:14]} / {b['ln'][:24]} / {vs}巻 / 番号{'あり' if any(x['i'] for x in r['b']) else 'なし'}"
 
 
-def label(r, ty, m):
-    """タブの名前 = レーベル(年)。レーベルが無い・「その他」などの時は会社の名前(年)"""
+def label(r, ty, m, both=False):
+    """タブの名前 = 版の名前(年)。版の名前 = 本の題に書いてある「完全版」「新装版」など(6割以上の巻に在る時)、無ければレーベル、それも無い・「その他」などの時は会社の名前。
+    年は出始めの年だけ(本棚がタブの名前で版を覚えるので、続きの巻が出ても名前が変わらないように)。both = 同じ名前のタブが2つになる時、レーベルも付ける"""
     b = max(r["b"], key=lambda x: (not GENERIC.match(x["ln"].strip()), x["i"] != ""))
     nm = b["ln"].strip()
     if GENERIC.match(nm):
         nm = next((x["pn"].strip() for x in r["b"] if x["pn"].strip()), "") + {"bunkobon": " 文庫版", "wideban": " ワイド版", "kanzenban": " 完全版",
                                                                              "shinsoban": " 新装版", "aizoban": " 愛蔵版", "deluxe": " デラックス版"}.get(ty, "")
-    return m._sep_edition_label("", nm, ty, [{"release_date": x["dt"]} for x in r["n"].values() if x["dt"]]).strip() or "別の版"
+    c = collections.Counter(w for n in r["n"] for w in {w for x in r["b"] if x["num"] == n for w in x["edw"]})
+    w = max(c, key=lambda k: (c[k], len(k), k), default="")      # 同じ数なら決まった順(動かすたびに名前が変わらないように)
+    if w and c[w] >= .6 * len(r["n"]) and w not in unicodedata.normalize("NFKC", nm):
+        nm = ("文庫 " if ty == "bunkobon" else "") + w + ("・" + nm if both and nm else "")
+    return m._sep_edition_label("", nm, ty, [{"release_date": min((x["dt"] for x in r["n"].values() if x["dt"]), default="")}]).strip() or "別の版"
+
+
+def names(j_, m):
+    """1つの頁の新しいタブの名前。同じ名前が2つになったら、レーベルも付けて分ける {(種別, 組の番号): 名前}"""
+    L = {(ty, k): r for ty, j in j_.items() for k, r in enumerate((r for r, c in j["tabs"] if c == "確か"), 1)}
+    N = {q: label(r, q[0], m) for q, r in L.items()}
+    c = collections.Counter(N.values())
+    return {q: label(L[q], q[0], m, True) if c[n] > 1 else n for q, n in N.items()}
 
 
 def mine(r, o):
     """その版の人が、頁の作者(原作を除く)に居るか = 2人の漫画家の本が1つの頁に混ざっている"""
     pa = o["pau"] - o["porg"] or o["pau"]                    # noqa: E501
     return any(near(p, q) for p in pa for b in r["b"] for q in b["au"])
+
+
+LABPUB = {"花とゆめ": "白泉社", "サンコミックス": "朝日ソノラマ"}      # 元の記録の会社が発売元(集英社など)になっている、番号の無い古い本
 
 
 def table(RES, env, P):
@@ -1188,13 +1346,13 @@ def table(RES, env, P):
         if o["hand"]:
             continue
         T = [shown_ids(e) for e in P[st].get("editions") or []]
-        ys, n0 = [], len(rows)
+        ys, n0, nms = [], len(rows), names(o["t"], env["m"])
         for ty, j in o["t"].items():
             keep = {id(b) for b in j["main"]["b"]} | {id(b) for b in j["cont"].values()} | {id(b) for b in j["stay"]}
             unsure = [(r, c) for r, c in j["tabs"] if c != "確か"]
             tk = taken(j)
-            strong = ("廉価版", "アニメの絵の本・英訳など", "特装版", "手で足したタブに在る", ELSE)
-            weak = [] if j.get("ruled") == "外す" else [w for r, w in j["out"] + unsure if w not in strong and not (w.startswith("描いた人") and not mine(r, o) and set(r["n"]) <= set(j["main"]["n"]) | set(j["cont"])) and any(id(b) not in keep and only_here(b, T, tk) for b in r["b"])]
+            strong = ("廉価版", "アニメの絵の本・英訳など", "特装版", "手で足したタブに在る", ELSE, TWICE, ERASE)
+            weak = [] if j.get("ruled") == "外す" else [w for r, w in j["out"] + unsure if w not in strong and not (w.startswith("描いた人") and not mine(r, o) and set(r["n"]) <= set(j["main"]["n"]) | set(j["cont"])) and any(id(b) not in keep and only_here(b, T, tk) and (b["i"] or (b["num"], b["dt"][:7])) not in j["xe"] for b in r["b"])]
             if weak:                                         # 今出ている本を、言い切れない理由で消すことになる頁は触らない(目で確かめる)
                 hold.append((st, ty, weak[0]))
                 continue
@@ -1202,14 +1360,16 @@ def table(RES, env, P):
             def pubrow(g, B):                                # 番号(ISBN)の無い版は、頁を作る道具が会社を引けないので、ここに書く
                 if B and not any(b["i"] for b in B):
                     nm = collections.Counter(b["pn"].strip() for b in B if b["pn"].strip()).most_common(1)
+                    lb = collections.Counter(nz(b["ln"]) for b in B).most_common(1)[0][0]
+                    own_ = next((v for k, v in LABPUB.items() if lb.startswith(nz(k))), None)
                     if nm:
-                        rows.append(("-", st, ty, "pub", g, nm[0][0], ""))
+                        rows.append(("-", st, ty, "pub", g, own_ or nm[0][0].replace("シユウエイシヤ", "集英社").replace("シュウエイシャ", "集英社"), ""))
             pubrow("", j["main"]["b"] + list(j["cont"].values()) + j["stay"])
             k = 0
             for r, c in j["tabs"]:
                 if c == "確か":
                     k += 1
-                    nm = label(r, ty, env["m"])
+                    nm = nms[(ty, k)]
                     rows += [(b["mb"], st, ty, "tab", f"{ty}{k}", nm, c) for b in r["b"] if id(b) not in keep]
                     pubrow(f"{ty}{k}", r["b"])
             for r, w in j["out"] + [(r, "確かめ待ち: " + c) for r, c in unsure]:
@@ -1314,6 +1474,8 @@ def plan(a):
         f.write("元の記録\t頁\t種別\t扱い\t組\tタブ名か理由\t確かさ\n")
         for r in rows:
             f.write("\t".join(str(x).replace("\t", " ") for x in r) + "\n")
+    back = unexclude(rows, env, {o["slug"]: st for st, o in RES.items()}, a.write)
+    print(f"前に「別の版の番号」として外した巻のうち、自分のタブに入った物 {len(back)}冊 {len({x for x, _ in back})}頁 → 外す一覧から{'消した' if a.write else '消す(試し作りの写しだけ)'}")
     new = {"\t".join(str(x).replace("\t", " ") for x in r) for r in rows}
     ch = sorted({x.split("\t")[1] for x in new ^ set(old)})     # 前の表と行のちがう頁 = 作り直す頁
     with open(os.path.join(W, "changed.txt"), "w", encoding="utf-8", newline="\n") as f:
@@ -1329,6 +1491,8 @@ def _build(a):
     from pathlib import Path
     _fast_yaml()
     os.environ["MANGAL_EDITION_RUNS"] = a.table
+    if os.path.exists(TRYVEX):
+        os.environ["MANGAL_VOLUME_EXCLUDE"] = TRYVEX
     p = os.path.join(ROOT, "scripts", "_promote-bulk-v2.py")
     sys.argv = [p, "--only-file", a.stems]
     s = importlib.util.spec_from_file_location("_pmb", p)
@@ -1388,7 +1552,7 @@ def problems(x, y, o):
     fine, fn = set(), set()
     for j in o["t"].values():
         for r, w in j["out"]:
-            if w in ("廉価版", "アニメの絵の本・英訳など") or w.startswith("描いた人") and not mine(r, o) or j.get("ruled") == "外す" and w == "目で見て別の本と決めた":
+            if w in ("廉価版", "アニメの絵の本・英訳など", TWICE, ERASE) or w.startswith("描いた人") and not mine(r, o) or j.get("ruled") == "外す" and w == "目で見て別の本と決めた":
                 fine |= {b["i"] for b in r["b"]}
                 fn |= {(b["num"], b["dt"][:7]) for b in r["b"]}
     out = []
