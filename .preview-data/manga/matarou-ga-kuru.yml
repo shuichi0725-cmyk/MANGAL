@@ -7,18 +7,18 @@ year_started: 1973
 year_ended: 1988
 status: completed
 authors:
-- name: 藤子不二雄
+- name: 藤子不二雄Ⓐ
   role: writer_artist
-  kana: フジコフジオ
-  romaji: fujikofujio
+  kana: フジコフジオエー
+  romaji: fujikofujioe
 original_authors: []
-publisher: chuokoron
+publisher: akita
 magazine: champion
 demographic: shounen
 genres:
-- horror
-- supernatural
 - drama
+- horror
+- mind-game
 synopsis: イジメられっ子で根暗な浦見魔太郎は、さまざまな人物から嫌がらせを受ける。だが我慢できないイジメには、うらみ念法という超能力やオカルトの品を使い、残虐な手段で復讐を果たしていく。
 anime_adapted: false
 alternative_titles:
@@ -169,12 +169,138 @@ editions:
     isbn13: '9784124102000'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/4111/2000001844111.jpg?_ex=300x300
     release_date: '1988-07-22'
+- type: bunkobon
+  label: 文庫版
+  publisher: 中央公論社
+  imprint: 中公文庫コミック版
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784122028487'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8487/9784122028487.jpg?_ex=200x200
+    release_date: '1997-04-18'
+  - number: 2
+    asin: null
+    isbn13: '9784122028494'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8494/9784122028494.jpg?_ex=200x200
+    release_date: '1997-04-18'
+  - number: 3
+    asin: null
+    isbn13: '9784122028685'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8685/9784122028685.jpg?_ex=200x200
+    release_date: '1997-05-18'
+  - number: 4
+    asin: null
+    isbn13: '9784122028692'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8692/9784122028692.jpg?_ex=200x200
+    release_date: '1997-05-18'
+  - number: 5
+    asin: null
+    isbn13: '9784122028852'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8852/9784122028852.jpg?_ex=200x200
+    release_date: '1997-06-18'
+  - number: 6
+    asin: null
+    isbn13: '9784122028869'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8869/9784122028869.jpg?_ex=200x200
+    release_date: '1997-06-18'
+  - number: 7
+    asin: null
+    isbn13: '9784122029071'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9071/9784122029071.jpg?_ex=200x200
+    release_date: '1997-07-18'
+  - number: 8
+    volume_label: voL.8
+    asin: null
+    isbn13: '9784122029088'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9088/9784122029088.jpg?_ex=200x200
+    release_date: '1997-07-18'
+- type: standard
+  label: 新装版（1999）
+  publisher: 秋田書店
+  imprint: 少年チャンピオン・コミックス
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784253058117'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8117/9784253058117.jpg?_ex=300x300
+    release_date: 1999-12
+  - number: 2
+    asin: null
+    isbn13: '9784253058124'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8124/9784253058124.jpg?_ex=300x300
+    release_date: 1999-12
+  - number: 3
+    asin: null
+    isbn13: '9784253058131'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8131/9784253058131.jpg?_ex=300x300
+    release_date: 2000-01
+  - number: 4
+    asin: null
+    isbn13: '9784253058148'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8148/9784253058148.jpg?_ex=300x300
+    release_date: 2000-01
+  - number: 5
+    asin: null
+    isbn13: '9784253058155'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8155/9784253058155.jpg?_ex=300x300
+    release_date: 2000-02
+  - number: 6
+    asin: null
+    isbn13: '9784253058162'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8162/9784253058162.jpg?_ex=300x300
+    release_date: 2000-02
+  - number: 7
+    asin: null
+    isbn13: '9784253058179'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8179/9784253058179.jpg?_ex=300x300
+    release_date: 2000-03
+  - number: 8
+    asin: null
+    isbn13: '9784253058186'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8186/9784253058186.jpg?_ex=300x300
+    release_date: 2000-03
+  - number: 9
+    asin: null
+    isbn13: '9784253058193'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8193/9784253058193.jpg?_ex=300x300
+    release_date: 2000-04
+  - number: 10
+    asin: null
+    isbn13: '9784253058209'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8209/9784253058209.jpg?_ex=300x300
+    release_date: 2000-04
+  - number: 11
+    asin: null
+    isbn13: '9784253058216'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8216/9784253058216.jpg?_ex=300x300
+    release_date: 2000-05
+  - number: 12
+    asin: null
+    isbn13: '9784253058223'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8223/9784253058223.jpg?_ex=300x300
+    release_date: 2000-05
 publishers:
 - akita
 - chuokoron
 catch: イジメられっ子で根暗な少年が、我慢の限界を超えたとき。うらみ念法による残酷な復讐が始まっていく。
-genres_provisional: true
+anilist_id: 148152
+synonyms:
+- Mataro is Coming!!
+genres_anilist:
+- Drama
+- Horror
+- Psychological
 tags:
+- name: Shounen
+  category: Demographic
+  rank: 60
+- name: Bullying
+  category: Theme-Drama
+  rank: 60
+- name: Revenge
+  category: Theme-Drama
+  rank: 60
 - name: いじめ
   category: AI
   rank: 55
@@ -184,7 +310,10 @@ tags:
 - name: 超能力
   category: AI
   rank: 55
-- name: Revenge
-  category: AI
-  rank: 55
-other_names: []
+popularity: 49
+work_wikidata_qid: Q11673676
+other_names:
+- lang: zh
+  name: 魔太郎來了！！
+- lang: alt
+  name: Mataro is Coming!!

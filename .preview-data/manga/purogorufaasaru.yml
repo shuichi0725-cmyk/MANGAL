@@ -4,13 +4,13 @@ title: プロゴルファー猿
 title_kana: プロゴルファーサル
 title_romaji: purogorufasaru
 year_started: 1975
-year_ended: 1986
+year_ended: 1987
 status: completed
 authors:
-- name: 藤子不二雄
+- name: 藤子不二雄Ⓐ
   role: writer_artist
-  kana: フジコフジオ
-  romaji: fujikofujio
+  kana: フジコフジオエー
+  romaji: fujikofujioe
 original_authors: []
 publisher: chuokoron
 magazine: weekly-shonen-sunday
@@ -237,7 +237,102 @@ editions:
     asin: null
     isbn13: '9784124101256'
     cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/rakutenkobo-ebooks/cabinet/9832/2000001829832.jpg?_ex=300x300
-    release_date: '1986-01-09'
+    release_date: '1987-01-09'
+- type: standard
+  label: 中公愛蔵版（1989）
+  publisher: 中央公論社
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784120018572'
+    cover_url: null
+    release_date: '1989-10-05'
+  - number: 2
+    asin: null
+    isbn13: '9784120018589'
+    cover_url: null
+    release_date: 1989-11
+  - number: 3
+    asin: null
+    isbn13: '9784120018596'
+    cover_url: null
+    release_date: '1989-12-01'
+  - number: 4
+    asin: null
+    isbn13: '9784120018602'
+    cover_url: null
+    release_date: '1990-01-01'
+  imprint: 中公愛蔵版
+- type: bunkobon
+  label: 文庫版
+  publisher: 中央公論社
+  imprint: 中公文庫コミック版
+  volumes:
+  - number: 1
+    asin: null
+    isbn13: '9784122021501'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1501/9784122021501.jpg?_ex=200x200
+    release_date: '1994-09-18'
+  - number: 2
+    asin: null
+    isbn13: '9784122021518'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1518/9784122021518.jpg?_ex=200x200
+    release_date: '1994-09-18'
+  - number: 3
+    asin: null
+    isbn13: '9784122021525'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1525/9784122021525.jpg?_ex=200x200
+    release_date: '1994-09-18'
+  - number: 4
+    asin: null
+    isbn13: '9784122021709'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1709/9784122021709.jpg?_ex=200x200
+    release_date: '1994-10-18'
+  - number: 5
+    asin: null
+    isbn13: '9784122021716'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1716/9784122021716.jpg?_ex=200x200
+    release_date: '1994-10-18'
+  - number: 6
+    asin: null
+    isbn13: '9784122021723'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1723/9784122021723.jpg?_ex=200x200
+    release_date: '1994-10-18'
+  - number: 7
+    asin: null
+    isbn13: '9784122021921'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1921/9784122021921.jpg?_ex=200x200
+    release_date: '1994-11-18'
+  - number: 8
+    asin: null
+    isbn13: '9784122021938'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1938/9784122021938.jpg?_ex=200x200
+    release_date: '1994-11-18'
+  - number: 9
+    asin: null
+    isbn13: '9784122021945'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1945/9784122021945.jpg?_ex=200x200
+    release_date: '1994-11-19'
+  - number: 10
+    asin: null
+    isbn13: '9784122022140'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2140/9784122022140.jpg?_ex=200x200
+    release_date: '1994-12-18'
+  - number: 11
+    asin: null
+    isbn13: '9784122022157'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2157/9784122022157.jpg?_ex=200x200
+    release_date: '1994-12-18'
+  - number: 12
+    asin: null
+    isbn13: '9784122022355'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2355/9784122022355.jpg?_ex=200x200
+    release_date: '1995-01-18'
+  - number: 13
+    asin: null
+    isbn13: '9784122022362'
+    cover_url: https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2362/9784122022362.jpg?_ex=200x200
+    release_date: '1995-01-18'
 publishers:
 - chuokoron
 - shogakukan
@@ -253,6 +348,9 @@ tags:
 - name: Shounen
   category: Demographic
   rank: 60
+- name: Gambling
+  category: AI
+  rank: 55
 popularity: 22
 work_wikidata_qid: Q11336009
 other_names:
