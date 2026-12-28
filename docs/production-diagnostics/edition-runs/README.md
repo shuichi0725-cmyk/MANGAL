@@ -16,7 +16,7 @@
 | 「ジャンプコミックスセレクション」をコンビニ版と間違えて消していた版を戻した | 18頁 150冊 |
 | 抜けていた巻を足した | はじめの6冊 + 版の途中で抜けていた94冊(楽天・国会図書館で1冊ずつ確かめた) |
 
-- 1冊ごとの「出す・出さない理由」= `data/seeds/edition-runs.tsv`(12/28 夜で19,681行)。目で見て決めた控え = `data/seeds/edition-runs-rulings.tsv`。
+- 1冊ごとの「出す・出さない理由」= `data/seeds/edition-runs.tsv`(12/28 夜で19,751行)。目で見て決めた控え = `data/seeds/edition-runs-rulings.tsv`。
 - 戻す時の控え = `.cache/go1228-bak-20261228/`。操作の記録 = `data/seeds/audit-fix-changelog.jsonl`(2026-12-28)。
 
 ## 元の記録に無い「元の版」を足した(2026-12-28 夜・ユーザ「完了後2を開始して」)
@@ -37,6 +37,34 @@
 - **足す時の手順**: outside-books.tsv に1行 → `python scripts/_edition_runs.py plan --write` → `.cache/edition-runs/changed.txt` の頁だけ反映。
 - 足した本の書影は、楽天に絵の在る物は全部付いている(残りは楽天にも絵が無い)。
 - 戻す時の控え = `.cache/orig1228/before_pages/`(頁)・`.cache/orig1228/bak/`(データ)。
+
+## 同じ漫画の2つの頁を1つにした 12組(2026-12-28 夜・ユーザ「全部まとめて」)
+
+| 残した頁(アドレス) | まとめた頁 | まとめた後のタブ |
+|---|---|---|
+| pro-golfer-saru プロゴルファー猿 | purogorufaa-saru | 小学館19(1975)・中央公論社22・愛蔵版4(1989)・文庫13 |
+| matarou-ga-kuru 魔太郎がくる!! | matarou-ga-kuru-2020 | 秋田書店13(1973)・中央公論社14・文庫8・新装版12(1999) |
+| bakeru-kun バケルくん | bakeru-kun-2005 | てんとう虫2(1978)・中央公論社3・ぴっかぴか5・大全集1 |
+| birth BIRTH(題を「バース」から本の題に) | birth-2002 | スコラ2(1998)・ソニー6・幻冬舎9 |
+| pin-pin-pin ピン!ピン!ピン! | etchi-de-happy-pin-pin-pin | 1988年の版3・1996年の版3 |
+| aoharu-tetsudou 青春鉄道 | seishun-tetsudou-2027-nendoban | 本編4・年度版17 |
+| akuma-kun-sennen-oukoku 悪魔くん千年王国 | sennenoukoku | 集英社3(1971)・汐文社3・KCスペシャル2・文庫1・講談社3(1989)・1998年の版2 |
+| fancy-dance ファンシイダンス | fanshii-dance | 小学館9(1985)・1994年の版6・文庫5 |
+| ninpou-juuban-shoubu-shirato 忍法十番勝負 | ninpou-juuban-shoubu | 変わらない(同じ本が2頁に在った) |
+| romancing-saga-2 Romancing Sa・Ga 2 | romanshingu-saga | 徳間3(1994)・復刊3(2025) |
+| ore-bushi 俺節 | orebushi-remaster-ban | 小学館9(1991)・リマスター版4(2026) |
+| nibelung-no-yubiwa ニーベルングの指環 | siegfried | 新潮コミック3(1992)・2002年の版8・完全版4(2025) |
+
+- 消えた本は0。古いアドレスは残した頁へ転送する(`data/slug-aliases.yml`)。まとめた理由は1組ずつ `data/seeds/page-dedup.yml`、戻す時の控え = `.cache/m12-1228/pages/`(頁)・`.cache/m12-1228/bak/`(データ)。
+- 版の道具の間違いも1つ直した: 藤子・F・不二雄 = 藤子不二雄 の決まりが、別名の表の「空白だけの違い」の行で消えていた。
+  そのせいで元の版が出ていなかった3頁(中年スーパーマン左江内氏 1979・モジャ公 1971・ポコニャン 1978)も直った。
+- **頁をまとめる手順**(次にする時):
+  1. `page-dedup.yml`(drop → canonical)と `slug-aliases.yml`(古い名前 → 残す頁。古い名前を行き先にしている行も替える)。
+  2. `series-merge.yml` に両方の元の記録の鍵を1組で書く(同じ題の別の漫画の鍵を入れない)。
+  3. なくなる頁の名前で書いた種を残す頁へ移す: outside-books / edition-runs-rulings / extra-editions / 作者・題・掲載誌・完結・タグ・試し読み。
+     予約から作った頁は `preorder-pages/<名前>.yml` も消す(残すと頁がまた作られる)。`volumes-supplement*.yml` の巻は必ず通常版のタブへ入るので、別の版の巻は outside-books へ移す。
+  4. `_edition_runs.py scan --stems <残す頁の一覧>` → `plan` → `try --jobs 3 --stems …` → 今の2頁と比べる(ISBN が全部在るか・日付・作者・年)→ `plan --write` → 種を commit → `_reflect-targeted.py --only-file … --drop <なくなる頁>`。
+  5. `_gen-zenshuu-data.py`(全集の棚)・`_exists.py --build`・転送が1回で実在の頁に着くか。
 
 ## なぜ間違えたか
 
@@ -61,7 +89,6 @@
 | `rakuten-only.tsv` | 元の記録に無く、どの頁にも出ていない本(楽天の手元データにだけ在る)。元の版は足し終わり(残りは機動戦士Zガンダムの1冊=`by-hand.tsv`)。**後の版・続き 1,170頁3,573冊**(文庫の出し直し・途中から抜けている巻など)は手つかず。道具 = `scripts/_edition_runs_rakuten.py`(約20秒)。決めた本は outside-books.tsv に書くと一覧から消える |
 | `../edition-runs-missing.tsv` | 月次 #44 の一覧。手で版を決めていた頁で元の版が出ていない物 160(12/28 夜)・題が少しちがう版 358 など |
 | `konbini.tsv` | コンビニ版の疑い 44頁83冊(値段が314〜419円・「漫画スーパーワイド」の印・400ページ前後で500〜700円)。レーベルの名前では言い切れない |
-| `merge-candidates.tsv` | 同じ作品が2つの頁に分かれている組 12(プロゴルファー猿・魔太郎がくる!!・バケルくん・BIRTH・ピン!ピン!ピン!・青春鉄道を 12/28 夜に足した) |
 | `by-hand.tsv` | 機械では直せず、手で並べる頁・裁定待ちの作品。1つの版だけに固定した頁の残り 131 もここ |
 | `missing-volumes.tsv` | 発売されたか分からない巻 6(楽天に日付が無い) |
 | `two-artists.tsv` | 描いた人のちがう本が1つの頁に混ざっている頁(14) |

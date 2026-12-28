@@ -17,7 +17,7 @@ metadata:
 - [⏳コンビニ掃引(裁定待ち3)](konbini_sweep_2026_08_state.md)
 - [⏳巻抜けper-case仕上げ](volgap_per_case_cleanup_state.md)
 - [⏳特装版混入是正(残3)](special_edition_fix_state.md)
-- [⏳元の版が出ていない型=12/28 に3,243頁を直した・残り=元の記録に無い元の版314頁ほか(Go待ち)](edition_typemerge_hides_volumes.md)
+- [⏳元の版が出ていない型=12/28 に3,243頁を直した・元の記録に無い元の版も足し・同じ漫画の2頁12組も1つに・残り=後の版ほか(Go待ち)](edition_typemerge_hides_volumes.md)
 - [⏳ISBNダブリ潰し](isbn_dup_cleanup_state.md)
 - [⏳巻番号残40件](volnum_remaining_merge_collection.md)
 - [⏳①裁定の見なおし表](unlisted_volumes_review_state.md)
