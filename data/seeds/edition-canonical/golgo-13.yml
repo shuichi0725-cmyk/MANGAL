@@ -1221,6 +1221,15 @@ compact_edition:
   - number: 177
     isbn13: '9784845831289'
     release_date: '2026-03-23'
+  - number: 178
+    isbn13: '9784845831296'
+    release_date: '2026-06-30'
+  - number: 179
+    isbn13: '9784845831302'
+    release_date: '2026-10-30'
+  - number: 180
+    isbn13: '9784845831319'
+    release_date: '2027-02-26'
 open_tail: true
 # ★2026-10-08 ユーザ裁定「外して抜けないように」: edition-overrides の golgo-13(通常版1-220/コンパクト177/文庫40)を外した。
 #   override が通常版を固定していたため open_tail(末尾追随)が効かず、221-223巻を毎回本体へ手で足していた。

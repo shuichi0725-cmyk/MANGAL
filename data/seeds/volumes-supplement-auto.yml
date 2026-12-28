@@ -4390,7 +4390,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fool-night gate=題完全一致+版prefix9784098+日付整合+著者OK
-- series_keys: &id005
+- series_keys: &id004
   - qid:Q11590692|name:不沈戦艦紀伊
   qid: null
   number: 3
@@ -4403,7 +4403,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fuchin-senkan-kii gate=題完全一致+版prefix9784056+日付整合+著者OK
-- series_keys: *id005
+- series_keys: *id004
   qid: null
   number: 4
   isbn13: '9784056023695'
@@ -4562,7 +4562,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=gekidou gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: &id006
+- series_keys: &id005
   - qid:Q7677523|name:劇光仮面
   qid: null
   number: 6
@@ -4575,7 +4575,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=gekikou-kamen gate=題完全一致+版prefix9784098+日付整合+著者OK
-- series_keys: *id006
+- series_keys: *id005
   qid: null
   number: 8
   isbn13: '9784098637379'
@@ -4721,7 +4721,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=goukon-ni-ittara-onna-ga-inakatta-hanashi gate=題完全一致+版prefix9784757+日付整合+著者OK
-- series_keys: &id007
+- series_keys: &id006
   - name:門馬司|name:ギルティサークル
   - qid:Q126005398|name:ギルティサークル
   qid: null
@@ -4735,7 +4735,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=guilty-circle gate=題完全一致+版prefix9784065+日付整合+著者OK
-- series_keys: *id007
+- series_keys: *id006
   qid: null
   number: 21
   isbn13: '9784065446492'
@@ -4881,7 +4881,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=hanabi-chan-wa-okuregachi gate=題完全一致+版prefix9784864+日付整合+著者OK
-- series_keys: &id008
+- series_keys: &id007
   - qid:Q11513052|name:花ざかり大黒屋本舗
   qid: null
   number: 2
@@ -4894,7 +4894,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=hanazakari-daikokuya-honpo gate=題完全一致+版prefix9784575+日付整合+著者OK
-- series_keys: *id008
+- series_keys: *id007
   qid: null
   number: 3
   isbn13: '9784575333756'
@@ -4906,7 +4906,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=hanazakari-daikokuya-honpo gate=題完全一致+版prefix9784575+日付整合+著者OK
-- series_keys: *id008
+- series_keys: *id007
   qid: null
   number: 4
   isbn13: '9784575334395'
@@ -5202,7 +5202,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=hitori-camp-shitara-isekai-ni-teni-shita-hanashi gate=題完全一致+版prefix9784575+日付整合+著者OK
-- series_keys: &id009
+- series_keys: &id008
   - qid:Q17217827|name:ハニーレモンソーダ
   qid: null
   number: 28
@@ -5215,7 +5215,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=honey-lemon-soda gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: *id009
+- series_keys: *id008
   qid: null
   number: 30
   isbn13: '9784088678283'
@@ -6821,7 +6821,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=mato-seihei-no-slave gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: &id010
+- series_keys: &id009
   - qid:Q1048873|name:女神の標的
   qid: null
   number: 3
@@ -6834,7 +6834,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=megami-no-hyouteki gate=題完全一致+版prefix9784098+日付整合+著者OK
-- series_keys: *id010
+- series_keys: *id009
   qid: null
   number: 7
   isbn13: '9784098636655'
@@ -6952,7 +6952,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=mobile-suit-gundam-akai-san-kyosei gate=題完全一致+版prefix9784041+日付整合+著者OK
-- series_keys: &id011
+- series_keys: &id010
   - qid:Q1062486|name:機動戦士ガンダムラストホライズン
   qid: null
   number: 4
@@ -6965,7 +6965,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=mobile-suit-gundam-last-horizon gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: *id011
+- series_keys: *id010
   qid: null
   number: 6
   isbn13: '9784088940366'
@@ -7577,7 +7577,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=omae-imouto-janakute-iinazuke-datta-no-kayo gate=題完全一致+版prefix9784049+日付整合+著者OK
-- series_keys: &id012
+- series_keys: &id011
   - qid:Q17230522|name:お姉ちゃんの翠くん
   qid: null
   number: 7
@@ -7590,7 +7590,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=onee-chan-no-midori-kun gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: *id012
+- series_keys: *id011
   qid: null
   number: 10
   isbn13: '9784088432144'
@@ -8047,7 +8047,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=ryokuin-no-kanmuri gate=題完全一致+版prefix9784758+日付整合+著者OK
-- series_keys: &id013
+- series_keys: &id012
   - name:epina|name:竜に育てられた最強
   - name:epina|name:竜に育てられた最強|sub:全てを極めた少年は人間界を無双する
   - name:epina|name:竜に育てられた最強|sub:全てを極めた少年は人間界を無双する.
@@ -8062,7 +8062,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=ryuu-ni-sodaterareta-saikyou gate=題完全一致+版prefix9784408+日付整合+著者OK
-- series_keys: *id013
+- series_keys: *id012
   qid: null
   number: 7
   isbn13: '9784408642161'
@@ -8479,7 +8479,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=smoke-blue-no-ame-nochi-hare gate=題完全一致+版prefix9784046+日付整合+著者OK
-- series_keys: &id014
+- series_keys: &id013
   - name:辻次夕日郎|name:スノウボールアース
   qid: null
   number: 8
@@ -8492,7 +8492,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=snowball-earth gate=題完全一致+版prefix9784098+日付整合+著者OK
-- series_keys: *id014
+- series_keys: *id013
   qid: null
   number: 10
   isbn13: '9784098636600'
@@ -8585,7 +8585,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=subete-no-jinrui-o-hakai-suru-sorera-wa-saisei-dekinai gate=題完全一致+版prefix9784041+日付整合+著者OK
-- series_keys: &id015
+- series_keys: &id014
   - name:SAHA|name:末っ子皇女殿下
   qid: null
   number: 6
@@ -8598,7 +8598,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=suekko-koujo-denka gate=題完全一致+版prefix9784046+日付整合+著者OK
-- series_keys: *id015
+- series_keys: *id014
   qid: null
   number: 8
   isbn13: '9784046854551'
@@ -8972,7 +8972,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=tokyo-hinkon-joshi gate=題完全一致+版prefix9784098+日付整合+著者OK
-- series_keys: &id016
+- series_keys: &id015
   - qid:Q11259209|name:東京物語
   qid: null
   number: 7
@@ -8985,7 +8985,7 @@ volumes:
   source: rakuten-local
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=tokyo-monogatari gate=題完全一致+版prefix9784088+日付整合+著者OK
-- series_keys: *id016
+- series_keys: *id015
   qid: null
   number: 8
   isbn13: '9784088572888'
@@ -9776,7 +9776,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=doctor-hankotsui gate=題完全一致+版prefix9784537+日付整合+著者OK
-- series_keys: &id017
+- series_keys: &id016
   - qid:Q11260369|name:ファイアーエムブレム 聖戦の系譜
   - qid:Q11260369|name:ファイアーエムブレム聖戦の系譜
   qid: null
@@ -9790,7 +9790,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fire-emblem-seisen-no-keifu gate=題完全一致+版prefix9784889+日付整合+著者OK
-- series_keys: *id017
+- series_keys: *id016
   qid: null
   number: 9
   isbn13: '9784889917482'
@@ -9802,7 +9802,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fire-emblem-seisen-no-keifu gate=題完全一致+版prefix9784889+日付整合+著者OK
-- series_keys: *id017
+- series_keys: *id016
   qid: null
   number: 10
   isbn13: '9784889917543'
@@ -9814,7 +9814,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fire-emblem-seisen-no-keifu gate=題完全一致+版prefix9784889+日付整合+著者OK
-- series_keys: *id017
+- series_keys: *id016
   qid: null
   number: 11
   isbn13: '9784889917642'
@@ -9826,7 +9826,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=fire-emblem-seisen-no-keifu gate=題完全一致+版prefix9784889+日付整合+著者OK
-- series_keys: &id018
+- series_keys: &id017
   - name:高橋三千綱|name:元祖Dr.タイフーン
   qid: null
   number: 7
@@ -9839,7 +9839,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=ganso-doku-typhoon gate=題完全一致+版prefix9784575+日付整合+著者MISMATCH
-- series_keys: *id018
+- series_keys: *id017
   qid: null
   number: 11
   isbn13: '9784575824582'
@@ -9864,7 +9864,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=horikou-hanemono-ranger gate=題完全一致+版prefix9784253+日付整合+著者OK
-- series_keys: &id019
+- series_keys: &id018
   - qid:Q967455|name:小池一夫のザ・シビゴルフ
   qid: null
   number: 3
@@ -9877,7 +9877,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=koike-kazuo-no-za-shibi-golf gate=題完全一致+版prefix9784915+日付整合+著者MISMATCH
-- series_keys: *id019
+- series_keys: *id018
   qid: null
   number: 4
   isbn13: '9784915289033'
@@ -9889,7 +9889,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-04'
   note: 巻抜けローカル楽天種fill slug=koike-kazuo-no-za-shibi-golf gate=題完全一致+版prefix9784915+日付整合+著者MISMATCH
-- series_keys: *id019
+- series_keys: *id018
   qid: null
   number: 5
   isbn13: '9784915289040'
@@ -11964,7 +11964,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-08'
   note: 楽天予約ハーベスト① slug=mobile-zekki-gundam-sequel
-- series_keys: &id020
+- series_keys: &id019
   - name:ソラジマ|name:愛されてる場合じゃないの
   qid: null
   number: 5
@@ -11977,7 +11977,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-08'
   note: 楽天予約ハーベスト① slug=aisareteru-baai-ja-nai-no
-- series_keys: *id020
+- series_keys: *id019
   qid: null
   number: 4
   isbn13: '9784046604910'
@@ -12703,7 +12703,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-14'
   note: 楽天予約ハーベスト① slug=toppuu-gp
-- series_keys: &id021
+- series_keys: &id020
   - name:吉谷光平|name:今どきの若いモンは
   qid: null
   number: 4
@@ -12718,7 +12718,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id021
+- series_keys: *id020
   qid: null
   number: 2
   isbn13: '9784868660491'
@@ -12732,7 +12732,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id021
+- series_keys: *id020
   qid: null
   number: 1
   isbn13: '9784868660484'
@@ -12746,7 +12746,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id021
+- series_keys: *id020
   qid: null
   number: 6
   isbn13: '9784868660538'
@@ -12760,7 +12760,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id021
+- series_keys: *id020
   qid: null
   number: 5
   isbn13: '9784868660521'
@@ -12774,7 +12774,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id021
+- series_keys: *id020
   qid: null
   number: 3
   isbn13: '9784868660507'
@@ -12854,7 +12854,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-14'
   note: 楽天予約ハーベスト① slug=mizu-mahou-nante-tsukaenai-to-tsuihousareta-kedo-mizu-ga-bannou-dato-kigatsuki-mizu-no-kenja
-- series_keys: &id022
+- series_keys: &id021
   - qid:Q11398666|name:スリースター
   qid: null
   number: 1
@@ -12869,7 +12869,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=three-star
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id022
+- series_keys: *id021
   qid: null
   number: 2
   isbn13: '9784868660422'
@@ -13165,7 +13165,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-14'
   note: 楽天予約ハーベスト① slug=ato-wa-go-jiyuu-ni-douzo
-- series_keys: &id023
+- series_keys: &id022
   - qid:Q2696742|name:電撃デイジー
   qid: null
   number: 2
@@ -13178,7 +13178,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-08-14'
   note: 楽天予約ハーベスト① slug=dengeki-daisy
-- series_keys: *id023
+- series_keys: *id022
   qid: null
   number: 1
   isbn13: '9784091795250'
@@ -14850,7 +14850,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: &id024
+- series_keys: &id023
   - qid:Q460877|name:秘密 season0
   - qid:Q460877|name:秘密season0
   number: 11
@@ -14862,7 +14862,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: *id024
+- series_keys: *id023
   number: 12
   isbn13: '9784592222927'
   release_date: '2025-02-20'
@@ -15007,7 +15007,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: &id025
+- series_keys: &id024
   - name:蒼木スピカ|name:乙女怪獣キャラメリゼ
   number: 8
   isbn13: '9784046841001'
@@ -15018,7 +15018,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: *id025
+- series_keys: *id024
   number: 9
   isbn13: '9784046852137'
   release_date: '2025-12-23'
@@ -15028,7 +15028,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: &id026
+- series_keys: &id025
   - qid:Q11675407|name:ラーメン大好き小泉さん
   number: 14
   isbn13: '9784253004343'
@@ -15039,7 +15039,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: *id026
+- series_keys: *id025
   number: 15
   isbn13: '9784253013475'
   release_date: '2026-05-08'
@@ -15137,7 +15137,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: &id027
+- series_keys: &id026
   - name:秋ひろな|name:社内ビッチちゃんは今日もときめきが止められない
   number: 1
   isbn13: '9784098730063'
@@ -15148,7 +15148,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: *id027
+- series_keys: *id026
   number: 2
   isbn13: '9784098730070'
   release_date: '2024-11-26'
@@ -15235,7 +15235,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: &id028
+- series_keys: &id027
   - qid:Q997953|name:Wジュリエット2
   number: 4
   isbn13: '9784592214441'
@@ -15246,7 +15246,7 @@ volumes:
   source: rakuten-live
   added_at: '2026-08-27'
   note: '巻抜け見直し(最新刊2026年層96頁): 楽天live 5ゲート(size/レーベル/著者/ISBN帯/日付)+目視精査'
-- series_keys: *id028
+- series_keys: *id027
   number: 5
   isbn13: '9784592214458'
   release_date: '2016-04-20'
@@ -16078,7 +16078,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=yuu-m-ee-mikakunin-sougou-kakutougi
-- series_keys: &id033
+- series_keys: &id032
   - qid:Q3509589|name:史上最強の弟子ケンイチ
   qid: null
   number: 4
@@ -16117,7 +16117,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=fushigi-yuugi-byakko-senki
-- series_keys: &id029
+- series_keys: &id028
   - qid:Q16770337|name:名探偵マーニー
   qid: null
   number: 10
@@ -16132,7 +16132,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 11
   isbn13: '9784253021074'
@@ -16146,7 +16146,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 9
   isbn13: '9784253021050'
@@ -16173,7 +16173,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=youkai-gakkou-no-sensei-hajimemashita
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 6
   isbn13: '9784253021029'
@@ -16187,7 +16187,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 5
   isbn13: '9784253021012'
@@ -16201,7 +16201,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 7
   isbn13: '9784253021036'
@@ -16215,7 +16215,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 8
   isbn13: '9784253021043'
@@ -16308,7 +16308,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=mou-yamete-kaifuku-shinaide-kenja-sama
-- series_keys: &id030
+- series_keys: &id029
   - qid:Q11280478|name:馬賭け
   qid: null
   number: 7
@@ -16321,7 +16321,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=umakake
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 1
   isbn13: '9784253020824'
@@ -16335,7 +16335,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=meitantei-maanii
   edition_label: チャンピオンREDコミックス版
   imprint: チャンピオンREDコミックス
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 3
   isbn13: '9784253020848'
@@ -16375,7 +16375,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=zange
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 2
   isbn13: '9784253020831'
@@ -16402,7 +16402,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=shounan-bakusouzoku-first-flag
-- series_keys: *id030
+- series_keys: *id029
   qid: null
   number: 6
   isbn13: '9784253020916'
@@ -16414,7 +16414,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=umakake
-- series_keys: *id029
+- series_keys: *id028
   qid: null
   number: 4
   isbn13: '9784253020855'
@@ -16534,7 +16534,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=perfect-glitter
-- series_keys: &id031
+- series_keys: &id030
   - name:いちかわ壱|name:ただいま、おかえり
   qid: null
   number: 2
@@ -16549,7 +16549,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=tadaima-okaeri
-- series_keys: *id031
+- series_keys: *id030
   qid: null
   number: 1
   isbn13: '9784867871966'
@@ -16706,7 +16706,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=mizudako-chan-kara-wa-nigerarenai
-- series_keys: &id032
+- series_keys: &id031
   - name:Gae|name:枯れた花に涙を
   qid: null
   number: 7
@@ -16746,7 +16746,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=nekoneko-youjo-no-aijou-gohan
-- series_keys: *id032
+- series_keys: *id031
   qid: null
   number: 8
   isbn13: '9784813766858'
@@ -16772,7 +16772,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=hodonaku-owakare-desu
-- series_keys: *id033
+- series_keys: *id032
   qid: null
   number: 2
   isbn13: '9784098548613'
@@ -16784,7 +16784,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=shijou-saikyou-no-deshi-kenichi
-- series_keys: &id034
+- series_keys: &id033
   - name:Neno|name:お嬢の愛は俺のもの
   qid: null
   number: 4
@@ -16797,7 +16797,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-02'
   note: 楽天予約ハーベスト① slug=ojou-no-ai-wa-ore-no-mono
-- series_keys: *id034
+- series_keys: *id033
   qid: null
   number: 5
   isbn13: '9784813766711'
@@ -33213,7 +33213,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=kenkou-de-bunkateki-na-saitei-gendo-no-seikatsu
-- series_keys: &id036
+- series_keys: &id035
   - qid:Q11670885|name:土竜の唄
   qid: null
   number: 97
@@ -33385,7 +33385,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=oshi-kimono
-- series_keys: &id035
+- series_keys: &id034
   - name:ChristieAgatha|name:そして誰もいなくなった
   qid: null
   number: 2
@@ -33398,7 +33398,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=soshite-daremo-inakunatta
-- series_keys: *id035
+- series_keys: *id034
   qid: null
   number: 3
   isbn13: '9784152105707'
@@ -33410,7 +33410,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=soshite-daremo-inakunatta
-- series_keys: *id035
+- series_keys: *id034
   qid: null
   number: 1
   isbn13: '9784152105684'
@@ -33502,7 +33502,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=meikyuu-metro
-- series_keys: &id037
+- series_keys: &id036
   - name:坂石遊作|name:才女のお世話|sub:高嶺の花だらけな名門校で、学院一のお嬢様 (生活能力皆無) を陰ながらお世話することになりました
   qid: null
   number: 7
@@ -33515,7 +33515,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=saijo-no-osewa
-- series_keys: *id036
+- series_keys: *id035
   qid: null
   number: 96
   isbn13: '9784091530585'
@@ -33527,7 +33527,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=mogura-no-uta
-- series_keys: *id037
+- series_keys: *id036
   qid: null
   number: 3
   isbn13: '9784798636412'
@@ -33539,7 +33539,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=saijo-no-osewa
-- series_keys: *id037
+- series_keys: *id036
   qid: null
   number: 4
   isbn13: '9784798638935'
@@ -33551,7 +33551,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=saijo-no-osewa
-- series_keys: *id037
+- series_keys: *id036
   qid: null
   number: 5
   isbn13: '9784798640211'
@@ -33563,7 +33563,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-07'
   note: 楽天予約ハーベスト① slug=saijo-no-osewa
-- series_keys: *id037
+- series_keys: *id036
   qid: null
   number: 6
   isbn13: '9784798641874'
@@ -35166,7 +35166,7 @@ volumes:
   pages: null
   publisher: 双葉社
   edition_type: standard
-  title_display: ダンジョン配信を切り忘れた有名配信者を助けたら、伝説の探索者としてバズりはじめた〜陰キャの俺、謎󠄀スキルだと思っていた《ルール無視》でうっかり無双〜（5）
+  title_display: "ダンジョン配信を切り忘れた有名配信者を助けたら、伝説の探索者としてバズりはじめた〜陰キャの俺、謎\U000E0100スキルだと思っていた《ルール無視》でうっかり無双〜（5）"
   source: rakuten-preorder
   added_at: '2026-09-14'
   note: 楽天予約ハーベスト① slug=dungeon-haishin-o-kiriwasureta-yuumei-haishinsha-o-tasuketara-densetsu-no-tansakusha-toshite-bazuri
@@ -36097,7 +36097,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-19'
   note: 楽天予約ハーベスト① slug=yoake-o-kou-kemonotachi
-- series_keys: &id038
+- series_keys: &id037
   - name:酒井ゆかり|name:恋する天使は罪深い
   qid: null
   number: 4
@@ -36123,7 +36123,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-19'
   note: 楽天予約ハーベスト① slug=oshi-ni-amagami
-- series_keys: *id038
+- series_keys: *id037
   qid: null
   number: 5
   isbn13: '9784592226031'
@@ -37829,7 +37829,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=hp-5-desu-kedo-auto-heal-ga-areba-shinimasen stem=eichipiigodesukedoootohiirugaarebashinimasen
-- series_keys: &id039
+- series_keys: &id038
   - qid:Q725387|name:聖闘士(セイント)星矢Final Edition
   qid: null
   number: 16
@@ -37842,7 +37842,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=saint-seiya-final-edition
-- series_keys: *id039
+- series_keys: *id038
   qid: null
   number: 15
   isbn13: '9784253018852'
@@ -37880,7 +37880,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=hikuidori-imamura stem=hikuidori-imamura-2025
-- series_keys: &id040
+- series_keys: &id039
   - qid:Q11262850|name:幽閉令嬢の気ままな異世界生活
   qid: null
   number: 3
@@ -37893,7 +37893,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=yuuhei-reijou-no-kimama-na-isekai-seikatsu
-- series_keys: *id040
+- series_keys: *id039
   qid: null
   number: 2
   isbn13: '9784801990982'
@@ -38664,7 +38664,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=nikoniko-genki-happy-chan stem=nikonikogenkihappiichan
-- series_keys: &id041
+- series_keys: &id040
   - name:雨宮ケント|name:回撃のキナト
   qid: null
   number: 3
@@ -38677,7 +38677,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=kaigeki-no-kinato stem=kaigekinokinato
-- series_keys: *id041
+- series_keys: *id040
   qid: null
   number: 4
   isbn13: '9784088852904'
@@ -39300,7 +39300,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=uchi-no-luka-nara stem=uchinorukanara-kaigainosugoiinutowagayanoaikendotchimotamaran
-- series_keys: &id042
+- series_keys: &id041
   - name:伊藤祐靖|name:邦人奪還
   qid: null
   number: 3
@@ -39313,7 +39313,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-09-24'
   note: 楽天予約ハーベスト① slug=houjin-dakkan
-- series_keys: *id042
+- series_keys: *id041
   qid: null
   number: 4
   isbn13: '9784107729798'
@@ -40479,7 +40479,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-03'
   note: 楽天予約ハーベスト① slug=koisuru-intelligence
-- series_keys: &id043
+- series_keys: &id042
   - qid:Q18817764|name:グラスハート
   qid: null
   number: 3
@@ -40505,7 +40505,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-03'
   note: 楽天予約ハーベスト① slug=kami-no-techigai-de-shindara-cheat-gantsumi-de-isekai-ni-hourikomaremashita
-- series_keys: *id043
+- series_keys: *id042
   qid: null
   number: 2
   isbn13: '9784344858398'
@@ -42502,7 +42502,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=9-banme-no-musashi-ghost-and-gray
-- series_keys: &id044
+- series_keys: &id043
   - qid:Q448707|name:天は赤い河のほとり
   qid: null
   number: 3
@@ -42515,7 +42515,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=aizouban-sora-wa-akai-kawa-no-hotori
-- series_keys: *id044
+- series_keys: *id043
   qid: null
   number: 4
   isbn13: '9784098735525'
@@ -42527,7 +42527,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=aizouban-sora-wa-akai-kawa-no-hotori
-- series_keys: *id044
+- series_keys: *id043
   qid: null
   number: 5
   isbn13: '9784098736294'
@@ -42696,7 +42696,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=fu-honidesu-ga-naruse-ni-to-saremashita
-- series_keys: &id045
+- series_keys: &id044
   - qid:Q1906779|name:元祖!コボちゃん
   qid: null
   number: 4
@@ -42709,7 +42709,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=ganso-kobo-chan
-- series_keys: *id045
+- series_keys: *id044
   qid: null
   number: 5
   isbn13: '9784832210622'
@@ -42812,7 +42812,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=i-sekai-dekasegi-nenshuu-ichi-chouen-o-mochikaeru-kantanna-o-shigoto
-- series_keys: &id046
+- series_keys: &id045
   - name:MUGENUP|name:異世界転生したら、推しの敵役のメイドになりました
   qid: null
   number: 5
@@ -42825,7 +42825,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=i-sekai-tensei-shitara-oshi-no-tekiyaku-no-maid-ni-narimashita
-- series_keys: *id046
+- series_keys: *id045
   qid: null
   number: 6
   isbn13: '9784434386374'
@@ -43163,7 +43163,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=konyakushasama-oujosama-o-yuusen-surunara-o-suki-ni-douzo
-- series_keys: &id047
+- series_keys: &id046
   - name:MUGENUP|name:これは二度目で最後の初恋
   qid: null
   number: 3
@@ -43176,7 +43176,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=kore-wa-nidome-de-saigo-no-hatsukoi
-- series_keys: *id047
+- series_keys: *id046
   qid: null
   number: 4
   isbn13: '9784434386367'
@@ -43475,7 +43475,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=noroi-no-sei-de-yuusha-party-o-tsuihou-sareta-ossan-senshi
-- series_keys: &id048
+- series_keys: &id047
   - name:すかいふぁーむ|name:俺だけ不遇スキルの異世界召喚叛逆記|sub:最弱スキル〈吸収〉が全てを飲み込むまで
   - name:すかいふぁーむ|name:俺だけ不遇スキルの異世界召喚叛逆記|sub:最弱スキル〈吸収〉が全てを飲み込むまで.
   qid: null
@@ -43489,7 +43489,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=ore-dake-fuguu-skill-no-isekai-shoukan-hangyakuki
-- series_keys: *id048
+- series_keys: *id047
   qid: null
   number: 19
   isbn13: '9784088943794'
@@ -43632,7 +43632,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=sanada-mei-wa-idol-no-uso-o-shinjiteru
-- series_keys: &id049
+- series_keys: &id048
   - name:あやき|name:生活マン
   qid: null
   number: 3
@@ -43645,7 +43645,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=seikatsu-man
-- series_keys: *id049
+- series_keys: *id048
   qid: null
   number: 4
   isbn13: '9784088852942'
@@ -43748,7 +43748,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=sheahapi
-- series_keys: &id050
+- series_keys: &id049
   - name:美山薫子|name:心臓の融点
   qid: null
   number: 2
@@ -43761,7 +43761,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=shinzou-no-yuuten
-- series_keys: *id050
+- series_keys: *id049
   qid: null
   number: 3
   isbn13: '9784824018335'
@@ -43799,7 +43799,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=shoujouhime
-- series_keys: &id051
+- series_keys: &id050
   - name:マロン株式|name:消滅した悪役令嬢
   qid: null
   number: 2
@@ -43812,7 +43812,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=shoumetsu-shita-akuyaku-reijou
-- series_keys: *id051
+- series_keys: *id050
   qid: null
   number: 3
   isbn13: '9784434378454'
@@ -44198,7 +44198,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=4-gun-kun-kari
-- series_keys: &id052
+- series_keys: &id051
   - name:系|name:実は性欲スゴイんです…
   qid: null
   number: 3
@@ -44211,7 +44211,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-06'
   note: 楽天予約ハーベスト① slug=jitsu-wa-seiyoku-sugoi-ndesu
-- series_keys: *id052
+- series_keys: *id051
   qid: null
   number: 4
   isbn13: '9784867871782'
@@ -45375,7 +45375,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-08'
   note: 楽天予約ハーベスト① slug=maipeesu-to-aruku
-- series_keys: &id053
+- series_keys: &id052
   - name:餅田まか|name:魔女先輩日報
   qid: null
   number: 6
@@ -45388,7 +45388,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-08'
   note: 楽天予約ハーベスト① slug=majo-senpai-nippou
-- series_keys: *id053
+- series_keys: *id052
   qid: null
   number: 7
   isbn13: '9784253021432'
@@ -48016,7 +48016,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-13'
   note: 楽天予約ハーベスト① slug=teikoku-ichi-no-akujo-ni-dekiai-ga-tomarimasen
-- series_keys: &id054
+- series_keys: &id053
   - name:Gyeoni|name:売られた花嫁は義家族に溺愛される
   qid: null
   number: 4
@@ -48029,7 +48029,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-13'
   note: 楽天予約ハーベスト① slug=urareta-hanayome-wa-gikazoku-ni-dekiai-dekiaisareru
-- series_keys: *id054
+- series_keys: *id053
   qid: null
   number: 5
   isbn13: '9784815645007'
@@ -48709,7 +48709,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=foodies
-- series_keys: &id055
+- series_keys: &id054
   - name:吉田雄太|name:Forward!-フォワード!-
   qid: null
   number: 4
@@ -48724,7 +48724,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=forward
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id055
+- series_keys: *id054
   qid: null
   number: 5
   isbn13: '9784868660996'
@@ -48738,7 +48738,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=forward
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id055
+- series_keys: *id054
   qid: null
   number: 6
   isbn13: '9784868661009'
@@ -49867,7 +49867,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=suuji-de-asobo
-- series_keys: &id056
+- series_keys: &id055
   - name:いちかわ壱|name:ただいま、おかえり
   qid: null
   number: 3
@@ -49882,7 +49882,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-22'
   note: 楽天予約ハーベスト① slug=tadaima-okaeri
-- series_keys: *id056
+- series_keys: *id055
   qid: null
   number: 4
   isbn13: '9784867872055'
@@ -50268,7 +50268,7 @@ volumes:
   source: ndl-backward
   added_at: '2026-10-22'
   note: 後退蒸留A(NDL発見続巻・zokkan式ゲート通過) slug=nui-dara-zetsurin
-- series_keys: &id057
+- series_keys: &id056
   - name:成田アポロ|name:執着幼なじみとぷっくり××
   qid: null
   number: 3
@@ -50281,7 +50281,7 @@ volumes:
   source: ndl-backward
   added_at: '2026-10-22'
   note: 後退蒸留A(NDL発見続巻・zokkan式ゲート通過) slug=shuuchaku-osananajimi-to-pukkuri
-- series_keys: *id057
+- series_keys: *id056
   qid: null
   number: 4
   isbn13: '9784821112272'
@@ -50977,7 +50977,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-31'
   note: 楽天予約ハーベスト① slug=konyakusha-no-uwaki-genba-o-michatta-node-hajimari-no-kane-ga-narimashita-za-comic
-- series_keys: &id058
+- series_keys: &id057
   - name:中山幸|name:くだみみの猫
   qid: null
   number: 12
@@ -50990,7 +50990,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-31'
   note: 楽天予約ハーベスト① slug=kudamimi-no-neko
-- series_keys: *id058
+- series_keys: *id057
   qid: null
   number: 13
   isbn13: '9784046609236'
@@ -51152,7 +51152,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-31'
   note: 楽天予約ハーベスト① slug=mobile-suit-gundam-pyuurittsuaa
-- series_keys: &id059
+- series_keys: &id058
   - name:すずゆき|name:盛りあがらないデート
   qid: null
   number: 4
@@ -51165,7 +51165,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-10-31'
   note: 楽天予約ハーベスト① slug=moriagaranai-date
-- series_keys: *id059
+- series_keys: *id058
   qid: null
   number: 5
   isbn13: '9784046608086'
@@ -53284,7 +53284,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-04'
   note: 楽天予約ハーベスト① slug=kanojo-tachi-no-tsumoru-hanashi stem=kanojotachinotsumoruhanashi
-- series_keys: &id060
+- series_keys: &id059
   - name:Gae|name:枯れた花に涙を
   qid: null
   number: 9
@@ -53297,7 +53297,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-04'
   note: 楽天予約ハーベスト① slug=kareta-hana-ni-namida-o
-- series_keys: *id060
+- series_keys: *id059
   qid: null
   number: 10
   isbn13: '9784813767138'
@@ -53426,7 +53426,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-04'
   note: 楽天予約ハーベスト① slug=last-heat
-- series_keys: &id061
+- series_keys: &id060
   - name:ジャジャ丸|name:魔法が使えないモブキャラに転生したけど、俺だけ使える〈最強剣技〉で成り上がる
   qid: null
   number: 4
@@ -53439,7 +53439,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-04'
   note: 楽天予約ハーベスト① slug=mahou-ga-tsukaenai-mobu-chara-ni-tensei-shitakedo-ore-dake-tsukaeru-saikyou-kengi-de-nariagaru
-- series_keys: *id061
+- series_keys: *id060
   qid: null
   number: 5
   isbn13: '9784813767299'
@@ -54423,7 +54423,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-06'
   note: 楽天予約ハーベスト① slug=moumoku-no-orihime-wa-koukyuu-de-koutei-to-no-koi-o-tsumugu
-- series_keys: &id062
+- series_keys: &id061
   - name:つるこ|name:無能な継母ですが、家族の溺愛が止まりません!
   qid: null
   number: 6
@@ -54436,7 +54436,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-06'
   note: 楽天予約ハーベスト① slug=munou-na-mamahaha-desu-kazoku-no-dekiai-ga-tomarimasen
-- series_keys: *id062
+- series_keys: *id061
   qid: null
   number: 7
   isbn13: '9784046605429'
@@ -54717,7 +54717,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-06'
   note: 楽天予約ハーベスト① slug=utsu-gohan
-- series_keys: &id063
+- series_keys: &id062
   - qid:Q11263580|name:右園死児報告
   qid: null
   number: 3
@@ -54730,7 +54730,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-06'
   note: 楽天予約ハーベスト① slug=uzono-shiniko-houkoku
-- series_keys: *id063
+- series_keys: *id062
   qid: null
   number: 4
   isbn13: '9784049723793'
@@ -55056,7 +55056,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-11'
   note: 楽天予約ハーベスト① slug=fairy-tail-100-years-quest
-- series_keys: &id064
+- series_keys: &id063
   - name:樽路実|name:ファヴェーラの漫画家
   qid: null
   number: 3
@@ -55069,7 +55069,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-11-11'
   note: 楽天予約ハーベスト① slug=favela-no-mangaka
-- series_keys: *id064
+- series_keys: *id063
   qid: null
   number: 4
   isbn13: '9784825102842'
@@ -63529,7 +63529,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-10'
   note: 楽天予約ハーベスト① slug=ultraman-2012
-- series_keys: &id065
+- series_keys: &id064
   - name:椙下聖海|name:馬姫様と鹿王子
   qid: null
   number: 6
@@ -63542,7 +63542,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-10'
   note: 楽天予約ハーベスト① slug=umahime-sama-to-shikaouji
-- series_keys: *id065
+- series_keys: *id064
   qid: null
   number: 7
   isbn13: '9784785984090'
@@ -64456,7 +64456,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-16'
   note: 楽天予約ハーベスト① slug=koushaku-reijou-wa-waga-michi-o-baatari-teki-ni-yuku
-- series_keys: &id066
+- series_keys: &id065
   - name:スガラジカル|name:魔王軍はホワイト企業
   qid: null
   number: 6
@@ -64469,7 +64469,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-16'
   note: 楽天予約ハーベスト① slug=maougun-wa-white-kigyou
-- series_keys: *id066
+- series_keys: *id065
   qid: null
   number: 7
   isbn13: '9784074649464'
@@ -65058,7 +65058,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-19'
   note: 楽天予約ハーベスト① slug=isekai-riiman
-- series_keys: &id067
+- series_keys: &id066
   - qid:Q102247018|name:異世界サムライ
   qid: null
   number: 9
@@ -65071,7 +65071,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-19'
   note: 楽天予約ハーベスト① slug=isekai-samurai
-- series_keys: *id067
+- series_keys: *id066
   qid: null
   number: 10
   isbn13: '9784046609946'
@@ -66173,7 +66173,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-19'
   note: 楽天予約ハーベスト① slug=watashi-to-aishou-yoi-hito-imasenka
-- series_keys: &id068
+- series_keys: &id067
   - qid:Q6487870|name:ウィッチウォッチ
   qid: null
   number: 29
@@ -66186,7 +66186,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-19'
   note: 楽天予約ハーベスト① slug=witch-watch
-- series_keys: *id068
+- series_keys: *id067
   qid: null
   number: 30
   isbn13: '9784088853710'
@@ -66726,7 +66726,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=ikinari-kon
-- series_keys: &id069
+- series_keys: &id068
   - name:吉谷光平|name:今どきの若いモンは
   qid: null
   number: 7
@@ -66741,7 +66741,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id069
+- series_keys: *id068
   qid: null
   number: 8
   isbn13: '9784868661092'
@@ -66755,7 +66755,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id069
+- series_keys: *id068
   qid: null
   number: 9
   isbn13: '9784868661108'
@@ -66769,7 +66769,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id069
+- series_keys: *id068
   qid: null
   number: 10
   isbn13: '9784868661115'
@@ -66783,7 +66783,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id069
+- series_keys: *id068
   qid: null
   number: 11
   isbn13: '9784868661122'
@@ -66797,7 +66797,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=imadoki-no-wakai-mon-wa
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id069
+- series_keys: *id068
   qid: null
   number: 12
   isbn13: '9784868661139'
@@ -67023,7 +67023,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=nisemono-dato-tekikoku-ni-tsuihou-saremashitaga-douyara-honmono-no-seijo-wa-watashi-no-youdesu
-- series_keys: &id070
+- series_keys: &id069
   - name:ソラジマ|name:推しの執着心を舐めていた
   qid: null
   number: 6
@@ -67036,7 +67036,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=oshi-no-shuuchaku-shin-o-namete-ita
-- series_keys: *id070
+- series_keys: *id069
   qid: null
   number: 7
   isbn13: '9784046601285'
@@ -67126,7 +67126,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=teiamuun-teikoku-monogatari-dantoudai-kara-hajimaru-hime-no-tensei-gyakuten-story-attomaaku-comic
-- series_keys: &id071
+- series_keys: &id070
   - qid:Q11398666|name:スリースター
   qid: null
   number: 3
@@ -67141,7 +67141,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=three-star
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id071
+- series_keys: *id070
   qid: null
   number: 4
   isbn13: '9784868661153'
@@ -67155,7 +67155,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=three-star
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id071
+- series_keys: *id070
   qid: null
   number: 5
   isbn13: '9784868661160'
@@ -67169,7 +67169,7 @@ volumes:
   note: 楽天予約ハーベスト① slug=three-star
   edition_label: Cygames版
   imprint: サイコミ(Cygames)
-- series_keys: *id071
+- series_keys: *id070
   qid: null
   number: 6
   isbn13: '9784868661177'
@@ -67329,7 +67329,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=doubutsu-no-oshaberi
-- series_keys: &id072
+- series_keys: &id071
   - name:金光鉉|name:ドローイング
   qid: null
   number: 21
@@ -67342,7 +67342,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-24'
   note: 楽天予約ハーベスト① slug=drawing
-- series_keys: *id072
+- series_keys: *id071
   qid: null
   number: 22
   isbn13: '9784799222614'
@@ -70265,7 +70265,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-27'
   note: 楽天予約ハーベスト① slug=koushaku-chakunan-koushoku-monogatari
-- series_keys: &id073
+- series_keys: &id072
   - name:門馬司|name:満州アヘンスクワッド
   qid: null
   number: 23
@@ -70278,7 +70278,7 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-27'
   note: 楽天予約ハーベスト① slug=manshuu-ahen-squad
-- series_keys: *id073
+- series_keys: *id072
   qid: null
   number: 24
   isbn13: '9784065467428'
@@ -70594,3 +70594,191 @@ volumes:
   source: rakuten-preorder
   added_at: '2026-12-27'
   note: 楽天予約 2026-12-27(題末尾に2)
+- series_keys:
+  - name:カナイミズキ|name:もふもふと行く、腹ペコ料理人の絶品グルメライフ
+  qid: null
+  number: 3
+  isbn13: '9784825000414'
+  release_date: '2026-09-29'
+  pages: null
+  publisher: マイクロマガジン社
+  edition_type: standard
+  title_display: もふもふと行く、腹ペコ料理人の絶品グルメライフ　THE　COMIC　3
+  source: rakuten-preorder
+  added_at: '2026-12-28'
+  note: 楽天予約ハーベスト① slug=mofumofu-to-yuku-harapeko-ryourinin-no-zeppin-gourmet-life
+- series_keys:
+  - name:三月菫|name:錬金術師の辺境再生スローライフ
+  qid: null
+  number: 3
+  isbn13: '9784868680017'
+  release_date: '2026-10-19'
+  pages: null
+  publisher: ファンギルド
+  edition_type: standard
+  title_display: 錬金術師の辺境再生スローライフ〜S級パーティーで孤立した少女をかばったら追放されたので、一緒に幸せに暮らします〜3
+  source: rakuten-preorder
+  added_at: '2026-12-28'
+  note: 楽天予約ハーベスト① slug=renkinjutsushi-no-henkyou-saisei-slow-life
+- series_keys:
+  - name:むらたん|name:修羅幼女の英雄譚
+  qid: null
+  number: 3
+  isbn13: '9784910617992'
+  release_date: '2026-10-19'
+  pages: null
+  publisher: ファンギルド
+  edition_type: standard
+  title_display: 修羅幼女の英雄譚〜半端者と言われた傭兵、幼女に転生して成り上がる〜3
+  source: rakuten-preorder
+  added_at: '2026-12-28'
+  note: 楽天予約ハーベスト① slug=shura-youjo-no-eiyuu-tan
+- series_keys:
+  - name:たつひこ|name:勇者パーティから追い出された不遇職〈罠士〉、ユニークスキル〈矢印〉で最強になる
+  qid: null
+  number: 3
+  isbn13: '9784868680062'
+  release_date: '2026-11-17'
+  pages: null
+  publisher: ファンギルド
+  edition_type: standard
+  title_display: 勇者パーティから追い出された不遇職【罠士】、ユニークスキル【矢印】で最強になる3
+  source: rakuten-preorder
+  added_at: '2026-12-28'
+  note: 楽天予約ハーベスト① slug=yuusha-party-kara-oidasareta-fuguushoku-wanashi-unique-skill-yajirushi-de-saikyou-ni-naru
+- series_keys:
+  - name:みちのくアタミ|name:カリギュラの恋
+  number: 3
+  isbn13: '9784344855762'
+  release_date: '2025-03-24'
+  publisher: 幻冬舎コミックス
+  edition_type: standard
+  title_display: カリギュラの恋 サードニクス
+  volume_label: サードニクス
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=caligula-no-koi)'
+- series_keys:
+  - name:みちのくアタミ|name:カリギュラの恋
+  number: 4
+  isbn13: '9784344858299'
+  release_date: '2026-10-23'
+  publisher: 幻冬舎コミックス
+  edition_type: standard
+  title_display: カリギュラの恋 フォティーノ
+  volume_label: フォティーノ
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=caligula-no-koi)'
+- series_keys:
+  - name:ちほちほ|name:みやこまちクロニクル
+  number: 4
+  isbn13: '9784845871537'
+  release_date: '2026-10-30'
+  publisher: リイド社
+  edition_type: standard
+  title_display: みやこまちクロニクル まちと記憶と猫編
+  volume_label: まちと記憶と猫編
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=miyakomachi-chronicle)'
+- series_keys:
+  - name:あいるむ|name:拝啓見知らぬ旦那様、離婚していただきます
+  - name:久川航璃|name:拝啓見知らぬ旦那様、離婚していただきます
+  number: 7
+  isbn13: '9784046607294'
+  release_date: '2026-12-17'
+  publisher: KADOKAWA
+  edition_type: standard
+  title_display: 拝啓見知らぬ旦那様、離婚していただきます VII
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=haikei-mishiranu-danna-sama-rikon-shite-itadakimasu)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 27
+  isbn13: '9784785973971'
+  release_date: '2023-05-22'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　薬物依存症編　27
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 28
+  isbn13: '9784785975104'
+  release_date: '2023-10-23'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　認知症編　28
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 29
+  isbn13: '9784785976583'
+  release_date: '2024-05-13'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　●●でうつになった話　29
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 30
+  isbn13: '9784785977788'
+  release_date: '2024-10-07'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　ADHD先延ばし改善編　30
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 31
+  isbn13: '9784785978938'
+  release_date: '2025-03-24'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　戦国健康ダイエット編　31
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 32
+  isbn13: '9784785980092'
+  release_date: '2025-08-25'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　女性のうつ・PMS完全攻略編　32
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 33
+  isbn13: '9784785981297'
+  release_date: '2026-01-30'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　つらい記憶を消す技術編　33
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'
+- series_keys:
+  - qid:Q11315075|name:マンガで分かる心療内科
+  number: 34
+  isbn13: '9784785982652'
+  release_date: '2026-08-24'
+  publisher: 少年画報社
+  edition_type: standard
+  title_display: マンガで分かる心療内科　受験うつ・無限の集中力編　34
+  source: rakuten
+  added_at: '2026-12-28'
+  note: '日次蒸留 2026-12-28: 楽天の題検索で題・著者・レーベルの一致と巻の並びを確かめた(stem=manga-de-wakaru-shinryounaika)'

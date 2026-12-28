@@ -3341,6 +3341,15 @@ extra:
     - isbn13: '9784835455587'
       number: 1
       release_date: '2018-02-17'
+  - imprint: '山本直樹 ヴィンテージ・コレクション'
+    label: '山本直樹 ヴィンテージ・コレクション(2026)'
+    publisher: 太田出版
+    type: shinsoban
+    volumes:
+    - isbn13: '9784778323394'
+      number: 1
+      release_date: '2026-01-27'
+    note: '2026-12-28 日次蒸留: 刊行35周年の新装版(楽天の紹介文)。題と著者の一致を楽天で確かめて版タブへ'
   duel-masters:
   - imprint: コロコロコミックススペシャル
     label: 愛蔵版(2026–2027)
@@ -3621,6 +3630,9 @@ extra:
     - isbn13: '9784911636213'
       number: 3
       release_date: '2026-12-28'
+    - isbn13: '9784911636237'
+      number: 4
+      release_date: '2027-02-27'
     note: 2026-12-11 新装版/完全版の別頁分裂(7人のシェイクスピア型)の是正。頁はedition-canonical固定のためここで足す
   7nin-no-7-eikusupia:
   - imprint: KCデラックス
@@ -3997,6 +4009,9 @@ extra:
     volumes:
     - isbn13: '9784041179673'
       number: 1
+      release_date: '2027-02-01'
+    - isbn13: '9784041179703'
+      number: 2
       release_date: '2027-02-01'
     note: '2026-12-24 日次蒸留: 楽天予約の新装版(題・著者一致)を版タブへ(2026-10-08 裁定=別頁を作らない)'
   tarachine-paradox:
@@ -6245,3 +6260,121 @@ extra:
       release_date: '1999-12-10'
       title_display: 'ジークフリート'
     note: '2026-12-28: 初めの版。巻ごとの題が付き、2・3巻は国会図書館ではその題で登録されている(叢書名「ニーベルングの指環 ; 2」「; 3」)。3巻は別の頁(ジークフリート)に分かれていた。ユーザ 2026-12-28「全部まとめて」'
+  present-de-dekite-iru:
+  - imprint: '新潮文庫'
+    label: '文庫版'
+    publisher: 新潮社
+    type: bunkobon
+    volumes:
+    - isbn13: '9784101053639'
+      number: 1
+      release_date: '2026-12-23'
+    note: '2026-12-28 日次蒸留: 同じ題・同じ著者の文庫。題と著者の一致を楽天で確かめて版タブへ'
+  mermaid-syndrome:
+  - imprint: 'あすかコミックスDX'
+    label: '新装版(KADOKAWA 2026)'
+    publisher: KADOKAWA
+    type: shinsoban
+    volumes:
+    - isbn13: '9784041180419'
+      number: 1
+      release_date: '2026-11-20'
+    note: '2026-12-28 日次蒸留: 祥伝社の本を KADOKAWA が出し直した版。題と著者の一致を楽天で確かめて版タブへ'
+  dream-eater:
+  - imprint: 'あすかコミックスDX'
+    label: '新装版(KADOKAWA 2026)'
+    publisher: KADOKAWA
+    type: shinsoban
+    volumes:
+    - isbn13: '9784041180334'
+      number: 1
+      release_date: '2026-10-22'
+    note: '2026-12-28 日次蒸留: 祥伝社の本を KADOKAWA が出し直した版。題と著者の一致を楽天で確かめて版タブへ'
+  dream-eater-saigo-no-yume:
+  - imprint: 'あすかコミックスDX'
+    label: '新装版(KADOKAWA 2026)'
+    publisher: KADOKAWA
+    type: shinsoban
+    volumes:
+    - isbn13: '9784041180341'
+      number: 1
+      release_date: '2026-10-22'
+    note: '2026-12-28 日次蒸留: 祥伝社の本を KADOKAWA が出し直した版。題と著者の一致を楽天で確かめて版タブへ'
+  mamotteagetai-1998:
+  - imprint: '山本直樹 ヴィンテージ・コレクション'
+    label: '山本直樹 ヴィンテージ・コレクション(2026)'
+    publisher: 太田出版
+    type: shinsoban
+    volumes:
+    - isbn13: '9784778323455'
+      number: 1
+      release_date: '2026-10-27'
+    note: '2026-12-28 日次蒸留: 90年代の作品を出し直す叢書(楽天の紹介文)。題と著者の一致を楽天で確かめて版タブへ'
+  natsu-no-omoide-1994:
+  - imprint: '山本直樹 ヴィンテージ・コレクション'
+    label: '山本直樹 ヴィンテージ・コレクション(2026)'
+    publisher: 太田出版
+    type: shinsoban
+    volumes:
+    - isbn13: '9784778323448'
+      number: 1
+      release_date: '2026-08-26'
+    note: '2026-12-28 日次蒸留: 90年代の作品を出し直す叢書(楽天の紹介文)。題と著者の一致を楽天で確かめて版タブへ'
+  jelly-beans:
+  - imprint: '安野モヨコ選集'
+    label: '安野モヨコ選集(2027)'
+    publisher: 小学館クリエイティブ
+    type: shinsoban
+    volumes:
+    - isbn13: '9784778033934'
+      number: 1
+      release_date: '2027-01-29'
+      volume_label: 上
+    note: '2026-12-28 日次蒸留: 選集の上巻(下巻は楽天に未掲載)。題と著者の一致を楽天で確かめて版タブへ'
+  akira:
+  - imprint: 'OTOMO THE COMPLETE WORKS'
+    label: 'OTOMO THE COMPLETE WORKS'
+    publisher: 講談社
+    type: standard
+    volumes:
+    - isbn13: '9784065367858'
+      number: 1
+      release_date: '2024-08-30'
+    - isbn13: '9784065384336'
+      number: 2
+      release_date: '2025-04-18'
+    - isbn13: '9784065404676'
+      number: 3
+      release_date: '2025-09-02'
+    - isbn13: '9784065443743'
+      number: 4
+      release_date: '2026-09-30'
+    note: '2026-12-28 日次蒸留: 大友全集の AKIRA(全8巻の予定・連載時の形で収録=楽天の紹介文)。題と著者の一致を楽天で確かめて版タブへ'
+  kirin:
+  - imprint: 'YKコミックス'
+    label: '新装版(2025)'
+    publisher: 少年画報社
+    type: shinsoban
+    volumes:
+    - isbn13: '9784785980900'
+      number: 1
+      release_date: '2025-12-22'
+    - isbn13: '9784785980917'
+      number: 2
+      release_date: '2025-12-22'
+    - isbn13: '9784785980924'
+      number: 3
+      release_date: '2025-12-22'
+    note: '2026-12-28 日次蒸留: 1〜4巻を3冊にまとめた新装版(楽天の紹介文)。題と著者の一致を楽天で確かめて版タブへ'
+  - imprint: 'YKコミックス'
+    label: '新装版 The Horizontal Grays(2027)'
+    publisher: 少年画報社
+    type: shinsoban
+    volumes:
+    - isbn13: '9784785984311'
+      number: 1
+      release_date: '2027-03-23'
+    - isbn13: '9784785984328'
+      number: 2
+      release_date: '2027-03-23'
+    note: '2026-12-28 日次蒸留: 楽天の題「キリン 新装版 The Horizontal Grays」。題と著者の一致を楽天で確かめて版タブへ'
