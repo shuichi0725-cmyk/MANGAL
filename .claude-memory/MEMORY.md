@@ -43,7 +43,7 @@
 - [★Amazonリンク=エラー回避>ブラウザ](kindle_link_browser_not_app.md)
 - [★Kindle収穫は予約起動しない・Haiku/12秒/上限なし/エラー即停止](feedback_kindle_no_scheduled_start.md)
 - [★仏BD翻訳は載せない](scope_bd_translation_not_listed.md)
-- [★コンビニ限定は絶対drop・アンソロ疑い/成人疑いもdrop(★外す前に普通の版が無い事を3つの資料で確かめる=12/28 に間違って外した28作を戻した)](scope_konbini_anthology_adult_drop.md)
+- [★コンビニ限定は絶対drop・アンソロ疑い/成人疑いもdrop(★外す前に普通の版が無い事を3つの資料で確かめる=12/28 に間違って外した33作を戻した)](scope_konbini_anthology_adult_drop.md)
 - [★非掲載はnon-manga-drop.ymlへ(tsvは未結線)](amecomi_drop_tsv_not_wired.md)
 - [★先読みは想定どおり(スマホも可・通信量で止めない・物差しは使った時のレスポンス)](feedback_prefetch_is_intended.md)
 - [★模擬の秒数は実機で較正してから言う(CPU4倍=水増し・実機は1〜1.5倍)](feedback_calibrate_emulation_to_device.md)
@@ -58,7 +58,7 @@
 - [★作者の頁のアドレスは台帳で固定(author-keys.json)・旧字/新字の同じ人42組は12/28に1つに](author_address_registry.md)
 - [★題のよみの助詞はワ・オ+作者のよみの決まり(_kana_rules.py)](kana_rules_wa_o.md)
 ## 本番待ち・宿題
-- [⏳★元の版が出ていない型=12/28 に3,243頁を直した(次の週次で本番)・残り=元の記録に無い元の版314頁ほか(Go待ち)](edition_typemerge_hides_volumes.md)
+- [⏳★元の版が出ていない型=12/28 に3,243頁を直した(次の週次で本番)・残り=元の記録に無い元の版314頁ほか(★ユーザの合図が来るまで始めない)](edition_typemerge_hides_volumes.md)
 - [⏳総点検の続き=12/28に済(特装版153巻・同じ作者42組・別の作品の情報285頁・番号84頁・レーベル1,391版)・★レーベルだけ直す表 edition-label-fix.tsv・残りの一覧6本](next_work_2026_12_27.md)
 - [⏳総点検=12/27に18,049頁を直し・寄せ集め1,091頁を外し・画集238冊を移した(12/27本番公開済)・残りの型は README](bulk_check_consult_2026_12_26.md)
 - [⏳4軸監査候補](preproduction_review.md)

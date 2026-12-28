@@ -9,7 +9,7 @@ metadata:
 ---
 
 ## ⏳2026-12-28 の本番待ち(★サイトのコードも変わったので「差分反映して」は止まる = 次の「週次蒸留して」で出す)
-- 版の作り直し 3,243ページ・コンビニ版 105ページを外す・28作を戻す [[edition_typemerge_hides_volumes]] [[scope_konbini_anthology_adult_drop]]。テスト環境の見本 = 85作。
+- 版の作り直し 3,243ページ・コンビニ版 105ページを外す・33作を戻す(うち5作は 7/27 に外した物・夕方に追加) [[edition_typemerge_hides_volumes]] [[scope_konbini_anthology_adult_drop]]。テスト環境の見本 = 85作+戻した5作。
 - 実験環境から移した3つ = 全巻そろう版から先に開く / ホームの「読みたい話から」が毎日変わる [[home_redesign_proposal_2026_12_26]] / ビルドを短く・転送の読み直し [[tailwind_scans_data_compile_time]]。
   → 次の週次は**配信プログラムも出す**(`_deploy-worker.py`)。CSS の名前が1回変わるので全ページのアップロード=正常。
 - 書影の直し 707ページ [[cover-frozen-old-url-2026-12-28]] / 総点検の続き = 特装版の入れ替え90・同じ作者42組270・別の作品の情報291・日付と番号107・レーベル約1,430ページ [[next-work-2026-12-27]]。
