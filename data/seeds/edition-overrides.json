@@ -1744,19 +1744,34 @@
    {
     "imprint": "マンサンコミックス",
     "label": "通常版",
+    "publisher": "実業之日本社",
     "type": "standard",
     "volumes": [
      {
       "asin": null,
       "cover_url": null,
-      "isbn13": "9784408166988",
+      "isbn13": null,
       "number": 1,
-      "release_date": "2002-12"
+      "release_date": "1983-06-10"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 2,
+      "release_date": "1983-11-18"
+     },
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": null,
+      "number": 3,
+      "release_date": "1984-10-19"
      }
     ]
    }
   ],
-  "year_ended": 1983,
+  "year_ended": 1984,
   "year_started": 1983
  },
  "ao-no-jidai": {
@@ -56123,5 +56138,26 @@
   ],
   "year_started": 1993,
   "year_ended": 1996
+ },
+ "ao-no-korou": {
+  "editions": [
+   {
+    "imprint": "MGコミック",
+    "label": "通常版",
+    "publisher": "大日本絵画",
+    "type": "standard",
+    "volumes": [
+     {
+      "asin": null,
+      "cover_url": null,
+      "isbn13": "9784499205962",
+      "number": 1,
+      "release_date": "1992-10"
+     }
+    ]
+   }
+  ],
+  "year_started": 1992,
+  "year_ended": 1992
  }
 }

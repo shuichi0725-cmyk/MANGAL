@@ -285,7 +285,8 @@ def books(L, F, env, non=None):
                 continue
             seen.add(i)
             w, rk, nd = F.MD.get(mb) or ("",) * 11, F.RK.get(i), F.ND.get(i)
-            yr = (ym(dt) - 1) // 12 if ym(dt) else None      # 出た年(コンビニ版は1999年から = それより前の本は同じレーベル名でも違う)
+            ys_ = [(ym(x) - 1) // 12 for x in (dt, rk[9] if rk else "", w[2]) if ym(x)]      # 出た年(コンビニ版は1999年から = それより前の本は同じレーベル名でも違う)
+            yr = max(ys_) if ys_ else None                   # 日付の種が元の版の日付を貸していることがある(ミナミの帝王20巻)= いちばん新しい年で見る
             br = cut(w[1].split(" / ")[0]) or imp or ""
             pnm = w[0].split(" / ")[0] or (rk[7] if rk else "")
             labs = [imp or "", br, cut(rk[3]) if rk else "", cut(nd[4][0]) if nd and nd[4] else ""]

@@ -39235,19 +39235,6 @@ volumes:
   added_at: '2026-08-04'
   note: '巻抜けNDL調査(volgap-ndl-hunt 2026-08-04): NDL SRU一致(前方一致+巻番号+著者+ISBN帯+日付窓)。creators=小林, 立/五十嵐, あぐり'
 - series_keys:
-  - qid:Q11412214|name:新々上ってなンボ!!太一よ泣くな
-  - qid:Q967455|name:新々上ってなンボ!!太一よ泣くな
-  qid: null
-  number: 9
-  isbn13: '9784862256560'
-  release_date: '2010-10-15'
-  publisher: 小池書院
-  edition_type: standard
-  title_display: 新々上ってなンボ!!太一よ泣くな. 9編
-  source: ndl-live
-  added_at: '2026-08-04'
-  note: '巻抜けNDL調査(volgap-ndl-hunt 2026-08-04): NDL SRU一致(前方一致+巻番号+著者+ISBN帯+日付窓)。creators=叶, 精作, 1949-'
-- series_keys:
   - name:おつじ|name:しれっとすげぇこと言ってるギャル。
   - name:松浦太一|name:しれっとすげぇこと言ってるギャル。|sub:私立パラの丸高校の日常
   qid: null
@@ -49884,3 +49871,15 @@ volumes:
   source: rakuten
   added_at: '2026-12-28'
   note: "konse-dewa-hitori-de-ikiyou-to-omoimasu-sono-hazu-ga: 1巻と3巻の間が抜けていた(楽天で確認)。ユーザ Go「go」(2026-12-28)"
+- series_keys:
+  - "qid:Q11557657|name:4年1組起立!"
+  number: 1
+  isbn13: '9784253050944'
+  release_date: '1990-05'
+  imprint: "少年チャンピオン・コミックス"
+  publisher: "秋田書店"
+  edition_type: standard
+  title_display: "4年1組起立！ 1"
+  source: rakuten
+  added_at: '2026-12-28'
+  note: "4nen-1kumi-kiritsu: 元の記録の1巻はコンビニ版(9784253189781)だけで、普通の版の1巻が無かった(楽天で確認)。ユーザ Go「go」(2026-12-28)"
