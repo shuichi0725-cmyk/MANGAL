@@ -370,6 +370,8 @@ fox-shuppan:
 foxshuppan:
   name: Fox出版
 france-shoin:
+  aliases:
+  - プランタン出版      # 2026-12-29 Canna Comics。ISBN の出版者記号 8296 が既存の頁と同じ(グループ会社)
   name: フランス書院
 from-one:
   name: フロムワン          # 2026-12-25 発行元の名前の登録(元の書誌の名前。無いとページに (unknown) と出る)
