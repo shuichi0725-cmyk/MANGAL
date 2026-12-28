@@ -9,7 +9,7 @@ skill daily-distill の規定では「種4転送 or 新シリーズなので正�
 
 使い方:
   python scripts/_preorder-transfer-continuation.py --stem <SRC stem> --isbn <isbn13> --vol <N> \
-      [--date YYYY-MM-DD] [--publisher 社名] [--title 表示題] [--cover URL] [--note 根拠]
+      [--date YYYY-MM-DD] [--publisher 社名] [--title 表示題] [--cover URL] [--label 巻の名前] [--note 根拠]
   ★--stem は manga.v2 のファイル名(公開slugではない)。公開slugを渡した場合は pub2stem で解決する。
   ★同ISBN既登録 / 同巻番号既在 は追加せず理由を出して終わる(=二重化の安全弁)。
 """
@@ -77,6 +77,7 @@ ap.add_argument("--cover")
 ap.add_argument("--note", default="")
 # ★版違いの続巻(2026-10-31 文庫版 賭博黙示録カイジ 2-5 = 頁の bunkobon 版へ)。同巻番号ゲートもこの版で見る
 ap.add_argument("--edition-type", default="standard")
+ap.add_argument("--label", help="巻の名前(「東京編」など。巻番号の横に出る)")
 a = ap.parse_args()
 
 stem = resolve_stem(a.stem)
@@ -113,7 +114,7 @@ if not keys:
 
 ent = {"series_keys": keys, "number": a.vol, "isbn13": str(a.isbn),
        "release_date": a.date, "publisher": a.publisher, "edition_type": a.edition_type,
-       "title_display": a.title, "source": "rakuten-preorder",
+       "title_display": a.title, "volume_label": a.label, "source": "rakuten-preorder",
        "added_at": TODAY, "note": a.note or f"出荷前レビューCONTINUATION裁定で種4転送(stem={stem})"}
 doc["volumes"].append({k: v for k, v in ent.items() if v not in (None, "")})
 yaml.dump(doc, open(AUTO, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=200)

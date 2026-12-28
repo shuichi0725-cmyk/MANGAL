@@ -2,15 +2,20 @@
 # -*- coding: utf-8 -*-
 """楽天予約ハーベスト (= 2026-07-06 設計確定。カレンダー未来データの供給源)
 
-漫画ジャンル(001001)の6サブジャンルを発売日降順でページングし、
+漫画ジャンル(001001)の6サブジャンル+BLコミック(001021002)+TLコミック(001029002)を発売日降順でページングし、
 「未来〜今日」の予約/新刊を全量取得する。成年は001001ツリー外=構造的に混入しない。
+★BL・TLを足した理由(2026-12-29): BL/TLの本は大半が漫画の「その他」(001001012)にも入っているが、レーベルによっては
+  BL/TLの売り場にしか無い(ガンガンコミックスBLiss・DaitoComics・マーマレード・エタニティ・ラブコフレ・オパール 等)。
+  漫画の6つだけを見ていたため、既にある頁の次の巻(カメレオンはてのひらに恋をする。5・溺婚4 ほか11作)が一度も拾われなかった。
+  TLの売り場だけに在る作品の**新しい頁**は、分類器が保留にする(載せるかはユーザの判断)。続巻はふつうに足す。
 
 出力: .cache/preorders/preorders-latest.jsonl
   {isbn,title,titleKana,author,authorKana,publisher,salesDate,ym(正規化),unknown_date,
    cover,caption,subgenre,seriesName}
 - 仮日付(2030年以降)= unknown_date:true (「発売未定」バケツ=一覧表表示用)
 - レート1.1s / resumableでなく毎回フル(未来ゾーンは薄いので数分)
-使い方: python scripts/_rakuten-preorder-harvest.py [--max-pages 100] [--out PATH]
+使い方: python scripts/_rakuten-preorder-harvest.py [--max-pages 100] [--out PATH] [--genres 001021002,001029002]
+  --genres = 指定の売り場だけ(後から足した売り場の取り直し用。★--out を必ず別フォルダに=既定の出力と検査結果を上書きしない)
 
 ★取りこぼし対策(2026-09-24): 楽天の検索は 1クエリ 30件×**最大100頁=3,000件**まで(公式ドキュメント)。
   発売日降順でたどるので、頁の上限で打ち切られると**当月〜近い未来の新刊(列の後ろ側)が黙って落ちる**。
@@ -49,7 +54,13 @@ MAX_DEPTH = 4         # 自動細分の深さ上限(子ジャンル→判型→�
 MAX_PAGES = min(API_MAX_PAGES, int(sys.argv[sys.argv.index("--max-pages") + 1])
                 if "--max-pages" in sys.argv else API_MAX_PAGES)
 SUBGENRES = {"001001001": "少年", "001001002": "少女", "001001003": "青年",
-             "001001004": "レディース", "001001006": "文庫", "001001012": "その他"}
+             "001001004": "レディース", "001001006": "文庫", "001001012": "その他",
+             "001021002": "BL", "001029002": "TL"}   # ★同じ本が両方に在れば先(漫画側)の名前になる
+if "--genres" in sys.argv:
+    _g = set(sys.argv[sys.argv.index("--genres") + 1].split(","))
+    if "--out" not in sys.argv or _g - set(SUBGENRES):
+        sys.exit("--genres は SUBGENRES の番号だけ・--out(別フォルダ)と一緒に使う")
+    SUBGENRES = {k: v for k, v in SUBGENRES.items() if k in _g}
 AVAILABILITY = {5: "予約受付中", 1: "在庫あり", 2: "3-7日", 3: "3-9日", 4: "お取り寄せ", 6: "メーカー在庫確認"}
 SIZES = {9: "コミック", 1: "単行本", 2: "文庫", 3: "新書", 4: "全集・双書", 5: "事典・辞典",
          6: "図鑑", 7: "絵本", 8: "CD等", 10: "ムックその他"}

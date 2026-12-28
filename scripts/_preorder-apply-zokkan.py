@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTO = os.path.join(ROOT, "data", "seeds", "volumes-supplement-auto.yml")
 RETIRE_LOG = os.path.join(ROOT, "data", "seeds", "volumes-supplement-retire-changelog.jsonl")
 TODAY = datetime.date.today().isoformat()
-SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付|[)）]\s*[青赤紫]版\s*$", re.I)   # ★色違い版(2026-12-09 月曜日のたわわ（16）青版=プレミアムKC が通常版の16巻に入っていた)
+SPECIAL_ED = re.compile(r"特装版|限定版|エキスパンションパス|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付|[)）]\s*[青赤紫]版\s*$", re.I)   # ★色違い版(2026-12-09 月曜日のたわわ（16）青版=プレミアムKC が通常版の16巻に入っていた)
 
 cls = json.load(open(f"{ROOT}/.cache/preorders/classified.json", encoding="utf-8"))
 doc = yaml.safe_load(open(AUTO, encoding="utf-8")) or {"volumes": []}

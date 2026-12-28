@@ -85,7 +85,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 10.8 | レビューシート生成(★2026-10-08〜 **送らない**=ドラフト廃止で確認依頼が無くなった。生成は任意・自分の検査用)(2026-08-24新設①) | `python scripts/_gen-review-sheet.py` → `.cache/review-sheet.html` をユーザに送付(SendUserFile render)。書影/出版社/slug/ジャンル/再録疑いを一覧色付け=1頁ずつ開かせない |
 | 10.9 | ★**本番化**(2026-10-08 ユーザ裁定「ドラフト廃止」) | `python scripts/_preorder-productionize.py --keep-preview` → `python scripts/_exists.py --build`(ISBN索引)。★10.5のレビューが exit 0・手順9のチェックリストが全部通った後だけ。preorder-pages(恒久)+manga.v2+本番索引へ。previewは当日分の閲覧用に残す(次の日次の4.5で退場)。B(手順12)で作った新作も同じく本番化する |
 | 11 | 索引+暦(**commit止め**) | `python scripts/_build-list-index.py .preview-data/manga .preview-data` ; `git add .preview-data && git commit`(★**pushしない**)。★2026-09-14: preview暦(public/calendar)の再生成は**廃止**(ホームのカレンダー/タイムマシン撤去で読み手が消えた) |
-| 12 | B NDL新着(任意) | `python scripts/_distill_daily.py --discover`→`--plan`→`--emit` ★**push前に済ませる**(Bもpreviewドラフトを作る=最後の1pushに同梱) |
+| 12 | B NDL新着(任意) | `python scripts/_distill_daily.py --discover`→`--plan`→`--emit` → ★`python scripts/_ndl-new-without-page.py --rakuten`(頁にも載せない表にも無い新着を並べる・2026-12-29) ★**push前に済ませる**(Bもpreviewドラフトを作る=最後の1pushに同梱) |
 | 13 | ★**最後に1回だけpush** | `git push` ← 全工程(①〜B)完了後にここで**初めてpush**。Pagesビルドは1回だけ発火=追いpush回避([[reflect_protocol_fast]] NEVER)。中間で絶対pushしない |
 | 13b | ★**テスト環境が本当に新しくなったか**(2026-12-27新設) | push の前に `npx tsc --noEmit`(docs/ や scripts/ に置いた .ts でも CI の型検査は落ちる)。push の約5分後に `https://mangal-preview.pages.dev/manga-list-index.json` の件数(`d` の長さ)が `.preview-data/manga` の頁数と同じか見る。違えば GitHub Actions の Deploy Preview が失敗している= 「テスト環境に入れた」と報告しない |
 
@@ -510,7 +510,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 5. **発売前にISBNが付け替わる**(PSO2 ニュージェネシス セントラル 5): 頁の予約巻のISBNが、楽天では別の本になっていた。同じ題+同じ巻で別ISBNが来たら、古い方を楽天ISBN照会で確かめて差し替える。
 - `_preorder-review.py`: 本番で決まっている長い1語 majutsushitachi は塊と数えない。
 
-### ★2026-12-29 の恒久修正(実踏10型・全部scriptに焼いた)
+### ★2026-12-29 の恒久修正(実踏16型・全部scriptに焼いた)
 1. ★**作り直す前の控え(drafts-bak*)を「もう下書きがある」と数えていた**(約70冊が分類の前に黙って消えていた。保留簿にも出ない):
    `_preorder-increment.py` と `_audit-harvested-not-on-page.py` が読む保管場所から drafts-bak* を外した。題で外した本は「★題で外した」と必ず表示する
    = **この行に今日初めての本が出たら中身を見る**。
@@ -529,6 +529,21 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 8. **楽天の売り場 001026 は「楽天限定の商品」**= 成人向けの印ではない。成人の疑いは 紹介文・レーベル・表紙で決める。
 9. **原作と作画の別は表紙の画像で確かめる**(楽天の並びは社で違う)。楽天・国会の著者欄に居ない名前は、表紙に在る時だけ書く。改名は本人の告知で確かめる(なつのうみ→小夏うみれ)。
 10. **新装版の予約で、元の作品の頁が無いと分かることがある**(昭和柔侠伝): 種2に元の版が在れば `data/seeds/source-pages/<slug>.yml` に `_skey` の stub を置き、新装版は `extra-editions.yml` へ。
+11. ★**収穫がBL・TLの売り場を見ていなかった**(`001021002`=BL・`001029002`=TL。ガンガンコミックスBLiss・DaitoComics・マーマレード・LOVE COFFRE など。
+   既にある頁の次の巻11冊が抜けていた): 収穫の売り場に足した。この2つだけを取り直す時は `--genres 001021002,001029002 --out <別フォルダ>`。
+   ★**TLの売り場だけに在る作品の新しい頁は作らない**(載せるかユーザ確認待ち・2026-12-29)= 分類器が skip して簿に残す。続巻はふつうに足す。
+12. ★**保留した新作は、発売月を過ぎると収穫の窓から外れて二度と出てこない**(slug が作れない・よみが無い・仮の題で保留した約80作が埋もれていた。
+   `--requeue`[手順5b]は発売月の間しか効かない)。手順12 B の後に `python scripts/_ndl-new-without-page.py --rakuten` を打つ
+   = 国会の新着のうち、頁にも載せない表にも無い本を並べる。手元の国会データに 題よみ・役割(`dc_creator`=「○○ 原作」「○○ 漫画」)・巻 が在るので、
+   表に書いて `_preorder-gen-from-spec.py` で出す(1・2巻が別に出ている作品は楽天の題検索で全巻をそろえてから)。載せない本は deny に1行。
+   ★見て決めた本は `--seen "9784…,…" --kind "決めた事"` で印を付ける(`data/seeds/ndl-new-seen.tsv`)= 次からは**新しい本だけ**が並ぶ。印を付けずに終わると、毎回同じ約190冊を見直すことになる。
+13. ★**特装版の名前が「特装版」でない物**(シャングリラ・フロンティアの「エキスパンションパス」=1,529円・講談社キャラクターズA): 分類器が見分けられず、
+   2・19・21〜28巻の10冊が特装版の番号で載っていた(通常版は「同じ番号が既に在る」で保留に埋もれた)。語の一覧に足し、`special-edition-fix-extra.yml` で通常版に入れ替えた。
+   ★**「同じ番号が既に在る」の保留は、値段の安い方が通常版**= 保留の本が通常版でないかを値段とレーベルで見る。
+14. **国会の新着に特装版だけが出た本は、通常版が頁に在るか確かめる**(かみさまキツネとサラリーマン4: 楽天の売り場が単行本 `001015` で、収穫は漫画の売り場しか見ない)。
+15. **巻の名前が「○○編」だけの続き**(あの世の心霊研究所 悪霊被害報告編 / ふみちゃんの楽園 東京編): 国会の題と巻の欄で本編の続きと確かめ、
+   `_preorder-transfer-continuation.py --vol N --label "○○編"` で足す。空の発売日は `release-date-supplement.jsonl`(`-override` は値のある巻を直す表=空の巻には効かない)。
+16. **発売前に題が変わる**(すばるのごはん → すばる、今日なにつくる?): 予約頁の seed の題・よみ・副題を直す。アドレスは変えない。
 - 題が書き出しだけに切られていないか見る(題の「〜副題〜」が作品の名前の一部の型= 〜プリクエル【前日譚】〜 / 〜王立高等学院編〜 / 〜天野恩紗のニコイチ繁盛記〜 は丸ごと題にする。本編と同じ題になって続巻扱いされる)。
 - 本編と巻番号が別の派生作品は `continuation-false-positive.tsv` に1行足す(レビューの CONTINUATION が毎回鳴るのを止める)。
 
@@ -550,7 +565,7 @@ python scripts/_preorder-increment.py   # ①latest-prev差分(新ISBN) ②過�
 ## A. 楽天予約パイプライン (= 主柱)
 
 ```
-1. python scripts/_rakuten-preorder-harvest.py        # 6サブジャンル×発売日降順→未来〜当月全量(数分)
+1. python scripts/_rakuten-preorder-harvest.py        # 漫画の6つの売り場+BL・TL×発売日降順→未来〜当月全量(数分)
 1b. python scripts/_preorder-increment.py             # ★A0=増加分に絞る(prev差分+過去draft除外)。飛ばすな
 2. python scripts/_preorder-classify.py               # ①続巻/②新作作者既知/③新作作者新規/④途中巻頁無し/skip
    → ★生成後、title_kanaに漢字含むドラフト=捏造→hold(NEVER)。全巻回収の先行巻ヨミも楽天由来のみ。

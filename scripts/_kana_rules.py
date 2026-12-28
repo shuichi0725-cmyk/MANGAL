@@ -167,6 +167,9 @@ def pair_author_kana(names: list[str], raw_kana, split=None) -> list[str]:
     if isinstance(raw_kana, str) or raw_kana is None:
         s = re.sub(r"[（(][^（()）]*刊[)）]", "", str(raw_kana or ""))
         cells = split(s) if split else re.split(r"[/／,、;；]", s)
+        by_slash = re.split(r"[/／]", s)
+        if len(cells) != len(names) == len(by_slash):   # 楽天の「姓,名」書き(シロイ,ウニ)= / で分けた数が人数と合う方を採る(2026-12-29)
+            cells = by_slash
     else:
         cells = list(raw_kana)
     cells = [clean_author_kana(c) for c in cells]

@@ -51,7 +51,7 @@ EXCLUDE_FILES = ["volume-exclude.yml", "volume-exclude-isbn.yml", "art-book-excl
                  "anthology-drop.tsv", "american-comics-drop.tsv", "distill-drop-2026.tsv", "non-manga-drop.yml",
                  "company-nonmanga-drop.json", "magazines-drop.yml", "volumes-supplement-retire-changelog.jsonl"]
 ISBN_RE = re.compile(r"97[89]\d{10}")
-SPECIAL_ED = re.compile(r"特装版|限定版|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付", re.I)
+SPECIAL_ED = re.compile(r"特装版|限定版|エキスパンションパス|初回限定|豪華版|特別版|特典付|小冊子付|ドラマCD|CD付|DVD付|Blu-?ray|OAD|アクリル|しおり付|カードセット付|ポストカード|クリアスタンド|キーホルダー|フィギュア付", re.I)
 
 
 def norm(s):

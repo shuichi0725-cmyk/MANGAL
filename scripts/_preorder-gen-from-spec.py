@@ -155,7 +155,7 @@ for w in SPEC:
     who = {}
     for i in ib:
         h = H.get(i) or {}
-        raw = re.sub(r"[（(][^（()）]*刊[)）]", "", str(h.get("author") or ""))
+        raw = re.sub(r"[（(](?:[^（()）]*刊|原作|原案|漫画|作画|著|作|画|絵|文|構成|脚本|監修|協力|イラスト|ネーム(?:構成)?|キャラクター(?:原案|デザイン))[)）]", "", str(h.get("author") or ""))
         rk = re.sub(r"[（(][^（()）]*[カシ]ン[)）]", "", str(h.get("authorKana") or ""))
         ns = [x if re.search("[A-Za-z]", x) else re.sub(r"[ 　]+", "", x) for x in split_credits(raw)]
         for n, k in zip(ns, pair_author_kana(ns, rk)):

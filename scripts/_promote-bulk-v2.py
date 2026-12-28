@@ -205,7 +205,7 @@ def _first_pub(v):
     d = str(v.get("release_date") or "")
     s = _SEF_FIRST.get(_norm_isbn(v.get("isbn13"))) if v.get("isbn13") else None
     return min(d, s) if d and s else d
-_SPECIAL_TITLE_RE = re.compile(r"特装版|限定版|特別版|豪華版|同梱版|特装|限定")
+_SPECIAL_TITLE_RE = re.compile(r"特装版|限定版|エキスパンションパス|特別版|豪華版|同梱版|特装|限定")
 _RAKUTEN_TITLES = None
 def _rakuten_title(isbn):
     global _RAKUTEN_TITLES
