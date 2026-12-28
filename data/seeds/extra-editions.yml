@@ -6378,3 +6378,40 @@ extra:
       number: 2
       release_date: '2027-03-23'
     note: '2026-12-28 日次蒸留: 楽天の題「キリン 新装版 The Horizontal Grays」。題と著者の一致を楽天で確かめて版タブへ'
+  shouwa-juukyouden:
+  - imprint: 'Goma comics'
+    label: 'ゴマブックス版(2005)'
+    publisher: ゴマブックス
+    type: shinsoban
+    volumes:
+    - isbn13: '9784777190072'
+      number: 1
+      release_date: '2005-09-08'
+      volume_label: 上
+    - isbn13: '9784777190089'
+      number: 2
+      release_date: '2005-09-15'
+      volume_label: 中
+    - isbn13: '9784777190096'
+      number: 3
+      release_date: '2005-09-22'
+      volume_label: 下
+    note: '2026-12-29 日次蒸留: 楽天の題「昭和柔侠伝(上巻)(中巻(勇猛なり編))(下巻)」・著者バロン吉元。他社の再刊=版タブ'
+  - imprint: 'トーチコミックス'
+    label: '新装版(リイド社 2025)'
+    publisher: リイド社
+    type: shinsoban
+    volumes:
+    - isbn13: '9784845869886'
+      number: 1
+      release_date: '2025-11-29'
+      volume_label: 上
+    - isbn13: '9784845871391'
+      number: 2
+      release_date: '2026-06-30'
+      volume_label: 中
+    - isbn13: '9784845871629'
+      number: 3
+      release_date: '2026-11-30'
+      volume_label: 下
+    note: '2026-12-29 日次蒸留: 楽天の題「新装版 昭和柔俠伝(上巻)(中巻)(下巻)」・著者バロン吉元'
