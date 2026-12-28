@@ -19,6 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from _lookup import rakuten_live_retry, _env
+from _preorder_draft_lib import clean_caption
 
 env = _env()
 cache = {}
@@ -51,7 +52,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, ".preview-data", "manga", "*.yml"))
         fetched += 1
     info = cache[ib1]
     if info["caption"]:
-        pd["rakuten_caption"] = info["caption"]
+        pd["rakuten_caption"] = clean_caption(info["caption"])
         pd["rakuten_genre_id"] = info["genreId"]
         cap += 1
         yaml.dump(d, open(p, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=4096)

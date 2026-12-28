@@ -638,6 +638,13 @@ def real_cover_and_date(isbn, covers_dict=None, live_fn=None, env=None, need_dat
 COVER_EX = "?_ex=300x300"
 
 
+def clean_caption(s):
+    """楽天の紹介文の「見えない改行」(U+2028・U+2029・U+0085)をふつうの改行に直す。空なら None。
+    ★2026-12-29 リ・リ・リィンカーネーション: Python はこの字を改行として書き、サイトの読み込みは改行と見ないので、
+      その頁だけ「引用符が閉じていない」で読めずテスト環境で404になった。頁に紹介文を書く道具は必ずここを通す。"""
+    return re.sub("[\u2028\u2029\x85]", "\n", str(s)) if s else None
+
+
 def norm_cover_ex(url):
     """★楽天書影の解像度を 300x300 に揃える(2026-09-19 ユーザ指摘で発覚)。
     裁定 [[cover_resolution_policy]] = 一覧カード/巻ストリップは 300x300、**下げない**

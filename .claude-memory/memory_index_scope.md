@@ -11,7 +11,7 @@ metadata:
 - [NDL発見の非漫画偽陽性](ndl_discovery_nonmanga_false_positives.md)
 - [NDL非漫画一掃の罠](ndl_nonmanga_sweep.md)
 - [掲載scope=日本出版漫画](mangal_inclusion_scope.md)
-- [分冊版/合本=非掲載](bunsatsu_gappon_exclusion.md)
+- [★分冊版/合本=非掲載(12/29 合本を巻の代わりにも入れない)](bunsatsu_gappon_exclusion.md)
 - [⏳抜粋本=楽天副題だけの層](excerpt_subtitle_hidden_layer.md)
 - [非掲載drop list](non_manga_drop_cleanup.md)
 - [promote mergeはdrop尊重](promote_merge_respects_drop.md)
@@ -27,3 +27,4 @@ metadata:
 - [★仏BD翻訳は載せない](scope_bd_translation_not_listed.md)
 - [★非掲載はnon-manga-drop.ymlへ(tsvは未結線)](amecomi_drop_tsv_not_wired.md)
 - [★題の言葉だけでは外さない(判定表 title-word-rulings.tsv が先・12/25 に128頁を載せた)](title_word_rule_false_drops_2026_12_25.md)
+- [★TLの新しい作品は載せる(12/29)](tl_new_works_listed.md)

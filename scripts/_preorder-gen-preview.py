@@ -119,7 +119,7 @@ def author_names(s):
 
 # ★書影の実URL源(構築禁止 2026-07-09): covers seed → 楽天API
 import gzip as _gzip
-from _preorder_draft_lib import real_cover as _real_cover, norm_cover_ex as _norm_cover_ex
+from _preorder_draft_lib import real_cover as _real_cover, norm_cover_ex as _norm_cover_ex, clean_caption as _clean_caption
 try:
     from _lookup import rakuten_live as _rk_live, _env as _rk_env
     _RKENV = _rk_env()
@@ -395,7 +395,7 @@ for klass, r in targets:
             "volumes": _volumes_for(r, isbn, rd),
         }],
         "_preorder_draft": {"class": klass, "added_at": TODAY, "source": "rakuten-preorder",
-                            "rakuten_caption": (r.get("caption") or None),  # ★あらすじ捕捉(genre/catch/synopsis元・書影と同じharvestで取れる=捨てない 2026-07-09)
+                            "rakuten_caption": _clean_caption(r.get("caption")),  # ★あらすじ捕捉(genre/catch/synopsis元・書影と同じharvestで取れる=捨てない 2026-07-09)
                             "note": "予約②③previewドラフト。本番化はユーザ確認後。ヨミ=楽天仮(NDL照合待ち)。genre=captionからprovisional付与"},
     }
     yaml.dump(doc, open(f"{ROOT}/.preview-data/manga/{slug}.yml", "w", encoding="utf-8"),

@@ -10,7 +10,7 @@
 
 判定:
   消えたISBN を「消えてよい理由の台帳」と突合し、**理由の無い消失だけ**を FAIL として出す。
-  理由の台帳 = preorder-deny.jsonl / volume-exclude*.yml /
+  理由の台帳 = preorder-deny.jsonl / preorder-withdrawn.jsonl(下げた予約) / volume-exclude*.yml /
                art-book-exclude-isbn.yml / pending-r2-prune.jsonl(頁ごと廃止) /
                ★isbn-loss-acknowledged.jsonl(2026-08-31新設: 裁定済み削除の消し込み台帳。
                  {isbn13, reason, commit, at} = 根拠コミット必須。promote挙動には一切影響しない純簿記) /
@@ -98,6 +98,15 @@ def _load_reasons():
                     add(d.get("isbn13"), f"acknowledged({str(d.get('reason', ''))[:60]})")
                 except Exception:
                     pass
+    # ★下げた予約(2026-12-29): 楽天から消えた・発売日が未定に変わった予約の巻(ユーザ裁定 2026-12-27=聞かずに下げる)。
+    #   台帳に題・日付・理由つきで残り、復活したら _preorder-withdraw.py --revive が戻す=正当な除去。読まずに5冊が「理由なし」に出た。
+    p = os.path.join(ROOT, "data", "seeds", "preorder-withdrawn.jsonl")
+    if os.path.exists(p):
+        for ln in open(p, encoding="utf-8"):
+            if ln.strip().startswith("{"):
+                d = json.loads(ln)
+                if d.get("status") == "withdrawn":
+                    add(d.get("isbn13"), f"下げた予約({d.get('withdrawn_at')} {d.get('why') or '楽天から消えた'})")
     # ★種4の特装版退役(2026-12-09 月曜日のたわわ16 青版): _preorder-apply-zokkan.py が通常版で置換した特装版。
     #   退役台帳に replaced_by(通常版ISBN)付きで残る=正当な除去。これを読まず週次 preflight が FAIL した。
     p = os.path.join(ROOT, "data", "seeds", "volumes-supplement-retire-changelog.jsonl")

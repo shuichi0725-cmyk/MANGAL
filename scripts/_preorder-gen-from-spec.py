@@ -36,7 +36,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from _preorder_draft_lib import norm_cover_ex, split_credits
+from _preorder_draft_lib import clean_caption, norm_cover_ex, split_credits
 from _kana_rules import pair_author_kana, fix_particles
 P = lambda *a: os.path.join(ROOT, *a)
 TODAY = datetime.date.today().isoformat()
@@ -196,7 +196,7 @@ for w in SPEC:
     demo = w.get("demographic", next((DEMO[c] for c in codes if c in DEMO), None))
     ds = [v["release_date"] for v in eds[0]["volumes"]]
     h1 = H[w["isbns"][0]]
-    cap = next((H[i].get("itemCaption") for i in ib if H[i].get("itemCaption")), None)
+    cap = clean_caption(next((H[i].get("itemCaption") for i in ib if H[i].get("itemCaption")), None))
     doc = {"slug": slug, "title": w["title"], "title_kana": fix_particles(w["title"], w["kana"]),
            "title_romaji": re.sub(r"-[a-z]+(?:19|20)\d{2}$", "", slug).replace("-", " ")}
     if w.get("subtitle"):

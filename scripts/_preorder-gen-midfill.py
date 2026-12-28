@@ -81,7 +81,7 @@ tm = json.load(open(f"{ROOT}/.cache/isbn-title-map.json", encoding="utf-8"))
 import sqlite3, gzip
 _DBV2 = sqlite3.connect(f"{ROOT}/.cache/db-v2.sqlite")   # ★回収先行巻の発売日引き当て(種2)
 # ★書影の実URL源(構築禁止): covers seed → 楽天API
-from _preorder_draft_lib import real_cover as _real_cover, norm_cover_ex as _norm_cover_ex
+from _preorder_draft_lib import real_cover as _real_cover, norm_cover_ex as _norm_cover_ex, clean_caption as _clean_caption
 from _preorder_draft_lib import real_cover_and_date as _real_cover_date
 try:
     from _lookup import rakuten_live as _rk_live, _env as _rk_env
@@ -286,7 +286,7 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
            "editions": [{"type": "standard", "label": "通常版", "publisher": (_pubkey(r.get("publisher")) or r.get("publisher")),
                           "imprint": r.get("seriesName") or "", "volumes": volumes}],
            "_preorder_draft": {"class": "ex_mid", "added_at": TODAY, "source": "rakuten-preorder",
-                               "rakuten_caption": (r.get("caption") or None),  # ★あらすじ捕捉(genre/catch/synopsis元 2026-07-09)。vol1あらすじはcover API時に上書き捕捉可
+                               "rakuten_caption": _clean_caption(r.get("caption")),  # ★あらすじ捕捉(genre/catch/synopsis元 2026-07-09)。vol1あらすじはcover API時に上書き捕捉可
                                "note": f"取りこぼし作品(予約巻v{r['_vol']}発見→キャッシュ全巻回収{len(ns)}冊)。過去巻の日付/確証は本番化前にNDL等で要補完"}}
     yaml.dump(doc, open(f"{ROOT}/.preview-data/manga/{slug}.yml", "w", encoding="utf-8"),
               allow_unicode=True, sort_keys=False, width=200)
