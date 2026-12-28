@@ -66,7 +66,7 @@
   3. なくなる頁の名前で書いた種を残す頁へ移す: outside-books / edition-runs-rulings / extra-editions / 作者・題・掲載誌・完結・タグ・試し読み。
      予約から作った頁は `preorder-pages/<名前>.yml` も消す(残すと頁がまた作られる)。`volumes-supplement*.yml` の巻は必ず通常版のタブへ入るので、別の版の巻は outside-books へ移す。
   4. `_edition_runs.py scan --stems <残す頁の一覧>` → `plan` → `try --jobs 3 --stems …` → 今の2頁と比べる(ISBN が全部在るか・日付・作者・年)→ `plan --write` → 種を commit → `_reflect-targeted.py --only-file … --drop <なくなる頁>`。
-  5. `_gen-zenshuu-data.py`(全集の棚)・`_exists.py --build`・転送が1回で実在の頁に着くか。
+  5. `_gen-zenshuu-data.py`(全集の棚)・`_exists.py --build`・転送が1回で実在の頁に着くか。反映の後でテスト環境に頁を足した時は `_gen-redirects.py` をもう一度(テスト環境は転送の表の先頭2,000行しか読まず、テスト環境に在る頁の分だけが先頭に並ぶ)。
 
 ## なぜ間違えたか
 

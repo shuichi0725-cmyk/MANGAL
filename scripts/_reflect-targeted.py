@@ -353,12 +353,6 @@ def main():
                                     ensure_ascii=False) + "\n")
             print(f"  drop頁宛ての alias を削除: {len(_dead)}件 (backup {os.path.relpath(_bk, ROOT)})", flush=True)
 
-    # 3a. ★転送ファイル(public/_redirects + .cache/redirects.json)を slug-aliases.yml から作り直す(2026-10-22 新設)。
-    #     drop/統合で alias を足しても再生成を誰も呼ばず、週次 preflight の「リダイレクト衛生 形状NG」で
-    #     毎回止まっていた(10/20 の二重頁4+ギャングキング等 6件)。 ~1秒・冪等(alias 不変なら差分なし)なので毎回回す。
-    #     本番KVへの投入は週次 r2-sync の自動連鎖 / _kv-redirects-sync.py の役目(ここでは書かない)。
-    run([PY, "scripts/_gen-redirects.py"])
-
     # 3b. ★コーナーstockの増分更新(2026-09-06 ユーザ発見「さっき消した2巻がコーナーに残ってる」)。
     #     public/data/{anniversaries,deluxe-stock,aizouban-stock,tokusouban-stock}.json は
     #     manga.v2 から作る**生成物**なので、per-case修正のたびに古くなる(週次まで直らなかった)。
@@ -402,6 +396,14 @@ def main():
             if pv_changed: idx_pv += ["--update", ",".join(pv_changed)]
             if remove_slugs: idx_pv += _rem_args
             run(idx_pv)
+
+    # 4b. ★転送ファイル(public/_redirects + .cache/redirects.json)を slug-aliases.yml から作り直す(2026-10-22 新設)。
+    #     drop/統合で alias を足しても再生成を誰も呼ばず、週次 preflight の「リダイレクト衛生 形状NG」で
+    #     毎回止まっていた(10/20 の二重頁4+ギャングキング等 6件)。 ~1秒・冪等(alias 不変なら差分なし)なので毎回回す。
+    #     本番KVへの投入は週次 r2-sync の自動連鎖 / _kv-redirects-sync.py の役目(ここでは書かない)。
+    #     ★preview 索引を作り直した「後」に回す(2026-12-28): テスト環境(Pages)は先頭の2,000行しか読まず、preview に在る頁の分を
+    #       索引で見て先頭に置く。前に回すと、同じ反映で preview に入った頁の転送が後ろに回り、テスト環境で404になる(銃夢)。
+    run([PY, "scripts/_gen-redirects.py"])
 
     print(f"\n=== targeted反映 完了 === 再生成{len(only)} / drop{len(drop)} / preview同期{len(pv_changed)}", flush=True)
 
