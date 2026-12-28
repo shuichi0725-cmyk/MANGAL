@@ -6,7 +6,11 @@
   python scripts/_preorder-withdraw.py --apply      # 下げる → 出力の _reflect-targeted コマンドを打つ
   python scripts/_preorder-withdraw.py --revive     # 戻す(収穫の直後・increment の前に毎回)。無ければ何もしない
 
-候補 = preorder-date-drift.tsv の NOT_LISTED(手順10.6の監査の後に回す)。下げる条件は全部満たすこと:
+  python scripts/_preorder-withdraw.py --isbn 978…,978… [--apply]   # この巻だけ確かめて下げる
+
+候補 = preorder-date-drift.tsv の NOT_LISTED(手順10.6の監査の後に回す)+ ★発売日を過ぎたのに書影が付かない予約由来の巻
+  (2026-12-29: 監査は発売前しか見ないので、発売日を過ぎてから消えた6巻が残っていた。1日30冊まで・同じ巻は14日あける)。
+  下げる条件は全部満たすこと:
   ①直近の収穫に無く、収穫に取りこぼし警告が無い ②楽天のISBN照会(品切れ込み)が0件 ③題で引いても同じ巻の別ISBNが無い
   (③に当たる=ISBNの付け替え。下げずに報告する)。照会が失敗した時は「消えた」と扱わない。
 下げる先: 予約頁(PREORDER)=巻を外し、巻が無くなれば頁ごと / 続巻(SEED4=volumes-supplement-auto.yml)=その1件。他の層は報告だけ。
@@ -66,7 +70,72 @@ def report(only, drop):
         print("→ 反映:", c, '--commit-only -m "予約の取り下げ・復活"')
 
 
-def withdraw(apply):
+CHK = os.path.join(PRE, "withdraw-checked.json")
+
+
+def mark_checked(i):
+    c = json.load(io.open(CHK, encoding="utf-8")) if os.path.exists(CHK) else {}
+    c[i] = TODAY
+    json.dump(c, io.open(CHK, "w", encoding="utf-8"))
+
+
+def by_isbn(isbns):
+    """ISBN → 監査の行と同じ形(頁・層・巻)。"""
+    page = json.load(io.open(P(".cache", "isbn-page-index.json"), encoding="utf-8")); s4 = io.open(SEED4, encoding="utf-8").read(); out = []
+    # 索引は公開アドレス・ファイル名は元の名前(改名した頁で食い違う)
+    so = yaml.load(io.open(P("data", "seeds", "slug-overrides.yml"), encoding="utf-8"), Loader=yaml.CSafeLoader) or {}
+    pub2stem = {(v or {}).get("slug"): k for k, v in (so.get("overrides") or so).items() if isinstance(v, dict)}
+    for i in isbns:
+        stems = page.get(i) or []
+        for stem in ([stems] if isinstance(stems, str) else stems):
+            if not os.path.exists(P("data", "manga.v2", stem + ".yml")):
+                stem = pub2stem.get(stem, stem)
+            pp = P("data", "seeds", "preorder-pages", stem + ".yml")
+            src = pp if os.path.exists(pp) else P("data", "manga.v2", stem + ".yml")
+            if not os.path.exists(src):
+                print("  ★頁のファイルが見つからない", i, stem); continue
+            d = yaml.load(io.open(src, encoding="utf-8"), Loader=yaml.CSafeLoader)
+            for e in d["editions"]:
+                for v in e["volumes"]:
+                    if str(v.get("isbn13")) == i:
+                        layer = "PREORDER" if src == pp else ("SEED4" if i in s4 else "OTHER")
+                        out.append({"isbn13": i, "stem": stem, "vol": str(v["number"]), "page_title": d["title"], "ours": str(v.get("release_date") or ""), "fix_layer": layer, "class": "BY_ISBN", "cover": str(v.get("cover_url") or "")})
+    return out
+
+
+def released_no_cover(days=150, limit=30):
+    """発売日を過ぎたのに、ページの書影が無い/仮(.gif)のままの、予約から入れた巻(= 出なかった疑い)。種でなくページの書影を見る。"""
+    lo = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    chk = json.load(io.open(CHK, encoding="utf-8")) if os.path.exists(CHK) else {}
+    again = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+    want = {}
+    for q in glob.glob(P("data", "seeds", "preorder-pages", "*.yml")):
+        t = io.open(q, encoding="utf-8").read()
+        ds = re.findall(r"release_date: '?(\d{4}-\d\d-\d\d)", t)
+        if any(lo <= x < TODAY for x in ds) and ("cover_url: null" in t or ".gif" in t):
+            want.setdefault(os.path.basename(q)[:-4], "PREORDER")
+    out = []
+    for stem in want:
+        f = P("data", "manga.v2", stem + ".yml")
+        t = io.open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+        if "cover_url: null" not in t and ".gif" not in t and "cover_url: ''" not in t:
+            continue
+        d = yaml.load(t, Loader=yaml.CSafeLoader)
+        for e in d["editions"]:
+            for v in e["volumes"]:
+                u, dt, i = str(v.get("cover_url") or ""), str(v.get("release_date") or ""), str(v.get("isbn13"))
+                if (not u or ".gif" in u) and lo <= dt < TODAY and chk.get(i, "") < again:
+                    out.append({"isbn13": i, "stem": stem, "vol": str(v["number"]), "page_title": d["title"], "ours": dt, "fix_layer": "PREORDER", "class": "NO_COVER"})
+    late = []
+    for b in seed4_blocks():
+        i, dt = re.search(r"isbn13: '?(\d{13})", b), re.search(r"release_date: '?(\d{4}-\d\d-\d\d)", b)
+        if i and dt and lo <= dt[1] < TODAY and chk.get(i[1], "") < again:
+            late.append(i[1])
+    out += [r for r in by_isbn(late) if r["fix_layer"] == "SEED4" and lo <= r["ours"] < TODAY and (not r["cover"] or ".gif" in r["cover"])]
+    return sorted(out, key=lambda r: r["ours"])[:limit]
+
+
+def withdraw(apply, isbns=None):
     from _lookup import rakuten_live_retry, _env
     from _preorder_title_lib import split_title
     st = json.load(io.open(os.path.join(PRE, "harvest-status.json"), encoding="utf-8"))
@@ -76,28 +145,35 @@ def withdraw(apply):
     L = io.open(P("docs", "production-diagnostics", "preorder-date-drift.tsv"), encoding="utf-8").read().splitlines()
     hd = L[0].split("\t"); rows = [dict(zip(hd, l.split("\t"))) for l in L[1:]]
     led, only, drop = jl(LEDGER), [], []
-    for r in [x for x in rows if x["class"] == "NOT_LISTED" and x["ours"] >= TODAY]:
+    cand = by_isbn(isbns) if isbns else [x for x in rows if x["class"] == "NOT_LISTED" and x["ours"] >= TODAY] + released_no_cover()
+    print(f"確かめる巻 {len(cand)}(発売前 {sum(r['ours'] >= TODAY for r in cand)} / 発売日を過ぎた {sum(r['ours'] < TODAY for r in cand)})")
+    for r in cand:
         i, stem, layer = r["isbn13"], r["stem"], r["fix_layer"]
         tag = f"{i} {r['page_title']} {r['vol']}巻 [{layer}]"
-        if i in H:
+        # ★発売日が「未定」(楽天の仮の日付 2030年以降)に変わり、こちらの発売日を過ぎた巻は、出ていない本を発売済みと見せるので下げる(2026-12-29)
+        undecided = i in H and H[i].get("unknown_date") and r["ours"] < TODAY
+        if i in H and not undecided:
             print("  残す(収穫に在る)", tag); continue
         try:
-            by = rakuten_live_retry(env, isbn=i); time.sleep(1.3)
-            bt = rakuten_live_retry(env, title=r["page_title"]); time.sleep(1.3)
+            by = [] if undecided else rakuten_live_retry(env, isbn=i)          # 間隔(1.3秒)は照会の側で空けている
+            bt = [] if by or undecided else rakuten_live_retry(env, title=r["page_title"])
         except Exception as e:
             print("  ★照会失敗=触らない", tag, repr(e)[:80]); continue
         if by:
-            print("  残す(楽天に在る)", tag); continue
+            print("  残す(楽天に在る)", tag, by[0].get("salesDate")); mark_checked(i); continue
         same = []
         for x in bt:
             v = split_title(x["title"])
             v = v.get("vol") if isinstance(v, dict) else None
-            if (iso(x.get("salesDate")) or "") >= TODAY[:7] and (v is None or str(v) == r["vol"]):
+            # ★発売日を過ぎた巻は、その発売月より後の同じ巻だけを「付け替え」と見る。全巻セット(978で始まらない)は数えない
+            if str(x["isbn"])[:3] in ("978", "979") and (iso(x.get("salesDate")) or "") >= min(TODAY, r["ours"])[:7] and (v is None or str(v) == r["vol"]):
                 same.append((x["isbn"], x["title"], x.get("salesDate")))
         if same:
             print("  ★同じ題の別ISBNが在る=付け替え疑い・人が見る", tag, same); continue
         rec = {"isbn13": i, "stem": stem, "vol": r["vol"], "title": r["page_title"], "layer": layer,
                "release_date": r["ours"], "status": "withdrawn", "withdrawn_at": TODAY}
+        if undecided:
+            rec["why"] = "発売日が未定に変わった"
         if layer == "PREORDER":
             p = P("data", "seeds", "preorder-pages", stem + ".yml")
             d = yaml.safe_load(io.open(p, encoding="utf-8")); rec["page"] = json.loads(json.dumps(d, default=str))
@@ -133,7 +209,7 @@ def withdraw(apply):
 
 def revive():
     H, led, only = harvest(), jl(LEDGER), []
-    back = [r for r in led if r["status"] == "withdrawn" and r["isbn13"] in H]
+    back = [r for r in led if r["status"] == "withdrawn" and r["isbn13"] in H and not H[r["isbn13"]].get("unknown_date")]   # 発売日が未定のうちは戻さない
     print(f"取り下げ中 {sum(r['status'] == 'withdrawn' for r in led)} / 復活 {len(back)}")
     for r in back:
         h = H[r["isbn13"]]; date = iso(h.get("salesDate")) or r["release_date"]
@@ -180,5 +256,6 @@ def revive():
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--apply", action="store_true"); ap.add_argument("--revive", action="store_true")
+ap.add_argument("--isbn", help="この巻だけ(カンマ区切り)")
 a = ap.parse_args()
-sys.exit((revive() if a.revive else withdraw(a.apply)) or 0)
+sys.exit((revive() if a.revive else withdraw(a.apply, a.isbn.split(",") if a.isbn else None)) or 0)
