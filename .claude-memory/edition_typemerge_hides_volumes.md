@@ -25,6 +25,7 @@ metadata:
 ★頁をまとめる手順(種の移し方・予約から作った頁・種4の巻)は README の「頁をまとめる手順」。集め直しは `_edition_runs.py scan --stems <一覧>`(約15秒)、手で足すタブを発売の早い順に入れるのは extra-editions の `by_date: true`。
 ★罠: 作者の別名の表に「空白だけの違い」の行が在ると、決まり(藤子・F・不二雄 = 藤子不二雄)を上書きして消していた = 元の版が「描いた人がちがう」になる。12/28 に道具を直し、3頁(中年スーパーマン左江内氏・モジャ公・ポコニャン)も直った。
 
-⏳**ユーザの返事待ち(12/28 に聞いた)**: 俺節・青春鉄道が2頁に分かれた原因 = 日次の予約の仕分け(`scripts/_preorder-classify.py` の `EDITION_VARIANT`)に「リマスター版」「年度版」の言葉が無く、新しい作品として頁を作っていた。ここと月次 #39(`_audit-reissue-split-pages.py` の `MARK`)に足せば「版違いの保留」に入り、元の頁のタブに足せる。返事が来るまでは、日次でこの2つの言葉の付いた新作を見たら頁を作らず元の頁を探す。
+日次の予約の仕分けに「リマスター版」「年度版」を足した(12/28 ユーザ「よい」)= 俺節・青春鉄道が2頁に分かれた原因。次からは「版違いの保留」に入り、元の頁のタブに足す(`_preorder-classify.py` の `EDITION_VARIANT`・`_preorder-sibling-sweep.py`・月次 #39 の3か所)。語を足す時はこの3か所をそろえる。
+⏳**ユーザの返事待ち**: 直した #39 が見つけた同じ型 = `shinsouban-gunnm`(新装版銃夢・講談社 2018〜19・全5巻)と `gunnm`(銃夢)。手元の Wikipedia「銃夢」に「2018年11月、講談社より新たに新装版の刊行が始まる」= 同じ漫画。Go が出たら README の手順でまとめる(古いアドレス `shinsoban-ganmu` の行き先も替える)。
 
 関連 [[hidden_editions_pending]] [[monthly_distill_orchestrator]] [[scope_konbini_anthology_adult_drop]] [[next_work_2026_12_27]]

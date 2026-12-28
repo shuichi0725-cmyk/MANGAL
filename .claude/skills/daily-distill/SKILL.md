@@ -293,6 +293,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
    今日の4冊+過去の保留に埋もれていた12冊=16冊回収(全部 同じ出版社・同じ人を確認)。
 6. **版違いの途中巻は別頁を作らない**: 完全版/新装版/愛蔵版/復刻版/オリジナル版/Perfect Edition の途中巻(続巻判定で頁が見つからないもの)は
    途中巻回収に回さず保留(佐武と市捕物控〈完全版〉3 / エロイカより愛をこめて Perfect Edition 1〜8 / 地球を呑む[オリジナル版])。
+   ★2026-12-28 **リマスター版・年度版**も足した(俺節 リマスター版・青春鉄道 2027年度版が別頁になっていた)。1巻・単巻も「版違い」で保留になる。
 7. **新作の保留ゲート3種**(捨てずに保留簿へ): 画集レーベル(seriesName 原画集/イラストブック)・題の ART WORKS(ラムネ瓶 raemz ARTWORKS)/
    著者「…ほか」+巻数なし+紹介文なし=アンソロジー疑い(FLOW GLOW / スペリオールμ BIBLE)/
    紹介文「シリーズ第N弾」=頁の無いシリーズの途中の本(心霊浄化師 神楽京 魂の狩人=第9弾=単巻先行の禁止)。
@@ -631,9 +632,10 @@ A: 収穫N件(月分布)/①続巻追加/②③④本番化した新作数+保�
 - kana安全網32字の長題誤hold(不貞の子=基底40字なろう系)は**是正済**(2026-07-10): `clean_kana`が基底題の機械読み長と整合(比0.6〜1.5)なら32字超でも通す。副題汚染(読み長より膨らむ)は依然hold。gen-preview/midfill結線済。
 
 ### ★版違い保留の足し方(2026-11-11 ユーザ裁定「漏れなく足せるなら足して」)
-- 対象の洗い出し = `.cache/preorders/harvest-history.jsonl`(累積)で題に 愛蔵版/新装版/完全版 等を含み、ISBN索引(`_exists.py --build`)に無い本。当日の triage だけ見ると過去の保留(1巻など)を落とす。
+- 対象の洗い出し = `.cache/preorders/harvest-history.jsonl`(累積)で題に 愛蔵版/新装版/完全版/リマスター版/年度版 等(語の一覧 = `_preorder-classify.py` の `EDITION_VARIANT`)を含み、ISBN索引(`_exists.py --build`)に無い本。当日の triage だけ見ると過去の保留(1巻など)を落とす。
 - 版の全巻は **楽天liveの題検索1回**(`_lookup.rakuten_live_retry(title=…)`)で集める。巻番号が1から連続する版だけ足す。
 - 足す先: 普通の頁 = `data/seeds/extra-editions.yml`(★上下巻は `volume_label`。2026-11-11 に搬送を実装)/ canonical 結線頁 = canonical 本体(鬼平ワイド版66)/ overrides 固定頁 = edition-overrides.json(ギャングキング4)。書影は covers seed へ。記帳 = `edition-fix-changelog.jsonl`。
+- 毎年1冊出る物 = 青春鉄道の年度版(秋)。`extra-editions.yml` の `aoharu-tetsudou` の「年度版」に次の番号で足す(2027年度版 = 17)。
 - imprint が無い時は label を素の「愛蔵版/新装版/完全版」にする(「新装版(2026)」等にすると label がレーベル欄に焼かれる)。
 - ★新装版の途中巻が続巻として standard に入ることがある(ただいま、おかえり 新装版2-5 が2016年版1巻の続きに混ざり、新装版1は同番号で出ていなかった)→ 種4の `edition_type/edition_label/imprint` を書き換えて版を分ける。
 - 原版の頁が無いもの(意地悪サーキュレーション/pop one's cherry/社内恋愛の相手は俺ですけど?/昭和柔俠伝)は版タブでは足せない = 新規登録の手順へ。ゲームブックの復刊(ガンダム 最期の赤い彗星)は非漫画で deny。

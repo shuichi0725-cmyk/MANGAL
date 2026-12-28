@@ -161,7 +161,10 @@ SCOPE_BAN = _re.compile(r"特装版|限定版|初回限定|豪華版|特別版|�
 
 VOLP = re.compile(r"[（(]\s*(\d{1,3})\s*[)）]\s*$|\s+(\d{1,3})\s*$|第\s*(\d{1,3})\s*巻\s*$")
 # ★版違いの語(2026-10-08): 途中巻ゲートと新作の SCOPE_BAN の両方で使う。Perfect Edition=完全版の英語表記(エロイカ型)。
-EDITION_VARIANT = _re.compile(r"新装版|愛蔵版|完全版|復刻版|オリジナル版|Perfect\s*Edition|パーフェクト[・\s]?エディション", _re.I)
+# ★リマスター版・年度版(2026-12-28 ユーザ「よい」): 俺節 リマスター版1〜4 と 青春鉄道 2027年度版 が、この一覧に無いために新しい頁になっていた
+#   (どちらも同日に元の頁の版タブへまとめた)。norm_strip には足さない= 題から外すと元の頁の続巻と取り違える。
+VARIANT_1228 = _re.compile(r"リマスター版|年度版")
+EDITION_VARIANT = _re.compile(r"新装版|愛蔵版|完全版|復刻版|オリジナル版|Perfect\s*Edition|パーフェクト[・\s]?エディション|" + VARIANT_1228.pattern, _re.I)
 # ★オリジナル版(2026-10-08 手塚治虫 ミッシング・ピーシズ 地球を呑む[オリジナル版] = 既存頁『地球を呑む』の別版)
 
 from _preorder_title_lib import split_title as _split_title
@@ -364,7 +367,7 @@ for r in rows:
         #   既存頁の別版(タブ)の可能性が高い。途中巻回収(gen-midfill)に回すと「〈完全版〉」付きの別頁を新しく作ってしまう
         #   (版は同じ頁のタブ= CLAUDE.md 表示sort仕様)。続巻判定(①〜④)で頁が見つからなかった版違いだけ保留簿へ。
         if EDITION_VARIANT.search(str(r.get("title") or "")):
-            r["reason"] = "版違い(完全版/新装版/愛蔵版/Perfect Edition等)の途中巻=既存頁の版タブ候補→人裁定(別頁を作らない)"
+            r["reason"] = "版違い(完全版/新装版/愛蔵版/リマスター版/Perfect Edition等)の途中巻=既存頁の版タブ候補→人裁定(別頁を作らない)"
             out["skip"].append(r); continue
         out["ex_mid"].append(r); continue
     # ★裸数字N>=2末尾=続巻(2026-07-06 VOLSTRIP事故クラス): 題の一部数字(レベル99/U149=直前が英数字)は除く
@@ -433,6 +436,10 @@ _keep_z = []
 for r in out["zokkan"]:
     if _scope_out(r.get("title")) and not _scope_out(_title_by_slug.get(r.get("_slug"), "")):
         r["reason"] = f"scope外(非漫画=頁題に無い語)の続巻疑い slug={r.get('_slug')}"
+        out["skip"].append(r)
+    # ★リマスター版の巻が、元の頁の「最後の巻の次」に当たって通常版の続きとして入るのを止める(2026-12-28)。頁題に同じ語が在る頁の続巻は止めない。
+    elif VARIANT_1228.search(str(r.get("title") or "")) and not VARIANT_1228.search(str(_title_by_slug.get(r.get("_slug"), ""))):
+        r["reason"] = f"版違い(リマスター版/年度版)=既存頁の版タブ候補→人裁定 slug={r.get('_slug')}"
         out["skip"].append(r)
     else:
         _keep_z.append(r)

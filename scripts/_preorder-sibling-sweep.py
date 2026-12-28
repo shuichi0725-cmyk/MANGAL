@@ -15,7 +15,7 @@ if any(a in ("-h", "--help") for a in sys.argv[1:]):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 L = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-NG = re.compile(r"特装|限定|小冊子|付き?[)）】]?\s*$|特典|セット|アクリル|ドラマCD|新装版|完全版|愛蔵版|文庫版|復刻")
+NG = re.compile(r"特装|限定|小冊子|付き?[)）】]?\s*$|特典|セット|アクリル|ドラマCD|新装版|完全版|愛蔵版|文庫版|復刻|リマスター版|年度版")
 TAIL = re.compile(r"[\s　]*[（(]?\s*(?:第|vol\.?\s*)?(\d{1,3})\s*(?:巻)?\s*[)）]?\s*(?:[（(]完[)）])?\s*$", re.I)
 
 

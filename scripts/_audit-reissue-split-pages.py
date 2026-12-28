@@ -10,7 +10,7 @@
   (頭文字D新装版24巻 / ハヤテ完全版27巻 / テニス完全版Season2・3 / 女神さまっ新装版 ほか)。
 
 判定(機械・保守的):
-  頁 P の巻の楽天題(.cache/isbn-title-map.json)の**過半が「新装版/完全版/愛蔵版/復刻版/決定版/ワイド版…」**を名乗り、
+  頁 P の巻の楽天題(.cache/isbn-title-map.json)の**過半が「新装版/完全版/愛蔵版/復刻版/決定版/ワイド版/リマスター版/年度版…」**を名乗り、
   同じ筆頭著者の頁 Q(巻の過半が○○版でない)の題が、P の巻題から版の語と巻番号を除いたものと一致(EXACT)/前方一致(PREFIX)。
   ★取りこぼし: 英字題と和題の違い(DUEL MASTERS ⇔ デュエル・マスターズ愛蔵版)は拾えない。
   ★誤検出: 続編・外伝・別作(PREFIX に多い。仮面ライダーアマゾン=すがやみつる版 ⇔ 石ノ森1974完全版は別作)。
@@ -39,7 +39,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "production-diagnostics" / "reissue-split-pages.tsv"
 ACK = ROOT / "data" / "seeds" / "reissue-split-ack.tsv"
-MARK = re.compile(r"(新装改訂版|新装版|愛蔵版|完全版|復刻版|決定版|豪華版|ワイド版)")
+MARK = re.compile(r"(新装改訂版|新装版|愛蔵版|完全版|復刻版|決定版|豪華版|ワイド版|リマスター版|年度版)")   # 後ろの2つ = 2026-12-28(俺節・青春鉄道)
+MARKQ = re.compile(MARK.pattern.replace("|年度版", ""))   # 元の頁を外す時は年度版を数えない(青春鉄道の本編の頁は、並ぶ本の大半が年度版)
 
 
 def nk(s: str) -> str:
@@ -104,10 +105,10 @@ def main() -> int:
             if q == s or (s, q) in ack:
                 continue
             qt = nk(page[q][0])
-            if len(qt) < 3:
+            if len(qt) < 2:   # 2文字の題(俺節)は、題がぴったり同じ時だけ見る(前方一致は4文字から)
                 continue
             qtl = vol_titles(q)
-            if qtl and sum(1 for x in qtl if MARK.search(x)) * 2 >= len(qtl):
+            if qtl and sum(1 for x in qtl if MARKQ.search(x)) * 2 >= len(qtl):
                 continue
             exact = qt in (base, st)
             if exact or (len(qt) >= 4 and (base.startswith(qt) or st.startswith(qt))):
