@@ -20,18 +20,5 @@ volumes:
 - number: 5
   isbn13: '9784775512999'
   release_date: '2008-12-12'
-extra_editions:
-- type: shinsoban
-  label: '新装合本版(2019 enigma comics)'
-  imprint: 'Enigma comics'
-  publisher: オークラ出版
-  volumes:
-  - number: 1
-    isbn13: '9784775528877'
-    release_date: '2019-09-28'
-  - number: 2
-    isbn13: '9784775528976'
-    release_date: '2019-10-28'
-  - number: 3
-    isbn13: '9784775529065'
-    release_date: '2019-11-28'
+# 2026-12-29 新装合本版(Enigma comics 2019・元の5巻を3冊にした本)のタブは外した = 合本は載せない(ユーザ裁定)。
+#   3冊は volume-exclude.yml に在る。控え = .cache/gappon-bak-1229/
