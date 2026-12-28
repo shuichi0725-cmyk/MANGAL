@@ -6,25 +6,25 @@ publisher: 徳間書店
 source: 'wikipedia+madb+ndl+rakuten ★ISBN補充2巻 2026-08-24(partial-isbn-gap半自動: 帯/楽天題/巻番号/未使用の4検証)'
 volumes:
 - number: 1
-  isbn13: null
-  release_date: null
+  isbn13: '9784197885114'
+  release_date: '1988-01-01'
 - number: 2
-  isbn13: null
-  release_date: null
+  isbn13: '9784197885121'
+  release_date: '1988-01-01'
 - number: 3
-  isbn13: null
-  release_date: null
+  isbn13: '9784197885503'
+  release_date: '1988-05-01'
 - number: 4
-  isbn13: null
-  release_date: null
+  isbn13: '9784197885725'
+  release_date: '1988-07-01'
 - number: 5
-  isbn13: null
-  release_date: null
+  isbn13: '9784197885909'
+  release_date: '1988-09-01'
 - number: 6
-  isbn13: null
+  isbn13: '9784197886104'
   release_date: '1988-11-01'
 - number: 7
-  isbn13: null
+  isbn13: '9784197895151'
   release_date: '1989-01-20'
 - number: 8
   isbn13: '9784197890507'
@@ -78,3 +78,4 @@ extra_editions:
     isbn13: '9784821181636'
     release_date: 2005-06
 note: "2026-08-08 per-case是正(ユーザ提供のNDLサーチTSV + Wikipedia)。本編ワイルド7と**同じ版混在(接ぎ木)**だった。\n★旧状態: 「通常版」14巻のうち v1-8 が ぶんか社版(2005年・文庫)、v9-14 が徳間書店トクマコミックス版(1989-1991)。\n レーベル「トクマコミックス」に出版社「ぶんか社」が付く矛盾も出ており、徳間版 v1-v8 は本番に存在しなかった。\n【再構築】通常版 = 徳間書店トクマコミックス 全14巻(初出単行本) / 文庫版（ぶんか社）= 全8巻(2005-03〜2005-06)。\n★通常版 v1-v5 は release_date/ISBN を空にしてある。MADBが持つのは v6 以降だけで、\n TSVに在るのは図書館所蔵の「1988」(v6が1988-11なのでv1が1988とは考えにくい)と\n NDLのまとめ書誌「野獣伝説 1～5」のみ。初版日もISBNも確定できないため**推測で埋めない**。\n★徳間 v8 の ISBN 9784197890507 は本TSVから新規に判明したもの(旧頁ではこの巻がぶんか社版に占有されていた)。\n【出典】巻構成=Wikipedia(全14巻) / 巻・日付=メディア芸術DB(MADB) / ぶんか社版=NDLサーチTSV × 楽天(ISBN直引き)一致。\n"
+# 2026-12-28: 1〜7巻の番号(ISBN)を楽天で、日付を元の記録(M343703 M343700 M343695 M343691 M343687 M214712 M214705)で埋めた。7巻は楽天の題に巻の番号が無いが、日付(1988-12-19頃 = 元の記録の 1989-01-20 の約1か月前)と会社の番号の並びで7巻

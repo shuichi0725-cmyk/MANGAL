@@ -35,6 +35,7 @@ from _genre_rules import derive as _derive_genres  # 派生ジャンル規則(�
 import _other_names  # 他言語名(other_names)の組み立て(正本=scripts/_other_names.py)
 import _kana_rules  # よみの決まり(正本=scripts/_kana_rules.py・題の助詞 は→ワ/を→オ・作者のよみの肩書き落とし)
 import _author_keys  # 作者の頁のアドレスの台帳(正本=scripts/_author_keys.py・よみを直しても公開済みのアドレスを動かさない)
+import _outside_books  # 元の記録に無い本を版に入れる表(正本=scripts/_outside_books.py・種=data/seeds/outside-books.tsv)
 import _pub_role  # 出版社 = 売る会社(発売元)でなく出した会社(発行元)(正本=scripts/_pub_role.py)
 
 # 高速 YAML loader (= libyaml の CSafeLoader、 なければ pure-python に fallback)。
@@ -2361,6 +2362,8 @@ def _load_pub_resolver() -> None:
     for _pf, p in _table.items():
         _table[_pf] = _pub_role.spell(_pub_role.display(p))
     _PREFIX_PUB, _PREFIX_RATIO = _table, _ratio
+    for k, p in _outside_books.load()["pub"].items():      # 元の記録に無い本の会社(元の記録に在る本はそちらを使う)
+        _ISBN2PUB.setdefault(k, p)
     print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,}) / 発売元→発行元・書き方 {_role_n:,} 件", file=sys.stderr)
 
 
@@ -3710,11 +3713,25 @@ def _edition_runs(stem) -> dict:
     return _EDITION_RUNS.get(stem) or {}
 
 
-def _edition_run_parts(cur, eds, table) -> list[tuple]:
-    """[(版の行, その版の本, 組, タブ名)]。表が空なら版の行ごとにそのまま返す。"""
+def _outside_vol(b) -> dict:
+    """元の記録に無い本(outside-books.tsv)の1行 → volumes の行と同じ形"""
+    return {"id": f"R{b['ISBN']}", "madb_book_id": f"R{b['ISBN']}", "number": b["番号"], "volume_label": b["札"] or None,
+            "isbn13": b["ISBN"], "release_date": b["日付"] or None, "cover_url": None, "asin": None}
+
+
+def _edition_run_parts(cur, eds, table, stem="") -> list[tuple]:
+    """[(版の行, その版の本, 組, タブ名)]。表が空なら版の行ごとにそのまま返す。
+    元の記録に無い本(outside-books.tsv)もここで版に入れる(2026-12-28): どの版の本かは表が「R + ISBN」の番号で決めている。"""
     q = "SELECT * FROM volumes WHERE edition_id=? ORDER BY number, (release_date IS NULL), release_date"
     out = []
-    want = {k for k, t in table.items() if t[0] in ("tab", "add")}
+    _ob = _outside_books.load()
+    renum, extra, gone = _ob["num"].get(stem) or {}, _ob["add"].get(stem) or [], set()
+    if extra:
+        _ph = ",".join("?" * len(eds))
+        _own = {_norm_isbn(i) for (i,) in cur.connection.execute(f"SELECT isbn13 FROM volumes WHERE isbn13 IS NOT NULL AND edition_id IN ({_ph})", [ed["id"] for ed in eds]).fetchall()}
+        extra = [b for b in extra if b["ISBN"] not in _own]      # 後から元の記録に入った本は、元の記録の方を使う
+        gone = {x for b in extra if f"R{b['ISBN']}" in table for x in b["元の記録"]}      # 同じ本の、番号(ISBN)の無い記録(表に載った時だけ置きかえる)
+    want = {k for k, t in table.items() if t[0] in ("tab", "add") and k[:1] != "R"}
     rows = [(ed, None) for ed in eds]
     if want:                                  # 別の行に分かれた記録の本(この頁の記録の行には無い)を足す
         ph = ",".join("?" * len(want))
@@ -3726,6 +3743,14 @@ def _edition_run_parts(cur, eds, table) -> list[tuple]:
         vols = cur.execute(q, (ed["id"],)).fetchall()
         if only is not None:
             vols = [v for v in vols if v["madb_book_id"] in only]
+        if gone:
+            vols = [v for v in vols if v["madb_book_id"] not in gone]
+        if renum:
+            vols = [{**dict(v), "number": renum[_norm_isbn(v["isbn13"])]} if v["isbn13"] and _norm_isbn(v["isbn13"]) in renum else v for v in vols]
+        if vols and not any(_sanitize_volnum(v["number"], v["release_date"], v["volume_label"]) for v in vols):
+            _byd = [b for b in extra if not b["番号"] and b["種別"] == ed["type"]]      # 「日付順」の本 = 巻の番号の無い版に混ぜて数える
+            vols = list(vols) + [_outside_vol(b) for b in _byd]
+            extra = [b for b in extra if not any(b is x for x in _byd)]
         if not table:
             out.append((ed, vols, "", ""))
             continue
@@ -3739,6 +3764,15 @@ def _edition_run_parts(cur, eds, table) -> list[tuple]:
             g = (t[2], t[3]) if t and t[0] == "tab" else ("", "")
             parts.setdefault(g, []).append(v)
         out += [(ed, vs, g, nm) for (g, nm), vs in parts.items()]
+    parts = {}
+    for b in extra:
+        t = table.get(f"R{b['ISBN']}")
+        if t:
+            _EDITION_RUNS_STAT[t[0]] += 1
+        if t and t[0] in ("tab", "add"):
+            parts.setdefault((b["種別"], b["レーベル"], (t[2], t[3]) if t[0] == "tab" else ("", "")), []).append(_outside_vol(b))
+    out += [({"id": f"R{stem}", "series_id": eds[0]["series_id"] if eds else 0, "type": ty, "label": _EDITION_TYPE_JP.get(ty, "通常版"), "imprint": lab,
+              "year_started": None, "year_ended": None}, vs, g, nm) for (ty, lab, (g, nm)), vs in parts.items()]
     return out
 
 
@@ -3859,7 +3893,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
     # 本は number 順・release_date NULL を後回しで取る (= date あり record を dedup で 優先採用)。
     #   版の割り当て表が在る頁は、ここで「別のタブ」「出さない」「足す」に分ける(_edition_run_parts)。
     _table = _edition_runs(stem) if stem and not sep_editions else {}
-    for ed, vols, _run, _run_label in _edition_run_parts(cur, [e for e in eds if edition_passes_filter(dict(e))], _table):
+    for ed, vols, _run, _run_label in _edition_run_parts(cur, [e for e in eds if edition_passes_filter(dict(e))], _table, "" if sep_editions else stem):
         # ★画集混在巻を漫画の巻列から除外 (= うる星等に紛れた原画集1巻。 art-book-exclude-isbn.yml)
         _excl_isbn = get_art_book_exclude_isbn()
         if _excl_isbn:

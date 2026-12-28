@@ -22,6 +22,7 @@
   python scripts/_edition_runs.py refresh   # 上の4つを続けて行う(約8分・月次で元の記録が変わった後)。--write を付けると表も書く
   python scripts/_edition_runs.py plan --write   # data/seeds/edition-runs.tsv に書く(★頁の作り方が変わる = ユーザの Go の後だけ)
   頁を作る道具は data/seeds/edition-runs.tsv が在る時だけこの表を使う(環境変数 MANGAL_EDITION_RUNS で別の表を試せる)。
+  元の記録に無い本(1冊ずつ足すと決めた物)は data/seeds/outside-books.tsv に書く(scripts/_outside_books.py)。表では「R + ISBN」の番号で出る。
 """
 import argparse
 import collections
@@ -39,6 +40,7 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import _book_facts as BF  # noqa: E402
+import _outside_books as OB  # noqa: E402
 
 W = os.path.join(ROOT, ".cache", "edition-runs")
 SEED = os.path.join(ROOT, "data", "seeds", "edition-runs.tsv")
@@ -310,7 +312,7 @@ def books(L, F, env, non=None):
                             ill=bool(ILL.search(t2) and not re.search("付|つき|同梱|特装|限定|特別版|セット", ti)), kon=bool(YEN.search(w[0] + " " + pnm)) or any(env["konbini"](y, yr) or KON2.match(y.strip()) for x in labs + [w[1]] + list(nd[4] if nd else ()) + [rk[3] if rk else ""] if x for y in [x] + SEP.split(x) if y),
                             pf=env["m"]._jp_pub_prefix(i) if i else "", xs=i in env["xs"], mook=bool(MOOKL.search(" ".join(labs) + " " + w[8]) or MOOKT.search(ti)), anime=bool(ANIME.search(" ".join(labs) + " " + ti)), fix=env["fix"].get(i, ""),
                             edw={NW for x in (w[4], w[1], rk[0] + " " + rk[2] + " " + rk[3] if rk else "", " ".join([nd[0], nd[9], *nd[4]]) if nd else "") for NW in NAMEW.findall(unicodedata.normalize("NFKC", x))},
-                            own=bool(re.match(r"\[", w[0]) or "同人誌" in ti or pubn(w[0]) and BF.person(re.split(r" / |／", w[0])[0]) in F.people(i, mb)),
+                            out=mb[:1] == "R", own=bool(re.match(r"\[", w[0]) or "同人誌" in ti or pubn(w[0]) and BF.person(re.split(r" / |／", w[0])[0]) in F.people(i, mb)),
                             exc=bool(EXC.search(t2) or "総集編" in ti), odm=bool(ODM.search(" ".join(labs) + " " + ti) or w[0].startswith("ゴマブックス") or (ym(dt) or 0) >= 2000 * 12 and not rk and re.match(r"2[5-9]|30", w[7])), sub=None))
     return out
 
@@ -786,7 +788,7 @@ def whole(r):
 # 目で見て決めたことの控え: 頁, 種別, 判定, 理由
 #   頁ごと: 版=言い切れない理由の本も同じ漫画の版 / 外す=言い切れない理由の本は別の本・対象外なので外す / そのまま=この頁は触らない
 #   置き場所(1冊ずつ): 主:M1=主の版の本 / 組:M1=M2=M2 と同じタブの本
-#   本ごと(元の記録の番号を付ける): 同じ:M123=その本の版は同じ漫画の出し直し / 別:M123=その本の版は続き・別の本なので出さない / 待ち:M123=資料を見ても言い切れないので出さない / 抜く:M123=その1冊だけ巻から外す(今出ていれば頁ごと見送る) / 消す:M123=今出ていても外す
+#   本ごと(元の記録の番号を付ける): 出す:M123=巻がそろわなくても自分のタブに出す / 同じ:M123=その本の版は同じ漫画の出し直し / 別:M123=その本の版は続き・別の本なので出さない / 待ち:M123=資料を見ても言い切れないので出さない / 抜く:M123=その1冊だけ巻から外す(今出ていれば頁ごと見送る) / 消す:M123=今出ていても外す
 RULED = os.path.join(ROOT, "data", "seeds", "edition-runs-rulings.tsv")
 
 
@@ -813,7 +815,7 @@ def marked(r, S):
 WEAK = ("題に付く言葉のちがう部(別の本)", "同じころの別の会社の本", "題がちがう", "副題がちがう(別の本)", "番号のぶつかる別の本", "抜き出した本")       # 機械だけでは言い切れない理由
 
 
-def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(), names=()):
+def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(), names=(), show_=()):
     """→ dict(main=, cont=続きの巻{番号: 本}, stay=今出ていて主の版に無い番号の本, tabs=[(版, 確かさ)], out=[(版, 理由)], kind=決め方, y0=始まりの月)
     T = 今の頁の、版ごとの出ている本。今出ている本は、はっきりした理由が無ければ消さない"""
     out, ok, sp = [], [], []
@@ -928,10 +930,12 @@ def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(),
             why = "日付なし"
         if why in ("巻がそろわない", "日付なし") and seen(r) and 1 in r["n"] and len(r["n"]) >= .6 * max(r["n"]):
             why = ""                                         # 今出ている本が消えるくらいなら、一部の巻だけでも別のタブに残す
+        if why == "巻がそろわない" and marked(r, show_):      # 目で見て「出す」と決めた版(元の版は1冊きり など)
+            why = ""
         if why:
             out.append((r, why))
         else:
-            tabs.append((r, "確か" if ruled == "版" or marked(r, same_) or r.get("moved") and w else "作者の裏づけなし" if w is None else "題が少しちがう" if t in (1, None) or lr <= 2 and lm <= 3 and subtitled(r, main) or sequel(r, main) or other_part(r, main, F) else
+            tabs.append((r, "確か" if ruled == "版" or marked(r, same_) or marked(r, show_) or r.get("moved") and w else "作者の裏づけなし" if w is None else "題が少しちがう" if t in (1, None) or lr <= 2 and lm <= 3 and subtitled(r, main) or sequel(r, main) or other_part(r, main, F) else
                          "同じ会社が続けて出した短い本" if soon(r, main, F) else
                          "目で見ても言い切れない" if marked(r, wait_) else doubt(r, main, F, names, pau) or "確か"))
     if T:                                                    # 今出ていて、主の版にその番号が無い本は、そのまま残す
@@ -1147,6 +1151,28 @@ def _compute_part(i, n):
     return compute(part=(i, n))[0], list(MK), list(NON)
 
 
+def rkdate(F, i):
+    """楽天の発売日(月まで分かる時だけ) → 1991-08-22 / 1987-10 / None"""
+    q = re.match(r"(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?", (F.RK.get(i) or ("",) * 10)[9] or "")
+    return "-".join([q[1]] + [f"{int(x):02d}" for x in q.groups()[1:] if x]) if q else None
+
+
+def outside(L, st, F):
+    """元の記録に無い本(outside-books.tsv)を、元の記録の行と同じ形で足す → (行, 足した本に置きかわる元の記録の番号)"""
+    D = OB.load()
+    have, nu = {r[8] for r in L if r[8]}, D["num"].get(st, {})
+    A = [b for b in D["add"].get(st, []) if b["番号"] and b["ISBN"] not in have]      # 日付順に数える本は、頁を作る道具が足す(番号の無い本が並ぶ頁はこの表で触らない)
+    gone = {x for b in A for x in b["元の記録"]}
+    L = [r[:5] + (nu[r[8]], nu[r[8]]) + r[7:] if r[8] in nu else r for r in L if r[10] not in gone]
+    if A:                                                    # 日付の無い本は、楽天の発売日(月まで分かる物だけ)でどの版の本かを見る。頁の日付は、頁を作る道具が同じ元(release-date-fill)から付ける
+        L = [r[:9] + (rkdate(F, r[8]),) + r[10:] if r[8] and not r[9] else r for r in L]
+    for b in A:
+        mb = "R" + b["ISBN"]
+        F.MD[mb] = (b["出版社"], b["レーベル"], b["日付"], b["作者"].replace("/", " / "), b["題"], str(b["番号"]), b["ISBN"], "", "マンガ単行本", "", "")
+        L.append((f"R:{b['種別']}:{b['出版社']}:{b['レーベル']}", None, b["種別"], b["レーベル"], True, b["番号"], b["番号"], b["札"], b["ISBN"], b["日付"], mb))
+    return L, gone
+
+
 def compute(only=None, part=None):
     """→ {stem: dict(slug, title, hand, t={type: judge の結果 + runs})}, env, F, P"""
     import _pages_fast as PF
@@ -1171,10 +1197,12 @@ def compute(only=None, part=None):
         if not d or (only and st not in only) or (part and k % part[1] != part[0]):
             continue
         O, non = [], []
+        L, gone_ = outside(L, st, F)
+        added = any(r[10][:1] == "R" for r in L)             # 元の記録に無い本を足した頁は、1つの版だけでも表に書く
         for osid, key, _ in orphan.get(nz(d["title"]), []):
             if key not in env["drop"]:
-                O += _rows(con, m, [osid])
-        if len(L) + len(O) < 2:
+                O += [r for r in _rows(con, m, [osid]) if r[10] not in gone_]
+        if len(L) + len(O) < 2 and not added:
             continue
         bk = books(L, F, env, non)
         NON.extend((st, r[2], r[8], r[9], r[10]) for r in non)
@@ -1195,13 +1223,16 @@ def compute(only=None, part=None):
             G[b["ty"]].append(b)
         t = {}
         for ty, X in G.items():
-            if len(X) < 2:
+            new_ = any(b["out"] for b in X)
+            if len(X) < 2 and not new_:
                 continue
-            if any(b["mk"] for b in X):                       # 番号の記録が無い本が並ぶ頁は触らない(番号は日付順に付けただけ = 版の比べようが無い)
-                MK.append((st, ty, len(X)))
-                continue
+            odd = [b for b in X if new_ and b["mk"] and b["au"] and pau and not any(near(p, q) for p in pau for q in b["au"])]      # 足す本の在る頁: 同じ題の、別の漫画家の番号の無い本(古い「孫悟空」など)は比べる相手にしない
+            X = [b for b in X if not any(b is x for x in odd)]
             erase = RUL.get((st, ty, "消す"), ())
             pull = set(RUL.get((st, ty, "抜く"), ())) | set(erase)      # 巻として数えない本: 目で見て抜くと決めた本・画集など
+            if any(b["mk"] for b in X if b["mb"] not in pull):          # 番号の記録が無い本が並ぶ頁は触らない(番号は日付順に付けただけ = 版の比べようが無い)
+                MK.append((st, ty, len(X)))
+                continue
             take = [b for b in X if b["mb"] in pull or b["ill"]]
             if len(take) == len(X):
                 take = []
@@ -1213,7 +1244,7 @@ def compute(only=None, part=None):
             tn = (bare(d["title"]), bare(d.get("title_kana") or ""))
             T = [shown_ids(e) for e in d.get("editions") or []]
             go = lambda R: judge(R, F, porg, pau, T, RUL.get((st, ty), ""), {x for x in tn if len(x) >= 2},  # noqa: E731
-                                 RUL.get((st, ty, "同じ"), ()), RUL.get((st, ty, "別"), ()), RUL.get((st, ty, "待ち"), ()), {nz(d["title"]), *tn})
+                                 RUL.get((st, ty, "同じ"), ()), RUL.get((st, ty, "別"), ()), RUL.get((st, ty, "待ち"), ()), {nz(d["title"]), *tn}, RUL.get((st, ty, "出す"), ()))
             R, j = None, None
             if any(b["xs"] for b in X) and not all(b["xs"] for b in X):      # 前に「別の版の番号」として外した本: 主の版は変えずに、その版がそろう時だけタブにする
                 R0 = repair(runs([dict(b) for b in X if not b["xs"]], F), F, porg)
@@ -1225,7 +1256,7 @@ def compute(only=None, part=None):
                         j = None
             if not j:
                 R = repair(runs([b for b in X if not b["xs"]] or X, F), F, porg)
-                j = go(R) if len(R) > 1 or R[0]["stray"] or take else None
+                j = go(R) if len(R) > 1 or R[0]["stray"] or take or new_ else None
             if j:
                 place(j, RUL.get((st, ty, "主"), ()), RUL.get((st, ty, "組"), ()))
                 twins(j, F)
@@ -1236,6 +1267,7 @@ def compute(only=None, part=None):
                 j["out"] += [(r, "手で足したタブに在る") for r, c in j["tabs"] if has(r)]
                 j["tabs"] = [(r, c) for r, c in j["tabs"] if not has(r)]
                 lone = [{"b": [b], "n": {b["num"]: b}, "pub": b["pub"], "lab": b["lab"], "stray": []} for b in take]
+                j["out"] += [({"b": [b], "n": {b["num"]: b}, "pub": b["pub"], "lab": b["lab"], "stray": []}, "描いた人がちがう(別の漫画)") for b in odd]
                 j["out"] += [(r, ERASE if r["b"][0]["mb"] in erase else "目で見て別の本と決めた" if r["b"][0]["mb"] in pull else ELSE if any(r["b"][0] is b for b in gone) else "画集など") for r in lone]
                 for r in lone:                                # 別の頁に出ている本でも、同じ漫画の元の本なら、始まりの年はその本から数える(ロマンシング サ・ガ2)
                     if any(r["b"][0] is b for b in gone) and r["b"][0]["ym"] and samework(r, j["main"], F, porg) and titlecmp(r, j["main"]) == 2:
@@ -1246,7 +1278,8 @@ def compute(only=None, part=None):
             pub = d.get("slug") or st
             hand = "手で決めた版" if st in env["can"] or pub in env["can"] or (env["ov"].get(pub) or {}).get("editions") else "分ける・番号を付け直す指定" if sep else ""
             hand = hand or ("そのままと決めた頁" if any(RUL.get((st, ty)) == "そのまま" for ty in t) else "")
-            RES[st] = dict(slug=pub, title=d["title"], hand=hand, ys=d.get("year_started"), t=t, pau=pau, porg=porg)
+            rest = {ty: X for ty, X in G.items() if ty not in t and not any(b["i"] for b in X)} if added else {}      # 判定しない種別(1つの版だけ)で、番号(ISBN)の無い版 = 会社の名前だけ表に書く
+            RES[st] = dict(slug=pub, title=d["title"], hand=hand, ys=d.get("year_started"), t=t, pau=pau, porg=porg, rest=rest)
     if not part:
         print(f"  読み込み: 頁 {t1 - t0:.0f}秒・書誌 {t2 - t1:.0f}秒・決まり {t3 - t2:.0f}秒 / 判定 {time.time() - t3:.0f}秒", flush=True)
     return RES, env, F, P
@@ -1313,14 +1346,26 @@ def tidy(n):
     if len(a) == 2:
         n = next((x for x in a if re.search("[ぁ-ヶ一-龥]", x)), a[0])
     n = re.sub(r"^\[([^\]]+)\]", r"\1", n)
-    return "復刊ドットコム" if n.lower() == "fukkan.com" else n
+    n = re.sub(r"(?<=.)株式会社.*$", "", n)                    # 駒草出版株式会社ダンク出版事業部 → 駒草出版
+    return "復刊ドットコム" if unicodedata.normalize("NFKC", n).lower() == "fukkan.com" else n
+
+
+def fixed():
+    """元の記録のレーベルの欄が、レーベルの名前ではない本(「5」など)の、目で直した名前 {ISBN: 名前}(data/seeds/edition-label-fix.tsv)。
+    ほかの理由の直しは、タブの本と別の版の名前だった物なので使わない(タブの名前は、そのタブの本の記録から付ける)"""
+    if not hasattr(fixed, "d"):
+        fixed.d, p = {}, os.path.join(ROOT, "data", "seeds", "edition-label-fix.tsv")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                fixed.d = {c[0]: c[1].strip() for c in (x.rstrip("\n").split("\t") for x in f) if len(c) > 7 and c[7] == "レーベルでない名前"}
+    return fixed.d
 
 
 def label(r, ty, m, both=False):
     """タブの名前 = 版の名前(年)。版の名前 = 本の題に書いてある「完全版」「新装版」など(6割以上の巻に在る時)、無ければレーベル、それも無い・「その他」などの時は会社の名前。
     年は出始めの年だけ(本棚がタブの名前で版を覚えるので、続きの巻が出ても名前が変わらないように)。both = 同じ名前のタブが2つになる時、レーベルも付ける"""
     b = max(r["b"], key=lambda x: (not GENERIC.match(x["ln"].strip()), x["i"] != ""))
-    nm = tidy(b["ln"])
+    nm = tidy(next((fixed()[x["i"]] for x in r["n"].values() if fixed().get(x["i"])), "") or b["ln"])      # レーベルの名前を目で直した本(edition-label-fix)が在れば、その名前
     if GENERIC.match(nm):
         nm = tidy(next((x["pn"].strip() for x in r["b"] if x["pn"].strip()), "")) + {"bunkobon": " 文庫版", "wideban": " ワイド版", "kanzenban": " 完全版",
                                                                              "shinsoban": " 新装版", "aizoban": " 愛蔵版", "deluxe": " デラックス版"}.get(ty, "")
@@ -1367,7 +1412,7 @@ def table(RES, env, P):
                 hold.append((st, ty, weak[0]))
                 continue
 
-            def pubrow(g, B):                                # 番号(ISBN)の無い版は、頁を作る道具が会社を引けないので、ここに書く
+            def pubrow(g, B, ty=ty):                                # 番号(ISBN)の無い版は、頁を作る道具が会社を引けないので、ここに書く
                 if B and not any(b["i"] for b in B):
                     nm = collections.Counter(b["pn"].strip() for b in B if b["pn"].strip()).most_common(1)
                     lb = collections.Counter(nz(b["ln"]) for b in B).most_common(1)[0][0]
@@ -1385,9 +1430,13 @@ def table(RES, env, P):
             for r, w in j["out"] + [(r, "確かめ待ち: " + c) for r, c in unsure]:
                 rows += [(b["mb"], st, ty, "hide", "", w, "") for b in r["b"] if id(b) not in keep]
             rows += [(b["mb"], st, ty, "add", "", "別の行に分かれた記録", "") for b in j["main"]["b"] + list(j["cont"].values()) if b.get("other")]
+            rows += [(b["mb"], st, ty, "add", "", "元の記録に無い本", "") for b in {id(b): b for b in j["main"]["b"] + list(j["cont"].values()) + j["stay"]}.values() if b["out"]]
             out_y = [x["ym"] for x in list(j["main"]["n"].values()) + [x for r, c in j["tabs"] if c == "確か" for x in r["n"].values()] if x["ym"]]
             if j["y0"] and out_y and (j["y0"] - 1) // 12 < (min(out_y) - 1) // 12:
                 ys.append((j["y0"] - 1) // 12)
+        if len(rows) > n0:
+            for ty, X in o.get("rest", {}).items():
+                pubrow("", X, ty)
         if ys:                                               # 出さない古い本(特装版だけの初版など)が、漫画の始まりの年
             rows.append(("-", st, "", "year", "", str(min(ys)), ""))
         if len(rows) > n0:                                   # 番号の無い本: 同じ行の本が別のタブへ移ると1巻に化けるので、出さないと書く

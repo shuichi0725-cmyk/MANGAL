@@ -9,6 +9,7 @@
 
 種類: 元の版 = 頁のいちばん古い巻より3か月以上前に出た本 / 後の版・続き = それ以外(文庫の出し直し・抜けている巻など)。
 ★候補の一覧。同じ題の別の作品・続編が混ざるので、足す前に1件ずつ楽天の内容を見る。コンビニ版・特装版・謝恩価格本は外してある。
+見て決めた本は data/seeds/outside-books.tsv に「足す」「足さない」で書く(どちらも、この一覧には二度と出ない)。
 """
 import collections
 import io
@@ -21,6 +22,7 @@ import unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _book_facts as BF  # noqa: E402
 import _edition_runs as E  # noqa: E402
+import _outside_books as OB  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "production-diagnostics", "edition-runs", "rakuten-only.tsv")
@@ -67,6 +69,8 @@ def main():
     def names(i):
         return (BF.rakuten_names(RK[i]) if i in RK else set()) | (BF.ndl_names(ND[i]) if i in ND else set())
 
+    D = OB.load()                                           # もう1冊ずつ見て決めた本(足す・足さない)は、その頁の候補に出さない(data/seeds/outside-books.tsv)
+    done = {(s, b["ISBN"]) for s, L in D["add"].items() for b in L} | {(s, i) for s, N in D["no"].items() for i in N}
     who, G = {}, collections.defaultdict(list)
     for i, r in RK.items():
         if i in on or i in known or i in env["ex"] or not i.startswith("9784") or "001001" not in r[10]:
@@ -77,6 +81,8 @@ def main():
             continue
         a, d = names(i), f"{m[1]}-{int(m[2] or 1):02d}"
         for s in P:
+            if (s, i) in done:
+                continue
             if s not in who:
                 who[s] = set().union(*[names(v[1]) for v in vols[s][:12] if v[1]] or [set()])
             near = [v for v in vols[s] if v[0] == str(num(r[0]) or 1) and month(v[2]) and abs(month(v[2]) - month(d)) <= 3]
