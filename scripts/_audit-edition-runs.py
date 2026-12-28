@@ -12,7 +12,7 @@
 ■ 直し方
   python scripts/_edition_runs.py refresh --write   # 表 data/seeds/edition-runs.tsv を作り直す(試し作りで変になる頁は自動で外れる)
   → .cache/edition-runs/changed.txt の頁を _reflect-targeted.py --only-file で作り直す
-  表が無い間(ユーザの Go の前)は一覧を出すだけ。1頁だけちがう扱いにしたい時は data/seeds/edition-runs-rulings.tsv に1行。
+  初回(3,243頁)は 2026-12-28 に済み。1頁だけちがう扱いにしたい時は data/seeds/edition-runs-rulings.tsv に1行。
 
 出力: docs/production-diagnostics/edition-runs-missing.tsv(全候補。種類・頁・出ていない版・今出ている版・確かさ)
 使い方: python scripts/_audit-edition-runs.py [--no-scan]    # 約4分(--no-scan = 元の記録の集め直しをしない・約1分)

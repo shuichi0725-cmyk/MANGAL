@@ -62,4 +62,4 @@ metadata:
 - [⏳先読み・キャッシュの調査11/16(検索・羅針盤・本棚の実測と改善点)](prefetch_cache_audit_2026_11_16.md)
 - [★先読みは想定どおり(スマホも可・通信量で止めない)](feedback_prefetch_is_intended.md)
 - [★お問い合わせの転送先は .env.local だけに置く・配信プログラムは _deploy-worker.py で出す](contact_mail_only_in_env_local.md)
-- [⏳ビルドを約11分短く(CSS はコードだけ見る)+転送の404直前の読み直し=12/27 実験環境に実装済・「テスト環境に移して」待ち](tailwind_scans_data_compile_time.md)
+- [⏳ビルドを約11分短く(CSS はコードだけ見る)+転送の404直前の読み直し=12/28 テスト環境へ・次の週次で本番](tailwind_scans_data_compile_time.md)

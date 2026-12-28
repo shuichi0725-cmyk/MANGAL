@@ -1,10 +1,10 @@
 ---
 name: tailwind-scans-data-compile-time
-description: ⏳ビルドの最初の段(コンパイル12.8分)の大半は、見た目の部品(Tailwind v4)が data/ の約8万ファイルを毎回読んでいただけ。globals.css を「コードだけ見る」形にして 1.8分(12/27 実験環境に実装済・見た目は同じ)=「テスト環境に移して」待ち。class は必ず app・components・lib に書く
+description: ⏳ビルドの最初の段(コンパイル12.8分)の大半は、見た目の部品(Tailwind v4)が data/ の約8万ファイルを毎回読んでいただけ。globals.css を「コードだけ見る」形にして 1.8分(見た目は同じ)。12/28 にテスト環境へ移した=次の週次で本番。class は必ず app・components・lib に書く
 metadata:
   type: project
 ---
-2026-12-27 週次の後、ユーザ「改善や記憶しておくことある？」で調べて見つけた → 「やりやすい順番で直して」で **exp/site に実装(`258914b75f`)。テスト環境・本番へは「テスト環境に移して」待ち。**
+2026-12-27 週次の後、ユーザ「改善や記憶しておくことある？」で調べて見つけた → 「やりやすい順番で直して」で **exp/site に実装(`258914b75f`)→ 12/28 ユーザ「go」でテスト環境へ(`d0ed7452ce`)。本番は次の週次。**
 
 - **証拠** = `.next/trace`(ビルドの区間ごとの時間が残る): `build-module-css app/globals.css` 493秒・その中の postcss 358秒。残りのコンパイルは約4分。
 - **原因** = `app/globals.css` の `@import "tailwindcss";` は、プロジェクトの中を自動で全部読んで class らしい言葉を探す。外れるのは .gitignore に在る物だけ
@@ -25,6 +25,6 @@ metadata:
 - **もう1つの得** = いまは**データの文字が CSS に入る**ので、データを直しただけで CSS の中身と名前が変わり、全ページのアップロードになりうる。それも止まる。
 - **効く所** = 週次・差分反映・機能蒸留・テスト環境のビルド全部(テスト環境の短くなる分は未計測)。
 
-**How to apply:** 「テスト環境に移して」が出たら exp/site を合流 → 次の週次で `build_compile_min` が 12.8 → 2分前後になるかを見る(CSS の名前が1回変わるので、その週は全ページのアップロードになる=正常)。
+**How to apply:** 次の週次で `build_compile_min` が 12.8 → 2分前後になるかを見る(CSS の名前が1回変わるので、その週は全ページのアップロードになる=正常)。
 ★直した後の約束 = class は必ずコード(app・components・lib)に書く。データ(JSON の HTML など)にだけ書いた class は効かなくなる。
 関連 [[weekly_distill_improvements_2026_12_07]] [[r2_full_put_cause_webpack_runtime]]

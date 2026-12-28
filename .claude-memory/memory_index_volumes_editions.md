@@ -37,7 +37,7 @@ metadata:
 - [ARMS型=レーベル表記ゆれ](imprint_split_arms_type.md)
 - [ARMSワイド版型=run分裂](edition_run_split_arms_wide_type.md)
 - [自称デラックス版の通常版](self_declared_deluxe_single_edition.md)
-- [⏳元の版が出ていない型=12/28 全頁の候補3,508+直す道具完成・Go待ち](edition_typemerge_hides_volumes.md)
+- [⏳元の版が出ていない型=12/28 に3,243頁を直した・残り=元の記録に無い元の版314頁ほか(Go待ち)](edition_typemerge_hides_volumes.md)
 - [保健室型=特装版パスで二重巻](isbn_dup_special_edition_pass.md)
 - [⏳ISBNダブリ潰し](isbn_dup_cleanup_state.md)
 - [⏳巻番号残40件](volnum_remaining_merge_collection.md)

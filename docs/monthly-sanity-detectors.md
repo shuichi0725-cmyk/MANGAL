@@ -308,6 +308,14 @@
   表 `data/seeds/edition-runs.tsv`(元の記録の番号ごとに tab / hide+理由 / add)を頁を作る道具が読む。表が無ければ従来と同じ。
 - 確かめ: `_edition_runs.py try` で全部の頁を試しに作り、`check` が「今出ている本が消える・同じ本が2か所・番号と日付の順が合わない・作者や連載誌が変わる」頁を自動で表から外す(`edition-runs-rulings.tsv` に「そのまま」)。
 - 触らない頁: 手で版を決めた頁(edition-canonical / edition-overrides / separate・renumber)、番号の記録が無い本が並ぶ頁(約370・比べようが無い)。一覧には種類を分けて出る。
-- 直し方: `python scripts/_edition_runs.py refresh --write`(約8分)→ `.cache/edition-runs/changed.txt` の頁を `_reflect-targeted.py --only-file` で作り直す。★最初の1回(約3,000頁)はユーザの Go の後。
+- 直し方: `python scripts/_edition_runs.py refresh --write`(約8分)→ `.cache/edition-runs/changed.txt` の頁を `_reflect-targeted.py --only-file` で作り直す。
+  ★最初の1回は 2026-12-28 に済み(ユーザ Go「go」・3,243頁)。以後は月次で「変わる頁」だけ直す。**300頁を超えて変わる時は、理由(元の記録の更新か、道具の変更か)を確かめてから**。
+- 控えの書き方(`data/seeds/edition-runs-rulings.tsv`・頁・種別・判定・理由): 頁まるごと = `版`/`外す`/`そのまま`。1冊ごと = `同じ:M…`(同じ作品)/`別:M…`(別の本)/`待ち:M…`/
+  `抜く:M…`/`消す:M…`(今出ていても消してよい = この漫画の巻ではない)/`主:M…`(元の版の巻)/`組:M1=M2`(M1 は M2 の版に入れる)。
+- 種4で足した巻を特定の版に入れたい時は、その行に `run_with: M…`(その版の本の記録の番号)を書く。無ければ通常版に入る。
+- 前に「別の版の番号」として volume-exclude で外した本も候補に戻して見る。**元の版が1冊も変わらず**、その本が自分のタブに入る時だけ出し、`--write` が外す一覧からその行を消す。
+- タブの名前: 楽天・国会図書館の題に「完全版」「新装版」などが在ればそれ、無ければレーベル(年)。
+- 罠: `try` は `--jobs 3`(4つだとメモリ不足で1つ落ちた事がある)。`check` は変わった頁に「そのまま」を書いて表から外す = **もう表に在る頁に続けて回さない**(直した物が元に戻る)。
+- 元の記録そのものに無い版はこの点検では見えない → `python scripts/_edition_runs_rakuten.py`(約20秒・楽天の手元データ・一覧だけ)= `docs/production-diagnostics/edition-runs/rakuten-only.tsv`。
 - 月次で見るもの = 「元の版が出ていない」「2つの版が混ざっている」の新しい行 + 最後の「今の頁に出ていない本」の内わけ。
 - コンビニ版の見分けは記録の全部の欄(MADB の2つ目のレーベル・国会図書館の叢書名)で見る。レーベル欄の1つ目だけだと「キングシリーズ / 漫画スーパーワイド」を見落とす。
