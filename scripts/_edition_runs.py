@@ -896,7 +896,7 @@ def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(),
             left = [x for x in left if x is not r]
     tabs, stay = [], []
     have = {**main["n"], **cont}
-    seen = lambda r: [b for b in r["b"] if on(b, T) and b["num"] in have and not any(b is x for x in list(main["b"]) + list(cont.values()))]  # noqa: E731
+    seen = lambda r: [b for b in r["b"] if only_here(b, T, taken(dict(main=main, cont=cont, tabs=tabs))) and b["num"] in have and not any(b is x for x in list(main["b"]) + list(cont.values()))]  # noqa: E731
     for r in left:
         w = samework(r, main, F, porg)
         lr, lm = len(r["n"]), len(have)
@@ -921,9 +921,10 @@ def judge(R, F, porg, pau, T=(), ruled="", pt=(), same_=(), other_=(), wait_=(),
                          "同じ会社が続けて出した短い本" if soon(r, main, F) else
                          "目で見ても言い切れない" if marked(r, wait_) else doubt(r, main, F, names, pau) or "確か"))
     if T:                                                    # 今出ていて、主の版にその番号が無い本は、そのまま残す
+        tk = taken(dict(main=main, cont=cont, tabs=tabs))
         for r, w in out + [(r, c) for r, c in tabs if c != "確か"]:
             if not w.startswith("描いた人") and w not in ("廉価版", "アニメの絵の本・英訳など"):
-                stay += [b for b in r["b"] if (b["num"] not in have or w == "同じころの別の記録") and on(b, T)]
+                stay += [b for b in r["b"] if (b["num"] not in have or w == "同じころの別の記録") and only_here(b, T, tk)]
     y = [first(r) for r in [main] + [r for r, c in tabs if c == "確か"] + [r for r, w in out if w in ("特装版", "巻がそろわない", "同じころの別の記録")
                                                                         and samework(r, main, F, porg) and titlecmp(r, main) == 2]]
     return dict(main=main, tabs=tabs, out=out, cont=cont, stay=stay, kind=kind, y0=min([x for x in y if x], default=None))
@@ -939,6 +940,21 @@ def environment():
     dk = {e["series_key"] for e in y.get("non_manga", []) if e.get("series_key")} | set(m.load_art_books())
     return dict(m=m, fix={k: str(v.get("normal_isbn") or "") for k, v in m._special_fix_map().items()}, ex=m._all_excluded_isbns() | m.get_art_book_exclude_isbn(), vol0=m.get_vol0_show(), konbini=kb.is_konbini, drop=dk,
                 xe=m.get_extra_editions(), ov=m._load_edition_overrides(), can={f[:-4] for f in os.listdir(os.path.join(ROOT, "data", "seeds", "edition-canonical"))})
+
+
+ELSE = "別の頁に出ている"
+
+
+def owners(P):
+    """本の番号(ISBN)→ 今その本を巻として出している頁"""
+    own = collections.defaultdict(set)
+    for st, d in P.items():
+        for e in d.get("editions") or []:
+            for w in [e] + (e.get("versions") or []):
+                for v in w.get("volumes") or []:
+                    if v.get("isbn13"):
+                        own[str(v["isbn13"])].add(st)
+    return own
 
 
 def shown_ids(e):
@@ -962,6 +978,17 @@ def by_hand(env, d, st):
 def on(b, T):
     key = b["i"] or (b["num"], b["dt"][:7])
     return [k for k, s in enumerate(T) if key in s]
+
+
+def taken(j):
+    """主の版・続きの巻・タブに入れた本の(巻, 年月)。番号(ISBN)の無い本は巻と年月でしか見分けられないので、これと同じ物は「もう出す本」とみなす
+    (8マン 2巻 1968-02 は秋田書店と講談社の2つの記録が在り、頁に出ているのは秋田書店の方)"""
+    return {(b["num"], b["dt"][:7]) for b in j["main"]["b"] + list(j["cont"].values()) + [b for r, c in j["tabs"] if c == "確か" for b in r["b"]]}
+
+
+def only_here(b, T, tk):
+    """今の頁に出ていて、しかも「もう出す本」に同じ物が無い"""
+    return bool(on(b, T)) and (bool(b["i"]) or (b["num"], b["dt"][:7]) not in tk)
 
 
 def share(r, T):
@@ -999,6 +1026,7 @@ def compute(only=None, part=None):
     src = pickle.load(open(os.path.join(W, "src.pkl"), "rb"))
     S, orphan = src["R"], src["orphan"]
     P = {n[:-4]: d for n, d in PF.pages()}
+    own = owners(P)
     t1 = time.time()
     F = Facts(S)
     pen()
@@ -1048,7 +1076,11 @@ def compute(only=None, part=None):
             take = [b for b in X if b["mb"] in pull or b["ill"]]
             if len(take) == len(X):
                 take = []
+            gone = [b for b in X if b["i"] and own.get(b["i"]) and st not in own[b["i"]] and not any(b is x for x in take)]
+            take += gone                                      # もう別の頁に出ていて、この頁には出ていない本(カラー版・続編・全集の1冊が独立した頁を持つ時)は足さない
             X = [b for b in X if not any(b is x for x in take)]
+            if not X:
+                continue
             R = repair(runs(X, F), F, porg)
             if len(R) < 2 and not R[0]["stray"] and not take:
                 continue
@@ -1061,7 +1093,10 @@ def compute(only=None, part=None):
                 j["out"] += [(r, "手で足したタブに在る") for r, c in j["tabs"] if has(r)]
                 j["tabs"] = [(r, c) for r, c in j["tabs"] if not has(r)]
                 lone = [{"b": [b], "n": {b["num"]: b}, "pub": b["pub"], "lab": b["lab"], "stray": []} for b in take]
-                j["out"] += [(r, "目で見て別の本と決めた" if r["b"][0]["mb"] in pull else "画集など") for r in lone]
+                j["out"] += [(r, "目で見て別の本と決めた" if r["b"][0]["mb"] in pull else ELSE if any(r["b"][0] is b for b in gone) else "画集など") for r in lone]
+                for r in lone:                                # 別の頁に出ている本でも、同じ漫画の元の本なら、始まりの年はその本から数える(ロマンシング サ・ガ2)
+                    if any(r["b"][0] is b for b in gone) and r["b"][0]["ym"] and samework(r, j["main"], F, porg) and titlecmp(r, j["main"]) == 2:
+                        j["y0"] = min(x for x in (j["y0"], r["b"][0]["ym"]) if x)
                 j["R"], j["ruled"] = R + lone, RUL.get((st, ty), "")
                 t[ty] = j
         if t:
@@ -1156,8 +1191,9 @@ def table(RES, env, P):
         for ty, j in o["t"].items():
             keep = {id(b) for b in j["main"]["b"]} | {id(b) for b in j["cont"].values()} | {id(b) for b in j["stay"]}
             unsure = [(r, c) for r, c in j["tabs"] if c != "確か"]
-            strong = ("廉価版", "アニメの絵の本・英訳など", "特装版", "手で足したタブに在る")
-            weak = [] if j.get("ruled") == "外す" else [w for r, w in j["out"] + unsure if w not in strong and not (w.startswith("描いた人") and not mine(r, o) and set(r["n"]) <= set(j["main"]["n"]) | set(j["cont"])) and any(id(b) not in keep and on(b, T) for b in r["b"])]
+            tk = taken(j)
+            strong = ("廉価版", "アニメの絵の本・英訳など", "特装版", "手で足したタブに在る", ELSE)
+            weak = [] if j.get("ruled") == "外す" else [w for r, w in j["out"] + unsure if w not in strong and not (w.startswith("描いた人") and not mine(r, o) and set(r["n"]) <= set(j["main"]["n"]) | set(j["cont"])) and any(id(b) not in keep and only_here(b, T, tk) for b in r["b"])]
             if weak:                                         # 今出ている本を、言い切れない理由で消すことになる頁は触らない(目で確かめる)
                 hold.append((st, ty, weak[0]))
                 continue
@@ -1399,12 +1435,21 @@ def check(a):
     if a.reset:
         old = [x for x in old if AUTO not in x]
     done, c, n = {tuple(x.split("\t")[:2]) for x in old if "\tそのまま\t" in x}, collections.Counter(), 0
-    for st in open(os.path.join(W, "stems.txt"), encoding="utf-8").read().split():
-        x, y, o = PF._read(os.path.join(ROOT, "data", "manga.v2", st + ".yml")), PF._read(os.path.join(W, "out1", st + ".yml")), RES.get(st)
+    own, more = owners({k[:-4]: d for k, d in PF.pages()}), collections.defaultdict(set)
+    ids = lambda d: set(owners({"": d or {}}))  # noqa: E731
+    now, new = (lambda st: PF._read(os.path.join(ROOT, "data", "manga.v2", st + ".yml"))), (lambda st: PF._read(os.path.join(W, "out1", st + ".yml")))
+    stems = open(os.path.join(W, "stems.txt"), encoding="utf-8").read().split()
+    for st in stems:
+        for i in ids(new(st)) - ids(now(st)):
+            more[i].add(st)
+    for st in stems:
+        x, y, o = now(st), new(st), RES.get(st)
         if not x or not o or o["hand"]:
             continue
         n += 1
         w = problems(x, y, o) if y else ["頁ができない"]
+        if any((own.get(i, set()) | more[i]) - {st} for i in ids(y) - ids(x)):
+            w.append("別の頁に出ている本が増える")
         c.update(w)
         if w:                                                # 目で「版」と決めた頁でも、作ってみて変になったら触らない(印は1つの種別に1行だけ)
             old = [z for z in old if z.split("\t")[0] != st or "\tそのまま\t" in z or ":" in (z.split("\t") + [""] * 3)[2]]      # 本ごとの判定(同じ:M… など)は残す
