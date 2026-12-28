@@ -87,7 +87,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 11 | 索引+暦(**commit止め**) | `python scripts/_build-list-index.py .preview-data/manga .preview-data` ; `git add .preview-data && git commit`(★**pushしない**)。★2026-09-14: preview暦(public/calendar)の再生成は**廃止**(ホームのカレンダー/タイムマシン撤去で読み手が消えた) |
 | 12 | B NDL新着(任意) | `python scripts/_distill_daily.py --discover`→`--plan`→`--emit` → ★`python scripts/_ndl-new-without-page.py --rakuten`(頁にも載せない表にも無い新着を並べる・2026-12-29) ★**push前に済ませる**(Bもpreviewドラフトを作る=最後の1pushに同梱) |
 | 13 | ★**最後に1回だけpush** | `git push` ← 全工程(①〜B)完了後にここで**初めてpush**。Pagesビルドは1回だけ発火=追いpush回避([[reflect_protocol_fast]] NEVER)。中間で絶対pushしない |
-| 13b | ★**テスト環境が本当に新しくなったか**(2026-12-27新設) | push の前に `npx tsc --noEmit`(docs/ や scripts/ に置いた .ts でも CI の型検査は落ちる)。push の約5分後に `https://mangal-preview.pages.dev/manga-list-index.json` の件数(`d` の長さ)が `.preview-data/manga` の頁数と同じか見る。違えば GitHub Actions の Deploy Preview が失敗している= 「テスト環境に入れた」と報告しない |
+| 13b | ★**テスト環境が本当に新しくなったか**(2026-12-27新設) | push の前に `MANGAL_DATA_DIR=.preview-data npx tsx -e "import('./lib/loadData').then((m:any)=>console.log((m.loadAllManga??m.default.loadAllManga)().manga.length))"` の数が `.preview-data/manga` の頁数と同じか見る(違えば「skip …」の行に理由が出る= 一覧に出るのに開くと404 の型。2026-12-29)+ `npx tsc --noEmit`(docs/ や scripts/ に置いた .ts でも CI の型検査は落ちる)。push の約5分後に `https://mangal-preview.pages.dev/manga-list-index.json` の件数(`d` の長さ)が `.preview-data/manga` の頁数と同じか見る。違えば GitHub Actions の Deploy Preview が失敗している= 「テスト環境に入れた」と報告しない |
 
 ### ★生成後チェックリスト (= 全部2026-07-09に実際踏んだ罠。毎回数える)
 - □ **kana純カタカナ**(漢字/ひらがな0)。楽天ヨミ無し/汚染は**捏造せずhold**が効いているか
@@ -510,7 +510,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 5. **発売前にISBNが付け替わる**(PSO2 ニュージェネシス セントラル 5): 頁の予約巻のISBNが、楽天では別の本になっていた。同じ題+同じ巻で別ISBNが来たら、古い方を楽天ISBN照会で確かめて差し替える。
 - `_preorder-review.py`: 本番で決まっている長い1語 majutsushitachi は塊と数えない。
 
-### ★2026-12-29 の恒久修正(実踏16型・全部scriptに焼いた)
+### ★2026-12-29 の恒久修正(実踏17型・全部scriptに焼いた)
 1. ★**作り直す前の控え(drafts-bak*)を「もう下書きがある」と数えていた**(約70冊が分類の前に黙って消えていた。保留簿にも出ない):
    `_preorder-increment.py` と `_audit-harvested-not-on-page.py` が読む保管場所から drafts-bak* を外した。題で外した本は「★題で外した」と必ず表示する
    = **この行に今日初めての本が出たら中身を見る**。
@@ -544,6 +544,8 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 15. **巻の名前が「○○編」だけの続き**(あの世の心霊研究所 悪霊被害報告編 / ふみちゃんの楽園 東京編): 国会の題と巻の欄で本編の続きと確かめ、
    `_preorder-transfer-continuation.py --vol N --label "○○編"` で足す。空の発売日は `release-date-supplement.jsonl`(`-override` は値のある巻を直す表=空の巻には効かない)。
 16. **発売前に題が変わる**(すばるのごはん → すばる、今日なにつくる?): 予約頁の seed の題・よみ・副題を直す。アドレスは変えない。
+17. **新しい出版社の頁だけテスト環境で404**(世界で一番美しいウイルス事件簿=東京化学同人): `.preview-data/publishers.yml` の写しが古く、索引の「skip 0」は `data/` の表で見るので気づけなかった。
+   `_build-list-index.py .preview-data/manga .preview-data` が出版社・雑誌などの表も写すようにした。push の前に手順13b の読み込みの数を見る。
 - 題が書き出しだけに切られていないか見る(題の「〜副題〜」が作品の名前の一部の型= 〜プリクエル【前日譚】〜 / 〜王立高等学院編〜 / 〜天野恩紗のニコイチ繁盛記〜 は丸ごと題にする。本編と同じ題になって続巻扱いされる)。
 - 本編と巻番号が別の派生作品は `continuation-false-positive.tsv` に1行足す(レビューの CONTINUATION が毎回鳴るのを止める)。
 

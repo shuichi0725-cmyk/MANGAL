@@ -154,6 +154,15 @@ def slim_cover(c):
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DATA, "manga.v2")
 if not os.path.isdir(src): src = "data/manga.v2"
 OUTDIR = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else DATA
+# ★テスト環境用(.preview-data)を作る時は、出版社・雑誌などの表も data/ から写す(2026-12-29)。
+#   ここの検査(skip 0)は data/ の表で通るのに、写しが古いとビルドは知らない出版社の頁を黙って落とす
+#   = 一覧には出るのに開くと 404(実踏: 新しい社を足した「世界で一番美しいウイルス事件簿」)。
+if os.path.basename(os.path.normpath(OUTDIR)) == ".preview-data":
+    import filecmp, shutil
+    for _f in ("publishers.yml", "magazines.yml", "genres.yml", "demographics.yml"):
+        _s, _d = os.path.join("data", _f), os.path.join(OUTDIR, _f)
+        if not os.path.exists(_d) or not filecmp.cmp(_s, _d, shallow=False):
+            shutil.copyfile(_s, _d); print(f"表を写した: {_f}")
 # ★増分更新(FS競合で全66k再生成が遅い対策): --update stem1,stem2 = 該当ファイルだけ再構築し既存索引にmerge。
 #   --remove slug1,slug2 = 旧slug(slug変更時の旧エントリ)を除去。 使用: _build-list-index.py data/manga.v2 data --update <stems> [--remove <slugs>]
 UPDATE_STEMS = None
