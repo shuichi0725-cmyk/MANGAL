@@ -79,13 +79,13 @@ def main():
         m = re.match(r"(\d{4})年(\d{1,2})?", r[9])
         if not P or not m or BAD.search(nf(" ".join((r[0], r[2], r[3])))) or kb.is_konbini(nf(f"{r[3]} {r[7]} {r[0]}")):
             continue
-        a, d = names(i), f"{m[1]}-{int(m[2] or 1):02d}"
+        a, d = names(i), f"{m[1]}-{int(m[2] or 12):02d}"       # 月の分からない本は、その年の終わりと見る(1月と見ると、後の巻を元の版と取り違える)
         for s in P:
             if (s, i) in done:
                 continue
             if s not in who:
                 who[s] = set().union(*[names(v[1]) for v in vols[s][:12] if v[1]] or [set()])
-            near = [v for v in vols[s] if v[0] == str(num(r[0]) or 1) and month(v[2]) and abs(month(v[2]) - month(d)) <= 3]
+            near = [v for v in vols[s] if v[0] == str(num(r[0]) or 1) and month(v[2]) and (abs(month(v[2]) - month(d)) <= 3 if m[2] else v[2][:4] == m[1])]
             if a & who[s] and not near:                     # 同じ番号・3か月以内の本が在れば「同じ本の別の番号」
                 G[(s, i[:7] if i[4] in "012345" else i[:9], E.nz(E.cut(nf(r[3]))))].append((num(r[0]), d, i, r))
     rows = []
