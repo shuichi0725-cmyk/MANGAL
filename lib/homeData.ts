@@ -8,6 +8,7 @@ import { jstTodayStr, loadAizoubanStock, loadColorEditions, loadSansedaiStock, l
 import { fit, okTitle } from "./fit";
 import { dayNo, isoOf, seasonOn, type Birthday, type Book, type FeatureDay, type HeroBook, type NewBook, type NewDay, type SeasonRow, type Voice } from "./homeDays";
 import { heroDays, lot, realCover, type CoverNg } from "./homeHero";
+import { wordsOn } from "./homeWords";
 import { hubDefs } from "./hubs";
 import { loadAiReviews, loadAltIndex, loadArtBooks, loadMangaListIndex, loadMasters } from "./loadData";
 import { groupPicks } from "./monthPicks";
@@ -21,8 +22,9 @@ import { byStory, storySearch } from "./storySearch";
 /** ホームに入れる物を、作る日から14日ぶん用意する(server 専用)。 画面 = components/home/*。
  *  ★表紙が大きく出る所と、並びの先頭は fit(お色気・重い本を出さない)だけ。 どれを出すかは くじ(人気では選ばない)。 */
 export const HOME_DAYS = 14;
-/** 話の言葉(件数は検索の結果と同じ数え方) */
-const WORDS = ["後宮", "タイムリープ", "料理", "将棋", "タヌキ"];
+/** 言葉 → 検索の件数(題名・作者に当たる作品 + 話の中に在る作品 = 検索の頁の合計)と、話に当たった作品(検索の頁と同じ順)。
+ *  1語に約0.06秒かかるので、1つの処理の中では1回だけ数える */
+const _story = new Map<string, { n: number; s: string[] }>();
 
 const readData = <T,>(name: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", name), "utf8")) as T;
 /** 季の字(秋) */
@@ -42,7 +44,8 @@ export type HomeData = {
   weekend: { w: number; b: [...Book, number][] }[];
   /** AI書評 = 節の番号の小さい順 */
   league: { n: number; t: string; c: string; ai: number }[];
-  words: { q: string; n: number; b: Book[] }[];
+  /** 読みたい話の言葉 = d 日目(0〜13)に出す言葉・件数・表紙 */
+  words: { d: number; q: string; n: number; b: Book[] }[];
   shelf: ShelfPics;
   doors: { t: string; n: string; h: string }[];
   any: string[];
@@ -144,6 +147,14 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
   for (const m of list) for (const { name } of m.authors ?? []) if ((m.max_edition_volumes ?? 0) > (byArtist.get(name)?.max_edition_volumes ?? 0)) byArtist.set(name, m);
   const genres = loadMasters().genres;
   setAltIndex(loadAltIndex());
+  const story = (q: string) => {
+    if (!_story.has(q)) {
+      const hit = storySearch(q, list, genres);
+      _story.set(q, { n: new Set([...searchWithTiers(q, list).keys(), ...hit.keys()]).size, s: byStory(hit, list.filter((m) => hit.has(m.slug))).map((m) => m.slug) });
+    }
+    return _story.get(q)!;
+  };
+  const few = list.length < 5000; // 作品の少ないテスト環境
   const years = hubDefs("year").map((d) => Number(d.key)).filter((y) => y > 0);
 
   return {
@@ -167,12 +178,19 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
     }),
     weekend: [0, 1, 2].map((i) => ({ w: week + i, b: lot(short, `weekend ${week + i}`, (m) => m.slug).filter((m) => book(m)).slice(0, 8).map((m) => [...book(m)!, m.max_edition_volumes!] as [...Book, number]) })),
     league: [...seen.sort((a, b) => b.setsu - a.setsu).slice(0, 1), ...soon.sort((a, b) => a.setsu - b.setsu)].map((s) => ({ n: s.setsu, t: s.title, c: realCover(get(s.slug)?.cover) ?? "", ai: s.reviews.length })),
-    words: WORDS.map((q) => {
-      // 件数 = 検索の頁の合計(題名・作者に当たる作品 + 話の中に在る作品)。 並べる表紙は、話に当たった物から
-      const hit = storySearch(q, list, genres);
-      const n = new Set([...searchWithTiers(q, list).keys(), ...hit.keys()]).size;
-      return { q, n, b: books(byStory(hit, list.filter((m) => hit.has(m.slug))).map((m) => m.slug), 4) };
-    }).filter((w) => w.n > 0),
+    words: days.flatMap((_, i) => {
+      const used = new Set<string>(); // 同じ日に、同じ表紙を2度並べない
+      return wordsOn(b0 + i).flatMap((g) => {
+        for (const q of g) {
+          const w = story(q);
+          const b = books(w.s.filter((s) => !used.has(s)), 4);
+          if (few ? !w.n : w.s.length < 20 || b.length < 4) continue; // 作品が足りない言葉は、次の言葉に替える
+          for (const x of b) used.add(x[0]);
+          return [{ d: i, q, n: w.n, b }];
+        }
+        return [];
+      });
+    }),
     shelf: {
       color: one(Object.entries(loadColorEditions()).map(([s, e]) => ({ s, c: e.c, t: e.t })), "color"),
       art: one(loadArtBooks().map((x) => ({ s: byArtist.get(x.artist)?.slug ?? "", c: x.volumes.find((v) => v.cover_url)?.cover_url, t: x.title })), "art"),

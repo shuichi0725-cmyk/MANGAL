@@ -1,4 +1,10 @@
-@import "tailwindcss";
+/* ★class を探す場所はコードだけ(2026-12-27)。何も書かないと git に在る物を全部(data/ の約8万ファイル)読み、ビルドが約8分延びるうえ、
+   データの文字が class と間違えられて CSS に入る = データを直しただけで CSS の名前が変わり、全ページのアップロードになる。
+   ★だから class は必ず app・components・lib の中に書く(データの中の HTML にだけ書いた class は効かない)。 */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN",

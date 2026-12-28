@@ -53,12 +53,8 @@ export function displayBlocks(editions: Edition[]): Edition[] {
   //   → **9割以上に書影がある版は「揃っている」扱い**にする(連載中の近刊が欠けても本編が先頭)。
   //   閾値方式にしたのは、静的書き出しで new Date() が使えない(=「未発売」を日付で判定できない)ため。
   const COVER_FULL_RATIO = 0.9;
-  const coverTier = (b: Edition) => {
-    const n = b.volumes.length;
-    if (!n) return 0;
-    const c = b.volumes.filter((v) => v.cover_url).length;
-    return c === n || c / n >= COVER_FULL_RATIO ? 2 : c > 0 ? 1 : 0;
-  };
+  const coverRatio = (b: Edition) => (b.volumes.length ? b.volumes.filter((v) => v.cover_url).length / b.volumes.length : 0);
+  const coverTier = (b: Edition) => (coverRatio(b) >= COVER_FULL_RATIO ? 2 : coverRatio(b) > 0 ? 1 : 0);
   // 「1巻」= その版の最小巻番号の巻。 日付が無ければ版の中で最も古い日付を使う。
   const firstDate = (b: Edition) => {
     const vs = b.volumes;
@@ -98,6 +94,20 @@ export function displayBlocks(editions: Edition[]): Edition[] {
           sorted.unshift(pin);
         }
       }
+    }
+
+    // ★2026-12-28 追補(総点検): 元の会社が1〜2巻で止めた版と、別の会社が1巻から出し直して最後まで出した版は、
+    //   別々のタブにする(2つの版を1つのタブに混ぜない)。 古い順のままだと、途中で終わった版が先頭に来て
+    //   「2巻しか無い漫画」に見える。 → 先頭と**同じ種類**で、絵のそろい方が同じかそれ以上(か、半分以上の巻に絵が在る)版の中に
+    //   冊数が1.5倍以上の物が在れば、そろっている方(その中では古い方)を先頭にする。 絵がほとんど無い版は上げない(8/30 の裁定のまま)。
+    //   種類のちがう版(文庫版・ワイド版など)は1冊の厚さがちがうので比べない。
+    const top = sorted[0];
+    const peers = sorted.filter((b) => b.type === top.type && (coverTier(b) >= coverTier(top) || coverRatio(b) >= 0.5));
+    const most = Math.max(...peers.map((b) => b.volumes.length));
+    const lead = peers.find((b) => b.volumes.length * 1.5 > most);
+    if (lead && lead !== top) {
+      sorted.splice(sorted.indexOf(lead), 1);
+      sorted.unshift(lead);
     }
   }
   return sorted;

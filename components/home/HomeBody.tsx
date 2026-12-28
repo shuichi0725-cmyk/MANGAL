@@ -86,7 +86,7 @@ export default function HomeBody({ d, compass }: { d: Omit<HomeData, "hero">; co
         <section className="ho-s">
           <h3>読みたい話から</h3>
           <div className="ho-r">
-            {d.words.map((w) => (
+            {d.words.filter((w) => w.d === i).map((w) => (
               <Link key={w.q} href={`/browse?q=${encodeURIComponent(w.q)}`}>
                 <b>{w.q}</b>
                 <small>{w.n.toLocaleString()}作</small>
