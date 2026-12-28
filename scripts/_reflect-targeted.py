@@ -415,7 +415,7 @@ def main():
         #   (2026-07-27 日次蒸留で実踏)。list-index/search-index はgitignore(巨大)なので -f せず、
         #   ignored混在で git add が exit 1 を返しても他パスは add 済み = 続行してよい。
         seed_paths = ([x.strip() for x in a.seeds.split(",") if x.strip()] + ["data/seeds/intake-manifest"]) if a.seeds else ["data/seeds"]
-        run(["git", "add", ".preview-data", "data/manga-catch-index.json", *seed_paths,
+        _add = (["git", "add", ".preview-data", "data/manga-catch-index.json", *seed_paths,
              "data/slug-aliases.yml", "public/_redirects",
              "data/manga-alt-index.json", "data/manga-list-head.json",
              "data/manga-list-index.json",
@@ -425,11 +425,21 @@ def main():
              #   古いstockが出続ける(2026-09-06 特装版コーナーに削除済みの巻が残っていた)。
              "public/data/anniversaries.json", "public/data/deluxe-stock.json",
              "public/data/aizouban-stock.json", "public/data/tokusouban-stock.json"])
+        # ★書込拒否(exit 128)は、先に手で git add した物が在ると下の「何もステージされていない」では見つからず、
+        #   種もデータも入らない commit ができる(2026-12-28 実踏)。終わり方の番号で見て、3回までやり直す。
+        import time as _t
+        for _n in range(4):
+            _rc = run(_add)
+            if _rc != 128:
+                break
+            _t.sleep(5)
+        else:
+            print("★git add が .git に書けない(exit 128 が4回)= commit せずに止める。git status を見て手で add/commit する", file=sys.stderr)
+            sys.exit(7)
         # ★git add が .git への書込拒否(Permission denied / failed to insert into database = exit 128)で落ちると、
         #   何もステージされないまま commit が「no changes added」で終わり、反映は「完了」と出る(2026-12-11 日次で実踏:
         #   続巻81頁が未commitのまま残った)。ignored混在の exit 1 は従来どおり続行し、128 だけ1回やり直して、だめなら止める。
         if run(["git", "diff", "--cached", "--quiet"]) == 0 and run(["git", "diff", "--quiet", "--", *seed_paths, "data/manga-list-index.json"]) != 0:
-            import time as _t
             _t.sleep(3)
             run(["git", "add", *seed_paths, ".preview-data", "data/manga-list-index.json", "data/manga-catch-index.json",
                  "data/manga-alt-index.json", "data/manga-list-head.json", "data/tameshiyomi-map.json"])
