@@ -298,12 +298,19 @@ def _src_stem(slug):
         return slug
     if os.path.exists(os.path.join(ROOT, "data", "seeds", "preorder-pages", slug + ".yml")):
         return slug
-    import subprocess
-    pat = "^slug: ['\"]?" + re.escape(slug) + "['\"]?$"
-    r = subprocess.run(["git", "grep", "-l", "-E", pat, "--", "data/manga.v2"],
-                       cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-    hits = [os.path.basename(x)[:-4] for x in r.stdout.split() if x.endswith(".yml")]
-    return hits[0] if hits else slug
+    # ★2026-12-30: 旧 = `git grep data/manga.v2` は、そこが .gitignore 済みなので必ず空振り = 改名した頁が反映から漏れた
+    #   (帝王上司の溺愛セックス)。 改名の表 slug-overrides.yml(SRC stem → slug)から引く。
+    key = None
+    for ln in open(os.path.join(ROOT, "data", "seeds", "slug-overrides.yml"), encoding="utf-8"):
+        m = re.match(r"  (\S.*?):\s*$", ln)
+        if m:
+            key = m.group(1).strip("'\"")
+            continue
+        m = re.match(r"\s{4,}slug:\s*['\"]?([^'\"\s]+)", ln)
+        if m and key and m.group(1) == slug and os.path.exists(os.path.join(ROOT, "data", "manga.v2", key + ".yml")):
+            return key
+    print(f"  ★頁のファイルが見つからない: {slug}(改名・統合を確かめる)")
+    return slug
 
 
 def mode_apply_released(args):
