@@ -4,6 +4,13 @@ import CoverImage from "@/components/CoverImage";
 import Badge from "@/components/ui/Badge";
 import { loadAllManga } from "@/lib/loadData";
 import { buildAmazonUrlForArtBook } from "@/lib/amazon";
+import { authorKeyFor, getAuthor, signatureTitle } from "@/lib/authors";
+
+/** 画集の作者の、漫画の作者頁(無い人は null) */
+function artistPage(name: string) {
+  const key = authorKeyFor(name);
+  return key ? getAuthor(key) : null;
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -15,13 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ab = loadAllManga().artBooks.find((a) => a.slug === slug);
   if (!ab) return { alternates: { canonical: `/art-books/${slug}` } };
   const n = ab.volumes.length;
+  const by = artistPage(ab.artist);
+  const rep = by && signatureTitle(by);
   const facts = [ab.publisher, ab.year ? `${ab.year}年` : null].filter(Boolean).join("・");
   return {
     title: `${ab.title}${n > 1 ? `(全${n}冊)` : ""} | ${ab.artist}の画集`,
     description:
-      `${ab.artist}の画集『${ab.title}』${n > 1 ? `全${n}冊` : ""}。` +
+      // ★2026-12-30(ユーザ裁定 案A): 代表作を先頭に(旧 = 52〜70字で、誰の画集かの手がかりが名前だけ)
+      `${rep ? `『${rep}』などを手がけた` : ""}${ab.artist}の画集『${ab.title}』${n > 1 ? `全${n}冊` : ""}。` +
       (facts ? `${facts}刊行。` : "") +
-      "収録冊のISBN・発売日・書影と、Amazonでの購入リンクを掲載。",
+      `${n > 1 ? "各冊の" : ""}ISBN・発売日・書影と、Amazonでの購入リンク${by ? `、${ab.artist}の漫画作品一覧への入口` : ""}を掲載。`,
     alternates: { canonical: `/art-books/${slug}` },
   };
 }
@@ -50,6 +60,7 @@ export default async function ArtBookDetailPage({
   const tag = process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG ?? "";
   const locale = process.env.NEXT_PUBLIC_AMAZON_LOCALE ?? "jp";
   const cover = ab.volumes[0]?.cover_url ?? null;
+  const by = artistPage(ab.artist);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 lg:max-w-none">
@@ -84,6 +95,11 @@ export default async function ArtBookDetailPage({
               >
                 {ab.artist}
               </Link>
+              {by && (
+                <Link href={`/author/${by.key}`} className="inline-flex items-center px-1.5 py-1 text-[13px] font-medium text-[var(--color-accent)] underline-offset-2 hover:underline">
+                  漫画作品一覧 ›
+                </Link>
+              )}
             </dd>
             {ab.publisher && (
               <>

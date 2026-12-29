@@ -1,4 +1,5 @@
 import { hasRakutenPaper } from "./amazon";
+import { authorDescription, signature, type SeoWork } from "./authorSeo";
 import { keyFromKana, slugifyRomaji as slugify } from "./authorKey";
 import { liteOf, type Lite } from "./lite";
 import { loadAllManga, loadMangaListIndex, loadMasters } from "./loadData";
@@ -134,6 +135,22 @@ export function allWorks(a: AuthorPage): AuthorWork[] {
   const own = new Set(a.works.map((w) => w.s));
   return [...a.works, ...a.originals.filter((w) => !own.has(w.s))].sort((p, q) => (p.y ?? 9999) - (q.y ?? 9999) || (q.v ?? 0) - (p.v ?? 0));
 }
+
+let _rows: Map<string, MangaListItem> | null = null;
+/** 説明文に使う1作ぶん(人気と出版社は一覧索引から) */
+function seoWorks(a: AuthorPage): SeoWork[] {
+  _rows ??= new Map(loadMangaListIndex().map((m) => [m.slug, m]));
+  const drew = new Set(a.works.map((w) => w.s));
+  const pubs = loadMasters().publishers;
+  return allWorks(a).map(({ o: _o, ...w }) => {
+    const m = _rows!.get(w.s);
+    return { ...w, ...(drew.has(w.s) ? {} : { o: 1 as const }), pop: m?.popularity ?? 0, pub: pubs.find((p) => p.key === m?.publisher)?.name };
+  });
+}
+/** 検索結果に出る説明文(決まりは lib/authorSeo.ts) */
+export const authorSeo = (a: AuthorPage): string => authorDescription(a.name, a.kana, seoWorks(a));
+/** 代表の1作の題名(画集の頁の説明文に使う) */
+export const signatureTitle = (a: AuthorPage): string | null => signature(seoWorks(a))[0]?.t ?? null;
 
 /** 名義が多すぎる本(アンソロジー・寄稿集)は「いっしょに作った」と数えない(関連作品と同じ線引き)。 */
 const MANY = 5;
