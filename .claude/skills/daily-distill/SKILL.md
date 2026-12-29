@@ -556,6 +556,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 19. ★**合本は載せない**(2026-12-29 ユーザ裁定「合本は乗せない方針」。★合本=題・版の名前・レーベルに「合本」と**明記された物だけ**=同日ユーザ「拡大解釈しないでほしい」。愛蔵版・文庫版・1冊にまとめた版は合本ではない=漫画の頁に版として載せる): プライスパック・合本・（1〜3巻）を巻の代わりに入れない。
    本好きの下剋上の1巻が第一部の合本だった。見張り= 月次 #23(楽天の題と元の記録の題で見る)。1巻が無い作品は、題検索でふつうの1巻を探す。
    外し方: 合本だけの頁= page-dedup.yml+slug-aliases.yml に元の頁への転送を書いてから反映の `--drop` / 合本のタブ= その版を種から消して volume-exclude.yml に本を足す。
+   ★外した紙の合本は `data/seeds/gappon-rulings.yml` の paper に1行足す(2026-12-29〜 合本コーナー `/gappon` に「紙の本」として並ぶ。電子の合本は週次が自動で集める)。
 20. **本好きの下剋上は部ごとの頁**(同日裁定): 第一部 `honzuki-no-gekokujou-1-yo-…`・第二部 `honzuki-no-gekokujou`(どちらも完結・固定頁)/ 第三〜五部 `honzuki-no-gekokujou-dai-3-bu` 〜 `-dai-5-bu`・
    ハンネローレ `honsuki-no-gekokujou-hanneroore-…`(予約頁)。楽天の題は「第三部 「領地に本を広げよう！10」（3-10）」の形で自動では続巻にならない
    = `_preorder-transfer-continuation.py --stem <部の頁> --vol N` で足す。
