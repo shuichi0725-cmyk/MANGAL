@@ -6,13 +6,15 @@
 
 使い方:
   python scripts/_kobo-gappon-harvest.py           # 全部(約14分・出力は全上書き・途中で止まっても前の控えは残る)
-  python scripts/_kobo-gappon-harvest.py --delta   # 新しい物だけ追記(新着順に歩き、2頁続けて既知なら終わり・数分)
+  python scripts/_kobo-gappon-harvest.py --delta   # 新しい物だけ追記(新しい順に60日前まで歩き、その先は2頁続けて既知なら終わり・約15秒)。
+                                                   # 週次から呼ぶ = 楽天が返らない日も止めない(前の控えのまま・終わりの番号は0)
 
 楽天は1つの問い合わせで3,000冊まで。超える棚は「新しい順3,000冊+古い順」で両側から取り、子の棚に入らない本は言葉を分けて取る。
 紹介文(itemCaption)も捨てずに残す(何巻から何巻までの合本かが書いてある)。間隔は共通の番人(_rate_gate)を通す。
 出力: .cache/kobo-gappon-raw.jsonl(git 外・取り直し可)
 """
 import argparse
+import datetime
 import importlib.util
 import json
 import re
@@ -95,20 +97,31 @@ def full():
     return 0
 
 
+def day(r):
+    m = re.match(r"(\d{4})年(\d\d)月(\d\d)?", r.get("salesDate") or "")
+    return "".join(x or "00" for x in m.groups()) if m else ""
+
+
 def delta():
     if not OUT.exists():
-        print("控えが無い → 先に引数なしで全部集める")
-        return 2
+        print("★ 控えが無い → 先に引数なしで全部集める(一覧は前のまま)")
+        return 0
     seen = {(r.get("itemNumber") or r.get("itemUrl")) for r in map(json.loads, OUT.open(encoding="utf-8"))}
+    # 先頭には前から知っている予約が並ぶ・発売日より後に棚に出る本も在る = 60日前までは既知が続いても歩く
+    since = (datetime.date.today() - datetime.timedelta(60)).strftime("%Y%m%d")
     n0, stale, p = len(seen), 0, 1
     with OUT.open("a", encoding="utf-8", newline="\n") as f:
         while p <= 100 and stale < 2:
-            items = kc.kobo({"title": "合本", "koboGenreId": kc.TOP, "sort": "-releaseDate", "page": p}).get("Items") or []
+            try:
+                items = kc.kobo({"title": "合本", "koboGenreId": kc.TOP, "sort": "-releaseDate", "page": p}).get("Items") or []
+            except Exception as e:
+                print(f"★ 楽天が返らない({e.__class__.__name__}) → 前の控え+ここまでの分で進める")
+                break
             if not items:
                 break
             n = add(items, seen, lambda r: f.write(json.dumps(r, ensure_ascii=False) + "\n"))
             f.flush()
-            stale = 0 if n else stale + 1
+            stale = 0 if n or day(items[-1]) >= since else stale + 1
             p += 1
     print(f"差分完了: 新しく{len(seen)-n0}冊(累計{len(seen)}・{p-1}頁) → {OUT}")
     return 0

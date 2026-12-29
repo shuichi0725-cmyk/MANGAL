@@ -26,6 +26,7 @@ import json
 import re
 import sys
 import unicodedata
+import zlib
 from pathlib import Path
 
 import yaml
@@ -204,6 +205,19 @@ class Site:
         self.stem = {v: k for k, v in ov.items() if isinstance(v, str)}
         self.stem.update({(r or {}).get("slug"): k for k, r in rec.items() if isinstance(r, dict)})
         self._ed, self.last = {}, {}
+        self.alias = {}
+        for line in (ROOT / "data" / "slug-aliases.yml").read_text(encoding="utf-8").splitlines():
+            a, sep, b = line.partition(": ")
+            if sep and not line.startswith(("#", " ")):
+                self.alias[a.strip("'\"")] = b.strip().strip("'\"")
+
+    def now(self, slug):
+        """手の対応表に書いた頁が、改名・統合された時の今の頁(無ければ None)"""
+        for _ in range(8):
+            if slug in self.p or slug is None:
+                return slug
+            slug = self.alias.get(slug)
+        return None
 
     def editions(self, slug):
         """頁の版 = [(型, 冊数)]。通常版の冊数は std()"""
@@ -358,20 +372,26 @@ def read_kindle_title(t):
 def harvest_kindle(keys):
     """Kindle の検索の控えから、サイトの作品の合本だけを抜いて git に入る表へ(API は呼ばない)"""
     got = {}
-    for f in sorted(glob.glob(str(ROOT / ".cache" / "kindle-asin" / "raw" / "*.jsonl.gz"))):
+    def lines(f):
         with gzip.open(f, "rb") as h:
-            for line in h:
-                if "合本".encode() not in line and b"\\u5408\\u672c" not in line:
+            try:
+                yield from h
+            except (EOFError, OSError, zlib.error) as e:  # 収穫が書いている最中 = 最後の数行だけ読めない
+                print(f"  {Path(f).name}: 書いている途中の所まで読んだ({e.__class__.__name__})")
+
+    for f in sorted(glob.glob(str(ROOT / ".cache" / "kindle-asin" / "raw" / "*.jsonl.gz"))):
+        for line in lines(f):
+            if "合本".encode() not in line and b"\\u5408\\u672c" not in line:
+                continue
+            for it in ((json.loads(line).get("resp") or {}).get("searchResult") or {}).get("items") or []:
+                i = it.get("itemInfo") or {}
+                t = ((i.get("title") or {}).get("displayValue")) or ""
+                if "合本" not in t or "Kindle" not in (((i.get("classifications") or {}).get("binding") or {}).get("displayValue") or ""):
                     continue
-                for it in ((json.loads(line).get("resp") or {}).get("searchResult") or {}).get("items") or []:
-                    i = it.get("itemInfo") or {}
-                    t = ((i.get("title") or {}).get("displayValue")) or ""
-                    if "合本" not in t or "Kindle" not in (((i.get("classifications") or {}).get("binding") or {}).get("displayValue") or ""):
-                        continue
-                    if norm(read_kindle_title(t)["b"]) in keys:
-                        c = i.get("contentInfo") or {}
-                        got[it["asin"]] = {"a": it["asin"], "t": t, "p": ((i.get("byLineInfo") or {}).get("manufacturer") or {}).get("displayValue") or "",
-                                           **({"n": c["pagesCount"]["displayValue"]} if c.get("pagesCount") else {})}
+                if norm(read_kindle_title(t)["b"]) in keys:
+                    c = i.get("contentInfo") or {}
+                    got[it["asin"]] = {"a": it["asin"], "t": t, "p": ((i.get("byLineInfo") or {}).get("manufacturer") or {}).get("displayValue") or "",
+                                       **({"n": c["pagesCount"]["displayValue"]} if c.get("pagesCount") else {})}
     old = {x["a"]: x for x in map(json.loads, KINDLE.open(encoding="utf-8"))} if KINDLE.exists() else {}
     if len(got) < len(old) * 0.9:
         print(f"★ Kindle の控えが少ない({len(got)} < {len(old)})= 前の表に足すだけにする")
@@ -391,10 +411,19 @@ def load_kindle():
 
 
 # ───────── 本体 ─────────
-def load_rules():
+def load_rules(site):
     y = yaml.load(RULES.read_text(encoding="utf-8"), Loader=Loader) or {}
     m = {}
-    for e in y.get("match") or []:
+    for k in ("match", "paper"):
+        live = []
+        for e in y.get(k) or []:
+            to = [site.now(x) for x in (e["to"] if isinstance(e["to"], list) else [e["to"]])]
+            if None in to:
+                print(f"★ 頁が無い → 飛ばす: {e['to']}({k} {e.get('t') or e.get('q')})")
+            else:
+                live.append({**e, "to": list(dict.fromkeys(to))})
+        y[k] = live
+    for e in y["match"]:
         for at, t in enumerate(e["t"] if isinstance(e["t"], list) else [e["t"]]):
             m[norm(t)] = (e, at)
     return y, m
@@ -413,7 +442,7 @@ def collect(site, match):
         hit = match.get(norm(p["b"]))
         if hit:
             e, at = hit
-            to = tuple(e["to"]) if isinstance(e["to"], list) else (e["to"],)
+            to = tuple(e["to"])
             i["rule"] = e
             i["grp"] = norm(str(e["t"]))
             if isinstance(e["t"], list):
@@ -432,9 +461,6 @@ def all_sets(site, by, kin):
     """作品ごとの、売っている組とその判定"""
     got, price = {}, collections.defaultdict(list)
     for to, items in by.items():
-        if any(s not in site.p for s in to):
-            print("★ 頁が無い:", to)
-            continue
         ss = make_sets(items)
         for s in ss:
             e = next((i["rule"] for i in s["bk"] if i.get("rule")), {})
@@ -512,7 +538,7 @@ def main():
         print("★ 合本の控えが無い/少ない → 一覧は前のまま。 python scripts/_kobo-gappon-harvest.py で集め直す")
         return
     site = Site()
-    y, match = load_rules()
+    y, match = load_rules(site)
     by, none = collect(site, match)
     if a.kindle:
         harvest_kindle({i["key"] for L in by.values() for i in L})
@@ -539,9 +565,9 @@ def main():
             why.update({x: "外す: 2作で1組の方に入る" for x in alone})
     ok = {to for to in pick if to not in why}
     rows = [row(site, to, pick[to]) for to in ok]
-    paper = y.get("paper") or []
+    paper = y["paper"]
     for e in paper:  # 紙で「合本」と明記された本
-        to = e["to"] if isinstance(e["to"], list) else [e["to"]]
+        to = e["to"]
         n = sum(site.std(x) for x in to)
         rows.append({**base(site, to, e.get("name")), "p": e["pub"], "l": e["l"], "m": e["m"], "n": n, **({"b": [n]} if e["m"] == 1 else {}),
                      "c": e["c"], "q": e["q"], "y": str(e["isbn"]), **{k: e[k] for k in "io" if e.get(k)}})
