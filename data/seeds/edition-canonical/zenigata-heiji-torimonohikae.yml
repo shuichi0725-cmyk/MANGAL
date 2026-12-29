@@ -1,56 +1,18 @@
 slug: zenigata-heiji-torimonohikae
 canonical_label: 通常版
-canonical_publisher: 曙出版
-source: '★2026-08-17追記: 種4(volumes-supplement)がNDL/楽天で確定していた Jump comics deluxe の2巻(9784088594774)をseedに取り込んだ。canonicalはstandard版を丸ごと差し替えるので、入れないと頁から消える。 ギャラ型是正 2026-08-17: 通常版タブに2009年の小池書院King series(大石賢一版 上下)が1巻・3巻枠として入り、1958年からの17巻run(MADBがレーベル名なしで持つ分)と51年逆行していた。まず日付逆行を解くため、17巻runを主版に据え、他のrunをextra_editionsへ分けた。★この頁は本来**同じ原作(野村胡堂)の別々のコミカライズが同居している真のA型**(石森章太郎プロ版 Jump comics deluxe 2004 / 大石賢一版 King series 2009 / さとう勝己『銭形平次事件帳』Kibo comics 2018)。頁分離は別作業として残す。今回は版タブへの切り分けと日付逆行の解消のみ。★17巻runの版元と各巻の発売日は両ソースに無い(13巻の1958-12だけMADBにある)ため publisher は不明のままにした。 / ★2026-08-29 同名/同ISBNタブの是正: 種2由来の deluxe タブ「デラックス版」が canonical の「Jump comics deluxe(石森章太郎プロ版)」と**まったく同じ3ISBN**を持ち二重表示になっていたため suppress_types に deluxe を追加。 / 2026-12-28: コンビニ版の本 2冊を外した(ユーザ Go「go」(2026-12-28)= コンビニ版だけの頁を外し、混ざっている頁からはその巻だけ抜く)'
+canonical_publisher: 集英社
+canonical_imprint: Jump comics deluxe
+source: '2026-12-29 ページを3つに分けた(ユーザ「2分けて」)。このページ = 石森章太郎プロ版(集英社 Jump comics deluxe・全3巻・2004〜2005)。曙出版の17巻(福田三省ほか・1958〜1959)は zenigata-heiji-torimonohikae-fukuda1958、集英社 テレビ漫画文庫の1冊(田中ちかお・1959)は zenigata-heiji-torimonohikae-tanaka1959。根拠 = 元の記録・国会図書館・楽天の作者欄([作画]石森章太郎プロ/[原作]野村胡堂)。2巻(9784088594774)は元の記録に無い本で、2026-08-17 に種4から取り込んだ物・発売月 2004-12 = 楽天。コンビニ版(Kibo comics カジュアルワイド 2018・小池書院 King series 2009)は載せない(ユーザ裁定 2026-12-21・12-28)。分ける前の種 = git の 8aa247a544'
 volumes:
 - number: 1
-  release_date: null
+  isbn13: '9784088594231'
+  release_date: '2004-06'
 - number: 2
-  release_date: null
+  isbn13: '9784088594774'
+  release_date: '2004-12'
 - number: 3
-  release_date: null
-- number: 4
-  release_date: null
-- number: 5
-  release_date: null
-- number: 6
-  release_date: null
-- number: 7
-  release_date: null
-- number: 8
-  release_date: null
-- number: 9
-  release_date: null
-- number: 10
-  release_date: null
-- number: 11
-  release_date: null
-- number: 12
-  release_date: null
-- number: 13
-  release_date: 1958-12
-- number: 14
-  release_date: null
-- number: 15
-  release_date: null
-- number: 16
-  release_date: null
-- number: 17
-  release_date: null
-extra_editions:
-- type: deluxe
-  label: Jump comics deluxe(石森章太郎プロ版)
-  imprint: Jump comics deluxe
-  publisher: 集英社
-  volumes:
-  - number: 1
-    isbn13: '9784088594231'
-    release_date: 2004-06
-  - number: 2
-    isbn13: '9784088594774'
-    release_date: null
-  - number: 3
-    isbn13: '9784088594996'
-    release_date: 2005-04
+  isbn13: '9784088594996'
+  release_date: '2005-04'
 suppress_types:
 - deluxe
+- bunkobon

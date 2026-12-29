@@ -2368,6 +2368,8 @@ def _load_pub_resolver() -> None:
     _PREFIX_PUB, _PREFIX_RATIO = _table, _ratio
     for k, p in _outside_books.load()["pub"].items():      # 元の記録に無い本の会社(元の記録に在る本はそちらを使う)
         _ISBN2PUB.setdefault(k, p)
+    for k, p in _pub_role.rules()["isbn"].items():         # 元の記録に無い本で、1冊ずつ確かめて社名を決めた物(2026-12-29: 社名が空の版にも効くように)
+        _ISBN2PUB.setdefault(k, p)
     print(f"  出版社: ISBN出版者記号で是正 {_fixed:,} 件 (記号表 {len(_table):,}) / 発売元→発行元・書き方 {_role_n:,} 件", file=sys.stderr)
 
 
@@ -3837,7 +3839,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
             f"SELECT id, title FROM series WHERE id IN ({placeholders})", series_ids)}
         _multi = len({t for t in _stitles.values() if t}) > 1
         _rvols = [{"number": i + 1, "volume_label": v["volume_label"], "isbn13": v["isbn13"],
-                   "release_date": _rn_date(v), "cover_url": v["cover_url"], "asin": v["asin"],
+                   "release_date": _rn_date(v), "cover_url": v["cover_url"], "asin": v["asin"], "_mid": v["madb_book_id"],
                    **({"title_display": _stitles[v["_sid"]]}
                       if _multi and _stitles.get(v["_sid"]) else {})}
                   for i, v in enumerate(_reps)]
@@ -3933,6 +3935,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                             "release_date": _eff_date(v["isbn13"], v["release_date"]),
                             "cover_url": v["cover_url"],
                             "asin": v["asin"],
+                            "_mid": v["madb_book_id"],
                         }
                     )
             for n in sorted(by_n):
@@ -3945,6 +3948,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                         "release_date": _eff_date(v["isbn13"], v["release_date"]),
                         "cover_url": v["cover_url"],
                         "asin": v["asin"],
+                        "_mid": v["madb_book_id"],
                     }
                 )
         else:
@@ -3959,6 +3963,7 @@ def get_editions_with_volumes(con: sqlite3.Connection, series_ids: list[int] | i
                         "release_date": _eff_date(v["isbn13"], v["release_date"]),
                         "cover_url": v["cover_url"],
                         "asin": v["asin"],
+                        "_mid": v["madb_book_id"],
                     }
                 )
         if not primary_vols:
@@ -4381,7 +4386,8 @@ def clean_edition(ed: dict) -> dict:
         "label": ed["label"],
     }
     # publisher = 版の当時社名 (= 種2 ISBN由来、 事実・タブ表示)。 imprint(レーベル)とは別。
-    _pub = edition_pub_name(ed) or ed.get("_run_pub")
+    #   番号(ISBN)の無い本だけの版は ISBN から引けない → 元の記録の番号(_mid)で引く(2026-12-29: 花とゆめコミックス ほか約370版が空欄だった)
+    _pub = edition_pub_name(ed) or ed.get("_run_pub") or _pub_role.of_records(v.get("_mid") for v in ed["volumes"])
     if _pub:
         out["publisher"] = _pub
         ed["publisher"] = _pub          # ★巻差分の基準にする
@@ -6044,12 +6050,16 @@ def main():
                 #   予約頁は種2を通らないので edition_pub_name が効かず、実測1,248版が生キー表示だった
                 #   (2026-07-26)。 巻ISBNの**出版者記号**から当時社名に解決する。
                 _pb = str(_e.get("publisher") or "")
-                if _pb and re.fullmatch(r"[a-z0-9-]+", _pb):
+                if not _pb or re.fullmatch(r"[a-z0-9-]+", _pb):
                     # ★ISBN記号 → 無ければ publishers.yml の表示名(キーの正式な表示形)
-                    _nm = edition_pub_name(_e) or _pub_display_name(_pb)
+                    _nm = edition_pub_name(_e) or (_pub_display_name(_pb) if _pb else None)
                     if _nm:
                         _e["publisher"] = _nm
                         _touched = True
+                        # 社名が空だった版(2026-12-29 実測6頁): 頁の社も (unknown) のままだったので合わせる
+                        if not _pb and _pd.get("publisher") in (None, "", "(unknown)") and pub_key_of(_nm):
+                            _pd["publisher"] = pub_key_of(_nm)
+                            _pd["publishers"] = sorted({k for k in (pub_key_of(_x.get("publisher")) for _x in _pd["editions"]) if k})
                 for _pool in [_e.get("volumes") or []] + [vv.get("volumes") or [] for vv in (_e.get("versions") or [])]:
                     for _v in _pool:
                         if not _v.get("isbn13"):

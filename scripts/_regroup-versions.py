@@ -38,7 +38,8 @@ def regroup(path):
         out.append({
             "type": typ,
             "label": f"{TYPE_LABEL.get(typ, '版')}（全{cnt}巻）",
-            "publisher": None,  # 出版社は各タブ(version.label)で表示
+            # 刷りが全部同じ会社ならその名前(2026-12-29)。違う会社が混ざる時は空 = 各タブの名前で見分ける
+            "publisher": grp[0].get("publisher") if len({e.get("publisher") for e in grp}) == 1 else None,
             "volumes": default["volumes"],
             "versions": versions,
         })

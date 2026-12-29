@@ -13657,6 +13657,7 @@
   "editions": [
    {
     "imprint": "ジャンプ・コミックス",
+    "publisher": "集英社",
     "label": "通常版",
     "type": "standard",
     "volumes": [
@@ -13671,6 +13672,7 @@
    },
    {
     "imprint": "集英社漫画文庫",
+    "publisher": "集英社",
     "label": "文庫版",
     "type": "bunkobon",
     "volumes": [
@@ -20421,6 +20423,7 @@
   "editions": [
    {
     "label": "通常版",
+    "publisher": "新潮社",
     "type": "standard",
     "volumes": [
      {
@@ -20465,6 +20468,7 @@
   "editions": [
    {
     "label": "通常版",
+    "publisher": "新潮社",
     "type": "standard",
     "volumes": [
      {
@@ -42280,6 +42284,7 @@
    },
    {
     "imprint": "雪割草",
+    "publisher": "雪割草",
     "label": "雪割草版",
     "type": "standard",
     "volumes": [
@@ -43633,8 +43638,8 @@
   "editions": [
    {
     "imprint": "こけし文庫",
+    "publisher": "集英社",
     "label": "こけし文庫(1956)",
-    "publisher": null,
     "type": "standard",
     "volumes": [
      {
@@ -57618,5 +57623,10 @@
  "umezu-kazuo-kowai-hon-yami": {
   "title_kana": "ウメズカズオコワイホンヤミ",
   "note": "2026-12-29 よみ: レーベルの名前などが入っていた(元の記録の読み違い)のを直した。根拠=国会図書館の巻の題のよみ"
+ },
+ "zenigata-heiji-torimonohikae-tanaka1959": {
+  "note": "2026-12-29 副題 = 国会図書館 jpno 45034541「銭形平次捕物控 : 八五郎売り出す」(ヨミ ハチゴロウ ウリダス)",
+  "subtitle": "八五郎売り出す",
+  "subtitle_kana": "ハチゴロウウリダス"
  }
 }
