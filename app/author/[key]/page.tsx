@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import AuthorStage, { type Pick } from "@/components/nx/AuthorStage";
 import { Amb, Buy3, Cv, Row } from "@/components/nx/parts";
 import CompassLink from "@/components/CompassLink";
-import { allAuthorKeys, allWorks, authorLinks, getAuthor, type AuthorLink, type AuthorWork } from "@/lib/authors";
+import { allAuthorKeys, allWorks, authorLinks, authorSeo, getAuthor, type AuthorLink, type AuthorWork } from "@/lib/authors";
 import { liteOf, meta, PR_NOTE } from "@/lib/lite";
 import { loadMangaListIndex } from "@/lib/loadData";
 import { nearWorks } from "@/lib/nearWorks";
@@ -39,11 +39,10 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
   const a = getAuthor(key);
   if (!a) return {};
   const n = allWorks(a).length;
-  const rep = [...a.works, ...a.originals].slice(0, 3).map((w) => w.t).join("、");
   const title = `${a.name}の漫画作品一覧(${n}作品)`;
   return {
     title,
-    description: `${a.name}${a.kana ? `(${a.kana})` : ""}の漫画作品${n}作を発表年順に掲載。${rep}など。各作品の全巻一覧・発売日・ISBN情報つき。`,
+    description: authorSeo(a),
     alternates: { canonical: `${SITE}/author/${key}` },
   };
 }
