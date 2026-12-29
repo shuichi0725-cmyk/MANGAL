@@ -115,6 +115,12 @@ STEPS = [
     #   + data/seeds/color-editions.yml + unmatched TSV。★頁のカラー版帯(ColorEditionNote)はマウント除去のまま=頁表示は増えない。
     ("color-editions",    ["_color-editions-build.py"],
      "カラー版一覧/ホームのコーナー(アイドル⑪の収集を本番頁と照合 ~数秒・★索引から導出=list-indexの後)"),
+    # ★2026-12-29 新設: 合本のコーナー(/gappon)。楽天Koboの新着だけ足す(返らない日は前の控えのまま)→ 作品の頁と結び直す。
+    #   結べない題・紙の「合本」= data/seeds/gappon-rulings.yml / 判定の一覧 = docs/production-diagnostics/gappon-review.tsv
+    ("gappon-harvest",    ["_kobo-gappon-harvest.py", "--delta"],
+     "合本の新着を楽天Koboから足す(~15秒・失敗しても続ける)"),
+    ("gappon-editions",   ["_gappon-build.py", "--kindle"],
+     "合本の一覧 public/data/gappon-editions.json(~50秒・Kindle の番号は手元の控えから・★索引から導出=list-indexの後)"),
     # ★2026-12-25: 旧 = 手で回した時だけ(7月から未実行)。その間の統合・改名・新しい頁が届かず、行き先の無いリンク4冊と、
     #   頁が在るのに「作品のページはありません」と出る巻が114冊あった。索引と ISBN索引(古ければ自動で作り直す)から引き直す。
     ("zenshuu-view",      ["_gen-zenshuu-data.py"],

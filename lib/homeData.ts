@@ -4,7 +4,7 @@ import { visibleSectionCount } from "./aiLeagueSchedule";
 import { searchWithTiers, setAltIndex } from "./clientSearch";
 import { adjacentSeasons, currentSeasonKey, seasonLabel, type AnimeSeasonsView } from "./animeSeason";
 import { authorsPages } from "./authors";
-import { jstTodayStr, loadAizoubanStock, loadColorEditions, loadSansedaiStock, loadTokushuDay, loadTokusoubanStock } from "./cornerData";
+import { jstTodayStr, loadAizoubanStock, loadColorEditions, loadGapponEditions, loadSansedaiStock, loadTokushuDay, loadTokusoubanStock } from "./cornerData";
 import { fit, okTitle } from "./fit";
 import { dayNo, isoOf, seasonOn, type Birthday, type Book, type FeatureDay, type HeroBook, type NewBook, type NewDay, type SeasonRow, type Voice } from "./homeDays";
 import { heroDays, lot, realCover, type CoverNg } from "./homeHero";
@@ -195,6 +195,7 @@ export function homeData(base = jstTodayStr(), ng: CoverNg = coverNg()): HomeDat
       color: one(Object.entries(loadColorEditions()).map(([s, e]) => ({ s, c: e.c, t: e.t })), "color"),
       art: one(loadArtBooks().map((x) => ({ s: byArtist.get(x.artist)?.slug ?? "", c: x.volumes.find((v) => v.cover_url)?.cover_url, t: x.title })), "art"),
       aizou: one(loadAizoubanStock().map((x) => ({ s: x.s, c: x.c })), "aizou"),
+      gappon: one(loadGapponEditions().map((x) => ({ s: x.s, c: x.c, t: x.t })), "gappon"),
       tokusou: one(loadTokusoubanStock().map((x) => ({ s: x.s, c: x.c })), "tokusou"),
     },
     doors: [

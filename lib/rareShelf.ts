@@ -1,8 +1,8 @@
 /** いつもの本屋に無い棚 = ホームの「めぐる」と ≡メニュー。 画面 = components/nx/RareShelf.tsx(画面側から読む = fs に触らない)。
- *  上の段 = 4つの版を「その本の形」で見せる / 下の段 = 作家の全集の背表紙(1冊ずつ、その全集へ)。 */
+ *  上の段 = 5つの版を「その本の形」で見せる / 下の段 = 作家の全集の背表紙(1冊ずつ、その全集へ)。 */
 
 /** 上の段 = [表紙(可変部・無ければ空), 点数] */
-export type ShelfPics = Record<"color" | "art" | "aizou" | "tokusou", [cover: string, n: number]>;
+export type ShelfPics = Record<"color" | "art" | "aizou" | "gappon" | "tokusou", [cover: string, n: number]>;
 
 /** 下の段 = [全集の key(data/zenshuu-view.json), 背の字(8字まで), 地の色, 字の色, 高さ(%)]。
  *  ★全集を足したら、ここにも足す(lib/rareShelf.test.ts が見張る)。 色は飾り = 本物の装丁の色ではない */

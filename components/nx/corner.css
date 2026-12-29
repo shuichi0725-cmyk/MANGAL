@@ -1,4 +1,4 @@
-/* コーナーの頁(カラー版・愛蔵版・特装版・画集・ランキング・アニメ・全集・特集・今日の一冊・AI書評・読書端末・サービス)。
+/* コーナーの頁(カラー版・合本・愛蔵版・特装版・画集・ランキング・アニメ・全集・特集・今日の一冊・AI書評・読書端末・サービス)。
  * 2026-12-25「ホーム以外の全ページの見直し案」相談17A。 土台 = nx.css。
  * ★名前は必ず c- で始める = 頁を移っても残るCSSなので、ほかの頁の名前とぶつけない。 */
 
@@ -24,7 +24,7 @@
 .nx .c-kn [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #141414; }
 .nx .c-kn [aria-pressed="true"] small { color: #333; }
 
-/* ===== 愛蔵版・合本 = 背表紙の帯。 --m 通常版の冊数 / --n この帯の冊数 / --g 区切り1つぶんの冊数 ===== */
+/* ===== 愛蔵版・完全版 = 背表紙の帯。 --m 通常版の冊数 / --n この帯の冊数 / --g 区切り1つぶんの冊数 ===== */
 .nx .c-az { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--ln); }
 .nx .c-az .cv { box-shadow: 0 5px 10px -3px #000c; }
 .nx .c-az > div { display: flex; flex-direction: column; }
@@ -36,6 +36,24 @@
 .nx .c-cp strong { font-size: 17px; }
 .nx .c-cp i { --k: #b9b3a4; --u: calc(100% / var(--n) * var(--g)); display: block; height: 24px; width: calc(min(100%, var(--m) * 13px) * var(--n) / var(--m)); background: repeating-linear-gradient(90deg, var(--k) 0 calc(var(--u) - 1px), #0000 calc(var(--u) - 1px) var(--u)); }
 .nx .c-cp.on i { --k: var(--lime); }
+
+/* ===== 合本 = 細い背(元の巻)の下に、太い背(合本)。 --w 上に並べる巻の数。 ★何巻あっても1巻ずつ描く(10巻ずつにすると下の合本より太く見える) ===== */
+.nx .c-to { text-decoration: underline; text-underline-offset: 3px; }
+.nx .c-pp { display: inline-block; margin-left: 7px; padding: 0 6px; border: 1px solid #ffffff73; border-radius: 3px; font-size: 11.5px; color: var(--ink); }
+.nx .c-gq { margin-top: 9px; font-size: 13px; line-height: 1.3; }
+.nx .c-gq strong { margin: 0 2px; font-size: 22px; font-weight: 900; font-feature-settings: "tnum"; }
+.nx .c-gq .on { color: var(--lime); }
+.nx .c-gs { display: block; width: min(100%, var(--w) * 13px); margin: 6px 0 3px; }
+.nx .c-gt { --u: calc(100% / var(--w)); --s: min(1px, 100% / var(--w) * .4); display: block; height: 17px; background: repeating-linear-gradient(90deg, #b9b3a4 0 calc(var(--u) - var(--s)), #0000 calc(var(--u) - var(--s)) var(--u)); }
+.nx .c-gb { display: flex; margin-top: 2px; }
+.nx .c-gb i { container-type: inline-size; flex: 1 1 0; min-width: 0; height: 28px; border-right: 1px solid #0000; background: linear-gradient(#0000 4px, #14160059 4px 5px, #0000 5px calc(100% - 5px), #14160059 calc(100% - 5px) calc(100% - 4px), #0000 calc(100% - 4px)) padding-box, var(--lime) padding-box; }
+.nx .c-gb em { display: none; font-size: 11px; font-weight: 700; line-height: 28px; text-align: center; white-space: nowrap; color: #141600; font-feature-settings: "tnum"; }
+@container (min-width: 20px) { .nx .c-gb .c-ge { display: block; } }
+@container (min-width: 34px) { .nx .c-gb em { display: block; } }
+.nx .c-gb .c-gn { background: none; border: 1px dashed #ffffff80; border-left: 0; }
+.nx .c-gw a { display: inline-block; margin-right: .7em; text-decoration: underline; text-underline-offset: 3px; }
+.nx .c-ko { background: #bf0000; color: #fff; --d: #7d0000; }
+.nx .c-gp .b2 { max-width: 260px; }
 
 /* ===== 特装版 = 通常版と2枚並べ ===== */
 .nx .c-prs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 14px; }

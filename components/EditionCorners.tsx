@@ -6,7 +6,7 @@ import CoverImage from "./CoverImage";
 import { DOT_HEADING } from "@/lib/fonts";
 
 /** 版もののホームコーナー2本(2026-09-06 ユーザ裁定でカラー版コーナーと同じ作りに統一):
- *  ①📚 愛蔵版・合本(/aizouban) ②🎁 特装版・限定版(/tokusouban)。
+ *  ①📚 愛蔵版・完全版(/aizouban) ②🎁 特装版・限定版(/tokusouban)。
  *  ★週替わりを廃止し **表示のたびランダム4点**(= ColorCorner と同方式。リロードで変わる)。
  *  ★「中に入ると全部見られる」= 見出しの「全部見る →」から一覧頁へ。
  *  ★価格は絶対に表示しない(静的価格=規約違反+誤データ [[feedback-no-static-prices]])。
@@ -96,14 +96,14 @@ function Card({
   );
 }
 
-/** 📚 愛蔵版・合本 = 通常版より冊数が減った合本だけ(選別は生成器側) */
+/** 📚 愛蔵版・完全版 = 通常版より冊数が減った版だけ(選別は生成器側) */
 export function AizoubanCorner({ initial }: { initial?: { picks: AizItem[]; total: number } } = {}) {
   const s = usePicks<AizItem>("/data/aizouban-stock.json", 6, initial);
   if (!s || s.picks.length === 0) return null;
   return (
     <Frame
       emoji="📚"
-      title="愛蔵版・合本"
+      title="愛蔵版・完全版"
       note={`全巻がぐっと少ない冊数にまとまった版。${s.total}点から毎回ランダムで表示。`}
       href="/aizouban"
     >

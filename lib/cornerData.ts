@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { AizItem, TksItem } from "@/components/EditionCorners";
+import type { GapponItem } from "./corner";
 import { vcShard } from "./volCovers";
 
-/** 版ものコーナー(/color-manga・/aizouban・/tokusouban)のデータ層。server専用(fs)。
+/** 版ものコーナー(/color-manga・/gappon・/aizouban・/tokusouban)のデータ層。server専用(fs)。
  *
  *  ★2026-09-18 新設の理由(番人 _check-ssr-content.py が検出した実害):
  *  この3頁は `*ListClient` が `fetch("/data/*.json")` でクライアント描画しており、
@@ -38,7 +39,12 @@ export function loadColorEditions(): Record<string, ColorEntry> {
   return readJson<Record<string, ColorEntry>>("color-editions.json", {});
 }
 
-/** 愛蔵版・合本(/aizouban)。 */
+/** 合本(/gappon)。 並び = 減る冊数の多い順(巻数の分からない物は後ろ)。 作る所 = scripts/_gappon-build.py */
+export function loadGapponEditions(): GapponItem[] {
+  return readJson<GapponItem[]>("gappon-editions.json", []);
+}
+
+/** 愛蔵版・完全版(/aizouban)。 */
 export function loadAizoubanStock(): AizItem[] {
   return readJson<AizItem[]>("aizouban-stock.json", []);
 }

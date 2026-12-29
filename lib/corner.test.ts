@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import YAML from "yaml";
-import { barStep, byName, editionLine, extraOf, kanaGroups, labelText, leadOf, slim, withLeads } from "./corner";
+import { barStep, byName, editionLine, extraOf, gapponFill, type GapponItem, gapponRow, kanaGroups, labelText, leadOf, slim, withLeads } from "./corner";
 
 describe("書影の可変部", () => {
   it("200x200 で入っている物も、ほかの頁と同じ短い形になる", () => {
@@ -24,6 +24,30 @@ describe("名前の順", () => {
     kanaGroups(L);
     expect(L.map((x) => x.t)).toEqual(before);
     expect(byName(L[2], L[1])).toBeLessThan(0);
+  });
+});
+
+describe("合本", () => {
+  it("1冊に何巻ずつか・何巻のうち何巻までか", () => {
+    expect(gapponFill({ m: 2, n: 10, b: [5, 10] })).toBe("1冊に5巻");
+    expect(gapponFill({ m: 7, n: 33, b: [5, 10, 15, 20, 25, 30, 33] })).toBe("1冊に3〜5巻");
+    expect(gapponFill({ m: 4, n: 22, b: [6, 11, 17, 22], u: 29, x: 1 } as GapponItem)).toBe("29巻のうち22巻まで・1冊に5〜6巻");
+    expect(gapponFill({ m: 2, n: 9, b: [4, 8], z: 1 })).toBe("1冊に4〜5巻"); // 0巻から
+    expect(gapponFill({ m: 1, n: 3, b: [3] })).toBe("");
+    expect(gapponFill({ m: 8 })).toBe("");
+  });
+  it("一覧のデータ: 必ず冊数が減り、各冊の終わりの巻が前へ進む", () => {
+    const L = JSON.parse(fs.readFileSync("public/data/gappon-editions.json", "utf8")) as GapponItem[];
+    expect(L.length).toBeGreaterThan(500);
+    expect(new Set(L.map((x) => x.s + x.l + (x.y ?? ""))).size).toBe(L.length);
+    for (const x of L) {
+      expect([x.s, x.t, x.a, x.p, x.l, x.c, x.q].every(Boolean), x.s).toBe(true);
+      if (x.n) expect(x.n, x.s).toBeGreaterThan(x.m);
+      if (x.b) expect([x.b.length === x.m, x.b.every((v, i) => v > (x.b![i - 1] ?? 0))], x.s).toEqual([true, true]);
+      if (x.u) expect(x.u, x.s).toBeGreaterThan(x.n!);
+      expect(x.y || x.o, x.s).toBeTruthy(); // 行き先が無い物は無い
+      expect(Object.keys(gapponRow(x)).some((k) => k === "k" || k === "e"), x.s).toBe(false);
+    }
   });
 });
 
