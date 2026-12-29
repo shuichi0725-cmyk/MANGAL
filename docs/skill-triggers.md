@@ -75,5 +75,5 @@ skill 実体 = `.claude/skills/<name>/SKILL.md`(git追跡。Opus 4.8 等でも�
 | 言い方 | やること |
 |---|---|
 | (サイトの改修全般) | 実験ブランチ `exp/site`(worktree `C:\Users\chiba shuichi\code\mangal-site-exp`)で直して push → https://exp-site.mangal-preview.pages.dev 。週次には出ない |
-| **「テスト環境に移して」** | `exp/site` を作業ブランチへ merge → push(テスト環境に出る・次の週次で本番)。★「テスト環境に出して」(=test-deploy・作品頁)とは別 |
+| **「テスト環境に移して」** | `exp/site` を作業ブランチへ merge → push(テスト環境に出る・次の週次で本番)。★合図はこの言葉だけ=別の用件への「go」では移さない(2026-12-29)。合流の前に `python scripts/_guard-exp-to-test.py --check`。★「テスト環境に出して」(=test-deploy・作品頁)とは別 |
 | 日次蒸留 | ★変わらずテスト環境(作業ブランチ)で行う |

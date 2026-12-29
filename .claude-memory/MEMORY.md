@@ -17,7 +17,7 @@
 - [★再グルーピング誤り再発禁止](feedback_dont_repeat_regrouping_error.md)
 - [★記憶をgit永続化](memory_git_mirror.md)
 - [★本番デプロイはトリガー待ち](feedback_production_deploy_gate.md)
-- [★サイト改修は実験環境exp/site(「テスト環境に移して」まで週次に出さない・12/11フックで機械止め)](feedback_site_changes_in_exp_env.md)
+- [★サイト改修は実験環境exp/site(テスト環境へ移す合図は「テスト環境に移して」の言葉だけ・別件の「go」で移さない=12/28に破った・全ページの更新になる物は先に聞く・pushで機械止め)](feedback_site_changes_in_exp_env.md)
 - [★価格の静的表示禁止](feedback_no_static_prices.md)
 - [★本番3ルート=トリガー語のみ・「本番に出して」=出せる状態に](feedback_weekly_distill_exact_trigger_only.md)
 - [★seed追記の「: 」とキー(数字slug)はquote](seed_yaml_colon_quoting.md)

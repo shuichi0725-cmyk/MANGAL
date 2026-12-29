@@ -40,6 +40,7 @@
    git reset --hard origin/claude/manga-database-affiliate-3x0ms   # git の管理物は GitHub の最新に戻す(写しの古い版を消す)。 管理外(manga.v2・.env・.cache)は残る
    ```
 6. 部品を入れる: `python -m pip install -r D:\claude-backup\A\env-snapshot\pip-freeze.txt` / `npm ci`
+   続けて `python scripts/_guard-exp-to-test.py --install`(合図なしにテスト環境へ出るのを止める番人。 `.git` の中に在るので clone し直すと消える)
 7. `claude` を起動してログイン → MANGAL フォルダで `fable.bat` 等。 記憶・skill はそのまま効く。
 8. Claude に「復元の続き」と頼む = 落とし直す物(Wikipedia ダンプ・MADB 等)を Claude が取り直す。
 

@@ -125,6 +125,11 @@
   app/ components/ lib/ workers/ worker.js next.config package*.json tsconfig wrangler・public/ の手書き素材 への Edit/Write を止める
   (public/data・_redirects・.json の生成物と data/ scripts/ docs/ は止めない)。急ぎで作業ブランチを直す時だけユーザ確認のうえ
   `.cache/allow-site-edit-main` を置き、終わったら消す。シェル経由の書き換えは見ない=「うっかり」用。
+  ★★**合図は「テスト環境に移して」の言葉だけ**(2026-12-29 ユーザ「週次蒸留で全出もしくはそれに近い数の更新になる物を勝手にテスト環境に出されると
+  実験とテストと分けている意味がない」= 12/28 に、別の用件への「go」を許可と受け取って4つ移した)。「go」「よい」「まとめて」は合図ではない。
+  移してほしい時は**それだけを別の問いで**聞く = 移す物を全部並べ、次の週次で全ページの更新になるかを添える。移したら報告の最初に書く。
+  データの直しでも、全ページかそれに近い数の更新になる物は、件数を書いて先に聞く(日次蒸留は今までどおり)。
+  番人 = git の pre-push(`scripts/_guard-exp-to-test.py`・clone し直したら `--install`): コードの入った push は、前に送った後の合図が会話の記録に無ければ止まる。合流の前に `--check`。
   ★**日次蒸留は変わらずテスト環境(作業ブランチ)で行う**(同日ユーザ指示)。データ修正(seed・反映)・日次/週次の道具(scripts)も作業ブランチ。
   ★「テスト環境に**出して**」(=作品頁をpreviewへ入れる skill test-deploy)とは別の語。
 - branch は常に `claude/manga-database-affiliate-3x0ms` で作業
