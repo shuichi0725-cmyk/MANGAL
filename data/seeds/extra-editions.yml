@@ -146,7 +146,7 @@ extra:
     - isbn13: '9784835458984'
       number: 1
       release_date: '2023-09-20'
-      title_display: ビーストウォーズII 超生命体トランスフォーマー(合本復刻)
+      title_display: ビーストウォーズII 超生命体トランスフォーマー
   big-x:
   - imprint: 手塚治虫文庫全集
     label: 手塚治虫文庫全集(2011)
@@ -1579,6 +1579,28 @@ extra:
       number: 1
       release_date: '1982-07-20'
       title_display: 全集第217巻
+  mainichi-kaa-san:
+  - label: お徳用毎日かあさん
+    publisher: 毎日新聞出版
+    type: other
+    volumes:
+    - isbn13: '9784620780078'
+      number: 1
+      release_date: '2015-04'
+      volume_label: 1+2巻
+    - isbn13: '9784620780085'
+      number: 2
+      release_date: '2015-05'
+      volume_label: 3+4巻
+    - isbn13: '9784620780092'
+      number: 3
+      release_date: '2015-06'
+      volume_label: 5+6巻
+    - isbn13: '9784620780108'
+      number: 4
+      release_date: '2015-08-15'
+      volume_label: 7+8巻
+    note: '2026-12-29: 元の巻を2冊ずつ1冊にした本(国会=1+2巻〜7+8巻の4冊)。題にも表紙にも「合本」と書いていない = 合本コーナーでなく、この頁の版(ユーザ裁定)。9/1 に合本として外していた'
   mako-to-rumi-to-chii:
   - imprint: 手塚治虫漫画全集
     label: 手塚治虫漫画全集(1983)
@@ -4121,7 +4143,7 @@ extra:
     note: '2026-12-26: 楽天で全13巻を確認(紹介文=全13巻刊行・中身は当時と同じ・表紙は描きおろし)。11巻だけが通常版の所に入っていたのを版として並べた'
   hetaria:
   - imprint: バーズコミックス
-    label: 合本版(Axis Powers Speciale)
+    label: Axis Powers Speciale
     publisher: 幻冬舎コミックス
     type: other
     volumes:

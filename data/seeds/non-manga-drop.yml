@@ -5585,8 +5585,8 @@ non_manga:
   reason: excerpt_selection
   note: 楽天 subTitle=「川原泉傑作集」、caption=「読者投票により収録作を決定した前代未聞の傑作集」。既刊短編の再録集で、CLAUDE.mdの抜粋本パターン(傑作選/傑作集)に該当 [slug=watashi-no-kawahara-izumi]
 - series_key: qid:Q3431787|name:お徳用毎日かあさん
-  reason: gappon
-  note: 楽天の巻題が「(1＋2巻)」「(3＋4巻)」「(5＋6巻)」「(7＋8巻)」=2冊分を1冊にした合本。caption「2冊分入って1冊分以下のお値段!」。合本は非掲載が基本。本編頁 mainichi-kaa-san(14巻)は存置 [slug=otokuyou-mainichi-kaa-san]
+  reason: moved_to_edition_tab
+  note: 楽天の巻題が「(1＋2巻)」「(3＋4巻)」「(5＋6巻)」「(7＋8巻)」=2冊分を1冊にした合本。caption「2冊分入って1冊分以下のお値段!」。合本は非掲載が基本。★2026-12-29 ユーザ裁定(合本=「合本」と明記された物だけ)で、本編頁 mainichi-kaa-san の版タブ「お徳用毎日かあさん」に戻した(extra-editions.yml)= 別頁は作らない [slug=otokuyou-mainichi-kaa-san]
 - series_key: qid:Q11519792|name:蒼太の包丁deluxe
   reason: konbini_reprint
   note: マンサンQコミックス=実業之日本社のコンビニコミック。商品説明が「マンサンコミックス『蒼太の包丁』全42巻の豊富なコンテンツからメニュー(季節感)重視で作品を厳選、編集した美味しい1冊」=既刊の再編集抜粋本。既にdrop済の『蒼太の包丁 special』と同型。本編頁 souta-no-houchou(41巻)は存置 [slug=souta-no-houchou-derakkusu]
