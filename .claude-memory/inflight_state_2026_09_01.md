@@ -25,7 +25,7 @@ metadata:
 - **2組を1頁に・社名「不明」0・よみ61作 12/29** = 217頁。→ 公開した後に `/manga/oni-iga-2` → `/manga/oni`、`/manga/sangokushi-shokatsu-koumei` → `/manga/shokatsu-koumei`、`/author/igakazuhiro` → `/author/igakazuhiro-2` へ転送されるかを見る [[daily_2026_12_11_carryover]]。
 - **頁の誤り31作の直し 12/29** = 15頁(うち新しい頁2つ = `naniwa-tomoare-minami2007`・`desire-kotani1997`)。テスト環境に15頁とも在る → 公開した後に新しい2頁が開くかを見る [[daily_2026_12_11_carryover]]。
 - **社名が空だった430版・銭形平次を3頁に 12/29** = 453頁(+新選組〔手塚治虫〕1頁)。→ 公開した後に新しい2頁 `/manga/zenigata-heiji-torimonohikae-fukuda1958`・`…-tanaka1959` が開くかを見る [[daily_2026_12_11_carryover]]。
-- (まだ本番待ちではない)合本コーナー `/gappon`+「愛蔵版・完全版」への改名 = 実験環境。「テスト環境に移して」待ち [[bunsatsu-gappon-exclusion]]。フッターが全ページに在る=これも全ページの更新になる物(次の週次に間に合えば1回で済む)。
+- **合本コーナー `/gappon`+「愛蔵版・完全版」への改名 12/29** = ユーザの合図で実験環境から移した。フッターが全ページに在る=全ページの更新(上の3つと同じ週次で1回で済む)。→ 公開した後に `/gappon` が開くかと、`/manga/gappon-mayonaka-no-yaji-san-kita-san` が `/manga/mayonaka-no-yaji-san-kita-san` へ転送されるかを見る [[bunsatsu-gappon-exclusion]]。
 
 ## ★2026-12-27 週次で本番待ちは全部公開済(18:24 ビルド完了・19:07 確定。97,918ページ・索引68,986作)
 - 出た物 = サイトの作り直し(ホーム・上の帯・フッター・≡・検索と共有での見え方 [[home_redesign_proposal_2026_12_26]] / 本棚と「しまう」 [[shelf_upgrade_2026_11_17]])・総点検の直し [[bulk-check-consult-2026-12-26]]・作者の頁の台帳 [[author-address-registry]]・日次12/27 の新作179頁ほか。

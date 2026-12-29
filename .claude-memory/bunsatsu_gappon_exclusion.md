@@ -1,6 +1,6 @@
 ---
 name: bunsatsu-gappon-exclusion
-description: "★合本=「合本」と明記された物だけ(ほぼ電子だけ。2026-12-29 ユーザ)。愛蔵版・文庫版・1冊版は合本と呼ばず漫画の側。分冊版/合本は漫画の頁に載せない・合本は合本コーナー /gappon へ(実験環境=「テスト環境に移して」待ち・合流の時に弥次喜多の頁を下げる)"
+description: "★合本=「合本」と明記された物だけ(ほぼ電子だけ。2026-12-29 ユーザ)。愛蔵版・文庫版・1冊版は合本と呼ばず漫画の側。分冊版/合本は漫画の頁に載せない・合本は合本コーナー /gappon へ(12/29 テスト環境へ移した・次の週次で本番)"
 metadata: 
   node_type: memory
   type: feedback
@@ -17,11 +17,12 @@ metadata:
 - 紙で「合本」と明記= 真夜中の弥次さん喜多さん / 異国迷路のクロワーゼ / ラブリーシック新装合本版(3冊) / 燃える!!女子プロレス 大合本 / 双葉社「名作合本」2冊。(SHAMAN KING 超合本=コンビニ版・フロム・ヘル=翻訳 は別の決まりで載せない)
 - **直された理由**: 「合本は何種類？」に、元の2冊以上を1冊にした文庫版・愛蔵版まで約1,900種類と数えて答えた。
 
-⏳**合本コーナー `/gappon`「合本で読める漫画」= 実験環境に出した・「テスト環境に移して」待ち**(2026-12-29。それまで週次に出ない)
+⏳**合本コーナー `/gappon`「合本で読める漫画」= 2026-12-29 テスト環境へ移した(ユーザ「実験環境で移してない物をテスト環境に移して」)・次の週次で本番**
 - ユーザの発案と Go =「合本と明記されているものは合本コーナーにカラー版などと同じでまとめる方向がよい」→「写真のコーナーの名前を変更し別の合本コーナーを立ち上げるという理解であってればそれでお願い」。`/aizouban` は「愛蔵版・合本」→「**愛蔵版・完全版**」に改名(アドレスは同じ)。
-- 654作(うち紙の本6)。載せなかった68作 = 冊数がほとんど減らない45 / 1話ずつの配信のまとめ17 / ほか6(理由の表 `docs/production-diagnostics/gappon-review.tsv`)。
-- 道具 = `scripts/_kobo-gappon-harvest.py`(楽天Koboから集める・`--delta` = 新着だけ)→ `scripts/_gappon-build.py`(サイトの作品と結んで `public/data/gappon-editions.json` を作る・`--kindle` = Kindle の番号も引き直す)。手で決めた事 = `data/seeds/gappon-rulings.yml`(題の書き方が違う物の結び付け・載せない物・紙の合本)。週次の手順1 に2段足した変更は**実験環境の側だけ**に在る(合流で入る)。
-- ★★**「テスト環境に移して」と言われたら、合流と同時に**: 合本だけの頁 `gappon-mayonaka-no-yaji-san-kita-san` を下げて `mayonaka-no-yaji-san-kita-san` へ転送する(page-dedup.yml+slug-aliases.yml → 反映 `--only mayonaka-no-yaji-san-kita-san --drop gappon-mayonaka-no-yaji-san-kita-san`)。コーナーの「紙の本」にはもう入れてある。先に下げると載る場所が無くなるので待っている。合流の後に `_gappon-build.py` を1回回す。
+- 655作(うち紙の本6)。載せなかった68作 = 冊数がほとんど減らない45 / 1話ずつの配信のまとめ17 / ほか6(理由の表 `docs/production-diagnostics/gappon-review.tsv`)。
+- 道具 = `scripts/_kobo-gappon-harvest.py`(楽天Koboから集める・`--delta` = 新着だけ)→ `scripts/_gappon-build.py`(サイトの作品と結んで `public/data/gappon-editions.json` を作る・`--kindle` = Kindle の番号も引き直す)。手で決めた事 = `data/seeds/gappon-rulings.yml`(題の書き方が違う物の結び付け・載せない物・紙の合本)。週次の手順1 に2段足した。
+- 合本だけの頁 `gappon-mayonaka-no-yaji-san-kita-san` は合流と同時に下げ、元の2冊の頁へ転送した。
+- ★頁を分けた・まとめた・改名した・版を直した後は、合本との結び付けがずれる(12/29 に諸葛孔明と下苅り半次郎が黙って一覧から消えた)→ `_gappon-build.py` の後に `gappon-review.tsv` の git diff で消えた作品を見て、`gappon-rulings.yml` の match に足す。
 - 同じ日に直した漫画の側(作業ブランチ・本番待ち)= ヘタリア・ビーストウォーズⅡ から「合本」の文字を消した / お徳用毎日かあさん 4冊を `mainichi-kaa-san` の版に戻した(9/1 に合本として外していた)。
 
 **Why:** MANGALの掲載単位は通常の単行本巻。分冊版は同一内容の断片売りで、頁に混ぜると巻構成が壊れる([[mangal_inclusion_scope]] [[inclusion_edge_rules]])。

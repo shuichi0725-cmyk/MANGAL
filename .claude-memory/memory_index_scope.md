@@ -11,7 +11,7 @@ metadata:
 - [NDL発見の非漫画偽陽性](ndl_discovery_nonmanga_false_positives.md)
 - [NDL非漫画一掃の罠](ndl_nonmanga_sweep.md)
 - [掲載scope=日本出版漫画](mangal_inclusion_scope.md)
-- [★合本=「合本」と明記された物だけ(愛蔵版・1冊版は漫画の側)・分冊版/合本は漫画の頁に載せない・⏳合本コーナー /gappon=実験環境(「テスト環境に移して」待ち・合流の時に弥次喜多の頁を下げる)](bunsatsu_gappon_exclusion.md)
+- [★合本=「合本」と明記された物だけ(愛蔵版・1冊版は漫画の側)・分冊版/合本は漫画の頁に載せない・⏳合本コーナー /gappon=12/29 テスト環境へ移した・次の週次で本番](bunsatsu_gappon_exclusion.md)
 - [⏳抜粋本=楽天副題だけの層](excerpt_subtitle_hidden_layer.md)
 - [非掲載drop list](non_manga_drop_cleanup.md)
 - [promote mergeはdrop尊重](promote_merge_respects_drop.md)
