@@ -24,11 +24,16 @@ const stop = (s: string) => (/[。!?！？…」』】)）]$/.test(s) ? s : `${s
 export function signature<T extends SeoWork>(ws: T[]): T[] {
   const own = ws.filter((w) => !COLLECTION.test(w.t));
   const pool = own.length ? own : ws;
-  const top = pool.reduce((a, b) => ((b.pop ?? 0) > (a.pop ?? 0) ? b : a));
   const long = [...pool].sort((a, b) => (b.v ?? 0) - (a.v ?? 0) || (b.pop ?? 0) - (a.pop ?? 0) || (a.y ?? 9999) - (b.y ?? 9999));
+  // 自分で描いた作品が半分以上の人では、原作だけを担当した作品を1つ目にしない(手塚治虫が『Pluto』から始まっていた・2026-12-30 ユーザ裁定)。
+  // ★「描いた作品が1つでも在れば」にすると原作者が壊れる(小池一夫が『子連れ狼』でなく『木偶』から始まった)
+  const drew = long.filter((w) => !w.o);
+  const artist = ws.filter((w) => !w.o).length * 2 >= ws.length;
+  // 人気の情報が無ければ、いちばん長い作品のまま
+  const top = (artist && drew.length ? drew : long).reduce((a, b) => ((b.pop ?? 0) > (a.pop ?? 0) ? b : a));
   const out: T[] = [];
   let len = 0;
-  for (const w of top.pop ? [top, ...long] : long) {
+  for (const w of [top, ...long]) {
     const n = norm(w.t);
     if (out.some((x) => norm(x.t).includes(n) || n.includes(norm(x.t)))) continue;
     if (out.length && len + w.t.length + 2 > TITLES) continue;
