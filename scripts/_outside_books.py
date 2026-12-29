@@ -12,6 +12,7 @@
                  番号が「日付順」の本は、巻の番号の無い本が並ぶ版(あの世の社会科見学 など)に混ぜて、日付の順に数える。
                  元の記録 = 同じ本なのに番号(ISBN)の無い記録。その記録の代わりにこの本を出す。
         番号   = 元の記録に在る本の、巻の番号だけを直す(前の巻が元の記録に無く、2巻が1巻と数えられていた など)
+                 札を書くと、その本の札(番外編 など)にもなる
         足さない = 見て、足さないと決めた本(理由つき)。scripts/_edition_runs_rakuten.py の候補の一覧に二度と出ない
   後から元の記録に同じ ISBN の本が入ったら、「足す」の行は自然に使われなくなる(元の記録の方を使う)。
 試す時は環境変数 MANGAL_OUTSIDE_BOOKS で別の表を指せる。
@@ -26,10 +27,10 @@ _D = None
 
 
 def load():
-    """→ dict(add={頁: [行]}, num={頁: {ISBN: 番号}}, no={頁: {ISBN: 理由}}, pub={ISBN: 出版社})。行の「番号」は数(日付順 = 0)、「元の記録」は集まり"""
+    """→ dict(add={頁: [行]}, num={頁: {ISBN: 番号}}, tag={頁: {ISBN: 札}}, no={頁: {ISBN: 理由}}, pub={ISBN: 出版社})。行の「番号」は数(日付順 = 0)、「元の記録」は集まり"""
     global _D
     if _D is None:
-        _D = dict(add=collections.defaultdict(list), num=collections.defaultdict(dict), no=collections.defaultdict(dict), pub={})
+        _D = dict(add=collections.defaultdict(list), num=collections.defaultdict(dict), tag=collections.defaultdict(dict), no=collections.defaultdict(dict), pub={})
         p = os.environ.get("MANGAL_OUTSIDE_BOOKS") or SEED
         if os.path.exists(p):
             with open(p, encoding="utf-8") as f:
@@ -44,6 +45,8 @@ def load():
                             _D["pub"][b["ISBN"]] = b["出版社"]
                     elif b.get("扱い") == "番号":
                         _D["num"][b["頁"]][b["ISBN"]] = int(b["番号"])
+                        if b["札"]:
+                            _D["tag"][b["頁"]][b["ISBN"]] = b["札"]
                     elif b.get("扱い") == "足さない":
                         _D["no"][b["頁"]][b["ISBN"]] = b["理由"]
     return _D

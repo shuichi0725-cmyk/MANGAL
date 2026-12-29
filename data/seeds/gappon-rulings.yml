@@ -123,10 +123,10 @@ match:
   # ── 1つの組に続編も入っている(冊数と巻数の合計が合う事を、値段と紹介文で確かめた)
   - {t: 湾岸MIDNIGHT, to: [wangan-midnight, wangan-midnight-c1-runner]}   # 10・11冊目 = C1ランナー。42+12巻 = 5巻×10冊+4巻
   - {t: SHAMAN KING, to: [shaman-king, shaman-king-0, shaman-king-flowers, shaman-king-red-crimson]}   # 7冊で35巻 + 0(2巻)+ FLOWERS(6巻)+ レッドクリムゾン(4巻)
-  - {t: ナニワトモアレ, to: naniwa-tomoare, n: 28}   # 5巻×4冊+4巻×2冊。 頁の31巻は「なにわ友あれ」が混ざっている(2026-12-29 時点)
+  - {t: ナニワトモアレ, to: naniwa-tomoare, n: 28}   # 5巻×4冊+4巻×2冊(第一部)。 第二部『なにわ友あれ』は naniwa-tomoare-minami2007(2026-12-29 に頁を分けた)
   - {t: 弘法大師空海〈上中下〉, to: koubou-daishi-kuukai, n: 3}   # 文庫版の上・中・下(紹介文)
   - {t: ジ・ゴ・ロ, to: the-go-ro, n: 31}   # 3巻×9冊+4巻(Kindle の頁数 683頁×9・909頁)
-  - {t: DESIREシリーズ, to: desire-2nd-season, n: 31, name: DESIREシリーズ}   # DESIRE 25巻 + 2nd season 6巻(紹介文)
+  - {t: DESIREシリーズ, to: [desire-kotani1997, desire-2nd-season], n: 31, name: DESIREシリーズ}   # DESIRE 25巻 + 2nd season 6巻(紹介文)
   - {t: Xenos〜クセノス〜シリーズ完全版, to: xenos, n: 9}   # Xenos 4巻 + Xenos2 4巻 + Another 1巻(紹介文)
   - {t: 新・堕靡泥の星, to: shin-dabide-no-hoshi, whole: true}   # 電子版は「7 香港死闘編」までの全7巻(2026-12-29 Kindle の題で確認)
 

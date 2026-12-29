@@ -1059,7 +1059,8 @@ def environment():
     dk = {e["series_key"] for e in y.get("non_manga", []) if e.get("series_key")} | set(m.load_art_books())
     xs = set(moved_out(yaml)[1])
     return dict(m=m, xs=xs, fix={k: str(v.get("normal_isbn") or "") for k, v in m._special_fix_map().items()}, ex=(m._all_excluded_isbns() - xs) | m.get_art_book_exclude_isbn(), vol0=m.get_vol0_show(), konbini=kb.is_konbini, drop=dk,
-                xe=m.get_extra_editions(), ov=m._load_edition_overrides(), can={f[:-4] for f in os.listdir(os.path.join(ROOT, "data", "seeds", "edition-canonical"))})
+                xe=m.get_extra_editions(), ov=m._load_edition_overrides(), can={f[:-4] for f in os.listdir(os.path.join(ROOT, "data", "seeds", "edition-canonical"))},
+                src={f[:-4] for p in (("manga",), ("seeds", "source-pages")) if os.path.isdir(os.path.join(ROOT, "data", *p)) for f in os.listdir(os.path.join(ROOT, "data", *p)) if f.endswith(".yml")})
 
 
 ELSE = "別の頁に出ている"
@@ -1309,7 +1310,8 @@ def compute(only=None, part=None):
                 t[ty] = j
         if t:
             pub = d.get("slug") or st
-            hand = "手で決めた版" if st in env["can"] or pub in env["can"] or (env["ov"].get(pub) or {}).get("editions") else "分ける・番号を付け直す指定" if sep else ""
+            # 固定の種の名前は源の頁の名前が先。公開の名前が別の源の頁と同じ時は、その頁の種なので見ない(promote の _seed_keys と同じ。desire)
+            hand = "手で決めた版" if st in env["can"] or pub not in env["src"] and pub in env["can"] or (env["ov"].get(pub) or {}).get("editions") else "分ける・番号を付け直す指定" if sep else ""
             hand = hand or ("そのままと決めた頁" if any(RUL.get((st, ty)) == "そのまま" for ty in t) else "")
             rest = {ty: X for ty, X in G.items() if ty not in t and not any(b["i"] for b in X)} if added else {}      # 判定しない種別(1つの版だけ)で、番号(ISBN)の無い版 = 会社の名前だけ表に書く
             RES[st] = dict(slug=pub, title=d["title"], hand=hand, ys=d.get("year_started"), t=t, pau=pau, porg=porg, rest=rest)

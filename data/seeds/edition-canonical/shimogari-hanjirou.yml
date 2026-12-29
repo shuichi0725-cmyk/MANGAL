@@ -1,43 +1,38 @@
 slug: shimogari-hanjirou
-canonical_label: 通常版
-canonical_publisher: 不明
-canonical_imprint: 劇画キングシリーズ
+canonical_label: 秋田漫画文庫
+canonical_publisher: 秋田書店
+canonical_imprint: 秋田漫画文庫
 suppress_types:
 - bunkobon
-source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。'
+source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。　/ 2026-12-29 秋田漫画文庫の1・2・3巻が別々のタブに割れていたので1つにし、4巻を足した(楽天の題「下苅り半次郎（1）〜（4）」)。4巻の発売日は楽天が3巻と同じ1992年4月=刷り直しの日付なので空。元の版なので先頭。劇画キングシリーズの出版社=スタジオ・シップ(MADB・国会図書館)。その1巻はどの書誌にも無い'
 volumes:
+- number: 1
+  isbn13: '9784253015028'
+  release_date: '1977-07'
 - number: 2
-  release_date: '1984-07'
+  isbn13: '9784253015035'
+  release_date: '1977-08'
 - number: 3
-  release_date: '1984-08'
+  isbn13: '9784253015042'
+  release_date: '1977-09'
 - number: 4
-  release_date: '1984-09'
-- number: 5
-  release_date: '1984-09'
-- number: 6
-  release_date: '1985-02'
-- number: 7
-  release_date: '1985-03'
+  isbn13: '9784253015059'
+  release_date: null
 extra_editions:
-- type: bunkobon
-  label: 秋田漫画文庫 小池一夫選集
-  imprint: 秋田漫画文庫 小池一夫選集
-  publisher: 不明
-  volumes:
-  - number: 3
-    release_date: '1977-09'
-- type: bunkobon
-  label: 秋田漫画文庫
-  imprint: 秋田漫画文庫
-  publisher: 秋田書店
+- type: shinsoban
+  label: 劇画キングシリーズ
+  imprint: 劇画キングシリーズ
+  publisher: スタジオ・シップ
   volumes:
   - number: 2
-    release_date: '1977-08'
-- type: shinsoban
-  label: 小池一夫選集
-  imprint: 小池一夫選集
-  publisher: 秋田書店
-  volumes:
-  - number: 1
-    isbn13: '9784253015028'
-    release_date: '1977-07'
+    release_date: '1984-07'
+  - number: 3
+    release_date: '1984-08'
+  - number: 4
+    release_date: '1984-09'
+  - number: 5
+    release_date: '1984-09'
+  - number: 6
+    release_date: '1985-02'
+  - number: 7
+    release_date: '1985-03'

@@ -280,7 +280,12 @@ def main() -> int:
             if slug != p.stem:
                 problems.append("slug=%r がファイル名 %r と不一致" % (slug, p.stem))
             if not (SRC_DIR / (slug + ".yml")).exists():
-                problems.append("data/manga.v2/%s.yml が無い(= 死にキー)" % slug)
+                # ★これから作る頁(反映が --slugs で名指しした・源の頁が在る)は、まだ頁が無くて当たり前(2026-12-29 DESIRE の本編)。
+                #   点検だけの時(--slugs なし)は今までどおり NG = page-dedup などで外れた頁の種を見つける
+                if a.slugs and any((ROOT / "data" / d / (slug + ".yml")).exists() for d in ("manga", "seeds/source-pages")):
+                    print("(これから作る頁) %s" % p.name)
+                else:
+                    problems.append("data/manga.v2/%s.yml が無い(= 死にキー)" % slug)
             check_volumes("volumes", seed.get("volumes"), problems)
             # ★種4の取りこぼし
             global _S4

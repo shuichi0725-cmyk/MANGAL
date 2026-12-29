@@ -3779,11 +3779,6 @@ dedup:
   title: 妖(犬木加奈子)
   isbns: 1
   note: 2026-10-19 月次1.2.21 フルpromote(2026-10-19)で戻った重複頁。ISBNが全冊、公開中の canonical 頁に在る(未公開=alias不要)。 slug ayashi を『あやし』(皇なつき・SRC ayashi-2012 → slug-override)と取り合い同一slug二重ファイル(#33)。1冊が noroi(呪)と完全一致
-- drop: desire
-  canonical: desire-2nd-season
-  title: Desire(小谷憲一)
-  isbns: 27
-  note: 2026-10-19 月次1.2.21 フルpromote(2026-10-19)で戻った重複頁。ISBNが全冊、公開中の canonical 頁に在る(未公開=alias不要)。 slug desire を金沢有倖『Desire』(SRC desire-kanazawa-2001 → slug-override)と取り合い#33。27冊全部が desire-2nd-season(32冊)に在る
 - drop: to-heart
   canonical: to-heart
   title: To Heart(高雄右京)

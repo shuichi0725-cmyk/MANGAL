@@ -3729,7 +3729,7 @@ def _edition_run_parts(cur, eds, table, stem="") -> list[tuple]:
     q = "SELECT * FROM volumes WHERE edition_id=? ORDER BY number, (release_date IS NULL), release_date"
     out = []
     _ob = _outside_books.load()
-    renum, extra, gone = _ob["num"].get(stem) or {}, _ob["add"].get(stem) or [], set()
+    renum, tags, extra, gone = _ob["num"].get(stem) or {}, _ob["tag"].get(stem) or {}, _ob["add"].get(stem) or [], set()
     if extra:
         _ph = ",".join("?" * len(eds))
         _own = {_norm_isbn(i) for (i,) in cur.connection.execute(f"SELECT isbn13 FROM volumes WHERE isbn13 IS NOT NULL AND edition_id IN ({_ph})", [ed["id"] for ed in eds]).fetchall()}
@@ -3750,7 +3750,8 @@ def _edition_run_parts(cur, eds, table, stem="") -> list[tuple]:
         if gone:
             vols = [v for v in vols if v["madb_book_id"] not in gone]
         if renum:
-            vols = [{**dict(v), "number": renum[_norm_isbn(v["isbn13"])]} if v["isbn13"] and _norm_isbn(v["isbn13"]) in renum else v for v in vols]
+            vols = [{**dict(v), "number": renum[_i], "volume_label": tags.get(_i) or v["volume_label"]}
+                    if (_i := _norm_isbn(v["isbn13"] or "")) in renum else v for v in vols]
         if vols and not any(_sanitize_volnum(v["number"], v["release_date"], v["volume_label"]) for v in vols):
             _byd = [b for b in extra if not b["番号"] and b["種別"] == ed["type"]]      # 「日付順」の本 = 巻の番号の無い版に混ぜて数える
             vols = list(vols) + [_outside_vol(b) for b in _byd]

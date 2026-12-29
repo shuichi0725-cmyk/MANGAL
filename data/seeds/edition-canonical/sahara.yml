@@ -4,7 +4,7 @@ canonical_publisher: 小学館
 canonical_imprint: ビッグコミックス
 suppress_types:
 - bunkobon
-source: 'ギャラ型是正 2026-08-17(worksheetのA_SPLIT_WORK?判定だが実体はB型+別作品1冊): 通常版タブの1-4巻枠を2011年の小池書院キングシリーズが占有し、初出ビッグコミックス(小学館 全8巻 1974-12-10〜1976)と35年逆行していた。NDL SRU(creator=平野仁)で確定= 【キングシリーズ 漫画スーパーワイド】小池書院 全4巻 2011.2-4(ソルティdog編/サンフラン死スコ編/別れのエスプレッソ編/疲れたスカート編)。初出run全8巻を主版に、キングシリーズ全4巻と劇画キングシリーズ(1985)はextra_editionsへ。文庫タブは小学館文庫の全8巻がMADB上2 sidに割れていたので suppress_types で1本に作り直した(6巻が別sid)。★MADBが同じクラスタに入れていた Emerald comics 1冊(2014-02・著者=高口里純)は**別人の別作品「サハラ」**なので本seedには含めない=この頁から外れる。別頁として登録すべき候補として記録する。 / 2026-12-28: コンビニ版の本 4冊を外した(ユーザ Go「go」(2026-12-28)= コンビニ版だけの頁を外し、混ざっている頁からはその巻だけ抜く)'
+source: 'ギャラ型是正 2026-08-17(worksheetのA_SPLIT_WORK?判定だが実体はB型+別作品1冊): 通常版タブの1-4巻枠を2011年の小池書院キングシリーズが占有し、初出ビッグコミックス(小学館 全8巻 1974-12-10〜1976)と35年逆行していた。NDL SRU(creator=平野仁)で確定= 【キングシリーズ 漫画スーパーワイド】小池書院 全4巻 2011.2-4(ソルティdog編/サンフラン死スコ編/別れのエスプレッソ編/疲れたスカート編)。初出run全8巻を主版に、キングシリーズ全4巻と劇画キングシリーズ(1985)はextra_editionsへ。文庫タブは小学館文庫の全8巻がMADB上2 sidに割れていたので suppress_types で1本に作り直した(6巻が別sid)。★MADBが同じクラスタに入れていた Emerald comics 1冊(2014-02・著者=高口里純)は**別人の別作品「サハラ」**なので本seedには含めない=この頁から外れる。別頁として登録すべき候補として記録する。 / 2026-12-28: コンビニ版の本 4冊を外した(ユーザ Go「go」(2026-12-28)= コンビニ版だけの頁を外し、混ざっている頁からはその巻だけ抜く)　/ 2026-12-29 劇画キングシリーズの出版社=スタジオ・シップ(MADB・国会図書館)'
 volumes:
 - number: 1
   release_date: '1974-12-10'
@@ -19,14 +19,14 @@ volumes:
 - number: 6
   release_date: '1976'
 - number: 7
-  release_date: 1976-05
+  release_date: '1976-05'
 - number: 8
   release_date: '1976'
 extra_editions:
 - type: other
   label: 劇画キングシリーズ版
   imprint: 劇画キングシリーズ
-  publisher: 不明
+  publisher: スタジオ・シップ
   volumes:
   - number: 1
     release_date: '1985-02-15'
@@ -38,18 +38,18 @@ extra_editions:
   publisher: 小学館
   volumes:
   - number: 1
-    release_date: 1978-08
+    release_date: '1978-08'
   - number: 2
-    release_date: 1978-10
+    release_date: '1978-10'
   - number: 3
     release_date: '1978-11-20'
   - number: 4
-    release_date: 1979-01
+    release_date: '1979-01'
   - number: 5
     release_date: '1979-03-20'
   - number: 6
-    release_date: 1979-04
+    release_date: '1979-04'
   - number: 7
-    release_date: 1979-06
+    release_date: '1979-06'
   - number: 8
-    release_date: 1979-08
+    release_date: '1979-08'

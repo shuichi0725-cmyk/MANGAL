@@ -107,7 +107,7 @@ class Throttled(Exception):
     """楽天429(= 一時スロットル)。 長時間ジョブが自前でbackoff再試行するための signal。"""
 
 
-def rakuten_live(env, *, isbn=None, title=None, hits=30, exit_on_429=True):
+def rakuten_live(env, *, isbn=None, title=None, author=None, page=1, hits=30, exit_on_429=True):
     """楽天Books live。 ★endpoint=openapi.rakuten.co.jp + Referer/Origin header 必須
     (app.rakuten.co.jp 直や header 無しは 400)。 ★outOfStockFlag=1 必須(絶版/品切れが既定で消える)。
 
@@ -121,6 +121,10 @@ def rakuten_live(env, *, isbn=None, title=None, hits=30, exit_on_429=True):
         p["isbn"] = isbn
     if title:
         p["title"] = title
+    if author:
+        p["author"] = author  # ★題が一般の語(「うさぎ」)や表記ゆれの時は作者で引く(2026-12-29)
+    if page > 1:
+        p["page"] = str(page)
     origin = env.get("RAKUTEN_REFERER", "").rstrip("/")
     req = urllib.request.Request(
         "https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404?" + urllib.parse.urlencode(p))
