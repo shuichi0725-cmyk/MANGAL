@@ -1,6 +1,6 @@
 ---
 name: daily_2026_12_11_carryover
-description: "日次蒸留の持ち越し(最新=2026-12-29 の結果・返事待ちは合本コーナーの案だけ・前からの保留)。「日次蒸留して」の前に読む"
+description: "日次蒸留の持ち越し(最新=2026-12-29 の結果・合本コーナーは実験環境に出して「テスト環境に移して」待ち・前からの保留)。「日次蒸留して」の前に読む"
 metadata:
   node_type: memory
   type: project
@@ -22,7 +22,8 @@ metadata:
 5. 馬車馬大作戦bis = 1頁に(2015年の赤本・黒本+2026年の新装版の赤本・黒本)。
 6. ツーリング・エクスプレス「〜編」= 新しい頁 `touring-express-medusa-hen`(8冊・巻の名前=編名)。
 - 合本2つ = 外した(ユーザ 12/29「はずして」): `gappon-ikoku-meiro-no-kurowaaze-memowaaru` の頁は元の頁 `ikoku-meiro-no-kurowaaze` へ転送・`lovely-sick-ohmine` の「新装合本版」タブ。控え `.cache/gappon-bak-1229/`。
-- ⏳返事待ち= **合本コーナーの案**(定義と数は [[bunsatsu-gappon-exclusion]]。ヘタリアは合本ではない=残して名前だけ直す案・弥次喜多はコーナーへ移す案)。前に聞いた分: 合本はあと2つ在った = 頁 `gappon-mayonaka-no-yaji-san-kita-san`(マガジンハウス 2005・432p。元の2巻の頁 `mayonaka-no-yaji-san-kita-san` は在る)/ `hetaria` の「合本版(Axis Powers Speciale)」タブ(2014・元の6巻を3冊に。12/26 に私が足した)。外すか。
+- ⏳**合本コーナー `/gappon`** = ユーザ Go(12/29)→ 実験環境に出した。「テスト環境に移して」待ち。合流の時に合本だけの頁(弥次喜多)を下げる = 手順は [[bunsatsu-gappon-exclusion]]。
+- 合本コーナーを作る時に見つけた、頁の誤りらしい物(★依頼外 = 合図があるまで触らない): `naniwa-tomoare` は31巻だが、ナニワトモアレ(28巻)と なにわ友あれ(31巻)が混ざっていて、なにわ友あれ の頁が無い / `desire-2nd-season` は題が「2nd season」なのに通常版25巻は DESIRE 本編(デラックス7巻の方が 2nd season らしい)/ 頁の巻数が合本の記載より少ない29作 = 巻が抜けている可能性(マッド・ブル34 19巻⇔27巻・半蔵の門 14⇔19・青春山脈 9⇔12 など。一覧 = `docs/production-diagnostics/gappon-review.tsv` の決め手「頁より多い」)。
 - ⏳伝えた事: 異国迷路の合本には「単行本未収録の話が多数」(楽天の紹介文)= 載せ直すと言われたら page-dedup と slug-aliases の行を消して反映。
 - 広い分(数だけ伝えた): 種2に在るが頁の無い発売済み 約164冊 / 月次見張り#13 の芯803作のうち2026年以降504作。
 

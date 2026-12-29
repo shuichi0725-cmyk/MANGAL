@@ -89,7 +89,7 @@
 | 20 | 巻×発売日の大逆行層 (ギャラ型) | `scripts/_audit-vol-date-regression.py` | vol-date-regression.tsv | 新規増加分 |
 | 21 | canonical seed健全性層 | `scripts/_check-edition-canonical.py` | stdout | **NG 0** を確認 (鳴ったら seed へ種2の値で追記 or `open_tail: true`) |
 | 22 | 数字表記揺れ分裂層 (ロザリオとバンパイア型) | `scripts/_audit-numeral-variant-split.py` | numeral-variant-split.tsv | SPLIT/DUP (★SEQ? は続編の正当例が在るので報告のみ) |
-| 23 | 廉価パック/BOX構成員・合本層 (猫と竜型・本好きの下剋上型) | `scripts/_audit-price-pack.py` | price-pack.tsv | **本番掲載**の新規増加を裁定(★合本は載せない=2026-12-29 裁定) |
+| 23 | 廉価パック/BOX構成員・合本層 (猫と竜型・本好きの下剋上型) | `scripts/_audit-price-pack.py` | price-pack.tsv | **本番掲載**の新規増加を裁定(★「合本」と明記された本は漫画の頁に載せず、合本コーナー `/gappon` へ=2026-12-29 裁定。愛蔵版・文庫版・1冊にまとめた版は合本ではない) |
 | 24 | number=0 の1巻不可視化層 (泣かせたくてどうしよう型) | `scripts/_audit-vol0-hidden-first.py` | vol0-hidden-first.tsv | HIDDEN_FIX の新規増加 → `--apply` |
 | 25 | レーベル表記ゆれ版分裂層 (ARMS型) | `scripts/_audit-canonical-imprint-split.py` | canonical-imprint-split.tsv | 新規増加分 (★自動統合禁止= 新装版/復刻版が正当に別版のことがある) |
 | 26 | 刊行run分裂層 (ARMSワイド版型・名前非依存) | `scripts/_audit-edition-run-split.py` | edition-run-split.tsv | tierA/B の新規 (★自動統合禁止・反証役を別に立てる) |
