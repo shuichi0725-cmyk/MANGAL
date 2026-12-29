@@ -1,0 +1,140 @@
+# 合本コーナー(/gappon)の手で決めた事(2026-12-29 新設)。読むのは scripts/_gappon-build.py
+#
+# ★合本の定義(ユーザ 2026-12-29)= 「合本」と明記された物だけ。愛蔵版・文庫版・1冊にまとめた版は合本ではない(漫画の側)。
+#
+# match = 題や作者の書き方が違って、機械では作品の頁と結べない合本。
+#   t   合本の題から「合本の言い方・何冊目・何巻まで」を外した物(道具の読み方と同じ。記号の違いは見ない)。
+#       2つ以上並べると、並べた順に1組とみなす(ジョジョの部ごと など)
+#   to  作品の頁(公開slug)。2つ以上 = 2作以上を1組にまとめた合本
+#   n   元の巻数。書かない = 道具が決める / 0 = 巻数を書かない(元の巻数と合本の巻の数え方が違う)
+#   whole  合本で全部そろう(頁の巻数より少なくても「途中まで」と書かない)
+#   name   見せる題(書かない = 頁の題)
+# paper = 紙の本で「合本」と明記された物(1つの組に1行・m = 冊数・isbn/c = 1冊目)。i = Kindle の番号・o = 楽天Kobo の番号(電子も在る時)
+# drop  = 載せない作品(公開slug: 理由)
+match:
+  # ── 題の言い回しが違う(作者も一致)
+  - t: [ジョジョの奇妙な冒険 第1部 ファントムブラッド, ジョジョの奇妙な冒険 第2部 戦闘潮流, ジョジョの奇妙な冒険 第3部 スターダストクルセイダース, ジョジョの奇妙な冒険 第4部 ダイヤモンドは砕けない, ジョジョの奇妙な冒険 第5部 黄金の風]
+    to: jojo-no-kimyouna-bouken
+    n: 63
+  - {t: ジョジョの奇妙な冒険 第6部 ストーンオーシャン, to: jojo-no-kimyou-na-bouken-stone-ocean, n: 17}
+  - {t: BOYS BE...1st Season, to: boys-be}
+  - {t: むこうぶち 高レート裏麻雀列伝, to: mukoubuchi}
+  - {t: C.M.B.森羅博物館の事件目録, to: c-m-b}
+  - {t: 玄界遊侠伝 三郎丸, to: saburoumaru}
+  - {t: 魔物語 愛しのベティ, to: mamonogatari}
+  - {t: 陣内流柔術流浪伝 真島、爆ぜる!!, to: majima-hazeru}
+  - {t: BROTHERS-ブラザーズ, to: brothers-2021}
+  - {t: ナニワ銭道─もうひとつのナニワ金融道, to: naniwa-sendou}
+  - {t: ナニワ銭道ーもうひとつのナニワ金融道, to: naniwa-sendou}
+  - {t: アライブ 最終進化的少年, to: alive}
+  - {t: 我間乱〜GAMARAN, to: gamaran}
+  - {t: エリートヤンキー三郎 第2部 風雲野望編, to: elite-yankee-saburou-2005}
+  - {t: ザ・ワールド・イズ・マイン オリジナル版, to: the-world-is-mine}
+  - {t: Women ーウィメンー, to: women}
+  - {t: 戦国猿廻し 信長・秀吉と蜂須賀小六, to: sengoku-sarumawashi}
+  - {t: 地上最強の公務員 リストラ代紋, to: risutora-daimon}
+  - {t: わたしに××しなさい! 映画公開記念, to: watashi-ni-shinasai}
+  - {t: ANGEL 〜恋愛奉仕人・熱海康介, to: angel}
+  - {t: ミキストリ, to: miquiztli-taiyou-no-shinigami}
+  - {t: アクシデンツ 事故調クジラの事件簿, to: accidents}
+  - {t: 拳神 海渡勇次郎伝, to: kenshin}
+  - {t: チキン・クラブ-CHICKEN CLUB, to: chicken-club}
+  - {t: 不沈戦艦紀伊 コミック版, to: fuchin-senkan-kii}
+  - {t: ザ・首領《ドン》, to: za-don}
+  - {t: とんでも騎士《ナイト》, to: tondemo-kishi}
+  - {t: FOOT GEAR-フット・ギア, to: foot-gear}
+  - {t: Z MAN -ゼットマン, to: zman}
+  - {t: RPL 〜ろーぷれ, to: rpl-roopure}
+  - {t: 葬流者 ソールジャー, to: soorujaa}
+  - {t: ザ・コップ 特殺官, to: the-cop}
+  - {t: 破天荒鑑定士 真見士, to: shinkenshi}
+  - {t: 学園天国ワイド版, to: gakuen-tengoku}
+  - {t: KEYMAN-THE HAND OF JUDGMENT, to: keyman}
+  - {t: 覇王の森 -CHICKEN CLUB2, to: haou-no-mori}
+  - {t: 《隠れ吸血鬼伝説》吸いたいもん, to: suitaimon}
+  - {t: ['コロコロ創刊伝説 上( 編)', 'コロコロ創刊伝説 下( 編)'], to: korokoro-soukan-densetsu}
+  - {t: グランブルーファンタジー外伝 追憶のアーシヴェル, to: tsuioku-no-aashiveru}
+  - {t: サーキットの狼II モデナの剣, to: modena-no-ken}
+  - {t: 河内残侠伝 軍鶏【シャモ】, to: shamo-1990}
+  - {t: '伝説の雀鬼 ショーイチ<完全版>', to: shoichi}
+  - {t: 異世界転生したら愛犬ベスのほうが強かったんだが〜職業街の人でも出来る宿屋経営と街の守り方, to: i-sekai-tensei-shitara-aiken-besu-nohou-ga-tsuyokattanda-ga}
+  - {t: ASSAULT☆ANGEL レンジャーっ娘さんズ, to: renjaakkosanzu}
+  - {t: 俺だけ使える古代魔法〜基礎すら使えないと追放された俺の魔法は、実は1万年前に失われた伝説魔法でした, to: ore-dake-tsukaeru-kodai-mahou}
+  - {t: はなびじん〜HA・NA・BI・JIN, to: hanabijin}
+  - {t: 'このマンガがすごい! comics 響け! ユーフォニアム 北宇治高校吹奏楽部へようこそ', to: hibike-yuufoniamu}
+  - {t: 'このマンガがすごい! comics 響け! ユーフォニアム 北宇治高校吹奏楽部のいちばん熱い夏', to: hibike-yuufoniamu-kitauji-koukou-suisougakubu-no-ichiban-atsui-natsu}
+  - {t: 'このマンガがすごい! comics 響け! ユーフォニアム 北宇治高校吹奏楽部、最大の危機', to: hibike-euphonium-kitauji-koukou-suisougakubu-saidai-no-kiki}
+  - {t: 長谷川裕一セレクション クロノアイズ, to: chrono-eyes}
+  - {t: Juliet ボクのお守り姫, to: juliet}
+  - {t: FIGARO-彷徨の美容師, to: figaro}
+  - {t: 青木雄二物語, to: shin-naniwa-kinyuudou-aoki-yuuji-monogatari}
+  - {t: 'SALE!〜紅ちゃんの安売り人生劇場', to: sale}
+  - {t: 1分16秒08, to: 1-pun-16-byou-zerohachi}
+  - {t: 横山まさみち傑作集 明日へ奔れ 痛快大型立志伝, to: ashita-e-hashire}
+  - {t: シノブグサ〜柑子忍形由緒, to: shinobugusa}
+  - {t: 月姫 -Gekki, to: gekki}
+  - {t: トップ・ノートー香りのマジシャンー, to: top-note}
+  - {t: 《総天然色爆笑絵巻》無茶四, to: muchashi}
+  - {t: 迷宮神話 はじけて!ザック, to: meikyuu-shinwa}
+  - {t: 荼吉尼 -ダキニ, to: dai-tetsugakusha}
+  - {t: 女仕置人ゼブラ, to: zebra}
+  - {t: 古事記巻之二 神武, to: jinmu}
+  # ── 作者の書き方が違う(同じ人・同じ作品を紹介文で確かめた)
+  - {t: 押忍!!空手部, to: osu-karatebu}
+  - {t: イオ, to: io}
+  - {t: 地雷震, to: jiraishin}
+  - {t: 彼女はデリケート!, to: kanojo-ha-delicate}
+  - {t: 龍子〜羅刹の女, to: ryuuko}
+  - {t: 信長のシェフ, to: nobunaga-no-chef}
+  - {t: プラチナジャングル, to: platinum-jungle}
+  - {t: RiNGO, to: ringo}
+  - {t: ウルトラ兄弟物語, to: ultra-kyoudai-monogatari}
+  # ── 題の字が違う
+  - {t: 代紋<エンブレム>TAKE2, to: emblem-take2}
+  - {t: 宮本から君へ, to: miyamoto-kara-kimi-e}
+  - {t: 財前丈太郎〜内閣権力犯罪強制取締官, to: naikaku-kenryoku-hanzai-kyousei-torishimarikan-zaizen-joutarou}
+  - {t: おれの甲子園, to: ore-no-koshien}
+  - {t: 蒼海訣戦, to: soukai-kessen}
+  - {t: リベロの武田シリーズ, to: libero-no-takeda}
+  - {t: こうもり城 THE HERO!, to: koumorijou-nau-za-hero}
+  - {t: 右向け右!, to: migi-muke-migi}
+  - {t: 緋色(ピンク)マイロード, to: pink-mairoodo}
+  - {t: ばぁじんロード, to: baajin-road}
+  - {t: いずみちゃんグラフィティー, to: izumi-chan-gurafutei}
+  - {t: 怒濤の最狂戦士 睡魔くん, to: dotou-no-saikyou-senshi-suima-kun}
+  - {t: 調香師ミカ, to: tensai-choukoushi-houjou-mika}
+  # ── 2作以上で1組
+  - {t: 'キーチ!!&キーチVS[シリーズ完全版]', to: [kiichi, kiichi-vs]}
+  - {t: ミスター味っ子&ミスター味っ子II, to: [mister-ajikko, misutaa-ajikko-2]}
+  - {t: ボーイズ・オン・ザ・ラン&ルサンチマン, to: [boys-on-the-run, ressentiment]}
+  - {t: 将太の寿司 全国大会編&将太の寿司2 World Stage, to: [shouta-no-sushi-zenkokutaikaihen, shouta-no-sushi-2-world-stage]}
+  - {t: 将太の寿司 全国大会編&World Stage, to: [shouta-no-sushi-zenkokutaikaihen, shouta-no-sushi-2-world-stage]}
+  - {t: 'シュガー&RIN[シリーズ完全版]', to: [sugar-arai, rin]}
+  - {t: 火見子&1夫5妻〜僕がモテる理由, to: [himiko-murao, 1-pu-5-sai]}
+  - {t: ANGEL&PEACH, to: [angel, peach], n: 20}   # ANGEL完全版・ANGEL・PEACH! 併せて20巻(紹介文)
+  - {t: シリウスの痕&E.T.O., to: [sirius-no-kizuato, e-t-o]}
+  - {t: 奥様火の用心!&ザ★ビッグマン, to: [oku-sama-hi-no-youjin, the-big-man]}
+  - {t: 右曲がりのダンディー&勝手にしやがれ, to: [migimagari-no-dandy, katte-ni-shiyagare-1991]}
+  - {t: 疾風伝説 彦佐シリーズ, to: [shippuu-densetsu-hikosa, kaze-densetsu-hikoza-kaze-no-shichiseiken, kaze-densetsu-hikoza-kaze-no-kizuna]}
+  - t: [ダーリンは70歳・71歳・72歳, ダーリンは73歳・74歳・75歳, ダーリンは76歳・77歳・78歳]
+    to: [darling-wa-70-sai, darling-wa-71-sai, darling-wa-72-sai, darling-wa-73-sai, darling-wa-74-sai, darling-wa-75-sai, darling-wa-76-sai, darling-wa-77-sai, darling-wa-78-sai]
+    name: ダーリンは70歳〜78歳
+  - {t: '「昭和の中坊」+「俺たちのラブ・ウォーズ〜その後の昭和の中坊たち〜」+特典『令和の「昭和の中坊」』', to: shouwa-no-chuubou, n: 7}   # 全5巻+続編 全2巻(紹介文)
+  # ── 1つの組に続編も入っている(冊数と巻数の合計が合う事を、値段と紹介文で確かめた)
+  - {t: 湾岸MIDNIGHT, to: [wangan-midnight, wangan-midnight-c1-runner]}   # 10・11冊目 = C1ランナー。42+12巻 = 5巻×10冊+4巻
+  - {t: SHAMAN KING, to: [shaman-king, shaman-king-0, shaman-king-flowers, shaman-king-red-crimson]}   # 7冊で35巻 + 0(2巻)+ FLOWERS(6巻)+ レッドクリムゾン(4巻)
+  - {t: ナニワトモアレ, to: naniwa-tomoare, n: 28}   # 5巻×4冊+4巻×2冊。 頁の31巻は「なにわ友あれ」が混ざっている(2026-12-29 時点)
+  - {t: 弘法大師空海〈上中下〉, to: koubou-daishi-kuukai, n: 3}   # 文庫版の上・中・下(紹介文)
+  - {t: ジ・ゴ・ロ, to: the-go-ro, n: 31}   # 3巻×9冊+4巻(Kindle の頁数 683頁×9・909頁)
+  - {t: DESIREシリーズ, to: desire-2nd-season, n: 31, name: DESIREシリーズ}   # DESIRE 25巻 + 2nd season 6巻(紹介文)
+  - {t: Xenos〜クセノス〜シリーズ完全版, to: xenos, n: 9}   # Xenos 4巻 + Xenos2 4巻 + Another 1巻(紹介文)
+  - {t: 新・堕靡泥の星, to: shin-dabide-no-hoshi, whole: true}   # 電子版は「7 香港死闘編」までの全7巻(2026-12-29 Kindle の題で確認)
+
+# 載せない = SHAMAN KING 超合本(9784065234433・コンビニ版)/ フロム・ヘル(9784622088592・翻訳)
+paper:
+  - {to: mayonaka-no-yaji-san-kita-san, isbn: 9784838715749, pub: マガジンハウス, l: 合本, m: 1, q: 合本 真夜中の弥次さん喜多さん, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/48387/4838715749.jpg?_ex=300x300"}
+  - {to: ikoku-meiro-no-kurowaaze, isbn: 9784040725963, pub: KADOKAWA, l: 合本, m: 1, q: 合本 異国迷路のクロワーゼ, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5963/9784040725963.jpg?_ex=300x300"}
+  - {to: lovely-sick-ohmine, isbn: 9784775528877, pub: オークラ出版, l: 新装合本版, m: 3, q: ラブリーシック 新装合本版, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8877/9784775528877.jpg?_ex=300x300"}
+  - {to: moeru-joshi-puroresu, isbn: 9784835455297, pub: 復刊ドットコム, l: 大合本, m: 1, q: 大合本 燃える!!女子プロレス, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5297/9784835455297.jpg?_ex=300x300"}
+  - {to: [mysterian, time-scooter], isbn: 9784575844870, pub: 双葉社, l: 名作合本, m: 1, q: ミステリアン＆タイム・スクーター, i: B0C6LW545G, o: 9970ab36500a3eac997d8f8a2b9b1fec, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4870/9784575844870.jpg?_ex=300x300"}
+  - {to: [chikyuu-saigo-no-hi, majutsushi], isbn: 9784575845273, pub: 双葉社, l: 名作合本, m: 1, q: 地球最後の日＆魔術師, i: B0C6LV17JP, o: 9c67c083f2d5337eb6cf976d836f4500, c: "https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5273/9784575845273.jpg?_ex=300x300"}
