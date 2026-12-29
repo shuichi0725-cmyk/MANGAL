@@ -22,13 +22,21 @@ extra_editions:
     isbn13: '9784120018848'
     release_date: '1989-12-20'
 - type: shinsoban
-  label: 初版(1972)
-  publisher: 不明
+  label: 講談社カラーコミックス
+  imprint: 講談社カラーコミックス
+  publisher: 講談社
   volumes:
-  - number: 1
-    release_date: '1972-04'
   - number: 2
     release_date: '1971-12-03'
+- type: shinsoban
+  label: サンコミックス
+  imprint: サンコミックス
+  publisher: 朝日ソノラマ
+  volumes:
+  - number: 1
+    release_date: 1972-04
+  - number: 2
+    release_date: 1972-04
   - number: 3
     release_date: '1972-05-15'
   - number: 4

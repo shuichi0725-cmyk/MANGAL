@@ -18,21 +18,66 @@ volumes:
   release_date: '1988-10-10'
 extra_editions:
 - type: shinsoban
-  label: 初版(1968-73)
-  publisher: 不明
+  label: ゴールデン・コミックス
+  imprint: ゴールデン・コミックス
+  publisher: 小学館
   volumes:
   - number: 1
     release_date: '1968-07-10'
   - number: 2
     release_date: '1969-03-10'
   - number: 3
-    release_date: '1969-08'
+    release_date: 1969-08
   - number: 4
     release_date: '1969-10-10'
+- type: shinsoban
+  label: 講談社版(1971-72)
+  publisher: 講談社
+  volumes:
+  - number: 1
+    release_date: '1971'
+  - number: 2
+    release_date: '1971'
+  - number: 3
+    release_date: '1971'
+  - number: 4
+    release_date: '1971'
   - number: 5
     release_date: '1972'
+- type: shinsoban
+  label: TOPコミックスシリーズ
+  imprint: TOPコミックスシリーズ
+  publisher: 秋田書店
+  volumes:
+  - number: 1
+    release_date: 1973-07
+  - number: 2
+    release_date: 1973-07
+  - number: 3
+    release_date: 1973-08
+  - number: 4
+    release_date: 1973-08
+  - number: 5
+    release_date: '1973-09-20'
   - number: 6
     release_date: '1973-09-20'
+- type: shinsoban
+  label: 石ノ森章太郎萬画大全集
+  imprint: 石ノ森章太郎萬画大全集
+  publisher: 角川書店
+  volumes:
+  - number: 1
+    release_date: null
+  - number: 2
+    release_date: null
+  - number: 3
+    release_date: null
+  - number: 4
+    release_date: null
+  - number: 5
+    release_date: null
+  - number: 6
+    release_date: null
   - number: 7
     release_date: null
   - number: 8
@@ -58,9 +103,14 @@ extra_editions:
   - number: 18
     release_date: null
 - type: shinsoban
-  label: 1981年版
-  publisher: 不明
+  label: サンコミックス
+  imprint: サンコミックス
+  publisher: 朝日ソノラマ
   volumes:
+  - number: 1
+    release_date: 1980-12
+  - number: 2
+    release_date: 1980-12
   - number: 3
     release_date: '1981-01'
   - number: 4

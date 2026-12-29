@@ -1,6 +1,6 @@
 slug: mutant-sabu
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: 角川書店
 canonical_imprint: 石ノ森章太郎萬画大全集
 suppress_types:
 - bunkobon
@@ -20,14 +20,16 @@ extra_editions:
 - type: shinsoban
   label: KODAMA DIAMOND COMICS
   imprint: KODAMA DIAMOND COMICS
-  publisher: 不明
+  publisher: コダマプレス
   volumes:
+  - number: 1
+    release_date: '1966-12-08'
   - number: 2
     release_date: '1967-05-10'
 - type: shinsoban
   label: 勁文社コミックス傑作選
   imprint: 勁文社コミックス傑作選
-  publisher: 不明
+  publisher: 勁文社
   volumes:
   - number: 1
     isbn13: '9784766912081'
@@ -46,13 +48,6 @@ extra_editions:
   - number: 2
     isbn13: '9784575722048'
     release_date: 1999-11
-- type: shinsoban
-  label: DIAMOND COMICS
-  imprint: DIAMOND COMICS
-  publisher: 不明
-  volumes:
-  - number: 0
-    release_date: '1966-12-08'
 - type: shinsoban
   label: サンコミックス
   imprint: サンコミックス
@@ -78,7 +73,7 @@ extra_editions:
 - type: shinsoban
   label: 石森章太郎選集
   imprint: 石森章太郎選集
-  publisher: 不明
+  publisher: 虫プロ商事
   volumes:
   - number: 1
     release_date: '1969-01-30'

@@ -12,31 +12,21 @@ volumes:
   release_date: '1977-10-20'
 - number: 4
   release_date: '1977-10-20'
+- number: 5
+  release_date: '1977-12-20'
 - number: 6
   release_date: '1978-01-20'
 - number: 7
   release_date: '1978-02-20'
+- number: 8
+  release_date: '1978-08-05'
+- number: 9
+  release_date: '1979-03-24'
+- number: 10
+  release_date: '1979-08-04'
+- number: 11
+  release_date: '1980-02-20'
 extra_editions:
-- type: shinsoban
-  label: 少年マガジンコミックス
-  imprint: 少年マガジンコミックス
-  publisher: 不明
-  volumes:
-  - number: 5
-    release_date: '1977-12-20'
-- type: shinsoban
-  label: KCGM
-  imprint: KCGM
-  publisher: 不明
-  volumes:
-  - number: 8
-    release_date: '1978-08-05'
-  - number: 9
-    release_date: '1979-03-24'
-  - number: 10
-    release_date: '1979-08-04'
-  - number: 11
-    release_date: '1980-02-20'
 - type: shinsoban
   label: KCスペシャル
   imprint: KCスペシャル

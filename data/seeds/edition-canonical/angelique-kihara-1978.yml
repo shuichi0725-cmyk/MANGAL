@@ -10,10 +10,10 @@ volumes:
   release_date: 1978-07
   isbn13: '9784253071000'
 - number: 2
-  release_date: 1978-08
+  release_date: '1978-08-20'
   isbn13: '9784253071017'
 - number: 3
-  release_date: 1978-12
+  release_date: '1978-12-10'
   isbn13: '9784253071024'
 - number: 4
   release_date: '1979-06-05'
@@ -22,15 +22,6 @@ volumes:
   isbn13: '9784253071048'
   release_date: '1979-08-20'
 extra_editions:
-- type: shinsoban
-  label: PRINCESS COMICS
-  imprint: PRINCESS COMICS
-  publisher: 不明
-  volumes:
-  - number: 2
-    release_date: '1978-08-20'
-  - number: 3
-    release_date: '1978-12-10'
 - type: shinsoban
   label: 秋田書店版
   publisher: 秋田書店

@@ -6,8 +6,12 @@ source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(r
 volumes:
 - number: 1
   release_date: 1973-04
+- number: 2
+  release_date: 1973-09
 - number: 3
   release_date: '1973'
+- number: 4
+  release_date: '1974-11-30'
 - number: 5
   release_date: '1973'
 - number: 6
@@ -22,18 +26,9 @@ volumes:
   release_date: '1973'
 extra_editions:
 - type: shinsoban
-  label: Jump comics
-  imprint: Jump comics
-  publisher: 不明
-  volumes:
-  - number: 2
-    release_date: 1973-09
-  - number: 4
-    release_date: '1974-11-30'
-- type: shinsoban
   label: ダイソーコミックシリーズ
   imprint: ダイソーコミックシリーズ
-  publisher: 不明
+  publisher: 大創産業
   volumes:
   - number: 1
     release_date: null

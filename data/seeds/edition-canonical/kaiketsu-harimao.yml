@@ -15,7 +15,7 @@ volumes:
 extra_editions:
 - type: other
   label: 初出単行本(1960-61)
-  publisher: 不明
+  publisher: 講談社
   volumes:
   - number: 1
     release_date: '1960-07-30'
@@ -50,3 +50,20 @@ extra_editions:
     isbn13: '9784944214129'
     release_date: '2000-12-15'
     volume_label: 下
+- type: bunkobon
+  label: 文庫版
+  imprint: 講談社漫画文庫
+  publisher: 講談社
+  volumes:
+  - number: 1
+    release_date: '1976'
+  - number: 2
+    release_date: '1976'
+  - number: 3
+    release_date: '1976'
+  - number: 4
+    release_date: '1976'
+  - number: 5
+    release_date: '1976'
+suppress_types:
+- bunkobon

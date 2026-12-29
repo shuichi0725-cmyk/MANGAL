@@ -34,7 +34,7 @@ extra_editions:
 - type: bunkobon
   label: サラ文庫
   imprint: サラ文庫
-  publisher: 不明
+  publisher: 二見書房
   volumes:
   - number: 1
     release_date: '1976-05-20'
@@ -43,16 +43,20 @@ extra_editions:
   - number: 3
     release_date: '1976'
 - type: shinsoban
-  label: 別版(1962)
-  publisher: 不明
+  label: 光文社版(1962)
+  publisher: 光文社
   volumes:
   - number: 0
     release_date: 1962-01
+- type: shinsoban
+  label: 東邦図書出版社版
+  publisher: 東邦図書出版社
+  volumes:
   - number: 1
     release_date: null
 - type: shinsoban
-  label: 別版(1964)
-  publisher: 不明
+  label: 集英社版(1964)
+  publisher: 集英社
   volumes:
   - number: 0
     release_date: 1964-03

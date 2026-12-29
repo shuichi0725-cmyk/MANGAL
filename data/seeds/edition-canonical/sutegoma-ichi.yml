@@ -12,6 +12,8 @@ volumes:
   release_date: 1982-06
 - number: 4
   release_date: 1982-09
+- number: 5
+  release_date: 1982-11
 - number: 6
   release_date: 1983-01
 - number: 7
@@ -32,10 +34,3 @@ extra_editions:
   - number: 2
     isbn13: '9784061013308'
     release_date: '1987-07-06'
-- type: shinsoban
-  label: セブンジャンプ・コミックス
-  imprint: セブンジャンプ・コミックス
-  publisher: 不明
-  volumes:
-  - number: 5
-    release_date: 1982-11

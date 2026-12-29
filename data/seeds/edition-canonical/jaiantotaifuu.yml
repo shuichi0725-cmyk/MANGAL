@@ -1,6 +1,6 @@
 slug: jaiantotaifuu
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: 少年画報社
 canonical_imprint: ヒットコミックス
 suppress_types:
 - bunkobon
@@ -34,12 +34,16 @@ extra_editions:
 - type: shinsoban
   label: ヒットコミックス(1969)
   imprint: ヒットコミックス
-  publisher: 不明
+  publisher: 少年画報社
   volumes:
   - number: 1
     release_date: '1969-10-31'
   - number: 2
     release_date: '1969-11-30'
+  - number: 4
+    release_date: null
+  - number: 9
+    release_date: null
 - type: shinsoban
   label: KCスペシャル
   imprint: KCスペシャル
@@ -60,15 +64,6 @@ extra_editions:
     release_date: '1990-06-06'
   - number: 7
     release_date: '1990-07-06'
-- type: shinsoban
-  label: ヒット・コミック
-  imprint: ヒット・コミック
-  publisher: 不明
-  volumes:
-  - number: 4
-    release_date: null
-  - number: 9
-    release_date: null
 - type: bunkobon
   label: 講談社漫画文庫
   imprint: 講談社漫画文庫

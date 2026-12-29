@@ -1,10 +1,13 @@
 slug: seibonjinden
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: 奇想天外社
+canonical_imprint: 奇想天外コミックス
 suppress_types:
 - bunkobon
 source: 'ギャラ型是正 2026-08-17(一括): 頁の版タブに複数の版(run)が畳み込まれて発売日が逆行していた。種2(MADB)が edition として持っている版の区切りをそのまま使って版タブに戻し、巻数が最も多く最も古い run を主版に据えた。版元はISBN出版者記号(本番から学習した記号表)とNDLで確認済みのレーベル対応から解決し、どちらでも引けない run は「不明」と明示している。巻番号がMADB側で潰れている run は発売日→ISBN順に採番し直した。情報は追加していない。'
 volumes:
+- number: 1
+  release_date: '1978-11-25'
 - number: 2
   release_date: null
 - number: 3
@@ -38,7 +41,7 @@ extra_editions:
 - type: bunkobon
   label: 奇想天外文庫
   imprint: 奇想天外文庫
-  publisher: 不明
+  publisher: 奇想天外社
   volumes:
   - number: 1
     release_date: '1977-04'
@@ -77,10 +80,3 @@ extra_editions:
   - number: 6
     isbn13: '9784091921567'
     release_date: '1996-10'
-- type: shinsoban
-  label: 奇想天外コミックス
-  imprint: 奇想天外コミックス
-  publisher: 不明
-  volumes:
-  - number: 1
-    release_date: '1978-11-25'

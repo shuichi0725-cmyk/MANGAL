@@ -1,6 +1,6 @@
 slug: shounen-keniya
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: サンケイ新聞出版局
 canonical_imprint: サンケイ・ジュニア ブックス
 suppress_types:
 - bunkobon
@@ -28,8 +28,8 @@ volumes:
   release_date: '1976-07-02'
 extra_editions:
 - type: other
-  label: 単行本(1962-63・版元不明)
-  publisher: 不明
+  label: 単行本(1962-63)
+  publisher: 東邦図書出版社
   volumes:
   - number: 2
     release_date: '1962-02-20'
@@ -61,7 +61,7 @@ extra_editions:
 - type: bunkobon
   label: 文庫版(サンケイ児童文庫)
   imprint: サンケイ児童文庫
-  publisher: 不明
+  publisher: 産業経済新聞社
   volumes:
   - number: 1
     release_date: '1953-07-20'

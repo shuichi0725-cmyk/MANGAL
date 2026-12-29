@@ -20,12 +20,16 @@ volumes:
   release_date: '1985-08'
 extra_editions:
 - type: shinsoban
-  label: COMICMATE
-  imprint: COMICMATE
-  publisher: 不明
+  label: コミック・メイト
+  imprint: コミック・メイト
+  publisher: 若木書房
   volumes:
+  - number: 1
+    release_date: null
   - number: 2
     release_date: '1973-11-20'
+  - number: 3
+    release_date: null
   - number: 4
     release_date: '1974-03-20'
 - type: shinsoban
@@ -42,12 +46,3 @@ extra_editions:
   - number: 3
     isbn13: '9784916085436'
     release_date: '1999-08'
-- type: shinsoban
-  label: コミック・メイト
-  imprint: コミック・メイト
-  publisher: 若木書房
-  volumes:
-  - number: 1
-    release_date: null
-  - number: 3
-    release_date: null

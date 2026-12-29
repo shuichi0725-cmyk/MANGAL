@@ -41,6 +41,8 @@ volumes:
   release_date: 1980-10
 - number: 17
   release_date: 1980-10
+- number: 18
+  release_date: 1980-12
 - number: 19
   release_date: 1981-01
 - number: 20
@@ -56,13 +58,6 @@ volumes:
 - number: 25
   release_date: 1981-07
 extra_editions:
-- type: shinsoban
-  label: 小年サンデーコミックス
-  imprint: 小年サンデーコミックス
-  publisher: 不明
-  volumes:
-  - number: 18
-    release_date: 1980-12
 - type: shinsoban
   label: KCスペシャル
   imprint: KCスペシャル

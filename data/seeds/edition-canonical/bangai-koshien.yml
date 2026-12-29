@@ -42,13 +42,6 @@ volumes:
   release_date: '1982-03-15'
 extra_editions:
 - type: shinsoban
-  label: バーガーSC SPECIAL
-  imprint: バーガーSC SPECIAL
-  publisher: 不明
-  volumes:
-  - number: 4
-    release_date: '1990-09-16'
-- type: shinsoban
   label: バーガーSC
   imprint: バーガーSC
   publisher: スコラ
@@ -62,3 +55,5 @@ extra_editions:
   - number: 3
     isbn13: '9784796240628'
     release_date: '1990-08'
+  - number: 4
+    release_date: '1990-09-16'

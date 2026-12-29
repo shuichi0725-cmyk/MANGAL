@@ -6481,3 +6481,26 @@ extra:
       number: 2
       release_date: '2027-03-17'
     note: '2026-12-29 日次蒸留: 楽天「硬派銀次郎 1・2 本宮ひろ志漫画大全集019・020」。男一匹ガキ大将(001〜008)・武蔵(009)と同じ形。続きが出たら足す'
+  shokatsu-koumei:
+  - imprint: Goma books
+    label: 'ゴマブックス版(2017)'
+    publisher: ゴマブックス
+    type: shinsoban
+    volumes:
+    - isbn13: '9784777119745'
+      number: 1
+      release_date: '2017-11'
+      volume_label: 孔明誕生編
+    - isbn13: '9784777119752'
+      number: 2
+      release_date: '2017-11'
+      volume_label: 袁術討伐編
+    - isbn13: '9784777119769'
+      number: 3
+      release_date: '2017-11'
+      volume_label: 新参軍師の采配編
+    - isbn13: '9784777119882'
+      number: 4
+      release_date: '2017-12'
+      volume_label: 苦肉の計編
+    note: '2026-12-29: 同じ漫画が2つの頁に分かれていたのを1つにした(page-dedup.yml に根拠)。元の記録に巻の番号が無い=話の順(誕生→袁術討伐→新参軍師→苦肉の計)とISBNの順が一致。前の頁では1巻と3巻が逆だった。ユーザ 2026-12-29「1纏めて」'

@@ -17,6 +17,12 @@ volumes:
   release_date: '1967-05-05'
 - number: 3
   release_date: '1967-05-20'
+- number: 4
+  release_date: '1967-06-10'
+- number: 5
+  release_date: '1967-07-10'
+- number: 6
+  release_date: '1967-10-20'
 extra_editions:
 - type: bunkobon
   label: 秋田漫画文庫
@@ -37,17 +43,6 @@ extra_editions:
     release_date: 1976-12
   - number: 7
     release_date: 1977-01
-- type: shinsoban
-  label: サンデー・コミックス
-  imprint: サンデー・コミックス
-  publisher: 不明
-  volumes:
-  - number: 4
-    release_date: '1967-06-10'
-  - number: 5
-    release_date: '1967-07-10'
-  - number: 6
-    release_date: '1967-10-20'
 - type: shinsoban
   label: 秋田コミックス・セレクト
   imprint: 秋田コミックス・セレクト
@@ -92,7 +87,7 @@ extra_editions:
     release_date: null
 - type: shinsoban
   label: 別版
-  publisher: 不明
+  publisher: 東邦図書出版社
   volumes:
   - number: 1
     release_date: null

@@ -12,17 +12,14 @@ volumes:
   release_date: '1984-07-20'
 extra_editions:
 - type: shinsoban
-  label: 初版(1968)
-  publisher: 不明
+  label: サンコミックス
+  imprint: サンコミックス
+  publisher: 朝日ソノラマ
   volumes:
   - number: 1
-    release_date: '1968-02-20'
+    release_date: '1978-06-30'
   - number: 2
-    release_date: '1968-03-20'
-- type: shinsoban
-  label: 1978年版
-  publisher: 不明
-  volumes:
+    release_date: '1978-07-05'
   - number: 3
     release_date: '1978-07-10'
 suppress_types:

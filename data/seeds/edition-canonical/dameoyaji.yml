@@ -1,6 +1,6 @@
 slug: dameoyaji
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: 曙出版
 canonical_imprint: Akebono-Comics
 suppress_types:
 - bunkobon
@@ -26,6 +26,8 @@ volumes:
   release_date: null
 - number: 10
   release_date: '1974-08-26'
+- number: 11
+  release_date: null
 - number: 12
   release_date: null
 - number: 13
@@ -34,6 +36,10 @@ volumes:
   release_date: null
 - number: 15
   release_date: null
+- number: 16
+  release_date: null
+- number: 17
+  release_date: '1976-05'
 - number: 18
   release_date: '1976-07'
 - number: 19
@@ -84,17 +90,6 @@ extra_editions:
     release_date: '1982-08'
   - number: 18
     release_date: '1982-09'
-- type: shinsoban
-  label: AkeBono Comics
-  imprint: AkeBono Comics
-  publisher: 不明
-  volumes:
-  - number: 11
-    release_date: null
-  - number: 16
-    release_date: null
-  - number: 17
-    release_date: '1976-05'
 - type: bunkobon
   label: 双葉文庫
   imprint: 双葉文庫

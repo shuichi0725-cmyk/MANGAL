@@ -1,6 +1,6 @@
 slug: arinko-no-uta
 canonical_label: 通常版
-canonical_publisher: 不明
+canonical_publisher: コダマプレス
 canonical_imprint: KODAMA DIAMOND COMICS
 suppress_types:
 - bunkobon
@@ -27,7 +27,7 @@ extra_editions:
 - type: bunkobon
   label: ちばてつや漫画文庫
   imprint: ちばてつや漫画文庫
-  publisher: 不明
+  publisher: 講談社
   volumes:
   - number: 1
     release_date: 1978-05
@@ -66,10 +66,6 @@ extra_editions:
   volumes:
   - number: 1
     release_date: '1969-09-30'
-- type: shinsoban
-  label: 別版
-  publisher: 不明
-  volumes:
   - number: 2
     release_date: null
   - number: 3

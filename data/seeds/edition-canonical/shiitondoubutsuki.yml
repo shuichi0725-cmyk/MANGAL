@@ -14,7 +14,7 @@ extra_editions:
 - type: shinsoban
   label: ホームコミックス
   imprint: ホームコミックス
-  publisher: 不明
+  publisher: 汐文社
   volumes:
   - number: 1
     release_date: '1975'
@@ -23,8 +23,10 @@ extra_editions:
 - type: shinsoban
   label: ノンフィクション動物まんがシリーズ
   imprint: ノンフィクション動物まんがシリーズ
-  publisher: 不明
+  publisher: 東邦図書出版社
   volumes:
+  - number: 1
+    release_date: null
   - number: 2
     release_date: 1962-08
 - type: bunkobon
@@ -38,19 +40,6 @@ extra_editions:
   - number: 2
     isbn13: '9784091922106'
     release_date: 1999-10
-- type: shinsoban
-  label: 別版
-  publisher: 不明
-  volumes:
-  - number: 1
-    release_date: null
-- type: bunkobon
-  label: まんがトムソーヤ文庫
-  imprint: まんがトムソーヤ文庫
-  publisher: 不明
-  volumes:
-  - number: 0
-    release_date: '1996-04-03'
 - type: bunkobon
   label: ヤマケイ文庫
   imprint: ヤマケイ文庫

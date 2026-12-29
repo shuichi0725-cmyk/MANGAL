@@ -12,6 +12,8 @@ volumes:
   release_date: '1971-07-01'
 - number: 4
   release_date: '1971-08-01'
+- number: 5
+  release_date: '1971-09-15'
 - number: 6
   release_date: '1971-11-15'
 - number: 7
@@ -54,17 +56,10 @@ extra_editions:
     release_date: null
 - type: shinsoban
   label: 別版(2005)
-  publisher: 不明
+  publisher: 少年画報社
   volumes:
   - number: 1
     release_date: '2005'
-- type: shinsoban
-  label: ヒット・コミック
-  imprint: ヒット・コミック
-  publisher: 不明
-  volumes:
-  - number: 5
-    release_date: '1971-09-15'
 - type: shinsoban
   label: サンコミックス
   imprint: サンコミックス

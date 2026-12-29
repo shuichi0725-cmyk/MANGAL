@@ -16,7 +16,7 @@ extra_editions:
 - type: shinsoban
   label: ヒットコミックス
   imprint: ヒットコミックス
-  publisher: 不明
+  publisher: 少年画報社
   volumes:
   - number: 1
     release_date: '1974-07-15'
@@ -41,7 +41,7 @@ extra_editions:
 - type: shinsoban
   label: Star comics
   imprint: Star comics
-  publisher: 不明
+  publisher: 大都社
   volumes:
   - number: 1
     release_date: '1983-07-08'
@@ -51,10 +51,3 @@ extra_editions:
     release_date: '1983-07-08'
   - number: 4
     release_date: '1983-07-08'
-- type: shinsoban
-  label: シマムラ漫画シリーズ
-  imprint: シマムラ漫画シリーズ
-  publisher: 不明
-  volumes:
-  - number: 0
-    release_date: null

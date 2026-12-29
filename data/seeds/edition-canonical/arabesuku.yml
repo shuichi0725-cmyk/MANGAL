@@ -8,6 +8,8 @@ volumes:
   release_date: '1975-04-20'
 - number: 2
   release_date: '1975-08-20'
+- number: 3
+  release_date: '1976-01-20'
 - number: 4
   release_date: '1976-03-20'
 extra_editions:
@@ -25,10 +27,3 @@ extra_editions:
   - number: 3
     isbn13: '9784049230154'
     release_date: '1986-11-17'
-- type: shinsoban
-  label: 花とゆめCOMICS
-  imprint: 花とゆめCOMICS
-  publisher: 不明
-  volumes:
-  - number: 3
-    release_date: '1976-01-20'

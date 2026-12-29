@@ -46,6 +46,8 @@ extra_editions:
   imprint: 秋田漫画文庫
   publisher: 秋田書店
   volumes:
+  - number: 1
+    release_date: 1977-04
   - number: 2
     release_date: 1977-05
   - number: 3
@@ -61,10 +63,3 @@ extra_editions:
   - number: 2
     isbn13: '9784253172875'
     release_date: 1996-12
-- type: bunkobon
-  label: 秋田漫画文庫 1-14
-  imprint: 秋田漫画文庫 1-14
-  publisher: 不明
-  volumes:
-  - number: 1
-    release_date: 1977-04
