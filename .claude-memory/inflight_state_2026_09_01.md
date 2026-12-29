@@ -1,6 +1,6 @@
 ---
 name: inflight-state-2026-09-01
-description: "【本番待ちの台帳】★12/28 の直し(版の作り直し3,243ページ・書影707ページ・総点検の続き約2,100ページ・サイトの3つの変更)+12/29 の日次(新作375作ほか)が本番待ち=次の「週次蒸留して」。残り=場所別タグ(ユーザのID待ち)"
+description: "【本番待ちの台帳】★12/28 の直し(版の作り直し3,243ページ・書影707ページ・総点検の続き約2,100ページ・サイトの3つの変更)+12/29 の日次(新作375作ほか)と頁の直し(31作+217頁)が本番待ち=次の「週次蒸留して」。残り=場所別タグ(ユーザのID待ち)"
 metadata:
   node_type: memory
   type: project
@@ -22,6 +22,7 @@ metadata:
 - **日次 12/29 の返事の分** = 途中の巻とTLの新作217作+本好き第三部・第四部+ツーリング「〜編」(220頁・549冊)/ 本好き第一部・第二部・第五部・ハンネローレ、ゴルゴ外伝、馬車馬bis(1頁なくなり転送)、工房主、NIKKE の直し。→ 公開した後に `/manga/hayami-rasenjin-no-bashauma-daisakusen-bisu` が `…-bis` へ転送されるかを見る。
 - **合本2つを外した 12/29** = 頁 `gappon-ikoku-meiro-no-kurowaaze-memowaaru`(prune 台帳に記帳済み)とラブリーシックの新装合本版タブ。→ 公開した後に `/manga/gappon-ikoku-meiro-no-kurowaaze-memowaaru` が `/manga/ikoku-meiro-no-kurowaaze` へ転送されるかを見る。
 - **「合本」の文字を消した・版を戻した 12/29** = ヘタリア・ビーストウォーズⅡ・毎日かあさん(お徳用4冊の版)。→ 公開した後に `/manga/otokuyou-mainichi-kaa-san` が `/manga/mainichi-kaa-san` へ転送されるかを見る。
+- **2組を1頁に・社名「不明」0・よみ61作 12/29** = 217頁。→ 公開した後に `/manga/oni-iga-2` → `/manga/oni`、`/manga/sangokushi-shokatsu-koumei` → `/manga/shokatsu-koumei`、`/author/igakazuhiro` → `/author/igakazuhiro-2` へ転送されるかを見る [[daily_2026_12_11_carryover]]。
 - **頁の誤り31作の直し 12/29** = 15頁(うち新しい頁2つ = `naniwa-tomoare-minami2007`・`desire-kotani1997`)。テスト環境に15頁とも在る → 公開した後に新しい2頁が開くかを見る [[daily_2026_12_11_carryover]]。
 - (まだ本番待ちではない)合本コーナー `/gappon`+「愛蔵版・完全版」への改名 = 実験環境。「テスト環境に移して」待ち [[bunsatsu-gappon-exclusion]]。フッターが全ページに在る=これも全ページの更新になる物(次の週次に間に合えば1回で済む)。
 
