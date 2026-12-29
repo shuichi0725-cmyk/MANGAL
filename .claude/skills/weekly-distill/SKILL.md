@@ -62,6 +62,9 @@ python scripts/_weekly-step1.py        # 生成器14step順次(失敗で即exit 
   `author-keys`(masters-json の前)= **作者の頁のアドレスの台帳** `data/seeds/author-keys.json` に新しい人を足す。台帳に在る人のアドレスは、よみを直しても同じよみの人が増えても動かない。
   「★書かれ方だけ違う人」が出たら、国会図書館の作者見出しで同じ人か確かめ、同じなら `data/seeds/author-name-variants.tsv` に1行足して該当頁を反映する(別の人ならそのまま)。
   「アドレスの重なり」が 0 でなければ exit 1 = 台帳を見る。**台帳の行は消さない・書き換えない**(名前の字を直した同じ人だけ、名前の方を書き換える)。
+- ★**2026-12-29〜 step1 に合本コーナー(`/gappon`)の2段を足した**: `gappon-harvest`(楽天Koboの新着だけ足す・約15秒。楽天が返らない日は前の控えのまま=止まらない)→
+  `gappon-editions`(作品の頁と結び直して `public/data/gappon-editions.json` を作る・約50秒)。合本 = 題・版の名前に「合本」と**明記された物だけ**。
+  「★ 頁が無い → 飛ばす」が出たら、その頁が統合・改名されていないか見る。結び付けの直しと載せない物は `data/seeds/gappon-rulings.yml`、判定の一覧は `docs/production-diagnostics/gappon-review.tsv`。
 - ai-reviews 等 seed 由来はそのまま(生成不要)。
 - ★★**2026-11-15 から下の「未反映書影の反映」は step1 が自動でやる**(step `cover-unreflected` = cover-refresh の直後・shinkan と索引の前。
   非空の時だけ promote を連鎖)。手で挟む必要は無い。step1 完了後に `_cover-override-unreflected.py` を回して「未反映 0」を見るだけでよい

@@ -5,7 +5,7 @@ import { barStep, EDITION_NAME, editionLine } from "@/lib/corner";
 import { BookBuy, bookLinks, KanaPick, ToAmazon, useKept } from "./CornerParts";
 import { Cv } from "./parts";
 
-/** 愛蔵版・合本(/aizouban 2026-12-25 見直し案 17A) = どれだけ少ない冊数になるかを、本の背の長さで見せる。
+/** 愛蔵版・完全版(/aizouban 2026-12-25 見直し案 17A) = どれだけ少ない冊数になるかを、本の背の長さで見せる。
  *  ★表紙と題名は Amazon へ・作品の頁は「詳細」(2026-09-06 ユーザ裁定)。 表紙は新刊と同じ 105×150。 */
 export type BoundRow = {
   s: string;

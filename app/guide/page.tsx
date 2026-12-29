@@ -38,7 +38,7 @@ const MIX: [tags: string[], what: string, href: string][] = [
   [["1巻のみ", "恋愛"], "1冊で終わる恋の話", "/browse?volume=1&genre=romance"],
   [["グルメ", "お仕事"], "料理の仕事の話", `/browse?genre=gourmet&theme=${encodeURIComponent("お仕事")}`],
 ];
-const CORNERS: [string, string][] = [["日替わり特集", "/tokushu"], ["カラー版", "/color-manga"], ["愛蔵版・合本", "/aizouban"], ["特装版・限定版", "/tokusouban"], ["画集", "/art-books"], ["全集", "/zenshuu/mizuki"], ["なんでもランキング", "/rankings"], ["今日の一冊", "/sansedai-archive"], ["AI書評家リーグ", "/column-ai-league"], ["アニメの原作", "/anime"], ["おすすめの読書端末", "/devices"]];
+const CORNERS: [string, string][] = [["日替わり特集", "/tokushu"], ["カラー版", "/color-manga"], ["合本", "/gappon"], ["愛蔵版・完全版", "/aizouban"], ["特装版・限定版", "/tokusouban"], ["画集", "/art-books"], ["全集", "/zenshuu/mizuki"], ["なんでもランキング", "/rankings"], ["今日の一冊", "/sansedai-archive"], ["AI書評家リーグ", "/column-ai-league"], ["アニメの原作", "/anime"], ["おすすめの読書端末", "/devices"]];
 
 export default function GuidePage() {
   return (
@@ -170,7 +170,7 @@ export default function GuidePage() {
           </details>
 
           <details id="corner">
-            <summary>特集や、カラー版・愛蔵版から選びたい</summary>
+            <summary>特集や、カラー版・合本・愛蔵版から選びたい</summary>
             <div className="ans one">
               <p>右上の「メニュー」に、今日の読みものと、いつもの本屋に無い棚がならんでいます。</p>
               <p className="ln">{CORNERS.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}</p>

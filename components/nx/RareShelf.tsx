@@ -11,7 +11,8 @@ export const Pic = ({ c, x = 240 }: { c: string; x?: number }) => <img src={src(
 const FORMS: [k: keyof ShelfPics, name: string, href: string, unit: string, cls: string][] = [
   ["color", "カラー版", "/color-manga", "点", "rsf-c"], // 左は白黒・右は色
   ["art", "画集", "/art-books", "冊", "rsf-o"], // 開いた大きな本
-  ["aizou", "愛蔵版・合本", "/aizouban", "点", "rsf-t"], // 厚い本
+  ["aizou", "愛蔵版・完全版", "/aizouban", "点", "rsf-t"], // 厚い本
+  ["gappon", "合本", "/gappon", "作", "rsf-g"], // 何冊かを重ねて、帯で1つに束ねた本
   ["tokusou", "特装版・限定版", "/tokusouban", "点", "rsf-b"], // 箱から出る本
 ];
 

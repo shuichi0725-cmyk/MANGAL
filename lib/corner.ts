@@ -3,7 +3,7 @@ import { slimCover } from "./coverSlim";
 import { headText, plain } from "./kanaIndex";
 
 /**
- * コーナーの頁(カラー版・愛蔵版・特装版・画集・ランキング・アニメ・全集・特集・今日の一冊・AI書評)の計算
+ * コーナーの頁(カラー版・合本・愛蔵版・特装版・画集・ランキング・アニメ・全集・特集・今日の一冊・AI書評)の計算
  * (2026-12-25 見直し案 17A「見本のまま」)。 画面に依らない物だけをここに置く = 試験は lib/corner.test.ts。
  */
 
@@ -28,7 +28,59 @@ export function kanaGroups<T extends { t: string; k?: string }>(list: T[]): [hea
 /** 冊数の帯の区切り = 45冊までは1冊ずつ、それより多い時は10冊ずつ(細くなりすぎて数えられないため) */
 export const barStep = (max: number): 1 | 10 => (max > 45 ? 10 : 1);
 
-/** 愛蔵版・合本の版の名 */
+/** 合本1組(public/data/gappon-editions.json の1行)。 作る所 = scripts/_gappon-build.py */
+export type GapponItem = {
+  /** 作品の頁 */
+  s: string;
+  t: string;
+  k?: string;
+  a: string;
+  /** 出版社 */
+  p: string;
+  /** 合本の言い方(超合本版・大合本…) */
+  l: string;
+  /** 合本の冊数 */
+  m: number;
+  /** 元の巻のうち、合本に入っている数(確かめられた時だけ) */
+  n?: number;
+  /** 各冊の終わりの巻(分かる時だけ) */
+  b?: number[];
+  /** 0巻から始まる */
+  z?: 1;
+  /** 巻の途中で次の冊へ移る */
+  x?: 1;
+  /** まだ全部は合本になっていない = 元の巻はこの数まで出ている */
+  u?: number;
+  /** 2作以上で1組 = 2作目からの [頁, 題] */
+  w?: [slug: string, title: string][];
+  c: string;
+  /** 店で探す言葉 */
+  q: string;
+  /** Kindle の商品番号 */
+  i?: string;
+  /** 楽天Kobo の番号 */
+  o?: string;
+  /** 紙で「合本」と明記された本の ISBN */
+  y?: string;
+  /** 分野 */
+  d?: string;
+  /** 完結 */
+  e?: 1;
+};
+/** 画面へ渡す分(よみと完結の印は使わない) */
+export type GapponRow = Omit<GapponItem, "k" | "e">;
+export const gapponRow = ({ k: _k, e: _e, c, ...x }: GapponItem): GapponRow => ({ ...x, c: slim(c) ?? c });
+/** 「1冊に3〜4巻」「71巻のうち60巻まで」 */
+export function gapponFill({ b, z, n, u, m }: Pick<GapponItem, "b" | "z" | "n" | "u" | "m">): string {
+  const by = b?.map((to, i) => to - (i ? b[i - 1] : z ? -1 : 0)) ?? [];
+  const lo = Math.min(...by), hi = Math.max(...by);
+  return [
+    u && n && `${u}巻のうち${b?.at(-1) ?? n}巻まで`,
+    m > 1 && by.length > 0 && `1冊に${lo === hi ? lo : `${lo}〜${hi}`}巻`,
+  ].filter(Boolean).join("・");
+}
+
+/** 愛蔵版・完全版の版の名 */
 export const EDITION_NAME: Record<string, string> = { shinsoban: "新装版", deluxe: "デラックス版", wideban: "ワイド版", aizoban: "愛蔵版", kanzenban: "完全版", other: "特別な版" };
 /** 版の名・始まりの年・レーベル(かっこの前まで。 版の名と同じなら書かない) */
 export function editionLine(e: string, d?: string, l?: string): string {

@@ -13,7 +13,7 @@ import { jstYm, loadShinkanMonth, sortedDays } from "./shinkanData";
 /** 全頁に在る物(≡メニューとフッター)が、使う時に読む小さなファイル(/data/nx/menu.v2.json)の中身。 画面 = components/nx/MenuPanel.tsx・components/SiteFooter.tsx */
 export type MenuData = {
   /** 数 = 作品と冊数・著者・雑誌・ジャンル・出版社・コーナーの点数。 since = 一番古い年のページ */
-  n: Record<"works" | "vols" | "authors" | "magazines" | "genres" | "publishers" | "since" | "aizou" | "tokusou" | "color" | "art", number>;
+  n: Record<"works" | "vols" | "authors" | "magazines" | "genres" | "publishers" | "since" | "aizou" | "tokusou" | "color" | "art", number> & { /** 2026-12-29 から(その前の控えには無い) */ gappon?: number };
   /** 作った日(2026年12月26日) */
   u: string;
   /** 新刊の冊数(日付 → 冊数・作った日から来月の終わりまで) */
@@ -58,6 +58,7 @@ export function menuData(): MenuData {
       publishers: hubDefs("publisher").length,
       since: Math.min(...hubDefs("year").map((x) => Number(x.key)).filter((y) => y > 0)),
       aizou: h.shelf.aizou[1],
+      gappon: h.shelf.gappon[1],
       tokusou: h.shelf.tokusou[1],
       color: h.shelf.color[1],
       art: h.shelf.art[1],
