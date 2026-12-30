@@ -32,6 +32,7 @@ import {
   type Item,
 } from "./compass";
 import { pickTone, toneOrder, toneQ, TONES } from "./tones";
+import { goOn, stepTo, trailUrl } from "./trip";
 import { softTitle } from "./words";
 
 function book(slug: string, o: Partial<MangaListItem> = {}): MangaListItem {
@@ -524,5 +525,23 @@ describe("控え(「詳細」へ飛ぶ直前の旅)を使うかの判定(2026-11
   it("壊れた控え(読めない・旅路が空・時刻が無い)は捨てる", () => {
     for (const bad of [null, undefined, "x", 5, [], {}, rec({ path: [] }), rec({ path: "berserk" }), rec({ t: "now" }), rec({ t: NaN })])
       expect(resumeVerdict(bad, "abc123", NOW), JSON.stringify(bad)).toBe("drop");
+  });
+});
+
+describe("元の本へ戻った時に、見ていた束と回を開き直す", () => {
+  const view = { open: "genre", re: null, tags: NO_TAGS, byYear: true, round: 11, pick: null };
+  it("進む時は、いまの本にだけ覚えさせる", () => {
+    const a = stepTo("a");
+    const b = stepTo("b", "genre");
+    const c = stepTo("c", "mag");
+    const path = goOn(goOn([a], view, b), undefined, c);
+    expect(path.map((p) => p.slug)).toEqual(["a", "b", "c"]);
+    expect(path[0]).toEqual({ ...a, view });
+    expect(path[1].view).toBeUndefined();
+    expect(a.view).toBeUndefined();
+  });
+  it("送るリンクには入らない", () => {
+    const [a, b] = [stepTo("a"), stepTo("b", "genre")];
+    expect(trailUrl(goOn([a], view, b))).toBe(trailUrl([a, b]));
   });
 });

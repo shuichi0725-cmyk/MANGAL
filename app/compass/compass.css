@@ -60,7 +60,7 @@
 .cp .cv > i { display: grid; place-items: center; height: 100%; padding: 6px; background: repeating-linear-gradient(90deg, #ffffff0a 0 1px, #0000 1px 3px), #3a4450; color: #fff; font-size: 11px; font-weight: 800; font-style: normal; line-height: 1.35; overflow: hidden; overflow-wrap: anywhere; }
 .cp .tt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px -7px 0; font-size: 11px; font-weight: 700; line-height: 1.28; color: #fff; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 7px #000; }
 .cp .yr { display: none; }
-.cp .byyear .bk:not(.ctr) .yr { display: block; margin: 0 -6px 2px; font-size: 12px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 0 4px #000, 0 0 7px #000; }
+.cp .byyear .bk:not(.ctr) .yr { display: block; margin: 0 -20px 2px; white-space: nowrap; text-align: center; font-size: 12px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 0 4px #000, 0 0 7px #000; }
 .cp .bk.ctr { z-index: 3; }
 .cp .bk.ctr .tt { display: none; }
 .cp .bk.ctr .cv { box-shadow: 0 0 0 2px #fff, 0 6px 26px #000; }
@@ -84,11 +84,16 @@
 .cp .bt.cta { gap: 7px; padding-inline: 14px 17px; background: var(--red); border-color: var(--red); color: #180404; font-size: 14.5px; }
 .cp .bt.cta svg { width: 19px; height: 19px; }
 .cp .bt.go { background: var(--kc); border-color: var(--kc); color: #0d0d0d; font-size: 14.5px; }
+.cp .pn { display: flex; gap: 6px; }
+.cp .pn .bt:first-child { min-width: 44px; border-color: var(--kc); font-size: 16px; }
+.cp .pn .bt:disabled { opacity: 1; border-color: #ffffff26; color: #ffffff59; }
+.cp .pn .go { min-width: 98px; }
 .cp .sp { display: flex; align-items: center; gap: 6px; }
 .cp .sp small { margin-right: -2px; font-size: 10.5px; color: var(--mut); }
 .cp .sp .buy3d { --r: 5px; min-height: 38px; padding: 5px 9px 6px; font-size: 13.5px; line-height: 1.2; }
 .cp .buy3d.is-k { --c: #2b6be6; }
-@media (max-width: 380px) { .cp .tb { gap: 4px; padding-inline: 7px; } .cp .sp { gap: 4px; } .cp :is(.bt, .sp .buy3d) { padding-inline: 8px; font-size: 12.5px; } .cp .bt:is(.cta, .go) { gap: 5px; padding-inline: 10px; font-size: 13px; } .cp .sp .buy3d { padding-inline: 6px; } }
+@media (max-width: 340px) { .cp .pn .bt:first-child { min-width: 34px; } }
+@media (max-width: 380px) { .cp .tb { gap: 4px; padding-inline: 7px; } .cp :is(.sp, .pn) { gap: 4px; } .cp .pn .go { min-width: 88px; } .cp :is(.bt, .sp .buy3d) { padding-inline: 8px; font-size: 12.5px; } .cp .bt:is(.cta, .go) { gap: 5px; padding-inline: 10px; font-size: 13px; } .cp .sp .buy3d { padding-inline: 6px; } }
 
 /* ===== 5. 下の札(PC = 右の欄) ===== */
 .cp .sh { position: relative; z-index: 8; min-height: 132px; padding: 9px 14px 12px; border-top: 3px solid var(--kc); background: #131313; transition: border-color .3s; user-select: text; -webkit-user-select: text; }
@@ -179,7 +184,8 @@
 .side .sh .in { flex: 1 0 auto; }
 .side .tb { position: sticky; bottom: -12px; flex-wrap: wrap; margin: 0 -14px -12px; padding: 8px 14px 10px; background: #131313; }
 .side .tb s { display: none; }
-.side .bt:is(.cta, .go) { flex: 1 0 100%; }
+.side .bt.cta, .side .tb > .go, .side .pn { flex: 1 0 100%; }
+.side .pn .go { flex: 1; }
 .side .sp { flex: 1; }
 .side .sp :is(.bt, .buy3d) { flex: 1; }
 
@@ -203,7 +209,8 @@
 .wide .tb { left: 20px; right: 20px; bottom: 14px; flex-wrap: wrap; padding: 0; }
 .wide .tb s { display: none; }
 .wide .bt:is(.cta, .go) { flex: 1 0 100%; min-height: 46px; font-size: 16px; }
-.wide .bt:not(.go):not(.cta) + s + .bt.go { flex: 1; }
+.wide .pn { flex: 1; }
+.wide .pn .bt.go { flex: 1; }
 .wide .sp { flex: 1; }
 .wide .sp :is(.bt, .buy3d) { flex: 1; }
 .wide .sh { grid-area: 2 / 2 / 3 / 3; min-height: 382px; padding: 16px 20px 116px; border-top-width: 4px; border-left: 1px solid var(--ln); background: #121212; }
