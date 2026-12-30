@@ -1,0 +1,11 @@
+/* 大きい検索窓の下に出す候補(components/nx/TypeAhead.tsx)。 ★親(.ho-q / .qb form)の button・svg の形を打ち消すので、先頭の .sgs を2つ重ねる */
+.sgs.sgs { position: absolute; z-index: 9; left: 0; right: 0; top: calc(100% + 6px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid #ffffff59; border-radius: 5px; background: #191816; box-shadow: 0 16px 36px #000e; color: #f4f3ee; text-align: left; }
+.sgs.sgs p { margin: 0; padding: 13px 12px; font-size: 14px; }
+.sgs.sgs ul { margin: 0; padding: 0; list-style: none; }
+.sgs.sgs li { border-bottom: 1px solid #ffffff24; }
+.sgs.sgs a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 12px; }
+.sgs.sgs a:is(:active, :focus-visible) { background: #ffffff1f; }
+.sgs.sgs b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.sgs.sgs small { display: block; overflow: hidden; font-size: 12.5px; line-height: 1.5; color: #ffffffdb; text-overflow: ellipsis; white-space: nowrap; }
+.sgs.sgs .all { display: block; width: 100%; height: auto; min-height: 46px; padding: 11px 12px 12px; background: none; color: #f4f3ee; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: left; text-decoration: underline #ffffff80; text-underline-offset: 4px; overflow-wrap: anywhere; }
+@media (hover: hover) { .sgs.sgs a:hover { background: #ffffff14; } }

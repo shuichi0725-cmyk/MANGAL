@@ -8,37 +8,47 @@ import { normalizeForSearch } from "@/lib/romaji";
 import type { ListBundle, MangaListItem, StatusT } from "@/lib/schema";
 import { useBigWindow } from "@/lib/useBigWindow";
 import { Lens } from "./SearchZero";
+import TypeAhead from "./TypeAhead";
 import "./search.css";
 
 /** スマホの検索窓と条件の札(2026-12-25 見直し案 12A)。 PC は左の柱(FilterRail)が受け持つ = ここは出さない(CSS)。 */
 
-/** 検索窓。 ★確定は「検索」か Enter だけ(打っている間は探さない)・全部消しただけでは戻さない = 今までの決まりのまま。 */
+/** 検索窓。 ★確定は「検索」か Enter だけ(打っている間は、下に題名と作者の候補だけを出す = 結果と絞り込みは動かさない)・全部消しただけでは戻さない = 今までの決まりのまま。 */
 export function Window({ value, onSubmit }: { value: string; onSubmit: (q: string) => void }) {
   const [v, setV] = useState(value);
   const ime = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const win = useRef<HTMLFormElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [word, setWord] = useState(""); // 候補を出す言葉 = 打った時だけ(探し終えた言葉では出さない)
   useBigWindow(win);
+  const send = () => {
+    input.current?.blur();
+    setWord("");
+    onSubmit(v.trim());
+  };
   useEffect(() => setV(value), [value]);
   return (
-    <form
-      ref={win}
-      role="search"
-      action="/browse"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (ime.current) return;
-        input.current?.blur();
-        onSubmit(v.trim());
-      }}
-    >
-      <Lens />
-      <input ref={input} type="search" name="q" className="d3-plain" enterKeyHint="search" autoComplete="off" placeholder="題名・作者・話の中身" aria-label="漫画を探す" value={v} onChange={(e) => setV(e.target.value)} onCompositionStart={() => { ime.current = true; }} onCompositionEnd={() => { ime.current = false; }} />
-      {v && (
-        <button type="button" className="x" aria-label="消す" onClick={() => { setV(""); if (value) onSubmit(""); input.current?.focus(); }}>×</button>
-      )}
-      <button type="submit">検索</button>
-    </form>
+    <div ref={box} className="qw">
+      <form
+        ref={win}
+        role="search"
+        action="/browse"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ime.current) return;
+          send();
+        }}
+      >
+        <Lens />
+        <input ref={input} type="search" name="q" className="d3-plain" enterKeyHint="search" autoComplete="off" placeholder="題名・作者・話の中身" aria-label="漫画を探す" value={v} onChange={(e) => { setV(e.target.value); setWord(e.target.value); }} onCompositionStart={() => { ime.current = true; }} onCompositionEnd={() => { ime.current = false; }} />
+        {v && (
+          <button type="button" className="x" aria-label="消す" onClick={() => { setV(""); setWord(""); if (value) onSubmit(""); input.current?.focus(); }}>×</button>
+        )}
+        <button type="submit">検索</button>
+      </form>
+      <TypeAhead word={word} box={box} onAll={send} onClose={() => setWord("")} />
+    </div>
   );
 }
 
