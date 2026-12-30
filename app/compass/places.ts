@@ -29,7 +29,7 @@ export function dialSize(g: Geo, spread: boolean): { R: number; cw: number } {
   return { R, cw: R * 0.94 };
 }
 /** 1回に広げる冊数 */
-export const perRound = (g: Geo): number => (g.wide ? (g.W * g.H > 640000 ? 16 : 14) : g.H > 560 ? 9 : 8);
+export const perRound = (g: Geo): number => (g.wide ? (g.W * g.H > 640000 ? 16 : 14) : 8);
 /** 書影の高さ ÷ 幅 */
 export const TALL = 1.42;
 
@@ -104,16 +104,16 @@ export function yearRows(n: number, g: Geo): { w: number; at: Pt[] } {
     });
     return { w, at };
   }
-  const cols = wide ? Math.ceil(n / 2) : Math.min(4, Math.ceil(n / 2));
+  const cols = Math.ceil(n / 2); // ★必ず2段まで。 3段にすると真ん中の段が方位盤に重なる(2026-12-30 本番で9冊の時に出た)
   const rows = Math.max(1, Math.ceil(n / cols));
   const gap = wide ? 26 : 12; // 下の w の 12 = 「何回目か」の札にかからないように空ける分
   const extra = titleH(g) + 18; // 題名と年
-  const w = Math.max(26, Math.min(wide ? 132 : 104, (W - 20 - gap * (cols - 1)) / cols, ((bottom - top) / rows - extra - (rows === 2 ? R + 12 : R * 0.7)) / TALL));
+  const w = Math.max(26, Math.min(wide ? 132 : 104, (W - 20 - gap * (cols - 1)) / cols, ((bottom - top) / 2 - extra - (R + 12)) / TALL));
   const h = w * TALL + extra;
   const at = Array.from({ length: n }, (_, i) => {
     const r = Math.floor(i / cols);
     const inRow = r === rows - 1 ? n - r * cols : cols;
-    return { x: CX + ((i % cols) - (inRow - 1) / 2) * (w + gap), y: rows === 1 || r === 0 ? top + h / 2 : bottom - h / 2 - (rows - 1 - r) * ((bottom - top) / rows) };
+    return { x: CX + ((i % cols) - (inRow - 1) / 2) * (w + gap), y: r === 0 ? top + h / 2 : bottom - h / 2 };
   });
   return { w, at };
 }
