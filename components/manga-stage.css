@@ -44,6 +44,29 @@ aside:has(+ * .ms) { position: relative; z-index: 1; }
 .ms-pop { position: absolute; right: 9px; top: 100%; width: min(340px, 100vw - 32px); padding: 13px 14px; background: #1f1e1a; border: 1px solid #ffffff4d; box-shadow: 0 14px 34px #000c; font-size: 13px; }
 .ms-share { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* 帯の入れ替え(components/MangaTools.tsx)= 題名が帯の下へ隠れている間、スマホの帯を「題名・さがす・しまう・共有・メニュー」にする。
+   ★.sc- は共通の帯(site-header.css)の部品。 ここに置くのは、作品頁だけの形なので */
+.ms-dk { display: none; }
+@media (max-width: 1023px) {
+  .sc-in:has(> .sc-dk) > :is(.sc-lg, .sc-nv) { display: none; }
+  .sc-t { order: -2; flex: 1; min-width: 0; height: 100%; text-align: left; font-size: 15px; font-weight: 800; line-height: 1.3; animation: sc-up .2s; }
+  .sc-t span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .sc-dk { --lime: var(--color-accent, #d9f843); order: 1; display: flex; gap: 4px; animation: sc-up .2s; }
+  .sc-dk .ms-tb { width: 46px; padding: 6px 0; font-size: 10.5px; font-weight: 400; line-height: 1.25; }
+  .sc-dk .ms-tb.on { font-weight: 700; }
+  .sc-dk .ms-tb svg { width: 21px; height: 21px; margin-bottom: 3px; }
+  .sc-dk .ms-pop { max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; line-height: 1.7; }
+  .sc-in:has(> .sc-dk) > .sc-mn { order: 2; }
+  /* 窓は、ほかと同じ「絵と名前」に縮める。 押すと帯いっぱいの窓になる(site-header.css の :focus-within) */
+  .sc-in:has(> .sc-dk) > .sc-f:not(:focus-within) { flex: none; width: 46px; height: 49px; margin: 0; border: 0; background: none; }
+  /* ★絵の上に見えない入力欄を重ねる = 1回押すだけで打てる(ボタンを押させると、窓が広がって指の下からボタンが逃げ、押した事にならない) */
+  .sc-in:has(> .sc-dk) > .sc-f:not(:focus-within) button { top: 6px; display: block; width: 100%; height: 21px; pointer-events: none; }
+  .sc-in:has(> .sc-dk) > .sc-f:not(:focus-within) svg { width: 21px; height: 21px; margin: 0 auto; }
+  .sc-in:has(> .sc-dk) > .sc-f:not(:focus-within) input { padding: 0; opacity: 0; cursor: pointer; }
+  .sc-in:has(> .sc-dk) > .sc-f:not(:focus-within) span { display: block; left: 0; right: 0; top: 30px; text-align: center; font-size: 10.5px; line-height: 1.25; color: #ffffffd6; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-t, .sc-dk { animation: none; } }
+
 /* ===== 3. 本と帯 ===== */
 .ms-lf { display: contents; }
 .ms-st { grid-row: 2; min-width: 0; }
@@ -264,6 +287,13 @@ aside:has(+ * .ms) { position: relative; z-index: 1; }
 /* 左に検索の柱がある幅(components/PageShell.tsx = 器1152px・柱260px・間24px) */
 @media (min-width: 1024px) {
   .ms { max-width: none; margin: 0; padding: 0 26px 0 18px; }
+  /* 題名が隠れた時の「しまう・共有」= ついてくる本と店の下。 小窓は上へ開く(下は画面の端) */
+  .ms-he { --bw: clamp(206px, calc((100svh - 340px) * .667), 266px); } /* 低い画面でも、下の「しまう・共有」まで入る大きさ */
+  .ms-dk:not(:empty) { position: relative; display: flex; gap: 4px 18px; margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--ln); }
+  .ms-dk .ms-tb { display: flex; align-items: center; gap: 6px; width: auto; min-height: 36px; padding: 0; font-size: 13px; }
+  .ms-dk .ms-tb svg { width: 21px; height: 21px; margin: 0; }
+  .ms-dk .ms-pop { left: 0; right: auto; top: auto; bottom: 100%; max-height: 70vh; overflow-y: auto; }
+  .ms-lf:has(.ms-dk .ms-pop) { z-index: 7; }
   .ms-amb { --gx: calc(478px + max(0px, (100vw - 1152px) / 2)); left: calc(-318px - max(0px, (100vw - 1152px) / 2)); }
 }
 @media (min-width: 1024px) and (max-width: 1140px) { .ms-sp div { padding: 9px 10px 8px; } .ms-sp .ms-spg { padding: 0 0 9px; } }
