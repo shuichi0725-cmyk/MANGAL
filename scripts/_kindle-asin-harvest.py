@@ -1288,6 +1288,10 @@ def search_vol(pi, number, form=1):
             break
         if any(int(r["number"]) == number and r["kindle_asin"] for r in judge_page(pi, out)):
             break
+    # ★2026-12-30 名探偵コナン(ユーザ共有の画面=全109巻在る): 当時の頁の作者が「太田勝」と誤っていて「名探偵コナン 70 太田勝」= 0件 →「無い」で済みにしていた。
+    #   作者つきで1件も返らない時は、作者を外した言い方(form 2)でもう1回引く。
+    if form == 1 and not out and pi["author"]:
+        return search_vol(pi, number, 2)
     return out
 
 
