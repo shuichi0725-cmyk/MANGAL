@@ -60,7 +60,7 @@
 .cp .cv > i { display: grid; place-items: center; height: 100%; padding: 6px; background: repeating-linear-gradient(90deg, #ffffff0a 0 1px, #0000 1px 3px), #3a4450; color: #fff; font-size: 11px; font-weight: 800; font-style: normal; line-height: 1.35; overflow: hidden; overflow-wrap: anywhere; }
 .cp .tt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px -7px 0; font-size: 11px; font-weight: 700; line-height: 1.28; color: #fff; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 7px #000; }
 .cp .yr { display: none; }
-.cp .byyear .bk:not(.ctr) .yr { display: block; margin: 0 -6px 2px; font-size: 12px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 0 4px #000, 0 0 7px #000; }
+.cp .byyear .bk:not(.ctr) .yr { display: block; margin: 0 -20px 2px; white-space: nowrap; text-align: center; font-size: 12px; font-weight: 900; line-height: 1.25; color: #fff; text-shadow: 0 0 4px #000, 0 0 7px #000; }
 .cp .bk.ctr { z-index: 3; }
 .cp .bk.ctr .tt { display: none; }
 .cp .bk.ctr .cv { box-shadow: 0 0 0 2px #fff, 0 6px 26px #000; }

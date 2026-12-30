@@ -113,7 +113,10 @@ export function yearRows(n: number, g: Geo): { w: number; at: Pt[] } {
   const at = Array.from({ length: n }, (_, i) => {
     const r = Math.floor(i / cols);
     const inRow = r === rows - 1 ? n - r * cols : cols;
-    return { x: CX + ((i % cols) - (inRow - 1) / 2) * (w + gap), y: r === 0 ? top + h / 2 : bottom - h / 2 };
+    // 背の低いスマホ = 本が小さい。 左右に広げて、題名の幅を取り「何回目か」の札をよける
+    const j = (i % cols) - Math.ceil(inRow / 2) + 0.5;
+    const x = !wide && w < 40 ? Math.sign(j) * 20 + j * 70 : ((i % cols) - (inRow - 1) / 2) * (w + gap);
+    return { x: CX + x, y: r === 0 ? top + h / 2 : bottom - h / 2 };
   });
   return { w, at };
 }
