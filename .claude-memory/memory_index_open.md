@@ -5,7 +5,7 @@ metadata:
   type: reference
 ---
 
-- [⏳Kindle(12/30 穴埋め残0・seed未適用4,141巻/1,507頁=Opus+ユーザGO)](kindle_harvest_round1_audit.md)
+- [⏳Kindle(12/30 穴埋め8回目を適用・次の週次で本番・9回目1,346件は表まで作成=ユーザの開始の合図待ち)](kindle_harvest_round1_audit.md)
 - [⏳月次1.2.23の残り(保留は0に・slug付け直し1,043頁の裁定待ち・チング役割/ころから3作)](distill_2026_12_1223.md)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)

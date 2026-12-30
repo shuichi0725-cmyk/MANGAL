@@ -1198,7 +1198,10 @@ def gap_targets(order_seed):
                 u.update(key=f"{src}|{int(v['number'])}|s2", type="skipped", form=2)
             units.setdefault((src, int(v["number"])), u)
     done = set(open(DONE, encoding="utf-8").read().split()) if os.path.exists(DONE) else set()
-    out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done)]
+    def _released(s):  # 発売済みの巻が1つも無い予約だけの頁は引かない(2026-12-30: 976頁中159頁)。 日付の無い巻は引く側に倒す
+        ds = re.findall(r"^\s*(?:- )?release_date: *['\"]?(\d{4}[-\d]*)?", open(os.path.join(d, s + ".yml"), encoding="utf-8").read(), re.M)
+        return not ds or any(not x or x <= today[:len(x)] for x in ds)
+    out = [{"key": f"{s}|page", "src": s, "mode": "page", "number": None, "type": "new_page"} for s in sorted(live - done) if _released(s)]
     out += list(units.values())
     # ruby = 題にふりがなが在り(「2.5次元の誘惑(リリサ)」)まだ1巻も採れていない頁。 検索語からふりがなを外して頁ごと1回だけ引き直す(2026-12-23)
     any_ok = {s for (s, _), vs in by.items() if any(v["verdict"] != "none" for v in vs)}
@@ -1210,7 +1213,7 @@ def gap_targets(order_seed):
     # author = 前回の照会の後(同じ日を含む)に著者欄へ名前を足した頁で、Kindle が1巻も出ていない物。 検索語に作者名を使うので、
     #   間違った/欠けた作者名で引いていた → 頁ごと1回だけ引き直す(key に是正日 = 同じ是正では二度引かない・2026-12-23)
     src_of, fixed = {v: k for k, v in slug_of.items()}, {}
-    _nm = lambda x: {re.sub(r"\s", "", (a.get("name") if isinstance(a, dict) else a) or "") for k in ("authors", "original_authors") for a in x.get(k) or []}
+    _nm = lambda x: {re.sub(r"\s", "", (a.get("name") if isinstance(a, dict) else a[0] if isinstance(a, list) and a else a) or "") for k in ("authors", "original_authors") for a in x.get(k) or []}
     for fn in ("author-overrides-changelog", "preorder-page-fix-changelog", "edition-fix-changelog"):
         for ln in open(os.path.join(ROOT, "data", "seeds", fn + ".jsonl"), encoding="utf-8"):
             r = json.loads(ln) if ln.strip() else {}
