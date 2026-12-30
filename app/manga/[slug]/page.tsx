@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import RelatedWorks, { computeRelated } from "@/components/RelatedWorks";
 import CompassLink from "@/components/CompassLink";
 import MangaStage from "@/components/MangaStage";
-import ShareMenu from "@/components/ShareMenu";
+import MangaTools from "@/components/MangaTools";
 import ArtBookCard from "@/components/ArtBookCard";
 import MangaFacts from "@/components/MangaFacts";
 import { displayBlocks, tameshiyomiBlocks } from "@/lib/editionBlocks";
@@ -25,9 +25,6 @@ import authorQidHide from "@/data/author-qid-hide.json";
 const AUTHOR_QID_HIDE = new Set<string>(authorQidHide as string[]);
 import { jaGenre, jaTag } from "@/lib/anilist-i18n";
 
-// ★「しまう」ボタン(マイ本棚 docs/cloud-briefs/my-shelf.md)。 2026-10-31 本番にも出す
-//   (旧 = プレビュー専用で、本番は require ごと刈り取っていた)。
-import ShelveButton from "@/components/ShelveButton";
 import { type Soon, jstIso } from "@/lib/shelfSoon";
 
 /** 版の巻数 = 小数の番外編(15.5 等)を数えない(一覧索引 _build-list-index.py の _card_vol_count と同じ)。 */
@@ -415,14 +412,13 @@ export default async function MangaDetailPage({
   // ★MangaStage(client)へ渡す要素には key を付ける(無いと開発時に毎回 key の警告が出る)
   const head = (
     <div key="h" className="ms-ti">
-      <div className="ms-tl">
-        <ShelveButton
-          slug={manga.slug}
-          editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes), ...shelfSoon(e.volumes) }))}
-          maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
-        />
-        <ShareMenu title={manga.title} url={`${SITE}/manga/${manga.slug}`} />
-      </div>
+      <MangaTools
+        title={manga.title}
+        url={`${SITE}/manga/${manga.slug}`}
+        slug={manga.slug}
+        editions={blocks.map((e) => ({ label: e.label, total: shelfVolCount(e.volumes), ...shelfSoon(e.volumes) }))}
+        maxTotal={Math.max(0, ...manga.editions.map((e) => shelfVolCount(e.volumes)))}
+      />
       <h1 className={titleLen > 22 ? "l" : titleLen > 12 ? "m" : undefined}>{manga.title}</h1>
       {/* 副題 (= MADB の ` : ` 右側)。 無い頁は行ごと出さない */}
       {manga.subtitle && <p className="ms-su">{manga.subtitle}</p>}

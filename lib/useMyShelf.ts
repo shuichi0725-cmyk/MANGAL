@@ -12,6 +12,9 @@ function safeStorage(): Storage | null {
   }
 }
 
+/** 同じ頁に「しまう」が2つ在る時(題名の横と上の帯)、片方で変えたらもう片方へ伝える。 storage イベントは別のタブにしか届かない */
+const CHANGED = "mangal:shelf";
+
 /**
  * マイ本棚の中身(端末保存)。★描画中には読まない = 水和後(useEffect)に読む。
  * サーバ描画と初回の水和は常に「空の棚・未読込」で一致させる(水和ずれ・空HTML型を踏まない)。
@@ -41,8 +44,20 @@ export function useMyShelf(): {
     const onStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === STORAGE_KEY) read();
     };
+    // ★端末から読み直さず、中身を受け取る = 保存できない端末でも揃う
+    const onChanged = (e: Event) => {
+      const [next, ok] = (e as CustomEvent<[ShelfItem[], boolean]>).detail;
+      if (next === ref.current) return;
+      ref.current = next;
+      setItems(next);
+      setPersisted(ok);
+    };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener(CHANGED, onChanged);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(CHANGED, onChanged);
+    };
   }, []);
 
   const update = useCallback((fn: (items: ShelfItem[]) => ShelfItem[]) => {
@@ -50,7 +65,9 @@ export function useMyShelf(): {
     if (next === ref.current) return;
     ref.current = next;
     setItems(next);
-    setPersisted(saveShelf(safeStorage(), next));
+    const ok = saveShelf(safeStorage(), next);
+    setPersisted(ok);
+    window.dispatchEvent(new CustomEvent(CHANGED, { detail: [next, ok] }));
   }, []);
 
   return { items, ready, persisted, update };

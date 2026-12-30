@@ -244,6 +244,8 @@ export default function MangaStage({
             <Buy v={cur} shop={shop} />
             {solo && <SoloExtra v={cur} title={title} />}
           </div>
+          {/* PCで題名が隠れた時の「しまう・共有」の置き場(components/MangaTools.tsx が入れる) */}
+          {today && <div className="ms-dk" />}
         </div>
         <div className="ms-k1">
           <p className="ms-ca">{breaks(lead)}</p>
