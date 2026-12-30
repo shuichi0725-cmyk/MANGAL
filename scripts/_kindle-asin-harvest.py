@@ -1270,9 +1270,9 @@ def _gap_left():
 
 
 def search_vol(pi, number, form=1):
-    """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし)。"""
+    """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし) / form=3: 題+N巻(作者なし)。"""
     t = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
-    q = f"{t}（{number}）" if form == 2 else " ".join(x for x in (t, str(number), pi["author"]) if x)
+    q = f"{t}（{number}）" if form == 2 else f"{t} {number}巻" if form == 3 else " ".join(x for x in (t, str(number), pi["author"]) if x)
     # ★2026-12-23 Re:ゼロ第四章4巻(ユーザ共有の画面): 「第四章 … 4」が166件に当たり、1頁目は14〜1巻で4巻が無い = 1頁目だけ見て「なし」にしていた。
     #   目当ての巻が出るまで続きの頁をめくる(最大10頁)。 題の合う物が1件も無い頁が出たら、その先は無関係なのでやめる。
     out, nt = [], norm(t)
