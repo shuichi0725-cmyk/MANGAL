@@ -653,9 +653,10 @@ function rowMatchTier(hay: Hay, i: number, f: Forms): number {
  * tier(小さいほど強い): 0=完全一致(題orかな) / 1=前方一致 / 2=題名系部分一致 /
  * 3=著者一致 / 4=ローマ字橋のみ。複数語は「最弱の語」のtier(AND全語の支えの強さ)。
  * 呼び手は検索中かつ並び順既定の時に tier で安定ソートする(同tier内=従来順)。
+ * near=false = 打ち間違いを拾う近似の照合をしない(0件の時だけ走るが全行で約0.4秒 = 1文字ごとに探す候補 lib/suggest.ts では使わない)。
  * alt は初回検索で遅延fetch(到着で onAltLoaded 通知→呼び直し→hayに畳み込み済みで照合)。
  */
-export function searchWithTiers(query: string, items: MangaListItem[]): Map<string, number> {
+export function searchWithTiers(query: string, items: MangaListItem[], near = true): Map<string, number> {
   const _t0 = nowMs();
   const out = new Map<string, number>();
   const tokens = query.trim().split(/\s+/).filter(Boolean);
@@ -698,7 +699,7 @@ export function searchWithTiers(query: string, items: MangaListItem[]): Map<stri
   // ★曖昧フォールバック(2026-08-12): 厳密照合が0件の時だけ、編集距離1〜2の近似部分一致を全行走査。
   //   tier=5(最弱)。単語1語×正規化4字以上のみ(短語は誤爆が多すぎる)。多語ANDは対象外。
   //   逐次絞り込みキャッシュは残さない(曖昧ヒット集合は延長クエリの上位集合と保証できないため)。
-  if (out.size === 0 && forms.length === 1) {
+  if (near && out.size === 0 && forms.length === 1) {
     const f = forms[0];
     const pat = f.q.slice(0, 31);
     const k = pat.length >= 8 ? 2 : pat.length >= 4 ? 1 : 0;
