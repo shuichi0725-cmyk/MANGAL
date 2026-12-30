@@ -1,13 +1,17 @@
+// ★view = その本から次へ進んだ時に広げていた束と回(元の本へ戻ったら、同じ所を開き直す・送るリンクには入れない)
 // ★旅路 = 通った本の列。 送るリンク(?trail=)と、詳細へ飛ぶ直前の控え。
 import { resumeVerdict, type Regenre, type StepKind, type Tags } from "./compass";
 
 /** kind = どの束から進んだか / seed = その本のまわりのくじの種(戻った時に同じ顔ぶれを出す) */
-export type Step = { slug: string; kind: StepKind; seed: string };
+export type Step = { slug: string; kind: StepKind; seed: string; view?: Saved };
 
 export const newSeed = (): string => Math.random().toString(36).slice(2, 10);
 export const stepTo = (slug: string, kind: StepKind = "find"): Step => ({ slug, kind, seed: newSeed() });
 
 // ───────────────────────── 送るリンク ─────────────────────────
+
+/** いまの本に、広げていた束と回を覚えさせてから、次の本へ進む */
+export const goOn = (path: readonly Step[], view: Saved | undefined, to: Step): Step[] => [...path.slice(0, -1), ...path.slice(-1).map((p) => ({ ...p, view })), to];
 
 /** 長すぎる旅は最後の40冊だけ(URLの長さの上限) */
 const TRAIL_MAX = 40;

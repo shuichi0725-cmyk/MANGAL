@@ -13,7 +13,7 @@ import { byAngle, dialSize, geoOf, heading, shapeOf, perRound, ringSpots, scatte
 import { Needle } from "./needle";
 import { AllDoors, Mixer, MoreDoors, Narrow } from "./Panel";
 import Stage, { type Line, type Node, type Pose, type StageActs } from "./Stage";
-import { dropTripOnReturn, parseTrail, saveTrip, stepTo, takeTrip, trailUrl, type Saved, type Step } from "./trip";
+import { dropTripOnReturn, goOn, parseTrail, saveTrip, stepTo, takeTrip, trailUrl, type Saved, type Step } from "./trip";
 import { useCompassHidden } from "./useHidden";
 import { doorCap, doorName, doorTitle, howMany, inCommon, num, softTitle, type Names } from "./words";
 
@@ -287,12 +287,15 @@ export default function MagicCompass({ magazines, genres, demographics }: { maga
     after(170, () => openNow(key)); // 針が向くのを見せてから
   };
   const shut = () => to({ ...CLOSED, how: "shut" });
+  const viewNow = (): Saved => ({ open: s.open, re: s.re, tags: s.tags, byYear: s.byYear, round, pick });
   const go = (slug: string) => {
     setHint(null);
     setKoma(false);
-    set((v) => ({ ...v, ...CLOSED, path: [...v.path, stepTo(slug, door?.kind)], how: "go" }));
+    const view = door ? { ...viewNow(), pick: null } : undefined;
+    set((v) => ({ ...v, ...CLOSED, path: goOn(v.path, view, stepTo(slug, door?.kind)), how: "go" }));
   };
-  const jump = (i: number) => set((v) => ({ ...v, ...CLOSED, path: v.path.slice(0, i + 1), how: "start" }));
+  /** 旅路の i 番目の本へ戻る。 そこで広げていた束と回も開き直す */
+  const jump = (i: number) => set((v) => ({ ...v, ...CLOSED, ...v.path[i]?.view, from: null, path: v.path.slice(0, i + 1), how: "start" }));
   const start = (slug: string) => {
     setFind(false);
     set((v) => ({ ...v, ...CLOSED, path: [stepTo(slug)], how: "start" }));
@@ -343,7 +346,7 @@ export default function MagicCompass({ magazines, genres, demographics }: { maga
       if ((e as Error).name !== "AbortError") say("送れませんでした");
     }
   };
-  const leaveForDetail = () => saveTrip(s.path, { open: s.open, re: s.re, tags: s.tags, byYear: s.byYear, round, pick });
+  const leaveForDetail = () => saveTrip(s.path, viewNow());
 
   const [dialAt, setDialAt] = useState<number | null>(null);
   const acts: StageActs = {
@@ -606,6 +609,7 @@ export default function MagicCompass({ magazines, genres, demographics }: { maga
       <p className="ht">真ん中の漫画のまわりに、作者・雑誌・年・ジャンル・要素のつながる漫画が出ます。</p>
     </>
   );
+  const count8 = (k: number) => ranges[k][1] - ranges[k][0];
   const tools = (
     <div className="tb">
       {pick && seen ? (
@@ -619,7 +623,7 @@ export default function MagicCompass({ magazines, genres, demographics }: { maga
       ) : door ? (
         <>
           <button type="button" className="bt" onClick={shut}>
-            ← 閉じる
+            × 閉じる
           </button>
           {!wide && (
             <button type="button" className="bt" aria-pressed={tagCount(s.tags) > 0} onClick={() => to({ panel: "narrow" })}>
@@ -631,9 +635,15 @@ export default function MagicCompass({ magazines, genres, demographics }: { maga
           </button>
           <s />
           {ranges.length > 1 && (
-            <button type="button" className="bt go" onClick={() => turn(round + 1)}>
-              次の{ranges[wrapRound(round + 1, ranges.length)].reduce((a, b) => b - a)}冊 →
-            </button>
+            <span className="pn">
+              {/* 1回目でも場所は空けておく = 「次の」の位置が動かない */}
+              <button type="button" className="bt" aria-label={round ? `前の${count8(round - 1)}冊へ戻る` : "前の本はありません"} disabled={!round} onClick={() => turn(round - 1)}>
+                ←
+              </button>
+              <button type="button" className="bt go" onClick={() => turn(round + 1)}>
+                {round + 1 < ranges.length ? `次の${count8(round + 1)}冊 →` : "最初に戻る"}
+              </button>
+            </span>
           )}
         </>
       ) : (
