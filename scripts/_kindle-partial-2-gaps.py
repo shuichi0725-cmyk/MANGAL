@@ -13,7 +13,7 @@ for g in rd(H+'gap-results.jsonl'):
 rev={r['isbn'] for r in rd('data/seeds/kindle-asin-review.jsonl')}
 by=C.defaultdict(list)
 for r in rd(H+'candidates-v2.jsonl'):by[(r['src'],r['edition'])].append(r)
-TD='2026-12-30';pg=C.defaultdict(set)
+TD='2026-12-31';pg=C.defaultdict(set)
 for (s,_),vs in by.items():
     for r in vs:
         if r['isbn13'] in seed:pg[s].add(r['number'])
