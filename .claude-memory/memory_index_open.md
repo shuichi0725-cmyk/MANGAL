@@ -5,7 +5,7 @@ metadata:
   type: reference
 ---
 
-- [⏳Kindle(12/30 穴埋め8回目を適用・次の週次で本番・9回目も12/31に適用=1,509巻・切り売り疑いも是正済・⏳北山くんと南谷くんの1巻違い・一部の巻だけ無い型1,796巻は適用済)](kindle_harvest_round1_audit.md)
+- [⏳Kindle(12/30 穴埋め8回目を適用・次の週次で本番・9回目も12/31に適用=1,509巻・切り売り疑いも是正済・⏳見直しの残りは一覧だけ作った=docs/kindle-review-list-20261231.tsv・一部の巻だけ無い型1,796巻は適用済)](kindle_harvest_round1_audit.md)
 - [⏳月次1.2.23の残り(保留は0に・slug付け直し1,043頁の裁定待ち・チング役割/ころから3作)](distill_2026_12_1223.md)
 - [⏳2027年2月ごろ本番証明書の発行元がP-256 CAから切替済みか確認(Chrome/Edge 3/15不信任)](pqc_cert_check_2027_02.md)
 - [⏳他言語名=言語名つき・AI訳題非表示](other_names_multilingual.md)
