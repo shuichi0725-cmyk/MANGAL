@@ -1269,10 +1269,12 @@ def _gap_left():
     return tg, [u for u in tg if u["key"] not in dn]
 
 
-def search_vol(pi, number, form=1):
-    """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし) / form=3: 題+N巻(作者なし)。"""
+def search_vol(pi, number, form=1, q0=None):
+    """巻番号つきの keywords 検索を1回。 form=1: 題+巻番号+作者 / form=2: 題+（巻番号）(作者なし) / form=3: 題+N巻(作者なし)。
+    q0(対象の "q" 欄・2026-12-31): 言い方を丸ごと指定 = 隣の巻の Kindle の題の番号だけ替えた物。頁の題では出ない巻に使う。"""
     t = re.sub(r"[!！?？]+", " ", _no_ruby(pi["title"])).strip()
     q = f"{t}（{number}）" if form == 2 else f"{t} {number}巻" if form == 3 else " ".join(x for x in (t, str(number), pi["author"]) if x)
+    q = q0 or q
     # ★2026-12-23 Re:ゼロ第四章4巻(ユーザ共有の画面): 「第四章 … 4」が166件に当たり、1頁目は14〜1巻で4巻が無い = 1頁目だけ見て「なし」にしていた。
     #   目当ての巻が出るまで続きの頁をめくる(最大10頁)。 題の合う物が1件も無い頁が出たら、その先は無関係なのでやめる。
     out, nt = [], norm(t)
@@ -1290,7 +1292,7 @@ def search_vol(pi, number, form=1):
             break
     # ★2026-12-30 名探偵コナン(ユーザ共有の画面=全109巻在る): 当時の頁の作者が「太田勝」と誤っていて「名探偵コナン 70 太田勝」= 0件 →「無い」で済みにしていた。
     #   作者つきで1件も返らない時は、作者を外した言い方(form 2)でもう1回引く。
-    if form == 1 and not out and pi["author"]:
+    if form == 1 and not q0 and not out and pi["author"]:
         return search_vol(pi, number, 2)
     return out
 
@@ -1400,13 +1402,13 @@ def harvest_gap(max_calls):
                 if u["number"] in got:
                     finish(u, "hit_neighbor"); seen.add(u["key"])
                     continue
-                if tried >= 3 and not related:
+                if tried >= 3 and not related and u.get("type") != "series":  # series=打ち切りで引けていなかった巻を含むので全部引く
                     finish(u, "gave_up"); seen.add(u["key"])
                     continue
                 if stop_now():
                     halted = True
                     break
-                items = search_vol(pi, u["number"], u.get("form", 1))
+                items = search_vol(pi, u["number"], u.get("form", 1), u.get("q"))
                 tried += 1
                 related = related or any(any(t in norm(vol_of(b["title"])[0]) for t in nts) and
                                          (not pas or any(p in norm(a) or norm(a) in p for p in pas for a in b["authors"] if norm(a))) for b in items)
