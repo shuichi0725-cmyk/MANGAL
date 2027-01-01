@@ -20,3 +20,4 @@ metadata:
 
 **Why:** [[feedback_no_slug_rename]] と同じで、公開したアドレスを動かさない。
 **How to apply:** 作者のよみ・名前を直した後は `python scripts/_author_keys.py` で「頁の値が台帳と違う 0・重なり 0」を見る。関連 [[kana_rules_wa_o]] [[bulk-check-consult-2026-12-26]]
+- 例外 = 2027-01-01 かすが龍。だけは、よみの是正(リュウ→リョウ)に合わせてユーザの指示でアドレスも変えた(kasugaryuu → kasugaryou・旧2つは転送)。ほかの人は今までどおり、言われない限り変えない。
