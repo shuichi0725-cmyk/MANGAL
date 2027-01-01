@@ -4,7 +4,7 @@ import { useState } from "react";
 import { isOpaque } from "@/lib/coverSlim";
 import type { Volume } from "@/lib/schema";
 import { coverOf, textEm, volName } from "@/lib/stageView";
-import { amazonByName, amazonFor, kindleDpLink, koboLink, openStoreApp, paperSearchLinks, trialLink, type Place, type TrialInfo } from "@/lib/storeLinks";
+import { amazonByName, amazonFor, kindleDpLink, koboLink, openStoreApp, ownQuery, paperSearchLinks, trialLink, type Place, type TrialInfo } from "@/lib/storeLinks";
 import { bigCover } from "@/lib/volCovers";
 import { isUpcoming, STORE_KEY } from "@/lib/volNotes";
 
@@ -71,6 +71,8 @@ export type Shop = {
   author: string | null;
   /** その版が1冊だけ(= 巻の番号を言わない) */
   one: boolean;
+  /** 巻ごとに作者がちがう版(その巻の題と作者で探す) */
+  own?: boolean;
   trial: TrialInfo | null;
   /** 最後に押した店。 帯に大きく出す */
   main: Store;
@@ -79,13 +81,14 @@ export type Shop = {
 
 function links(v: Volume, s: Shop, at: Place) {
   const q = s.one ? s.title : `${s.title} ${v.number}`;
-  const byName = [q, s.author].filter(Boolean).join(" ");
+  const own = s.own ? ownQuery(v.title_display) : null;
+  const byName = own ?? [q, s.author].filter(Boolean).join(" ");
   const amz = amazonFor(v.isbn13 ? String(v.isbn13) : "", coverOf(v), byName, v.paper_listed, at);
   return {
     k: v.kindle_asin ? kindleDpLink(v.kindle_asin, at) : amazonByName(byName, at).kindle,
     a: amz.paper,
     dp: amz.dp,
-    kobo: koboLink(v.kobo_url, q),
+    kobo: koboLink(v.kobo_url, own ?? q),
     ...paperSearchLinks(s.title, v),
     trial: trialLink(s.trial, v.number),
   };

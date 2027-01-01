@@ -83,6 +83,21 @@ export function kindleDpLink(asin: string, at?: Place): string {
   return AMZ_TAG ? `${u}?tag=${encodeURIComponent(tagOf(at))}` : u;
 }
 
+/**
+ * 巻ごとに作者がちがう本(ソーサリアン = 「暗黒の魔道士(羽衣翔)」)の、店で探す時の言葉(2027-01-01 ユーザ報告)。
+ * 「作品の題 巻 先頭の作者」では別の人の名前で探してしまい、店に在っても出てこない。
+ * 版の全部の巻の名前が「巻の題(作者)」の形で、作者が3人以上いる時だけ効く(「〇〇編(上)」「第1巻(全集21)」を拾わない)。
+ */
+const OWN = /^(.+?)[(（]([^()（）0-9０-９]+)[)）](?:〔.+〕)?$/;
+export function ownNames(vols: { title_display?: string | null }[]): boolean {
+  const m = vols.map((v) => OWN.exec(v.title_display ?? ""));
+  return m.every(Boolean) && new Set(m.map((x) => x![2])).size >= 3;
+}
+export function ownQuery(titleDisplay?: string | null): string | null {
+  const m = OWN.exec(titleDisplay ?? "");
+  return m && `${m[1].trim()} ${m[2].trim()}`;
+}
+
 /** 楽天ブックス・Yahoo!(ISBN が在れば ISBN、無ければ「題名 巻」で店内検索) */
 export function paperSearchLinks(title: string, v: { isbn13?: string | number | null; number: number }): { rakuten: string; yahoo: string } {
   const q = encodeURIComponent(v.isbn13 ? String(v.isbn13) : `${title} ${v.number}`);

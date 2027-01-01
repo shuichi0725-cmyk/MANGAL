@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import type { TrialInfo } from "@/lib/storeLinks";
+import { ownNames, type TrialInfo } from "@/lib/storeLinks";
 import { loadShelf } from "@/lib/myShelf";
 import { breakParts, coverOf, firstIndex, outCount, specs, volName, type StageEdition, type Status } from "@/lib/stageView";
 import { NOTES_KEY, parseNotes, putNote, startMark, STORE_KEY, volCount, type Mark } from "@/lib/volNotes";
@@ -143,7 +143,7 @@ export default function MangaStage({
   }
 
   const solo = editions.length === 1 && n === 1;
-  const shop: Shop = { title, author, one: n === 1, trial: ed.trial ? trial : null, main, today };
+  const shop: Shop = { title, author, one: n === 1, own: ownNames(vols), trial: ed.trial ? trial : null, main, today };
   const r = mark?.b === b ? mark.r : null;
   const done = r !== null && r >= vols[n - 1].number;
   const isNext = r !== null && i > 0 && vols[i - 1]?.number === r;
