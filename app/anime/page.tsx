@@ -32,7 +32,7 @@ export default function AnimeSeasonsIndexPage() {
       <section className="se t">
         <h2>{seasonLabel(current).replace("年", "年 ")}のアニメ<small>{V.seasons[current].length}作・今季</small></h2>
         <AnimeList list={V.seasons[current]} />
-        <p className="note c-end">アニメ化された漫画・原作コミック・コミカライズを、放送の季節ごとにまとめています。並びは人気の順です。</p>
+        <p className="note c-end">アニメ化された漫画・原作コミック・コミカライズを、放送の季節ごとにまとめています。</p>
       </section>
       <section className="se" id="all">
         <h2>すべての季節<small>{seasonLabel(V.order[0])}〜{seasonLabel(V.order[V.order.length - 1])}</small></h2>

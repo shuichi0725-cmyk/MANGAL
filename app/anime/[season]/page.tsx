@@ -40,7 +40,6 @@ export default async function AnimeSeasonPage({ params }: { params: Promise<{ se
       <AnimeStage key={season} at={season} years={animeYears(V)} now={Number(todaySeasonKey().split("-")[0])} />
       <section className="se t">
         <AnimeList list={entries} />
-        <p className="note c-end">並びは人気の順です。</p>
       </section>
       <nav className="se" aria-label="ほかの季節">
         <div className="ch w">
