@@ -79,7 +79,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
 | 9 | **検査**(下記チェックリスト) | 欠け>0なら原因調査 |
 | 10 | ★**prev確定**(処理完了の宣言) | `python scripts/_preorder-increment.py --commit-prev` ← full→prev昇格。**これ以外の方法でprevを触るな**。飛ばすと次回差分が壊れる |
 | 10.5 | ★**出荷前レビュー(ゲート)** | `python scripts/_preorder-review.py` ← **exit 0 まで push禁止**。下記で各行裁定 |
-| 10.6 | ★**発売日ドリフト**(2026-09-04新設・すてごろブッチ型) | `python scripts/_audit-preorder-date-drift.py` → `python scripts/_apply-preorder-date-drift.py`(dry-run で保留理由を読む) → `--apply` → `_reflect-targeted.py --only $(cat .cache/preorder-date-drift-stems.txt \| tr '\n' ',') --commit-only`。★**予約巻は後から発売日が動く**(延期/前倒し)。この日のharvestが最新スナップショットなので**ここで突合するのが一番安い**(live不要)。適用は**楽天とNDLが一致した行**+★**NDLが現在値のまま3日以上ずれた行は楽天を採る**(2026-10-08 ユーザ裁定「楽天を信じる」=延期を楽天が先に掴む型)。±2日の「奥付日 vs 店頭日」は保留に落ちる(変更しないのが正解)。日付が動いた月は `_build-calendar.py data/manga.v2 data/calendar <当月>` も回す(★2026-09-14〜: 暦は**配信しない内部中間物**= /shinkan データ生成の入力。ホームのカレンダーUIは撤去済) |
+| 10.6 | ★**発売日ドリフト**(2026-09-04新設・すてごろブッチ型) | `python scripts/_audit-preorder-date-drift.py` → `python scripts/_apply-preorder-date-drift.py`(dry-run で保留理由を読む) → `--apply` → `_reflect-targeted.py --only $(cat .cache/preorder-date-drift-stems.txt \| tr '\n' ',') --commit-only`。★**予約巻は後から発売日が動く**(延期/前倒し)。この日のharvestが最新スナップショットなので**ここで突合するのが一番安い**(live不要)。★★**楽天の今の値にそろえる**(2027-01-01 ユーザ裁定「発売日の情報源の柱は楽天。楽天の情報が変わったのならそれに合わせて良い」)= 国会との突き合わせ・1〜2日の差・発売済み(元が楽天の値)でも保留しない。版タブ(extra-editions)と canonical は道具が本体も直す。保留に残るのは 未定の日付・同ISBN重複・昔の本・固定頁 overrides だけ。日付が動いた月は `_build-calendar.py data/manga.v2 data/calendar <当月>` も回す(★2026-09-14〜: 暦は**配信しない内部中間物**= /shinkan データ生成の入力。ホームのカレンダーUIは撤去済) |
 | 10.6b | ★**楽天から消えた予約を下げる**(2026-12-27 ユーザ裁定「消えたのであれば消して。復活したらまた出して。今後もこの対応で」=**確認を取らない**) | `python scripts/_preorder-withdraw.py` で一覧を見て `--apply` → 表示された反映コマンド(`--commit-only`)。10.6 の NOT_LISTED(発売前)と、★**発売日を過ぎたのに書影が付かない予約由来の巻**(1日30冊まで・2026-12-29)を楽天のISBN照会と題検索で確かめ、0件の時だけ下げる。「別ISBNが在る=付け替え疑い」は下げず、ISBNを差し替える。台帳=`data/seeds/preorder-withdrawn.jsonl`。報告には件数と題だけ書く |
 | 10.7 | ★**保留頁の自動再訪**(2026-08-24新設③) | `python scripts/_preorder-refresh-held.py --limit 30` ← demographic/caption待ちで索引保留の予約由来頁を楽天再照会で埋める(捏造なし=返った時だけ)。touchedが出たら `_reflect-targeted.py --only <touched> --commit-only`。★2026-09-24 是正: 旧版は booksGenreId を先頭6桁(`001001`=漫画全体)で引き、付いた demographic が**全部 shounen**だった(29頁を null に戻した)。今は9桁で引き、楽天が「その他」(001001012)なら付かない=正常。巡回は最後に照会した日が古い順(`.cache/preorders/refresh-held-state.json`)。「更新 demographic=…」行は**題とレーベルに合っているか1行ずつ目で見る** |
 | 10.8 | レビューシート生成(★2026-10-08〜 **送らない**=ドラフト廃止で確認依頼が無くなった。生成は任意・自分の検査用)(2026-08-24新設①) | `python scripts/_gen-review-sheet.py` → `.cache/review-sheet.html` をユーザに送付(SendUserFile render)。書影/出版社/slug/ジャンル/再録疑いを一覧色付け=1頁ずつ開かせない |
@@ -101,7 +101,7 @@ B=NDL新着回収(納本済み過去分)。毎日でなくてよい(間隔が空
   週次前に一括投入するのが正規ルート。日次をまたいで残したい確認セットだけ `data/seeds/preview-keep.txt` に積む。
 - □ ★**発売日ドリフト(手順10.6)の芯が消化済み**(2026-09-04新設)。★**「もう発売済のはずなのに書影が仮のまま」は
   延期のサイン**= 書影を疑う前に発売日を疑う。`preorder-date-drift.tsv` の POSTPONED/ADVANCED が芯、
-  `-review.tsv` の「奥付日vs店頭日」は**変更しないのが正解**(NDL=こちらの値)。NOT_LISTED(楽天からも消えた)は手順10.6bで下げる
+  `-review.tsv` は自動で直せない物だけ。NOT_LISTED(楽天からも消えた)は手順10.6bで下げる
 - □ **索引skip 0**(Zod検証で落ちる頁=検索に載るが404)
 - □ **索引衛生** `python scripts/_audit-index-hygiene.py data`(cover slim全行/スキーマ/head/alt。2026-07-14新設ゲート)
 - □ **`--commit-prev` 実行済み**(処理完了後のみ。件数確認だけの日は実行しない)
@@ -571,7 +571,7 @@ addict 4件/adikuto 1件・robot 47/robotto 2・deep 28/diipu 0・abyss 13/abisu
 ### ★2027-01-01 の恒久修正(実踏4型・全部scriptに焼いた)
 1. **下げた予約が続巻の経路から戻りかけた**(エルフ7=楽天の発売日が未定のまま・蒼く染めろ22): `_preorder-apply-zokkan.py` と
    `_preorder-sibling-sweep.py` が `preorder-withdrawn.jsonl` を見るようにした。戻すのは `--revive`(手順1c)だけ。
-2. **楽天の叢書名に巻番号が付く**(一二三書房「ノヴァコミックス　3」): 生成器3本で末尾の番号を落とす。前からの約90頁には残っている(未着手)。
+2. **楽天の叢書名に巻番号が付く**(一二三書房「ノヴァコミックス　3」): 生成器3本で末尾の番号を落とす。前からの頁も同日に直した。
 3. **「全巻回収不成立」「slug生成不可」の途中巻は、楽天の題検索1回で1巻が見つかる**ことが多い(ど底辺令嬢・略奪使い)。題の副題だけが違う
    既存頁のこともある(花族の花嫁2 → 頁は「花族の花嫁 : 花婿たちのバチェロレッテ」)= 作る前に `_exists.py --title` は短い題で引く。
 4. **年が変わった最初の日次**: `--discover` は当年1月からしか取らない。先に `_ndl-discovery.py <前年> 12 12` → `_distill_backward.py <前年> --plan` →

@@ -2,19 +2,14 @@
 # -*- coding: utf-8 -*-
 """発売日ドリフトの適用 (= `_audit-preorder-date-drift.py` の後段。 2026-09-04)
 
-★機械ゲートで自動確定し、割れた分だけ人に回す(= CLAUDE.md の運転則)。
-  楽天(店の現在値)と **NDL(ISBN直引きの出版予定日)** が **独立に一致** した行だけを適用する。
-  初回実測: 芯31行のうち NDL が記録を持つ30行は **全て楽天と一致** = ドリフトは実在。
+★★2027-01-01 ユーザ裁定「発売日の情報源の柱は楽天。楽天の情報が変わったのならそれに合わせて良い」
+  = 楽天の今の値にそろえる。国会図書館との一致は求めない(旧ゲートは廃止・国会への照会もしない)。
 
-ゲート (全部通った行だけ適用):
-  1. class が POSTPONED / ADVANCED / MINOR (= 日付が動いた)
-  2. 楽天の値が YYYY-MM-DD (年・年月しか無い行は保留)
-  3. ★NDL(isbn直引き)の出版予定日が楽天と一致 (NDL に記録が無い/食い違う = 保留)
-  4. その ISBN が本番で 1頁1巻にしか無い (重複ISBNは isbn-dup 案件なので触らない)
-  5. 未発売 (楽天の値 or 現在値が今日以降)。 ★既発売の巻は触らない
-     (初版日/再版日の論争に踏み込まない = 別案件)
-  6. fix_layer が PREORDER / SEED4 / SEED2。 ★CANONICAL / OVERRIDES は
-     seed 本体の再構築が要るので保留 ([[release_date_change_side_effects]] ②)
+止めるのは次の時だけ:
+  1. 楽天の値が日まで無い / 3年より先(未定の仮の日付・打ち間違い)
+  2. 同じISBNが2つ以上の頁に在る(isbn-dup 案件)
+  3. 発売済みで、今の値が楽天由来でない(昔の本の初版/再版に触らない)
+  4. 固定頁 edition-overrides.json の巻(本体を手で直す)
 
 書くもの (= 純粋追加 + 可逆):
   - data/seeds/release-date-override.jsonl に1行追記 (reason: preorder-date-drift)
@@ -22,32 +17,26 @@
   - PREORDER 層は data/seeds/preorder-pages/<stem>.yml の release_date も同値に更新
     (= 恒久保管庫が古い値を持ち続けないように。 行単位の外科的置換=書式を壊さない)
   - SEED4 層は data/seeds/volumes-supplement*.yml の release_date も同値に更新
+  - extra-editions.yml / edition-canonical/*.yml の巻は本体の release_date も更新(上書きの種が効かないため)
   - .cache/preorder-date-drift-stems.txt に対象 stem (= `_reflect-targeted.py --only` に渡す)
   - 保留は docs/production-diagnostics/preorder-date-drift-review.tsv に理由つきで
 
 使い方:
   python scripts/_apply-preorder-date-drift.py             # dry-run (既定)
   python scripts/_apply-preorder-date-drift.py --apply
-  python scripts/_apply-preorder-date-drift.py --no-ndl    # NDL照会を省く(既存キャッシュのみ)
 """
 import argparse
+import glob
 import io
 import json
 import os
 import re
 import sys
-import urllib.parse
-import urllib.request
-import urllib.error
-import time
-import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import date, timedelta
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import _rate_gate  # ★プロセス間レートゲート(NDL 1.3s/req)
 
 TSV = os.path.join(ROOT, "docs", "production-diagnostics", "preorder-date-drift.tsv")
 REVIEW = os.path.join(ROOT, "docs", "production-diagnostics", "preorder-date-drift-review.tsv")
@@ -55,58 +44,9 @@ OVR = os.path.join(ROOT, "data", "seeds", "release-date-override.jsonl")
 PRE_DIR = os.path.join(ROOT, "data", "seeds", "preorder-pages")
 SEED4 = [os.path.join(ROOT, "data", "seeds", "volumes-supplement.yml"),
          os.path.join(ROOT, "data", "seeds", "volumes-supplement-auto.yml")]
-NDL_CACHE = os.path.join(ROOT, ".cache", "preorder-date-drift-ndl.json")
+EXTRA = os.path.join(ROOT, "data", "seeds", "extra-editions.yml")
+CANON_DIR = os.path.join(ROOT, "data", "seeds", "edition-canonical")
 STEMS = os.path.join(ROOT, ".cache", "preorder-date-drift-stems.txt")
-
-NSS = {"dcterms": "http://purl.org/dc/terms/", "dcndl": "http://ndl.go.jp/dcndl/terms/",
-       "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"}
-
-
-def ndl_issued(isbn: str):
-    """NDL SRU を ISBN で引き、出版(予定)日を返す。 取れなければ None。
-    ★200で0件だけが「無い」。 例外は None を返さず raise させて否定記録にしない
-    ([[feedback_no_negative_record_on_failure]])。"""
-    q = urllib.parse.urlencode({"operation": "searchRetrieve", "recordSchema": "dcndl",
-                                "maximumRecords": "5", "query": 'isbn="%s"' % isbn})
-    # ★鍵は "ndl"(_lookup.ndl_live / _verify-kana-pending と同じ)。 2026-10-13: 別鍵 "ndlsearch.ndl.go.jp" だったため
-    #   ヨミ照合と並走すると間隔が合算されず、NDL から見て倍速になっていた(= 連続429の一因)。
-    _rate_gate.wait("ndl", 1.3)
-    req = urllib.request.Request("https://ndlsearch.ndl.go.jp/api/sru?" + q,
-                                 headers={"User-Agent": "catalog-tools/1.0"})
-    # ★単発429は規制ではない(skill daily-distill NEVER): 3→10→30→90秒待って再試行、4回続けて429なら raise=中断
-    #   (2026-10-03 実踏: 28件照会の途中で単発429→traceback で全体が落ちていた)。
-    for _wait in (3, 10, 30, 90, None):
-        try:
-            x = urllib.request.urlopen(req, timeout=40).read().decode("utf-8")
-            break
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or _wait is None:
-                raise
-            print("  429 → %ds待って再試行" % _wait, flush=True)
-            time.sleep(_wait)
-        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
-            # ★2026-10-31: NDLの読み取りタイムアウトで traceback 停止(20/38件目)。429と同じく待って再試行
-            if _wait is None:
-                raise
-            print("  NDL応答なし(%s) → %ds待って再試行" % (type(e).__name__, _wait), flush=True)
-            time.sleep(_wait)
-    out = []
-    for rd in ET.fromstring(x).iter("{http://www.loc.gov/zing/srw/}recordData"):
-        try:
-            rdf = ET.fromstring("".join(rd.itertext()))
-        except Exception:
-            continue
-        for res in rdf.iter("{http://ndl.go.jp/dcndl/terms/}BibResource"):
-            e = res.find("dcterms:issued", NSS)
-            if e is None:
-                continue
-            v = e.find("rdf:Description/rdf:value", NSS)
-            s = (v.text if v is not None and v.text else (e.text or "")).strip()
-            t = res.find("dcterms:title", NSS)
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
-                out.append({"issued": s, "title": (t.text or "") if t is not None else ""})
-    return out
-
 
 # ------------- 行単位の外科的置換 (書式を壊さない) -------------
 
@@ -157,15 +97,6 @@ def patch_years(path: str):
     return chg or None
 
 
-def _daydiff(a, b):
-    """b - a の日数(どちらかがYYYY-MM-DD形式でなければ None)。保留理由の型分けに使う。"""
-    import datetime as _dt
-    try:
-        return (_dt.date.fromisoformat(b) - _dt.date.fromisoformat(a)).days
-    except Exception:
-        return None
-
-
 def _origin_is_rakuten(stem: str, isbn: str) -> bool:
     """現在値が楽天由来か(= 同一源リフレッシュとして扱ってよいか)を seed の実物で確認する。
     PREORDER: preorder-pages/<stem>.yml の _note_origin が rakuten-preorder
@@ -186,12 +117,10 @@ def _origin_is_rakuten(stem: str, isbn: str) -> bool:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--no-ndl", action="store_true", help="NDL照会を省く(既存キャッシュのみ)")
     ap.add_argument("--allow-minor", action="store_true", default=True,
                     help="±3日のズレも適用する(既定=する。 源が同じ楽天のリフレッシュのため)")
     a = ap.parse_args()
     today = date.today().isoformat()
-    recent = (date.today() - timedelta(days=60)).isoformat()
 
     rows = [l.rstrip("\n").split("\t") for l in io.open(TSV, encoding="utf-8")]
     hdr, rows = rows[0], rows[1:]
@@ -202,87 +131,27 @@ def main():
         cand = [r for r in cand if r[I["class"]] != "MINOR"]
     print("候補 %d 行 (%s)" % (len(cand), Counter(r[I["class"]] for r in cand)))
 
-    # ---- NDL 独立照会 ----
-    ndl = {}
-    if os.path.exists(NDL_CACHE):
-        try:
-            ndl = json.load(io.open(NDL_CACHE, encoding="utf-8"))
-        except Exception:
-            ndl = {}
-    if not a.no_ndl:
-        todo = sorted({r[I["isbn13"]] for r in cand} - set(ndl))
-        print("NDL照会 %d 件 (キャッシュ %d)" % (len(todo), len(ndl)))
-        for n, isbn in enumerate(todo, 1):
-            try:
-                ndl[isbn] = ndl_issued(isbn)      # ★失敗は記録しない = 否定記録を作らない(キーが無ければ「NDL未照会」で保留)
-            except Exception as e:
-                print("  照会失敗 %s (%s) = 保留に回す" % (isbn, type(e).__name__), flush=True)
-            if n % 20 == 0:
-                json.dump(ndl, io.open(NDL_CACHE, "w", encoding="utf-8"), ensure_ascii=False)
-                print("  ndl %d/%d" % (n, len(todo)))
-        json.dump(ndl, io.open(NDL_CACHE, "w", encoding="utf-8"), ensure_ascii=False)
-
     # ---- ゲート ----
+    # ★2027-01-01 ユーザ裁定「発売日の情報源の柱は楽天。楽天の情報が変わったのならそれに合わせて良い」:
+    #   国会との突き合わせ・日数の差では止めない(旧: ±2日は奥付日vs店頭日・国会に記録なし・三者食い違い・発売済みで保留していた)。
+    #   止めるのは 直す先や値が確かでない時だけ。
     ok, held = [], []
+    limit = (date.today() + timedelta(days=3 * 365)).isoformat()
     for r in cand:
         isbn, ours, theirs = r[I["isbn13"]], r[I["ours"]], r[I["theirs"]]
         why = None
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", theirs or ""):
             why = "楽天の日付が日単位でない"
-        elif r[I["fix_layer"]] in ("CANONICAL", "OVERRIDES"):
-            why = "層=%s(seed本体の再構築が要る)" % r[I["fix_layer"]]
+        elif theirs > limit:
+            why = "楽天の日付が3年より先(未定の仮の日付・打ち間違い)"
+        elif r[I["fix_layer"]] == "OVERRIDES":
+            why = "層=OVERRIDES(edition-overrides.json の本体を手で直す)"
         elif r[I["n_pages_with_isbn"]] != "1":
             why = "同ISBNが%s頁に在る(isbn-dup案件)" % r[I["n_pages_with_isbn"]]
-        elif not (theirs >= today or (ours and ours >= today)):
-            # ★2026-12-29: 発売されたばかりの本(現在値が60日以内)が3日以上ずれている時は直す。
-            #   翌月になると収穫(当月〜未来)から外れて、ずれたまま残るため(12/28 に8冊見つかった型)。
-            #   条件 = 国会図書館も楽天と同じ日 か、現在値が元々楽天から来た値(同じ源の読み直し)。
-            _g = _daydiff(ours, theirs)
-            _hit = any(h.get("issued") == theirs for h in (ndl.get(isbn) or []))
-            if ours and ours >= recent and _g is not None and abs(_g) >= 3 and (_hit or (
-                    r[I["fix_layer"]] in ("PREORDER", "SEED4") and _origin_is_rakuten(r[I["stem"]], isbn))):
-                r.append("rakuten+ndl" if _hit else "rakuten-refresh-just-released")
-            else:
-                why = "既発売(初版/再版の論争に踏み込まない)"
+        elif not (theirs >= today or (ours and ours >= today)) and not _origin_is_rakuten(r[I["stem"]], isbn):
+            why = "発売済みで、今の値が楽天由来でない(昔の本の初版/再版に触らない)"
         else:
-            hits = ndl.get(isbn)
-            if hits is None:
-                why = "NDL未照会"
-            elif not hits:
-                # ★NDL に記録が無い = 「食い違い」ではなく「まだ登録されていない」。
-                #   現在値が **同じ楽天由来**(PREORDER seed / 種4 source:rakuten) なら、
-                #   同一源の新しい読み値に差し替えるのは基準の混在ではなく単なる鮮度更新。
-                #   古い値を握り続ける方が実害(発売済に見える)が大きいので採る。 印は残す。
-                if r[I["fix_layer"]] in ("PREORDER", "SEED4") and _origin_is_rakuten(r[I["stem"]], isbn):
-                    r.append("rakuten-only")      # 末尾に印(適用ログ用)
-                else:
-                    why = "NDLに記録なし かつ 現在値が楽天由来と確認できない"
-            elif any(h.get("issued") == ours for h in hits):
-                # ★NDL が **現在値** を支持している = 楽天だけが違う。ここから先は **差の大きさで分ける**
-                #   (2026-09-04 是正: 旧実装は差を見ずに全部「奥付日vs店頭日」にしていたため、
-                #    61日の延期が ±1日の仕様差22件と同じラベルで保留表に埋もれた)。
-                #   ・±2日以内 = NDL/MADB は奥付の発行日、 楽天は店頭に並ぶ日、という既知の仕様差。
-                #     ドリフト(古い値)ではないので **変更しない**。 毎回浮くのを防ぐため型名を付ける。
-                #   ・それ超 = 楽天が先に延期を掴み NDL の出版予定日がまだ古い、の疑い。
-                #     どちらが正かは機械で決められないので **人が裁定**する行として立てる(自動適用はしない)。
-                _gap = _daydiff(ours, theirs)
-                if _gap is not None and abs(_gap) <= 2:
-                    why = "奥付日vs店頭日(NDL=現在値%s / 楽天=%s)= 既知の仕様差・変更しない" % (ours, theirs)
-                else:
-                    # ★2026-10-08 ユーザ裁定「楽天を信じる」: 3日以上の差は楽天が先に延期/前倒しを掴み、NDL の
-                    #   出版予定日が古いまま、の型(龍狩のナト4 +31日 / 優等生の秘密。1 +30日 / 鎧真伝サムライトルーパー正伝1 +49日 /
-                    #   トロワ・フルールは嘘をつく1 +60日)。人の裁定に回さず楽天の値を採る。台帳に印を残す(src)。
-                    r.append("rakuten-over-stale-ndl")
-            elif not any(h.get("issued") == theirs for h in hits):
-                _gap = _daydiff(ours, theirs)
-                if _gap is not None and abs(_gap) >= 3:
-                    # ★2026-12-29: 国会図書館も楽天も「現在値は違う」と言っている(=現在値を支える物が無い)。
-                    #   日付はユーザ裁定(2026-10-08「楽天を信じる」)どおり楽天を採る。ゼノンコミックスは
-                    #   国会が毎回ちょうど2週間あと(奥付日)= 楽天が店頭日、と揃っている(豚の復讐14/美麗転生2/前田慶次24)。
-                    r.append("rakuten-over-ndl-third")
-                else:
-                    why = "NDL(%s)と楽天(%s)が食い違う(どちらも現在値と別)" % (
-                        "/".join(sorted({h.get("issued") or "" for h in hits})), theirs)
+            r.append("rakuten")
         (held if why else ok).append((r, why))
 
     print("\n適用可 %d / 保留 %d" % (len(ok), len(held)))
@@ -309,7 +178,7 @@ def main():
             "isbn13": isbn, "date": theirs, "slug": stem,
             "vol": int(r[I["vol"]]) if r[I["vol"]].isdigit() else None,
             "reason": "preorder-date-drift", "was": r[I["ours"]],
-            "src": (r[len(hdr)] if len(r) > len(hdr) else "rakuten+ndl"),   # rakuten-only / rakuten-over-stale-ndl
+            "src": (r[len(hdr)] if len(r) > len(hdr) else "rakuten"),
             "at": stamp}, ensure_ascii=False))
         stems.add(stem)
         if layer == "PREORDER":
@@ -330,6 +199,12 @@ def main():
                     seedlog.append((os.path.basename(p), stem, isbn, old, theirs, done, info))
                 if done:
                     break
+
+        # ★版タブ(extra-editions)と canonical は release-date-override が効かない = 本体も直す(2027-01-01)
+        for p in [EXTRA] + sorted(glob.glob(os.path.join(CANON_DIR, "*.yml"))):
+            if isbn in io.open(p, encoding="utf-8").read():
+                done, old, info = patch_release_date(p, isbn, theirs)
+                seedlog.append((os.path.basename(p), stem, isbn, old, theirs, done, info))
 
     # ★冪等(2026-10-03 実踏: 監査TSVを取り直さずに --apply を2回走らせると同じ7行が二重に追記された)。
     #   同じ (isbn13, date) が既に台帳にあれば書かない。

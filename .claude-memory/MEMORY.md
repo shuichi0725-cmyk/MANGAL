@@ -36,6 +36,7 @@
 - [★報告は日本語で](feedback_report_in_japanese.md)
 - [★保留は調べ切ってから聞く](feedback_research_holds_before_asking.md)
 - [★日次=ドラフト廃止・途中報告なし・結果から](feedback_daily_distill_no_drafts_quiet.md)
+- [★発売日の柱は楽天=変わったら聞かずに合わせる(2027-01-01)](feedback_release_date_rakuten_pillar.md)
 - [★楽天から消えた予約は聞かずに下げる・復活したら戻す(12/27)](feedback_vanished_preorder_withdraw.md)
 - [★途中経過の報告は最終報告以外なくす(12/26)](feedback_no_interim_reports.md)
 - [★全件ものは流し切ってから見直す](feedback_run_to_end_then_review.md)
