@@ -391,7 +391,7 @@ for klass, r in targets:
         "demographic": DEMO.get(r.get("subgenre")),  # ★不明はNone(旧"other"廃止2026-07-13。schemaはnullable化済み)
         "genres": [],
         "editions": [{
-            "type": "standard", "label": "通常版", "publisher": (_pubkey(r.get("publisher")) or r.get("publisher")), "imprint": r.get("seriesName") or "",
+            "type": "standard", "label": "通常版", "publisher": (_pubkey(r.get("publisher")) or r.get("publisher")), "imprint": re.sub(r"　\d{1,3}$", "", r.get("seriesName") or ""),
             "volumes": _volumes_for(r, isbn, rd),
         }],
         "_preorder_draft": {"class": klass, "added_at": TODAY, "source": "rakuten-preorder",

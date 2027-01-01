@@ -32,6 +32,9 @@ for f in ("preorder-deny.jsonl",):
     for l in open(P("data", "seeds", f), encoding="utf-8"):
         if l.strip():
             deny.add(str(json.loads(l).get("isbn13")))
+_wd = P("data", "seeds", "preorder-withdrawn.jsonl")   # ★下げた予約も候補に出さない(戻すのは --revive だけ・2027-01-01 蒼く染めろ22)
+if os.path.exists(_wd):
+    deny |= {str(r["isbn13"]) for r in map(json.loads, filter(str.strip, open(_wd, encoding="utf-8"))) if r.get("status") == "withdrawn"}
 idx = json.load(open(P(".cache", "isbn-page-index.json"), encoding="utf-8"))
 rows = {}
 for l in open(P(".cache", "preorders", "harvest-history.jsonl"), encoding="utf-8"):

@@ -187,7 +187,7 @@ for w in SPEC:
             bad.append(f"発売日が巻の順でない {ds}")
         lab = e.get("labels") or {}
         eds.append({"type": e.get("type") or ("standard" if n == 0 else "shinsoban"), "label": e.get("label") or ("通常版" if n == 0 else "新装版"),
-                    "publisher": pk, "imprint": e.get("imprint") if e.get("imprint") is not None else re.sub(r"[ 　]+", " ", str(h0.get("seriesName") or "")).strip() or None,
+                    "publisher": pk, "imprint": e.get("imprint") if e.get("imprint") is not None else re.sub(r"[ 　]+", " ", re.sub(r"　\d{1,3}$", "", str(h0.get("seriesName") or ""))).strip() or None,
                     "volumes": [{k: v for k, v in (("number", x), ("asin", None), ("isbn13", i), ("cover_url", cover_of(i)), ("release_date", date_of(i)), ("volume_label", lab.get(x)))
                                  if v is not None or k in ("asin", "cover_url")} for x, i in enumerate(e["isbns"], 1)]})
     if bad:

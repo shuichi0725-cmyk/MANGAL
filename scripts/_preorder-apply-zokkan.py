@@ -213,6 +213,8 @@ def append_to_override(key, r, vol):
     return None
 
 
+_WD_P = os.path.join(ROOT, "data", "seeds", "preorder-withdrawn.jsonl")
+WITHDRAWN = {str(x["isbn13"]) for x in map(json.loads, filter(str.strip, open(_WD_P, encoding="utf-8"))) if x.get("status") == "withdrawn"} if os.path.exists(_WD_P) else set()
 added = 0
 added_pp = 0
 added_ov = 0
@@ -225,6 +227,8 @@ for r in sorted(cls["zokkan"], key=lambda x: (str(x.get("_slug") or ""), x.get("
     _st0 = resolve_stem(slug) if slug else None
     if isbn in have and not (_st0 and (is_preorder_produced(_st0) or override_key(slug, _st0))):
         continue   # ★予約頁/固定頁は種4に在っても頁に出ない=seed側の有無で判断する(下の直接追記へ)
+    if isbn in WITHDRAWN:   # ★下げた予約(発売日未定など)は --revive だけが戻す。ここで足すと下げた翌日に日付なしで復活する(2027-01-01 エルフ7)
+        wl.append((isbn, r["title"], f"下げた予約(戻すのは _preorder-withdraw.py --revive) slug={slug}")); continue
     if not slug:
         wl.append((isbn, r["title"], "slug無")); continue
     if SPECIAL_ED.search(str(r.get("title") or "")):

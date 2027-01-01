@@ -284,7 +284,7 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
            "demographic": DEMO.get(r.get("subgenre")),  # ★不明はNone(旧"other"廃止2026-07-13。schemaはnullable化済み)
            "genres": [],   # ★2026-10-08: 旧はこのキーが上の行のコメントの中に入っていて出力されていなかった(schemaの既定[]で実害は無し)
            "editions": [{"type": "standard", "label": "通常版", "publisher": (_pubkey(r.get("publisher")) or r.get("publisher")),
-                          "imprint": r.get("seriesName") or "", "volumes": volumes}],
+                          "imprint": re.sub(r"　\d{1,3}$", "", r.get("seriesName") or ""), "volumes": volumes}],
            "_preorder_draft": {"class": "ex_mid", "added_at": TODAY, "source": "rakuten-preorder",
                                "rakuten_caption": _clean_caption(r.get("caption")),  # ★あらすじ捕捉(genre/catch/synopsis元 2026-07-09)。vol1あらすじはcover API時に上書き捕捉可
                                "note": f"取りこぼし作品(予約巻v{r['_vol']}発見→キャッシュ全巻回収{len(ns)}冊)。過去巻の日付/確証は本番化前にNDL等で要補完"}}
