@@ -237,18 +237,22 @@ for r in [x for x in _pool if ONLY_ISBN is None or str(x.get("isbn")) in ONLY_IS
     volumes = []
     for v in ns:
         ib = vols_map[v]
+        db_rd = None
         if ib == r["isbn"]:                       # 予約巻自身=harvestから日付
             rd = ym + (f"-{r['day']:02d}" if r.get("day") else "")
         else:                                     # ★回収先行巻=種2から発売日を引く(捨てない・2026-07-09修正)
             _row = _DBV2.execute("SELECT release_date FROM volumes WHERE isbn13=? AND release_date IS NOT NULL", (ib,)).fetchone()
-            rd = _row[0] if _row and _row[0] else None
+            db_rd = _row[0] if _row and _row[0] else None
+            rd = None                             # ★柱は楽天(2027-01-01 裁定)= 下で楽天に聞き、無い時だけ種2(国会の奥付日)を使う
         # 書影=予約巻はharvest実URL、回収巻/harvest空は covers seed→楽天API 実URL(★構築禁止=推測不可)
         # ★日付が種2未収載の回収巻は、cover照会と同一の楽天応答からsalesDateも取る(捨てない 2026-07-11)
         cov = (r.get("cover") if ib == r["isbn"] and "noimage" not in str(r.get("cover") or "") else None)
         if not cov or rd is None:
             _c2, _d2 = _real_cover_date(ib, _COVERS, _rk_live, _RKENV, need_date=(rd is None))
             cov = cov or _c2
-            rd = rd or _d2
+            if _d2 and _d2 >= "2030":             # 楽天の「未定」の仮の日付は使わない
+                _d2 = None
+            rd = rd or _d2 or db_rd
         # ★harvest の生coverは 200x200 で降ってくる= 300x300 へ引き上げる(2026-09-19。下げない裁定)
         volumes.append({"number": v, "asin": None, "isbn13": ib, "cover_url": _norm_cover_ex(cov), "release_date": rd})
     # ★同名の別作品の巻を回収していないか(2026-12-14 ネリヤカナヤ型: キリエ/KADOKAWA 2027 の2巻に、朱鱶マサムネ/メディアックス
